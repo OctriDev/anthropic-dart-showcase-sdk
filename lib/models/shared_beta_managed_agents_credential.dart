@@ -8,20 +8,28 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsCredential implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsCredentialType type;
+
   /// Unique identifier for the credential.
   final String id;
+
   /// Identifier of the vault this credential belongs to.
   final String vaultId;
+
   /// Human-readable name for the credential.
   final String? displayName;
+
   /// Arbitrary key-value metadata attached to the credential.
   final Map<String, String> metadata;
+
   /// A timestamp in RFC 3339 format
   final String createdAt;
+
   /// A timestamp in RFC 3339 format
   final String updatedAt;
+
   /// When the credential was archived. Null if not archived.
   final String? archivedAt;
+
   /// Authentication configuration for this credential.
   final BetaManagedAgentsCredentialAuth auth;
 
@@ -59,51 +67,80 @@ class BetaManagedAgentsCredential implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? archivedAt = sdkOmittedValue,
     Object? auth = sdkOmittedValue,
-  }) => BetaManagedAgentsCredential(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsCredentialType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    vaultId: identical(vaultId, sdkOmittedValue) ? this.vaultId : vaultId as String,
-    displayName: identical(displayName, sdkOmittedValue) ? this.displayName : displayName as String?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String>,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    archivedAt: identical(archivedAt, sdkOmittedValue) ? this.archivedAt : archivedAt as String?,
-    auth: identical(auth, sdkOmittedValue) ? this.auth : auth as BetaManagedAgentsCredentialAuth,
-  );
+  }) =>
+      BetaManagedAgentsCredential(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsCredentialType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        vaultId: identical(vaultId, sdkOmittedValue)
+            ? this.vaultId
+            : vaultId as String,
+        displayName: identical(displayName, sdkOmittedValue)
+            ? this.displayName
+            : displayName as String?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String>,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        archivedAt: identical(archivedAt, sdkOmittedValue)
+            ? this.archivedAt
+            : archivedAt as String?,
+        auth: identical(auth, sdkOmittedValue)
+            ? this.auth
+            : auth as BetaManagedAgentsCredentialAuth,
+      );
 
-  factory BetaManagedAgentsCredential.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaManagedAgentsCredential(
-    type: sdkRequired<BetaManagedAgentsCredentialType>(
-      json['type'] != null ? BetaManagedAgentsCredentialType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    vaultId: sdkRequired<String>(json['vault_id'] as String?, 'vault_id'),
-    displayName: json['display_name'] as String?,
-    metadata: sdkRequired<Map<String, String>>(
-      json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-        (key, value) => MapEntry(key, value as String)
-      ),
-      'metadata',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    archivedAt: json['archived_at'] as String?,
-    auth: sdkRequired<BetaManagedAgentsCredentialAuth>(
-      json['auth'] != null ? BetaManagedAgentsCredentialAuth.fromJson(json['auth']) : null,
-      'auth',
-    ),
-  ), json);
+  factory BetaManagedAgentsCredential.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsCredential(
+            type: sdkRequired<BetaManagedAgentsCredentialType>(
+              json['type'] != null
+                  ? BetaManagedAgentsCredentialType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            vaultId:
+                sdkRequired<String>(json['vault_id'] as String?, 'vault_id'),
+            displayName: json['display_name'] as String?,
+            metadata: sdkRequired<Map<String, String>>(
+              json['metadata'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['metadata'] as Map)
+                      .map((key, value) => MapEntry(key, value as String)),
+              'metadata',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            archivedAt: json['archived_at'] as String?,
+            auth: sdkRequired<BetaManagedAgentsCredentialAuth>(
+              json['auth'] != null
+                  ? BetaManagedAgentsCredentialAuth.fromJson(json['auth'])
+                  : null,
+              'auth',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'vault_id': vaultId,
-    if (displayName case final value?) 'display_name': value,
-    'metadata': metadata,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'archived_at': archivedAt,
-    'auth': auth.toJson(),
-  };
+        'type': type.toJson(),
+        'id': id,
+        'vault_id': vaultId,
+        if (displayName case final value?) 'display_name': value,
+        'metadata': metadata,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'archived_at': archivedAt,
+        'auth': auth.toJson(),
+      };
 }

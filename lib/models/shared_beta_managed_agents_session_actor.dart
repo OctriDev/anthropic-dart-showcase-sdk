@@ -8,11 +8,13 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsSessionActor implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionActorType type;
+
   /// ID of the session that performed the write (a `sesn_...` value). Look up the session via Retrieve a session for
   /// further provenance.
   final String sessionId;
 
-  const BetaManagedAgentsSessionActor({required this.type, required this.sessionId});
+  const BetaManagedAgentsSessionActor(
+      {required this.type, required this.sessionId});
 
   BetaManagedAgentsSessionActor Function({
     BetaManagedAgentsSessionActorType type,
@@ -22,23 +24,34 @@ class BetaManagedAgentsSessionActor implements SdkJsonModel {
   BetaManagedAgentsSessionActor _copyWith({
     Object? type = sdkOmittedValue,
     Object? sessionId = sdkOmittedValue,
-  }) => BetaManagedAgentsSessionActor(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSessionActorType,
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String,
-  );
+  }) =>
+      BetaManagedAgentsSessionActor(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSessionActorType,
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String,
+      );
 
   factory BetaManagedAgentsSessionActor.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSessionActor(
-    type: sdkRequired<BetaManagedAgentsSessionActorType>(
-      json['type'] != null ? BetaManagedAgentsSessionActorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sessionId: sdkRequired<String>(json['session_id'] as String?, 'session_id'),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsSessionActor(
+            type: sdkRequired<BetaManagedAgentsSessionActorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSessionActorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sessionId: sdkRequired<String>(
+                json['session_id'] as String?, 'session_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'session_id': sessionId,
-  };
+        'type': type.toJson(),
+        'session_id': sessionId,
+      };
 }

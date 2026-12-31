@@ -8,15 +8,18 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsCronScheduleParams implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsCronScheduleParamsType type;
+
   /// 5-field POSIX cron expression: minute hour day-of-month month day-of-week (e.g., "0 9 * * 1-5" for weekdays at
   /// 9am). Day-of-week is 0-7 where 0 and 7 both mean Sunday. Extended cron syntax - seconds or year fields, and the
   /// special characters L, W, #, and ? - is not supported, nor are predefined shortcuts (@daily).
   final String expression;
+
   /// Required. IANA timezone identifier (e.g., "America/Los_Angeles", "UTC"). Validated against the IANA timezone
   /// database.
   final String timezone;
 
-  const BetaManagedAgentsCronScheduleParams({required this.type, required this.expression, required this.timezone});
+  const BetaManagedAgentsCronScheduleParams(
+      {required this.type, required this.expression, required this.timezone});
 
   BetaManagedAgentsCronScheduleParams Function({
     BetaManagedAgentsCronScheduleParamsType type,
@@ -28,26 +31,41 @@ class BetaManagedAgentsCronScheduleParams implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? expression = sdkOmittedValue,
     Object? timezone = sdkOmittedValue,
-  }) => BetaManagedAgentsCronScheduleParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsCronScheduleParamsType,
-    expression: identical(expression, sdkOmittedValue) ? this.expression : expression as String,
-    timezone: identical(timezone, sdkOmittedValue) ? this.timezone : timezone as String,
-  );
+  }) =>
+      BetaManagedAgentsCronScheduleParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsCronScheduleParamsType,
+        expression: identical(expression, sdkOmittedValue)
+            ? this.expression
+            : expression as String,
+        timezone: identical(timezone, sdkOmittedValue)
+            ? this.timezone
+            : timezone as String,
+      );
 
-  factory BetaManagedAgentsCronScheduleParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsCronScheduleParams(
-    type: sdkRequired<BetaManagedAgentsCronScheduleParamsType>(
-      json['type'] != null ? BetaManagedAgentsCronScheduleParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    expression: sdkRequired<String>(json['expression'] as String?, 'expression'),
-    timezone: sdkRequired<String>(json['timezone'] as String?, 'timezone'),
-  ), json);
+  factory BetaManagedAgentsCronScheduleParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsCronScheduleParams(
+            type: sdkRequired<BetaManagedAgentsCronScheduleParamsType>(
+              json['type'] != null
+                  ? BetaManagedAgentsCronScheduleParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            expression: sdkRequired<String>(
+                json['expression'] as String?, 'expression'),
+            timezone:
+                sdkRequired<String>(json['timezone'] as String?, 'timezone'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'expression': expression,
-    'timezone': timezone,
-  };
+        'type': type.toJson(),
+        'expression': expression,
+        'timezone': timezone,
+      };
 }

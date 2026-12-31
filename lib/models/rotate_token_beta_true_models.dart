@@ -7,82 +7,109 @@ part of 'rotate_token_beta_true.dart';
 sealed class BetaRotateTunnelTokenParamsReason extends SdkUnion {
   const BetaRotateTunnelTokenParamsReason();
   factory BetaRotateTunnelTokenParamsReason.fromJson(Object? json) {
-    if (json is String) { return BetaRotateTunnelTokenParamsReasonString(json); }
-    throw FormatException("No variant matched for BetaRotateTunnelTokenParamsReason");
+    if (json is String) {
+      return BetaRotateTunnelTokenParamsReasonString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaRotateTunnelTokenParamsReason");
   }
 }
 
-final class BetaRotateTunnelTokenParamsReasonString extends BetaRotateTunnelTokenParamsReason {
+final class BetaRotateTunnelTokenParamsReasonString
+    extends BetaRotateTunnelTokenParamsReason {
   final String value;
   const BetaRotateTunnelTokenParamsReasonString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `BetaRotateTunnelTokenParams` API schema.
 class BetaRotateTunnelTokenParams implements SdkJsonModel {
   /// Optional free-text reason for the rotation, recorded for audit.
   final String? reason;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
   const BetaRotateTunnelTokenParams({this.reason, this.clear = const {}});
 
-  BetaRotateTunnelTokenParams Function({String? reason}) get copyWith => _copyWith;
+  BetaRotateTunnelTokenParams Function({String? reason}) get copyWith =>
+      _copyWith;
 
-  BetaRotateTunnelTokenParams _copyWith({Object? reason = sdkOmittedValue}) => BetaRotateTunnelTokenParams(
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-    clear: clear,
-  );
+  BetaRotateTunnelTokenParams _copyWith({Object? reason = sdkOmittedValue}) =>
+      BetaRotateTunnelTokenParams(
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+        clear: clear,
+      );
 
-  factory BetaRotateTunnelTokenParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRotateTunnelTokenParams(
-    reason: json['reason'] as String?,
-  ), json);
+  factory BetaRotateTunnelTokenParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRotateTunnelTokenParams(
+            reason: json['reason'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'reason'}),
-    if (reason case final value?) 'reason': value,
-  };
+        ...sdkClearedFields(clear, const {'reason'}),
+        if (reason case final value?) 'reason': value,
+      };
 }
 
 sealed class BetaRotateTunnelTokenRequestBodyReason extends SdkUnion {
   const BetaRotateTunnelTokenRequestBodyReason();
   factory BetaRotateTunnelTokenRequestBodyReason.fromJson(Object? json) {
-    if (json is String) { return BetaRotateTunnelTokenRequestBodyReasonString(json); }
-    throw FormatException("No variant matched for BetaRotateTunnelTokenRequestBodyReason");
+    if (json is String) {
+      return BetaRotateTunnelTokenRequestBodyReasonString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaRotateTunnelTokenRequestBodyReason");
   }
 }
 
-final class BetaRotateTunnelTokenRequestBodyReasonString extends BetaRotateTunnelTokenRequestBodyReason {
+final class BetaRotateTunnelTokenRequestBodyReasonString
+    extends BetaRotateTunnelTokenRequestBodyReason {
   final String value;
   const BetaRotateTunnelTokenRequestBodyReasonString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `BetaRotateTunnelTokenRequestBody` API schema.
 class BetaRotateTunnelTokenRequestBody implements SdkJsonModel {
   /// Optional free-text reason for the rotation, recorded for audit.
   final String? reason;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
   const BetaRotateTunnelTokenRequestBody({this.reason, this.clear = const {}});
 
-  BetaRotateTunnelTokenRequestBody Function({String? reason}) get copyWith => _copyWith;
+  BetaRotateTunnelTokenRequestBody Function({String? reason}) get copyWith =>
+      _copyWith;
 
-  BetaRotateTunnelTokenRequestBody _copyWith({Object? reason = sdkOmittedValue}) => BetaRotateTunnelTokenRequestBody(
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-    clear: clear,
-  );
+  BetaRotateTunnelTokenRequestBody _copyWith(
+          {Object? reason = sdkOmittedValue}) =>
+      BetaRotateTunnelTokenRequestBody(
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+        clear: clear,
+      );
 
-  factory BetaRotateTunnelTokenRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaRotateTunnelTokenRequestBody(
-    reason: json['reason'] as String?,
-  ), json);
+  factory BetaRotateTunnelTokenRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRotateTunnelTokenRequestBody(
+            reason: json['reason'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'reason'}),
-    if (reason case final value?) 'reason': value,
-  };
+        ...sdkClearedFields(clear, const {'reason'}),
+        if (reason case final value?) 'reason': value,
+      };
 }

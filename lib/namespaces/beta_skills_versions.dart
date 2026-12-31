@@ -6,6 +6,7 @@ part of '../anthropic.dart';
 class BetaSkillsVersionsNamespace {
   final ClientConfig _config;
   BetaSkillsVersionsNamespace(ClientConfig config) : _config = config;
+
   /// Creates a new version of a skill by uploading its files. Send the files as `multipart/form-data`; they must share
   /// a top-level directory that contains `SKILL.md` at its root.
   Future<BetaSkillVersion> create(
@@ -117,5 +118,4 @@ class BetaSkillsVersionsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

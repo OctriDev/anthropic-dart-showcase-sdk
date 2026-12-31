@@ -8,10 +8,12 @@ part of 'shared_beta_response_web.dart';
 class BetaResponseWebSearchToolResultError implements SdkJsonModel {
   /// Required enumerated value serialized in the `error_code` wire field.
   final BetaWebSearchToolResultErrorCode errorCode;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaResponseWebSearchToolResultErrorType type;
 
-  const BetaResponseWebSearchToolResultError({required this.errorCode, required this.type});
+  const BetaResponseWebSearchToolResultError(
+      {required this.errorCode, required this.type});
 
   BetaResponseWebSearchToolResultError Function({
     BetaWebSearchToolResultErrorCode errorCode,
@@ -21,26 +23,40 @@ class BetaResponseWebSearchToolResultError implements SdkJsonModel {
   BetaResponseWebSearchToolResultError _copyWith({
     Object? errorCode = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseWebSearchToolResultError(
-    errorCode: identical(errorCode, sdkOmittedValue) ? this.errorCode : errorCode as BetaWebSearchToolResultErrorCode,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseWebSearchToolResultErrorType,
-  );
+  }) =>
+      BetaResponseWebSearchToolResultError(
+        errorCode: identical(errorCode, sdkOmittedValue)
+            ? this.errorCode
+            : errorCode as BetaWebSearchToolResultErrorCode,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseWebSearchToolResultErrorType,
+      );
 
-  factory BetaResponseWebSearchToolResultError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseWebSearchToolResultError(
-    errorCode: sdkRequired<BetaWebSearchToolResultErrorCode>(
-      json['error_code'] != null ? BetaWebSearchToolResultErrorCode.fromJson(json['error_code'] as String) : null,
-      'error_code',
-    ),
-    type: sdkRequired<BetaResponseWebSearchToolResultErrorType>(
-      json['type'] != null ? BetaResponseWebSearchToolResultErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponseWebSearchToolResultError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseWebSearchToolResultError(
+            errorCode: sdkRequired<BetaWebSearchToolResultErrorCode>(
+              json['error_code'] != null
+                  ? BetaWebSearchToolResultErrorCode.fromJson(
+                      json['error_code'] as String)
+                  : null,
+              'error_code',
+            ),
+            type: sdkRequired<BetaResponseWebSearchToolResultErrorType>(
+              json['type'] != null
+                  ? BetaResponseWebSearchToolResultErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'error_code': errorCode.toJson(),
-    'type': type.toJson(),
-  };
+        'error_code': errorCode.toJson(),
+        'type': type.toJson(),
+      };
 }

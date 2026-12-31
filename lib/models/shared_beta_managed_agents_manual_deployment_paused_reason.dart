@@ -11,26 +11,35 @@ class BetaManagedAgentsManualDeploymentPausedReason implements SdkJsonModel {
 
   const BetaManagedAgentsManualDeploymentPausedReason({required this.type});
 
-  BetaManagedAgentsManualDeploymentPausedReason Function({
-    BetaManagedAgentsManualDeploymentPausedReasonType type
-  }) get copyWith => _copyWith;
+  BetaManagedAgentsManualDeploymentPausedReason Function(
+          {BetaManagedAgentsManualDeploymentPausedReasonType type})
+      get copyWith => _copyWith;
 
   BetaManagedAgentsManualDeploymentPausedReason _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaManagedAgentsManualDeploymentPausedReason(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsManualDeploymentPausedReasonType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaManagedAgentsManualDeploymentPausedReason(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsManualDeploymentPausedReasonType,
+      );
 
-  factory BetaManagedAgentsManualDeploymentPausedReason.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsManualDeploymentPausedReason(
-    type: sdkRequired<BetaManagedAgentsManualDeploymentPausedReasonType>(
-      json['type'] != null ? BetaManagedAgentsManualDeploymentPausedReasonType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaManagedAgentsManualDeploymentPausedReason.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsManualDeploymentPausedReason(
+            type:
+                sdkRequired<BetaManagedAgentsManualDeploymentPausedReasonType>(
+              json['type'] != null
+                  ? BetaManagedAgentsManualDeploymentPausedReasonType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

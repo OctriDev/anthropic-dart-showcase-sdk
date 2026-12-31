@@ -10,54 +10,65 @@ sealed class RequestToolSearchToolResultBlockContent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = RequestToolSearchToolResultError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestToolSearchToolResultBlockContentError(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RequestToolSearchToolResultBlockContentError(value);
+        }
       } catch (_) {}
       try {
         final value = RequestToolSearchToolSearchResultBlock.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RequestToolSearchToolResultBlockContentRequestToolSearchToolSearchResultBlock(value);
+          return RequestToolSearchToolResultBlockContentRequestToolSearchToolSearchResultBlock(
+              value);
         }
       } catch (_) {}
     }
     try {
       return RequestToolSearchToolResultBlockContentError(
-        RequestToolSearchToolResultError.fromJson(json as Map<String, dynamic>)
-      );
+          RequestToolSearchToolResultError.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RequestToolSearchToolResultBlockContentRequestToolSearchToolSearchResultBlock(
-        RequestToolSearchToolSearchResultBlock.fromJson(json as Map<String, dynamic>)
-      );
+          RequestToolSearchToolSearchResultBlock.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "tool_search_tool_result_error",
-        "tool_search_tool_search_result",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "tool_search_tool_result_error",
+          "tool_search_tool_search_result",
+        }.contains(json["type"])) {
       return UnknownRequestToolSearchToolResultBlockContent(json);
     }
-    throw FormatException("No variant matched for RequestToolSearchToolResultBlockContent");
+    throw FormatException(
+        "No variant matched for RequestToolSearchToolResultBlockContent");
   }
 }
 
-final class RequestToolSearchToolResultBlockContentError extends RequestToolSearchToolResultBlockContent {
+final class RequestToolSearchToolResultBlockContentError
+    extends RequestToolSearchToolResultBlockContent {
   final RequestToolSearchToolResultError value;
   const RequestToolSearchToolResultBlockContentError(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RequestToolSearchToolResultBlockContentRequestToolSearchToolSearchResultBlock
-  extends RequestToolSearchToolResultBlockContent {
+    extends RequestToolSearchToolResultBlockContent {
   final RequestToolSearchToolSearchResultBlock value;
-  const RequestToolSearchToolResultBlockContentRequestToolSearchToolSearchResultBlock(this.value);
-  @override Object? toJson() => value.toJson();
+  const RequestToolSearchToolResultBlockContentRequestToolSearchToolSearchResultBlock(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestToolSearchToolResultBlockContent] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRequestToolSearchToolResultBlockContent extends RequestToolSearchToolResultBlockContent {
+final class UnknownRequestToolSearchToolResultBlockContent
+    extends RequestToolSearchToolResultBlockContent {
   final Map<String, dynamic> raw;
   const UnknownRequestToolSearchToolResultBlockContent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

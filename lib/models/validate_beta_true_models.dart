@@ -10,12 +10,15 @@ part of 'validate_beta_true.dart';
 class BetaValidateExternalKeyResponse implements SdkJsonModel {
   /// Error message when status is `failure`. Null otherwise.
   final String? error;
+
   /// `success` — encrypt/decrypt roundtrip succeeded. `failure` — the roundtrip failed or timed out; see `error`.
   final BetaValidateExternalKeyResponseStatus status;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaValidateExternalKeyResponseType type;
 
-  const BetaValidateExternalKeyResponse({required this.error, required this.status, required this.type});
+  const BetaValidateExternalKeyResponse(
+      {required this.error, required this.status, required this.type});
 
   BetaValidateExternalKeyResponse Function({
     String? error,
@@ -27,29 +30,43 @@ class BetaValidateExternalKeyResponse implements SdkJsonModel {
     Object? error = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaValidateExternalKeyResponse(
-    error: identical(error, sdkOmittedValue) ? this.error : error as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as BetaValidateExternalKeyResponseStatus,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaValidateExternalKeyResponseType,
-  );
+  }) =>
+      BetaValidateExternalKeyResponse(
+        error:
+            identical(error, sdkOmittedValue) ? this.error : error as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as BetaValidateExternalKeyResponseStatus,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaValidateExternalKeyResponseType,
+      );
 
   factory BetaValidateExternalKeyResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaValidateExternalKeyResponse(
-    error: json['error'] as String?,
-    status: sdkRequired<BetaValidateExternalKeyResponseStatus>(
-      json['status'] != null ? BetaValidateExternalKeyResponseStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    type: sdkRequired<BetaValidateExternalKeyResponseType>(
-      json['type'] != null ? BetaValidateExternalKeyResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaValidateExternalKeyResponse(
+            error: json['error'] as String?,
+            status: sdkRequired<BetaValidateExternalKeyResponseStatus>(
+              json['status'] != null
+                  ? BetaValidateExternalKeyResponseStatus.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+            type: sdkRequired<BetaValidateExternalKeyResponseType>(
+              json['type'] != null
+                  ? BetaValidateExternalKeyResponseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'error': error,
-    'status': status.toJson(),
-    'type': type.toJson(),
-  };
+        'error': error,
+        'status': status.toJson(),
+        'type': type.toJson(),
+      };
 }

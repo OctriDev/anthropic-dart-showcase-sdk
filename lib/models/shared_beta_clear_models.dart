@@ -9,6 +9,7 @@ class BetaClearThinking20251015 implements SdkJsonModel {
   /// Number of most recent assistant turns to keep thinking blocks for. Older turns will have their thinking blocks
   /// removed.
   final BetaClearThinking20251015Keep? keep;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaClearThinking20251015Type type;
 
@@ -22,49 +23,69 @@ class BetaClearThinking20251015 implements SdkJsonModel {
   BetaClearThinking20251015 _copyWith({
     Object? keep = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaClearThinking20251015(
-    keep: identical(keep, sdkOmittedValue) ? this.keep : keep as BetaClearThinking20251015Keep?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaClearThinking20251015Type,
-  );
+  }) =>
+      BetaClearThinking20251015(
+        keep: identical(keep, sdkOmittedValue)
+            ? this.keep
+            : keep as BetaClearThinking20251015Keep?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaClearThinking20251015Type,
+      );
 
-  factory BetaClearThinking20251015.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaClearThinking20251015(
-    keep: json['keep'] != null ? BetaClearThinking20251015Keep.fromJson(json['keep']) : null,
-    type: sdkRequired<BetaClearThinking20251015Type>(
-      json['type'] != null ? BetaClearThinking20251015Type.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaClearThinking20251015.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaClearThinking20251015(
+            keep: json['keep'] != null
+                ? BetaClearThinking20251015Keep.fromJson(json['keep'])
+                : null,
+            type: sdkRequired<BetaClearThinking20251015Type>(
+              json['type'] != null
+                  ? BetaClearThinking20251015Type.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (keep case final value?) 'keep': value.toJson(),
-    'type': type.toJson(),
-  };
+        if (keep case final value?) 'keep': value.toJson(),
+        'type': type.toJson(),
+      };
 }
 
 sealed class BetaClearThinking20251015Keep extends SdkUnion {
   const BetaClearThinking20251015Keep();
   factory BetaClearThinking20251015Keep.fromJson(Object? json) {
     try {
-      return BetaClearThinking20251015KeepChoiceModel(BetaClearThinking20251015KeepChoice.fromJson(json));
+      return BetaClearThinking20251015KeepChoiceModel(
+          BetaClearThinking20251015KeepChoice.fromJson(json));
     } catch (_) {}
     try {
-      return BetaClearThinking20251015KeepAllModel(BetaClearThinking20251015KeepAll.fromJson(json as String));
+      return BetaClearThinking20251015KeepAllModel(
+          BetaClearThinking20251015KeepAll.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for BetaClearThinking20251015Keep");
+    throw FormatException(
+        "No variant matched for BetaClearThinking20251015Keep");
   }
 }
 
-final class BetaClearThinking20251015KeepChoiceModel extends BetaClearThinking20251015Keep {
+final class BetaClearThinking20251015KeepChoiceModel
+    extends BetaClearThinking20251015Keep {
   final BetaClearThinking20251015KeepChoice value;
   const BetaClearThinking20251015KeepChoiceModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaClearThinking20251015KeepAllModel extends BetaClearThinking20251015Keep {
+final class BetaClearThinking20251015KeepAllModel
+    extends BetaClearThinking20251015Keep {
   final BetaClearThinking20251015KeepAll value;
   const BetaClearThinking20251015KeepAllModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 sealed class BetaClearThinking20251015KeepChoice extends SdkUnion {
@@ -73,7 +94,9 @@ sealed class BetaClearThinking20251015KeepChoice extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaThinkingTurns.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaClearThinking20251015KeepChoiceThinkingTurns(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaClearThinking20251015KeepChoiceThinkingTurns(value);
+        }
       } catch (_) {}
       try {
         final value = BetaAllThinkingTurns.fromJson(json);
@@ -83,67 +106,84 @@ sealed class BetaClearThinking20251015KeepChoice extends SdkUnion {
       } catch (_) {}
     }
     try {
-      return BetaClearThinking20251015KeepChoiceThinkingTurns(BetaThinkingTurns.fromJson(json as Map<String, dynamic>));
+      return BetaClearThinking20251015KeepChoiceThinkingTurns(
+          BetaThinkingTurns.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaClearThinking20251015KeepChoiceAllThinkingTurns(
-        BetaAllThinkingTurns.fromJson(json as Map<String, dynamic>)
-      );
+          BetaAllThinkingTurns.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"all", "thinking_turns"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"all", "thinking_turns"}.contains(json["type"])) {
       return UnknownBetaClearThinking20251015KeepChoice(json);
     }
-    throw FormatException("No variant matched for BetaClearThinking20251015KeepChoice");
+    throw FormatException(
+        "No variant matched for BetaClearThinking20251015KeepChoice");
   }
 }
 
-final class BetaClearThinking20251015KeepChoiceThinkingTurns extends BetaClearThinking20251015KeepChoice {
+final class BetaClearThinking20251015KeepChoiceThinkingTurns
+    extends BetaClearThinking20251015KeepChoice {
   final BetaThinkingTurns value;
   const BetaClearThinking20251015KeepChoiceThinkingTurns(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaClearThinking20251015KeepChoiceAllThinkingTurns extends BetaClearThinking20251015KeepChoice {
+final class BetaClearThinking20251015KeepChoiceAllThinkingTurns
+    extends BetaClearThinking20251015KeepChoice {
   final BetaAllThinkingTurns value;
   const BetaClearThinking20251015KeepChoiceAllThinkingTurns(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaClearThinking20251015KeepChoice] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaClearThinking20251015KeepChoice extends BetaClearThinking20251015KeepChoice {
+final class UnknownBetaClearThinking20251015KeepChoice
+    extends BetaClearThinking20251015KeepChoice {
   final Map<String, dynamic> raw;
   const UnknownBetaClearThinking20251015KeepChoice(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 sealed class BetaClearToolUses20250919Keep extends SdkUnion {
   const BetaClearToolUses20250919Keep();
   factory BetaClearToolUses20250919Keep.fromJson(Object? json) {
     try {
-      return BetaClearToolUses20250919KeepUses(BetaToolUsesKeep.fromJson(json as Map<String, dynamic>));
+      return BetaClearToolUses20250919KeepUses(
+          BetaToolUsesKeep.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"tool_uses"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"tool_uses"}.contains(json["type"])) {
       return UnknownBetaClearToolUses20250919Keep(json);
     }
-    throw FormatException("No variant matched for BetaClearToolUses20250919Keep");
+    throw FormatException(
+        "No variant matched for BetaClearToolUses20250919Keep");
   }
 }
 
-final class BetaClearToolUses20250919KeepUses extends BetaClearToolUses20250919Keep {
+final class BetaClearToolUses20250919KeepUses
+    extends BetaClearToolUses20250919Keep {
   final BetaToolUsesKeep value;
   const BetaClearToolUses20250919KeepUses(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaClearToolUses20250919Keep] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaClearToolUses20250919Keep extends BetaClearToolUses20250919Keep {
+final class UnknownBetaClearToolUses20250919Keep
+    extends BetaClearToolUses20250919Keep {
   final Map<String, dynamic> raw;
   const UnknownBetaClearToolUses20250919Keep(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Typed representation of the `BetaClearToolUses20250919` API schema.
@@ -151,16 +191,22 @@ class BetaClearToolUses20250919 implements SdkJsonModel {
   /// Minimum number of tokens that must be cleared when triggered. Context will only be modified if at least this many
   /// tokens can be removed.
   final BetaInputTokensClearAtLeast? clearAtLeast;
+
   /// Whether to clear all tool inputs (bool) or specific tool inputs to clear (list)
   final BetaClearToolUses20250919ClearToolInputs? clearToolInputs;
+
   /// Tool names whose uses are preserved from clearing
   final List<String>? excludeTools;
+
   /// Number of tool uses to retain in the conversation
   final BetaToolUsesKeep? keep;
+
   /// Condition that triggers the context management strategy
   final BetaClearToolUses20250919Trigger? trigger;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaClearToolUses20250919Type type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -190,71 +236,109 @@ class BetaClearToolUses20250919 implements SdkJsonModel {
     Object? keep = sdkOmittedValue,
     Object? trigger = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaClearToolUses20250919(
-    clearAtLeast: identical(
-      clearAtLeast,
-      sdkOmittedValue,
-    ) ? this.clearAtLeast : clearAtLeast as BetaInputTokensClearAtLeast?,
-    clearToolInputs: identical(
-      clearToolInputs,
-      sdkOmittedValue,
-    ) ? this.clearToolInputs : clearToolInputs as BetaClearToolUses20250919ClearToolInputs?,
-    excludeTools: identical(excludeTools, sdkOmittedValue) ? this.excludeTools : excludeTools as List<String>?,
-    keep: identical(keep, sdkOmittedValue) ? this.keep : keep as BetaToolUsesKeep?,
-    trigger: identical(trigger, sdkOmittedValue) ? this.trigger : trigger as BetaClearToolUses20250919Trigger?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaClearToolUses20250919Type,
-    clear: clear,
-  );
+  }) =>
+      BetaClearToolUses20250919(
+        clearAtLeast: identical(
+          clearAtLeast,
+          sdkOmittedValue,
+        )
+            ? this.clearAtLeast
+            : clearAtLeast as BetaInputTokensClearAtLeast?,
+        clearToolInputs: identical(
+          clearToolInputs,
+          sdkOmittedValue,
+        )
+            ? this.clearToolInputs
+            : clearToolInputs as BetaClearToolUses20250919ClearToolInputs?,
+        excludeTools: identical(excludeTools, sdkOmittedValue)
+            ? this.excludeTools
+            : excludeTools as List<String>?,
+        keep: identical(keep, sdkOmittedValue)
+            ? this.keep
+            : keep as BetaToolUsesKeep?,
+        trigger: identical(trigger, sdkOmittedValue)
+            ? this.trigger
+            : trigger as BetaClearToolUses20250919Trigger?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaClearToolUses20250919Type,
+        clear: clear,
+      );
 
-  factory BetaClearToolUses20250919.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaClearToolUses20250919(
-    clearAtLeast: json['clear_at_least'] != null ? BetaInputTokensClearAtLeast.fromJson(
-      json['clear_at_least'] as Map<String, dynamic>
-    ) : null,
-    clearToolInputs: json['clear_tool_inputs'] != null
-      ? BetaClearToolUses20250919ClearToolInputs.fromJson(json['clear_tool_inputs'])
-      : null,
-    excludeTools: (json['exclude_tools'] as List?)?.map((e) => e as String).toList(),
-    keep: json['keep'] != null ? BetaToolUsesKeep.fromJson(json['keep'] as Map<String, dynamic>) : null,
-    trigger: json['trigger'] != null ? BetaClearToolUses20250919Trigger.fromJson(json['trigger']) : null,
-    type: sdkRequired<BetaClearToolUses20250919Type>(
-      json['type'] != null ? BetaClearToolUses20250919Type.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaClearToolUses20250919.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaClearToolUses20250919(
+            clearAtLeast: json['clear_at_least'] != null
+                ? BetaInputTokensClearAtLeast.fromJson(
+                    json['clear_at_least'] as Map<String, dynamic>)
+                : null,
+            clearToolInputs: json['clear_tool_inputs'] != null
+                ? BetaClearToolUses20250919ClearToolInputs.fromJson(
+                    json['clear_tool_inputs'])
+                : null,
+            excludeTools: (json['exclude_tools'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            keep: json['keep'] != null
+                ? BetaToolUsesKeep.fromJson(
+                    json['keep'] as Map<String, dynamic>)
+                : null,
+            trigger: json['trigger'] != null
+                ? BetaClearToolUses20250919Trigger.fromJson(json['trigger'])
+                : null,
+            type: sdkRequired<BetaClearToolUses20250919Type>(
+              json['type'] != null
+                  ? BetaClearToolUses20250919Type.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'clear_at_least', 'clear_tool_inputs', 'exclude_tools'}),
-    if (clearAtLeast case final value?) 'clear_at_least': value.toJson(),
-    if (clearToolInputs case final value?) 'clear_tool_inputs': value.toJson(),
-    if (excludeTools case final value?) 'exclude_tools': value,
-    if (keep case final value?) 'keep': value.toJson(),
-    if (trigger case final value?) 'trigger': value.toJson(),
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear,
+            const {'clear_at_least', 'clear_tool_inputs', 'exclude_tools'}),
+        if (clearAtLeast case final value?) 'clear_at_least': value.toJson(),
+        if (clearToolInputs case final value?)
+          'clear_tool_inputs': value.toJson(),
+        if (excludeTools case final value?) 'exclude_tools': value,
+        if (keep case final value?) 'keep': value.toJson(),
+        if (trigger case final value?) 'trigger': value.toJson(),
+        'type': type.toJson(),
+      };
 }
 
 sealed class BetaClearToolUses20250919ClearToolInputs extends SdkUnion {
   const BetaClearToolUses20250919ClearToolInputs();
   factory BetaClearToolUses20250919ClearToolInputs.fromJson(Object? json) {
-    if (json is bool) { return BetaClearToolUses20250919ClearToolInputsBool(json); }
-    if (json is List) {
-      return BetaClearToolUses20250919ClearToolInputsList(json.map((item) => item as String).toList());
+    if (json is bool) {
+      return BetaClearToolUses20250919ClearToolInputsBool(json);
     }
-    throw FormatException("No variant matched for BetaClearToolUses20250919ClearToolInputs");
+    if (json is List) {
+      return BetaClearToolUses20250919ClearToolInputsList(
+          json.map((item) => item as String).toList());
+    }
+    throw FormatException(
+        "No variant matched for BetaClearToolUses20250919ClearToolInputs");
   }
 }
 
-final class BetaClearToolUses20250919ClearToolInputsBool extends BetaClearToolUses20250919ClearToolInputs {
+final class BetaClearToolUses20250919ClearToolInputsBool
+    extends BetaClearToolUses20250919ClearToolInputs {
   final bool value;
   const BetaClearToolUses20250919ClearToolInputsBool(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class BetaClearToolUses20250919ClearToolInputsList extends BetaClearToolUses20250919ClearToolInputs {
+final class BetaClearToolUses20250919ClearToolInputsList
+    extends BetaClearToolUses20250919ClearToolInputs {
   final List<String> value;
   const BetaClearToolUses20250919ClearToolInputsList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaClearToolUses20250919Trigger extends SdkUnion {
@@ -263,47 +347,61 @@ sealed class BetaClearToolUses20250919Trigger extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaInputTokensTrigger.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaClearToolUses20250919TriggerInputTokens(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaClearToolUses20250919TriggerInputTokens(value);
+        }
       } catch (_) {}
       try {
         final value = BetaToolUsesTrigger.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaClearToolUses20250919TriggerUses(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaClearToolUses20250919TriggerUses(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaClearToolUses20250919TriggerInputTokens(BetaInputTokensTrigger.fromJson(json as Map<String, dynamic>));
+      return BetaClearToolUses20250919TriggerInputTokens(
+          BetaInputTokensTrigger.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaClearToolUses20250919TriggerUses(BetaToolUsesTrigger.fromJson(json as Map<String, dynamic>));
+      return BetaClearToolUses20250919TriggerUses(
+          BetaToolUsesTrigger.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "input_tokens",
-        "tool_uses",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "input_tokens",
+          "tool_uses",
+        }.contains(json["type"])) {
       return UnknownBetaClearToolUses20250919Trigger(json);
     }
-    throw FormatException("No variant matched for BetaClearToolUses20250919Trigger");
+    throw FormatException(
+        "No variant matched for BetaClearToolUses20250919Trigger");
   }
 }
 
-final class BetaClearToolUses20250919TriggerInputTokens extends BetaClearToolUses20250919Trigger {
+final class BetaClearToolUses20250919TriggerInputTokens
+    extends BetaClearToolUses20250919Trigger {
   final BetaInputTokensTrigger value;
   const BetaClearToolUses20250919TriggerInputTokens(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaClearToolUses20250919TriggerUses extends BetaClearToolUses20250919Trigger {
+final class BetaClearToolUses20250919TriggerUses
+    extends BetaClearToolUses20250919Trigger {
   final BetaToolUsesTrigger value;
   const BetaClearToolUses20250919TriggerUses(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaClearToolUses20250919Trigger] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaClearToolUses20250919Trigger extends BetaClearToolUses20250919Trigger {
+final class UnknownBetaClearToolUses20250919Trigger
+    extends BetaClearToolUses20250919Trigger {
   final Map<String, dynamic> raw;
   const UnknownBetaClearToolUses20250919Trigger(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -8,32 +8,44 @@ part of 'beta_content_block.dart';
 class BetaContentBlockStopEvent implements SdkJsonModel {
   /// Required `integer` value serialized in the `index` wire field.
   final int index;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaContentBlockStopEventType type;
 
   const BetaContentBlockStopEvent({required this.index, required this.type});
 
-  BetaContentBlockStopEvent Function({int index, BetaContentBlockStopEventType type}) get copyWith => _copyWith;
+  BetaContentBlockStopEvent Function(
+      {int index,
+      BetaContentBlockStopEventType type}) get copyWith => _copyWith;
 
   BetaContentBlockStopEvent _copyWith({
     Object? index = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaContentBlockStopEvent(
-    index: identical(index, sdkOmittedValue) ? this.index : index as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaContentBlockStopEventType,
-  );
+  }) =>
+      BetaContentBlockStopEvent(
+        index: identical(index, sdkOmittedValue) ? this.index : index as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaContentBlockStopEventType,
+      );
 
-  factory BetaContentBlockStopEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaContentBlockStopEvent(
-    index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
-    type: sdkRequired<BetaContentBlockStopEventType>(
-      json['type'] != null ? BetaContentBlockStopEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaContentBlockStopEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaContentBlockStopEvent(
+            index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
+            type: sdkRequired<BetaContentBlockStopEventType>(
+              json['type'] != null
+                  ? BetaContentBlockStopEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'index': index,
-    'type': type.toJson(),
-  };
+        'index': index,
+        'type': type.toJson(),
+      };
 }

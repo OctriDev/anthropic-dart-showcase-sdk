@@ -10,12 +10,15 @@ class ThinkingConfigAdaptive implements SdkJsonModel {
   /// When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity.
   /// Defaults to `summarized`.
   final ThinkingDisplayMode? display;
+
   /// Required `string` value serialized in the `type` wire field.
   final ThinkingConfigAdaptiveType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const ThinkingConfigAdaptive({this.display, required this.type, this.clear = const {}});
+  const ThinkingConfigAdaptive(
+      {this.display, required this.type, this.clear = const {}});
 
   ThinkingConfigAdaptive Function({
     ThinkingDisplayMode? display,
@@ -25,26 +28,38 @@ class ThinkingConfigAdaptive implements SdkJsonModel {
   ThinkingConfigAdaptive _copyWith({
     Object? display = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ThinkingConfigAdaptive(
-    display: identical(display, sdkOmittedValue) ? this.display : display as ThinkingDisplayMode?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ThinkingConfigAdaptiveType,
-    clear: clear,
-  );
+  }) =>
+      ThinkingConfigAdaptive(
+        display: identical(display, sdkOmittedValue)
+            ? this.display
+            : display as ThinkingDisplayMode?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ThinkingConfigAdaptiveType,
+        clear: clear,
+      );
 
-  factory ThinkingConfigAdaptive.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ThinkingConfigAdaptive(
-    display: json['display'] != null ? ThinkingDisplayMode.fromJson(json['display'] as String) : null,
-    type: sdkRequired<ThinkingConfigAdaptiveType>(
-      json['type'] != null ? ThinkingConfigAdaptiveType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ThinkingConfigAdaptive.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ThinkingConfigAdaptive(
+            display: json['display'] != null
+                ? ThinkingDisplayMode.fromJson(json['display'] as String)
+                : null,
+            type: sdkRequired<ThinkingConfigAdaptiveType>(
+              json['type'] != null
+                  ? ThinkingConfigAdaptiveType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'display'}),
-    if (display case final value?) 'display': value.toJson(),
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'display'}),
+        if (display case final value?) 'display': value.toJson(),
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `ThinkingConfigDisabled` API schema.
@@ -54,23 +69,32 @@ class ThinkingConfigDisabled implements SdkJsonModel {
 
   const ThinkingConfigDisabled({required this.type});
 
-  ThinkingConfigDisabled Function({ThinkingConfigDisabledType type}) get copyWith => _copyWith;
+  ThinkingConfigDisabled Function({ThinkingConfigDisabledType type})
+      get copyWith => _copyWith;
 
-  ThinkingConfigDisabled _copyWith({Object? type = sdkOmittedValue}) => ThinkingConfigDisabled(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ThinkingConfigDisabledType,
-  );
+  ThinkingConfigDisabled _copyWith({Object? type = sdkOmittedValue}) =>
+      ThinkingConfigDisabled(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ThinkingConfigDisabledType,
+      );
 
-  factory ThinkingConfigDisabled.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ThinkingConfigDisabled(
-    type: sdkRequired<ThinkingConfigDisabledType>(
-      json['type'] != null ? ThinkingConfigDisabledType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ThinkingConfigDisabled.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ThinkingConfigDisabled(
+            type: sdkRequired<ThinkingConfigDisabledType>(
+              json['type'] != null
+                  ? ThinkingConfigDisabledType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `ThinkingConfigEnabled` API schema.
@@ -80,16 +104,23 @@ class ThinkingConfigEnabled implements SdkJsonModel {
   /// Must be ≥1024 and less than `max_tokens`.
   /// See [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) for details.
   final int budgetTokens;
+
   /// Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally.
   /// When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity.
   /// Defaults to `summarized`.
   final ThinkingDisplayMode? display;
+
   /// Required `string` value serialized in the `type` wire field.
   final ThinkingConfigEnabledType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const ThinkingConfigEnabled({required this.budgetTokens, this.display, required this.type, this.clear = const {}});
+  const ThinkingConfigEnabled(
+      {required this.budgetTokens,
+      this.display,
+      required this.type,
+      this.clear = const {}});
 
   ThinkingConfigEnabled Function({
     int budgetTokens,
@@ -101,29 +132,44 @@ class ThinkingConfigEnabled implements SdkJsonModel {
     Object? budgetTokens = sdkOmittedValue,
     Object? display = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ThinkingConfigEnabled(
-    budgetTokens: identical(budgetTokens, sdkOmittedValue) ? this.budgetTokens : budgetTokens as int,
-    display: identical(display, sdkOmittedValue) ? this.display : display as ThinkingDisplayMode?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ThinkingConfigEnabledType,
-    clear: clear,
-  );
+  }) =>
+      ThinkingConfigEnabled(
+        budgetTokens: identical(budgetTokens, sdkOmittedValue)
+            ? this.budgetTokens
+            : budgetTokens as int,
+        display: identical(display, sdkOmittedValue)
+            ? this.display
+            : display as ThinkingDisplayMode?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ThinkingConfigEnabledType,
+        clear: clear,
+      );
 
-  factory ThinkingConfigEnabled.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ThinkingConfigEnabled(
-    budgetTokens: sdkRequired<int>((json['budget_tokens'] as num?)?.toInt(), 'budget_tokens'),
-    display: json['display'] != null ? ThinkingDisplayMode.fromJson(json['display'] as String) : null,
-    type: sdkRequired<ThinkingConfigEnabledType>(
-      json['type'] != null ? ThinkingConfigEnabledType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ThinkingConfigEnabled.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ThinkingConfigEnabled(
+            budgetTokens: sdkRequired<int>(
+                (json['budget_tokens'] as num?)?.toInt(), 'budget_tokens'),
+            display: json['display'] != null
+                ? ThinkingDisplayMode.fromJson(json['display'] as String)
+                : null,
+            type: sdkRequired<ThinkingConfigEnabledType>(
+              json['type'] != null
+                  ? ThinkingConfigEnabledType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'display'}),
-    'budget_tokens': budgetTokens,
-    if (display case final value?) 'display': value.toJson(),
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'display'}),
+        'budget_tokens': budgetTokens,
+        if (display case final value?) 'display': value.toJson(),
+        'type': type.toJson(),
+      };
 }
 
 sealed class ThinkingConfigParam extends SdkUnion {
@@ -132,33 +178,42 @@ sealed class ThinkingConfigParam extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ThinkingConfigEnabled.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ThinkingConfigParamEnabled(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ThinkingConfigParamEnabled(value);
+        }
       } catch (_) {}
       try {
         final value = ThinkingConfigDisabled.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ThinkingConfigParamDisabled(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ThinkingConfigParamDisabled(value);
+        }
       } catch (_) {}
       try {
         final value = ThinkingConfigAdaptive.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ThinkingConfigParamAdaptive(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ThinkingConfigParamAdaptive(value);
+        }
       } catch (_) {}
     }
     try {
-      return ThinkingConfigParamEnabled(ThinkingConfigEnabled.fromJson(json as Map<String, dynamic>));
+      return ThinkingConfigParamEnabled(
+          ThinkingConfigEnabled.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ThinkingConfigParamDisabled(ThinkingConfigDisabled.fromJson(json as Map<String, dynamic>));
+      return ThinkingConfigParamDisabled(
+          ThinkingConfigDisabled.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ThinkingConfigParamAdaptive(ThinkingConfigAdaptive.fromJson(json as Map<String, dynamic>));
+      return ThinkingConfigParamAdaptive(
+          ThinkingConfigAdaptive.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "adaptive",
-        "disabled",
-        "enabled",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "adaptive",
+          "disabled",
+          "enabled",
+        }.contains(json["type"])) {
       return UnknownThinkingConfigParam(json);
     }
     throw FormatException("No variant matched for ThinkingConfigParam");
@@ -168,47 +223,55 @@ sealed class ThinkingConfigParam extends SdkUnion {
 final class ThinkingConfigParamEnabled extends ThinkingConfigParam {
   final ThinkingConfigEnabled value;
   const ThinkingConfigParamEnabled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ThinkingConfigParamDisabled extends ThinkingConfigParam {
   final ThinkingConfigDisabled value;
   const ThinkingConfigParamDisabled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ThinkingConfigParamAdaptive extends ThinkingConfigParam {
   final ThinkingConfigAdaptive value;
   const ThinkingConfigParamAdaptive(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ThinkingConfigParam] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownThinkingConfigParam extends ThinkingConfigParam {
   final Map<String, dynamic> raw;
   const UnknownThinkingConfigParam(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Typed representation of the `ThinkingDisplayMode` API schema.
 final class ThinkingDisplayMode {
-
   final String value;
 
   const ThinkingDisplayMode._(this.value);
 
-  factory ThinkingDisplayMode.fromJson(String value) => ThinkingDisplayMode._(value);
+  factory ThinkingDisplayMode.fromJson(String value) =>
+      ThinkingDisplayMode._(value);
 
   static const summarized = ThinkingDisplayMode._('summarized');
   static const omitted = ThinkingDisplayMode._('omitted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ThinkingDisplayMode && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ThinkingDisplayMode && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

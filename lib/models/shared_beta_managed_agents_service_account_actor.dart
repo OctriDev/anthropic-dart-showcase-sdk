@@ -9,10 +9,12 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsServiceAccountActor implements SdkJsonModel {
   /// Required `string` value serialized in the `type` wire field.
   final BetaManagedAgentsServiceAccountActorType type;
+
   /// ID of the service account that performed the write (a `svac_...` value).
   final String serviceAccountId;
 
-  const BetaManagedAgentsServiceAccountActor({required this.type, required this.serviceAccountId});
+  const BetaManagedAgentsServiceAccountActor(
+      {required this.type, required this.serviceAccountId});
 
   BetaManagedAgentsServiceAccountActor Function({
     BetaManagedAgentsServiceAccountActorType type,
@@ -22,23 +24,35 @@ class BetaManagedAgentsServiceAccountActor implements SdkJsonModel {
   BetaManagedAgentsServiceAccountActor _copyWith({
     Object? type = sdkOmittedValue,
     Object? serviceAccountId = sdkOmittedValue,
-  }) => BetaManagedAgentsServiceAccountActor(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsServiceAccountActorType,
-    serviceAccountId: identical(serviceAccountId, sdkOmittedValue) ? this.serviceAccountId : serviceAccountId as String,
-  );
+  }) =>
+      BetaManagedAgentsServiceAccountActor(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsServiceAccountActorType,
+        serviceAccountId: identical(serviceAccountId, sdkOmittedValue)
+            ? this.serviceAccountId
+            : serviceAccountId as String,
+      );
 
-  factory BetaManagedAgentsServiceAccountActor.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsServiceAccountActor(
-    type: sdkRequired<BetaManagedAgentsServiceAccountActorType>(
-      json['type'] != null ? BetaManagedAgentsServiceAccountActorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    serviceAccountId: sdkRequired<String>(json['service_account_id'] as String?, 'service_account_id'),
-  ), json);
+  factory BetaManagedAgentsServiceAccountActor.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsServiceAccountActor(
+            type: sdkRequired<BetaManagedAgentsServiceAccountActorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsServiceAccountActorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            serviceAccountId: sdkRequired<String>(
+                json['service_account_id'] as String?, 'service_account_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'service_account_id': serviceAccountId,
-  };
+        'type': type.toJson(),
+        'service_account_id': serviceAccountId,
+      };
 }

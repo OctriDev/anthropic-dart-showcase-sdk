@@ -12,24 +12,33 @@ class BetaSelfHostedWorkUpdateRequest implements SdkJsonModel {
 
   const BetaSelfHostedWorkUpdateRequest({required this.metadata});
 
-  BetaSelfHostedWorkUpdateRequest Function({Map<String, String?> metadata}) get copyWith => _copyWith;
+  BetaSelfHostedWorkUpdateRequest Function({Map<String, String?> metadata})
+      get copyWith => _copyWith;
 
-  BetaSelfHostedWorkUpdateRequest _copyWith({Object? metadata = sdkOmittedValue}) => BetaSelfHostedWorkUpdateRequest(
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String?>,
-  );
+  BetaSelfHostedWorkUpdateRequest _copyWith(
+          {Object? metadata = sdkOmittedValue}) =>
+      BetaSelfHostedWorkUpdateRequest(
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String?>,
+      );
 
   factory BetaSelfHostedWorkUpdateRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaSelfHostedWorkUpdateRequest(
-    metadata: sdkRequired<Map<String, String?>>(
-      json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-        (key, value) => MapEntry(key, value == null ? null : value as String)
-      ),
-      'metadata',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaSelfHostedWorkUpdateRequest(
+            metadata: sdkRequired<Map<String, String?>>(
+              json['metadata'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['metadata'] as Map).map((key,
+                          value) =>
+                      MapEntry(key, value == null ? null : value as String)),
+              'metadata',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'metadata': metadata,
-  };
+        'metadata': metadata,
+      };
 }

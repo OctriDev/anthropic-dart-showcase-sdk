@@ -8,6 +8,7 @@ part of 'batches.dart';
 class BetaDeleteMessageBatchResponse implements SdkJsonModel {
   /// ID of the Message Batch.
   final String id;
+
   /// Deleted object type.
   /// For Message Batches, this is always `"message_batch_deleted"`.
   final BetaDeleteMessageBatchResponseType type;
@@ -22,25 +23,33 @@ class BetaDeleteMessageBatchResponse implements SdkJsonModel {
   BetaDeleteMessageBatchResponse _copyWith({
     Object? id = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaDeleteMessageBatchResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaDeleteMessageBatchResponseType,
-  );
+  }) =>
+      BetaDeleteMessageBatchResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaDeleteMessageBatchResponseType,
+      );
 
   factory BetaDeleteMessageBatchResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaDeleteMessageBatchResponse(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<BetaDeleteMessageBatchResponseType>(
-      json['type'] != null ? BetaDeleteMessageBatchResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaDeleteMessageBatchResponse(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            type: sdkRequired<BetaDeleteMessageBatchResponseType>(
+              json['type'] != null
+                  ? BetaDeleteMessageBatchResponseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'type': type.toJson(),
-  };
+        'id': id,
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `CreateMessageBatchParams` API schema.
@@ -50,73 +59,97 @@ class CreateMessageBatchParams implements SdkJsonModel {
 
   const CreateMessageBatchParams({required this.requests});
 
-  CreateMessageBatchParams Function({List<MessageBatchIndividualRequestParams> requests}) get copyWith => _copyWith;
+  CreateMessageBatchParams Function(
+          {List<MessageBatchIndividualRequestParams> requests})
+      get copyWith => _copyWith;
 
-  CreateMessageBatchParams _copyWith({Object? requests = sdkOmittedValue}) => CreateMessageBatchParams(
-    requests: identical(
-      requests,
-      sdkOmittedValue,
-    ) ? this.requests : requests as List<MessageBatchIndividualRequestParams>,
-  );
+  CreateMessageBatchParams _copyWith({Object? requests = sdkOmittedValue}) =>
+      CreateMessageBatchParams(
+        requests: identical(
+          requests,
+          sdkOmittedValue,
+        )
+            ? this.requests
+            : requests as List<MessageBatchIndividualRequestParams>,
+      );
 
-  factory CreateMessageBatchParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateMessageBatchParams(
-    requests: sdkRequired<List<MessageBatchIndividualRequestParams>>(
-      (json['requests'] as List?)?.map(
-        (e) => MessageBatchIndividualRequestParams.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'requests',
-    ),
-  ), json);
+  factory CreateMessageBatchParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateMessageBatchParams(
+            requests: sdkRequired<List<MessageBatchIndividualRequestParams>>(
+              (json['requests'] as List?)
+                  ?.map((e) => MessageBatchIndividualRequestParams.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'requests',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'requests': requests.map((item) => item.toJson()).toList(),
-  };
+        'requests': requests.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Typed representation of the `DeleteMessageBatchResponse` API schema.
 class DeleteMessageBatchResponse implements SdkJsonModel {
   /// ID of the Message Batch.
   final String id;
+
   /// Deleted object type.
   /// For Message Batches, this is always `"message_batch_deleted"`.
   final DeleteMessageBatchResponseType type;
 
   const DeleteMessageBatchResponse({required this.id, required this.type});
 
-  DeleteMessageBatchResponse Function({String id, DeleteMessageBatchResponseType type}) get copyWith => _copyWith;
+  DeleteMessageBatchResponse Function(
+      {String id,
+      DeleteMessageBatchResponseType type}) get copyWith => _copyWith;
 
   DeleteMessageBatchResponse _copyWith({
     Object? id = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => DeleteMessageBatchResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as DeleteMessageBatchResponseType,
-  );
+  }) =>
+      DeleteMessageBatchResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DeleteMessageBatchResponseType,
+      );
 
-  factory DeleteMessageBatchResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeleteMessageBatchResponse(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<DeleteMessageBatchResponseType>(
-      json['type'] != null ? DeleteMessageBatchResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory DeleteMessageBatchResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeleteMessageBatchResponse(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            type: sdkRequired<DeleteMessageBatchResponseType>(
+              json['type'] != null
+                  ? DeleteMessageBatchResponseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'type': type.toJson(),
-  };
+        'id': id,
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `ListResponse_MessageBatch_` API schema.
 class ListResponseMessageBatch implements SdkJsonModel {
   /// Required array value serialized in the `data` wire field.
   final List<MessageBatch> data;
+
   /// First ID in the `data` list. Can be used as the `before_id` for the previous page.
   final String? firstId;
+
   /// Indicates if there are more results in the requested page direction.
   final bool hasMore;
+
   /// Last ID in the `data` list. Can be used as the `after_id` for the next page.
   final String? lastId;
 
@@ -139,30 +172,44 @@ class ListResponseMessageBatch implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
-  }) => ListResponseMessageBatch(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<MessageBatch>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-  );
+  }) =>
+      ListResponseMessageBatch(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<MessageBatch>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+      );
 
-  factory ListResponseMessageBatch.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListResponseMessageBatch(
-    data: sdkRequired<List<MessageBatch>>(
-      (json['data'] as List?)?.map((e) => MessageBatch.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: json['first_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-    lastId: json['last_id'] as String?,
-  ), json);
+  factory ListResponseMessageBatch.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListResponseMessageBatch(
+            data: sdkRequired<List<MessageBatch>>(
+              (json['data'] as List?)
+                  ?.map((e) => MessageBatch.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId: json['first_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+            lastId: json['last_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'has_more': hasMore,
-    'last_id': lastId,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'has_more': hasMore,
+        'last_id': lastId,
+      };
 }
 
 /// Typed representation of the `MessageBatchIndividualRequestParams` API schema.
@@ -171,35 +218,50 @@ class MessageBatchIndividualRequestParams implements SdkJsonModel {
   /// results may be given out of request order.
   /// Must be unique for each request within the Message Batch.
   final String customId;
+
   /// Messages API creation parameters for the individual request.
   /// See the [Messages API reference](https://platform.claude.com/docs/en/api/messages) for full documentation on
   /// available parameters.
   final CreateMessageParams params;
 
-  const MessageBatchIndividualRequestParams({required this.customId, required this.params});
+  const MessageBatchIndividualRequestParams(
+      {required this.customId, required this.params});
 
-  MessageBatchIndividualRequestParams Function({String customId, CreateMessageParams params}) get copyWith => _copyWith;
+  MessageBatchIndividualRequestParams Function(
+      {String customId, CreateMessageParams params}) get copyWith => _copyWith;
 
   MessageBatchIndividualRequestParams _copyWith({
     Object? customId = sdkOmittedValue,
     Object? params = sdkOmittedValue,
-  }) => MessageBatchIndividualRequestParams(
-    customId: identical(customId, sdkOmittedValue) ? this.customId : customId as String,
-    params: identical(params, sdkOmittedValue) ? this.params : params as CreateMessageParams,
-  );
+  }) =>
+      MessageBatchIndividualRequestParams(
+        customId: identical(customId, sdkOmittedValue)
+            ? this.customId
+            : customId as String,
+        params: identical(params, sdkOmittedValue)
+            ? this.params
+            : params as CreateMessageParams,
+      );
 
-  factory MessageBatchIndividualRequestParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageBatchIndividualRequestParams(
-    customId: sdkRequired<String>(json['custom_id'] as String?, 'custom_id'),
-    params: sdkRequired<CreateMessageParams>(
-      json['params'] != null ? CreateMessageParams.fromJson(json['params'] as Map<String, dynamic>) : null,
-      'params',
-    ),
-  ), json);
+  factory MessageBatchIndividualRequestParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageBatchIndividualRequestParams(
+            customId:
+                sdkRequired<String>(json['custom_id'] as String?, 'custom_id'),
+            params: sdkRequired<CreateMessageParams>(
+              json['params'] != null
+                  ? CreateMessageParams.fromJson(
+                      json['params'] as Map<String, dynamic>)
+                  : null,
+              'params',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'custom_id': customId,
-    'params': params.toJson(),
-  };
+        'custom_id': customId,
+        'params': params.toJson(),
+      };
 }

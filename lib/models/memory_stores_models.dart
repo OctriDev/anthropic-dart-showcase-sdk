@@ -8,11 +8,13 @@ part of 'memory_stores.dart';
 class BetaManagedAgentsDeletedMemoryStore implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsDeletedMemoryStoreType type;
+
   /// ID of the deleted memory store (a `memstore_...` identifier). The store and all its memories and versions are no
   /// longer retrievable.
   final String id;
 
-  const BetaManagedAgentsDeletedMemoryStore({required this.type, required this.id});
+  const BetaManagedAgentsDeletedMemoryStore(
+      {required this.type, required this.id});
 
   BetaManagedAgentsDeletedMemoryStore Function({
     BetaManagedAgentsDeletedMemoryStoreType type,
@@ -22,25 +24,34 @@ class BetaManagedAgentsDeletedMemoryStore implements SdkJsonModel {
   BetaManagedAgentsDeletedMemoryStore _copyWith({
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => BetaManagedAgentsDeletedMemoryStore(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsDeletedMemoryStoreType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  }) =>
+      BetaManagedAgentsDeletedMemoryStore(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsDeletedMemoryStoreType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory BetaManagedAgentsDeletedMemoryStore.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsDeletedMemoryStore(
-    type: sdkRequired<BetaManagedAgentsDeletedMemoryStoreType>(
-      json['type'] != null ? BetaManagedAgentsDeletedMemoryStoreType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory BetaManagedAgentsDeletedMemoryStore.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsDeletedMemoryStore(
+            type: sdkRequired<BetaManagedAgentsDeletedMemoryStoreType>(
+              json['type'] != null
+                  ? BetaManagedAgentsDeletedMemoryStoreType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-  };
+        'type': type.toJson(),
+        'id': id,
+      };
 }
 
 sealed class BetaManagedAgentsDeleteMemoryStoreResponse extends SdkUnion {
@@ -48,30 +59,36 @@ sealed class BetaManagedAgentsDeleteMemoryStoreResponse extends SdkUnion {
   factory BetaManagedAgentsDeleteMemoryStoreResponse.fromJson(Object? json) {
     try {
       return BetaManagedAgentsDeleteMemoryStoreResponseDeleted(
-        BetaManagedAgentsDeletedMemoryStore.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsDeletedMemoryStore.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"memory_store_deleted"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"memory_store_deleted"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsDeleteMemoryStoreResponse(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsDeleteMemoryStoreResponse");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsDeleteMemoryStoreResponse");
   }
 }
 
-final class BetaManagedAgentsDeleteMemoryStoreResponseDeleted extends BetaManagedAgentsDeleteMemoryStoreResponse {
+final class BetaManagedAgentsDeleteMemoryStoreResponseDeleted
+    extends BetaManagedAgentsDeleteMemoryStoreResponse {
   final BetaManagedAgentsDeletedMemoryStore value;
   const BetaManagedAgentsDeleteMemoryStoreResponseDeleted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsDeleteMemoryStoreResponse] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsDeleteMemoryStoreResponse extends BetaManagedAgentsDeleteMemoryStoreResponse {
+final class UnknownBetaManagedAgentsDeleteMemoryStoreResponse
+    extends BetaManagedAgentsDeleteMemoryStoreResponse {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsDeleteMemoryStoreResponse(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 sealed class BetaManagedAgentsGetMemoryStoreResponse extends SdkUnion {
@@ -79,59 +96,80 @@ sealed class BetaManagedAgentsGetMemoryStoreResponse extends SdkUnion {
   factory BetaManagedAgentsGetMemoryStoreResponse.fromJson(Object? json) {
     try {
       return BetaManagedAgentsGetMemoryStoreResponseBetaManagedAgentsMemoryStore(
-        BetaManagedAgentsMemoryStore.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsMemoryStore.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"memory_store"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"memory_store"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsGetMemoryStoreResponse(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsGetMemoryStoreResponse");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsGetMemoryStoreResponse");
   }
 }
 
 final class BetaManagedAgentsGetMemoryStoreResponseBetaManagedAgentsMemoryStore
-  extends BetaManagedAgentsGetMemoryStoreResponse {
+    extends BetaManagedAgentsGetMemoryStoreResponse {
   final BetaManagedAgentsMemoryStore value;
-  const BetaManagedAgentsGetMemoryStoreResponseBetaManagedAgentsMemoryStore(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsGetMemoryStoreResponseBetaManagedAgentsMemoryStore(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsGetMemoryStoreResponse] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsGetMemoryStoreResponse extends BetaManagedAgentsGetMemoryStoreResponse {
+final class UnknownBetaManagedAgentsGetMemoryStoreResponse
+    extends BetaManagedAgentsGetMemoryStoreResponse {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsGetMemoryStoreResponse(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
-sealed class BetaManagedAgentsUpdateMemoryStoreRequestBodyName extends SdkUnion {
+sealed class BetaManagedAgentsUpdateMemoryStoreRequestBodyName
+    extends SdkUnion {
   const BetaManagedAgentsUpdateMemoryStoreRequestBodyName();
-  factory BetaManagedAgentsUpdateMemoryStoreRequestBodyName.fromJson(Object? json) {
-    if (json is String) { return BetaManagedAgentsUpdateMemoryStoreRequestBodyNameString(json); }
-    throw FormatException("No variant matched for BetaManagedAgentsUpdateMemoryStoreRequestBodyName");
+  factory BetaManagedAgentsUpdateMemoryStoreRequestBodyName.fromJson(
+      Object? json) {
+    if (json is String) {
+      return BetaManagedAgentsUpdateMemoryStoreRequestBodyNameString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsUpdateMemoryStoreRequestBodyName");
   }
 }
 
 final class BetaManagedAgentsUpdateMemoryStoreRequestBodyNameString
-  extends BetaManagedAgentsUpdateMemoryStoreRequestBodyName {
+    extends BetaManagedAgentsUpdateMemoryStoreRequestBodyName {
   final String value;
   const BetaManagedAgentsUpdateMemoryStoreRequestBodyNameString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-sealed class BetaManagedAgentsUpdateMemoryStoreRequestBodyDescription extends SdkUnion {
+sealed class BetaManagedAgentsUpdateMemoryStoreRequestBodyDescription
+    extends SdkUnion {
   const BetaManagedAgentsUpdateMemoryStoreRequestBodyDescription();
-  factory BetaManagedAgentsUpdateMemoryStoreRequestBodyDescription.fromJson(Object? json) {
-    if (json is String) { return BetaManagedAgentsUpdateMemoryStoreRequestBodyDescriptionString(json); }
-    throw FormatException("No variant matched for BetaManagedAgentsUpdateMemoryStoreRequestBodyDescription");
+  factory BetaManagedAgentsUpdateMemoryStoreRequestBodyDescription.fromJson(
+      Object? json) {
+    if (json is String) {
+      return BetaManagedAgentsUpdateMemoryStoreRequestBodyDescriptionString(
+          json);
+    }
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsUpdateMemoryStoreRequestBodyDescription");
   }
 }
 
 final class BetaManagedAgentsUpdateMemoryStoreRequestBodyDescriptionString
-  extends BetaManagedAgentsUpdateMemoryStoreRequestBodyDescription {
+    extends BetaManagedAgentsUpdateMemoryStoreRequestBodyDescription {
   final String value;
-  const BetaManagedAgentsUpdateMemoryStoreRequestBodyDescriptionString(this.value);
-  @override Object? toJson() => value;
+  const BetaManagedAgentsUpdateMemoryStoreRequestBodyDescriptionString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `BetaManagedAgentsUpdateMemoryStoreRequestBody` API schema.
@@ -139,11 +177,14 @@ class BetaManagedAgentsUpdateMemoryStoreRequestBody implements SdkJsonModel {
   /// New human-readable name for the store. 1–255 characters; no control characters. Renaming changes the slug used for
   /// the store's `mount_path` in sessions created after the update.
   final String? name;
+
   /// New description for the store, up to 1024 characters. Pass an empty string to clear it.
   final String? description;
+
   /// Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omit the field to preserve. The
   /// stored bag is limited to 16 keys (up to 64 chars each) with values up to 512 chars.
   final Map<String, String?>? metadata;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -164,29 +205,39 @@ class BetaManagedAgentsUpdateMemoryStoreRequestBody implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => BetaManagedAgentsUpdateMemoryStoreRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String?>?,
-    clear: clear,
-  );
+  }) =>
+      BetaManagedAgentsUpdateMemoryStoreRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String?>?,
+        clear: clear,
+      );
 
-  factory BetaManagedAgentsUpdateMemoryStoreRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsUpdateMemoryStoreRequestBody(
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    metadata: json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-      (key, value) => MapEntry(key, value == null ? null : value as String)
-    ),
-  ), json);
+  factory BetaManagedAgentsUpdateMemoryStoreRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsUpdateMemoryStoreRequestBody(
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            metadata: json['metadata'] == null
+                ? null
+                : Map<String, dynamic>.from(json['metadata'] as Map).map(
+                    (key, value) =>
+                        MapEntry(key, value == null ? null : value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'name', 'description', 'metadata'}),
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (metadata case final value?) 'metadata': value,
-  };
+        ...sdkClearedFields(clear, const {'name', 'description', 'metadata'}),
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (metadata case final value?) 'metadata': value,
+      };
 }
 
 sealed class BetaManagedAgentsUpdateMemoryStoreResponse extends SdkUnion {
@@ -194,27 +245,34 @@ sealed class BetaManagedAgentsUpdateMemoryStoreResponse extends SdkUnion {
   factory BetaManagedAgentsUpdateMemoryStoreResponse.fromJson(Object? json) {
     try {
       return BetaManagedAgentsUpdateMemoryStoreResponseBetaManagedAgentsMemoryStore(
-        BetaManagedAgentsMemoryStore.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsMemoryStore.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"memory_store"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"memory_store"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsUpdateMemoryStoreResponse(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsUpdateMemoryStoreResponse");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsUpdateMemoryStoreResponse");
   }
 }
 
 final class BetaManagedAgentsUpdateMemoryStoreResponseBetaManagedAgentsMemoryStore
-  extends BetaManagedAgentsUpdateMemoryStoreResponse {
+    extends BetaManagedAgentsUpdateMemoryStoreResponse {
   final BetaManagedAgentsMemoryStore value;
-  const BetaManagedAgentsUpdateMemoryStoreResponseBetaManagedAgentsMemoryStore(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsUpdateMemoryStoreResponseBetaManagedAgentsMemoryStore(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsUpdateMemoryStoreResponse] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsUpdateMemoryStoreResponse extends BetaManagedAgentsUpdateMemoryStoreResponse {
+final class UnknownBetaManagedAgentsUpdateMemoryStoreResponse
+    extends BetaManagedAgentsUpdateMemoryStoreResponse {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsUpdateMemoryStoreResponse(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

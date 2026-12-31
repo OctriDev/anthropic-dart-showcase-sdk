@@ -10,46 +10,60 @@ sealed class BetaManagedAgentsRubricParams extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaManagedAgentsFileRubricParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRubricParamsFile(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsRubricParamsFile(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsTextRubricParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRubricParamsText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsRubricParamsText(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaManagedAgentsRubricParamsFile(
-        BetaManagedAgentsFileRubricParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsFileRubricParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsRubricParamsText(
-        BetaManagedAgentsTextRubricParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsTextRubricParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"file", "text"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"file", "text"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsRubricParams(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsRubricParams");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsRubricParams");
   }
 }
 
-final class BetaManagedAgentsRubricParamsFile extends BetaManagedAgentsRubricParams {
+final class BetaManagedAgentsRubricParamsFile
+    extends BetaManagedAgentsRubricParams {
   final BetaManagedAgentsFileRubricParams value;
   const BetaManagedAgentsRubricParamsFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsRubricParamsText extends BetaManagedAgentsRubricParams {
+final class BetaManagedAgentsRubricParamsText
+    extends BetaManagedAgentsRubricParams {
   final BetaManagedAgentsTextRubricParams value;
   const BetaManagedAgentsRubricParamsText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsRubricParams] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsRubricParams extends BetaManagedAgentsRubricParams {
+final class UnknownBetaManagedAgentsRubricParams
+    extends BetaManagedAgentsRubricParams {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsRubricParams(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

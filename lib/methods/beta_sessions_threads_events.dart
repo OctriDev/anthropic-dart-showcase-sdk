@@ -18,19 +18,20 @@ import '../types.dart';
 ///   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
 ///   on more than one Workspace. A credential that belongs to a specific
 ///   Workspace may omit it; if sent, it must match that Workspace.
-Future<BetaManagedAgentsListSessionThreadEvents>
-    listBetaSessionsThreadsEvents(ClientConfig config,
-        {required String sessionId,
-        required String threadId,
-        int? limit,
-        String? page,
-        List<String>? anthropicBeta,
-        String? anthropicWorkspaceId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaManagedAgentsListSessionThreadEvents>('GET',
+Future<BetaManagedAgentsListSessionThreadEvents> listBetaSessionsThreadsEvents(
+    ClientConfig config,
+    {required String sessionId,
+    required String threadId,
+    int? limit,
+    String? page,
+    List<String>? anthropicBeta,
+    String? anthropicWorkspaceId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<BetaManagedAgentsListSessionThreadEvents>(
+          'GET',
           '/v1/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/threads/${SdkUtils.pathSegment('thread_id', threadId)}'
-'/events?beta=true',
+              '/threads/${SdkUtils.pathSegment('thread_id', threadId)}'
+              '/events?beta=true',
           config: config,
           query: {'limit': limit, 'page': page},
           extraHeaders: SdkUtils.serializeHeaders({
@@ -38,29 +39,44 @@ Future<BetaManagedAgentsListSessionThreadEvents>
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'listBetaSessionsThreadsEvents',
-          fromJsonRaw: (value) => BetaManagedAgentsListSessionThreadEvents.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaManagedAgentsListSessionThreadEvents.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists events for a specific execution thread, ordered by `processed_at`. Use `page` to continue from a previous
 /// response's cursor and `limit` to control the number of events requested per page.
@@ -75,46 +91,42 @@ Future<BetaManagedAgentsListSessionThreadEvents>
 ///   on more than one Workspace. A credential that belongs to a specific
 ///   Workspace may omit it; if sent, it must match that Workspace.
 Stream<BetaManagedAgentsSessionEvent> listBetaSessionsThreadsEventsPaginated(
-  ClientConfig config,
-  {
-    required String sessionId,
-    required String threadId,
-    int? limit,
-    String? page,
-    List<String>? anthropicBeta,
-    String? anthropicWorkspaceId,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listBetaSessionsThreadsEventsPages(
-      config,
-      sessionId: sessionId,
-      threadId: threadId,
-      limit: limit,
-      page: page,
-      anthropicBeta: anthropicBeta,
-      anthropicWorkspaceId: anthropicWorkspaceId,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String sessionId,
+  required String threadId,
+  int? limit,
+  String? page,
+  List<String>? anthropicBeta,
+  String? anthropicWorkspaceId,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listBetaSessionsThreadsEventsPages(
+    config,
+    sessionId: sessionId,
+    threadId: threadId,
+    limit: limit,
+    page: page,
+    anthropicBeta: anthropicBeta,
+    anthropicWorkspaceId: anthropicWorkspaceId,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listBetaSessionsThreadsEventsPaginated], each with the answer it came in.
-Stream<SdkPage<BetaManagedAgentsListSessionThreadEvents, BetaManagedAgentsSessionEvent>> listBetaSessionsThreadsEventsPages(
-  ClientConfig config,
-  {
-    required String sessionId,
-    required String threadId,
-    int? limit,
-    String? page,
-    List<String>? anthropicBeta,
-    String? anthropicWorkspaceId,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<
+    SdkPage<BetaManagedAgentsListSessionThreadEvents,
+        BetaManagedAgentsSessionEvent>> listBetaSessionsThreadsEventsPages(
+  ClientConfig config, {
+  required String sessionId,
+  required String threadId,
+  int? limit,
+  String? page,
+  List<String>? anthropicBeta,
+  String? anthropicWorkspaceId,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await listBetaSessionsThreadsEvents(

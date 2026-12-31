@@ -6,15 +6,20 @@ part of 'shared_beta_managed_agents.dart';
 // shared_beta_managed_agents domain models
 /// A session thread hit a transient error and is retrying automatically. Emitted on the thread's own stream and
 /// cross-posted to the primary stream for child threads.
-class BetaManagedAgentsSessionThreadStatusRescheduledEvent implements SdkJsonModel {
+class BetaManagedAgentsSessionThreadStatusRescheduledEvent
+    implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionThreadStatusRescheduledEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// Public sthr_ ID of the thread that is retrying.
   final String sessionThreadId;
+
   /// Timestamp of the status transition.
   final String processedAt;
+
   /// Name of the agent the thread runs.
   final String agentName;
 
@@ -40,37 +45,54 @@ class BetaManagedAgentsSessionThreadStatusRescheduledEvent implements SdkJsonMod
     Object? sessionThreadId = sdkOmittedValue,
     Object? processedAt = sdkOmittedValue,
     Object? agentName = sdkOmittedValue,
-  }) => BetaManagedAgentsSessionThreadStatusRescheduledEvent(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as BetaManagedAgentsSessionThreadStatusRescheduledEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    sessionThreadId: identical(sessionThreadId, sdkOmittedValue) ? this.sessionThreadId : sessionThreadId as String,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String,
-    agentName: identical(agentName, sdkOmittedValue) ? this.agentName : agentName as String,
-  );
+  }) =>
+      BetaManagedAgentsSessionThreadStatusRescheduledEvent(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type as BetaManagedAgentsSessionThreadStatusRescheduledEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        sessionThreadId: identical(sessionThreadId, sdkOmittedValue)
+            ? this.sessionThreadId
+            : sessionThreadId as String,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String,
+        agentName: identical(agentName, sdkOmittedValue)
+            ? this.agentName
+            : agentName as String,
+      );
 
-  factory BetaManagedAgentsSessionThreadStatusRescheduledEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSessionThreadStatusRescheduledEvent(
-    type: sdkRequired<BetaManagedAgentsSessionThreadStatusRescheduledEventType>(
-      json['type'] != null
-        ? BetaManagedAgentsSessionThreadStatusRescheduledEventType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    sessionThreadId: sdkRequired<String>(json['session_thread_id'] as String?, 'session_thread_id'),
-    processedAt: sdkRequired<String>(json['processed_at'] as String?, 'processed_at'),
-    agentName: sdkRequired<String>(json['agent_name'] as String?, 'agent_name'),
-  ), json);
+  factory BetaManagedAgentsSessionThreadStatusRescheduledEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSessionThreadStatusRescheduledEvent(
+            type: sdkRequired<
+                BetaManagedAgentsSessionThreadStatusRescheduledEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSessionThreadStatusRescheduledEventType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            sessionThreadId: sdkRequired<String>(
+                json['session_thread_id'] as String?, 'session_thread_id'),
+            processedAt: sdkRequired<String>(
+                json['processed_at'] as String?, 'processed_at'),
+            agentName: sdkRequired<String>(
+                json['agent_name'] as String?, 'agent_name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'session_thread_id': sessionThreadId,
-    'processed_at': processedAt,
-    'agent_name': agentName,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'session_thread_id': sessionThreadId,
+        'processed_at': processedAt,
+        'agent_name': agentName,
+      };
 }

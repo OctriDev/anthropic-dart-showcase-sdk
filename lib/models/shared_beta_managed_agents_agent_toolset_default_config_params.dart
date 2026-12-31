@@ -8,12 +8,15 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsAgentToolsetDefaultConfigParams implements SdkJsonModel {
   /// Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
   final bool? enabled;
+
   /// Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
   final BetaManagedAgentsPermissionPolicy? permissionPolicy;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaManagedAgentsAgentToolsetDefaultConfigParams({this.enabled, this.permissionPolicy, this.clear = const {}});
+  const BetaManagedAgentsAgentToolsetDefaultConfigParams(
+      {this.enabled, this.permissionPolicy, this.clear = const {}});
 
   BetaManagedAgentsAgentToolsetDefaultConfigParams Function({
     bool? enabled,
@@ -23,27 +26,37 @@ class BetaManagedAgentsAgentToolsetDefaultConfigParams implements SdkJsonModel {
   BetaManagedAgentsAgentToolsetDefaultConfigParams _copyWith({
     Object? enabled = sdkOmittedValue,
     Object? permissionPolicy = sdkOmittedValue,
-  }) => BetaManagedAgentsAgentToolsetDefaultConfigParams(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-    permissionPolicy: identical(
-      permissionPolicy,
-      sdkOmittedValue,
-    ) ? this.permissionPolicy : permissionPolicy as BetaManagedAgentsPermissionPolicy?,
-    clear: clear,
-  );
+  }) =>
+      BetaManagedAgentsAgentToolsetDefaultConfigParams(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+        permissionPolicy: identical(
+          permissionPolicy,
+          sdkOmittedValue,
+        )
+            ? this.permissionPolicy
+            : permissionPolicy as BetaManagedAgentsPermissionPolicy?,
+        clear: clear,
+      );
 
-  factory BetaManagedAgentsAgentToolsetDefaultConfigParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsAgentToolsetDefaultConfigParams(
-    enabled: json['enabled'] as bool?,
-    permissionPolicy: json['permission_policy'] != null
-      ? BetaManagedAgentsPermissionPolicy.fromJson(json['permission_policy'])
-      : null,
-  ), json);
+  factory BetaManagedAgentsAgentToolsetDefaultConfigParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsAgentToolsetDefaultConfigParams(
+            enabled: json['enabled'] as bool?,
+            permissionPolicy: json['permission_policy'] != null
+                ? BetaManagedAgentsPermissionPolicy.fromJson(
+                    json['permission_policy'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'enabled', 'permission_policy'}),
-    if (enabled case final value?) 'enabled': value,
-    if (permissionPolicy case final value?) 'permission_policy': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'enabled', 'permission_policy'}),
+        if (enabled case final value?) 'enabled': value,
+        if (permissionPolicy case final value?)
+          'permission_policy': value.toJson(),
+      };
 }

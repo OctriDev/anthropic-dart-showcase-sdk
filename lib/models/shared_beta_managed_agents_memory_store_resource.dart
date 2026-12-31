@@ -6,37 +6,48 @@ part of 'shared_beta_managed_agents.dart';
 // shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsMemoryStoreResourceInstructions extends SdkUnion {
   const BetaManagedAgentsMemoryStoreResourceInstructions();
-  factory BetaManagedAgentsMemoryStoreResourceInstructions.fromJson(Object? json) {
-    if (json is String) { return BetaManagedAgentsMemoryStoreResourceInstructionsString(json); }
-    throw FormatException("No variant matched for BetaManagedAgentsMemoryStoreResourceInstructions");
+  factory BetaManagedAgentsMemoryStoreResourceInstructions.fromJson(
+      Object? json) {
+    if (json is String) {
+      return BetaManagedAgentsMemoryStoreResourceInstructionsString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsMemoryStoreResourceInstructions");
   }
 }
 
 final class BetaManagedAgentsMemoryStoreResourceInstructionsString
-  extends BetaManagedAgentsMemoryStoreResourceInstructions {
+    extends BetaManagedAgentsMemoryStoreResourceInstructions {
   final String value;
   const BetaManagedAgentsMemoryStoreResourceInstructionsString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// A memory store attached to an agent session.
 class BetaManagedAgentsMemoryStoreResource implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMemoryStoreResourceType type;
+
   /// The memory store ID (memstore_...). Must belong to the caller's organization and workspace.
   final String memoryStoreId;
+
   /// Access mode for the mounted store. Defaults to `read_write`. `read_only` mounts the store as a read-only
   /// filesystem.
   final BetaManagedAgentsMountMode? access;
+
   /// Display name of the memory store, snapshotted at attach time. Later edits to the store's name do not propagate to
   /// this resource.
   final String? name;
+
   /// Description of the memory store, snapshotted at attach time. Rendered into the agent's system prompt. Empty string
   /// when the store has no description.
   final String? description;
+
   /// Per-attachment guidance for the agent on how to use this store. Rendered into the memory section of the system
   /// prompt. Max 4096 chars.
   final String? instructions;
+
   /// Filesystem path where the store is mounted in the session container, e.g. /mnt/memory/user-preferences. Derived
   /// from the store's name. Output-only.
   final String? mountPath;
@@ -69,38 +80,60 @@ class BetaManagedAgentsMemoryStoreResource implements SdkJsonModel {
     Object? description = sdkOmittedValue,
     Object? instructions = sdkOmittedValue,
     Object? mountPath = sdkOmittedValue,
-  }) => BetaManagedAgentsMemoryStoreResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsMemoryStoreResourceType,
-    memoryStoreId: identical(memoryStoreId, sdkOmittedValue) ? this.memoryStoreId : memoryStoreId as String,
-    access: identical(access, sdkOmittedValue) ? this.access : access as BetaManagedAgentsMountMode?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    instructions: identical(instructions, sdkOmittedValue) ? this.instructions : instructions as String?,
-    mountPath: identical(mountPath, sdkOmittedValue) ? this.mountPath : mountPath as String?,
-  );
+  }) =>
+      BetaManagedAgentsMemoryStoreResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsMemoryStoreResourceType,
+        memoryStoreId: identical(memoryStoreId, sdkOmittedValue)
+            ? this.memoryStoreId
+            : memoryStoreId as String,
+        access: identical(access, sdkOmittedValue)
+            ? this.access
+            : access as BetaManagedAgentsMountMode?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        instructions: identical(instructions, sdkOmittedValue)
+            ? this.instructions
+            : instructions as String?,
+        mountPath: identical(mountPath, sdkOmittedValue)
+            ? this.mountPath
+            : mountPath as String?,
+      );
 
-  factory BetaManagedAgentsMemoryStoreResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsMemoryStoreResource(
-    type: sdkRequired<BetaManagedAgentsMemoryStoreResourceType>(
-      json['type'] != null ? BetaManagedAgentsMemoryStoreResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    memoryStoreId: sdkRequired<String>(json['memory_store_id'] as String?, 'memory_store_id'),
-    access: json['access'] != null ? BetaManagedAgentsMountMode.fromJson(json['access'] as String) : null,
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    instructions: json['instructions'] as String?,
-    mountPath: json['mount_path'] as String?,
-  ), json);
+  factory BetaManagedAgentsMemoryStoreResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsMemoryStoreResource(
+            type: sdkRequired<BetaManagedAgentsMemoryStoreResourceType>(
+              json['type'] != null
+                  ? BetaManagedAgentsMemoryStoreResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            memoryStoreId: sdkRequired<String>(
+                json['memory_store_id'] as String?, 'memory_store_id'),
+            access: json['access'] != null
+                ? BetaManagedAgentsMountMode.fromJson(json['access'] as String)
+                : null,
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            instructions: json['instructions'] as String?,
+            mountPath: json['mount_path'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'memory_store_id': memoryStoreId,
-    if (access case final value?) 'access': value.toJson(),
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (instructions case final value?) 'instructions': value,
-    if (mountPath case final value?) 'mount_path': value,
-  };
+        'type': type.toJson(),
+        'memory_store_id': memoryStoreId,
+        if (access case final value?) 'access': value.toJson(),
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (instructions case final value?) 'instructions': value,
+        if (mountPath case final value?) 'mount_path': value,
+      };
 }

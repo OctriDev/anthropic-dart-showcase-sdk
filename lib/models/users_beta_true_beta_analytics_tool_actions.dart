@@ -8,10 +8,13 @@ part of 'users_beta_true.dart';
 class BetaAnalyticsToolActions implements SdkJsonModel {
   /// Accepted/rejected counts for a single Claude Code tool type.
   final BetaAnalyticsToolActionCounts editTool;
+
   /// Accepted/rejected counts for a single Claude Code tool type.
   final BetaAnalyticsToolActionCounts multiEditTool;
+
   /// Accepted/rejected counts for a single Claude Code tool type.
   final BetaAnalyticsToolActionCounts notebookEditTool;
+
   /// Accepted/rejected counts for a single Claude Code tool type.
   final BetaAnalyticsToolActionCounts writeTool;
 
@@ -34,51 +37,67 @@ class BetaAnalyticsToolActions implements SdkJsonModel {
     Object? multiEditTool = sdkOmittedValue,
     Object? notebookEditTool = sdkOmittedValue,
     Object? writeTool = sdkOmittedValue,
-  }) => BetaAnalyticsToolActions(
-    editTool: identical(editTool, sdkOmittedValue) ? this.editTool : editTool as BetaAnalyticsToolActionCounts,
-    multiEditTool: identical(
-      multiEditTool,
-      sdkOmittedValue,
-    ) ? this.multiEditTool : multiEditTool as BetaAnalyticsToolActionCounts,
-    notebookEditTool: identical(
-      notebookEditTool,
-      sdkOmittedValue,
-    ) ? this.notebookEditTool : notebookEditTool as BetaAnalyticsToolActionCounts,
-    writeTool: identical(writeTool, sdkOmittedValue) ? this.writeTool : writeTool as BetaAnalyticsToolActionCounts,
-  );
+  }) =>
+      BetaAnalyticsToolActions(
+        editTool: identical(editTool, sdkOmittedValue)
+            ? this.editTool
+            : editTool as BetaAnalyticsToolActionCounts,
+        multiEditTool: identical(
+          multiEditTool,
+          sdkOmittedValue,
+        )
+            ? this.multiEditTool
+            : multiEditTool as BetaAnalyticsToolActionCounts,
+        notebookEditTool: identical(
+          notebookEditTool,
+          sdkOmittedValue,
+        )
+            ? this.notebookEditTool
+            : notebookEditTool as BetaAnalyticsToolActionCounts,
+        writeTool: identical(writeTool, sdkOmittedValue)
+            ? this.writeTool
+            : writeTool as BetaAnalyticsToolActionCounts,
+      );
 
-  factory BetaAnalyticsToolActions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaAnalyticsToolActions(
-    editTool: sdkRequired<BetaAnalyticsToolActionCounts>(
-      json['edit_tool'] != null ? BetaAnalyticsToolActionCounts.fromJson(
-        json['edit_tool'] as Map<String, dynamic>
-      ) : null,
-      'edit_tool',
-    ),
-    multiEditTool: sdkRequired<BetaAnalyticsToolActionCounts>(
-      json['multi_edit_tool'] != null ? BetaAnalyticsToolActionCounts.fromJson(
-        json['multi_edit_tool'] as Map<String, dynamic>
-      ) : null,
-      'multi_edit_tool',
-    ),
-    notebookEditTool: sdkRequired<BetaAnalyticsToolActionCounts>(
-      json['notebook_edit_tool'] != null ? BetaAnalyticsToolActionCounts.fromJson(
-        json['notebook_edit_tool'] as Map<String, dynamic>
-      ) : null,
-      'notebook_edit_tool',
-    ),
-    writeTool: sdkRequired<BetaAnalyticsToolActionCounts>(
-      json['write_tool'] != null ? BetaAnalyticsToolActionCounts.fromJson(
-        json['write_tool'] as Map<String, dynamic>
-      ) : null,
-      'write_tool',
-    ),
-  ), json);
+  factory BetaAnalyticsToolActions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAnalyticsToolActions(
+            editTool: sdkRequired<BetaAnalyticsToolActionCounts>(
+              json['edit_tool'] != null
+                  ? BetaAnalyticsToolActionCounts.fromJson(
+                      json['edit_tool'] as Map<String, dynamic>)
+                  : null,
+              'edit_tool',
+            ),
+            multiEditTool: sdkRequired<BetaAnalyticsToolActionCounts>(
+              json['multi_edit_tool'] != null
+                  ? BetaAnalyticsToolActionCounts.fromJson(
+                      json['multi_edit_tool'] as Map<String, dynamic>)
+                  : null,
+              'multi_edit_tool',
+            ),
+            notebookEditTool: sdkRequired<BetaAnalyticsToolActionCounts>(
+              json['notebook_edit_tool'] != null
+                  ? BetaAnalyticsToolActionCounts.fromJson(
+                      json['notebook_edit_tool'] as Map<String, dynamic>)
+                  : null,
+              'notebook_edit_tool',
+            ),
+            writeTool: sdkRequired<BetaAnalyticsToolActionCounts>(
+              json['write_tool'] != null
+                  ? BetaAnalyticsToolActionCounts.fromJson(
+                      json['write_tool'] as Map<String, dynamic>)
+                  : null,
+              'write_tool',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'edit_tool': editTool.toJson(),
-    'multi_edit_tool': multiEditTool.toJson(),
-    'notebook_edit_tool': notebookEditTool.toJson(),
-    'write_tool': writeTool.toJson(),
-  };
+        'edit_tool': editTool.toJson(),
+        'multi_edit_tool': multiEditTool.toJson(),
+        'notebook_edit_tool': notebookEditTool.toJson(),
+        'write_tool': writeTool.toJson(),
+      };
 }

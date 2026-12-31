@@ -11,26 +11,33 @@ class BetaAllConnectorsPermissionResource implements SdkJsonModel {
 
   const BetaAllConnectorsPermissionResource({required this.type});
 
-  BetaAllConnectorsPermissionResource Function({
-    BetaAllConnectorsPermissionResourceType type
-  }) get copyWith => _copyWith;
+  BetaAllConnectorsPermissionResource Function(
+      {BetaAllConnectorsPermissionResourceType type}) get copyWith => _copyWith;
 
   BetaAllConnectorsPermissionResource _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaAllConnectorsPermissionResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaAllConnectorsPermissionResourceType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaAllConnectorsPermissionResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaAllConnectorsPermissionResourceType,
+      );
 
-  factory BetaAllConnectorsPermissionResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAllConnectorsPermissionResource(
-    type: sdkRequired<BetaAllConnectorsPermissionResourceType>(
-      json['type'] != null ? BetaAllConnectorsPermissionResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaAllConnectorsPermissionResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAllConnectorsPermissionResource(
+            type: sdkRequired<BetaAllConnectorsPermissionResourceType>(
+              json['type'] != null
+                  ? BetaAllConnectorsPermissionResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

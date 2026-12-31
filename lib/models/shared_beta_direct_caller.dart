@@ -11,21 +11,30 @@ class BetaDirectCaller implements SdkJsonModel {
 
   const BetaDirectCaller({required this.type});
 
-  BetaDirectCaller Function({BetaDirectCallerType type}) get copyWith => _copyWith;
+  BetaDirectCaller Function({BetaDirectCallerType type}) get copyWith =>
+      _copyWith;
 
-  BetaDirectCaller _copyWith({Object? type = sdkOmittedValue}) => BetaDirectCaller(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaDirectCallerType,
-  );
+  BetaDirectCaller _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaDirectCaller(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaDirectCallerType,
+      );
 
-  factory BetaDirectCaller.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaDirectCaller(
-    type: sdkRequired<BetaDirectCallerType>(
-      json['type'] != null ? BetaDirectCallerType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaDirectCaller.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaDirectCaller(
+            type: sdkRequired<BetaDirectCallerType>(
+              json['type'] != null
+                  ? BetaDirectCallerType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

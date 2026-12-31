@@ -9,40 +9,51 @@ sealed class RequestToolSearchToolResultBlockCacheControl extends SdkUnion {
   factory RequestToolSearchToolResultBlockCacheControl.fromJson(Object? json) {
     try {
       return RequestToolSearchToolResultBlockCacheControlEphemeral(
-        CacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownRequestToolSearchToolResultBlockCacheControl(json);
     }
-    throw FormatException("No variant matched for RequestToolSearchToolResultBlockCacheControl");
+    throw FormatException(
+        "No variant matched for RequestToolSearchToolResultBlockCacheControl");
   }
 }
 
-final class RequestToolSearchToolResultBlockCacheControlEphemeral extends RequestToolSearchToolResultBlockCacheControl {
+final class RequestToolSearchToolResultBlockCacheControlEphemeral
+    extends RequestToolSearchToolResultBlockCacheControl {
   final CacheControlEphemeral value;
   const RequestToolSearchToolResultBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestToolSearchToolResultBlockCacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRequestToolSearchToolResultBlockCacheControl extends RequestToolSearchToolResultBlockCacheControl {
+final class UnknownRequestToolSearchToolResultBlockCacheControl
+    extends RequestToolSearchToolResultBlockCacheControl {
   final Map<String, dynamic> raw;
   const UnknownRequestToolSearchToolResultBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Typed representation of the `RequestToolSearchToolResultBlock` API schema.
 class RequestToolSearchToolResultBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
+
   /// Required API value serialized in the `content` wire field.
   final RequestToolSearchToolResultBlockContent content;
+
   /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
+
   /// Required `string` value serialized in the `type` wire field.
   final RequestToolSearchToolResultBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -66,36 +77,56 @@ class RequestToolSearchToolResultBlock implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? toolUseId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RequestToolSearchToolResultBlock(
-    cacheControl: identical(cacheControl, sdkOmittedValue) ? this.cacheControl : cacheControl as CacheControlEphemeral?,
-    content: identical(content, sdkOmittedValue) ? this.content : content as RequestToolSearchToolResultBlockContent,
-    toolUseId: identical(toolUseId, sdkOmittedValue) ? this.toolUseId : toolUseId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RequestToolSearchToolResultBlockType,
-    clear: clear,
-  );
+  }) =>
+      RequestToolSearchToolResultBlock(
+        cacheControl: identical(cacheControl, sdkOmittedValue)
+            ? this.cacheControl
+            : cacheControl as CacheControlEphemeral?,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as RequestToolSearchToolResultBlockContent,
+        toolUseId: identical(toolUseId, sdkOmittedValue)
+            ? this.toolUseId
+            : toolUseId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RequestToolSearchToolResultBlockType,
+        clear: clear,
+      );
 
-  factory RequestToolSearchToolResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RequestToolSearchToolResultBlock(
-    cacheControl: json['cache_control'] != null ? CacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    content: sdkRequired<RequestToolSearchToolResultBlockContent>(
-      json['content'] != null ? RequestToolSearchToolResultBlockContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    toolUseId: sdkRequired<String>(json['tool_use_id'] as String?, 'tool_use_id'),
-    type: sdkRequired<RequestToolSearchToolResultBlockType>(
-      json['type'] != null ? RequestToolSearchToolResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RequestToolSearchToolResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RequestToolSearchToolResultBlock(
+            cacheControl: json['cache_control'] != null
+                ? CacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            content: sdkRequired<RequestToolSearchToolResultBlockContent>(
+              json['content'] != null
+                  ? RequestToolSearchToolResultBlockContent.fromJson(
+                      json['content'])
+                  : null,
+              'content',
+            ),
+            toolUseId: sdkRequired<String>(
+                json['tool_use_id'] as String?, 'tool_use_id'),
+            type: sdkRequired<RequestToolSearchToolResultBlockType>(
+              json['type'] != null
+                  ? RequestToolSearchToolResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    'content': content.toJson(),
-    'tool_use_id': toolUseId,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        'content': content.toJson(),
+        'tool_use_id': toolUseId,
+        'type': type.toJson(),
+      };
 }

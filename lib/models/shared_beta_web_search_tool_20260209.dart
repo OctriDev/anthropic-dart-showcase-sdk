@@ -9,68 +9,90 @@ sealed class BetaWebSearchTool20260209CacheControl extends SdkUnion {
   factory BetaWebSearchTool20260209CacheControl.fromJson(Object? json) {
     try {
       return BetaWebSearchTool20260209CacheControlEphemeral(
-        BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownBetaWebSearchTool20260209CacheControl(json);
     }
-    throw FormatException("No variant matched for BetaWebSearchTool20260209CacheControl");
+    throw FormatException(
+        "No variant matched for BetaWebSearchTool20260209CacheControl");
   }
 }
 
-final class BetaWebSearchTool20260209CacheControlEphemeral extends BetaWebSearchTool20260209CacheControl {
+final class BetaWebSearchTool20260209CacheControlEphemeral
+    extends BetaWebSearchTool20260209CacheControl {
   final BetaCacheControlEphemeral value;
   const BetaWebSearchTool20260209CacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaWebSearchTool20260209CacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaWebSearchTool20260209CacheControl extends BetaWebSearchTool20260209CacheControl {
+final class UnknownBetaWebSearchTool20260209CacheControl
+    extends BetaWebSearchTool20260209CacheControl {
   final Map<String, dynamic> raw;
   const UnknownBetaWebSearchTool20260209CacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 sealed class BetaWebSearchTool20260209MaxUses extends SdkUnion {
   const BetaWebSearchTool20260209MaxUses();
   factory BetaWebSearchTool20260209MaxUses.fromJson(Object? json) {
-    if (json is num) { return BetaWebSearchTool20260209MaxUsesInt(json.toInt()); }
-    throw FormatException("No variant matched for BetaWebSearchTool20260209MaxUses");
+    if (json is num) {
+      return BetaWebSearchTool20260209MaxUsesInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for BetaWebSearchTool20260209MaxUses");
   }
 }
 
-final class BetaWebSearchTool20260209MaxUsesInt extends BetaWebSearchTool20260209MaxUses {
+final class BetaWebSearchTool20260209MaxUsesInt
+    extends BetaWebSearchTool20260209MaxUses {
   final int value;
   const BetaWebSearchTool20260209MaxUsesInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `BetaWebSearchTool_20260209` API schema.
 class BetaWebSearchTool20260209 implements SdkJsonModel {
   /// Optional array value serialized in the `allowed_callers` wire field.
   final List<BetaAllowedCaller>? allowedCallers;
+
   /// If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
   final List<String>? allowedDomains;
+
   /// If provided, these domains will never appear in results. Cannot be used alongside `allowed_domains`.
   final List<String>? blockedDomains;
+
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
+
   /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
   /// tool search.
   final bool? deferLoading;
+
   /// Maximum number of times the tool can be used in the API request.
   final int? maxUses;
+
   /// Name of the tool.
   /// This is how the tool will be called by the model and in `tool_use` blocks.
   final BetaWebSearchTool20260209Name name;
+
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaWebSearchTool20260209Type type;
+
   /// Parameters for the user's location. Used to provide more relevant search results.
   final BetaUserLocation? userLocation;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -112,64 +134,108 @@ class BetaWebSearchTool20260209 implements SdkJsonModel {
     Object? strict = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? userLocation = sdkOmittedValue,
-  }) => BetaWebSearchTool20260209(
-    allowedCallers: identical(
-      allowedCallers,
-      sdkOmittedValue,
-    ) ? this.allowedCallers : allowedCallers as List<BetaAllowedCaller>?,
-    allowedDomains: identical(allowedDomains, sdkOmittedValue) ? this.allowedDomains : allowedDomains as List<String>?,
-    blockedDomains: identical(blockedDomains, sdkOmittedValue) ? this.blockedDomains : blockedDomains as List<String>?,
-    cacheControl: identical(
-      cacheControl,
-      sdkOmittedValue,
-    ) ? this.cacheControl : cacheControl as BetaCacheControlEphemeral?,
-    deferLoading: identical(deferLoading, sdkOmittedValue) ? this.deferLoading : deferLoading as bool?,
-    maxUses: identical(maxUses, sdkOmittedValue) ? this.maxUses : maxUses as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as BetaWebSearchTool20260209Name,
-    strict: identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWebSearchTool20260209Type,
-    userLocation: identical(userLocation, sdkOmittedValue) ? this.userLocation : userLocation as BetaUserLocation?,
-    clear: clear,
-  );
+  }) =>
+      BetaWebSearchTool20260209(
+        allowedCallers: identical(
+          allowedCallers,
+          sdkOmittedValue,
+        )
+            ? this.allowedCallers
+            : allowedCallers as List<BetaAllowedCaller>?,
+        allowedDomains: identical(allowedDomains, sdkOmittedValue)
+            ? this.allowedDomains
+            : allowedDomains as List<String>?,
+        blockedDomains: identical(blockedDomains, sdkOmittedValue)
+            ? this.blockedDomains
+            : blockedDomains as List<String>?,
+        cacheControl: identical(
+          cacheControl,
+          sdkOmittedValue,
+        )
+            ? this.cacheControl
+            : cacheControl as BetaCacheControlEphemeral?,
+        deferLoading: identical(deferLoading, sdkOmittedValue)
+            ? this.deferLoading
+            : deferLoading as bool?,
+        maxUses: identical(maxUses, sdkOmittedValue)
+            ? this.maxUses
+            : maxUses as int?,
+        name: identical(name, sdkOmittedValue)
+            ? this.name
+            : name as BetaWebSearchTool20260209Name,
+        strict:
+            identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWebSearchTool20260209Type,
+        userLocation: identical(userLocation, sdkOmittedValue)
+            ? this.userLocation
+            : userLocation as BetaUserLocation?,
+        clear: clear,
+      );
 
-  factory BetaWebSearchTool20260209.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaWebSearchTool20260209(
-    allowedCallers: (json['allowed_callers'] as List?)?.map((e) => BetaAllowedCaller.fromJson(e as String)).toList(),
-    allowedDomains: (json['allowed_domains'] as List?)?.map((e) => e as String).toList(),
-    blockedDomains: (json['blocked_domains'] as List?)?.map((e) => e as String).toList(),
-    cacheControl: json['cache_control'] != null ? BetaCacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    deferLoading: json['defer_loading'] as bool?,
-    maxUses: (json['max_uses'] as num?)?.toInt(),
-    name: sdkRequired<BetaWebSearchTool20260209Name>(
-      json['name'] != null ? BetaWebSearchTool20260209Name.fromJson(json['name'] as String) : null,
-      'name',
-    ),
-    strict: json['strict'] as bool?,
-    type: sdkRequired<BetaWebSearchTool20260209Type>(
-      json['type'] != null ? BetaWebSearchTool20260209Type.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    userLocation: json['user_location'] != null ? BetaUserLocation.fromJson(
-      json['user_location'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory BetaWebSearchTool20260209.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebSearchTool20260209(
+            allowedCallers: (json['allowed_callers'] as List?)
+                ?.map((e) => BetaAllowedCaller.fromJson(e as String))
+                .toList(),
+            allowedDomains: (json['allowed_domains'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            blockedDomains: (json['blocked_domains'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            cacheControl: json['cache_control'] != null
+                ? BetaCacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            deferLoading: json['defer_loading'] as bool?,
+            maxUses: (json['max_uses'] as num?)?.toInt(),
+            name: sdkRequired<BetaWebSearchTool20260209Name>(
+              json['name'] != null
+                  ? BetaWebSearchTool20260209Name.fromJson(
+                      json['name'] as String)
+                  : null,
+              'name',
+            ),
+            strict: json['strict'] as bool?,
+            type: sdkRequired<BetaWebSearchTool20260209Type>(
+              json['type'] != null
+                  ? BetaWebSearchTool20260209Type.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            userLocation: json['user_location'] != null
+                ? BetaUserLocation.fromJson(
+                    json['user_location'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(
-      clear,
-      const {'allowed_domains', 'blocked_domains', 'cache_control', 'max_uses', 'user_location'},
-    ),
-    if (allowedCallers case final value?) 'allowed_callers': value.map((item) => item.toJson()).toList(),
-    if (allowedDomains case final value?) 'allowed_domains': value,
-    if (blockedDomains case final value?) 'blocked_domains': value,
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (deferLoading case final value?) 'defer_loading': value,
-    if (maxUses case final value?) 'max_uses': value,
-    'name': name.toJson(),
-    if (strict case final value?) 'strict': value,
-    'type': type.toJson(),
-    if (userLocation case final value?) 'user_location': value.toJson(),
-  };
+        ...sdkClearedFields(
+          clear,
+          const {
+            'allowed_domains',
+            'blocked_domains',
+            'cache_control',
+            'max_uses',
+            'user_location'
+          },
+        ),
+        if (allowedCallers case final value?)
+          'allowed_callers': value.map((item) => item.toJson()).toList(),
+        if (allowedDomains case final value?) 'allowed_domains': value,
+        if (blockedDomains case final value?) 'blocked_domains': value,
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (deferLoading case final value?) 'defer_loading': value,
+        if (maxUses case final value?) 'max_uses': value,
+        'name': name.toJson(),
+        if (strict case final value?) 'strict': value,
+        'type': type.toJson(),
+        if (userLocation case final value?) 'user_location': value.toJson(),
+      };
 }

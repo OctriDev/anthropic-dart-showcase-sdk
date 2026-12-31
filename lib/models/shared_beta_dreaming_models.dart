@@ -10,77 +10,119 @@ sealed class BetaDreamingError extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaInvalidRequestError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDreamingErrorInvalidRequest(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaDreamingErrorInvalidRequest(value);
+        }
       } catch (_) {}
       try {
         final value = BetaAuthenticationError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDreamingErrorAuthentication(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaDreamingErrorAuthentication(value);
+        }
       } catch (_) {}
       try {
         final value = BetaBillingError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDreamingErrorBilling(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaDreamingErrorBilling(value);
+        }
       } catch (_) {}
       try {
         final value = BetaPermissionError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDreamingErrorPermission(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaDreamingErrorPermission(value);
+        }
       } catch (_) {}
       try {
         final value = BetaNotFoundError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDreamingErrorNotFound(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaDreamingErrorNotFound(value);
+        }
       } catch (_) {}
       try {
         final value = BetaRateLimitError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDreamingErrorRateLimit(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaDreamingErrorRateLimit(value);
+        }
       } catch (_) {}
       try {
         final value = BetaGatewayTimeoutError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDreamingErrorGatewayTimeout(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaDreamingErrorGatewayTimeout(value);
+        }
       } catch (_) {}
       try {
         final value = BetaAPIError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDreamingErrorAPI(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaDreamingErrorAPI(value);
+        }
       } catch (_) {}
       try {
         final value = BetaOverloadedError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDreamingErrorOverloaded(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaDreamingErrorOverloaded(value);
+        }
       } catch (_) {}
       try {
         final value = BetaTargetStoreHeldError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDreamingErrorTargetStoreHeld(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaDreamingErrorTargetStoreHeld(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaDreamingErrorInvalidRequest(BetaInvalidRequestError.fromJson(json as Map<String, dynamic>));
+      return BetaDreamingErrorInvalidRequest(
+          BetaInvalidRequestError.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaDreamingErrorAuthentication(BetaAuthenticationError.fromJson(json as Map<String, dynamic>));
+      return BetaDreamingErrorAuthentication(
+          BetaAuthenticationError.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return BetaDreamingErrorBilling(BetaBillingError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return BetaDreamingErrorPermission(BetaPermissionError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return BetaDreamingErrorNotFound(BetaNotFoundError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return BetaDreamingErrorRateLimit(BetaRateLimitError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return BetaDreamingErrorGatewayTimeout(BetaGatewayTimeoutError.fromJson(json as Map<String, dynamic>));
+      return BetaDreamingErrorBilling(
+          BetaBillingError.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return BetaDreamingErrorAPI(BetaAPIError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return BetaDreamingErrorOverloaded(BetaOverloadedError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return BetaDreamingErrorTargetStoreHeld(BetaTargetStoreHeldError.fromJson(json as Map<String, dynamic>));
+      return BetaDreamingErrorPermission(
+          BetaPermissionError.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "invalid_request_error",
-        "authentication_error",
-        "billing_error",
-        "permission_error",
-        "not_found_error",
-        "rate_limit_error",
-        "timeout_error",
-        "api_error",
-        "overloaded_error",
-        "conflict_error",
-      }.contains(json["type"])
-    ) {
+    try {
+      return BetaDreamingErrorNotFound(
+          BetaNotFoundError.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaDreamingErrorRateLimit(
+          BetaRateLimitError.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaDreamingErrorGatewayTimeout(
+          BetaGatewayTimeoutError.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaDreamingErrorAPI(
+          BetaAPIError.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaDreamingErrorOverloaded(
+          BetaOverloadedError.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaDreamingErrorTargetStoreHeld(
+          BetaTargetStoreHeldError.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "invalid_request_error",
+          "authentication_error",
+          "billing_error",
+          "permission_error",
+          "not_found_error",
+          "rate_limit_error",
+          "timeout_error",
+          "api_error",
+          "overloaded_error",
+          "conflict_error",
+        }.contains(json["type"])) {
       return UnknownBetaDreamingError(json);
     }
     throw FormatException("No variant matched for BetaDreamingError");
@@ -90,75 +132,88 @@ sealed class BetaDreamingError extends SdkUnion {
 final class BetaDreamingErrorInvalidRequest extends BetaDreamingError {
   final BetaInvalidRequestError value;
   const BetaDreamingErrorInvalidRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaDreamingErrorAuthentication extends BetaDreamingError {
   final BetaAuthenticationError value;
   const BetaDreamingErrorAuthentication(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaDreamingErrorBilling extends BetaDreamingError {
   final BetaBillingError value;
   const BetaDreamingErrorBilling(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaDreamingErrorPermission extends BetaDreamingError {
   final BetaPermissionError value;
   const BetaDreamingErrorPermission(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaDreamingErrorNotFound extends BetaDreamingError {
   final BetaNotFoundError value;
   const BetaDreamingErrorNotFound(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaDreamingErrorRateLimit extends BetaDreamingError {
   final BetaRateLimitError value;
   const BetaDreamingErrorRateLimit(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaDreamingErrorGatewayTimeout extends BetaDreamingError {
   final BetaGatewayTimeoutError value;
   const BetaDreamingErrorGatewayTimeout(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaDreamingErrorAPI extends BetaDreamingError {
   final BetaAPIError value;
   const BetaDreamingErrorAPI(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaDreamingErrorOverloaded extends BetaDreamingError {
   final BetaOverloadedError value;
   const BetaDreamingErrorOverloaded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaDreamingErrorTargetStoreHeld extends BetaDreamingError {
   final BetaTargetStoreHeldError value;
   const BetaDreamingErrorTargetStoreHeld(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaDreamingError] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaDreamingError extends BetaDreamingError {
   final Map<String, dynamic> raw;
   const UnknownBetaDreamingError(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Typed representation of the `BetaDreamingErrorResponse` API schema.
 class BetaDreamingErrorResponse implements SdkJsonModel {
   /// Always "error" for error responses
   final BetaDreamingErrorResponseType type;
+
   /// Required API value serialized in the `error` wire field.
   final BetaDreamingError error;
 
@@ -172,25 +227,38 @@ class BetaDreamingErrorResponse implements SdkJsonModel {
   BetaDreamingErrorResponse _copyWith({
     Object? type = sdkOmittedValue,
     Object? error = sdkOmittedValue,
-  }) => BetaDreamingErrorResponse(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaDreamingErrorResponseType,
-    error: identical(error, sdkOmittedValue) ? this.error : error as BetaDreamingError,
-  );
+  }) =>
+      BetaDreamingErrorResponse(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaDreamingErrorResponseType,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as BetaDreamingError,
+      );
 
-  factory BetaDreamingErrorResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaDreamingErrorResponse(
-    type: sdkRequired<BetaDreamingErrorResponseType>(
-      json['type'] != null ? BetaDreamingErrorResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    error: sdkRequired<BetaDreamingError>(
-      json['error'] != null ? BetaDreamingError.fromJson(json['error']) : null,
-      'error',
-    ),
-  ), json);
+  factory BetaDreamingErrorResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaDreamingErrorResponse(
+            type: sdkRequired<BetaDreamingErrorResponseType>(
+              json['type'] != null
+                  ? BetaDreamingErrorResponseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            error: sdkRequired<BetaDreamingError>(
+              json['error'] != null
+                  ? BetaDreamingError.fromJson(json['error'])
+                  : null,
+              'error',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'error': error.toJson(),
-  };
+        'type': type.toJson(),
+        'error': error.toJson(),
+      };
 }

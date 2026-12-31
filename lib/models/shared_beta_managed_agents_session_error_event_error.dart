@@ -10,7 +10,9 @@ sealed class BetaManagedAgentsSessionErrorEventError extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaManagedAgentsUnknownError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsSessionErrorEventErrorUnknown(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsSessionErrorEventErrorUnknown(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsModelOverloadedError.fromJson(json);
@@ -27,144 +29,170 @@ sealed class BetaManagedAgentsSessionErrorEventError extends SdkUnion {
       try {
         final value = BetaManagedAgentsModelRequestFailedError.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsSessionErrorEventErrorModelRequestFailed(value);
+          return BetaManagedAgentsSessionErrorEventErrorModelRequestFailed(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsMcpConnectionFailedError.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsSessionErrorEventErrorMcpConnectionFailed(value);
+          return BetaManagedAgentsSessionErrorEventErrorMcpConnectionFailed(
+              value);
         }
       } catch (_) {}
       try {
-        final value = BetaManagedAgentsMcpAuthenticationFailedError.fromJson(json);
+        final value =
+            BetaManagedAgentsMcpAuthenticationFailedError.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsSessionErrorEventErrorMcpAuthenticationFailed(value);
+          return BetaManagedAgentsSessionErrorEventErrorMcpAuthenticationFailed(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsBillingError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsSessionErrorEventErrorBilling(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsSessionErrorEventErrorBilling(value);
+        }
       } catch (_) {}
       try {
-        final value = BetaManagedAgentsCredentialHostUnreachableError.fromJson(json);
+        final value =
+            BetaManagedAgentsCredentialHostUnreachableError.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsSessionErrorEventErrorCredentialHostUnreachable(value);
+          return BetaManagedAgentsSessionErrorEventErrorCredentialHostUnreachable(
+              value);
         }
       } catch (_) {}
     }
     try {
       return BetaManagedAgentsSessionErrorEventErrorUnknown(
-        BetaManagedAgentsUnknownError.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsUnknownError.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsSessionErrorEventErrorModelOverloaded(
-        BetaManagedAgentsModelOverloadedError.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsModelOverloadedError.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsSessionErrorEventErrorModelRateLimited(
-        BetaManagedAgentsModelRateLimitedError.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsModelRateLimitedError.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsSessionErrorEventErrorModelRequestFailed(
-        BetaManagedAgentsModelRequestFailedError.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsModelRequestFailedError.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsSessionErrorEventErrorMcpConnectionFailed(
-        BetaManagedAgentsMcpConnectionFailedError.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsMcpConnectionFailedError.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsSessionErrorEventErrorMcpAuthenticationFailed(
-        BetaManagedAgentsMcpAuthenticationFailedError.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsMcpAuthenticationFailedError.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsSessionErrorEventErrorBilling(
-        BetaManagedAgentsBillingError.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsBillingError.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsSessionErrorEventErrorCredentialHostUnreachable(
-        BetaManagedAgentsCredentialHostUnreachableError.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsCredentialHostUnreachableError.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "unknown_error",
-        "model_overloaded_error",
-        "model_rate_limited_error",
-        "model_request_failed_error",
-        "mcp_connection_failed_error",
-        "mcp_authentication_failed_error",
-        "billing_error",
-        "credential_host_unreachable_error",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "unknown_error",
+          "model_overloaded_error",
+          "model_rate_limited_error",
+          "model_request_failed_error",
+          "mcp_connection_failed_error",
+          "mcp_authentication_failed_error",
+          "billing_error",
+          "credential_host_unreachable_error",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsSessionErrorEventError(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsSessionErrorEventError");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsSessionErrorEventError");
   }
 }
 
-final class BetaManagedAgentsSessionErrorEventErrorUnknown extends BetaManagedAgentsSessionErrorEventError {
+final class BetaManagedAgentsSessionErrorEventErrorUnknown
+    extends BetaManagedAgentsSessionErrorEventError {
   final BetaManagedAgentsUnknownError value;
   const BetaManagedAgentsSessionErrorEventErrorUnknown(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsSessionErrorEventErrorModelOverloaded extends BetaManagedAgentsSessionErrorEventError {
+final class BetaManagedAgentsSessionErrorEventErrorModelOverloaded
+    extends BetaManagedAgentsSessionErrorEventError {
   final BetaManagedAgentsModelOverloadedError value;
   const BetaManagedAgentsSessionErrorEventErrorModelOverloaded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsSessionErrorEventErrorModelRateLimited extends BetaManagedAgentsSessionErrorEventError {
+final class BetaManagedAgentsSessionErrorEventErrorModelRateLimited
+    extends BetaManagedAgentsSessionErrorEventError {
   final BetaManagedAgentsModelRateLimitedError value;
   const BetaManagedAgentsSessionErrorEventErrorModelRateLimited(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsSessionErrorEventErrorModelRequestFailed extends BetaManagedAgentsSessionErrorEventError {
+final class BetaManagedAgentsSessionErrorEventErrorModelRequestFailed
+    extends BetaManagedAgentsSessionErrorEventError {
   final BetaManagedAgentsModelRequestFailedError value;
   const BetaManagedAgentsSessionErrorEventErrorModelRequestFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsSessionErrorEventErrorMcpConnectionFailed extends BetaManagedAgentsSessionErrorEventError {
+final class BetaManagedAgentsSessionErrorEventErrorMcpConnectionFailed
+    extends BetaManagedAgentsSessionErrorEventError {
   final BetaManagedAgentsMcpConnectionFailedError value;
   const BetaManagedAgentsSessionErrorEventErrorMcpConnectionFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsSessionErrorEventErrorMcpAuthenticationFailed
-  extends BetaManagedAgentsSessionErrorEventError {
+    extends BetaManagedAgentsSessionErrorEventError {
   final BetaManagedAgentsMcpAuthenticationFailedError value;
-  const BetaManagedAgentsSessionErrorEventErrorMcpAuthenticationFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsSessionErrorEventErrorMcpAuthenticationFailed(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsSessionErrorEventErrorBilling extends BetaManagedAgentsSessionErrorEventError {
+final class BetaManagedAgentsSessionErrorEventErrorBilling
+    extends BetaManagedAgentsSessionErrorEventError {
   final BetaManagedAgentsBillingError value;
   const BetaManagedAgentsSessionErrorEventErrorBilling(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsSessionErrorEventErrorCredentialHostUnreachable
-  extends BetaManagedAgentsSessionErrorEventError {
+    extends BetaManagedAgentsSessionErrorEventError {
   final BetaManagedAgentsCredentialHostUnreachableError value;
-  const BetaManagedAgentsSessionErrorEventErrorCredentialHostUnreachable(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsSessionErrorEventErrorCredentialHostUnreachable(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsSessionErrorEventError] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsSessionErrorEventError extends BetaManagedAgentsSessionErrorEventError {
+final class UnknownBetaManagedAgentsSessionErrorEventError
+    extends BetaManagedAgentsSessionErrorEventError {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsSessionErrorEventError(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

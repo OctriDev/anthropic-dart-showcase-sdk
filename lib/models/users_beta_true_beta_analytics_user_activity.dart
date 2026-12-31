@@ -7,31 +7,41 @@ part of 'users_beta_true.dart';
 sealed class BetaAnalyticsUserActivityLastActivityDate extends SdkUnion {
   const BetaAnalyticsUserActivityLastActivityDate();
   factory BetaAnalyticsUserActivityLastActivityDate.fromJson(Object? json) {
-    if (json is String) { return BetaAnalyticsUserActivityLastActivityDateString(json); }
-    throw FormatException("No variant matched for BetaAnalyticsUserActivityLastActivityDate");
+    if (json is String) {
+      return BetaAnalyticsUserActivityLastActivityDateString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaAnalyticsUserActivityLastActivityDate");
   }
 }
 
-final class BetaAnalyticsUserActivityLastActivityDateString extends BetaAnalyticsUserActivityLastActivityDate {
+final class BetaAnalyticsUserActivityLastActivityDateString
+    extends BetaAnalyticsUserActivityLastActivityDate {
   final String value;
   const BetaAnalyticsUserActivityLastActivityDateString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Per-user activity data for a given day.
 class BetaAnalyticsUserActivity implements SdkJsonModel {
   /// Claude.ai activity metrics for a single user on a given day.
   final BetaAnalyticsChatMetrics chatMetrics;
+
   /// Claude Code activity metrics for a single user on a given day.
   final BetaAnalyticsClaudeCodeMetrics claudeCodeMetrics;
+
   /// Cowork activity metrics for a single user on a given day.
   final BetaAnalyticsCoworkMetrics coworkMetrics;
+
   /// Claude Design activity metrics for a single user on a given day.
   final BetaAnalyticsDesignMetrics designMetrics;
+
   /// Number of distinct active users represented by this row. Only set for grouped rollups (`group_by[]`); null for
   /// per-user rows. In date-range mode, recomputed as an exact distinct count of the group's active members over the
   /// requested window, never a sum of per-day values.
   final int? distinctUserCount;
+
   /// Most recent UTC day (YYYY-MM-DD) on which the user had any counted activity, within the requested window: equal to
   /// the requested `date` in single-day mode, and to the latest active day from `starting_date` (inclusive) to
   /// `ending_date` (exclusive) in date-range rollup mode — never a day earlier than the window start. On filtered
@@ -40,18 +50,24 @@ class BetaAnalyticsUserActivity implements SdkJsonModel {
   /// (`group_by[]`) rows it is the latest day any member of the group was active (the requested `date` in single-day
   /// mode). Omitted from the response while last-activity reporting is not enabled for this organization.
   final String? lastActivityDate;
+
   /// Office Agent activity metrics for a single user on a given day, broken out by Office product.
   final BetaAnalyticsOfficeMetrics officeMetrics;
+
   /// Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API spelling. Present only when the
   /// request grouped by `rbac_group_id`.
   final String? rbacGroupId;
+
   /// Resolved RBAC group display name, alongside `rbac_group_id` when name resolution is available. Null if the group
   /// has been deleted or its name could not be resolved; `rbac_group_id` remains the stable key.
   final String? rbacGroupName;
+
   /// Claude Science activity metrics for a single user on a given day.
   final BetaAnalyticsScienceMetrics scienceMetrics;
+
   /// The user this row describes. Null on rows aggregated across users.
   final BetaAnalyticsUser? user;
+
   /// Number of web searches performed
   final int webSearchCount;
 
@@ -98,100 +114,139 @@ class BetaAnalyticsUserActivity implements SdkJsonModel {
     Object? scienceMetrics = sdkOmittedValue,
     Object? user = sdkOmittedValue,
     Object? webSearchCount = sdkOmittedValue,
-  }) => BetaAnalyticsUserActivity(
-    chatMetrics: identical(chatMetrics, sdkOmittedValue) ? this.chatMetrics : chatMetrics as BetaAnalyticsChatMetrics,
-    claudeCodeMetrics: identical(
-      claudeCodeMetrics,
-      sdkOmittedValue,
-    ) ? this.claudeCodeMetrics : claudeCodeMetrics as BetaAnalyticsClaudeCodeMetrics,
-    coworkMetrics: identical(
-      coworkMetrics,
-      sdkOmittedValue,
-    ) ? this.coworkMetrics : coworkMetrics as BetaAnalyticsCoworkMetrics,
-    designMetrics: identical(
-      designMetrics,
-      sdkOmittedValue,
-    ) ? this.designMetrics : designMetrics as BetaAnalyticsDesignMetrics,
-    distinctUserCount: identical(
-      distinctUserCount,
-      sdkOmittedValue,
-    ) ? this.distinctUserCount : distinctUserCount as int?,
-    lastActivityDate: identical(
-      lastActivityDate,
-      sdkOmittedValue,
-    ) ? this.lastActivityDate : lastActivityDate as String?,
-    officeMetrics: identical(
-      officeMetrics,
-      sdkOmittedValue,
-    ) ? this.officeMetrics : officeMetrics as BetaAnalyticsOfficeMetrics,
-    rbacGroupId: identical(rbacGroupId, sdkOmittedValue) ? this.rbacGroupId : rbacGroupId as String?,
-    rbacGroupName: identical(rbacGroupName, sdkOmittedValue) ? this.rbacGroupName : rbacGroupName as String?,
-    scienceMetrics: identical(
-      scienceMetrics,
-      sdkOmittedValue,
-    ) ? this.scienceMetrics : scienceMetrics as BetaAnalyticsScienceMetrics,
-    user: identical(user, sdkOmittedValue) ? this.user : user as BetaAnalyticsUser?,
-    webSearchCount: identical(webSearchCount, sdkOmittedValue) ? this.webSearchCount : webSearchCount as int,
-  );
+  }) =>
+      BetaAnalyticsUserActivity(
+        chatMetrics: identical(chatMetrics, sdkOmittedValue)
+            ? this.chatMetrics
+            : chatMetrics as BetaAnalyticsChatMetrics,
+        claudeCodeMetrics: identical(
+          claudeCodeMetrics,
+          sdkOmittedValue,
+        )
+            ? this.claudeCodeMetrics
+            : claudeCodeMetrics as BetaAnalyticsClaudeCodeMetrics,
+        coworkMetrics: identical(
+          coworkMetrics,
+          sdkOmittedValue,
+        )
+            ? this.coworkMetrics
+            : coworkMetrics as BetaAnalyticsCoworkMetrics,
+        designMetrics: identical(
+          designMetrics,
+          sdkOmittedValue,
+        )
+            ? this.designMetrics
+            : designMetrics as BetaAnalyticsDesignMetrics,
+        distinctUserCount: identical(
+          distinctUserCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctUserCount
+            : distinctUserCount as int?,
+        lastActivityDate: identical(
+          lastActivityDate,
+          sdkOmittedValue,
+        )
+            ? this.lastActivityDate
+            : lastActivityDate as String?,
+        officeMetrics: identical(
+          officeMetrics,
+          sdkOmittedValue,
+        )
+            ? this.officeMetrics
+            : officeMetrics as BetaAnalyticsOfficeMetrics,
+        rbacGroupId: identical(rbacGroupId, sdkOmittedValue)
+            ? this.rbacGroupId
+            : rbacGroupId as String?,
+        rbacGroupName: identical(rbacGroupName, sdkOmittedValue)
+            ? this.rbacGroupName
+            : rbacGroupName as String?,
+        scienceMetrics: identical(
+          scienceMetrics,
+          sdkOmittedValue,
+        )
+            ? this.scienceMetrics
+            : scienceMetrics as BetaAnalyticsScienceMetrics,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as BetaAnalyticsUser?,
+        webSearchCount: identical(webSearchCount, sdkOmittedValue)
+            ? this.webSearchCount
+            : webSearchCount as int,
+      );
 
-  factory BetaAnalyticsUserActivity.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaAnalyticsUserActivity(
-    chatMetrics: sdkRequired<BetaAnalyticsChatMetrics>(
-      json['chat_metrics'] != null ? BetaAnalyticsChatMetrics.fromJson(
-        json['chat_metrics'] as Map<String, dynamic>
-      ) : null,
-      'chat_metrics',
-    ),
-    claudeCodeMetrics: sdkRequired<BetaAnalyticsClaudeCodeMetrics>(
-      json['claude_code_metrics'] != null ? BetaAnalyticsClaudeCodeMetrics.fromJson(
-        json['claude_code_metrics'] as Map<String, dynamic>
-      ) : null,
-      'claude_code_metrics',
-    ),
-    coworkMetrics: sdkRequired<BetaAnalyticsCoworkMetrics>(
-      json['cowork_metrics'] != null ? BetaAnalyticsCoworkMetrics.fromJson(
-        json['cowork_metrics'] as Map<String, dynamic>
-      ) : null,
-      'cowork_metrics',
-    ),
-    designMetrics: sdkRequired<BetaAnalyticsDesignMetrics>(
-      json['design_metrics'] != null ? BetaAnalyticsDesignMetrics.fromJson(
-        json['design_metrics'] as Map<String, dynamic>
-      ) : null,
-      'design_metrics',
-    ),
-    distinctUserCount: (json['distinct_user_count'] as num?)?.toInt(),
-    lastActivityDate: json['last_activity_date'] as String?,
-    officeMetrics: sdkRequired<BetaAnalyticsOfficeMetrics>(
-      json['office_metrics'] != null ? BetaAnalyticsOfficeMetrics.fromJson(
-        json['office_metrics'] as Map<String, dynamic>
-      ) : null,
-      'office_metrics',
-    ),
-    rbacGroupId: json['rbac_group_id'] as String?,
-    rbacGroupName: json['rbac_group_name'] as String?,
-    scienceMetrics: sdkRequired<BetaAnalyticsScienceMetrics>(
-      json['science_metrics'] != null ? BetaAnalyticsScienceMetrics.fromJson(
-        json['science_metrics'] as Map<String, dynamic>
-      ) : null,
-      'science_metrics',
-    ),
-    user: json['user'] != null ? BetaAnalyticsUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-    webSearchCount: sdkRequired<int>((json['web_search_count'] as num?)?.toInt(), 'web_search_count'),
-  ), json);
+  factory BetaAnalyticsUserActivity.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAnalyticsUserActivity(
+            chatMetrics: sdkRequired<BetaAnalyticsChatMetrics>(
+              json['chat_metrics'] != null
+                  ? BetaAnalyticsChatMetrics.fromJson(
+                      json['chat_metrics'] as Map<String, dynamic>)
+                  : null,
+              'chat_metrics',
+            ),
+            claudeCodeMetrics: sdkRequired<BetaAnalyticsClaudeCodeMetrics>(
+              json['claude_code_metrics'] != null
+                  ? BetaAnalyticsClaudeCodeMetrics.fromJson(
+                      json['claude_code_metrics'] as Map<String, dynamic>)
+                  : null,
+              'claude_code_metrics',
+            ),
+            coworkMetrics: sdkRequired<BetaAnalyticsCoworkMetrics>(
+              json['cowork_metrics'] != null
+                  ? BetaAnalyticsCoworkMetrics.fromJson(
+                      json['cowork_metrics'] as Map<String, dynamic>)
+                  : null,
+              'cowork_metrics',
+            ),
+            designMetrics: sdkRequired<BetaAnalyticsDesignMetrics>(
+              json['design_metrics'] != null
+                  ? BetaAnalyticsDesignMetrics.fromJson(
+                      json['design_metrics'] as Map<String, dynamic>)
+                  : null,
+              'design_metrics',
+            ),
+            distinctUserCount: (json['distinct_user_count'] as num?)?.toInt(),
+            lastActivityDate: json['last_activity_date'] as String?,
+            officeMetrics: sdkRequired<BetaAnalyticsOfficeMetrics>(
+              json['office_metrics'] != null
+                  ? BetaAnalyticsOfficeMetrics.fromJson(
+                      json['office_metrics'] as Map<String, dynamic>)
+                  : null,
+              'office_metrics',
+            ),
+            rbacGroupId: json['rbac_group_id'] as String?,
+            rbacGroupName: json['rbac_group_name'] as String?,
+            scienceMetrics: sdkRequired<BetaAnalyticsScienceMetrics>(
+              json['science_metrics'] != null
+                  ? BetaAnalyticsScienceMetrics.fromJson(
+                      json['science_metrics'] as Map<String, dynamic>)
+                  : null,
+              'science_metrics',
+            ),
+            user: json['user'] != null
+                ? BetaAnalyticsUser.fromJson(
+                    json['user'] as Map<String, dynamic>)
+                : null,
+            webSearchCount: sdkRequired<int>(
+                (json['web_search_count'] as num?)?.toInt(),
+                'web_search_count'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'chat_metrics': chatMetrics.toJson(),
-    'claude_code_metrics': claudeCodeMetrics.toJson(),
-    'cowork_metrics': coworkMetrics.toJson(),
-    'design_metrics': designMetrics.toJson(),
-    if (distinctUserCount case final value?) 'distinct_user_count': value,
-    if (lastActivityDate case final value?) 'last_activity_date': value,
-    'office_metrics': officeMetrics.toJson(),
-    if (rbacGroupId case final value?) 'rbac_group_id': value,
-    if (rbacGroupName case final value?) 'rbac_group_name': value,
-    'science_metrics': scienceMetrics.toJson(),
-    if (user case final value?) 'user': value.toJson(),
-    'web_search_count': webSearchCount,
-  };
+        'chat_metrics': chatMetrics.toJson(),
+        'claude_code_metrics': claudeCodeMetrics.toJson(),
+        'cowork_metrics': coworkMetrics.toJson(),
+        'design_metrics': designMetrics.toJson(),
+        if (distinctUserCount case final value?) 'distinct_user_count': value,
+        if (lastActivityDate case final value?) 'last_activity_date': value,
+        'office_metrics': officeMetrics.toJson(),
+        if (rbacGroupId case final value?) 'rbac_group_id': value,
+        if (rbacGroupName case final value?) 'rbac_group_name': value,
+        'science_metrics': scienceMetrics.toJson(),
+        if (user case final value?) 'user': value.toJson(),
+        'web_search_count': webSearchCount,
+      };
 }

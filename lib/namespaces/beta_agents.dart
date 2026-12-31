@@ -9,6 +9,7 @@ class BetaAgentsNamespace {
   BetaAgentsNamespace(ClientConfig config) : _config = config {
     versions = BetaAgentsVersionsNamespace(config);
   }
+
   /// Creates an agent with a name, model, and optional configuration for its instructions, tools, skills, and connected
   /// MCP servers. Supply `name` and `model` at minimum; configure `tools` and `mcp_servers` together when connecting an
   /// MCP server.
@@ -161,5 +162,4 @@ class BetaAgentsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

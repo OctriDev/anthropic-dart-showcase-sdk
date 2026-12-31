@@ -6,6 +6,7 @@ part of '../anthropic.dart';
 class BetaOrganizationsCostReportNamespace {
   final ClientConfig _config;
   BetaOrganizationsCostReportNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves time-bucketed cost data for the organization. Use `starting_at` and optionally `ending_at` to set the
   /// RFC 3339 time range, and use `group_by[]` to group results by description or workspace. Follow the `next_page`
   /// cursor in each response to retrieve additional buckets.
@@ -44,7 +45,8 @@ class BetaOrganizationsCostReportNamespace {
     List<String>? anthropicBeta,
     RequestOptions? requestOptions,
   }) async* {
-    yield* cost_report_methods_import.retrieveBetaOrganizationsCostReportPaginated(
+    yield* cost_report_methods_import
+        .retrieveBetaOrganizationsCostReportPaginated(
       _config,
       startingAt: startingAt,
       limit: limit,
@@ -56,5 +58,4 @@ class BetaOrganizationsCostReportNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

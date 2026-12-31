@@ -6,6 +6,7 @@ part of '../anthropic.dart';
 class BetaOrganizationsRateLimitsNamespace {
   final ClientConfig _config;
   BetaOrganizationsRateLimitsNamespace(ClientConfig config) : _config = config;
+
   /// List Messages API rate limits for your organization. Each entry corresponds to one rate-limit group (either a
   /// model family or an API-surface category such as the Files API or Message Batches) and contains the set of limiter
   /// values that apply to it. When `limit` is omitted, every matching entry is returned in a single page; when `limit`
@@ -46,5 +47,4 @@ class BetaOrganizationsRateLimitsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

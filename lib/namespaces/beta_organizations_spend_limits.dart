@@ -6,9 +6,11 @@ part of '../anthropic.dart';
 class BetaOrganizationsSpendLimitsNamespace {
   final ClientConfig _config;
   late final BetaOrganizationsSpendLimitsEffectiveNamespace effective;
-  BetaOrganizationsSpendLimitsNamespace(ClientConfig config) : _config = config {
+  BetaOrganizationsSpendLimitsNamespace(ClientConfig config)
+      : _config = config {
     effective = BetaOrganizationsSpendLimitsEffectiveNamespace(config);
   }
+
   /// Retrieves a configured spend limit by its unique identifier, including its amount, currency, scope, and reset
   /// period. Use `spend_limit_id` to look up a specific limit and inspect its current configuration and timestamps.
   ///
@@ -53,5 +55,4 @@ class BetaOrganizationsSpendLimitsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -67,28 +67,43 @@ Future<BetaManagedAgentsSession> createBetaSessions(ClientConfig config,
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'createBetaSessions',
-          fromJsonRaw: (value) => BetaManagedAgentsSession.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaManagedAgentsSession.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists sessions with cursor-based pagination and optional filters for creation time, agent, memory store, deployment,
 /// and status. Use `include_archived` to include archived sessions and `order` to choose the creation-time sort
@@ -170,29 +185,43 @@ Future<BetaManagedAgentsListSessions> listBetaSessions(ClientConfig config,
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'listBetaSessions',
-          fromJsonRaw: (value) => BetaManagedAgentsListSessions.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaManagedAgentsListSessions.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists sessions with cursor-based pagination and optional filters for creation time, agent, memory store, deployment,
 /// and status. Use `include_archived` to include archived sessions and `order` to choose the creation-time sort
@@ -222,73 +251,68 @@ Future<BetaManagedAgentsListSessions> listBetaSessions(ClientConfig config,
 ///   on more than one Workspace. A credential that belongs to a specific
 ///   Workspace may omit it; if sent, it must match that Workspace.
 Stream<BetaManagedAgentsSession> listBetaSessionsPaginated(
-  ClientConfig config,
-  {
-    int? limit,
-    String? page,
-    bool? includeArchived,
-    String? createdAtGte,
-    String? createdAtGt,
-    String? createdAtLte,
-    String? createdAtLt,
-    String? agentId,
-    int? agentVersion,
-    BetaManagedAgentsListOrder? order,
-    String? memoryStoreId,
-    String? deploymentId,
-    List<BetaManagedAgentsSessionStatus>? statuses,
-    List<String>? anthropicBeta,
-    String? anthropicWorkspaceId,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listBetaSessionsPages(
-      config,
-      limit: limit,
-      page: page,
-      includeArchived: includeArchived,
-      createdAtGte: createdAtGte,
-      createdAtGt: createdAtGt,
-      createdAtLte: createdAtLte,
-      createdAtLt: createdAtLt,
-      agentId: agentId,
-      agentVersion: agentVersion,
-      order: order,
-      memoryStoreId: memoryStoreId,
-      deploymentId: deploymentId,
-      statuses: statuses,
-      anthropicBeta: anthropicBeta,
-      anthropicWorkspaceId: anthropicWorkspaceId,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  int? limit,
+  String? page,
+  bool? includeArchived,
+  String? createdAtGte,
+  String? createdAtGt,
+  String? createdAtLte,
+  String? createdAtLt,
+  String? agentId,
+  int? agentVersion,
+  BetaManagedAgentsListOrder? order,
+  String? memoryStoreId,
+  String? deploymentId,
+  List<BetaManagedAgentsSessionStatus>? statuses,
+  List<String>? anthropicBeta,
+  String? anthropicWorkspaceId,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listBetaSessionsPages(
+    config,
+    limit: limit,
+    page: page,
+    includeArchived: includeArchived,
+    createdAtGte: createdAtGte,
+    createdAtGt: createdAtGt,
+    createdAtLte: createdAtLte,
+    createdAtLt: createdAtLt,
+    agentId: agentId,
+    agentVersion: agentVersion,
+    order: order,
+    memoryStoreId: memoryStoreId,
+    deploymentId: deploymentId,
+    statuses: statuses,
+    anthropicBeta: anthropicBeta,
+    anthropicWorkspaceId: anthropicWorkspaceId,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listBetaSessionsPaginated], each with the answer it came in.
-Stream<SdkPage<BetaManagedAgentsListSessions, BetaManagedAgentsSession>> listBetaSessionsPages(
-  ClientConfig config,
-  {
-    int? limit,
-    String? page,
-    bool? includeArchived,
-    String? createdAtGte,
-    String? createdAtGt,
-    String? createdAtLte,
-    String? createdAtLt,
-    String? agentId,
-    int? agentVersion,
-    BetaManagedAgentsListOrder? order,
-    String? memoryStoreId,
-    String? deploymentId,
-    List<BetaManagedAgentsSessionStatus>? statuses,
-    List<String>? anthropicBeta,
-    String? anthropicWorkspaceId,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<BetaManagedAgentsListSessions, BetaManagedAgentsSession>>
+    listBetaSessionsPages(
+  ClientConfig config, {
+  int? limit,
+  String? page,
+  bool? includeArchived,
+  String? createdAtGte,
+  String? createdAtGt,
+  String? createdAtLte,
+  String? createdAtLt,
+  String? agentId,
+  int? agentVersion,
+  BetaManagedAgentsListOrder? order,
+  String? memoryStoreId,
+  String? deploymentId,
+  List<BetaManagedAgentsSessionStatus>? statuses,
+  List<String>? anthropicBeta,
+  String? anthropicWorkspaceId,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await listBetaSessions(
@@ -320,7 +344,6 @@ Stream<SdkPage<BetaManagedAgentsListSessions, BetaManagedAgentsSession>> listBet
   }
 }
 
-
 /// Retrieves a session by its identifier, including its status, agent snapshot, resources, usage, and timing
 /// statistics. Use `session_id` to select the session you need to inspect. The response includes the session's archive
 /// timestamp when it has been archived.
@@ -336,37 +359,53 @@ Future<BetaManagedAgentsSession> retrieveBetaSessions(ClientConfig config,
     List<String>? anthropicBeta,
     String? anthropicWorkspaceId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaManagedAgentsSession>('GET',
+  return (await sdkRequest<BetaManagedAgentsSession>(
+          'GET',
           '/v1/sessions'
-'/${SdkUtils.pathSegment('session_id', sessionId)}?beta=true',
+              '/${SdkUtils.pathSegment('session_id', sessionId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'retrieveBetaSessions',
-          fromJsonRaw: (value) => BetaManagedAgentsSession.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaManagedAgentsSession.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates selected properties of a session while preserving fields you omit. Use `title`, `metadata`, `agent`, or
 /// `budget` as needed; `vault_ids` is reserved and requests that set it are rejected. Mid-session agent updates can
@@ -404,9 +443,10 @@ Future<BetaManagedAgentsSession> updateBetaSessions(ClientConfig config,
     BetaManagedAgentsSessionAgentUpdate? agent,
     BetaManagedAgentsBudget? budget,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaManagedAgentsSession>('POST',
+  return (await sdkRequest<BetaManagedAgentsSession>(
+          'POST',
           '/v1/sessions'
-'/${SdkUtils.pathSegment('session_id', sessionId)}?beta=true',
+              '/${SdkUtils.pathSegment('session_id', sessionId)}?beta=true',
           config: config,
           body: {
             'title': SdkUtils.optional(title),
@@ -420,28 +460,43 @@ Future<BetaManagedAgentsSession> updateBetaSessions(ClientConfig config,
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'updateBetaSessions',
-          fromJsonRaw: (value) => BetaManagedAgentsSession.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaManagedAgentsSession.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes a session permanently. Supply the session identifier for the session you want to remove. A successful
 /// response confirms deletion and includes the deleted session's identifier.
@@ -457,37 +512,53 @@ Future<BetaManagedAgentsDeletedSession> deleteBetaSessions(ClientConfig config,
     List<String>? anthropicBeta,
     String? anthropicWorkspaceId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaManagedAgentsDeletedSession>('DELETE',
+  return (await sdkRequest<BetaManagedAgentsDeletedSession>(
+          'DELETE',
           '/v1/sessions'
-'/${SdkUtils.pathSegment('session_id', sessionId)}?beta=true',
+              '/${SdkUtils.pathSegment('session_id', sessionId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'deleteBetaSessions',
-          fromJsonRaw: (value) => BetaManagedAgentsDeletedSession.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaManagedAgentsDeletedSession.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Archives a session, marking it as archived while retaining its session record. Use this operation when the session
 /// should no longer be active; the response includes the session's `archived_at` value and other session details.
@@ -503,33 +574,50 @@ Future<BetaManagedAgentsSession> archiveBetaSessions(ClientConfig config,
     List<String>? anthropicBeta,
     String? anthropicWorkspaceId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaManagedAgentsSession>('POST',
+  return (await sdkRequest<BetaManagedAgentsSession>(
+          'POST',
           '/v1/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/archive?beta=true',
+              '/archive?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'archiveBetaSessions',
-          fromJsonRaw: (value) => BetaManagedAgentsSession.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaManagedAgentsSession.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

@@ -8,12 +8,15 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsURLMCPServerParams implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsURLMCPServerParamsType type;
+
   /// Unique name for this server, referenced by mcp_toolset configurations. 1-255 characters.
   final String name;
+
   /// Endpoint URL for the MCP server.
   final String url;
 
-  const BetaManagedAgentsURLMCPServerParams({required this.type, required this.name, required this.url});
+  const BetaManagedAgentsURLMCPServerParams(
+      {required this.type, required this.name, required this.url});
 
   BetaManagedAgentsURLMCPServerParams Function({
     BetaManagedAgentsURLMCPServerParamsType type,
@@ -25,26 +28,35 @@ class BetaManagedAgentsURLMCPServerParams implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => BetaManagedAgentsURLMCPServerParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsURLMCPServerParamsType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      BetaManagedAgentsURLMCPServerParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsURLMCPServerParamsType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory BetaManagedAgentsURLMCPServerParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsURLMCPServerParams(
-    type: sdkRequired<BetaManagedAgentsURLMCPServerParamsType>(
-      json['type'] != null ? BetaManagedAgentsURLMCPServerParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory BetaManagedAgentsURLMCPServerParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsURLMCPServerParams(
+            type: sdkRequired<BetaManagedAgentsURLMCPServerParamsType>(
+              json['type'] != null
+                  ? BetaManagedAgentsURLMCPServerParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name,
-    'url': url,
-  };
+        'type': type.toJson(),
+        'name': name,
+        'url': url,
+      };
 }

@@ -8,10 +8,13 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsReadToolConfig implements SdkJsonModel {
   /// Required `string` value serialized in the `type` wire field.
   final BetaManagedAgentsReadToolConfigType type;
+
   /// Required `string` value serialized in the `name` wire field.
   final BetaManagedAgentsReadToolConfigName name;
+
   /// Required `boolean` value serialized in the `enabled` wire field.
   final bool enabled;
+
   /// Permission policy for tool execution.
   final BetaManagedAgentsPermissionPolicy permissionPolicy;
 
@@ -34,38 +37,58 @@ class BetaManagedAgentsReadToolConfig implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
     Object? permissionPolicy = sdkOmittedValue,
-  }) => BetaManagedAgentsReadToolConfig(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsReadToolConfigType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as BetaManagedAgentsReadToolConfigName,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-    permissionPolicy: identical(
-      permissionPolicy,
-      sdkOmittedValue,
-    ) ? this.permissionPolicy : permissionPolicy as BetaManagedAgentsPermissionPolicy,
-  );
+  }) =>
+      BetaManagedAgentsReadToolConfig(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsReadToolConfigType,
+        name: identical(name, sdkOmittedValue)
+            ? this.name
+            : name as BetaManagedAgentsReadToolConfigName,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+        permissionPolicy: identical(
+          permissionPolicy,
+          sdkOmittedValue,
+        )
+            ? this.permissionPolicy
+            : permissionPolicy as BetaManagedAgentsPermissionPolicy,
+      );
 
   factory BetaManagedAgentsReadToolConfig.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsReadToolConfig(
-    type: sdkRequired<BetaManagedAgentsReadToolConfigType>(
-      json['type'] != null ? BetaManagedAgentsReadToolConfigType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<BetaManagedAgentsReadToolConfigName>(
-      json['name'] != null ? BetaManagedAgentsReadToolConfigName.fromJson(json['name'] as String) : null,
-      'name',
-    ),
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-    permissionPolicy: sdkRequired<BetaManagedAgentsPermissionPolicy>(
-      json['permission_policy'] != null ? BetaManagedAgentsPermissionPolicy.fromJson(json['permission_policy']) : null,
-      'permission_policy',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsReadToolConfig(
+            type: sdkRequired<BetaManagedAgentsReadToolConfigType>(
+              json['type'] != null
+                  ? BetaManagedAgentsReadToolConfigType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<BetaManagedAgentsReadToolConfigName>(
+              json['name'] != null
+                  ? BetaManagedAgentsReadToolConfigName.fromJson(
+                      json['name'] as String)
+                  : null,
+              'name',
+            ),
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+            permissionPolicy: sdkRequired<BetaManagedAgentsPermissionPolicy>(
+              json['permission_policy'] != null
+                  ? BetaManagedAgentsPermissionPolicy.fromJson(
+                      json['permission_policy'])
+                  : null,
+              'permission_policy',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name.toJson(),
-    'enabled': enabled,
-    'permission_policy': permissionPolicy.toJson(),
-  };
+        'type': type.toJson(),
+        'name': name.toJson(),
+        'enabled': enabled,
+        'permission_policy': permissionPolicy.toJson(),
+      };
 }

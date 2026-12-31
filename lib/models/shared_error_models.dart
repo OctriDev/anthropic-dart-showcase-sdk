@@ -8,12 +8,15 @@ part of 'shared_error.dart';
 class ErrorResponse implements SdkJsonModel {
   /// Required API value serialized in the `error` wire field.
   final ErrorResponseError error;
+
   /// Required `string` value serialized in the `request_id` wire field.
   final String? requestId;
+
   /// Required `string` value serialized in the `type` wire field.
   final ErrorResponseType type;
 
-  const ErrorResponse({required this.error, required this.requestId, required this.type});
+  const ErrorResponse(
+      {required this.error, required this.requestId, required this.type});
 
   ErrorResponse Function({
     ErrorResponseError error,
@@ -25,30 +28,43 @@ class ErrorResponse implements SdkJsonModel {
     Object? error = sdkOmittedValue,
     Object? requestId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ErrorResponse(
-    error: identical(error, sdkOmittedValue) ? this.error : error as ErrorResponseError,
-    requestId: identical(requestId, sdkOmittedValue) ? this.requestId : requestId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ErrorResponseType,
-  );
+  }) =>
+      ErrorResponse(
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as ErrorResponseError,
+        requestId: identical(requestId, sdkOmittedValue)
+            ? this.requestId
+            : requestId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ErrorResponseType,
+      );
 
-  factory ErrorResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ErrorResponse(
-    error: sdkRequired<ErrorResponseError>(
-      json['error'] != null ? ErrorResponseError.fromJson(json['error']) : null,
-      'error',
-    ),
-    requestId: json['request_id'] as String?,
-    type: sdkRequired<ErrorResponseType>(
-      json['type'] != null ? ErrorResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ErrorResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ErrorResponse(
+        error: sdkRequired<ErrorResponseError>(
+          json['error'] != null
+              ? ErrorResponseError.fromJson(json['error'])
+              : null,
+          'error',
+        ),
+        requestId: json['request_id'] as String?,
+        type: sdkRequired<ErrorResponseType>(
+          json['type'] != null
+              ? ErrorResponseType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'error': error.toJson(),
-    'request_id': requestId,
-    'type': type.toJson(),
-  };
+        'error': error.toJson(),
+        'request_id': requestId,
+        'type': type.toJson(),
+      };
 }
 
 sealed class ErrorResponseError extends SdkUnion {
@@ -57,69 +73,108 @@ sealed class ErrorResponseError extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = InvalidRequestError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ErrorResponseErrorInvalidRequest(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ErrorResponseErrorInvalidRequest(value);
+        }
       } catch (_) {}
       try {
         final value = AuthenticationError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ErrorResponseErrorAuthentication(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ErrorResponseErrorAuthentication(value);
+        }
       } catch (_) {}
       try {
         final value = BillingError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ErrorResponseErrorBilling(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ErrorResponseErrorBilling(value);
+        }
       } catch (_) {}
       try {
         final value = PermissionError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ErrorResponseErrorPermission(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ErrorResponseErrorPermission(value);
+        }
       } catch (_) {}
       try {
         final value = NotFoundError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ErrorResponseErrorNotFound(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ErrorResponseErrorNotFound(value);
+        }
       } catch (_) {}
       try {
         final value = RateLimitError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ErrorResponseErrorRateLimit(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ErrorResponseErrorRateLimit(value);
+        }
       } catch (_) {}
       try {
         final value = GatewayTimeoutError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ErrorResponseErrorGatewayTimeout(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ErrorResponseErrorGatewayTimeout(value);
+        }
       } catch (_) {}
       try {
         final value = APIError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ErrorResponseErrorAPI(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ErrorResponseErrorAPI(value);
+        }
       } catch (_) {}
       try {
         final value = OverloadedError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ErrorResponseErrorOverloaded(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ErrorResponseErrorOverloaded(value);
+        }
       } catch (_) {}
     }
     try {
-      return ErrorResponseErrorInvalidRequest(InvalidRequestError.fromJson(json as Map<String, dynamic>));
+      return ErrorResponseErrorInvalidRequest(
+          InvalidRequestError.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ErrorResponseErrorAuthentication(AuthenticationError.fromJson(json as Map<String, dynamic>));
+      return ErrorResponseErrorAuthentication(
+          AuthenticationError.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return ErrorResponseErrorBilling(BillingError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ErrorResponseErrorPermission(PermissionError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ErrorResponseErrorNotFound(NotFoundError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ErrorResponseErrorRateLimit(RateLimitError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return ErrorResponseErrorGatewayTimeout(GatewayTimeoutError.fromJson(json as Map<String, dynamic>));
+      return ErrorResponseErrorBilling(
+          BillingError.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return ErrorResponseErrorAPI(APIError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ErrorResponseErrorOverloaded(OverloadedError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "api_error",
-        "authentication_error",
-        "billing_error",
-        "invalid_request_error",
-        "not_found_error",
-        "overloaded_error",
-        "permission_error",
-        "rate_limit_error",
-        "timeout_error",
-      }.contains(json["type"])
-    ) {
+    try {
+      return ErrorResponseErrorPermission(
+          PermissionError.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ErrorResponseErrorNotFound(
+          NotFoundError.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ErrorResponseErrorRateLimit(
+          RateLimitError.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ErrorResponseErrorGatewayTimeout(
+          GatewayTimeoutError.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ErrorResponseErrorAPI(
+          APIError.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ErrorResponseErrorOverloaded(
+          OverloadedError.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "api_error",
+          "authentication_error",
+          "billing_error",
+          "invalid_request_error",
+          "not_found_error",
+          "overloaded_error",
+          "permission_error",
+          "rate_limit_error",
+          "timeout_error",
+        }.contains(json["type"])) {
       return UnknownErrorResponseError(json);
     }
     throw FormatException("No variant matched for ErrorResponseError");
@@ -129,61 +184,72 @@ sealed class ErrorResponseError extends SdkUnion {
 final class ErrorResponseErrorInvalidRequest extends ErrorResponseError {
   final InvalidRequestError value;
   const ErrorResponseErrorInvalidRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ErrorResponseErrorAuthentication extends ErrorResponseError {
   final AuthenticationError value;
   const ErrorResponseErrorAuthentication(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ErrorResponseErrorBilling extends ErrorResponseError {
   final BillingError value;
   const ErrorResponseErrorBilling(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ErrorResponseErrorPermission extends ErrorResponseError {
   final PermissionError value;
   const ErrorResponseErrorPermission(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ErrorResponseErrorNotFound extends ErrorResponseError {
   final NotFoundError value;
   const ErrorResponseErrorNotFound(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ErrorResponseErrorRateLimit extends ErrorResponseError {
   final RateLimitError value;
   const ErrorResponseErrorRateLimit(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ErrorResponseErrorGatewayTimeout extends ErrorResponseError {
   final GatewayTimeoutError value;
   const ErrorResponseErrorGatewayTimeout(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ErrorResponseErrorAPI extends ErrorResponseError {
   final APIError value;
   const ErrorResponseErrorAPI(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ErrorResponseErrorOverloaded extends ErrorResponseError {
   final OverloadedError value;
   const ErrorResponseErrorOverloaded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ErrorResponseError] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownErrorResponseError extends ErrorResponseError {
   final Map<String, dynamic> raw;
   const UnknownErrorResponseError(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

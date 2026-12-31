@@ -6,9 +6,11 @@ part of '../anthropic.dart';
 class BetaOrganizationsServiceAccountsNamespace {
   final ClientConfig _config;
   late final BetaOrganizationsServiceAccountsWorkspacesNamespace workspaces;
-  BetaOrganizationsServiceAccountsNamespace(ClientConfig config) : _config = config {
+  BetaOrganizationsServiceAccountsNamespace(ClientConfig config)
+      : _config = config {
     workspaces = BetaOrganizationsServiceAccountsWorkspacesNamespace(config);
   }
+
   /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
   /// workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Create a
   /// service account. A service account is a named workload identity that federation rules target. `organization_role`
@@ -63,7 +65,8 @@ class BetaOrganizationsServiceAccountsNamespace {
     List<String>? anthropicBeta,
     RequestOptions? requestOptions,
   }) async* {
-    yield* service_accounts_methods.listBetaOrganizationsServiceAccountsPaginated(
+    yield* service_accounts_methods
+        .listBetaOrganizationsServiceAccountsPaginated(
       _config,
       limit: limit,
       page: page,
@@ -125,5 +128,4 @@ class BetaOrganizationsServiceAccountsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

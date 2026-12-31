@@ -5,7 +5,9 @@ part of '../anthropic.dart';
 
 class BetaOrganizationsFederationIssuersNamespace {
   final ClientConfig _config;
-  BetaOrganizationsFederationIssuersNamespace(ClientConfig config) : _config = config;
+  BetaOrganizationsFederationIssuersNamespace(ClientConfig config)
+      : _config = config;
+
   /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
   /// workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Register an
   /// OIDC issuer that Anthropic will trust for workload identity federation in your organization. The `jwks` field
@@ -37,13 +39,12 @@ class BetaOrganizationsFederationIssuersNamespace {
   /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
   /// workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List
   /// federation issuers in your organization. Archived issuers are excluded unless `include_archived=true`.
-  Future<BetaFederationIssuerListResponse>
-      list(
-          {int? limit,
-          String? page,
-          bool? includeArchived,
-          List<String>? anthropicBeta,
-          RequestOptions? requestOptions}) async {
+  Future<BetaFederationIssuerListResponse> list(
+      {int? limit,
+      String? page,
+      bool? includeArchived,
+      List<String>? anthropicBeta,
+      RequestOptions? requestOptions}) async {
     return federation_issuers_methods.listBetaOrganizationsFederationIssuers(
       _config,
       limit: limit,
@@ -64,7 +65,8 @@ class BetaOrganizationsFederationIssuersNamespace {
     List<String>? anthropicBeta,
     RequestOptions? requestOptions,
   }) async* {
-    yield* federation_issuers_methods.listBetaOrganizationsFederationIssuersPaginated(
+    yield* federation_issuers_methods
+        .listBetaOrganizationsFederationIssuersPaginated(
       _config,
       limit: limit,
       page: page,
@@ -81,7 +83,8 @@ class BetaOrganizationsFederationIssuersNamespace {
       {required String federationIssuerId,
       List<String>? anthropicBeta,
       RequestOptions? requestOptions}) async {
-    return federation_issuers_methods.retrieveBetaOrganizationsFederationIssuers(
+    return federation_issuers_methods
+        .retrieveBetaOrganizationsFederationIssuers(
       _config,
       federationIssuerId: federationIssuerId,
       anthropicBeta: anthropicBeta,
@@ -134,5 +137,4 @@ class BetaOrganizationsFederationIssuersNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -8,29 +8,39 @@ part of 'shared_beta_dream.dart';
 class BetaDreamModelConfig implements SdkJsonModel {
   /// Model identifier, e.g. "claude-opus-5". 1-256 characters.
   final String id;
+
   /// Inference speed mode. Defaults to `standard`.
   final BetaSpeed? speed;
 
   const BetaDreamModelConfig({required this.id, this.speed});
 
-  BetaDreamModelConfig Function({String id, BetaSpeed? speed}) get copyWith => _copyWith;
+  BetaDreamModelConfig Function({String id, BetaSpeed? speed}) get copyWith =>
+      _copyWith;
 
   BetaDreamModelConfig _copyWith({
     Object? id = sdkOmittedValue,
     Object? speed = sdkOmittedValue,
-  }) => BetaDreamModelConfig(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    speed: identical(speed, sdkOmittedValue) ? this.speed : speed as BetaSpeed?,
-  );
+  }) =>
+      BetaDreamModelConfig(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        speed: identical(speed, sdkOmittedValue)
+            ? this.speed
+            : speed as BetaSpeed?,
+      );
 
-  factory BetaDreamModelConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaDreamModelConfig(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    speed: json['speed'] != null ? BetaSpeed.fromJson(json['speed'] as String) : null,
-  ), json);
+  factory BetaDreamModelConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaDreamModelConfig(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            speed: json['speed'] != null
+                ? BetaSpeed.fromJson(json['speed'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    if (speed case final value?) 'speed': value.toJson(),
-  };
+        'id': id,
+        if (speed case final value?) 'speed': value.toJson(),
+      };
 }

@@ -6,6 +6,7 @@ part of '../anthropic.dart';
 class BetaModelsNamespace {
   final ClientConfig _config;
   BetaModelsNamespace(ClientConfig config) : _config = config;
+
   /// List available models. The Models API response can be used to determine which models are available for use in the
   /// API. More recently released models are listed first.
   Future<BetaListResponseModelInfo> list(
@@ -41,5 +42,4 @@ class BetaModelsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -9,18 +9,25 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsDeploymentRun implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsDeploymentRunType type;
+
   /// Unique identifier for this run (`drun_...`).
   final String id;
+
   /// ID of the deployment that produced this run.
   final String deploymentId;
+
   /// What triggered this run and trigger-specific metadata.
   final BetaManagedAgentsTriggerContext triggerContext;
+
   /// Populated on success. Null on creation failure. Exactly one of `session_id` or `error` is non-null.
   final String? sessionId;
+
   /// Populated on creation failure. Null on success. Exactly one of `session_id` or `error` is non-null.
   final BetaManagedAgentsRunError? error;
+
   /// Snapshot of the agent at fire time. Always fully resolved — deployments pin agent + version.
   final BetaManagedAgentsAgentReference agent;
+
   /// Time this run record was persisted.
   final String createdAt;
 
@@ -55,50 +62,80 @@ class BetaManagedAgentsDeploymentRun implements SdkJsonModel {
     Object? error = sdkOmittedValue,
     Object? agent = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => BetaManagedAgentsDeploymentRun(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsDeploymentRunType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    deploymentId: identical(deploymentId, sdkOmittedValue) ? this.deploymentId : deploymentId as String,
-    triggerContext: identical(
-      triggerContext,
-      sdkOmittedValue,
-    ) ? this.triggerContext : triggerContext as BetaManagedAgentsTriggerContext,
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String?,
-    error: identical(error, sdkOmittedValue) ? this.error : error as BetaManagedAgentsRunError?,
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaManagedAgentsAgentReference,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-  );
+  }) =>
+      BetaManagedAgentsDeploymentRun(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsDeploymentRunType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        deploymentId: identical(deploymentId, sdkOmittedValue)
+            ? this.deploymentId
+            : deploymentId as String,
+        triggerContext: identical(
+          triggerContext,
+          sdkOmittedValue,
+        )
+            ? this.triggerContext
+            : triggerContext as BetaManagedAgentsTriggerContext,
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String?,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as BetaManagedAgentsRunError?,
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaManagedAgentsAgentReference,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+      );
 
   factory BetaManagedAgentsDeploymentRun.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsDeploymentRun(
-    type: sdkRequired<BetaManagedAgentsDeploymentRunType>(
-      json['type'] != null ? BetaManagedAgentsDeploymentRunType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    deploymentId: sdkRequired<String>(json['deployment_id'] as String?, 'deployment_id'),
-    triggerContext: sdkRequired<BetaManagedAgentsTriggerContext>(
-      json['trigger_context'] != null ? BetaManagedAgentsTriggerContext.fromJson(json['trigger_context']) : null,
-      'trigger_context',
-    ),
-    sessionId: json['session_id'] as String?,
-    error: json['error'] != null ? BetaManagedAgentsRunError.fromJson(json['error']) : null,
-    agent: sdkRequired<BetaManagedAgentsAgentReference>(
-      json['agent'] != null ? BetaManagedAgentsAgentReference.fromJson(json['agent'] as Map<String, dynamic>) : null,
-      'agent',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsDeploymentRun(
+            type: sdkRequired<BetaManagedAgentsDeploymentRunType>(
+              json['type'] != null
+                  ? BetaManagedAgentsDeploymentRunType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            deploymentId: sdkRequired<String>(
+                json['deployment_id'] as String?, 'deployment_id'),
+            triggerContext: sdkRequired<BetaManagedAgentsTriggerContext>(
+              json['trigger_context'] != null
+                  ? BetaManagedAgentsTriggerContext.fromJson(
+                      json['trigger_context'])
+                  : null,
+              'trigger_context',
+            ),
+            sessionId: json['session_id'] as String?,
+            error: json['error'] != null
+                ? BetaManagedAgentsRunError.fromJson(json['error'])
+                : null,
+            agent: sdkRequired<BetaManagedAgentsAgentReference>(
+              json['agent'] != null
+                  ? BetaManagedAgentsAgentReference.fromJson(
+                      json['agent'] as Map<String, dynamic>)
+                  : null,
+              'agent',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'deployment_id': deploymentId,
-    'trigger_context': triggerContext.toJson(),
-    'session_id': sessionId,
-    'error': error?.toJson(),
-    'agent': agent.toJson(),
-    'created_at': createdAt,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'deployment_id': deploymentId,
+        'trigger_context': triggerContext.toJson(),
+        'session_id': sessionId,
+        'error': error?.toJson(),
+        'agent': agent.toJson(),
+        'created_at': createdAt,
+      };
 }

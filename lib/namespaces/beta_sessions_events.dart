@@ -6,6 +6,7 @@ part of '../anthropic.dart';
 class BetaSessionsEventsNamespace {
   final ClientConfig _config;
   BetaSessionsEventsNamespace(ClientConfig config) : _config = config;
+
   /// Lists events for a session in pages, ordered by their processing time. Filter by event type or creation-time
   /// bounds, and use `page` with the cursor returned as `next_page` to continue through results. The `created_at`
   /// filters are applied to each event's `processed_at` value.
@@ -111,5 +112,4 @@ class BetaSessionsEventsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -10,54 +10,65 @@ sealed class BetaResponseWebFetchToolResultBlockContent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaResponseWebFetchToolResultError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseWebFetchToolResultBlockContentError(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseWebFetchToolResultBlockContentError(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseWebFetchResultBlock.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaResponseWebFetchToolResultBlockContentBetaResponseWebFetchResultBlock(value);
+          return BetaResponseWebFetchToolResultBlockContentBetaResponseWebFetchResultBlock(
+              value);
         }
       } catch (_) {}
     }
     try {
       return BetaResponseWebFetchToolResultBlockContentError(
-        BetaResponseWebFetchToolResultError.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseWebFetchToolResultError.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseWebFetchToolResultBlockContentBetaResponseWebFetchResultBlock(
-        BetaResponseWebFetchResultBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseWebFetchResultBlock.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "web_fetch_tool_result_error",
-        "web_fetch_result",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "web_fetch_tool_result_error",
+          "web_fetch_result",
+        }.contains(json["type"])) {
       return UnknownBetaResponseWebFetchToolResultBlockContent(json);
     }
-    throw FormatException("No variant matched for BetaResponseWebFetchToolResultBlockContent");
+    throw FormatException(
+        "No variant matched for BetaResponseWebFetchToolResultBlockContent");
   }
 }
 
-final class BetaResponseWebFetchToolResultBlockContentError extends BetaResponseWebFetchToolResultBlockContent {
+final class BetaResponseWebFetchToolResultBlockContentError
+    extends BetaResponseWebFetchToolResultBlockContent {
   final BetaResponseWebFetchToolResultError value;
   const BetaResponseWebFetchToolResultBlockContentError(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponseWebFetchToolResultBlockContentBetaResponseWebFetchResultBlock
-  extends BetaResponseWebFetchToolResultBlockContent {
+    extends BetaResponseWebFetchToolResultBlockContent {
   final BetaResponseWebFetchResultBlock value;
-  const BetaResponseWebFetchToolResultBlockContentBetaResponseWebFetchResultBlock(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponseWebFetchToolResultBlockContentBetaResponseWebFetchResultBlock(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaResponseWebFetchToolResultBlockContent] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaResponseWebFetchToolResultBlockContent extends BetaResponseWebFetchToolResultBlockContent {
+final class UnknownBetaResponseWebFetchToolResultBlockContent
+    extends BetaResponseWebFetchToolResultBlockContent {
   final Map<String, dynamic> raw;
   const UnknownBetaResponseWebFetchToolResultBlockContent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

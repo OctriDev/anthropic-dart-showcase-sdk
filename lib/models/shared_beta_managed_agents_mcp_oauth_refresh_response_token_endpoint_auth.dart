@@ -4,84 +4,103 @@
 part of 'shared_beta_managed_agents.dart';
 
 // shared_beta_managed_agents domain models
-sealed class BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth extends SdkUnion {
+sealed class BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth
+    extends SdkUnion {
   const BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth();
-  factory BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth.fromJson(Object? json) {
+  factory BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = BetaManagedAgentsTokenEndpointAuthNoneResponse.fromJson(json);
+        final value =
+            BetaManagedAgentsTokenEndpointAuthNoneResponse.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthNone(value);
+          return BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthNone(
+              value);
         }
       } catch (_) {}
       try {
-        final value = BetaManagedAgentsTokenEndpointAuthBasicResponse.fromJson(json);
+        final value =
+            BetaManagedAgentsTokenEndpointAuthBasicResponse.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthBasic(value);
+          return BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthBasic(
+              value);
         }
       } catch (_) {}
       try {
-        final value = BetaManagedAgentsTokenEndpointAuthPostResponse.fromJson(json);
+        final value =
+            BetaManagedAgentsTokenEndpointAuthPostResponse.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthPost(value);
+          return BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthPost(
+              value);
         }
       } catch (_) {}
     }
     try {
       return BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthNone(
-        BetaManagedAgentsTokenEndpointAuthNoneResponse.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsTokenEndpointAuthNoneResponse.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthBasic(
-        BetaManagedAgentsTokenEndpointAuthBasicResponse.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsTokenEndpointAuthBasicResponse.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthPost(
-        BetaManagedAgentsTokenEndpointAuthPostResponse.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsTokenEndpointAuthPostResponse.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "none",
-        "client_secret_basic",
-        "client_secret_post",
-      }.contains(json["type"])
-    ) {
-      return UnknownBetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth(json);
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "none",
+          "client_secret_basic",
+          "client_secret_post",
+        }.contains(json["type"])) {
+      return UnknownBetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth(
+          json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth");
   }
 }
 
 final class BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthNone
-  extends BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth {
+    extends BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth {
   final BetaManagedAgentsTokenEndpointAuthNoneResponse value;
-  const BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthNone(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthNone(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthBasic
-  extends BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth {
+    extends BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth {
   final BetaManagedAgentsTokenEndpointAuthBasicResponse value;
-  const BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthBasic(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthBasic(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthPost
-  extends BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth {
+    extends BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth {
   final BetaManagedAgentsTokenEndpointAuthPostResponse value;
-  const BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthPost(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthPost(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth] whose `type` names no branch this SDK knows, kept as
 /// received.
 final class UnknownBetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth
-  extends BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth {
+    extends BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth {
   final Map<String, dynamic> raw;
-  const UnknownBetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  const UnknownBetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth(
+      this.raw);
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

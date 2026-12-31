@@ -8,16 +8,22 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsVault implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsVaultType type;
+
   /// Unique identifier for the vault.
   final String id;
+
   /// Human-readable name for the vault.
   final String displayName;
+
   /// Arbitrary key-value metadata attached to the vault.
   final Map<String, String> metadata;
+
   /// A timestamp in RFC 3339 format
   final String createdAt;
+
   /// A timestamp in RFC 3339 format
   final String updatedAt;
+
   /// When the vault was archived. Null if not archived.
   final String? archivedAt;
 
@@ -49,42 +55,64 @@ class BetaManagedAgentsVault implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? archivedAt = sdkOmittedValue,
-  }) => BetaManagedAgentsVault(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsVaultType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    displayName: identical(displayName, sdkOmittedValue) ? this.displayName : displayName as String,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String>,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    archivedAt: identical(archivedAt, sdkOmittedValue) ? this.archivedAt : archivedAt as String?,
-  );
+  }) =>
+      BetaManagedAgentsVault(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsVaultType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        displayName: identical(displayName, sdkOmittedValue)
+            ? this.displayName
+            : displayName as String,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String>,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        archivedAt: identical(archivedAt, sdkOmittedValue)
+            ? this.archivedAt
+            : archivedAt as String?,
+      );
 
-  factory BetaManagedAgentsVault.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaManagedAgentsVault(
-    type: sdkRequired<BetaManagedAgentsVaultType>(
-      json['type'] != null ? BetaManagedAgentsVaultType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    displayName: sdkRequired<String>(json['display_name'] as String?, 'display_name'),
-    metadata: sdkRequired<Map<String, String>>(
-      json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-        (key, value) => MapEntry(key, value as String)
-      ),
-      'metadata',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    archivedAt: json['archived_at'] as String?,
-  ), json);
+  factory BetaManagedAgentsVault.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsVault(
+            type: sdkRequired<BetaManagedAgentsVaultType>(
+              json['type'] != null
+                  ? BetaManagedAgentsVaultType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            displayName: sdkRequired<String>(
+                json['display_name'] as String?, 'display_name'),
+            metadata: sdkRequired<Map<String, String>>(
+              json['metadata'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['metadata'] as Map)
+                      .map((key, value) => MapEntry(key, value as String)),
+              'metadata',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            archivedAt: json['archived_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'display_name': displayName,
-    'metadata': metadata,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'archived_at': archivedAt,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'display_name': displayName,
+        'metadata': metadata,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'archived_at': archivedAt,
+      };
 }

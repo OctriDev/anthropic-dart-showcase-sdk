@@ -5,46 +5,61 @@ part of 'stream_beta_true.dart';
 
 // stream_beta_true domain models
 final class BetaManagedAgentsStreamSessionEventsThreadStatusRescheduledEvent
-  extends BetaManagedAgentsStreamSessionEvents {
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsSessionThreadStatusRescheduledEvent value;
-  const BetaManagedAgentsStreamSessionEventsThreadStatusRescheduledEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsStreamSessionEventsThreadStatusRescheduledEvent(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsUpdatedEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsUpdatedEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsSessionUpdatedEvent value;
   const BetaManagedAgentsStreamSessionEventsUpdatedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsEventStartEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsEventStartEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsEventStartEvent value;
   const BetaManagedAgentsStreamSessionEventsEventStartEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsEventDeltaEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsEventDeltaEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsEventDeltaEvent value;
   const BetaManagedAgentsStreamSessionEventsEventDeltaEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsSystemMessageEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsSystemMessageEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsSystemMessageEvent value;
   const BetaManagedAgentsStreamSessionEventsSystemMessageEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsUsageEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsUsageEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsSessionUsageEvent value;
   const BetaManagedAgentsStreamSessionEventsUsageEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsStreamSessionEvents] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsStreamSessionEvents extends BetaManagedAgentsStreamSessionEvents {
+final class UnknownBetaManagedAgentsStreamSessionEvents
+    extends BetaManagedAgentsStreamSessionEvents {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsStreamSessionEvents(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

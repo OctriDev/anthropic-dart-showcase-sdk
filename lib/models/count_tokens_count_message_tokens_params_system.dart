@@ -7,24 +7,32 @@ part of 'count_tokens.dart';
 sealed class CountMessageTokensParamsSystem extends SdkUnion {
   const CountMessageTokensParamsSystem();
   factory CountMessageTokensParamsSystem.fromJson(Object? json) {
-    if (json is String) { return CountMessageTokensParamsSystemString(json); }
-    if (json is List) {
-      return CountMessageTokensParamsSystemList(
-        json.map((item) => RequestTextBlock.fromJson(item as Map<String, dynamic>)).toList()
-      );
+    if (json is String) {
+      return CountMessageTokensParamsSystemString(json);
     }
-    throw FormatException("No variant matched for CountMessageTokensParamsSystem");
+    if (json is List) {
+      return CountMessageTokensParamsSystemList(json
+          .map(
+              (item) => RequestTextBlock.fromJson(item as Map<String, dynamic>))
+          .toList());
+    }
+    throw FormatException(
+        "No variant matched for CountMessageTokensParamsSystem");
   }
 }
 
-final class CountMessageTokensParamsSystemString extends CountMessageTokensParamsSystem {
+final class CountMessageTokensParamsSystemString
+    extends CountMessageTokensParamsSystem {
   final String value;
   const CountMessageTokensParamsSystemString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class CountMessageTokensParamsSystemList extends CountMessageTokensParamsSystem {
+final class CountMessageTokensParamsSystemList
+    extends CountMessageTokensParamsSystem {
   final List<RequestTextBlock> value;
   const CountMessageTokensParamsSystemList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

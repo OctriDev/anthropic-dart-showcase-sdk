@@ -8,18 +8,24 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsSessionUsage implements SdkJsonModel {
   /// Total input tokens consumed across all turns.
   final int? inputTokens;
+
   /// Total output tokens generated across all turns.
   final int? outputTokens;
+
   /// Total tokens read from prompt cache.
   final int? cacheReadInputTokens;
+
   /// Tokens used to create prompt cache entries, broken down by cache TTL.
   final BetaManagedAgentsCacheCreationUsage? cacheCreation;
+
   /// Cumulative list cost of the session across all turns, priced at public list rates. Absent until cost tracking is
   /// available for the session.
   final BetaMonetaryAmount? listCost;
+
   /// Cumulative server-executed tool usage across all turns. Absent until server-tool tracking is available for the
   /// session.
   final BetaManagedAgentsServerToolUsage? serverToolUse;
+
   /// Cumulative time in seconds during which the session had at least one thread in running status. Overlapping
   /// activity from concurrent threads is counted once, unlike `stats.active_seconds`, which sums each thread's own
   /// active time. This is the duration the session's runtime cost is priced on.
@@ -53,48 +59,72 @@ class BetaManagedAgentsSessionUsage implements SdkJsonModel {
     Object? listCost = sdkOmittedValue,
     Object? serverToolUse = sdkOmittedValue,
     Object? activeSeconds = sdkOmittedValue,
-  }) => BetaManagedAgentsSessionUsage(
-    inputTokens: identical(inputTokens, sdkOmittedValue) ? this.inputTokens : inputTokens as int?,
-    outputTokens: identical(outputTokens, sdkOmittedValue) ? this.outputTokens : outputTokens as int?,
-    cacheReadInputTokens: identical(
-      cacheReadInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheReadInputTokens : cacheReadInputTokens as int?,
-    cacheCreation: identical(
-      cacheCreation,
-      sdkOmittedValue,
-    ) ? this.cacheCreation : cacheCreation as BetaManagedAgentsCacheCreationUsage?,
-    listCost: identical(listCost, sdkOmittedValue) ? this.listCost : listCost as BetaMonetaryAmount?,
-    serverToolUse: identical(
-      serverToolUse,
-      sdkOmittedValue,
-    ) ? this.serverToolUse : serverToolUse as BetaManagedAgentsServerToolUsage?,
-    activeSeconds: identical(activeSeconds, sdkOmittedValue) ? this.activeSeconds : activeSeconds as double?,
-  );
+  }) =>
+      BetaManagedAgentsSessionUsage(
+        inputTokens: identical(inputTokens, sdkOmittedValue)
+            ? this.inputTokens
+            : inputTokens as int?,
+        outputTokens: identical(outputTokens, sdkOmittedValue)
+            ? this.outputTokens
+            : outputTokens as int?,
+        cacheReadInputTokens: identical(
+          cacheReadInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheReadInputTokens
+            : cacheReadInputTokens as int?,
+        cacheCreation: identical(
+          cacheCreation,
+          sdkOmittedValue,
+        )
+            ? this.cacheCreation
+            : cacheCreation as BetaManagedAgentsCacheCreationUsage?,
+        listCost: identical(listCost, sdkOmittedValue)
+            ? this.listCost
+            : listCost as BetaMonetaryAmount?,
+        serverToolUse: identical(
+          serverToolUse,
+          sdkOmittedValue,
+        )
+            ? this.serverToolUse
+            : serverToolUse as BetaManagedAgentsServerToolUsage?,
+        activeSeconds: identical(activeSeconds, sdkOmittedValue)
+            ? this.activeSeconds
+            : activeSeconds as double?,
+      );
 
   factory BetaManagedAgentsSessionUsage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSessionUsage(
-    inputTokens: (json['input_tokens'] as num?)?.toInt(),
-    outputTokens: (json['output_tokens'] as num?)?.toInt(),
-    cacheReadInputTokens: (json['cache_read_input_tokens'] as num?)?.toInt(),
-    cacheCreation: json['cache_creation'] != null ? BetaManagedAgentsCacheCreationUsage.fromJson(
-      json['cache_creation'] as Map<String, dynamic>
-    ) : null,
-    listCost: json['list_cost'] != null ? BetaMonetaryAmount.fromJson(json['list_cost'] as Map<String, dynamic>) : null,
-    serverToolUse: json['server_tool_use'] != null ? BetaManagedAgentsServerToolUsage.fromJson(
-      json['server_tool_use'] as Map<String, dynamic>
-    ) : null,
-    activeSeconds: (json['active_seconds'] as num?)?.toDouble(),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsSessionUsage(
+            inputTokens: (json['input_tokens'] as num?)?.toInt(),
+            outputTokens: (json['output_tokens'] as num?)?.toInt(),
+            cacheReadInputTokens:
+                (json['cache_read_input_tokens'] as num?)?.toInt(),
+            cacheCreation: json['cache_creation'] != null
+                ? BetaManagedAgentsCacheCreationUsage.fromJson(
+                    json['cache_creation'] as Map<String, dynamic>)
+                : null,
+            listCost: json['list_cost'] != null
+                ? BetaMonetaryAmount.fromJson(
+                    json['list_cost'] as Map<String, dynamic>)
+                : null,
+            serverToolUse: json['server_tool_use'] != null
+                ? BetaManagedAgentsServerToolUsage.fromJson(
+                    json['server_tool_use'] as Map<String, dynamic>)
+                : null,
+            activeSeconds: (json['active_seconds'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (inputTokens case final value?) 'input_tokens': value,
-    if (outputTokens case final value?) 'output_tokens': value,
-    if (cacheReadInputTokens case final value?) 'cache_read_input_tokens': value,
-    if (cacheCreation case final value?) 'cache_creation': value.toJson(),
-    if (listCost case final value?) 'list_cost': value.toJson(),
-    if (serverToolUse case final value?) 'server_tool_use': value.toJson(),
-    if (activeSeconds case final value?) 'active_seconds': value,
-  };
+        if (inputTokens case final value?) 'input_tokens': value,
+        if (outputTokens case final value?) 'output_tokens': value,
+        if (cacheReadInputTokens case final value?)
+          'cache_read_input_tokens': value,
+        if (cacheCreation case final value?) 'cache_creation': value.toJson(),
+        if (listCost case final value?) 'list_cost': value.toJson(),
+        if (serverToolUse case final value?) 'server_tool_use': value.toJson(),
+        if (activeSeconds case final value?) 'active_seconds': value,
+      };
 }

@@ -8,14 +8,19 @@ part of 'shared_request_web.dart';
 class RequestWebSearchResultBlock implements SdkJsonModel {
   /// Required `string` value serialized in the `encrypted_content` wire field.
   final String encryptedContent;
+
   /// Optional `string` value serialized in the `page_age` wire field.
   final String? pageAge;
+
   /// Required `string` value serialized in the `title` wire field.
   final String title;
+
   /// Required `string` value serialized in the `type` wire field.
   final RequestWebSearchResultBlockType type;
+
   /// Required `string` value serialized in the `url` wire field.
   final String url;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -42,33 +47,47 @@ class RequestWebSearchResultBlock implements SdkJsonModel {
     Object? title = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => RequestWebSearchResultBlock(
-    encryptedContent: identical(encryptedContent, sdkOmittedValue) ? this.encryptedContent : encryptedContent as String,
-    pageAge: identical(pageAge, sdkOmittedValue) ? this.pageAge : pageAge as String?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RequestWebSearchResultBlockType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    clear: clear,
-  );
+  }) =>
+      RequestWebSearchResultBlock(
+        encryptedContent: identical(encryptedContent, sdkOmittedValue)
+            ? this.encryptedContent
+            : encryptedContent as String,
+        pageAge: identical(pageAge, sdkOmittedValue)
+            ? this.pageAge
+            : pageAge as String?,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RequestWebSearchResultBlockType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        clear: clear,
+      );
 
-  factory RequestWebSearchResultBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RequestWebSearchResultBlock(
-    encryptedContent: sdkRequired<String>(json['encrypted_content'] as String?, 'encrypted_content'),
-    pageAge: json['page_age'] as String?,
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    type: sdkRequired<RequestWebSearchResultBlockType>(
-      json['type'] != null ? RequestWebSearchResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory RequestWebSearchResultBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RequestWebSearchResultBlock(
+            encryptedContent: sdkRequired<String>(
+                json['encrypted_content'] as String?, 'encrypted_content'),
+            pageAge: json['page_age'] as String?,
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            type: sdkRequired<RequestWebSearchResultBlockType>(
+              json['type'] != null
+                  ? RequestWebSearchResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'page_age'}),
-    'encrypted_content': encryptedContent,
-    if (pageAge case final value?) 'page_age': value,
-    'title': title,
-    'type': type.toJson(),
-    'url': url,
-  };
+        ...sdkClearedFields(clear, const {'page_age'}),
+        'encrypted_content': encryptedContent,
+        if (pageAge case final value?) 'page_age': value,
+        'title': title,
+        'type': type.toJson(),
+        'url': url,
+      };
 }

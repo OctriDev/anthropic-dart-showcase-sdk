@@ -10,14 +10,20 @@ enum ResponseEncryptedCodeExecutionResultBlockType {
 
   static ResponseEncryptedCodeExecutionResultBlockType fromJson(String value) {
     switch (value) {
-      case 'encrypted_code_execution_result': return ResponseEncryptedCodeExecutionResultBlockType.encryptedCodeExecutionResult;
-      default: throw ArgumentError('Unknown ResponseEncryptedCodeExecutionResultBlockType: $value');
+      case 'encrypted_code_execution_result':
+        return ResponseEncryptedCodeExecutionResultBlockType
+            .encryptedCodeExecutionResult;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseEncryptedCodeExecutionResultBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseEncryptedCodeExecutionResultBlockType.encryptedCodeExecutionResult: return 'encrypted_code_execution_result';
+      case ResponseEncryptedCodeExecutionResultBlockType
+            .encryptedCodeExecutionResult:
+        return 'encrypted_code_execution_result';
     }
   }
 
@@ -31,14 +37,17 @@ enum ResponsePageLocationCitationType {
 
   static ResponsePageLocationCitationType fromJson(String value) {
     switch (value) {
-      case 'page_location': return ResponsePageLocationCitationType.pageLocation;
-      default: throw ArgumentError('Unknown ResponsePageLocationCitationType: $value');
+      case 'page_location':
+        return ResponsePageLocationCitationType.pageLocation;
+      default:
+        throw ArgumentError('Unknown ResponsePageLocationCitationType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponsePageLocationCitationType.pageLocation: return 'page_location';
+      case ResponsePageLocationCitationType.pageLocation:
+        return 'page_location';
     }
   }
 
@@ -52,14 +61,18 @@ enum ResponseRedactedThinkingBlockType {
 
   static ResponseRedactedThinkingBlockType fromJson(String value) {
     switch (value) {
-      case 'redacted_thinking': return ResponseRedactedThinkingBlockType.redactedThinking;
-      default: throw ArgumentError('Unknown ResponseRedactedThinkingBlockType: $value');
+      case 'redacted_thinking':
+        return ResponseRedactedThinkingBlockType.redactedThinking;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseRedactedThinkingBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseRedactedThinkingBlockType.redactedThinking: return 'redacted_thinking';
+      case ResponseRedactedThinkingBlockType.redactedThinking:
+        return 'redacted_thinking';
     }
   }
 
@@ -73,14 +86,18 @@ enum ResponseSearchResultLocationCitationType {
 
   static ResponseSearchResultLocationCitationType fromJson(String value) {
     switch (value) {
-      case 'search_result_location': return ResponseSearchResultLocationCitationType.searchResultLocation;
-      default: throw ArgumentError('Unknown ResponseSearchResultLocationCitationType: $value');
+      case 'search_result_location':
+        return ResponseSearchResultLocationCitationType.searchResultLocation;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseSearchResultLocationCitationType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseSearchResultLocationCitationType.searchResultLocation: return 'search_result_location';
+      case ResponseSearchResultLocationCitationType.searchResultLocation:
+        return 'search_result_location';
     }
   }
 
@@ -90,29 +107,37 @@ enum ResponseSearchResultLocationCitationType {
 
 /// Required enumerated value serialized in the `name` wire field.
 final class ResponseServerToolUseBlockName {
-
   final String value;
 
   const ResponseServerToolUseBlockName._(this.value);
 
-  factory ResponseServerToolUseBlockName.fromJson(String value) => ResponseServerToolUseBlockName._(value);
+  factory ResponseServerToolUseBlockName.fromJson(String value) =>
+      ResponseServerToolUseBlockName._(value);
 
   static const webSearch = ResponseServerToolUseBlockName._('web_search');
   static const webFetch = ResponseServerToolUseBlockName._('web_fetch');
-  static const codeExecution = ResponseServerToolUseBlockName._('code_execution');
-  static const bashCodeExecution = ResponseServerToolUseBlockName._('bash_code_execution');
-  static const textEditorCodeExecution = ResponseServerToolUseBlockName._('text_editor_code_execution');
-  static const toolSearchToolRegex = ResponseServerToolUseBlockName._('tool_search_tool_regex');
-  static const toolSearchToolBm25 = ResponseServerToolUseBlockName._('tool_search_tool_bm25');
+  static const codeExecution =
+      ResponseServerToolUseBlockName._('code_execution');
+  static const bashCodeExecution =
+      ResponseServerToolUseBlockName._('bash_code_execution');
+  static const textEditorCodeExecution =
+      ResponseServerToolUseBlockName._('text_editor_code_execution');
+  static const toolSearchToolRegex =
+      ResponseServerToolUseBlockName._('tool_search_tool_regex');
+  static const toolSearchToolBm25 =
+      ResponseServerToolUseBlockName._('tool_search_tool_bm25');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ResponseServerToolUseBlockName && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ResponseServerToolUseBlockName && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required `string` value serialized in the `type` wire field.
@@ -121,14 +146,17 @@ enum ResponseServerToolUseBlockType {
 
   static ResponseServerToolUseBlockType fromJson(String value) {
     switch (value) {
-      case 'server_tool_use': return ResponseServerToolUseBlockType.serverToolUse;
-      default: throw ArgumentError('Unknown ResponseServerToolUseBlockType: $value');
+      case 'server_tool_use':
+        return ResponseServerToolUseBlockType.serverToolUse;
+      default:
+        throw ArgumentError('Unknown ResponseServerToolUseBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseServerToolUseBlockType.serverToolUse: return 'server_tool_use';
+      case ResponseServerToolUseBlockType.serverToolUse:
+        return 'server_tool_use';
     }
   }
 
@@ -142,14 +170,17 @@ enum ResponseTextBlockType {
 
   static ResponseTextBlockType fromJson(String value) {
     switch (value) {
-      case 'text': return ResponseTextBlockType.text;
-      default: throw ArgumentError('Unknown ResponseTextBlockType: $value');
+      case 'text':
+        return ResponseTextBlockType.text;
+      default:
+        throw ArgumentError('Unknown ResponseTextBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseTextBlockType.text: return 'text';
+      case ResponseTextBlockType.text:
+        return 'text';
     }
   }
 
@@ -161,16 +192,23 @@ enum ResponseTextBlockType {
 enum ResponseTextEditorCodeExecutionCreateResultBlockType {
   textEditorCodeExecutionCreateResult;
 
-  static ResponseTextEditorCodeExecutionCreateResultBlockType fromJson(String value) {
+  static ResponseTextEditorCodeExecutionCreateResultBlockType fromJson(
+      String value) {
     switch (value) {
-      case 'text_editor_code_execution_create_result': return ResponseTextEditorCodeExecutionCreateResultBlockType.textEditorCodeExecutionCreateResult;
-      default: throw ArgumentError('Unknown ResponseTextEditorCodeExecutionCreateResultBlockType: $value');
+      case 'text_editor_code_execution_create_result':
+        return ResponseTextEditorCodeExecutionCreateResultBlockType
+            .textEditorCodeExecutionCreateResult;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseTextEditorCodeExecutionCreateResultBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseTextEditorCodeExecutionCreateResultBlockType.textEditorCodeExecutionCreateResult: return 'text_editor_code_execution_create_result';
+      case ResponseTextEditorCodeExecutionCreateResultBlockType
+            .textEditorCodeExecutionCreateResult:
+        return 'text_editor_code_execution_create_result';
     }
   }
 
@@ -182,16 +220,23 @@ enum ResponseTextEditorCodeExecutionCreateResultBlockType {
 enum ResponseTextEditorCodeExecutionStrReplaceResultBlockType {
   textEditorCodeExecutionStrReplaceResult;
 
-  static ResponseTextEditorCodeExecutionStrReplaceResultBlockType fromJson(String value) {
+  static ResponseTextEditorCodeExecutionStrReplaceResultBlockType fromJson(
+      String value) {
     switch (value) {
-      case 'text_editor_code_execution_str_replace_result': return ResponseTextEditorCodeExecutionStrReplaceResultBlockType.textEditorCodeExecutionStrReplaceResult;
-      default: throw ArgumentError('Unknown ResponseTextEditorCodeExecutionStrReplaceResultBlockType: $value');
+      case 'text_editor_code_execution_str_replace_result':
+        return ResponseTextEditorCodeExecutionStrReplaceResultBlockType
+            .textEditorCodeExecutionStrReplaceResult;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseTextEditorCodeExecutionStrReplaceResultBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseTextEditorCodeExecutionStrReplaceResultBlockType.textEditorCodeExecutionStrReplaceResult: return 'text_editor_code_execution_str_replace_result';
+      case ResponseTextEditorCodeExecutionStrReplaceResultBlockType
+            .textEditorCodeExecutionStrReplaceResult:
+        return 'text_editor_code_execution_str_replace_result';
     }
   }
 
@@ -203,16 +248,23 @@ enum ResponseTextEditorCodeExecutionStrReplaceResultBlockType {
 enum ResponseTextEditorCodeExecutionToolResultBlockType {
   textEditorCodeExecutionToolResult;
 
-  static ResponseTextEditorCodeExecutionToolResultBlockType fromJson(String value) {
+  static ResponseTextEditorCodeExecutionToolResultBlockType fromJson(
+      String value) {
     switch (value) {
-      case 'text_editor_code_execution_tool_result': return ResponseTextEditorCodeExecutionToolResultBlockType.textEditorCodeExecutionToolResult;
-      default: throw ArgumentError('Unknown ResponseTextEditorCodeExecutionToolResultBlockType: $value');
+      case 'text_editor_code_execution_tool_result':
+        return ResponseTextEditorCodeExecutionToolResultBlockType
+            .textEditorCodeExecutionToolResult;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseTextEditorCodeExecutionToolResultBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseTextEditorCodeExecutionToolResultBlockType.textEditorCodeExecutionToolResult: return 'text_editor_code_execution_tool_result';
+      case ResponseTextEditorCodeExecutionToolResultBlockType
+            .textEditorCodeExecutionToolResult:
+        return 'text_editor_code_execution_tool_result';
     }
   }
 
@@ -224,16 +276,23 @@ enum ResponseTextEditorCodeExecutionToolResultBlockType {
 enum ResponseTextEditorCodeExecutionToolResultErrorType {
   textEditorCodeExecutionToolResultError;
 
-  static ResponseTextEditorCodeExecutionToolResultErrorType fromJson(String value) {
+  static ResponseTextEditorCodeExecutionToolResultErrorType fromJson(
+      String value) {
     switch (value) {
-      case 'text_editor_code_execution_tool_result_error': return ResponseTextEditorCodeExecutionToolResultErrorType.textEditorCodeExecutionToolResultError;
-      default: throw ArgumentError('Unknown ResponseTextEditorCodeExecutionToolResultErrorType: $value');
+      case 'text_editor_code_execution_tool_result_error':
+        return ResponseTextEditorCodeExecutionToolResultErrorType
+            .textEditorCodeExecutionToolResultError;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseTextEditorCodeExecutionToolResultErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseTextEditorCodeExecutionToolResultErrorType.textEditorCodeExecutionToolResultError: return 'text_editor_code_execution_tool_result_error';
+      case ResponseTextEditorCodeExecutionToolResultErrorType
+            .textEditorCodeExecutionToolResultError:
+        return 'text_editor_code_execution_tool_result_error';
     }
   }
 
@@ -243,44 +302,56 @@ enum ResponseTextEditorCodeExecutionToolResultErrorType {
 
 /// Required enumerated value serialized in the `file_type` wire field.
 final class ResponseTextEditorCodeExecutionViewResultBlockFileType {
-
   final String value;
 
   const ResponseTextEditorCodeExecutionViewResultBlockFileType._(this.value);
 
-  factory ResponseTextEditorCodeExecutionViewResultBlockFileType.fromJson(String value) =>
-    ResponseTextEditorCodeExecutionViewResultBlockFileType._(value);
+  factory ResponseTextEditorCodeExecutionViewResultBlockFileType.fromJson(
+          String value) =>
+      ResponseTextEditorCodeExecutionViewResultBlockFileType._(value);
 
-  static const text = ResponseTextEditorCodeExecutionViewResultBlockFileType._('text');
-  static const image = ResponseTextEditorCodeExecutionViewResultBlockFileType._('image');
-  static const pdf = ResponseTextEditorCodeExecutionViewResultBlockFileType._('pdf');
+  static const text =
+      ResponseTextEditorCodeExecutionViewResultBlockFileType._('text');
+  static const image =
+      ResponseTextEditorCodeExecutionViewResultBlockFileType._('image');
+  static const pdf =
+      ResponseTextEditorCodeExecutionViewResultBlockFileType._('pdf');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ResponseTextEditorCodeExecutionViewResultBlockFileType && other.value == value;
+      other is ResponseTextEditorCodeExecutionViewResultBlockFileType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required `string` value serialized in the `type` wire field.
 enum ResponseTextEditorCodeExecutionViewResultBlockType {
   textEditorCodeExecutionViewResult;
 
-  static ResponseTextEditorCodeExecutionViewResultBlockType fromJson(String value) {
+  static ResponseTextEditorCodeExecutionViewResultBlockType fromJson(
+      String value) {
     switch (value) {
-      case 'text_editor_code_execution_view_result': return ResponseTextEditorCodeExecutionViewResultBlockType.textEditorCodeExecutionViewResult;
-      default: throw ArgumentError('Unknown ResponseTextEditorCodeExecutionViewResultBlockType: $value');
+      case 'text_editor_code_execution_view_result':
+        return ResponseTextEditorCodeExecutionViewResultBlockType
+            .textEditorCodeExecutionViewResult;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseTextEditorCodeExecutionViewResultBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseTextEditorCodeExecutionViewResultBlockType.textEditorCodeExecutionViewResult: return 'text_editor_code_execution_view_result';
+      case ResponseTextEditorCodeExecutionViewResultBlockType
+            .textEditorCodeExecutionViewResult:
+        return 'text_editor_code_execution_view_result';
     }
   }
 

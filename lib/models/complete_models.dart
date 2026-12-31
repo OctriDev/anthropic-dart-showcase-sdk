@@ -9,6 +9,7 @@ class CompletionRequest implements SdkJsonModel {
   /// The model that will complete your prompt.
   /// See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
   final Model model;
+
   /// The prompt that you want Claude to complete.
   /// For proper response generation you will need to format your prompt using alternating `\n\nHuman:` and
   /// `\n\nAssistant:` conversational turns. For example:
@@ -19,31 +20,38 @@ class CompletionRequest implements SdkJsonModel {
   /// to [prompt design](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) for more
   /// details.
   final String prompt;
+
   /// The maximum number of tokens to generate before stopping.
   /// Note that our models may stop _before_ reaching this maximum. This parameter only specifies the absolute maximum
   /// number of tokens to generate.
   final int maxTokensToSample;
+
   /// Sequences that will cause the model to stop generating.
   /// Our models stop on `"\n\nHuman:"`, and may include additional built-in stop sequences in the future. By providing
   /// the stop_sequences parameter, you may include additional strings that will cause the model to stop generating.
   final List<String>? stopSequences;
+
   /// Amount of randomness injected into the response.
   /// Defaults to `1.0`. Ranges from `0.0` to `1.0`. Use `temperature` closer to `0.0` for analytical / multiple choice,
   /// and closer to `1.0` for creative and generative tasks.
   /// Note that even with `temperature` of `0.0`, the results will not be fully deterministic.
   final double? temperature;
+
   /// Use nucleus sampling.
   /// In nucleus sampling, we compute the cumulative distribution over all the options for each subsequent token in
   /// decreasing probability order and cut it off once it reaches a particular probability specified by `top_p`.
   /// Recommended for advanced use cases only.
   final double? topP;
+
   /// Only sample from the top K options for each subsequent token.
   /// Used to remove "long tail" low probability responses. [Learn more technical details
   /// here](https://towardsdatascience.com/how-to-sample-from-language-models-682bceb97277).
   /// Recommended for advanced use cases only.
   final int? topK;
+
   /// An object describing metadata about the request.
   final Metadata? metadata;
+
   /// Whether to incrementally stream the response using server-sent events.
   /// See [streaming](https://platform.claude.com/docs/en/build-with-claude/streaming) for details.
   final bool? stream;
@@ -82,63 +90,91 @@ class CompletionRequest implements SdkJsonModel {
     Object? topK = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
     Object? stream = sdkOmittedValue,
-  }) => CompletionRequest(
-    model: identical(model, sdkOmittedValue) ? this.model : model as Model,
-    prompt: identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String,
-    maxTokensToSample: identical(
-      maxTokensToSample,
-      sdkOmittedValue,
-    ) ? this.maxTokensToSample : maxTokensToSample as int,
-    stopSequences: identical(stopSequences, sdkOmittedValue) ? this.stopSequences : stopSequences as List<String>?,
-    temperature: identical(temperature, sdkOmittedValue) ? this.temperature : temperature as double?,
-    topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
-    topK: identical(topK, sdkOmittedValue) ? this.topK : topK as int?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Metadata?,
-    stream: identical(stream, sdkOmittedValue) ? this.stream : stream as bool?,
-  );
+  }) =>
+      CompletionRequest(
+        model: identical(model, sdkOmittedValue) ? this.model : model as Model,
+        prompt:
+            identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String,
+        maxTokensToSample: identical(
+          maxTokensToSample,
+          sdkOmittedValue,
+        )
+            ? this.maxTokensToSample
+            : maxTokensToSample as int,
+        stopSequences: identical(stopSequences, sdkOmittedValue)
+            ? this.stopSequences
+            : stopSequences as List<String>?,
+        temperature: identical(temperature, sdkOmittedValue)
+            ? this.temperature
+            : temperature as double?,
+        topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
+        topK: identical(topK, sdkOmittedValue) ? this.topK : topK as int?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Metadata?,
+        stream:
+            identical(stream, sdkOmittedValue) ? this.stream : stream as bool?,
+      );
 
-  factory CompletionRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CompletionRequest(
-    model: sdkRequired<Model>(json['model'] != null ? Model.fromJson(json['model'] as String) : null, 'model'),
-    prompt: sdkRequired<String>(json['prompt'] as String?, 'prompt'),
-    maxTokensToSample: sdkRequired<int>((json['max_tokens_to_sample'] as num?)?.toInt(), 'max_tokens_to_sample'),
-    stopSequences: (json['stop_sequences'] as List?)?.map((e) => e as String).toList(),
-    temperature: (json['temperature'] as num?)?.toDouble(),
-    topP: (json['top_p'] as num?)?.toDouble(),
-    topK: (json['top_k'] as num?)?.toInt(),
-    metadata: json['metadata'] != null ? Metadata.fromJson(json['metadata'] as Map<String, dynamic>) : null,
-    stream: json['stream'] as bool?,
-  ), json);
+  factory CompletionRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CompletionRequest(
+            model: sdkRequired<Model>(
+                json['model'] != null
+                    ? Model.fromJson(json['model'] as String)
+                    : null,
+                'model'),
+            prompt: sdkRequired<String>(json['prompt'] as String?, 'prompt'),
+            maxTokensToSample: sdkRequired<int>(
+                (json['max_tokens_to_sample'] as num?)?.toInt(),
+                'max_tokens_to_sample'),
+            stopSequences: (json['stop_sequences'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            temperature: (json['temperature'] as num?)?.toDouble(),
+            topP: (json['top_p'] as num?)?.toDouble(),
+            topK: (json['top_k'] as num?)?.toInt(),
+            metadata: json['metadata'] != null
+                ? Metadata.fromJson(json['metadata'] as Map<String, dynamic>)
+                : null,
+            stream: json['stream'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'model': model.toJson(),
-    'prompt': prompt,
-    'max_tokens_to_sample': maxTokensToSample,
-    if (stopSequences case final value?) 'stop_sequences': value,
-    if (temperature case final value?) 'temperature': value,
-    if (topP case final value?) 'top_p': value,
-    if (topK case final value?) 'top_k': value,
-    if (metadata case final value?) 'metadata': value.toJson(),
-    if (stream case final value?) 'stream': value,
-  };
+        'model': model.toJson(),
+        'prompt': prompt,
+        'max_tokens_to_sample': maxTokensToSample,
+        if (stopSequences case final value?) 'stop_sequences': value,
+        if (temperature case final value?) 'temperature': value,
+        if (topP case final value?) 'top_p': value,
+        if (topK case final value?) 'top_k': value,
+        if (metadata case final value?) 'metadata': value.toJson(),
+        if (stream case final value?) 'stream': value,
+      };
 }
 
 /// Typed representation of the `CompletionResponse` API schema.
 class CompletionResponse implements SdkJsonModel {
   /// The resulting completion up to and excluding the stop sequences.
   final String completion;
+
   /// Unique object identifier.
   /// The format and length of IDs may change over time.
   final String id;
+
   /// The model that will complete your prompt.
   /// See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
   final Model model;
+
   /// The reason that we stopped.
   /// This may be one the following values:
   /// * `"stop_sequence"`: we reached a stop sequence — either provided by you via the `stop_sequences` parameter, or
   ///   a stop sequence built into the model
   /// * `"max_tokens"`: we exceeded `max_tokens_to_sample` or the model's maximum
   final String? stopReason;
+
   /// Object type.
   /// For Text Completions, this is always `"completion"`.
   final CompletionResponseType type;
@@ -165,31 +201,48 @@ class CompletionResponse implements SdkJsonModel {
     Object? model = sdkOmittedValue,
     Object? stopReason = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => CompletionResponse(
-    completion: identical(completion, sdkOmittedValue) ? this.completion : completion as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    model: identical(model, sdkOmittedValue) ? this.model : model as Model,
-    stopReason: identical(stopReason, sdkOmittedValue) ? this.stopReason : stopReason as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as CompletionResponseType,
-  );
+  }) =>
+      CompletionResponse(
+        completion: identical(completion, sdkOmittedValue)
+            ? this.completion
+            : completion as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        model: identical(model, sdkOmittedValue) ? this.model : model as Model,
+        stopReason: identical(stopReason, sdkOmittedValue)
+            ? this.stopReason
+            : stopReason as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CompletionResponseType,
+      );
 
-  factory CompletionResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CompletionResponse(
-    completion: sdkRequired<String>(json['completion'] as String?, 'completion'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    model: sdkRequired<Model>(json['model'] != null ? Model.fromJson(json['model'] as String) : null, 'model'),
-    stopReason: json['stop_reason'] as String?,
-    type: sdkRequired<CompletionResponseType>(
-      json['type'] != null ? CompletionResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory CompletionResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CompletionResponse(
+            completion: sdkRequired<String>(
+                json['completion'] as String?, 'completion'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            model: sdkRequired<Model>(
+                json['model'] != null
+                    ? Model.fromJson(json['model'] as String)
+                    : null,
+                'model'),
+            stopReason: json['stop_reason'] as String?,
+            type: sdkRequired<CompletionResponseType>(
+              json['type'] != null
+                  ? CompletionResponseType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'completion': completion,
-    'id': id,
-    'model': model.toJson(),
-    'stop_reason': stopReason,
-    'type': type.toJson(),
-  };
+        'completion': completion,
+        'id': id,
+        'model': model.toJson(),
+        'stop_reason': stopReason,
+        'type': type.toJson(),
+      };
 }

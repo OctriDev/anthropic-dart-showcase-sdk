@@ -8,10 +8,12 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsTextRubricParams implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsTextRubricParamsType type;
+
   /// Rubric content. Plain text or markdown — the grader treats it as freeform text. Maximum 262144 characters.
   final String content;
 
-  const BetaManagedAgentsTextRubricParams({required this.type, required this.content});
+  const BetaManagedAgentsTextRubricParams(
+      {required this.type, required this.content});
 
   BetaManagedAgentsTextRubricParams Function({
     BetaManagedAgentsTextRubricParamsType type,
@@ -21,23 +23,34 @@ class BetaManagedAgentsTextRubricParams implements SdkJsonModel {
   BetaManagedAgentsTextRubricParams _copyWith({
     Object? type = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => BetaManagedAgentsTextRubricParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsTextRubricParamsType,
-    content: identical(content, sdkOmittedValue) ? this.content : content as String,
-  );
+  }) =>
+      BetaManagedAgentsTextRubricParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsTextRubricParamsType,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String,
+      );
 
-  factory BetaManagedAgentsTextRubricParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsTextRubricParams(
-    type: sdkRequired<BetaManagedAgentsTextRubricParamsType>(
-      json['type'] != null ? BetaManagedAgentsTextRubricParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    content: sdkRequired<String>(json['content'] as String?, 'content'),
-  ), json);
+  factory BetaManagedAgentsTextRubricParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsTextRubricParams(
+            type: sdkRequired<BetaManagedAgentsTextRubricParamsType>(
+              json['type'] != null
+                  ? BetaManagedAgentsTextRubricParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            content: sdkRequired<String>(json['content'] as String?, 'content'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'content': content,
-  };
+        'type': type.toJson(),
+        'content': content,
+      };
 }

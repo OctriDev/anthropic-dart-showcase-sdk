@@ -20,17 +20,18 @@ import '../types.dart';
 ///   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
 ///   on more than one Workspace. A credential that belongs to a specific
 ///   Workspace may omit it; if sent, it must match that Workspace.
-Future<BetaSelfHostedWorkQueueStats>
-    retrieveBetaEnvironmentsWorkStats(ClientConfig config,
-        {required String environmentId,
-        List<String>? anthropicBeta,
-        String? authorization,
-        String? anthropicWorkspaceId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaSelfHostedWorkQueueStats>('GET',
+Future<BetaSelfHostedWorkQueueStats> retrieveBetaEnvironmentsWorkStats(
+    ClientConfig config,
+    {required String environmentId,
+    List<String>? anthropicBeta,
+    String? authorization,
+    String? anthropicWorkspaceId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<BetaSelfHostedWorkQueueStats>(
+          'GET',
           '/v1/environments'
-'/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
-'/stats?beta=true',
+              '/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
+              '/stats?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -38,29 +39,45 @@ Future<BetaSelfHostedWorkQueueStats>
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'retrieveBetaEnvironmentsWorkStats',
-          fromJsonRaw: (value) => BetaSelfHostedWorkQueueStats.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaSelfHostedWorkQueueStats.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '529': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Retrieves the next available work item from an environment's queue, optionally waiting for work to arrive. The SDK
 /// and CLI environment workers call this operation automatically; you generally do not need to invoke it directly.
@@ -87,10 +104,11 @@ Future<BetaSelfHostedWork> pollBetaEnvironmentsWork(ClientConfig config,
     String? anthropicWorkerId,
     String? authorization,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaSelfHostedWork>('GET',
+  return (await sdkRequest<BetaSelfHostedWork>(
+          'GET',
           '/v1/environments'
-'/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
-'/poll?beta=true',
+              '/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
+              '/poll?beta=true',
           config: config,
           query: {
             'block_ms': blockMs,
@@ -102,29 +120,45 @@ Future<BetaSelfHostedWork> pollBetaEnvironmentsWork(ClientConfig config,
             'authorization': authorization,
           }),
           operationId: 'pollBetaEnvironmentsWork',
-          fromJsonRaw: (value) => BetaSelfHostedWork.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaSelfHostedWork.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Acknowledges receipt of a work item, moving it from the queue into the starting state. The SDK and CLI environment
 /// workers call this operation automatically as part of handling work in self-hosted environments.
@@ -143,36 +177,56 @@ Future<BetaSelfHostedWork> ackBetaEnvironmentsWork(ClientConfig config,
     List<String>? anthropicBeta,
     String? authorization,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaSelfHostedWork>('POST',
+  return (await sdkRequest<BetaSelfHostedWork>(
+          'POST',
           '/v1/environments'
-'/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
-'/${SdkUtils.pathSegment('work_id', workId)}/ack?beta=true',
+              '/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
+              '/${SdkUtils.pathSegment('work_id', workId)}/ack?beta=true',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta, 'authorization': authorization}),
+          extraHeaders: SdkUtils.serializeHeaders({
+            'anthropic-beta': anthropicBeta,
+            'authorization': authorization
+          }),
           operationId: 'ackBetaEnvironmentsWork',
-          fromJsonRaw: (value) => BetaSelfHostedWork.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaSelfHostedWork.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '529': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Records a heartbeat for a work item to maintain its lease in a self-hosted environment. The SDK and CLI environment
 /// workers call this operation automatically; send the previous heartbeat value for conditional updates.
@@ -190,49 +244,69 @@ Future<BetaSelfHostedWork> ackBetaEnvironmentsWork(ClientConfig config,
 /// [anthropicBeta] Optional header to specify the beta version(s) you want to
 ///   use. To use multiple betas, use a comma separated list like `beta1,beta2` or
 ///   specify the header multiple times for each beta.
-Future<BetaSelfHostedWorkHeartbeatResponse>
-    heartbeatBetaEnvironmentsWork(ClientConfig config,
-        {required String environmentId,
-        required String workId,
-        int? desiredTtlSeconds,
-        String? expectedLastHeartbeat,
-        List<String>? anthropicBeta,
-        String? authorization,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaSelfHostedWorkHeartbeatResponse>('POST',
+Future<BetaSelfHostedWorkHeartbeatResponse> heartbeatBetaEnvironmentsWork(
+    ClientConfig config,
+    {required String environmentId,
+    required String workId,
+    int? desiredTtlSeconds,
+    String? expectedLastHeartbeat,
+    List<String>? anthropicBeta,
+    String? authorization,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<BetaSelfHostedWorkHeartbeatResponse>(
+          'POST',
           '/v1/environments'
-'/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
-'/${SdkUtils.pathSegment('work_id', workId)}/heartbeat?beta=true',
+              '/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
+              '/${SdkUtils.pathSegment('work_id', workId)}/heartbeat?beta=true',
           config: config,
           query: {
             'desired_ttl_seconds': desiredTtlSeconds,
             'expected_last_heartbeat': expectedLastHeartbeat
           },
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta, 'authorization': authorization}),
+          extraHeaders: SdkUtils.serializeHeaders({
+            'anthropic-beta': anthropicBeta,
+            'authorization': authorization
+          }),
           operationId: 'heartbeatBetaEnvironmentsWork',
-          fromJsonRaw: (value) => BetaSelfHostedWorkHeartbeatResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaSelfHostedWorkHeartbeatResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Stops a work item in a self-hosted environment, initiating a graceful shutdown or an immediate stop. The SDK and CLI
 /// environment workers call this operation automatically; set `force` to true only when you want to skip graceful
@@ -259,10 +333,11 @@ Future<BetaSelfHostedWork> stopBetaEnvironmentsWork(ClientConfig config,
     String? anthropicWorkspaceId,
     bool? force,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaSelfHostedWork>('POST',
+  return (await sdkRequest<BetaSelfHostedWork>(
+          'POST',
           '/v1/environments'
-'/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
-'/${SdkUtils.pathSegment('work_id', workId)}/stop?beta=true',
+              '/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
+              '/${SdkUtils.pathSegment('work_id', workId)}/stop?beta=true',
           config: config,
           body: {'force': SdkUtils.optional(force)},
           extraHeaders: SdkUtils.serializeHeaders({
@@ -271,29 +346,45 @@ Future<BetaSelfHostedWork> stopBetaEnvironmentsWork(ClientConfig config,
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'stopBetaEnvironmentsWork',
-          fromJsonRaw: (value) => BetaSelfHostedWork.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaSelfHostedWork.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves detailed information about a specific work item in an environment. The SDK and CLI environment workers
 /// call this operation automatically as part of managing work in self-hosted environments.
@@ -316,39 +407,56 @@ Future<BetaSelfHostedWork> retrieveBetaEnvironmentsWork(ClientConfig config,
     List<String>? anthropicBeta,
     String? anthropicWorkspaceId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaSelfHostedWork>('GET',
+  return (await sdkRequest<BetaSelfHostedWork>(
+          'GET',
           '/v1/environments'
-'/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
-'/${SdkUtils.pathSegment('work_id', workId)}?beta=true',
+              '/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
+              '/${SdkUtils.pathSegment('work_id', workId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'retrieveBetaEnvironmentsWork',
-          fromJsonRaw: (value) => BetaSelfHostedWork.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaSelfHostedWork.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '529': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates metadata on a work item in a self-hosted environment using merge semantics. Set metadata keys to strings to
 /// add or replace values, or to null to delete them; omitting the `metadata` field is not supported. The SDK and CLI
@@ -375,10 +483,11 @@ Future<BetaSelfHostedWork> updateBetaEnvironmentsWork(ClientConfig config,
     List<String>? anthropicBeta,
     String? anthropicWorkspaceId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaSelfHostedWork>('POST',
+  return (await sdkRequest<BetaSelfHostedWork>(
+          'POST',
           '/v1/environments'
-'/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
-'/${SdkUtils.pathSegment('work_id', workId)}?beta=true',
+              '/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
+              '/${SdkUtils.pathSegment('work_id', workId)}?beta=true',
           config: config,
           body: {'metadata': metadata},
           extraHeaders: SdkUtils.serializeHeaders({
@@ -386,29 +495,45 @@ Future<BetaSelfHostedWork> updateBetaEnvironmentsWork(ClientConfig config,
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'updateBetaEnvironmentsWork',
-          fromJsonRaw: (value) => BetaSelfHostedWork.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaSelfHostedWork.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists work items in a self-hosted environment for the environment worker to execute. Use `limit` to set the page
 /// size and pass the opaque `page` cursor from a previous response to continue through results. The SDK and CLI
@@ -423,50 +548,69 @@ Future<BetaSelfHostedWork> updateBetaEnvironmentsWork(ClientConfig config,
 /// [anthropicBeta] Optional header to specify the beta version(s) you want to
 ///   use. To use multiple betas, use a comma separated list like `beta1,beta2` or
 ///   specify the header multiple times for each beta.
-Future<BetaSelfHostedWorkListResponse>
-    listBetaEnvironmentsWork(ClientConfig config,
-        {required String environmentId,
-        int? limit,
-        String? page,
-        List<String>? anthropicBeta,
-        String? authorization,
-        RequestOptions? requestOptions}) async {
+Future<BetaSelfHostedWorkListResponse> listBetaEnvironmentsWork(
+    ClientConfig config,
+    {required String environmentId,
+    int? limit,
+    String? page,
+    List<String>? anthropicBeta,
+    String? authorization,
+    RequestOptions? requestOptions}) async {
   if (limit != null) {
     validateRange('limit', limit, min: 1, max: 1000);
   }
 
-  return (await sdkRequest<BetaSelfHostedWorkListResponse>('GET',
+  return (await sdkRequest<BetaSelfHostedWorkListResponse>(
+          'GET',
           '/v1/environments'
-'/${SdkUtils.pathSegment('environment_id', environmentId)}'
-'/work?beta=true',
+              '/${SdkUtils.pathSegment('environment_id', environmentId)}'
+              '/work?beta=true',
           config: config,
           query: {'limit': limit, 'page': page},
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta, 'authorization': authorization}),
+          extraHeaders: SdkUtils.serializeHeaders({
+            'anthropic-beta': anthropicBeta,
+            'authorization': authorization
+          }),
           operationId: 'listBetaEnvironmentsWork',
-          fromJsonRaw: (value) => BetaSelfHostedWorkListResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaSelfHostedWorkListResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists work items in a self-hosted environment for the environment worker to execute. Use `limit` to set the page
 /// size and pass the opaque `page` cursor from a previous response to continue through results. The SDK and CLI
@@ -482,43 +626,38 @@ Future<BetaSelfHostedWorkListResponse>
 ///   use. To use multiple betas, use a comma separated list like `beta1,beta2` or
 ///   specify the header multiple times for each beta.
 Stream<BetaSelfHostedWork> listBetaEnvironmentsWorkPaginated(
-  ClientConfig config,
-  {
-    required String environmentId,
-    int? limit,
-    String? page,
-    List<String>? anthropicBeta,
-    String? authorization,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listBetaEnvironmentsWorkPages(
-      config,
-      environmentId: environmentId,
-      limit: limit,
-      page: page,
-      anthropicBeta: anthropicBeta,
-      authorization: authorization,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String environmentId,
+  int? limit,
+  String? page,
+  List<String>? anthropicBeta,
+  String? authorization,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listBetaEnvironmentsWorkPages(
+    config,
+    environmentId: environmentId,
+    limit: limit,
+    page: page,
+    anthropicBeta: anthropicBeta,
+    authorization: authorization,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listBetaEnvironmentsWorkPaginated], each with the answer it came in.
-Stream<SdkPage<BetaSelfHostedWorkListResponse, BetaSelfHostedWork>> listBetaEnvironmentsWorkPages(
-  ClientConfig config,
-  {
-    required String environmentId,
-    int? limit,
-    String? page,
-    List<String>? anthropicBeta,
-    String? authorization,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<BetaSelfHostedWorkListResponse, BetaSelfHostedWork>>
+    listBetaEnvironmentsWorkPages(
+  ClientConfig config, {
+  required String environmentId,
+  int? limit,
+  String? page,
+  List<String>? anthropicBeta,
+  String? authorization,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await listBetaEnvironmentsWork(

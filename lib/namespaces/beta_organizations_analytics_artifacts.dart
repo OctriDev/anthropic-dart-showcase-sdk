@@ -5,19 +5,20 @@ part of '../anthropic.dart';
 
 class BetaOrganizationsAnalyticsArtifactsNamespace {
   final ClientConfig _config;
-  BetaOrganizationsAnalyticsArtifactsNamespace(ClientConfig config) : _config = config;
+  BetaOrganizationsAnalyticsArtifactsNamespace(ClientConfig config)
+      : _config = config;
+
   /// Get artifact-creation activity for a given day, broken out by MIME type. Returns the full (`artifact_type`,
   /// `is_shared`) cube for the organization; `next_page` is null except for grouped queries, which paginate. The cube
   /// can be broken out per product, per member, or per RBAC group via `group_by[]`, and scoped via `filter[]`. Requires
   /// an API key with the `read:analytics` scope.
-  Future<BetaAnalyticsArtifactsResponse>
-      list(
-          {required String date,
-          int? limit,
-          String? page,
-          List<ListBetaOrganizationsAnalyticsArtifactsGroupBy>? groupBy,
-          List<String>? filter,
-          RequestOptions? requestOptions}) async {
+  Future<BetaAnalyticsArtifactsResponse> list(
+      {required String date,
+      int? limit,
+      String? page,
+      List<ListBetaOrganizationsAnalyticsArtifactsGroupBy>? groupBy,
+      List<String>? filter,
+      RequestOptions? requestOptions}) async {
     return artifacts_methods.listBetaOrganizationsAnalyticsArtifacts(
       _config,
       date: date,
@@ -51,5 +52,4 @@ class BetaOrganizationsAnalyticsArtifactsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

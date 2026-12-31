@@ -29,31 +29,48 @@ Future<SkillVersion> createSkillsVersions(ClientConfig config,
           config: config,
           body: {'files': files},
           contentType: 'multipart/form-data',
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-workspace-id': anthropicWorkspaceId}),
+          extraHeaders: SdkUtils.serializeHeaders(
+              {'anthropic-workspace-id': anthropicWorkspaceId}),
           operationId: 'createSkillsVersions',
-          fromJsonRaw: (value) => SkillVersion.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SkillVersion.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists versions of a specific skill. Use `page` to continue from the previous response's `next_page` token and
 /// `limit` to control the number of results per page.
@@ -78,32 +95,48 @@ Future<ListSkillVersionsResponse> listSkillsVersions(ClientConfig config,
           '/v1/skills/${SdkUtils.pathSegment('skill_id', skillId)}/versions',
           config: config,
           query: {'page': page, 'limit': limit},
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-workspace-id': anthropicWorkspaceId}),
+          extraHeaders: SdkUtils.serializeHeaders(
+              {'anthropic-workspace-id': anthropicWorkspaceId}),
           operationId: 'listSkillsVersions',
-          fromJsonRaw: (value) => ListSkillVersionsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListSkillVersionsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists versions of a specific skill. Use `page` to continue from the previous response's `next_page` token and
 /// `limit` to control the number of results per page.
@@ -118,29 +151,32 @@ Future<ListSkillVersionsResponse> listSkillsVersions(ClientConfig config,
 ///   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
 ///   on more than one Workspace. A credential that belongs to a specific
 ///   Workspace may omit it; if sent, it must match that Workspace.
-Stream<SkillVersion> listSkillsVersionsPaginated(
-  ClientConfig config,
-  {required String skillId, String? page, int? limit, String? anthropicWorkspaceId, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listSkillsVersionsPages(
-      config,
-      skillId: skillId,
-      page: page,
-      limit: limit,
-      anthropicWorkspaceId: anthropicWorkspaceId,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<SkillVersion> listSkillsVersionsPaginated(ClientConfig config,
+    {required String skillId,
+    String? page,
+    int? limit,
+    String? anthropicWorkspaceId,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listSkillsVersionsPages(
+    config,
+    skillId: skillId,
+    page: page,
+    limit: limit,
+    anthropicWorkspaceId: anthropicWorkspaceId,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listSkillsVersionsPaginated], each with the answer it came in.
-Stream<SdkPage<ListSkillVersionsResponse, SkillVersion>> listSkillsVersionsPages(
-  ClientConfig config,
-  {required String skillId, String? page, int? limit, String? anthropicWorkspaceId, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<ListSkillVersionsResponse, SkillVersion>>
+    listSkillsVersionsPages(ClientConfig config,
+        {required String skillId,
+        String? page,
+        int? limit,
+        String? anthropicWorkspaceId,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await listSkillsVersions(
@@ -160,7 +196,6 @@ Stream<SdkPage<ListSkillVersionsResponse, SkillVersion>> listSkillsVersionsPages
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Retrieves a specific version of a skill. Use `version` to identify the version by its ID or request `latest` for the
 /// skill's most recent version. With the `skills-2025-10-02` beta header, identify the version by its Unix epoch
@@ -182,35 +217,37 @@ Future<SkillVersion> retrieveSkillsVersions(ClientConfig config,
     required String version,
     String? anthropicWorkspaceId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SkillVersion>('GET',
+  return (await sdkRequest<SkillVersion>(
+          'GET',
           '/v1/skills/${SdkUtils.pathSegment('skill_id', skillId)}/versions'
-'/${SdkUtils.pathSegment('version', version)}',
+              '/${SdkUtils.pathSegment('version', version)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-workspace-id': anthropicWorkspaceId}),
+          extraHeaders: SdkUtils.serializeHeaders(
+              {'anthropic-workspace-id': anthropicWorkspaceId}),
           operationId: 'retrieveSkillsVersions',
-          fromJsonRaw: (value) => SkillVersion.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SkillVersion.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '529': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Deletes a specific version of a skill. Supply the skill and version identifiers to select the version to remove. The
 /// response confirms the deletion with the deleted version's ID.
@@ -230,31 +267,34 @@ Future<DeletedSkillVersion> deleteSkillsVersions(ClientConfig config,
     required String version,
     String? anthropicWorkspaceId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeletedSkillVersion>('DELETE',
+  return (await sdkRequest<DeletedSkillVersion>(
+          'DELETE',
           '/v1/skills/${SdkUtils.pathSegment('skill_id', skillId)}/versions'
-'/${SdkUtils.pathSegment('version', version)}',
+              '/${SdkUtils.pathSegment('version', version)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-workspace-id': anthropicWorkspaceId}),
+          extraHeaders: SdkUtils.serializeHeaders(
+              {'anthropic-workspace-id': anthropicWorkspaceId}),
           operationId: 'deleteSkillsVersions',
-          fromJsonRaw: (value) => DeletedSkillVersion.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeletedSkillVersion.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '529': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

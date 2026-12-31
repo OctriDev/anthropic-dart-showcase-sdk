@@ -5,29 +5,30 @@ part of '../anthropic.dart';
 
 class BetaOrganizationsUsageReportMessagesNamespace {
   final ClientConfig _config;
-  BetaOrganizationsUsageReportMessagesNamespace(ClientConfig config) : _config = config;
+  BetaOrganizationsUsageReportMessagesNamespace(ClientConfig config)
+      : _config = config;
+
   /// Retrieves time-bucketed Messages usage data for the organization. Use `starting_at` and optionally `ending_at` to
   /// set the RFC 3339 time range, and use `group_by[]` or the filter parameters to narrow or group results. Follow the
   /// `next_page` cursor in each response to retrieve additional buckets.
-  Future<BetaGetMessagesUsageReportResponse>
-      list(
-          {required String startingAt,
-          int? limit,
-          String? page,
-          String? endingAt,
-          List<String>? apiKeyIds,
-          List<String>? workspaceIds,
-          List<String>? accountIds,
-          List<String>? serviceAccountIds,
-          List<String>? models,
-          List<BetaUsageReportServiceTier>? serviceTiers,
-          List<BetaMessagesUsageReportContextWindow>? contextWindow,
-          List<BetaInferenceGeoFilter>? inferenceGeos,
-          List<BetaSpeed>? speeds,
-          List<BetaMessagesUsageReportGroupBy>? groupBy,
-          BetaMessagesUsageReportTimeBucketWidth? bucketWidth,
-          List<String>? anthropicBeta,
-          RequestOptions? requestOptions}) async {
+  Future<BetaGetMessagesUsageReportResponse> list(
+      {required String startingAt,
+      int? limit,
+      String? page,
+      String? endingAt,
+      List<String>? apiKeyIds,
+      List<String>? workspaceIds,
+      List<String>? accountIds,
+      List<String>? serviceAccountIds,
+      List<String>? models,
+      List<BetaUsageReportServiceTier>? serviceTiers,
+      List<BetaMessagesUsageReportContextWindow>? contextWindow,
+      List<BetaInferenceGeoFilter>? inferenceGeos,
+      List<BetaSpeed>? speeds,
+      List<BetaMessagesUsageReportGroupBy>? groupBy,
+      BetaMessagesUsageReportTimeBucketWidth? bucketWidth,
+      List<String>? anthropicBeta,
+      RequestOptions? requestOptions}) async {
     return messages_methods_import.listBetaOrganizationsUsageReportMessages(
       _config,
       startingAt: startingAt,
@@ -72,7 +73,8 @@ class BetaOrganizationsUsageReportMessagesNamespace {
     List<String>? anthropicBeta,
     RequestOptions? requestOptions,
   }) async* {
-    yield* messages_methods_import.listBetaOrganizationsUsageReportMessagesPaginated(
+    yield* messages_methods_import
+        .listBetaOrganizationsUsageReportMessagesPaginated(
       _config,
       startingAt: startingAt,
       limit: limit,
@@ -93,5 +95,4 @@ class BetaOrganizationsUsageReportMessagesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

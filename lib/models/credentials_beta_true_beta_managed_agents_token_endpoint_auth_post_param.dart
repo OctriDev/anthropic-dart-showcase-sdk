@@ -8,10 +8,12 @@ part of 'credentials_beta_true.dart';
 class BetaManagedAgentsTokenEndpointAuthPostParam implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsTokenEndpointAuthPostParamType type;
+
   /// OAuth client secret.
   final String clientSecret;
 
-  const BetaManagedAgentsTokenEndpointAuthPostParam({required this.type, required this.clientSecret});
+  const BetaManagedAgentsTokenEndpointAuthPostParam(
+      {required this.type, required this.clientSecret});
 
   BetaManagedAgentsTokenEndpointAuthPostParam Function({
     BetaManagedAgentsTokenEndpointAuthPostParamType type,
@@ -21,23 +23,35 @@ class BetaManagedAgentsTokenEndpointAuthPostParam implements SdkJsonModel {
   BetaManagedAgentsTokenEndpointAuthPostParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? clientSecret = sdkOmittedValue,
-  }) => BetaManagedAgentsTokenEndpointAuthPostParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsTokenEndpointAuthPostParamType,
-    clientSecret: identical(clientSecret, sdkOmittedValue) ? this.clientSecret : clientSecret as String,
-  );
+  }) =>
+      BetaManagedAgentsTokenEndpointAuthPostParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsTokenEndpointAuthPostParamType,
+        clientSecret: identical(clientSecret, sdkOmittedValue)
+            ? this.clientSecret
+            : clientSecret as String,
+      );
 
-  factory BetaManagedAgentsTokenEndpointAuthPostParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsTokenEndpointAuthPostParam(
-    type: sdkRequired<BetaManagedAgentsTokenEndpointAuthPostParamType>(
-      json['type'] != null ? BetaManagedAgentsTokenEndpointAuthPostParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    clientSecret: sdkRequired<String>(json['client_secret'] as String?, 'client_secret'),
-  ), json);
+  factory BetaManagedAgentsTokenEndpointAuthPostParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsTokenEndpointAuthPostParam(
+            type: sdkRequired<BetaManagedAgentsTokenEndpointAuthPostParamType>(
+              json['type'] != null
+                  ? BetaManagedAgentsTokenEndpointAuthPostParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            clientSecret: sdkRequired<String>(
+                json['client_secret'] as String?, 'client_secret'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'client_secret': clientSecret,
-  };
+        'type': type.toJson(),
+        'client_secret': clientSecret,
+      };
 }

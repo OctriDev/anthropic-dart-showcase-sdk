@@ -7,15 +7,20 @@ part of 'shared_beta_spend.dart';
 sealed class BetaSpendLimitIncreaseRequestSchemaResolvedAt extends SdkUnion {
   const BetaSpendLimitIncreaseRequestSchemaResolvedAt();
   factory BetaSpendLimitIncreaseRequestSchemaResolvedAt.fromJson(Object? json) {
-    if (json is String) { return BetaSpendLimitIncreaseRequestSchemaResolvedAtString(json); }
-    throw FormatException("No variant matched for BetaSpendLimitIncreaseRequestSchemaResolvedAt");
+    if (json is String) {
+      return BetaSpendLimitIncreaseRequestSchemaResolvedAtString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaSpendLimitIncreaseRequestSchemaResolvedAt");
   }
 }
 
-final class BetaSpendLimitIncreaseRequestSchemaResolvedAtString extends BetaSpendLimitIncreaseRequestSchemaResolvedAt {
+final class BetaSpendLimitIncreaseRequestSchemaResolvedAtString
+    extends BetaSpendLimitIncreaseRequestSchemaResolvedAt {
   final String value;
   const BetaSpendLimitIncreaseRequestSchemaResolvedAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `BetaSpendLimitIncreaseRequestSchema` API schema.
@@ -24,20 +29,28 @@ class BetaSpendLimitIncreaseRequestSchema implements SdkJsonModel {
   /// null when the underlying account is unavailable or has been deleted;
   /// `deleted` is true only for deleted accounts.
   final BetaUserActorSchema actor;
+
   /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// Required `string` value serialized in the `id` wire field.
   final String id;
+
   /// Required enumerated value serialized in the `period` wire field.
   final BetaSpendLimitIncreaseRequestSchemaPeriod period;
+
   /// Required API value serialized in the `resolved_at` wire field.
   final String? resolvedAt;
+
   /// Required API value serialized in the `resolved_by` wire field.
   final BetaSpendLimitIncreaseRequestSchemaResolvedBy? resolvedBy;
+
   /// Required API value serialized in the `spend_summary` wire field.
   final BetaSpendSummary? spendSummary;
+
   /// Required enumerated value serialized in the `status` wire field.
   final BetaSpendLimitIncreaseRequestSchemaStatus status;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaSpendLimitIncreaseRequestSchemaType type;
 
@@ -75,60 +88,95 @@ class BetaSpendLimitIncreaseRequestSchema implements SdkJsonModel {
     Object? spendSummary = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaSpendLimitIncreaseRequestSchema(
-    actor: identical(actor, sdkOmittedValue) ? this.actor : actor as BetaUserActorSchema,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    period: identical(period, sdkOmittedValue) ? this.period : period as BetaSpendLimitIncreaseRequestSchemaPeriod,
-    resolvedAt: identical(resolvedAt, sdkOmittedValue) ? this.resolvedAt : resolvedAt as String?,
-    resolvedBy: identical(
-      resolvedBy,
-      sdkOmittedValue,
-    ) ? this.resolvedBy : resolvedBy as BetaSpendLimitIncreaseRequestSchemaResolvedBy?,
-    spendSummary: identical(spendSummary, sdkOmittedValue) ? this.spendSummary : spendSummary as BetaSpendSummary?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as BetaSpendLimitIncreaseRequestSchemaStatus,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaSpendLimitIncreaseRequestSchemaType,
-  );
+  }) =>
+      BetaSpendLimitIncreaseRequestSchema(
+        actor: identical(actor, sdkOmittedValue)
+            ? this.actor
+            : actor as BetaUserActorSchema,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        period: identical(period, sdkOmittedValue)
+            ? this.period
+            : period as BetaSpendLimitIncreaseRequestSchemaPeriod,
+        resolvedAt: identical(resolvedAt, sdkOmittedValue)
+            ? this.resolvedAt
+            : resolvedAt as String?,
+        resolvedBy: identical(
+          resolvedBy,
+          sdkOmittedValue,
+        )
+            ? this.resolvedBy
+            : resolvedBy as BetaSpendLimitIncreaseRequestSchemaResolvedBy?,
+        spendSummary: identical(spendSummary, sdkOmittedValue)
+            ? this.spendSummary
+            : spendSummary as BetaSpendSummary?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as BetaSpendLimitIncreaseRequestSchemaStatus,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaSpendLimitIncreaseRequestSchemaType,
+      );
 
-  factory BetaSpendLimitIncreaseRequestSchema.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaSpendLimitIncreaseRequestSchema(
-    actor: sdkRequired<BetaUserActorSchema>(
-      json['actor'] != null ? BetaUserActorSchema.fromJson(json['actor'] as Map<String, dynamic>) : null,
-      'actor',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    period: sdkRequired<BetaSpendLimitIncreaseRequestSchemaPeriod>(
-      json['period'] != null ? BetaSpendLimitIncreaseRequestSchemaPeriod.fromJson(json['period'] as String) : null,
-      'period',
-    ),
-    resolvedAt: json['resolved_at'] as String?,
-    resolvedBy: json['resolved_by'] != null
-      ? BetaSpendLimitIncreaseRequestSchemaResolvedBy.fromJson(json['resolved_by'])
-      : null,
-    spendSummary: json['spend_summary'] != null ? BetaSpendSummary.fromJson(
-      json['spend_summary'] as Map<String, dynamic>
-    ) : null,
-    status: sdkRequired<BetaSpendLimitIncreaseRequestSchemaStatus>(
-      json['status'] != null ? BetaSpendLimitIncreaseRequestSchemaStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    type: sdkRequired<BetaSpendLimitIncreaseRequestSchemaType>(
-      json['type'] != null ? BetaSpendLimitIncreaseRequestSchemaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaSpendLimitIncreaseRequestSchema.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaSpendLimitIncreaseRequestSchema(
+            actor: sdkRequired<BetaUserActorSchema>(
+              json['actor'] != null
+                  ? BetaUserActorSchema.fromJson(
+                      json['actor'] as Map<String, dynamic>)
+                  : null,
+              'actor',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            period: sdkRequired<BetaSpendLimitIncreaseRequestSchemaPeriod>(
+              json['period'] != null
+                  ? BetaSpendLimitIncreaseRequestSchemaPeriod.fromJson(
+                      json['period'] as String)
+                  : null,
+              'period',
+            ),
+            resolvedAt: json['resolved_at'] as String?,
+            resolvedBy: json['resolved_by'] != null
+                ? BetaSpendLimitIncreaseRequestSchemaResolvedBy.fromJson(
+                    json['resolved_by'])
+                : null,
+            spendSummary: json['spend_summary'] != null
+                ? BetaSpendSummary.fromJson(
+                    json['spend_summary'] as Map<String, dynamic>)
+                : null,
+            status: sdkRequired<BetaSpendLimitIncreaseRequestSchemaStatus>(
+              json['status'] != null
+                  ? BetaSpendLimitIncreaseRequestSchemaStatus.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+            type: sdkRequired<BetaSpendLimitIncreaseRequestSchemaType>(
+              json['type'] != null
+                  ? BetaSpendLimitIncreaseRequestSchemaType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'actor': actor.toJson(),
-    'created_at': createdAt,
-    'id': id,
-    'period': period.toJson(),
-    'resolved_at': resolvedAt,
-    'resolved_by': resolvedBy?.toJson(),
-    'spend_summary': spendSummary?.toJson(),
-    'status': status.toJson(),
-    'type': type.toJson(),
-  };
+        'actor': actor.toJson(),
+        'created_at': createdAt,
+        'id': id,
+        'period': period.toJson(),
+        'resolved_at': resolvedAt,
+        'resolved_by': resolvedBy?.toJson(),
+        'spend_summary': spendSummary?.toJson(),
+        'status': status.toJson(),
+        'type': type.toJson(),
+      };
 }

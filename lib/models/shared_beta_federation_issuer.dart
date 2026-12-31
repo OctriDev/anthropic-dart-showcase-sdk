@@ -7,29 +7,39 @@ part of 'shared_beta_federation.dart';
 sealed class BetaFederationIssuerArchivedAt extends SdkUnion {
   const BetaFederationIssuerArchivedAt();
   factory BetaFederationIssuerArchivedAt.fromJson(Object? json) {
-    if (json is String) { return BetaFederationIssuerArchivedAtString(json); }
-    throw FormatException("No variant matched for BetaFederationIssuerArchivedAt");
+    if (json is String) {
+      return BetaFederationIssuerArchivedAtString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaFederationIssuerArchivedAt");
   }
 }
 
-final class BetaFederationIssuerArchivedAtString extends BetaFederationIssuerArchivedAt {
+final class BetaFederationIssuerArchivedAtString
+    extends BetaFederationIssuerArchivedAt {
   final String value;
   const BetaFederationIssuerArchivedAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaFederationIssuerJwksPollingDisabledAt extends SdkUnion {
   const BetaFederationIssuerJwksPollingDisabledAt();
   factory BetaFederationIssuerJwksPollingDisabledAt.fromJson(Object? json) {
-    if (json is String) { return BetaFederationIssuerJwksPollingDisabledAtString(json); }
-    throw FormatException("No variant matched for BetaFederationIssuerJwksPollingDisabledAt");
+    if (json is String) {
+      return BetaFederationIssuerJwksPollingDisabledAtString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaFederationIssuerJwksPollingDisabledAt");
   }
 }
 
-final class BetaFederationIssuerJwksPollingDisabledAtString extends BetaFederationIssuerJwksPollingDisabledAt {
+final class BetaFederationIssuerJwksPollingDisabledAtString
+    extends BetaFederationIssuerJwksPollingDisabledAt {
   final String value;
   const BetaFederationIssuerJwksPollingDisabledAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Registered external OIDC identity provider.
@@ -38,39 +48,53 @@ final class BetaFederationIssuerJwksPollingDisabledAtString extends BetaFederati
 class BetaFederationIssuer implements SdkJsonModel {
   /// If set, all rules referencing this issuer reject token exchange.
   final String? archivedAt;
+
   /// Tagged ID (`user_`/`svac_`) of the actor that archived this issuer.
   final String? archivedByActorId;
+
   /// Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Applies
   /// only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
   final bool checkJti;
+
   /// When this issuer was created.
   final String createdAt;
+
   /// Tagged ID (`user_`/`svac_`) of the actor that created this issuer.
   final String? createdByActorId;
+
   /// Tagged ID of the federation issuer.
   final String id;
+
   /// The `iss` claim value. Incoming JWTs must match exactly.
   final String issuerUrl;
+
   /// How signing keys are obtained for signature verification.
   final BetaFederationIssuerJwks jwks;
+
   /// If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by
   /// sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is
   /// fixed. An OAuth caller cannot send this when the issuer backs a rule with any scope other than
   /// `workspace:developer` or `workspace:inference`; use a Console session.
   final String? jwksPollingDisabledAt;
+
   /// Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Assertions must
   /// carry both `iat` and `exp`; a missing `iat` is rejected.
   final int maxJwtLifetimeSeconds;
+
   /// Admin-chosen slug identifier.
   final String name;
+
   /// Live state of Anthropic's JWKS polling for this issuer. Populated on both single-issuer retrieval and list
   /// responses, including archived issuers. Typically null for inline-key issuers (no polling), or when poll status is
   /// temporarily unavailable or polling has not started yet.
   final BetaIssuerPollStatus? pollStatus;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaFederationIssuerType type;
+
   /// When this issuer was last updated.
   final String updatedAt;
+
   /// Tagged ID (`user_`/`svac_`) of the actor that last updated this issuer.
   final String? updatedByActorId;
 
@@ -126,84 +150,123 @@ class BetaFederationIssuer implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? updatedByActorId = sdkOmittedValue,
-  }) => BetaFederationIssuer(
-    archivedAt: identical(archivedAt, sdkOmittedValue) ? this.archivedAt : archivedAt as String?,
-    archivedByActorId: identical(
-      archivedByActorId,
-      sdkOmittedValue,
-    ) ? this.archivedByActorId : archivedByActorId as String?,
-    checkJti: identical(checkJti, sdkOmittedValue) ? this.checkJti : checkJti as bool,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    createdByActorId: identical(
-      createdByActorId,
-      sdkOmittedValue,
-    ) ? this.createdByActorId : createdByActorId as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    issuerUrl: identical(issuerUrl, sdkOmittedValue) ? this.issuerUrl : issuerUrl as String,
-    jwks: identical(jwks, sdkOmittedValue) ? this.jwks : jwks as BetaFederationIssuerJwks,
-    jwksPollingDisabledAt: identical(
-      jwksPollingDisabledAt,
-      sdkOmittedValue,
-    ) ? this.jwksPollingDisabledAt : jwksPollingDisabledAt as String?,
-    maxJwtLifetimeSeconds: identical(
-      maxJwtLifetimeSeconds,
-      sdkOmittedValue,
-    ) ? this.maxJwtLifetimeSeconds : maxJwtLifetimeSeconds as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    pollStatus: identical(pollStatus, sdkOmittedValue) ? this.pollStatus : pollStatus as BetaIssuerPollStatus?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaFederationIssuerType,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    updatedByActorId: identical(
-      updatedByActorId,
-      sdkOmittedValue,
-    ) ? this.updatedByActorId : updatedByActorId as String?,
-  );
+  }) =>
+      BetaFederationIssuer(
+        archivedAt: identical(archivedAt, sdkOmittedValue)
+            ? this.archivedAt
+            : archivedAt as String?,
+        archivedByActorId: identical(
+          archivedByActorId,
+          sdkOmittedValue,
+        )
+            ? this.archivedByActorId
+            : archivedByActorId as String?,
+        checkJti: identical(checkJti, sdkOmittedValue)
+            ? this.checkJti
+            : checkJti as bool,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        createdByActorId: identical(
+          createdByActorId,
+          sdkOmittedValue,
+        )
+            ? this.createdByActorId
+            : createdByActorId as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        issuerUrl: identical(issuerUrl, sdkOmittedValue)
+            ? this.issuerUrl
+            : issuerUrl as String,
+        jwks: identical(jwks, sdkOmittedValue)
+            ? this.jwks
+            : jwks as BetaFederationIssuerJwks,
+        jwksPollingDisabledAt: identical(
+          jwksPollingDisabledAt,
+          sdkOmittedValue,
+        )
+            ? this.jwksPollingDisabledAt
+            : jwksPollingDisabledAt as String?,
+        maxJwtLifetimeSeconds: identical(
+          maxJwtLifetimeSeconds,
+          sdkOmittedValue,
+        )
+            ? this.maxJwtLifetimeSeconds
+            : maxJwtLifetimeSeconds as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        pollStatus: identical(pollStatus, sdkOmittedValue)
+            ? this.pollStatus
+            : pollStatus as BetaIssuerPollStatus?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaFederationIssuerType,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        updatedByActorId: identical(
+          updatedByActorId,
+          sdkOmittedValue,
+        )
+            ? this.updatedByActorId
+            : updatedByActorId as String?,
+      );
 
-  factory BetaFederationIssuer.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaFederationIssuer(
-    archivedAt: json['archived_at'] as String?,
-    archivedByActorId: json['archived_by_actor_id'] as String?,
-    checkJti: sdkRequired<bool>(json['check_jti'] as bool?, 'check_jti'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    createdByActorId: json['created_by_actor_id'] as String?,
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    issuerUrl: sdkRequired<String>(json['issuer_url'] as String?, 'issuer_url'),
-    jwks: sdkRequired<BetaFederationIssuerJwks>(
-      json['jwks'] != null ? BetaFederationIssuerJwks.fromJson(json['jwks']) : null,
-      'jwks',
-    ),
-    jwksPollingDisabledAt: json['jwks_polling_disabled_at'] as String?,
-    maxJwtLifetimeSeconds: sdkRequired<int>(
-      (json['max_jwt_lifetime_seconds'] as num?)?.toInt(),
-      'max_jwt_lifetime_seconds',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    pollStatus: json['poll_status'] != null ? BetaIssuerPollStatus.fromJson(
-      json['poll_status'] as Map<String, dynamic>
-    ) : null,
-    type: sdkRequired<BetaFederationIssuerType>(
-      json['type'] != null ? BetaFederationIssuerType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    updatedByActorId: json['updated_by_actor_id'] as String?,
-  ), json);
+  factory BetaFederationIssuer.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFederationIssuer(
+            archivedAt: json['archived_at'] as String?,
+            archivedByActorId: json['archived_by_actor_id'] as String?,
+            checkJti:
+                sdkRequired<bool>(json['check_jti'] as bool?, 'check_jti'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            createdByActorId: json['created_by_actor_id'] as String?,
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            issuerUrl: sdkRequired<String>(
+                json['issuer_url'] as String?, 'issuer_url'),
+            jwks: sdkRequired<BetaFederationIssuerJwks>(
+              json['jwks'] != null
+                  ? BetaFederationIssuerJwks.fromJson(json['jwks'])
+                  : null,
+              'jwks',
+            ),
+            jwksPollingDisabledAt: json['jwks_polling_disabled_at'] as String?,
+            maxJwtLifetimeSeconds: sdkRequired<int>(
+              (json['max_jwt_lifetime_seconds'] as num?)?.toInt(),
+              'max_jwt_lifetime_seconds',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            pollStatus: json['poll_status'] != null
+                ? BetaIssuerPollStatus.fromJson(
+                    json['poll_status'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaFederationIssuerType>(
+              json['type'] != null
+                  ? BetaFederationIssuerType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            updatedByActorId: json['updated_by_actor_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'archived_at': archivedAt,
-    'archived_by_actor_id': archivedByActorId,
-    'check_jti': checkJti,
-    'created_at': createdAt,
-    'created_by_actor_id': createdByActorId,
-    'id': id,
-    'issuer_url': issuerUrl,
-    'jwks': jwks.toJson(),
-    'jwks_polling_disabled_at': jwksPollingDisabledAt,
-    'max_jwt_lifetime_seconds': maxJwtLifetimeSeconds,
-    'name': name,
-    'poll_status': pollStatus?.toJson(),
-    'type': type.toJson(),
-    'updated_at': updatedAt,
-    'updated_by_actor_id': updatedByActorId,
-  };
+        'archived_at': archivedAt,
+        'archived_by_actor_id': archivedByActorId,
+        'check_jti': checkJti,
+        'created_at': createdAt,
+        'created_by_actor_id': createdByActorId,
+        'id': id,
+        'issuer_url': issuerUrl,
+        'jwks': jwks.toJson(),
+        'jwks_polling_disabled_at': jwksPollingDisabledAt,
+        'max_jwt_lifetime_seconds': maxJwtLifetimeSeconds,
+        'name': name,
+        'poll_status': pollStatus?.toJson(),
+        'type': type.toJson(),
+        'updated_at': updatedAt,
+        'updated_by_actor_id': updatedByActorId,
+      };
 }

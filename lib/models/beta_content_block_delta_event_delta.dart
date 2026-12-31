@@ -10,111 +10,140 @@ sealed class BetaContentBlockDeltaEventDelta extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaTextContentBlockDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaContentBlockDeltaEventDeltaText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaContentBlockDeltaEventDeltaText(value);
+        }
       } catch (_) {}
       try {
         final value = BetaInputJsonContentBlockDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaContentBlockDeltaEventDeltaInputJson(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaContentBlockDeltaEventDeltaInputJson(value);
+        }
       } catch (_) {}
       try {
         final value = BetaCitationsDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaContentBlockDeltaEventDeltaCitations(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaContentBlockDeltaEventDeltaCitations(value);
+        }
       } catch (_) {}
       try {
         final value = BetaThinkingContentBlockDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaContentBlockDeltaEventDeltaThinking(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaContentBlockDeltaEventDeltaThinking(value);
+        }
       } catch (_) {}
       try {
         final value = BetaSignatureContentBlockDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaContentBlockDeltaEventDeltaSignature(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaContentBlockDeltaEventDeltaSignature(value);
+        }
       } catch (_) {}
       try {
         final value = BetaCompactionContentBlockDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaContentBlockDeltaEventDeltaCompaction(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaContentBlockDeltaEventDeltaCompaction(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaContentBlockDeltaEventDeltaText(BetaTextContentBlockDelta.fromJson(json as Map<String, dynamic>));
+      return BetaContentBlockDeltaEventDeltaText(
+          BetaTextContentBlockDelta.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaContentBlockDeltaEventDeltaInputJson(
-        BetaInputJsonContentBlockDelta.fromJson(json as Map<String, dynamic>)
-      );
+          BetaInputJsonContentBlockDelta.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaContentBlockDeltaEventDeltaCitations(BetaCitationsDelta.fromJson(json as Map<String, dynamic>));
+      return BetaContentBlockDeltaEventDeltaCitations(
+          BetaCitationsDelta.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaContentBlockDeltaEventDeltaThinking(
-        BetaThinkingContentBlockDelta.fromJson(json as Map<String, dynamic>)
-      );
+          BetaThinkingContentBlockDelta.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaContentBlockDeltaEventDeltaSignature(
-        BetaSignatureContentBlockDelta.fromJson(json as Map<String, dynamic>)
-      );
+          BetaSignatureContentBlockDelta.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaContentBlockDeltaEventDeltaCompaction(
-        BetaCompactionContentBlockDelta.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCompactionContentBlockDelta.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "citations_delta",
-        "compaction_delta",
-        "input_json_delta",
-        "signature_delta",
-        "text_delta",
-        "thinking_delta",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "citations_delta",
+          "compaction_delta",
+          "input_json_delta",
+          "signature_delta",
+          "text_delta",
+          "thinking_delta",
+        }.contains(json["type"])) {
       return UnknownBetaContentBlockDeltaEventDelta(json);
     }
-    throw FormatException("No variant matched for BetaContentBlockDeltaEventDelta");
+    throw FormatException(
+        "No variant matched for BetaContentBlockDeltaEventDelta");
   }
 }
 
-final class BetaContentBlockDeltaEventDeltaText extends BetaContentBlockDeltaEventDelta {
+final class BetaContentBlockDeltaEventDeltaText
+    extends BetaContentBlockDeltaEventDelta {
   final BetaTextContentBlockDelta value;
   const BetaContentBlockDeltaEventDeltaText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaContentBlockDeltaEventDeltaInputJson extends BetaContentBlockDeltaEventDelta {
+final class BetaContentBlockDeltaEventDeltaInputJson
+    extends BetaContentBlockDeltaEventDelta {
   final BetaInputJsonContentBlockDelta value;
   const BetaContentBlockDeltaEventDeltaInputJson(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaContentBlockDeltaEventDeltaCitations extends BetaContentBlockDeltaEventDelta {
+final class BetaContentBlockDeltaEventDeltaCitations
+    extends BetaContentBlockDeltaEventDelta {
   final BetaCitationsDelta value;
   const BetaContentBlockDeltaEventDeltaCitations(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaContentBlockDeltaEventDeltaThinking extends BetaContentBlockDeltaEventDelta {
+final class BetaContentBlockDeltaEventDeltaThinking
+    extends BetaContentBlockDeltaEventDelta {
   final BetaThinkingContentBlockDelta value;
   const BetaContentBlockDeltaEventDeltaThinking(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaContentBlockDeltaEventDeltaSignature extends BetaContentBlockDeltaEventDelta {
+final class BetaContentBlockDeltaEventDeltaSignature
+    extends BetaContentBlockDeltaEventDelta {
   final BetaSignatureContentBlockDelta value;
   const BetaContentBlockDeltaEventDeltaSignature(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaContentBlockDeltaEventDeltaCompaction extends BetaContentBlockDeltaEventDelta {
+final class BetaContentBlockDeltaEventDeltaCompaction
+    extends BetaContentBlockDeltaEventDelta {
   final BetaCompactionContentBlockDelta value;
   const BetaContentBlockDeltaEventDeltaCompaction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaContentBlockDeltaEventDelta] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaContentBlockDeltaEventDelta extends BetaContentBlockDeltaEventDelta {
+final class UnknownBetaContentBlockDeltaEventDelta
+    extends BetaContentBlockDeltaEventDelta {
   final Map<String, dynamic> raw;
   const UnknownBetaContentBlockDeltaEventDelta(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

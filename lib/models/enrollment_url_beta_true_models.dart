@@ -8,38 +8,55 @@ part of 'enrollment_url_beta_true.dart';
 class BetaEnrollmentUrl implements SdkJsonModel {
   /// Enrollment URL to send to the end user. Valid until `expires_at`.
   final String url;
+
   /// When this enrollment URL expires, in RFC 3339 format.
   final String expiresAt;
+
   /// Object type. Always `enrollment_url`.
   final BetaEnrollmentUrlType type;
 
-  const BetaEnrollmentUrl({required this.url, required this.expiresAt, required this.type});
+  const BetaEnrollmentUrl(
+      {required this.url, required this.expiresAt, required this.type});
 
-  BetaEnrollmentUrl Function({String url, String expiresAt, BetaEnrollmentUrlType type}) get copyWith => _copyWith;
+  BetaEnrollmentUrl Function(
+      {String url,
+      String expiresAt,
+      BetaEnrollmentUrlType type}) get copyWith => _copyWith;
 
   BetaEnrollmentUrl _copyWith({
     Object? url = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaEnrollmentUrl(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaEnrollmentUrlType,
-  );
+  }) =>
+      BetaEnrollmentUrl(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaEnrollmentUrlType,
+      );
 
-  factory BetaEnrollmentUrl.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaEnrollmentUrl(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    expiresAt: sdkRequired<String>(json['expires_at'] as String?, 'expires_at'),
-    type: sdkRequired<BetaEnrollmentUrlType>(
-      json['type'] != null ? BetaEnrollmentUrlType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaEnrollmentUrl.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaEnrollmentUrl(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            expiresAt: sdkRequired<String>(
+                json['expires_at'] as String?, 'expires_at'),
+            type: sdkRequired<BetaEnrollmentUrlType>(
+              json['type'] != null
+                  ? BetaEnrollmentUrlType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'expires_at': expiresAt,
-    'type': type.toJson(),
-  };
+        'url': url,
+        'expires_at': expiresAt,
+        'type': type.toJson(),
+      };
 }

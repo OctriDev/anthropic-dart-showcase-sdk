@@ -10,46 +10,60 @@ sealed class BetaManagedAgentsRepositoryCheckout extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaManagedAgentsBranchCheckout.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRepositoryCheckoutBranch(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsRepositoryCheckoutBranch(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsCommitCheckout.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRepositoryCheckoutCommit(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsRepositoryCheckoutCommit(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaManagedAgentsRepositoryCheckoutBranch(
-        BetaManagedAgentsBranchCheckout.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsBranchCheckout.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsRepositoryCheckoutCommit(
-        BetaManagedAgentsCommitCheckout.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsCommitCheckout.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"branch", "commit"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"branch", "commit"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsRepositoryCheckout(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsRepositoryCheckout");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsRepositoryCheckout");
   }
 }
 
-final class BetaManagedAgentsRepositoryCheckoutBranch extends BetaManagedAgentsRepositoryCheckout {
+final class BetaManagedAgentsRepositoryCheckoutBranch
+    extends BetaManagedAgentsRepositoryCheckout {
   final BetaManagedAgentsBranchCheckout value;
   const BetaManagedAgentsRepositoryCheckoutBranch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsRepositoryCheckoutCommit extends BetaManagedAgentsRepositoryCheckout {
+final class BetaManagedAgentsRepositoryCheckoutCommit
+    extends BetaManagedAgentsRepositoryCheckout {
   final BetaManagedAgentsCommitCheckout value;
   const BetaManagedAgentsRepositoryCheckoutCommit(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsRepositoryCheckout] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsRepositoryCheckout extends BetaManagedAgentsRepositoryCheckout {
+final class UnknownBetaManagedAgentsRepositoryCheckout
+    extends BetaManagedAgentsRepositoryCheckout {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsRepositoryCheckout(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

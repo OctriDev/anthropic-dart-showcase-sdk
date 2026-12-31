@@ -8,23 +8,30 @@ sealed class BetaManagedAgentsEffortParams extends SdkUnion {
   const BetaManagedAgentsEffortParams();
   factory BetaManagedAgentsEffortParams.fromJson(Object? json) {
     try {
-      return BetaManagedAgentsEffortParamsLevel(BetaManagedAgentsEffortLevel.fromJson(json as String));
+      return BetaManagedAgentsEffortParamsLevel(
+          BetaManagedAgentsEffortLevel.fromJson(json as String));
     } catch (_) {}
     try {
-      return BetaManagedAgentsEffortParamsBetaManagedAgentsEffort(BetaManagedAgentsEffort.fromJson(json));
+      return BetaManagedAgentsEffortParamsBetaManagedAgentsEffort(
+          BetaManagedAgentsEffort.fromJson(json));
     } catch (_) {}
-    throw FormatException("No variant matched for BetaManagedAgentsEffortParams");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsEffortParams");
   }
 }
 
-final class BetaManagedAgentsEffortParamsLevel extends BetaManagedAgentsEffortParams {
+final class BetaManagedAgentsEffortParamsLevel
+    extends BetaManagedAgentsEffortParams {
   final BetaManagedAgentsEffortLevel value;
   const BetaManagedAgentsEffortParamsLevel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsEffortParamsBetaManagedAgentsEffort extends BetaManagedAgentsEffortParams {
+final class BetaManagedAgentsEffortParamsBetaManagedAgentsEffort
+    extends BetaManagedAgentsEffortParams {
   final BetaManagedAgentsEffort value;
   const BetaManagedAgentsEffortParamsBetaManagedAgentsEffort(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

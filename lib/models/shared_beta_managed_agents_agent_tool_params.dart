@@ -9,68 +9,85 @@ sealed class BetaManagedAgentsAgentToolParams extends SdkUnion {
   factory BetaManagedAgentsAgentToolParams.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = BetaManagedAgentsAgentToolset20260401Params.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolParamsToolset20260401(value); }
+        final value =
+            BetaManagedAgentsAgentToolset20260401Params.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsAgentToolParamsToolset20260401(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsMCPToolsetParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolParamsMCPToolset(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsAgentToolParamsMCPToolset(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsCustomToolParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolParamsCustom(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsAgentToolParamsCustom(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaManagedAgentsAgentToolParamsToolset20260401(
-        BetaManagedAgentsAgentToolset20260401Params.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsAgentToolset20260401Params.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsAgentToolParamsMCPToolset(
-        BetaManagedAgentsMCPToolsetParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsMCPToolsetParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsAgentToolParamsCustom(
-        BetaManagedAgentsCustomToolParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsCustomToolParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "agent_toolset_20260401",
-        "mcp_toolset",
-        "custom",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "agent_toolset_20260401",
+          "mcp_toolset",
+          "custom",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsAgentToolParams(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsAgentToolParams");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsAgentToolParams");
   }
 }
 
-final class BetaManagedAgentsAgentToolParamsToolset20260401 extends BetaManagedAgentsAgentToolParams {
+final class BetaManagedAgentsAgentToolParamsToolset20260401
+    extends BetaManagedAgentsAgentToolParams {
   final BetaManagedAgentsAgentToolset20260401Params value;
   const BetaManagedAgentsAgentToolParamsToolset20260401(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsAgentToolParamsMCPToolset extends BetaManagedAgentsAgentToolParams {
+final class BetaManagedAgentsAgentToolParamsMCPToolset
+    extends BetaManagedAgentsAgentToolParams {
   final BetaManagedAgentsMCPToolsetParams value;
   const BetaManagedAgentsAgentToolParamsMCPToolset(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsAgentToolParamsCustom extends BetaManagedAgentsAgentToolParams {
+final class BetaManagedAgentsAgentToolParamsCustom
+    extends BetaManagedAgentsAgentToolParams {
   final BetaManagedAgentsCustomToolParams value;
   const BetaManagedAgentsAgentToolParamsCustom(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsAgentToolParams] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsAgentToolParams extends BetaManagedAgentsAgentToolParams {
+final class UnknownBetaManagedAgentsAgentToolParams
+    extends BetaManagedAgentsAgentToolParams {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsAgentToolParams(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

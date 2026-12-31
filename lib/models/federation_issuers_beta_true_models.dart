@@ -4,19 +4,26 @@
 part of 'federation_issuers_beta_true.dart';
 
 // federation_issuers_beta_true domain models
-sealed class BetaFederationIssuerCreateParamsMaxJwtLifetimeSeconds extends SdkUnion {
+sealed class BetaFederationIssuerCreateParamsMaxJwtLifetimeSeconds
+    extends SdkUnion {
   const BetaFederationIssuerCreateParamsMaxJwtLifetimeSeconds();
-  factory BetaFederationIssuerCreateParamsMaxJwtLifetimeSeconds.fromJson(Object? json) {
-    if (json is num) { return BetaFederationIssuerCreateParamsMaxJwtLifetimeSecondsInt(json.toInt()); }
-    throw FormatException("No variant matched for BetaFederationIssuerCreateParamsMaxJwtLifetimeSeconds");
+  factory BetaFederationIssuerCreateParamsMaxJwtLifetimeSeconds.fromJson(
+      Object? json) {
+    if (json is num) {
+      return BetaFederationIssuerCreateParamsMaxJwtLifetimeSecondsInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for BetaFederationIssuerCreateParamsMaxJwtLifetimeSeconds");
   }
 }
 
 final class BetaFederationIssuerCreateParamsMaxJwtLifetimeSecondsInt
-  extends BetaFederationIssuerCreateParamsMaxJwtLifetimeSeconds {
+    extends BetaFederationIssuerCreateParamsMaxJwtLifetimeSeconds {
   final int value;
   const BetaFederationIssuerCreateParamsMaxJwtLifetimeSecondsInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `BetaFederationIssuerCreateParams` API schema.
@@ -25,15 +32,20 @@ class BetaFederationIssuerCreateParams implements SdkJsonModel {
   /// to true. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use
   /// enforcement.
   final bool? checkJti;
+
   /// The `iss` claim value to match against.
   final String issuerUrl;
+
   /// How signing keys are obtained. Defaults to OIDC discovery.
   final BetaFederationIssuerCreateParamsJwks? jwks;
+
   /// Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to
   /// 3600 (1h). Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
   final int? maxJwtLifetimeSeconds;
+
   /// Slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409.
   final String name;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -60,36 +72,54 @@ class BetaFederationIssuerCreateParams implements SdkJsonModel {
     Object? jwks = sdkOmittedValue,
     Object? maxJwtLifetimeSeconds = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => BetaFederationIssuerCreateParams(
-    checkJti: identical(checkJti, sdkOmittedValue) ? this.checkJti : checkJti as bool?,
-    issuerUrl: identical(issuerUrl, sdkOmittedValue) ? this.issuerUrl : issuerUrl as String,
-    jwks: identical(jwks, sdkOmittedValue) ? this.jwks : jwks as BetaFederationIssuerCreateParamsJwks?,
-    maxJwtLifetimeSeconds: identical(
-      maxJwtLifetimeSeconds,
-      sdkOmittedValue,
-    ) ? this.maxJwtLifetimeSeconds : maxJwtLifetimeSeconds as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    clear: clear,
-  );
+  }) =>
+      BetaFederationIssuerCreateParams(
+        checkJti: identical(checkJti, sdkOmittedValue)
+            ? this.checkJti
+            : checkJti as bool?,
+        issuerUrl: identical(issuerUrl, sdkOmittedValue)
+            ? this.issuerUrl
+            : issuerUrl as String,
+        jwks: identical(jwks, sdkOmittedValue)
+            ? this.jwks
+            : jwks as BetaFederationIssuerCreateParamsJwks?,
+        maxJwtLifetimeSeconds: identical(
+          maxJwtLifetimeSeconds,
+          sdkOmittedValue,
+        )
+            ? this.maxJwtLifetimeSeconds
+            : maxJwtLifetimeSeconds as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        clear: clear,
+      );
 
-  factory BetaFederationIssuerCreateParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaFederationIssuerCreateParams(
-    checkJti: json['check_jti'] as bool?,
-    issuerUrl: sdkRequired<String>(json['issuer_url'] as String?, 'issuer_url'),
-    jwks: json['jwks'] != null ? BetaFederationIssuerCreateParamsJwks.fromJson(json['jwks']) : null,
-    maxJwtLifetimeSeconds: (json['max_jwt_lifetime_seconds'] as num?)?.toInt(),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory BetaFederationIssuerCreateParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFederationIssuerCreateParams(
+            checkJti: json['check_jti'] as bool?,
+            issuerUrl: sdkRequired<String>(
+                json['issuer_url'] as String?, 'issuer_url'),
+            jwks: json['jwks'] != null
+                ? BetaFederationIssuerCreateParamsJwks.fromJson(json['jwks'])
+                : null,
+            maxJwtLifetimeSeconds:
+                (json['max_jwt_lifetime_seconds'] as num?)?.toInt(),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'check_jti', 'max_jwt_lifetime_seconds'}),
-    if (checkJti case final value?) 'check_jti': value,
-    'issuer_url': issuerUrl,
-    if (jwks case final value?) 'jwks': value.toJson(),
-    if (maxJwtLifetimeSeconds case final value?) 'max_jwt_lifetime_seconds': value,
-    'name': name,
-  };
+        ...sdkClearedFields(
+            clear, const {'check_jti', 'max_jwt_lifetime_seconds'}),
+        if (checkJti case final value?) 'check_jti': value,
+        'issuer_url': issuerUrl,
+        if (jwks case final value?) 'jwks': value.toJson(),
+        if (maxJwtLifetimeSeconds case final value?)
+          'max_jwt_lifetime_seconds': value,
+        'name': name,
+      };
 }
 
 sealed class BetaFederationIssuerCreateParamsJwks extends SdkUnion {
@@ -98,75 +128,94 @@ sealed class BetaFederationIssuerCreateParamsJwks extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaJwksDiscovery.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFederationIssuerCreateParamsJwksDiscovery(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaFederationIssuerCreateParamsJwksDiscovery(value);
+        }
       } catch (_) {}
       try {
         final value = BetaJwksExplicitUrl.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFederationIssuerCreateParamsJwksExplicitUrl(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaFederationIssuerCreateParamsJwksExplicitUrl(value);
+        }
       } catch (_) {}
       try {
         final value = BetaJwksInline.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFederationIssuerCreateParamsJwksInline(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaFederationIssuerCreateParamsJwksInline(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaFederationIssuerCreateParamsJwksDiscovery(BetaJwksDiscovery.fromJson(json as Map<String, dynamic>));
+      return BetaFederationIssuerCreateParamsJwksDiscovery(
+          BetaJwksDiscovery.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaFederationIssuerCreateParamsJwksExplicitUrl(
-        BetaJwksExplicitUrl.fromJson(json as Map<String, dynamic>)
-      );
+          BetaJwksExplicitUrl.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaFederationIssuerCreateParamsJwksInline(BetaJwksInline.fromJson(json as Map<String, dynamic>));
+      return BetaFederationIssuerCreateParamsJwksInline(
+          BetaJwksInline.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "discovery",
-        "explicit_url",
-        "inline",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "discovery",
+          "explicit_url",
+          "inline",
+        }.contains(json["type"])) {
       return UnknownBetaFederationIssuerCreateParamsJwks(json);
     }
-    throw FormatException("No variant matched for BetaFederationIssuerCreateParamsJwks");
+    throw FormatException(
+        "No variant matched for BetaFederationIssuerCreateParamsJwks");
   }
 }
 
-final class BetaFederationIssuerCreateParamsJwksDiscovery extends BetaFederationIssuerCreateParamsJwks {
+final class BetaFederationIssuerCreateParamsJwksDiscovery
+    extends BetaFederationIssuerCreateParamsJwks {
   final BetaJwksDiscovery value;
   const BetaFederationIssuerCreateParamsJwksDiscovery(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaFederationIssuerCreateParamsJwksExplicitUrl extends BetaFederationIssuerCreateParamsJwks {
+final class BetaFederationIssuerCreateParamsJwksExplicitUrl
+    extends BetaFederationIssuerCreateParamsJwks {
   final BetaJwksExplicitUrl value;
   const BetaFederationIssuerCreateParamsJwksExplicitUrl(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaFederationIssuerCreateParamsJwksInline extends BetaFederationIssuerCreateParamsJwks {
+final class BetaFederationIssuerCreateParamsJwksInline
+    extends BetaFederationIssuerCreateParamsJwks {
   final BetaJwksInline value;
   const BetaFederationIssuerCreateParamsJwksInline(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaFederationIssuerCreateParamsJwks] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaFederationIssuerCreateParamsJwks extends BetaFederationIssuerCreateParamsJwks {
+final class UnknownBetaFederationIssuerCreateParamsJwks
+    extends BetaFederationIssuerCreateParamsJwks {
   final Map<String, dynamic> raw;
   const UnknownBetaFederationIssuerCreateParamsJwks(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Typed representation of the `BetaFederationIssuerListResponse` API schema.
 class BetaFederationIssuerListResponse implements SdkJsonModel {
   /// Required array value serialized in the `data` wire field.
   final List<BetaFederationIssuer> data;
+
   /// Opaque cursor for the next page, or null if no more results.
   final String? nextPage;
 
-  const BetaFederationIssuerListResponse({required this.data, required this.nextPage});
+  const BetaFederationIssuerListResponse(
+      {required this.data, required this.nextPage});
 
   BetaFederationIssuerListResponse Function({
     List<BetaFederationIssuer> data,
@@ -176,23 +225,34 @@ class BetaFederationIssuerListResponse implements SdkJsonModel {
   BetaFederationIssuerListResponse _copyWith({
     Object? data = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaFederationIssuerListResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaFederationIssuer>,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaFederationIssuerListResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaFederationIssuer>,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaFederationIssuerListResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaFederationIssuerListResponse(
-    data: sdkRequired<List<BetaFederationIssuer>>(
-      (json['data'] as List?)?.map((e) => BetaFederationIssuer.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaFederationIssuerListResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFederationIssuerListResponse(
+            data: sdkRequired<List<BetaFederationIssuer>>(
+              (json['data'] as List?)
+                  ?.map((e) =>
+                      BetaFederationIssuer.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'next_page': nextPage,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'next_page': nextPage,
+      };
 }

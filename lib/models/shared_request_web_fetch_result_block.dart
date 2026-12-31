@@ -8,12 +8,16 @@ part of 'shared_request_web.dart';
 class RequestWebFetchResultBlock implements SdkJsonModel {
   /// Required object value serialized in the `content` wire field.
   final RequestDocumentBlock content;
+
   /// ISO 8601 timestamp when the content was retrieved
   final String? retrievedAt;
+
   /// Required `string` value serialized in the `type` wire field.
   final RequestWebFetchResultBlockType type;
+
   /// Fetched content URL
   final String url;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -37,33 +41,49 @@ class RequestWebFetchResultBlock implements SdkJsonModel {
     Object? retrievedAt = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => RequestWebFetchResultBlock(
-    content: identical(content, sdkOmittedValue) ? this.content : content as RequestDocumentBlock,
-    retrievedAt: identical(retrievedAt, sdkOmittedValue) ? this.retrievedAt : retrievedAt as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RequestWebFetchResultBlockType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    clear: clear,
-  );
+  }) =>
+      RequestWebFetchResultBlock(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as RequestDocumentBlock,
+        retrievedAt: identical(retrievedAt, sdkOmittedValue)
+            ? this.retrievedAt
+            : retrievedAt as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RequestWebFetchResultBlockType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        clear: clear,
+      );
 
-  factory RequestWebFetchResultBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RequestWebFetchResultBlock(
-    content: sdkRequired<RequestDocumentBlock>(
-      json['content'] != null ? RequestDocumentBlock.fromJson(json['content'] as Map<String, dynamic>) : null,
-      'content',
-    ),
-    retrievedAt: json['retrieved_at'] as String?,
-    type: sdkRequired<RequestWebFetchResultBlockType>(
-      json['type'] != null ? RequestWebFetchResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory RequestWebFetchResultBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RequestWebFetchResultBlock(
+            content: sdkRequired<RequestDocumentBlock>(
+              json['content'] != null
+                  ? RequestDocumentBlock.fromJson(
+                      json['content'] as Map<String, dynamic>)
+                  : null,
+              'content',
+            ),
+            retrievedAt: json['retrieved_at'] as String?,
+            type: sdkRequired<RequestWebFetchResultBlockType>(
+              json['type'] != null
+                  ? RequestWebFetchResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'retrieved_at'}),
-    'content': content.toJson(),
-    if (retrievedAt case final value?) 'retrieved_at': value,
-    'type': type.toJson(),
-    'url': url,
-  };
+        ...sdkClearedFields(clear, const {'retrieved_at'}),
+        'content': content.toJson(),
+        if (retrievedAt case final value?) 'retrieved_at': value,
+        'type': type.toJson(),
+        'url': url,
+      };
 }

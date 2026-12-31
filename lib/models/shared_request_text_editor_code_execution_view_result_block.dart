@@ -8,16 +8,22 @@ part of 'shared_request_text.dart';
 class RequestTextEditorCodeExecutionViewResultBlock implements SdkJsonModel {
   /// Required `string` value serialized in the `content` wire field.
   final String content;
+
   /// Required enumerated value serialized in the `file_type` wire field.
   final RequestTextEditorCodeExecutionViewResultBlockFileType fileType;
+
   /// Optional `integer` value serialized in the `num_lines` wire field.
   final int? numLines;
+
   /// Optional `integer` value serialized in the `start_line` wire field.
   final int? startLine;
+
   /// Optional `integer` value serialized in the `total_lines` wire field.
   final int? totalLines;
+
   /// Required `string` value serialized in the `type` wire field.
   final RequestTextEditorCodeExecutionViewResultBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -47,45 +53,68 @@ class RequestTextEditorCodeExecutionViewResultBlock implements SdkJsonModel {
     Object? startLine = sdkOmittedValue,
     Object? totalLines = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RequestTextEditorCodeExecutionViewResultBlock(
-    content: identical(content, sdkOmittedValue) ? this.content : content as String,
-    fileType: identical(
-      fileType,
-      sdkOmittedValue,
-    ) ? this.fileType : fileType as RequestTextEditorCodeExecutionViewResultBlockFileType,
-    numLines: identical(numLines, sdkOmittedValue) ? this.numLines : numLines as int?,
-    startLine: identical(startLine, sdkOmittedValue) ? this.startLine : startLine as int?,
-    totalLines: identical(totalLines, sdkOmittedValue) ? this.totalLines : totalLines as int?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RequestTextEditorCodeExecutionViewResultBlockType,
-    clear: clear,
-  );
+  }) =>
+      RequestTextEditorCodeExecutionViewResultBlock(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String,
+        fileType: identical(
+          fileType,
+          sdkOmittedValue,
+        )
+            ? this.fileType
+            : fileType as RequestTextEditorCodeExecutionViewResultBlockFileType,
+        numLines: identical(numLines, sdkOmittedValue)
+            ? this.numLines
+            : numLines as int?,
+        startLine: identical(startLine, sdkOmittedValue)
+            ? this.startLine
+            : startLine as int?,
+        totalLines: identical(totalLines, sdkOmittedValue)
+            ? this.totalLines
+            : totalLines as int?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RequestTextEditorCodeExecutionViewResultBlockType,
+        clear: clear,
+      );
 
-  factory RequestTextEditorCodeExecutionViewResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RequestTextEditorCodeExecutionViewResultBlock(
-    content: sdkRequired<String>(json['content'] as String?, 'content'),
-    fileType: sdkRequired<RequestTextEditorCodeExecutionViewResultBlockFileType>(
-      json['file_type'] != null
-        ? RequestTextEditorCodeExecutionViewResultBlockFileType.fromJson(json['file_type'] as String)
-        : null,
-      'file_type',
-    ),
-    numLines: (json['num_lines'] as num?)?.toInt(),
-    startLine: (json['start_line'] as num?)?.toInt(),
-    totalLines: (json['total_lines'] as num?)?.toInt(),
-    type: sdkRequired<RequestTextEditorCodeExecutionViewResultBlockType>(
-      json['type'] != null ? RequestTextEditorCodeExecutionViewResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RequestTextEditorCodeExecutionViewResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RequestTextEditorCodeExecutionViewResultBlock(
+            content: sdkRequired<String>(json['content'] as String?, 'content'),
+            fileType: sdkRequired<
+                RequestTextEditorCodeExecutionViewResultBlockFileType>(
+              json['file_type'] != null
+                  ? RequestTextEditorCodeExecutionViewResultBlockFileType
+                      .fromJson(json['file_type'] as String)
+                  : null,
+              'file_type',
+            ),
+            numLines: (json['num_lines'] as num?)?.toInt(),
+            startLine: (json['start_line'] as num?)?.toInt(),
+            totalLines: (json['total_lines'] as num?)?.toInt(),
+            type:
+                sdkRequired<RequestTextEditorCodeExecutionViewResultBlockType>(
+              json['type'] != null
+                  ? RequestTextEditorCodeExecutionViewResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'num_lines', 'start_line', 'total_lines'}),
-    'content': content,
-    'file_type': fileType.toJson(),
-    if (numLines case final value?) 'num_lines': value,
-    if (startLine case final value?) 'start_line': value,
-    if (totalLines case final value?) 'total_lines': value,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(
+            clear, const {'num_lines', 'start_line', 'total_lines'}),
+        'content': content,
+        'file_type': fileType.toJson(),
+        if (numLines case final value?) 'num_lines': value,
+        if (startLine case final value?) 'start_line': value,
+        if (totalLines case final value?) 'total_lines': value,
+        'type': type.toJson(),
+      };
 }

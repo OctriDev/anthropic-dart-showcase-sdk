@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/completions.dart' as completions_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/completions.dart'
+    as completions_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -28,7 +30,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createCompletions answers 400 with its declared error body', () async {
+    test('createCompletions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createCompletions', '400');
       await example.expectError(
         400,

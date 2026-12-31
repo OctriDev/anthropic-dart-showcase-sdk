@@ -9,40 +9,51 @@ sealed class BetaRequestTextBlockCacheControl extends SdkUnion {
   factory BetaRequestTextBlockCacheControl.fromJson(Object? json) {
     try {
       return BetaRequestTextBlockCacheControlEphemeral(
-        BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownBetaRequestTextBlockCacheControl(json);
     }
-    throw FormatException("No variant matched for BetaRequestTextBlockCacheControl");
+    throw FormatException(
+        "No variant matched for BetaRequestTextBlockCacheControl");
   }
 }
 
-final class BetaRequestTextBlockCacheControlEphemeral extends BetaRequestTextBlockCacheControl {
+final class BetaRequestTextBlockCacheControlEphemeral
+    extends BetaRequestTextBlockCacheControl {
   final BetaCacheControlEphemeral value;
   const BetaRequestTextBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRequestTextBlockCacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaRequestTextBlockCacheControl extends BetaRequestTextBlockCacheControl {
+final class UnknownBetaRequestTextBlockCacheControl
+    extends BetaRequestTextBlockCacheControl {
   final Map<String, dynamic> raw;
   const UnknownBetaRequestTextBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Typed representation of the `BetaRequestTextBlock` API schema.
 class BetaRequestTextBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
+
   /// Optional array value serialized in the `citations` wire field.
   final List<BetaRequestTextBlockCitationsItem>? citations;
+
   /// Required `string` value serialized in the `text` wire field.
   final String text;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaRequestTextBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -66,38 +77,54 @@ class BetaRequestTextBlock implements SdkJsonModel {
     Object? citations = sdkOmittedValue,
     Object? text = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestTextBlock(
-    cacheControl: identical(
-      cacheControl,
-      sdkOmittedValue,
-    ) ? this.cacheControl : cacheControl as BetaCacheControlEphemeral?,
-    citations: identical(
-      citations,
-      sdkOmittedValue,
-    ) ? this.citations : citations as List<BetaRequestTextBlockCitationsItem>?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestTextBlockType,
-    clear: clear,
-  );
+  }) =>
+      BetaRequestTextBlock(
+        cacheControl: identical(
+          cacheControl,
+          sdkOmittedValue,
+        )
+            ? this.cacheControl
+            : cacheControl as BetaCacheControlEphemeral?,
+        citations: identical(
+          citations,
+          sdkOmittedValue,
+        )
+            ? this.citations
+            : citations as List<BetaRequestTextBlockCitationsItem>?,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestTextBlockType,
+        clear: clear,
+      );
 
-  factory BetaRequestTextBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRequestTextBlock(
-    cacheControl: json['cache_control'] != null ? BetaCacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    citations: (json['citations'] as List?)?.map((e) => BetaRequestTextBlockCitationsItem.fromJson(e)).toList(),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    type: sdkRequired<BetaRequestTextBlockType>(
-      json['type'] != null ? BetaRequestTextBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRequestTextBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestTextBlock(
+            cacheControl: json['cache_control'] != null
+                ? BetaCacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            citations: (json['citations'] as List?)
+                ?.map((e) => BetaRequestTextBlockCitationsItem.fromJson(e))
+                .toList(),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            type: sdkRequired<BetaRequestTextBlockType>(
+              json['type'] != null
+                  ? BetaRequestTextBlockType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control', 'citations'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (citations case final value?) 'citations': value.map((item) => item.toJson()).toList(),
-    'text': text,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control', 'citations'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (citations case final value?)
+          'citations': value.map((item) => item.toJson()).toList(),
+        'text': text,
+        'type': type.toJson(),
+      };
 }

@@ -10,129 +10,160 @@ sealed class BetaMemoryTool20250818Command extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaMemoryTool20250818ViewCommand.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMemoryTool20250818CommandView(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaMemoryTool20250818CommandView(value);
+        }
       } catch (_) {}
       try {
         final value = BetaMemoryTool20250818CreateCommand.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMemoryTool20250818CommandCreate(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaMemoryTool20250818CommandCreate(value);
+        }
       } catch (_) {}
       try {
         final value = BetaMemoryTool20250818StrReplaceCommand.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMemoryTool20250818CommandStrReplace(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaMemoryTool20250818CommandStrReplace(value);
+        }
       } catch (_) {}
       try {
         final value = BetaMemoryTool20250818InsertCommand.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMemoryTool20250818CommandInsert(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaMemoryTool20250818CommandInsert(value);
+        }
       } catch (_) {}
       try {
         final value = BetaMemoryTool20250818DeleteCommand.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMemoryTool20250818CommandDelete(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaMemoryTool20250818CommandDelete(value);
+        }
       } catch (_) {}
       try {
         final value = BetaMemoryTool20250818RenameCommand.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMemoryTool20250818CommandRename(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaMemoryTool20250818CommandRename(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaMemoryTool20250818CommandView(
-        BetaMemoryTool20250818ViewCommand.fromJson(json as Map<String, dynamic>)
-      );
+          BetaMemoryTool20250818ViewCommand.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaMemoryTool20250818CommandCreate(
-        BetaMemoryTool20250818CreateCommand.fromJson(json as Map<String, dynamic>)
-      );
+          BetaMemoryTool20250818CreateCommand.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaMemoryTool20250818CommandStrReplace(
-        BetaMemoryTool20250818StrReplaceCommand.fromJson(json as Map<String, dynamic>)
-      );
+          BetaMemoryTool20250818StrReplaceCommand.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaMemoryTool20250818CommandInsert(
-        BetaMemoryTool20250818InsertCommand.fromJson(json as Map<String, dynamic>)
-      );
+          BetaMemoryTool20250818InsertCommand.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaMemoryTool20250818CommandDelete(
-        BetaMemoryTool20250818DeleteCommand.fromJson(json as Map<String, dynamic>)
-      );
+          BetaMemoryTool20250818DeleteCommand.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaMemoryTool20250818CommandRename(
-        BetaMemoryTool20250818RenameCommand.fromJson(json as Map<String, dynamic>)
-      );
+          BetaMemoryTool20250818RenameCommand.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["command"] is String && !const {
-        "view",
-        "create",
-        "str_replace",
-        "insert",
-        "delete",
-        "rename",
-      }.contains(json["command"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["command"] is String &&
+        !const {
+          "view",
+          "create",
+          "str_replace",
+          "insert",
+          "delete",
+          "rename",
+        }.contains(json["command"])) {
       return UnknownBetaMemoryTool20250818Command(json);
     }
-    throw FormatException("No variant matched for BetaMemoryTool20250818Command");
+    throw FormatException(
+        "No variant matched for BetaMemoryTool20250818Command");
   }
 }
 
-final class BetaMemoryTool20250818CommandView extends BetaMemoryTool20250818Command {
+final class BetaMemoryTool20250818CommandView
+    extends BetaMemoryTool20250818Command {
   final BetaMemoryTool20250818ViewCommand value;
   const BetaMemoryTool20250818CommandView(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaMemoryTool20250818CommandCreate extends BetaMemoryTool20250818Command {
+final class BetaMemoryTool20250818CommandCreate
+    extends BetaMemoryTool20250818Command {
   final BetaMemoryTool20250818CreateCommand value;
   const BetaMemoryTool20250818CommandCreate(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaMemoryTool20250818CommandStrReplace extends BetaMemoryTool20250818Command {
+final class BetaMemoryTool20250818CommandStrReplace
+    extends BetaMemoryTool20250818Command {
   final BetaMemoryTool20250818StrReplaceCommand value;
   const BetaMemoryTool20250818CommandStrReplace(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaMemoryTool20250818CommandInsert extends BetaMemoryTool20250818Command {
+final class BetaMemoryTool20250818CommandInsert
+    extends BetaMemoryTool20250818Command {
   final BetaMemoryTool20250818InsertCommand value;
   const BetaMemoryTool20250818CommandInsert(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaMemoryTool20250818CommandDelete extends BetaMemoryTool20250818Command {
+final class BetaMemoryTool20250818CommandDelete
+    extends BetaMemoryTool20250818Command {
   final BetaMemoryTool20250818DeleteCommand value;
   const BetaMemoryTool20250818CommandDelete(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaMemoryTool20250818CommandRename extends BetaMemoryTool20250818Command {
+final class BetaMemoryTool20250818CommandRename
+    extends BetaMemoryTool20250818Command {
   final BetaMemoryTool20250818RenameCommand value;
   const BetaMemoryTool20250818CommandRename(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaMemoryTool20250818Command] whose `command` names no branch this SDK knows, kept as received.
-final class UnknownBetaMemoryTool20250818Command extends BetaMemoryTool20250818Command {
+final class UnknownBetaMemoryTool20250818Command
+    extends BetaMemoryTool20250818Command {
   final Map<String, dynamic> raw;
   const UnknownBetaMemoryTool20250818Command(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Typed representation of the `BetaMemoryTool_20250818_CreateCommand` API schema.
 class BetaMemoryTool20250818CreateCommand implements SdkJsonModel {
   /// Command type identifier
   final BetaMemoryTool20250818CreateCommandCommand command;
+
   /// Path where the file should be created
   final String path;
+
   /// Content to write to the file
   final String fileText;
 
-  const BetaMemoryTool20250818CreateCommand({required this.command, required this.path, required this.fileText});
+  const BetaMemoryTool20250818CreateCommand(
+      {required this.command, required this.path, required this.fileText});
 
   BetaMemoryTool20250818CreateCommand Function({
     BetaMemoryTool20250818CreateCommandCommand command,
@@ -144,38 +175,52 @@ class BetaMemoryTool20250818CreateCommand implements SdkJsonModel {
     Object? command = sdkOmittedValue,
     Object? path = sdkOmittedValue,
     Object? fileText = sdkOmittedValue,
-  }) => BetaMemoryTool20250818CreateCommand(
-    command: identical(command, sdkOmittedValue) ? this.command : command as BetaMemoryTool20250818CreateCommandCommand,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    fileText: identical(fileText, sdkOmittedValue) ? this.fileText : fileText as String,
-  );
+  }) =>
+      BetaMemoryTool20250818CreateCommand(
+        command: identical(command, sdkOmittedValue)
+            ? this.command
+            : command as BetaMemoryTool20250818CreateCommandCommand,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        fileText: identical(fileText, sdkOmittedValue)
+            ? this.fileText
+            : fileText as String,
+      );
 
-  factory BetaMemoryTool20250818CreateCommand.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaMemoryTool20250818CreateCommand(
-    command: sdkRequired<BetaMemoryTool20250818CreateCommandCommand>(
-      json['command'] != null ? BetaMemoryTool20250818CreateCommandCommand.fromJson(json['command'] as String) : null,
-      'command',
-    ),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    fileText: sdkRequired<String>(json['file_text'] as String?, 'file_text'),
-  ), json);
+  factory BetaMemoryTool20250818CreateCommand.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMemoryTool20250818CreateCommand(
+            command: sdkRequired<BetaMemoryTool20250818CreateCommandCommand>(
+              json['command'] != null
+                  ? BetaMemoryTool20250818CreateCommandCommand.fromJson(
+                      json['command'] as String)
+                  : null,
+              'command',
+            ),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            fileText:
+                sdkRequired<String>(json['file_text'] as String?, 'file_text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'command': command.toJson(),
-    'path': path,
-    'file_text': fileText,
-  };
+        'command': command.toJson(),
+        'path': path,
+        'file_text': fileText,
+      };
 }
 
 /// Typed representation of the `BetaMemoryTool_20250818_DeleteCommand` API schema.
 class BetaMemoryTool20250818DeleteCommand implements SdkJsonModel {
   /// Command type identifier
   final BetaMemoryTool20250818DeleteCommandCommand command;
+
   /// Path to the file or directory to delete
   final String path;
 
-  const BetaMemoryTool20250818DeleteCommand({required this.command, required this.path});
+  const BetaMemoryTool20250818DeleteCommand(
+      {required this.command, required this.path});
 
   BetaMemoryTool20250818DeleteCommand Function({
     BetaMemoryTool20250818DeleteCommandCommand command,
@@ -185,35 +230,47 @@ class BetaMemoryTool20250818DeleteCommand implements SdkJsonModel {
   BetaMemoryTool20250818DeleteCommand _copyWith({
     Object? command = sdkOmittedValue,
     Object? path = sdkOmittedValue,
-  }) => BetaMemoryTool20250818DeleteCommand(
-    command: identical(command, sdkOmittedValue) ? this.command : command as BetaMemoryTool20250818DeleteCommandCommand,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-  );
+  }) =>
+      BetaMemoryTool20250818DeleteCommand(
+        command: identical(command, sdkOmittedValue)
+            ? this.command
+            : command as BetaMemoryTool20250818DeleteCommandCommand,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+      );
 
-  factory BetaMemoryTool20250818DeleteCommand.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaMemoryTool20250818DeleteCommand(
-    command: sdkRequired<BetaMemoryTool20250818DeleteCommandCommand>(
-      json['command'] != null ? BetaMemoryTool20250818DeleteCommandCommand.fromJson(json['command'] as String) : null,
-      'command',
-    ),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-  ), json);
+  factory BetaMemoryTool20250818DeleteCommand.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMemoryTool20250818DeleteCommand(
+            command: sdkRequired<BetaMemoryTool20250818DeleteCommandCommand>(
+              json['command'] != null
+                  ? BetaMemoryTool20250818DeleteCommandCommand.fromJson(
+                      json['command'] as String)
+                  : null,
+              'command',
+            ),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'command': command.toJson(),
-    'path': path,
-  };
+        'command': command.toJson(),
+        'path': path,
+      };
 }
 
 /// Typed representation of the `BetaMemoryTool_20250818_InsertCommand` API schema.
 class BetaMemoryTool20250818InsertCommand implements SdkJsonModel {
   /// Command type identifier
   final BetaMemoryTool20250818InsertCommandCommand command;
+
   /// Path to the file where text should be inserted
   final String path;
+
   /// Line number where text should be inserted
   final int insertLine;
+
   /// Text to insert at the specified line
   final String insertText;
 
@@ -236,43 +293,61 @@ class BetaMemoryTool20250818InsertCommand implements SdkJsonModel {
     Object? path = sdkOmittedValue,
     Object? insertLine = sdkOmittedValue,
     Object? insertText = sdkOmittedValue,
-  }) => BetaMemoryTool20250818InsertCommand(
-    command: identical(command, sdkOmittedValue) ? this.command : command as BetaMemoryTool20250818InsertCommandCommand,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    insertLine: identical(insertLine, sdkOmittedValue) ? this.insertLine : insertLine as int,
-    insertText: identical(insertText, sdkOmittedValue) ? this.insertText : insertText as String,
-  );
+  }) =>
+      BetaMemoryTool20250818InsertCommand(
+        command: identical(command, sdkOmittedValue)
+            ? this.command
+            : command as BetaMemoryTool20250818InsertCommandCommand,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        insertLine: identical(insertLine, sdkOmittedValue)
+            ? this.insertLine
+            : insertLine as int,
+        insertText: identical(insertText, sdkOmittedValue)
+            ? this.insertText
+            : insertText as String,
+      );
 
-  factory BetaMemoryTool20250818InsertCommand.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaMemoryTool20250818InsertCommand(
-    command: sdkRequired<BetaMemoryTool20250818InsertCommandCommand>(
-      json['command'] != null ? BetaMemoryTool20250818InsertCommandCommand.fromJson(json['command'] as String) : null,
-      'command',
-    ),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    insertLine: sdkRequired<int>((json['insert_line'] as num?)?.toInt(), 'insert_line'),
-    insertText: sdkRequired<String>(json['insert_text'] as String?, 'insert_text'),
-  ), json);
+  factory BetaMemoryTool20250818InsertCommand.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMemoryTool20250818InsertCommand(
+            command: sdkRequired<BetaMemoryTool20250818InsertCommandCommand>(
+              json['command'] != null
+                  ? BetaMemoryTool20250818InsertCommandCommand.fromJson(
+                      json['command'] as String)
+                  : null,
+              'command',
+            ),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            insertLine: sdkRequired<int>(
+                (json['insert_line'] as num?)?.toInt(), 'insert_line'),
+            insertText: sdkRequired<String>(
+                json['insert_text'] as String?, 'insert_text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'command': command.toJson(),
-    'path': path,
-    'insert_line': insertLine,
-    'insert_text': insertText,
-  };
+        'command': command.toJson(),
+        'path': path,
+        'insert_line': insertLine,
+        'insert_text': insertText,
+      };
 }
 
 /// Typed representation of the `BetaMemoryTool_20250818_RenameCommand` API schema.
 class BetaMemoryTool20250818RenameCommand implements SdkJsonModel {
   /// Command type identifier
   final BetaMemoryTool20250818RenameCommandCommand command;
+
   /// Current path of the file or directory
   final String oldPath;
+
   /// New path for the file or directory
   final String newPath;
 
-  const BetaMemoryTool20250818RenameCommand({required this.command, required this.oldPath, required this.newPath});
+  const BetaMemoryTool20250818RenameCommand(
+      {required this.command, required this.oldPath, required this.newPath});
 
   BetaMemoryTool20250818RenameCommand Function({
     BetaMemoryTool20250818RenameCommandCommand command,
@@ -284,38 +359,56 @@ class BetaMemoryTool20250818RenameCommand implements SdkJsonModel {
     Object? command = sdkOmittedValue,
     Object? oldPath = sdkOmittedValue,
     Object? newPath = sdkOmittedValue,
-  }) => BetaMemoryTool20250818RenameCommand(
-    command: identical(command, sdkOmittedValue) ? this.command : command as BetaMemoryTool20250818RenameCommandCommand,
-    oldPath: identical(oldPath, sdkOmittedValue) ? this.oldPath : oldPath as String,
-    newPath: identical(newPath, sdkOmittedValue) ? this.newPath : newPath as String,
-  );
+  }) =>
+      BetaMemoryTool20250818RenameCommand(
+        command: identical(command, sdkOmittedValue)
+            ? this.command
+            : command as BetaMemoryTool20250818RenameCommandCommand,
+        oldPath: identical(oldPath, sdkOmittedValue)
+            ? this.oldPath
+            : oldPath as String,
+        newPath: identical(newPath, sdkOmittedValue)
+            ? this.newPath
+            : newPath as String,
+      );
 
-  factory BetaMemoryTool20250818RenameCommand.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaMemoryTool20250818RenameCommand(
-    command: sdkRequired<BetaMemoryTool20250818RenameCommandCommand>(
-      json['command'] != null ? BetaMemoryTool20250818RenameCommandCommand.fromJson(json['command'] as String) : null,
-      'command',
-    ),
-    oldPath: sdkRequired<String>(json['old_path'] as String?, 'old_path'),
-    newPath: sdkRequired<String>(json['new_path'] as String?, 'new_path'),
-  ), json);
+  factory BetaMemoryTool20250818RenameCommand.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMemoryTool20250818RenameCommand(
+            command: sdkRequired<BetaMemoryTool20250818RenameCommandCommand>(
+              json['command'] != null
+                  ? BetaMemoryTool20250818RenameCommandCommand.fromJson(
+                      json['command'] as String)
+                  : null,
+              'command',
+            ),
+            oldPath:
+                sdkRequired<String>(json['old_path'] as String?, 'old_path'),
+            newPath:
+                sdkRequired<String>(json['new_path'] as String?, 'new_path'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'command': command.toJson(),
-    'old_path': oldPath,
-    'new_path': newPath,
-  };
+        'command': command.toJson(),
+        'old_path': oldPath,
+        'new_path': newPath,
+      };
 }
 
 /// Typed representation of the `BetaMemoryTool_20250818_StrReplaceCommand` API schema.
 class BetaMemoryTool20250818StrReplaceCommand implements SdkJsonModel {
   /// Command type identifier
   final BetaMemoryTool20250818StrReplaceCommandCommand command;
+
   /// Path to the file where text should be replaced
   final String path;
+
   /// Text to search for and replace
   final String oldStr;
+
   /// Text to replace with
   final String newStr;
 
@@ -338,48 +431,61 @@ class BetaMemoryTool20250818StrReplaceCommand implements SdkJsonModel {
     Object? path = sdkOmittedValue,
     Object? oldStr = sdkOmittedValue,
     Object? newStr = sdkOmittedValue,
-  }) => BetaMemoryTool20250818StrReplaceCommand(
-    command: identical(
-      command,
-      sdkOmittedValue,
-    ) ? this.command : command as BetaMemoryTool20250818StrReplaceCommandCommand,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    oldStr: identical(oldStr, sdkOmittedValue) ? this.oldStr : oldStr as String,
-    newStr: identical(newStr, sdkOmittedValue) ? this.newStr : newStr as String,
-  );
+  }) =>
+      BetaMemoryTool20250818StrReplaceCommand(
+        command: identical(
+          command,
+          sdkOmittedValue,
+        )
+            ? this.command
+            : command as BetaMemoryTool20250818StrReplaceCommandCommand,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        oldStr:
+            identical(oldStr, sdkOmittedValue) ? this.oldStr : oldStr as String,
+        newStr:
+            identical(newStr, sdkOmittedValue) ? this.newStr : newStr as String,
+      );
 
-  factory BetaMemoryTool20250818StrReplaceCommand.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaMemoryTool20250818StrReplaceCommand(
-    command: sdkRequired<BetaMemoryTool20250818StrReplaceCommandCommand>(
-      json['command'] != null
-        ? BetaMemoryTool20250818StrReplaceCommandCommand.fromJson(json['command'] as String)
-        : null,
-      'command',
-    ),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    oldStr: sdkRequired<String>(json['old_str'] as String?, 'old_str'),
-    newStr: sdkRequired<String>(json['new_str'] as String?, 'new_str'),
-  ), json);
+  factory BetaMemoryTool20250818StrReplaceCommand.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMemoryTool20250818StrReplaceCommand(
+            command:
+                sdkRequired<BetaMemoryTool20250818StrReplaceCommandCommand>(
+              json['command'] != null
+                  ? BetaMemoryTool20250818StrReplaceCommandCommand.fromJson(
+                      json['command'] as String)
+                  : null,
+              'command',
+            ),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            oldStr: sdkRequired<String>(json['old_str'] as String?, 'old_str'),
+            newStr: sdkRequired<String>(json['new_str'] as String?, 'new_str'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'command': command.toJson(),
-    'path': path,
-    'old_str': oldStr,
-    'new_str': newStr,
-  };
+        'command': command.toJson(),
+        'path': path,
+        'old_str': oldStr,
+        'new_str': newStr,
+      };
 }
 
 /// Typed representation of the `BetaMemoryTool_20250818_ViewCommand` API schema.
 class BetaMemoryTool20250818ViewCommand implements SdkJsonModel {
   /// Command type identifier
   final BetaMemoryTool20250818ViewCommandCommand command;
+
   /// Path to directory or file to view
   final String path;
+
   /// Optional line range for viewing specific lines
   final List<int>? viewRange;
 
-  const BetaMemoryTool20250818ViewCommand({required this.command, required this.path, this.viewRange});
+  const BetaMemoryTool20250818ViewCommand(
+      {required this.command, required this.path, this.viewRange});
 
   BetaMemoryTool20250818ViewCommand Function({
     BetaMemoryTool20250818ViewCommandCommand command,
@@ -391,26 +497,39 @@ class BetaMemoryTool20250818ViewCommand implements SdkJsonModel {
     Object? command = sdkOmittedValue,
     Object? path = sdkOmittedValue,
     Object? viewRange = sdkOmittedValue,
-  }) => BetaMemoryTool20250818ViewCommand(
-    command: identical(command, sdkOmittedValue) ? this.command : command as BetaMemoryTool20250818ViewCommandCommand,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    viewRange: identical(viewRange, sdkOmittedValue) ? this.viewRange : viewRange as List<int>?,
-  );
+  }) =>
+      BetaMemoryTool20250818ViewCommand(
+        command: identical(command, sdkOmittedValue)
+            ? this.command
+            : command as BetaMemoryTool20250818ViewCommandCommand,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        viewRange: identical(viewRange, sdkOmittedValue)
+            ? this.viewRange
+            : viewRange as List<int>?,
+      );
 
-  factory BetaMemoryTool20250818ViewCommand.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaMemoryTool20250818ViewCommand(
-    command: sdkRequired<BetaMemoryTool20250818ViewCommandCommand>(
-      json['command'] != null ? BetaMemoryTool20250818ViewCommandCommand.fromJson(json['command'] as String) : null,
-      'command',
-    ),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    viewRange: (json['view_range'] as List?)?.map((e) => (e as num).toInt()).toList(),
-  ), json);
+  factory BetaMemoryTool20250818ViewCommand.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMemoryTool20250818ViewCommand(
+            command: sdkRequired<BetaMemoryTool20250818ViewCommandCommand>(
+              json['command'] != null
+                  ? BetaMemoryTool20250818ViewCommandCommand.fromJson(
+                      json['command'] as String)
+                  : null,
+              'command',
+            ),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            viewRange: (json['view_range'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'command': command.toJson(),
-    'path': path,
-    if (viewRange case final value?) 'view_range': value,
-  };
+        'command': command.toJson(),
+        'path': path,
+        if (viewRange case final value?) 'view_range': value,
+      };
 }

@@ -7,29 +7,39 @@ part of 'shared_beta_request.dart';
 sealed class BetaRequestCharLocationCitationDocumentTitle extends SdkUnion {
   const BetaRequestCharLocationCitationDocumentTitle();
   factory BetaRequestCharLocationCitationDocumentTitle.fromJson(Object? json) {
-    if (json is String) { return BetaRequestCharLocationCitationDocumentTitleString(json); }
-    throw FormatException("No variant matched for BetaRequestCharLocationCitationDocumentTitle");
+    if (json is String) {
+      return BetaRequestCharLocationCitationDocumentTitleString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaRequestCharLocationCitationDocumentTitle");
   }
 }
 
-final class BetaRequestCharLocationCitationDocumentTitleString extends BetaRequestCharLocationCitationDocumentTitle {
+final class BetaRequestCharLocationCitationDocumentTitleString
+    extends BetaRequestCharLocationCitationDocumentTitle {
   final String value;
   const BetaRequestCharLocationCitationDocumentTitleString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `BetaRequestCharLocationCitation` API schema.
 class BetaRequestCharLocationCitation implements SdkJsonModel {
   /// Required `string` value serialized in the `cited_text` wire field.
   final String citedText;
+
   /// Required `integer` value serialized in the `document_index` wire field.
   final int documentIndex;
+
   /// Required API value serialized in the `document_title` wire field.
   final String? documentTitle;
+
   /// Required `integer` value serialized in the `end_char_index` wire field.
   final int endCharIndex;
+
   /// Required `integer` value serialized in the `start_char_index` wire field.
   final int startCharIndex;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaRequestCharLocationCitationType type;
 
@@ -58,35 +68,58 @@ class BetaRequestCharLocationCitation implements SdkJsonModel {
     Object? endCharIndex = sdkOmittedValue,
     Object? startCharIndex = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestCharLocationCitation(
-    citedText: identical(citedText, sdkOmittedValue) ? this.citedText : citedText as String,
-    documentIndex: identical(documentIndex, sdkOmittedValue) ? this.documentIndex : documentIndex as int,
-    documentTitle: identical(documentTitle, sdkOmittedValue) ? this.documentTitle : documentTitle as String?,
-    endCharIndex: identical(endCharIndex, sdkOmittedValue) ? this.endCharIndex : endCharIndex as int,
-    startCharIndex: identical(startCharIndex, sdkOmittedValue) ? this.startCharIndex : startCharIndex as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestCharLocationCitationType,
-  );
+  }) =>
+      BetaRequestCharLocationCitation(
+        citedText: identical(citedText, sdkOmittedValue)
+            ? this.citedText
+            : citedText as String,
+        documentIndex: identical(documentIndex, sdkOmittedValue)
+            ? this.documentIndex
+            : documentIndex as int,
+        documentTitle: identical(documentTitle, sdkOmittedValue)
+            ? this.documentTitle
+            : documentTitle as String?,
+        endCharIndex: identical(endCharIndex, sdkOmittedValue)
+            ? this.endCharIndex
+            : endCharIndex as int,
+        startCharIndex: identical(startCharIndex, sdkOmittedValue)
+            ? this.startCharIndex
+            : startCharIndex as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestCharLocationCitationType,
+      );
 
   factory BetaRequestCharLocationCitation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaRequestCharLocationCitation(
-    citedText: sdkRequired<String>(json['cited_text'] as String?, 'cited_text'),
-    documentIndex: sdkRequired<int>((json['document_index'] as num?)?.toInt(), 'document_index'),
-    documentTitle: json['document_title'] as String?,
-    endCharIndex: sdkRequired<int>((json['end_char_index'] as num?)?.toInt(), 'end_char_index'),
-    startCharIndex: sdkRequired<int>((json['start_char_index'] as num?)?.toInt(), 'start_char_index'),
-    type: sdkRequired<BetaRequestCharLocationCitationType>(
-      json['type'] != null ? BetaRequestCharLocationCitationType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaRequestCharLocationCitation(
+            citedText: sdkRequired<String>(
+                json['cited_text'] as String?, 'cited_text'),
+            documentIndex: sdkRequired<int>(
+                (json['document_index'] as num?)?.toInt(), 'document_index'),
+            documentTitle: json['document_title'] as String?,
+            endCharIndex: sdkRequired<int>(
+                (json['end_char_index'] as num?)?.toInt(), 'end_char_index'),
+            startCharIndex: sdkRequired<int>(
+                (json['start_char_index'] as num?)?.toInt(),
+                'start_char_index'),
+            type: sdkRequired<BetaRequestCharLocationCitationType>(
+              json['type'] != null
+                  ? BetaRequestCharLocationCitationType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cited_text': citedText,
-    'document_index': documentIndex,
-    'document_title': documentTitle,
-    'end_char_index': endCharIndex,
-    'start_char_index': startCharIndex,
-    'type': type.toJson(),
-  };
+        'cited_text': citedText,
+        'document_index': documentIndex,
+        'document_title': documentTitle,
+        'end_char_index': endCharIndex,
+        'start_char_index': startCharIndex,
+        'type': type.toJson(),
+      };
 }

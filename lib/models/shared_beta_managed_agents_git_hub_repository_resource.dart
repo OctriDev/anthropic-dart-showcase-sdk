@@ -8,16 +8,22 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsGitHubRepositoryResource implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsGitHubRepositoryResourceType type;
+
   /// Required `string` value serialized in the `id` wire field.
   final String id;
+
   /// Required `string` value serialized in the `url` wire field.
   final String url;
+
   /// Required `string` value serialized in the `mount_path` wire field.
   final String mountPath;
+
   /// Optional API value serialized in the `checkout` wire field.
   final BetaManagedAgentsRepositoryCheckout? checkout;
+
   /// A timestamp in RFC 3339 format
   final String createdAt;
+
   /// A timestamp in RFC 3339 format
   final String updatedAt;
 
@@ -49,38 +55,60 @@ class BetaManagedAgentsGitHubRepositoryResource implements SdkJsonModel {
     Object? checkout = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => BetaManagedAgentsGitHubRepositoryResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsGitHubRepositoryResourceType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    mountPath: identical(mountPath, sdkOmittedValue) ? this.mountPath : mountPath as String,
-    checkout: identical(checkout, sdkOmittedValue) ? this.checkout : checkout as BetaManagedAgentsRepositoryCheckout?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      BetaManagedAgentsGitHubRepositoryResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsGitHubRepositoryResourceType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        mountPath: identical(mountPath, sdkOmittedValue)
+            ? this.mountPath
+            : mountPath as String,
+        checkout: identical(checkout, sdkOmittedValue)
+            ? this.checkout
+            : checkout as BetaManagedAgentsRepositoryCheckout?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory BetaManagedAgentsGitHubRepositoryResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsGitHubRepositoryResource(
-    type: sdkRequired<BetaManagedAgentsGitHubRepositoryResourceType>(
-      json['type'] != null ? BetaManagedAgentsGitHubRepositoryResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    mountPath: sdkRequired<String>(json['mount_path'] as String?, 'mount_path'),
-    checkout: json['checkout'] != null ? BetaManagedAgentsRepositoryCheckout.fromJson(json['checkout']) : null,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory BetaManagedAgentsGitHubRepositoryResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsGitHubRepositoryResource(
+            type: sdkRequired<BetaManagedAgentsGitHubRepositoryResourceType>(
+              json['type'] != null
+                  ? BetaManagedAgentsGitHubRepositoryResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            mountPath: sdkRequired<String>(
+                json['mount_path'] as String?, 'mount_path'),
+            checkout: json['checkout'] != null
+                ? BetaManagedAgentsRepositoryCheckout.fromJson(json['checkout'])
+                : null,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'url': url,
-    'mount_path': mountPath,
-    if (checkout case final value?) 'checkout': value.toJson(),
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'url': url,
+        'mount_path': mountPath,
+        if (checkout case final value?) 'checkout': value.toJson(),
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+      };
 }

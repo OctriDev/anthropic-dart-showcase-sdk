@@ -11,28 +11,35 @@ class BetaManagedAgentsTokenEndpointAuthBasicResponse implements SdkJsonModel {
 
   const BetaManagedAgentsTokenEndpointAuthBasicResponse({required this.type});
 
-  BetaManagedAgentsTokenEndpointAuthBasicResponse Function({
-    BetaManagedAgentsTokenEndpointAuthBasicResponseType type
-  }) get copyWith => _copyWith;
+  BetaManagedAgentsTokenEndpointAuthBasicResponse Function(
+          {BetaManagedAgentsTokenEndpointAuthBasicResponseType type})
+      get copyWith => _copyWith;
 
   BetaManagedAgentsTokenEndpointAuthBasicResponse _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaManagedAgentsTokenEndpointAuthBasicResponse(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsTokenEndpointAuthBasicResponseType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaManagedAgentsTokenEndpointAuthBasicResponse(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsTokenEndpointAuthBasicResponseType,
+      );
 
-  factory BetaManagedAgentsTokenEndpointAuthBasicResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsTokenEndpointAuthBasicResponse(
-    type: sdkRequired<BetaManagedAgentsTokenEndpointAuthBasicResponseType>(
-      json['type'] != null
-        ? BetaManagedAgentsTokenEndpointAuthBasicResponseType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-  ), json);
+  factory BetaManagedAgentsTokenEndpointAuthBasicResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsTokenEndpointAuthBasicResponse(
+            type: sdkRequired<
+                BetaManagedAgentsTokenEndpointAuthBasicResponseType>(
+              json['type'] != null
+                  ? BetaManagedAgentsTokenEndpointAuthBasicResponseType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

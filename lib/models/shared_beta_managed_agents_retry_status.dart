@@ -10,67 +10,83 @@ sealed class BetaManagedAgentsRetryStatus extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaManagedAgentsRetryStatusRetrying.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRetryStatusRetryingModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsRetryStatusRetryingModel(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsRetryStatusExhausted.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRetryStatusExhaustedModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsRetryStatusExhaustedModel(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsRetryStatusTerminal.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRetryStatusTerminalModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsRetryStatusTerminalModel(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaManagedAgentsRetryStatusRetryingModel(
-        BetaManagedAgentsRetryStatusRetrying.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsRetryStatusRetrying.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsRetryStatusExhaustedModel(
-        BetaManagedAgentsRetryStatusExhausted.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsRetryStatusExhausted.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsRetryStatusTerminalModel(
-        BetaManagedAgentsRetryStatusTerminal.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsRetryStatusTerminal.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "retrying",
-        "exhausted",
-        "terminal",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "retrying",
+          "exhausted",
+          "terminal",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsRetryStatus(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsRetryStatus");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsRetryStatus");
   }
 }
 
-final class BetaManagedAgentsRetryStatusRetryingModel extends BetaManagedAgentsRetryStatus {
+final class BetaManagedAgentsRetryStatusRetryingModel
+    extends BetaManagedAgentsRetryStatus {
   final BetaManagedAgentsRetryStatusRetrying value;
   const BetaManagedAgentsRetryStatusRetryingModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsRetryStatusExhaustedModel extends BetaManagedAgentsRetryStatus {
+final class BetaManagedAgentsRetryStatusExhaustedModel
+    extends BetaManagedAgentsRetryStatus {
   final BetaManagedAgentsRetryStatusExhausted value;
   const BetaManagedAgentsRetryStatusExhaustedModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsRetryStatusTerminalModel extends BetaManagedAgentsRetryStatus {
+final class BetaManagedAgentsRetryStatusTerminalModel
+    extends BetaManagedAgentsRetryStatus {
   final BetaManagedAgentsRetryStatusTerminal value;
   const BetaManagedAgentsRetryStatusTerminalModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsRetryStatus] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsRetryStatus extends BetaManagedAgentsRetryStatus {
+final class UnknownBetaManagedAgentsRetryStatus
+    extends BetaManagedAgentsRetryStatus {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsRetryStatus(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

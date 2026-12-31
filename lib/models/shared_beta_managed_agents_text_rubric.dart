@@ -8,10 +8,12 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsTextRubric implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsTextRubricType type;
+
   /// Rubric content. Plain text or markdown — the grader treats it as freeform text.
   final String content;
 
-  const BetaManagedAgentsTextRubric({required this.type, required this.content});
+  const BetaManagedAgentsTextRubric(
+      {required this.type, required this.content});
 
   BetaManagedAgentsTextRubric Function({
     BetaManagedAgentsTextRubricType type,
@@ -21,22 +23,33 @@ class BetaManagedAgentsTextRubric implements SdkJsonModel {
   BetaManagedAgentsTextRubric _copyWith({
     Object? type = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => BetaManagedAgentsTextRubric(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsTextRubricType,
-    content: identical(content, sdkOmittedValue) ? this.content : content as String,
-  );
+  }) =>
+      BetaManagedAgentsTextRubric(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsTextRubricType,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String,
+      );
 
-  factory BetaManagedAgentsTextRubric.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaManagedAgentsTextRubric(
-    type: sdkRequired<BetaManagedAgentsTextRubricType>(
-      json['type'] != null ? BetaManagedAgentsTextRubricType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    content: sdkRequired<String>(json['content'] as String?, 'content'),
-  ), json);
+  factory BetaManagedAgentsTextRubric.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsTextRubric(
+            type: sdkRequired<BetaManagedAgentsTextRubricType>(
+              json['type'] != null
+                  ? BetaManagedAgentsTextRubricType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            content: sdkRequired<String>(json['content'] as String?, 'content'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'content': content,
-  };
+        'type': type.toJson(),
+        'content': content,
+      };
 }

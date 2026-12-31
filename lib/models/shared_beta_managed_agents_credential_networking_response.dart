@@ -9,13 +9,17 @@ sealed class BetaManagedAgentsCredentialNetworkingResponse extends SdkUnion {
   factory BetaManagedAgentsCredentialNetworkingResponse.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = BetaManagedAgentsUnrestrictedCredentialNetworkingResponse.fromJson(json);
+        final value =
+            BetaManagedAgentsUnrestrictedCredentialNetworkingResponse.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsCredentialNetworkingResponseUnrestricted(value);
+          return BetaManagedAgentsCredentialNetworkingResponseUnrestricted(
+              value);
         }
       } catch (_) {}
       try {
-        final value = BetaManagedAgentsLimitedCredentialNetworkingResponse.fromJson(json);
+        final value =
+            BetaManagedAgentsLimitedCredentialNetworkingResponse.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return BetaManagedAgentsCredentialNetworkingResponseLimited(value);
         }
@@ -23,43 +27,50 @@ sealed class BetaManagedAgentsCredentialNetworkingResponse extends SdkUnion {
     }
     try {
       return BetaManagedAgentsCredentialNetworkingResponseUnrestricted(
-        BetaManagedAgentsUnrestrictedCredentialNetworkingResponse.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsUnrestrictedCredentialNetworkingResponse.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsCredentialNetworkingResponseLimited(
-        BetaManagedAgentsLimitedCredentialNetworkingResponse.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsLimitedCredentialNetworkingResponse.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "unrestricted",
-        "limited",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "unrestricted",
+          "limited",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsCredentialNetworkingResponse(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsCredentialNetworkingResponse");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsCredentialNetworkingResponse");
   }
 }
 
 final class BetaManagedAgentsCredentialNetworkingResponseUnrestricted
-  extends BetaManagedAgentsCredentialNetworkingResponse {
+    extends BetaManagedAgentsCredentialNetworkingResponse {
   final BetaManagedAgentsUnrestrictedCredentialNetworkingResponse value;
   const BetaManagedAgentsCredentialNetworkingResponseUnrestricted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsCredentialNetworkingResponseLimited extends BetaManagedAgentsCredentialNetworkingResponse {
+final class BetaManagedAgentsCredentialNetworkingResponseLimited
+    extends BetaManagedAgentsCredentialNetworkingResponse {
   final BetaManagedAgentsLimitedCredentialNetworkingResponse value;
   const BetaManagedAgentsCredentialNetworkingResponseLimited(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsCredentialNetworkingResponse] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsCredentialNetworkingResponse extends BetaManagedAgentsCredentialNetworkingResponse {
+final class UnknownBetaManagedAgentsCredentialNetworkingResponse
+    extends BetaManagedAgentsCredentialNetworkingResponse {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsCredentialNetworkingResponse(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

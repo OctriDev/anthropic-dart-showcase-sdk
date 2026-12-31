@@ -7,24 +7,32 @@ part of 'shared_beta_create.dart';
 sealed class BetaCreateMessageParamsSystem extends SdkUnion {
   const BetaCreateMessageParamsSystem();
   factory BetaCreateMessageParamsSystem.fromJson(Object? json) {
-    if (json is String) { return BetaCreateMessageParamsSystemString(json); }
-    if (json is List) {
-      return BetaCreateMessageParamsSystemList(
-        json.map((item) => BetaRequestTextBlock.fromJson(item as Map<String, dynamic>)).toList()
-      );
+    if (json is String) {
+      return BetaCreateMessageParamsSystemString(json);
     }
-    throw FormatException("No variant matched for BetaCreateMessageParamsSystem");
+    if (json is List) {
+      return BetaCreateMessageParamsSystemList(json
+          .map((item) =>
+              BetaRequestTextBlock.fromJson(item as Map<String, dynamic>))
+          .toList());
+    }
+    throw FormatException(
+        "No variant matched for BetaCreateMessageParamsSystem");
   }
 }
 
-final class BetaCreateMessageParamsSystemString extends BetaCreateMessageParamsSystem {
+final class BetaCreateMessageParamsSystemString
+    extends BetaCreateMessageParamsSystem {
   final String value;
   const BetaCreateMessageParamsSystemString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class BetaCreateMessageParamsSystemList extends BetaCreateMessageParamsSystem {
+final class BetaCreateMessageParamsSystemList
+    extends BetaCreateMessageParamsSystem {
   final List<BetaRequestTextBlock> value;
   const BetaCreateMessageParamsSystemList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

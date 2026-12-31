@@ -7,9 +7,12 @@ part of 'shared_beta_input.dart';
 sealed class BetaInputMessageContent extends SdkUnion {
   const BetaInputMessageContent();
   factory BetaInputMessageContent.fromJson(Object? json) {
-    if (json is String) { return BetaInputMessageContentString(json); }
+    if (json is String) {
+      return BetaInputMessageContentString(json);
+    }
     if (json is List) {
-      return BetaInputMessageContentList(json.map((item) => BetaInputContentBlock.fromJson(item)).toList());
+      return BetaInputMessageContentList(
+          json.map((item) => BetaInputContentBlock.fromJson(item)).toList());
     }
     throw FormatException("No variant matched for BetaInputMessageContent");
   }
@@ -18,11 +21,13 @@ sealed class BetaInputMessageContent extends SdkUnion {
 final class BetaInputMessageContentString extends BetaInputMessageContent {
   final String value;
   const BetaInputMessageContentString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class BetaInputMessageContentList extends BetaInputMessageContent {
   final List<BetaInputContentBlock> value;
   const BetaInputMessageContentList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

@@ -8,12 +8,15 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsSessionThreadStats implements SdkJsonModel {
   /// Elapsed time since thread creation in seconds. For archived threads, frozen at the final update.
   final double? durationSeconds;
+
   /// Time in seconds for the thread to begin running. Zero for child threads, which start immediately.
   final double? startupSeconds;
+
   /// Cumulative time in seconds the thread spent actively running. Excludes idle time.
   final double? activeSeconds;
 
-  const BetaManagedAgentsSessionThreadStats({this.durationSeconds, this.startupSeconds, this.activeSeconds});
+  const BetaManagedAgentsSessionThreadStats(
+      {this.durationSeconds, this.startupSeconds, this.activeSeconds});
 
   BetaManagedAgentsSessionThreadStats Function({
     double? durationSeconds,
@@ -25,23 +28,33 @@ class BetaManagedAgentsSessionThreadStats implements SdkJsonModel {
     Object? durationSeconds = sdkOmittedValue,
     Object? startupSeconds = sdkOmittedValue,
     Object? activeSeconds = sdkOmittedValue,
-  }) => BetaManagedAgentsSessionThreadStats(
-    durationSeconds: identical(durationSeconds, sdkOmittedValue) ? this.durationSeconds : durationSeconds as double?,
-    startupSeconds: identical(startupSeconds, sdkOmittedValue) ? this.startupSeconds : startupSeconds as double?,
-    activeSeconds: identical(activeSeconds, sdkOmittedValue) ? this.activeSeconds : activeSeconds as double?,
-  );
+  }) =>
+      BetaManagedAgentsSessionThreadStats(
+        durationSeconds: identical(durationSeconds, sdkOmittedValue)
+            ? this.durationSeconds
+            : durationSeconds as double?,
+        startupSeconds: identical(startupSeconds, sdkOmittedValue)
+            ? this.startupSeconds
+            : startupSeconds as double?,
+        activeSeconds: identical(activeSeconds, sdkOmittedValue)
+            ? this.activeSeconds
+            : activeSeconds as double?,
+      );
 
-  factory BetaManagedAgentsSessionThreadStats.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSessionThreadStats(
-    durationSeconds: (json['duration_seconds'] as num?)?.toDouble(),
-    startupSeconds: (json['startup_seconds'] as num?)?.toDouble(),
-    activeSeconds: (json['active_seconds'] as num?)?.toDouble(),
-  ), json);
+  factory BetaManagedAgentsSessionThreadStats.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSessionThreadStats(
+            durationSeconds: (json['duration_seconds'] as num?)?.toDouble(),
+            startupSeconds: (json['startup_seconds'] as num?)?.toDouble(),
+            activeSeconds: (json['active_seconds'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (durationSeconds case final value?) 'duration_seconds': value,
-    if (startupSeconds case final value?) 'startup_seconds': value,
-    if (activeSeconds case final value?) 'active_seconds': value,
-  };
+        if (durationSeconds case final value?) 'duration_seconds': value,
+        if (startupSeconds case final value?) 'startup_seconds': value,
+        if (activeSeconds case final value?) 'active_seconds': value,
+      };
 }

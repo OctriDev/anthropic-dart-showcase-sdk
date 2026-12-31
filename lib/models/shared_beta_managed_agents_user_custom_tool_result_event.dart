@@ -8,19 +8,25 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsUserCustomToolResultEvent implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsUserCustomToolResultEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// The id of the `agent.custom_tool_use` event this result corresponds to, which can be found in the last
   /// `session.status_idle`
   /// [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids)
   /// `stop_reason.event_ids` field.
   final String customToolUseId;
+
   /// The result content returned by the tool.
   final List<BetaManagedAgentsToolResultContentBlock>? content;
+
   /// Whether the tool execution resulted in an error.
   final bool? isError;
+
   /// Timestamp when this result was processed.
   final String? processedAt;
+
   /// Routes this result to a subagent thread. Copy from the `agent.custom_tool_use` event's `session_thread_id`.
   final String? sessionThreadId;
 
@@ -52,41 +58,65 @@ class BetaManagedAgentsUserCustomToolResultEvent implements SdkJsonModel {
     Object? isError = sdkOmittedValue,
     Object? processedAt = sdkOmittedValue,
     Object? sessionThreadId = sdkOmittedValue,
-  }) => BetaManagedAgentsUserCustomToolResultEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsUserCustomToolResultEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    customToolUseId: identical(customToolUseId, sdkOmittedValue) ? this.customToolUseId : customToolUseId as String,
-    content: identical(
-      content,
-      sdkOmittedValue,
-    ) ? this.content : content as List<BetaManagedAgentsToolResultContentBlock>?,
-    isError: identical(isError, sdkOmittedValue) ? this.isError : isError as bool?,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String?,
-    sessionThreadId: identical(sessionThreadId, sdkOmittedValue) ? this.sessionThreadId : sessionThreadId as String?,
-  );
+  }) =>
+      BetaManagedAgentsUserCustomToolResultEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsUserCustomToolResultEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        customToolUseId: identical(customToolUseId, sdkOmittedValue)
+            ? this.customToolUseId
+            : customToolUseId as String,
+        content: identical(
+          content,
+          sdkOmittedValue,
+        )
+            ? this.content
+            : content as List<BetaManagedAgentsToolResultContentBlock>?,
+        isError: identical(isError, sdkOmittedValue)
+            ? this.isError
+            : isError as bool?,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String?,
+        sessionThreadId: identical(sessionThreadId, sdkOmittedValue)
+            ? this.sessionThreadId
+            : sessionThreadId as String?,
+      );
 
-  factory BetaManagedAgentsUserCustomToolResultEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsUserCustomToolResultEvent(
-    type: sdkRequired<BetaManagedAgentsUserCustomToolResultEventType>(
-      json['type'] != null ? BetaManagedAgentsUserCustomToolResultEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    customToolUseId: sdkRequired<String>(json['custom_tool_use_id'] as String?, 'custom_tool_use_id'),
-    content: (json['content'] as List?)?.map((e) => BetaManagedAgentsToolResultContentBlock.fromJson(e)).toList(),
-    isError: json['is_error'] as bool?,
-    processedAt: json['processed_at'] as String?,
-    sessionThreadId: json['session_thread_id'] as String?,
-  ), json);
+  factory BetaManagedAgentsUserCustomToolResultEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsUserCustomToolResultEvent(
+            type: sdkRequired<BetaManagedAgentsUserCustomToolResultEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsUserCustomToolResultEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            customToolUseId: sdkRequired<String>(
+                json['custom_tool_use_id'] as String?, 'custom_tool_use_id'),
+            content: (json['content'] as List?)
+                ?.map(
+                    (e) => BetaManagedAgentsToolResultContentBlock.fromJson(e))
+                .toList(),
+            isError: json['is_error'] as bool?,
+            processedAt: json['processed_at'] as String?,
+            sessionThreadId: json['session_thread_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'custom_tool_use_id': customToolUseId,
-    if (content case final value?) 'content': value.map((item) => item.toJson()).toList(),
-    if (isError case final value?) 'is_error': value,
-    if (processedAt case final value?) 'processed_at': value,
-    if (sessionThreadId case final value?) 'session_thread_id': value,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'custom_tool_use_id': customToolUseId,
+        if (content case final value?)
+          'content': value.map((item) => item.toJson()).toList(),
+        if (isError case final value?) 'is_error': value,
+        if (processedAt case final value?) 'processed_at': value,
+        if (sessionThreadId case final value?) 'session_thread_id': value,
+      };
 }

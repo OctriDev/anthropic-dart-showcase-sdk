@@ -8,10 +8,13 @@ part of 'shared_beta_response_web.dart';
 class BetaResponseWebFetchToolResultBlock implements SdkJsonModel {
   /// Optional API value serialized in the `caller` wire field.
   final BetaResponseWebFetchToolResultBlockCaller? caller;
+
   /// Required API value serialized in the `content` wire field.
   final BetaResponseWebFetchToolResultBlockContent content;
+
   /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaResponseWebFetchToolResultBlockType type;
 
@@ -34,32 +37,54 @@ class BetaResponseWebFetchToolResultBlock implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? toolUseId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseWebFetchToolResultBlock(
-    caller: identical(caller, sdkOmittedValue) ? this.caller : caller as BetaResponseWebFetchToolResultBlockCaller?,
-    content: identical(content, sdkOmittedValue) ? this.content : content as BetaResponseWebFetchToolResultBlockContent,
-    toolUseId: identical(toolUseId, sdkOmittedValue) ? this.toolUseId : toolUseId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseWebFetchToolResultBlockType,
-  );
+  }) =>
+      BetaResponseWebFetchToolResultBlock(
+        caller: identical(caller, sdkOmittedValue)
+            ? this.caller
+            : caller as BetaResponseWebFetchToolResultBlockCaller?,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as BetaResponseWebFetchToolResultBlockContent,
+        toolUseId: identical(toolUseId, sdkOmittedValue)
+            ? this.toolUseId
+            : toolUseId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseWebFetchToolResultBlockType,
+      );
 
-  factory BetaResponseWebFetchToolResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseWebFetchToolResultBlock(
-    caller: json['caller'] != null ? BetaResponseWebFetchToolResultBlockCaller.fromJson(json['caller']) : null,
-    content: sdkRequired<BetaResponseWebFetchToolResultBlockContent>(
-      json['content'] != null ? BetaResponseWebFetchToolResultBlockContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    toolUseId: sdkRequired<String>(json['tool_use_id'] as String?, 'tool_use_id'),
-    type: sdkRequired<BetaResponseWebFetchToolResultBlockType>(
-      json['type'] != null ? BetaResponseWebFetchToolResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponseWebFetchToolResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseWebFetchToolResultBlock(
+            caller: json['caller'] != null
+                ? BetaResponseWebFetchToolResultBlockCaller.fromJson(
+                    json['caller'])
+                : null,
+            content: sdkRequired<BetaResponseWebFetchToolResultBlockContent>(
+              json['content'] != null
+                  ? BetaResponseWebFetchToolResultBlockContent.fromJson(
+                      json['content'])
+                  : null,
+              'content',
+            ),
+            toolUseId: sdkRequired<String>(
+                json['tool_use_id'] as String?, 'tool_use_id'),
+            type: sdkRequired<BetaResponseWebFetchToolResultBlockType>(
+              json['type'] != null
+                  ? BetaResponseWebFetchToolResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (caller case final value?) 'caller': value.toJson(),
-    'content': content.toJson(),
-    'tool_use_id': toolUseId,
-    'type': type.toJson(),
-  };
+        if (caller case final value?) 'caller': value.toJson(),
+        'content': content.toJson(),
+        'tool_use_id': toolUseId,
+        'type': type.toJson(),
+      };
 }

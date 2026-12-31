@@ -11,12 +11,17 @@ part of 'shared_beta_response.dart';
 class BetaResponseCompactionBlock implements SdkJsonModel {
   /// Summary of compacted content, or null if compaction failed
   final String? content;
+
   /// Opaque metadata from prior compaction, to be round-tripped verbatim
   final String? encryptedContent;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaResponseCompactionBlockType type;
 
-  const BetaResponseCompactionBlock({required this.content, required this.encryptedContent, required this.type});
+  const BetaResponseCompactionBlock(
+      {required this.content,
+      required this.encryptedContent,
+      required this.type});
 
   BetaResponseCompactionBlock Function({
     String? content,
@@ -28,28 +33,41 @@ class BetaResponseCompactionBlock implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? encryptedContent = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseCompactionBlock(
-    content: identical(content, sdkOmittedValue) ? this.content : content as String?,
-    encryptedContent: identical(
-      encryptedContent,
-      sdkOmittedValue,
-    ) ? this.encryptedContent : encryptedContent as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseCompactionBlockType,
-  );
+  }) =>
+      BetaResponseCompactionBlock(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String?,
+        encryptedContent: identical(
+          encryptedContent,
+          sdkOmittedValue,
+        )
+            ? this.encryptedContent
+            : encryptedContent as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseCompactionBlockType,
+      );
 
-  factory BetaResponseCompactionBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaResponseCompactionBlock(
-    content: json['content'] as String?,
-    encryptedContent: json['encrypted_content'] as String?,
-    type: sdkRequired<BetaResponseCompactionBlockType>(
-      json['type'] != null ? BetaResponseCompactionBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponseCompactionBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseCompactionBlock(
+            content: json['content'] as String?,
+            encryptedContent: json['encrypted_content'] as String?,
+            type: sdkRequired<BetaResponseCompactionBlockType>(
+              json['type'] != null
+                  ? BetaResponseCompactionBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content,
-    'encrypted_content': encryptedContent,
-    'type': type.toJson(),
-  };
+        'content': content,
+        'encrypted_content': encryptedContent,
+        'type': type.toJson(),
+      };
 }

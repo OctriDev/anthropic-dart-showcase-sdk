@@ -11,26 +11,34 @@ class BetaManagedAgentsManualTriggerContext implements SdkJsonModel {
 
   const BetaManagedAgentsManualTriggerContext({required this.type});
 
-  BetaManagedAgentsManualTriggerContext Function({
-    BetaManagedAgentsManualTriggerContextType type
-  }) get copyWith => _copyWith;
+  BetaManagedAgentsManualTriggerContext Function(
+          {BetaManagedAgentsManualTriggerContextType type})
+      get copyWith => _copyWith;
 
   BetaManagedAgentsManualTriggerContext _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaManagedAgentsManualTriggerContext(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsManualTriggerContextType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaManagedAgentsManualTriggerContext(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsManualTriggerContextType,
+      );
 
-  factory BetaManagedAgentsManualTriggerContext.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsManualTriggerContext(
-    type: sdkRequired<BetaManagedAgentsManualTriggerContextType>(
-      json['type'] != null ? BetaManagedAgentsManualTriggerContextType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaManagedAgentsManualTriggerContext.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsManualTriggerContext(
+            type: sdkRequired<BetaManagedAgentsManualTriggerContextType>(
+              json['type'] != null
+                  ? BetaManagedAgentsManualTriggerContextType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

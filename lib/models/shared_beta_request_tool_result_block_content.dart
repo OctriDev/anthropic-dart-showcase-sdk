@@ -7,24 +7,31 @@ part of 'shared_beta_request_tool.dart';
 sealed class BetaRequestToolResultBlockContent extends SdkUnion {
   const BetaRequestToolResultBlockContent();
   factory BetaRequestToolResultBlockContent.fromJson(Object? json) {
-    if (json is String) { return BetaRequestToolResultBlockContentString(json); }
-    if (json is List) {
-      return BetaRequestToolResultBlockContentList(
-        json.map((item) => BetaRequestToolResultBlockContentItem.fromJson(item)).toList()
-      );
+    if (json is String) {
+      return BetaRequestToolResultBlockContentString(json);
     }
-    throw FormatException("No variant matched for BetaRequestToolResultBlockContent");
+    if (json is List) {
+      return BetaRequestToolResultBlockContentList(json
+          .map((item) => BetaRequestToolResultBlockContentItem.fromJson(item))
+          .toList());
+    }
+    throw FormatException(
+        "No variant matched for BetaRequestToolResultBlockContent");
   }
 }
 
-final class BetaRequestToolResultBlockContentString extends BetaRequestToolResultBlockContent {
+final class BetaRequestToolResultBlockContentString
+    extends BetaRequestToolResultBlockContent {
   final String value;
   const BetaRequestToolResultBlockContentString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class BetaRequestToolResultBlockContentList extends BetaRequestToolResultBlockContent {
+final class BetaRequestToolResultBlockContentList
+    extends BetaRequestToolResultBlockContent {
   final List<BetaRequestToolResultBlockContentItem> value;
   const BetaRequestToolResultBlockContentList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

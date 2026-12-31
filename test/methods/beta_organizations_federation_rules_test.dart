@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_organizations_federation_rules.dart' as beta_organizations_federation_rules_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_organizations_federation_rules.dart'
+    as beta_organizations_federation_rules_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +13,8 @@ void main() {
   groupMethodTests('beta_organizations_federation_rules', (config) {
     test('archiveBetaOrganizationsFederationRules', () async {
       final example = MethodExample('archiveBetaOrganizationsFederationRules');
-      final actual = await beta_organizations_federation_rules_methods.archiveBetaOrganizationsFederationRules(
+      final actual = await beta_organizations_federation_rules_methods
+          .archiveBetaOrganizationsFederationRules(
         config,
         federationRuleId: 'federation_rule-1',
         anthropicBeta: ['anthropic-beta'],
@@ -19,11 +22,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('archiveBetaOrganizationsFederationRules answers 400 with its declared error body', () async {
-      final example = MethodExample('archiveBetaOrganizationsFederationRules', '400');
+    test(
+        'archiveBetaOrganizationsFederationRules answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('archiveBetaOrganizationsFederationRules', '400');
       await example.expectError(
         400,
-        () => beta_organizations_federation_rules_methods.archiveBetaOrganizationsFederationRules(
+        () => beta_organizations_federation_rules_methods
+            .archiveBetaOrganizationsFederationRules(
           config,
           federationRuleId: 'federation_rule-1',
           anthropicBeta: ['anthropic-beta'],
@@ -33,13 +40,16 @@ void main() {
 
     test('createBetaOrganizationsFederationRules', () async {
       final example = MethodExample('createBetaOrganizationsFederationRules');
-      final actual = await beta_organizations_federation_rules_methods.createBetaOrganizationsFederationRules(
+      final actual = await beta_organizations_federation_rules_methods
+          .createBetaOrganizationsFederationRules(
         config,
         issuerId: 'issuer-1',
-        match: BetaRuleMatch.fromJson((example.argument('match') as Map).cast<String, dynamic>()),
+        match: BetaRuleMatch.fromJson(
+            (example.argument('match') as Map).cast<String, dynamic>()),
         name: 'Example Name',
         oauthScope: 'x',
-        target: BetaServiceAccountTarget.fromJson((example.argument('target') as Map).cast<String, dynamic>()),
+        target: BetaServiceAccountTarget.fromJson(
+            (example.argument('target') as Map).cast<String, dynamic>()),
         anthropicBeta: ['anthropic-beta'],
         appliesToAllWorkspaces: false,
         attributes: {'key': 'key'},
@@ -50,17 +60,23 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createBetaOrganizationsFederationRules answers 400 with its declared error body', () async {
-      final example = MethodExample('createBetaOrganizationsFederationRules', '400');
+    test(
+        'createBetaOrganizationsFederationRules answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('createBetaOrganizationsFederationRules', '400');
       await example.expectError(
         400,
-        () => beta_organizations_federation_rules_methods.createBetaOrganizationsFederationRules(
+        () => beta_organizations_federation_rules_methods
+            .createBetaOrganizationsFederationRules(
           config,
           issuerId: 'issuer-1',
-          match: BetaRuleMatch.fromJson((example.argument('match') as Map).cast<String, dynamic>()),
+          match: BetaRuleMatch.fromJson(
+              (example.argument('match') as Map).cast<String, dynamic>()),
           name: 'Example Name',
           oauthScope: 'x',
-          target: BetaServiceAccountTarget.fromJson((example.argument('target') as Map).cast<String, dynamic>()),
+          target: BetaServiceAccountTarget.fromJson(
+              (example.argument('target') as Map).cast<String, dynamic>()),
           anthropicBeta: ['anthropic-beta'],
           appliesToAllWorkspaces: false,
           attributes: {'key': 'key'},
@@ -73,7 +89,8 @@ void main() {
 
     test('listBetaOrganizationsFederationRules', () async {
       final example = MethodExample('listBetaOrganizationsFederationRules');
-      final actual = await beta_organizations_federation_rules_methods.listBetaOrganizationsFederationRules(
+      final actual = await beta_organizations_federation_rules_methods
+          .listBetaOrganizationsFederationRules(
         config,
         limit: 20,
         page: 'page',
@@ -84,11 +101,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaOrganizationsFederationRules answers 400 with its declared error body', () async {
-      final example = MethodExample('listBetaOrganizationsFederationRules', '400');
+    test(
+        'listBetaOrganizationsFederationRules answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('listBetaOrganizationsFederationRules', '400');
       await example.expectError(
         400,
-        () => beta_organizations_federation_rules_methods.listBetaOrganizationsFederationRules(
+        () => beta_organizations_federation_rules_methods
+            .listBetaOrganizationsFederationRules(
           config,
           limit: 20,
           page: 'page',
@@ -101,7 +122,8 @@ void main() {
 
     test('retrieveBetaOrganizationsFederationRules', () async {
       final example = MethodExample('retrieveBetaOrganizationsFederationRules');
-      final actual = await beta_organizations_federation_rules_methods.retrieveBetaOrganizationsFederationRules(
+      final actual = await beta_organizations_federation_rules_methods
+          .retrieveBetaOrganizationsFederationRules(
         config,
         federationRuleId: 'federation_rule-1',
         anthropicBeta: ['anthropic-beta'],
@@ -109,11 +131,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaOrganizationsFederationRules answers 400 with its declared error body', () async {
-      final example = MethodExample('retrieveBetaOrganizationsFederationRules', '400');
+    test(
+        'retrieveBetaOrganizationsFederationRules answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('retrieveBetaOrganizationsFederationRules', '400');
       await example.expectError(
         400,
-        () => beta_organizations_federation_rules_methods.retrieveBetaOrganizationsFederationRules(
+        () => beta_organizations_federation_rules_methods
+            .retrieveBetaOrganizationsFederationRules(
           config,
           federationRuleId: 'federation_rule-1',
           anthropicBeta: ['anthropic-beta'],
@@ -123,38 +149,47 @@ void main() {
 
     test('updateBetaOrganizationsFederationRules', () async {
       final example = MethodExample('updateBetaOrganizationsFederationRules');
-      final actual = await beta_organizations_federation_rules_methods.updateBetaOrganizationsFederationRules(
+      final actual = await beta_organizations_federation_rules_methods
+          .updateBetaOrganizationsFederationRules(
         config,
         federationRuleId: 'federation_rule-1',
         anthropicBeta: ['anthropic-beta'],
         appliesToAllWorkspaces: false,
         attributes: {'key': 'key'},
         description: 'example text',
-        match: BetaRuleMatch.fromJson((example.argument('match') as Map).cast<String, dynamic>()),
+        match: BetaRuleMatch.fromJson(
+            (example.argument('match') as Map).cast<String, dynamic>()),
         name: 'Example Name',
         oauthScope: 'x',
-        target: BetaServiceAccountTarget.fromJson((example.argument('target') as Map).cast<String, dynamic>()),
+        target: BetaServiceAccountTarget.fromJson(
+            (example.argument('target') as Map).cast<String, dynamic>()),
         tokenLifetimeSeconds: 60,
         workspaceId: 'workspace-1',
       );
       example.expectAnswer(actual);
     });
 
-    test('updateBetaOrganizationsFederationRules answers 400 with its declared error body', () async {
-      final example = MethodExample('updateBetaOrganizationsFederationRules', '400');
+    test(
+        'updateBetaOrganizationsFederationRules answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('updateBetaOrganizationsFederationRules', '400');
       await example.expectError(
         400,
-        () => beta_organizations_federation_rules_methods.updateBetaOrganizationsFederationRules(
+        () => beta_organizations_federation_rules_methods
+            .updateBetaOrganizationsFederationRules(
           config,
           federationRuleId: 'federation_rule-1',
           anthropicBeta: ['anthropic-beta'],
           appliesToAllWorkspaces: false,
           attributes: {'key': 'key'},
           description: 'example text',
-          match: BetaRuleMatch.fromJson((example.argument('match') as Map).cast<String, dynamic>()),
+          match: BetaRuleMatch.fromJson(
+              (example.argument('match') as Map).cast<String, dynamic>()),
           name: 'Example Name',
           oauthScope: 'x',
-          target: BetaServiceAccountTarget.fromJson((example.argument('target') as Map).cast<String, dynamic>()),
+          target: BetaServiceAccountTarget.fromJson(
+              (example.argument('target') as Map).cast<String, dynamic>()),
           tokenLifetimeSeconds: 60,
           workspaceId: 'workspace-1',
         ),

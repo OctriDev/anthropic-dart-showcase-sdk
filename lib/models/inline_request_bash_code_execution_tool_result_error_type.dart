@@ -10,14 +10,20 @@ enum RequestBashCodeExecutionToolResultErrorType {
 
   static RequestBashCodeExecutionToolResultErrorType fromJson(String value) {
     switch (value) {
-      case 'bash_code_execution_tool_result_error': return RequestBashCodeExecutionToolResultErrorType.bashCodeExecutionToolResultError;
-      default: throw ArgumentError('Unknown RequestBashCodeExecutionToolResultErrorType: $value');
+      case 'bash_code_execution_tool_result_error':
+        return RequestBashCodeExecutionToolResultErrorType
+            .bashCodeExecutionToolResultError;
+      default:
+        throw ArgumentError(
+            'Unknown RequestBashCodeExecutionToolResultErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RequestBashCodeExecutionToolResultErrorType.bashCodeExecutionToolResultError: return 'bash_code_execution_tool_result_error';
+      case RequestBashCodeExecutionToolResultErrorType
+            .bashCodeExecutionToolResultError:
+        return 'bash_code_execution_tool_result_error';
     }
   }
 
@@ -31,14 +37,17 @@ enum RequestBrowserStateBlockType {
 
   static RequestBrowserStateBlockType fromJson(String value) {
     switch (value) {
-      case 'browser_state': return RequestBrowserStateBlockType.browserState;
-      default: throw ArgumentError('Unknown RequestBrowserStateBlockType: $value');
+      case 'browser_state':
+        return RequestBrowserStateBlockType.browserState;
+      default:
+        throw ArgumentError('Unknown RequestBrowserStateBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RequestBrowserStateBlockType.browserState: return 'browser_state';
+      case RequestBrowserStateBlockType.browserState:
+        return 'browser_state';
     }
   }
 
@@ -52,14 +61,17 @@ enum RequestCharLocationCitationType {
 
   static RequestCharLocationCitationType fromJson(String value) {
     switch (value) {
-      case 'char_location': return RequestCharLocationCitationType.charLocation;
-      default: throw ArgumentError('Unknown RequestCharLocationCitationType: $value');
+      case 'char_location':
+        return RequestCharLocationCitationType.charLocation;
+      default:
+        throw ArgumentError('Unknown RequestCharLocationCitationType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RequestCharLocationCitationType.charLocation: return 'char_location';
+      case RequestCharLocationCitationType.charLocation:
+        return 'char_location';
     }
   }
 
@@ -73,14 +85,18 @@ enum RequestCodeExecutionOutputBlockType {
 
   static RequestCodeExecutionOutputBlockType fromJson(String value) {
     switch (value) {
-      case 'code_execution_output': return RequestCodeExecutionOutputBlockType.codeExecutionOutput;
-      default: throw ArgumentError('Unknown RequestCodeExecutionOutputBlockType: $value');
+      case 'code_execution_output':
+        return RequestCodeExecutionOutputBlockType.codeExecutionOutput;
+      default:
+        throw ArgumentError(
+            'Unknown RequestCodeExecutionOutputBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RequestCodeExecutionOutputBlockType.codeExecutionOutput: return 'code_execution_output';
+      case RequestCodeExecutionOutputBlockType.codeExecutionOutput:
+        return 'code_execution_output';
     }
   }
 
@@ -94,14 +110,18 @@ enum RequestCodeExecutionResultBlockType {
 
   static RequestCodeExecutionResultBlockType fromJson(String value) {
     switch (value) {
-      case 'code_execution_result': return RequestCodeExecutionResultBlockType.codeExecutionResult;
-      default: throw ArgumentError('Unknown RequestCodeExecutionResultBlockType: $value');
+      case 'code_execution_result':
+        return RequestCodeExecutionResultBlockType.codeExecutionResult;
+      default:
+        throw ArgumentError(
+            'Unknown RequestCodeExecutionResultBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RequestCodeExecutionResultBlockType.codeExecutionResult: return 'code_execution_result';
+      case RequestCodeExecutionResultBlockType.codeExecutionResult:
+        return 'code_execution_result';
     }
   }
 
@@ -115,14 +135,18 @@ enum RequestCodeExecutionToolResultBlockType {
 
   static RequestCodeExecutionToolResultBlockType fromJson(String value) {
     switch (value) {
-      case 'code_execution_tool_result': return RequestCodeExecutionToolResultBlockType.codeExecutionToolResult;
-      default: throw ArgumentError('Unknown RequestCodeExecutionToolResultBlockType: $value');
+      case 'code_execution_tool_result':
+        return RequestCodeExecutionToolResultBlockType.codeExecutionToolResult;
+      default:
+        throw ArgumentError(
+            'Unknown RequestCodeExecutionToolResultBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RequestCodeExecutionToolResultBlockType.codeExecutionToolResult: return 'code_execution_tool_result';
+      case RequestCodeExecutionToolResultBlockType.codeExecutionToolResult:
+        return 'code_execution_tool_result';
     }
   }
 
@@ -136,14 +160,19 @@ enum RequestCodeExecutionToolResultErrorType {
 
   static RequestCodeExecutionToolResultErrorType fromJson(String value) {
     switch (value) {
-      case 'code_execution_tool_result_error': return RequestCodeExecutionToolResultErrorType.codeExecutionToolResultError;
-      default: throw ArgumentError('Unknown RequestCodeExecutionToolResultErrorType: $value');
+      case 'code_execution_tool_result_error':
+        return RequestCodeExecutionToolResultErrorType
+            .codeExecutionToolResultError;
+      default:
+        throw ArgumentError(
+            'Unknown RequestCodeExecutionToolResultErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RequestCodeExecutionToolResultErrorType.codeExecutionToolResultError: return 'code_execution_tool_result_error';
+      case RequestCodeExecutionToolResultErrorType.codeExecutionToolResultError:
+        return 'code_execution_tool_result_error';
     }
   }
 
@@ -157,14 +186,17 @@ enum RequestContainerUploadBlockType {
 
   static RequestContainerUploadBlockType fromJson(String value) {
     switch (value) {
-      case 'container_upload': return RequestContainerUploadBlockType.containerUpload;
-      default: throw ArgumentError('Unknown RequestContainerUploadBlockType: $value');
+      case 'container_upload':
+        return RequestContainerUploadBlockType.containerUpload;
+      default:
+        throw ArgumentError('Unknown RequestContainerUploadBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RequestContainerUploadBlockType.containerUpload: return 'container_upload';
+      case RequestContainerUploadBlockType.containerUpload:
+        return 'container_upload';
     }
   }
 
@@ -178,14 +210,18 @@ enum RequestContentBlockLocationCitationType {
 
   static RequestContentBlockLocationCitationType fromJson(String value) {
     switch (value) {
-      case 'content_block_location': return RequestContentBlockLocationCitationType.contentBlockLocation;
-      default: throw ArgumentError('Unknown RequestContentBlockLocationCitationType: $value');
+      case 'content_block_location':
+        return RequestContentBlockLocationCitationType.contentBlockLocation;
+      default:
+        throw ArgumentError(
+            'Unknown RequestContentBlockLocationCitationType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RequestContentBlockLocationCitationType.contentBlockLocation: return 'content_block_location';
+      case RequestContentBlockLocationCitationType.contentBlockLocation:
+        return 'content_block_location';
     }
   }
 
@@ -199,14 +235,17 @@ enum RequestDocumentBlockType {
 
   static RequestDocumentBlockType fromJson(String value) {
     switch (value) {
-      case 'document': return RequestDocumentBlockType.document;
-      default: throw ArgumentError('Unknown RequestDocumentBlockType: $value');
+      case 'document':
+        return RequestDocumentBlockType.document;
+      default:
+        throw ArgumentError('Unknown RequestDocumentBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RequestDocumentBlockType.document: return 'document';
+      case RequestDocumentBlockType.document:
+        return 'document';
     }
   }
 
@@ -220,14 +259,20 @@ enum RequestEncryptedCodeExecutionResultBlockType {
 
   static RequestEncryptedCodeExecutionResultBlockType fromJson(String value) {
     switch (value) {
-      case 'encrypted_code_execution_result': return RequestEncryptedCodeExecutionResultBlockType.encryptedCodeExecutionResult;
-      default: throw ArgumentError('Unknown RequestEncryptedCodeExecutionResultBlockType: $value');
+      case 'encrypted_code_execution_result':
+        return RequestEncryptedCodeExecutionResultBlockType
+            .encryptedCodeExecutionResult;
+      default:
+        throw ArgumentError(
+            'Unknown RequestEncryptedCodeExecutionResultBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RequestEncryptedCodeExecutionResultBlockType.encryptedCodeExecutionResult: return 'encrypted_code_execution_result';
+      case RequestEncryptedCodeExecutionResultBlockType
+            .encryptedCodeExecutionResult:
+        return 'encrypted_code_execution_result';
     }
   }
 
@@ -241,14 +286,17 @@ enum RequestImageBlockType {
 
   static RequestImageBlockType fromJson(String value) {
     switch (value) {
-      case 'image': return RequestImageBlockType.image;
-      default: throw ArgumentError('Unknown RequestImageBlockType: $value');
+      case 'image':
+        return RequestImageBlockType.image;
+      default:
+        throw ArgumentError('Unknown RequestImageBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RequestImageBlockType.image: return 'image';
+      case RequestImageBlockType.image:
+        return 'image';
     }
   }
 
@@ -261,24 +309,27 @@ enum RequestImageBlockType {
 /// the request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you can scale the
 /// image deliberately — your image is never silently scaled down.
 final class RequestImageTransformationsOversizedImage {
-
   final String value;
 
   const RequestImageTransformationsOversizedImage._(this.value);
 
   factory RequestImageTransformationsOversizedImage.fromJson(String value) =>
-    RequestImageTransformationsOversizedImage._(value);
+      RequestImageTransformationsOversizedImage._(value);
 
-  static const downsize = RequestImageTransformationsOversizedImage._('downsize');
+  static const downsize =
+      RequestImageTransformationsOversizedImage._('downsize');
   static const error = RequestImageTransformationsOversizedImage._('error');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RequestImageTransformationsOversizedImage && other.value == value;
+  bool operator ==(Object other) =>
+      other is RequestImageTransformationsOversizedImage &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

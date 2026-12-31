@@ -5,13 +5,16 @@ part of 'workspaces_beta_true.dart';
 
 // workspaces_beta_true domain models
 /// Typed representation of the `BetaServiceAccountWorkspaceMemberCreateFromSAParams` API schema.
-class BetaServiceAccountWorkspaceMemberCreateFromSAParams implements SdkJsonModel {
+class BetaServiceAccountWorkspaceMemberCreateFromSAParams
+    implements SdkJsonModel {
   /// Tagged workspace ID to add the service account to.
   final String workspaceId;
+
   /// Role to assign to the service account in this workspace.
   final BetaNoBillingWorkspaceRoleSchema workspaceRole;
 
-  const BetaServiceAccountWorkspaceMemberCreateFromSAParams({required this.workspaceId, required this.workspaceRole});
+  const BetaServiceAccountWorkspaceMemberCreateFromSAParams(
+      {required this.workspaceId, required this.workspaceRole});
 
   BetaServiceAccountWorkspaceMemberCreateFromSAParams Function({
     String workspaceId,
@@ -21,28 +24,38 @@ class BetaServiceAccountWorkspaceMemberCreateFromSAParams implements SdkJsonMode
   BetaServiceAccountWorkspaceMemberCreateFromSAParams _copyWith({
     Object? workspaceId = sdkOmittedValue,
     Object? workspaceRole = sdkOmittedValue,
-  }) => BetaServiceAccountWorkspaceMemberCreateFromSAParams(
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String,
-    workspaceRole: identical(
-      workspaceRole,
-      sdkOmittedValue,
-    ) ? this.workspaceRole : workspaceRole as BetaNoBillingWorkspaceRoleSchema,
-  );
+  }) =>
+      BetaServiceAccountWorkspaceMemberCreateFromSAParams(
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String,
+        workspaceRole: identical(
+          workspaceRole,
+          sdkOmittedValue,
+        )
+            ? this.workspaceRole
+            : workspaceRole as BetaNoBillingWorkspaceRoleSchema,
+      );
 
-  factory BetaServiceAccountWorkspaceMemberCreateFromSAParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaServiceAccountWorkspaceMemberCreateFromSAParams(
-    workspaceId: sdkRequired<String>(json['workspace_id'] as String?, 'workspace_id'),
-    workspaceRole: sdkRequired<BetaNoBillingWorkspaceRoleSchema>(
-      json['workspace_role'] != null
-        ? BetaNoBillingWorkspaceRoleSchema.fromJson(json['workspace_role'] as String)
-        : null,
-      'workspace_role',
-    ),
-  ), json);
+  factory BetaServiceAccountWorkspaceMemberCreateFromSAParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaServiceAccountWorkspaceMemberCreateFromSAParams(
+            workspaceId: sdkRequired<String>(
+                json['workspace_id'] as String?, 'workspace_id'),
+            workspaceRole: sdkRequired<BetaNoBillingWorkspaceRoleSchema>(
+              json['workspace_role'] != null
+                  ? BetaNoBillingWorkspaceRoleSchema.fromJson(
+                      json['workspace_role'] as String)
+                  : null,
+              'workspace_role',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'workspace_id': workspaceId,
-    'workspace_role': workspaceRole.toJson(),
-  };
+        'workspace_id': workspaceId,
+        'workspace_role': workspaceRole.toJson(),
+      };
 }

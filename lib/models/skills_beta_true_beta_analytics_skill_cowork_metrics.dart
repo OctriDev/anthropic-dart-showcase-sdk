@@ -14,26 +14,33 @@ class BetaAnalyticsSkillCoworkMetrics implements SdkJsonModel {
   /// be computed.
   final int? distinctSessionSkillUsedCount;
 
-  const BetaAnalyticsSkillCoworkMetrics({required this.distinctSessionSkillUsedCount});
+  const BetaAnalyticsSkillCoworkMetrics(
+      {required this.distinctSessionSkillUsedCount});
 
-  BetaAnalyticsSkillCoworkMetrics Function({int? distinctSessionSkillUsedCount}) get copyWith => _copyWith;
+  BetaAnalyticsSkillCoworkMetrics Function({int? distinctSessionSkillUsedCount})
+      get copyWith => _copyWith;
 
-  BetaAnalyticsSkillCoworkMetrics _copyWith({
-    Object? distinctSessionSkillUsedCount = sdkOmittedValue
-  }) => BetaAnalyticsSkillCoworkMetrics(
-    distinctSessionSkillUsedCount: identical(
-      distinctSessionSkillUsedCount,
-      sdkOmittedValue,
-    ) ? this.distinctSessionSkillUsedCount : distinctSessionSkillUsedCount as int?,
-  );
+  BetaAnalyticsSkillCoworkMetrics _copyWith(
+          {Object? distinctSessionSkillUsedCount = sdkOmittedValue}) =>
+      BetaAnalyticsSkillCoworkMetrics(
+        distinctSessionSkillUsedCount: identical(
+          distinctSessionSkillUsedCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctSessionSkillUsedCount
+            : distinctSessionSkillUsedCount as int?,
+      );
 
   factory BetaAnalyticsSkillCoworkMetrics.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAnalyticsSkillCoworkMetrics(
-    distinctSessionSkillUsedCount: (json['distinct_session_skill_used_count'] as num?)?.toInt(),
-  ), json);
+      sdkKeepRawJson(
+          BetaAnalyticsSkillCoworkMetrics(
+            distinctSessionSkillUsedCount:
+                (json['distinct_session_skill_used_count'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'distinct_session_skill_used_count': distinctSessionSkillUsedCount,
-  };
+        'distinct_session_skill_used_count': distinctSessionSkillUsedCount,
+      };
 }

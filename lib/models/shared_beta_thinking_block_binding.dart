@@ -13,32 +13,43 @@ class BetaThinkingBlockBinding implements SdkJsonModel {
   /// request with a 400 error. "drop_block" removes the failing blocks and the request proceeds; each removal is
   /// reported in `input_transformations`.
   final BetaThinkingPrefixMismatchBehavior? prefixMismatchBehavior;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaThinkingBlockBinding({this.prefixMismatchBehavior, this.clear = const {}});
+  const BetaThinkingBlockBinding(
+      {this.prefixMismatchBehavior, this.clear = const {}});
 
-  BetaThinkingBlockBinding Function({
-    BetaThinkingPrefixMismatchBehavior? prefixMismatchBehavior
-  }) get copyWith => _copyWith;
+  BetaThinkingBlockBinding Function(
+          {BetaThinkingPrefixMismatchBehavior? prefixMismatchBehavior})
+      get copyWith => _copyWith;
 
-  BetaThinkingBlockBinding _copyWith({Object? prefixMismatchBehavior = sdkOmittedValue}) => BetaThinkingBlockBinding(
-    prefixMismatchBehavior: identical(
-      prefixMismatchBehavior,
-      sdkOmittedValue,
-    ) ? this.prefixMismatchBehavior : prefixMismatchBehavior as BetaThinkingPrefixMismatchBehavior?,
-    clear: clear,
-  );
+  BetaThinkingBlockBinding _copyWith(
+          {Object? prefixMismatchBehavior = sdkOmittedValue}) =>
+      BetaThinkingBlockBinding(
+        prefixMismatchBehavior: identical(
+          prefixMismatchBehavior,
+          sdkOmittedValue,
+        )
+            ? this.prefixMismatchBehavior
+            : prefixMismatchBehavior as BetaThinkingPrefixMismatchBehavior?,
+        clear: clear,
+      );
 
-  factory BetaThinkingBlockBinding.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaThinkingBlockBinding(
-    prefixMismatchBehavior: json['prefix_mismatch_behavior'] != null ? BetaThinkingPrefixMismatchBehavior.fromJson(
-      json['prefix_mismatch_behavior'] as String
-    ) : null,
-  ), json);
+  factory BetaThinkingBlockBinding.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaThinkingBlockBinding(
+            prefixMismatchBehavior: json['prefix_mismatch_behavior'] != null
+                ? BetaThinkingPrefixMismatchBehavior.fromJson(
+                    json['prefix_mismatch_behavior'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'prefix_mismatch_behavior'}),
-    if (prefixMismatchBehavior case final value?) 'prefix_mismatch_behavior': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'prefix_mismatch_behavior'}),
+        if (prefixMismatchBehavior case final value?)
+          'prefix_mismatch_behavior': value.toJson(),
+      };
 }

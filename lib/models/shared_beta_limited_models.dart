@@ -9,11 +9,14 @@ class BetaLimitedNetwork implements SdkJsonModel {
   /// Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the
   /// `allowed_hosts` array.
   final bool allowMcpServers;
+
   /// Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the `allowed_hosts`
   /// array.
   final bool allowPackageManagers;
+
   /// Specifies domains the container can reach.
   final List<String> allowedHosts;
+
   /// Network policy type
   final BetaLimitedNetworkType type;
 
@@ -36,36 +39,55 @@ class BetaLimitedNetwork implements SdkJsonModel {
     Object? allowPackageManagers = sdkOmittedValue,
     Object? allowedHosts = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaLimitedNetwork(
-    allowMcpServers: identical(allowMcpServers, sdkOmittedValue) ? this.allowMcpServers : allowMcpServers as bool,
-    allowPackageManagers: identical(
-      allowPackageManagers,
-      sdkOmittedValue,
-    ) ? this.allowPackageManagers : allowPackageManagers as bool,
-    allowedHosts: identical(allowedHosts, sdkOmittedValue) ? this.allowedHosts : allowedHosts as List<String>,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaLimitedNetworkType,
-  );
+  }) =>
+      BetaLimitedNetwork(
+        allowMcpServers: identical(allowMcpServers, sdkOmittedValue)
+            ? this.allowMcpServers
+            : allowMcpServers as bool,
+        allowPackageManagers: identical(
+          allowPackageManagers,
+          sdkOmittedValue,
+        )
+            ? this.allowPackageManagers
+            : allowPackageManagers as bool,
+        allowedHosts: identical(allowedHosts, sdkOmittedValue)
+            ? this.allowedHosts
+            : allowedHosts as List<String>,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaLimitedNetworkType,
+      );
 
-  factory BetaLimitedNetwork.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaLimitedNetwork(
-    allowMcpServers: sdkRequired<bool>(json['allow_mcp_servers'] as bool?, 'allow_mcp_servers'),
-    allowPackageManagers: sdkRequired<bool>(json['allow_package_managers'] as bool?, 'allow_package_managers'),
-    allowedHosts: sdkRequired<List<String>>(
-      (json['allowed_hosts'] as List?)?.map((e) => e as String).toList(),
-      'allowed_hosts',
-    ),
-    type: sdkRequired<BetaLimitedNetworkType>(
-      json['type'] != null ? BetaLimitedNetworkType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaLimitedNetwork.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaLimitedNetwork(
+            allowMcpServers: sdkRequired<bool>(
+                json['allow_mcp_servers'] as bool?, 'allow_mcp_servers'),
+            allowPackageManagers: sdkRequired<bool>(
+                json['allow_package_managers'] as bool?,
+                'allow_package_managers'),
+            allowedHosts: sdkRequired<List<String>>(
+              (json['allowed_hosts'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'allowed_hosts',
+            ),
+            type: sdkRequired<BetaLimitedNetworkType>(
+              json['type'] != null
+                  ? BetaLimitedNetworkType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'allow_mcp_servers': allowMcpServers,
-    'allow_package_managers': allowPackageManagers,
-    'allowed_hosts': allowedHosts,
-    'type': type.toJson(),
-  };
+        'allow_mcp_servers': allowMcpServers,
+        'allow_package_managers': allowPackageManagers,
+        'allowed_hosts': allowedHosts,
+        'type': type.toJson(),
+      };
 }
 
 /// Limited network request params.
@@ -75,13 +97,17 @@ class BetaLimitedNetworkParams implements SdkJsonModel {
   /// Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the
   /// `allowed_hosts` array. Defaults to `false`.
   final bool? allowMcpServers;
+
   /// Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the `allowed_hosts`
   /// array. Defaults to `false` on creation. Must be `true` when `packages` are specified.
   final bool? allowPackageManagers;
+
   /// Specifies domains the container can reach.
   final List<String>? allowedHosts;
+
   /// Network policy type
   final BetaLimitedNetworkParamsType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -105,33 +131,55 @@ class BetaLimitedNetworkParams implements SdkJsonModel {
     Object? allowPackageManagers = sdkOmittedValue,
     Object? allowedHosts = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaLimitedNetworkParams(
-    allowMcpServers: identical(allowMcpServers, sdkOmittedValue) ? this.allowMcpServers : allowMcpServers as bool?,
-    allowPackageManagers: identical(
-      allowPackageManagers,
-      sdkOmittedValue,
-    ) ? this.allowPackageManagers : allowPackageManagers as bool?,
-    allowedHosts: identical(allowedHosts, sdkOmittedValue) ? this.allowedHosts : allowedHosts as List<String>?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaLimitedNetworkParamsType,
-    clear: clear,
-  );
+  }) =>
+      BetaLimitedNetworkParams(
+        allowMcpServers: identical(allowMcpServers, sdkOmittedValue)
+            ? this.allowMcpServers
+            : allowMcpServers as bool?,
+        allowPackageManagers: identical(
+          allowPackageManagers,
+          sdkOmittedValue,
+        )
+            ? this.allowPackageManagers
+            : allowPackageManagers as bool?,
+        allowedHosts: identical(allowedHosts, sdkOmittedValue)
+            ? this.allowedHosts
+            : allowedHosts as List<String>?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaLimitedNetworkParamsType,
+        clear: clear,
+      );
 
-  factory BetaLimitedNetworkParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaLimitedNetworkParams(
-    allowMcpServers: json['allow_mcp_servers'] as bool?,
-    allowPackageManagers: json['allow_package_managers'] as bool?,
-    allowedHosts: (json['allowed_hosts'] as List?)?.map((e) => e as String).toList(),
-    type: sdkRequired<BetaLimitedNetworkParamsType>(
-      json['type'] != null ? BetaLimitedNetworkParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaLimitedNetworkParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaLimitedNetworkParams(
+            allowMcpServers: json['allow_mcp_servers'] as bool?,
+            allowPackageManagers: json['allow_package_managers'] as bool?,
+            allowedHosts: (json['allowed_hosts'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            type: sdkRequired<BetaLimitedNetworkParamsType>(
+              json['type'] != null
+                  ? BetaLimitedNetworkParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'allow_mcp_servers', 'allow_package_managers', 'allowed_hosts'}),
-    if (allowMcpServers case final value?) 'allow_mcp_servers': value,
-    if (allowPackageManagers case final value?) 'allow_package_managers': value,
-    if (allowedHosts case final value?) 'allowed_hosts': value,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {
+          'allow_mcp_servers',
+          'allow_package_managers',
+          'allowed_hosts'
+        }),
+        if (allowMcpServers case final value?) 'allow_mcp_servers': value,
+        if (allowPackageManagers case final value?)
+          'allow_package_managers': value,
+        if (allowedHosts case final value?) 'allowed_hosts': value,
+        'type': type.toJson(),
+      };
 }

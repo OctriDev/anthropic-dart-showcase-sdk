@@ -5,37 +5,47 @@ part of 'shared_beta_managed_agents.dart';
 
 // shared_beta_managed_agents domain models
 /// A vault referenced by the deployment no longer exists.
-class BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError implements SdkJsonModel {
+class BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError
+    implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorType type;
 
-  const BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError({required this.type});
+  const BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError(
+      {required this.type});
 
-  BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError Function({
-    BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorType type
-  }) get copyWith => _copyWith;
+  BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError Function(
+          {BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorType type})
+      get copyWith => _copyWith;
 
   BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorType,
+      );
 
-  factory BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError(
-    type: sdkRequired<BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorType>(
-      json['type'] != null
-        ? BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-  ), json);
+  factory BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError(
+            type: sdkRequired<
+                BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

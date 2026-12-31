@@ -5,37 +5,47 @@ part of 'shared_beta_managed_agents.dart';
 
 // shared_beta_managed_agents domain models
 /// A skill referenced by the deployment's agent no longer exists.
-class BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError implements SdkJsonModel {
+class BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError
+    implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorType type;
 
-  const BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError({required this.type});
+  const BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError(
+      {required this.type});
 
-  BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError Function({
-    BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorType type
-  }) get copyWith => _copyWith;
+  BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError Function(
+          {BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorType type})
+      get copyWith => _copyWith;
 
   BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorType,
+      );
 
-  factory BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError(
-    type: sdkRequired<BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorType>(
-      json['type'] != null
-        ? BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-  ), json);
+  factory BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError(
+            type: sdkRequired<
+                BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

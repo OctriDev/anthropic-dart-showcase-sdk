@@ -13,66 +13,97 @@ part of 'shared_beta_browser.dart';
 class BetaBrowserToolsetConfigs implements SdkJsonModel {
   /// Optional API value serialized in the `close_tab` wire field.
   final BetaBrowserCloseTabConfig? closeTab;
+
   /// Optional API value serialized in the `double_click` wire field.
   final BetaBrowserDoubleClickConfig? doubleClick;
+
   /// Optional API value serialized in the `file_upload` wire field.
   final BetaBrowserFileUploadConfig? fileUpload;
+
   /// Optional API value serialized in the `find` wire field.
   final BetaBrowserFindConfig? find;
+
   /// Optional API value serialized in the `form_input` wire field.
   final BetaBrowserFormInputConfig? formInput;
+
   /// Optional API value serialized in the `get_page_text` wire field.
   final BetaBrowserGetPageTextConfig? getPageText;
+
   /// Optional API value serialized in the `hold_key` wire field.
   final BetaBrowserHoldKeyConfig? holdKey;
+
   /// Optional API value serialized in the `hover` wire field.
   final BetaBrowserHoverConfig? hover;
+
   /// Optional API value serialized in the `javascript_exec` wire field.
   final BetaBrowserJavascriptExecConfig? javascriptExec;
+
   /// Optional API value serialized in the `key` wire field.
   final BetaBrowserKeyConfig? key;
+
   /// Optional API value serialized in the `left_click` wire field.
   final BetaBrowserLeftClickConfig? leftClick;
+
   /// Optional API value serialized in the `left_click_drag` wire field.
   final BetaBrowserLeftClickDragConfig? leftClickDrag;
+
   /// Optional API value serialized in the `left_mouse_down` wire field.
   final BetaBrowserLeftMouseDownConfig? leftMouseDown;
+
   /// Optional API value serialized in the `left_mouse_up` wire field.
   final BetaBrowserLeftMouseUpConfig? leftMouseUp;
+
   /// Optional API value serialized in the `list_tabs` wire field.
   final BetaBrowserListTabsConfig? listTabs;
+
   /// Optional API value serialized in the `middle_click` wire field.
   final BetaBrowserMiddleClickConfig? middleClick;
+
   /// Optional API value serialized in the `mouse_move` wire field.
   final BetaBrowserMouseMoveConfig? mouseMove;
+
   /// Optional API value serialized in the `navigate` wire field.
   final BetaBrowserNavigateConfig? navigate;
+
   /// Optional API value serialized in the `new_tab` wire field.
   final BetaBrowserNewTabConfig? newTab;
+
   /// Optional API value serialized in the `read_console` wire field.
   final BetaBrowserReadConsoleConfig? readConsole;
+
   /// Optional API value serialized in the `read_network` wire field.
   final BetaBrowserReadNetworkConfig? readNetwork;
+
   /// Optional API value serialized in the `read_page` wire field.
   final BetaBrowserReadPageConfig? readPage;
+
   /// Optional API value serialized in the `right_click` wire field.
   final BetaBrowserRightClickConfig? rightClick;
+
   /// Optional API value serialized in the `screenshot` wire field.
   final BetaBrowserScreenshotConfig? screenshot;
+
   /// Optional API value serialized in the `scroll` wire field.
   final BetaBrowserScrollConfig? scroll;
+
   /// Optional API value serialized in the `scroll_to` wire field.
   final BetaBrowserScrollToConfig? scrollTo;
+
   /// Optional API value serialized in the `switch_tab` wire field.
   final BetaBrowserSwitchTabConfig? switchTab;
+
   /// Optional API value serialized in the `triple_click` wire field.
   final BetaBrowserTripleClickConfig? tripleClick;
+
   /// Optional API value serialized in the `type` wire field.
   final BetaBrowserTypeConfig? type;
+
   /// Optional API value serialized in the `wait` wire field.
   final BetaBrowserWaitConfig? wait;
+
   /// Optional API value serialized in the `zoom` wire field.
   final BetaBrowserZoomConfig? zoom;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -177,219 +208,332 @@ class BetaBrowserToolsetConfigs implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? wait = sdkOmittedValue,
     Object? zoom = sdkOmittedValue,
-  }) => BetaBrowserToolsetConfigs(
-    closeTab: identical(closeTab, sdkOmittedValue) ? this.closeTab : closeTab as BetaBrowserCloseTabConfig?,
-    doubleClick: identical(
-      doubleClick,
-      sdkOmittedValue,
-    ) ? this.doubleClick : doubleClick as BetaBrowserDoubleClickConfig?,
-    fileUpload: identical(fileUpload, sdkOmittedValue) ? this.fileUpload : fileUpload as BetaBrowserFileUploadConfig?,
-    find: identical(find, sdkOmittedValue) ? this.find : find as BetaBrowserFindConfig?,
-    formInput: identical(formInput, sdkOmittedValue) ? this.formInput : formInput as BetaBrowserFormInputConfig?,
-    getPageText: identical(
-      getPageText,
-      sdkOmittedValue,
-    ) ? this.getPageText : getPageText as BetaBrowserGetPageTextConfig?,
-    holdKey: identical(holdKey, sdkOmittedValue) ? this.holdKey : holdKey as BetaBrowserHoldKeyConfig?,
-    hover: identical(hover, sdkOmittedValue) ? this.hover : hover as BetaBrowserHoverConfig?,
-    javascriptExec: identical(
-      javascriptExec,
-      sdkOmittedValue,
-    ) ? this.javascriptExec : javascriptExec as BetaBrowserJavascriptExecConfig?,
-    key: identical(key, sdkOmittedValue) ? this.key : key as BetaBrowserKeyConfig?,
-    leftClick: identical(leftClick, sdkOmittedValue) ? this.leftClick : leftClick as BetaBrowserLeftClickConfig?,
-    leftClickDrag: identical(
-      leftClickDrag,
-      sdkOmittedValue,
-    ) ? this.leftClickDrag : leftClickDrag as BetaBrowserLeftClickDragConfig?,
-    leftMouseDown: identical(
-      leftMouseDown,
-      sdkOmittedValue,
-    ) ? this.leftMouseDown : leftMouseDown as BetaBrowserLeftMouseDownConfig?,
-    leftMouseUp: identical(
-      leftMouseUp,
-      sdkOmittedValue,
-    ) ? this.leftMouseUp : leftMouseUp as BetaBrowserLeftMouseUpConfig?,
-    listTabs: identical(listTabs, sdkOmittedValue) ? this.listTabs : listTabs as BetaBrowserListTabsConfig?,
-    middleClick: identical(
-      middleClick,
-      sdkOmittedValue,
-    ) ? this.middleClick : middleClick as BetaBrowserMiddleClickConfig?,
-    mouseMove: identical(mouseMove, sdkOmittedValue) ? this.mouseMove : mouseMove as BetaBrowserMouseMoveConfig?,
-    navigate: identical(navigate, sdkOmittedValue) ? this.navigate : navigate as BetaBrowserNavigateConfig?,
-    newTab: identical(newTab, sdkOmittedValue) ? this.newTab : newTab as BetaBrowserNewTabConfig?,
-    readConsole: identical(
-      readConsole,
-      sdkOmittedValue,
-    ) ? this.readConsole : readConsole as BetaBrowserReadConsoleConfig?,
-    readNetwork: identical(
-      readNetwork,
-      sdkOmittedValue,
-    ) ? this.readNetwork : readNetwork as BetaBrowserReadNetworkConfig?,
-    readPage: identical(readPage, sdkOmittedValue) ? this.readPage : readPage as BetaBrowserReadPageConfig?,
-    rightClick: identical(rightClick, sdkOmittedValue) ? this.rightClick : rightClick as BetaBrowserRightClickConfig?,
-    screenshot: identical(screenshot, sdkOmittedValue) ? this.screenshot : screenshot as BetaBrowserScreenshotConfig?,
-    scroll: identical(scroll, sdkOmittedValue) ? this.scroll : scroll as BetaBrowserScrollConfig?,
-    scrollTo: identical(scrollTo, sdkOmittedValue) ? this.scrollTo : scrollTo as BetaBrowserScrollToConfig?,
-    switchTab: identical(switchTab, sdkOmittedValue) ? this.switchTab : switchTab as BetaBrowserSwitchTabConfig?,
-    tripleClick: identical(
-      tripleClick,
-      sdkOmittedValue,
-    ) ? this.tripleClick : tripleClick as BetaBrowserTripleClickConfig?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaBrowserTypeConfig?,
-    wait: identical(wait, sdkOmittedValue) ? this.wait : wait as BetaBrowserWaitConfig?,
-    zoom: identical(zoom, sdkOmittedValue) ? this.zoom : zoom as BetaBrowserZoomConfig?,
-    clear: clear,
-  );
+  }) =>
+      BetaBrowserToolsetConfigs(
+        closeTab: identical(closeTab, sdkOmittedValue)
+            ? this.closeTab
+            : closeTab as BetaBrowserCloseTabConfig?,
+        doubleClick: identical(
+          doubleClick,
+          sdkOmittedValue,
+        )
+            ? this.doubleClick
+            : doubleClick as BetaBrowserDoubleClickConfig?,
+        fileUpload: identical(fileUpload, sdkOmittedValue)
+            ? this.fileUpload
+            : fileUpload as BetaBrowserFileUploadConfig?,
+        find: identical(find, sdkOmittedValue)
+            ? this.find
+            : find as BetaBrowserFindConfig?,
+        formInput: identical(formInput, sdkOmittedValue)
+            ? this.formInput
+            : formInput as BetaBrowserFormInputConfig?,
+        getPageText: identical(
+          getPageText,
+          sdkOmittedValue,
+        )
+            ? this.getPageText
+            : getPageText as BetaBrowserGetPageTextConfig?,
+        holdKey: identical(holdKey, sdkOmittedValue)
+            ? this.holdKey
+            : holdKey as BetaBrowserHoldKeyConfig?,
+        hover: identical(hover, sdkOmittedValue)
+            ? this.hover
+            : hover as BetaBrowserHoverConfig?,
+        javascriptExec: identical(
+          javascriptExec,
+          sdkOmittedValue,
+        )
+            ? this.javascriptExec
+            : javascriptExec as BetaBrowserJavascriptExecConfig?,
+        key: identical(key, sdkOmittedValue)
+            ? this.key
+            : key as BetaBrowserKeyConfig?,
+        leftClick: identical(leftClick, sdkOmittedValue)
+            ? this.leftClick
+            : leftClick as BetaBrowserLeftClickConfig?,
+        leftClickDrag: identical(
+          leftClickDrag,
+          sdkOmittedValue,
+        )
+            ? this.leftClickDrag
+            : leftClickDrag as BetaBrowserLeftClickDragConfig?,
+        leftMouseDown: identical(
+          leftMouseDown,
+          sdkOmittedValue,
+        )
+            ? this.leftMouseDown
+            : leftMouseDown as BetaBrowserLeftMouseDownConfig?,
+        leftMouseUp: identical(
+          leftMouseUp,
+          sdkOmittedValue,
+        )
+            ? this.leftMouseUp
+            : leftMouseUp as BetaBrowserLeftMouseUpConfig?,
+        listTabs: identical(listTabs, sdkOmittedValue)
+            ? this.listTabs
+            : listTabs as BetaBrowserListTabsConfig?,
+        middleClick: identical(
+          middleClick,
+          sdkOmittedValue,
+        )
+            ? this.middleClick
+            : middleClick as BetaBrowserMiddleClickConfig?,
+        mouseMove: identical(mouseMove, sdkOmittedValue)
+            ? this.mouseMove
+            : mouseMove as BetaBrowserMouseMoveConfig?,
+        navigate: identical(navigate, sdkOmittedValue)
+            ? this.navigate
+            : navigate as BetaBrowserNavigateConfig?,
+        newTab: identical(newTab, sdkOmittedValue)
+            ? this.newTab
+            : newTab as BetaBrowserNewTabConfig?,
+        readConsole: identical(
+          readConsole,
+          sdkOmittedValue,
+        )
+            ? this.readConsole
+            : readConsole as BetaBrowserReadConsoleConfig?,
+        readNetwork: identical(
+          readNetwork,
+          sdkOmittedValue,
+        )
+            ? this.readNetwork
+            : readNetwork as BetaBrowserReadNetworkConfig?,
+        readPage: identical(readPage, sdkOmittedValue)
+            ? this.readPage
+            : readPage as BetaBrowserReadPageConfig?,
+        rightClick: identical(rightClick, sdkOmittedValue)
+            ? this.rightClick
+            : rightClick as BetaBrowserRightClickConfig?,
+        screenshot: identical(screenshot, sdkOmittedValue)
+            ? this.screenshot
+            : screenshot as BetaBrowserScreenshotConfig?,
+        scroll: identical(scroll, sdkOmittedValue)
+            ? this.scroll
+            : scroll as BetaBrowserScrollConfig?,
+        scrollTo: identical(scrollTo, sdkOmittedValue)
+            ? this.scrollTo
+            : scrollTo as BetaBrowserScrollToConfig?,
+        switchTab: identical(switchTab, sdkOmittedValue)
+            ? this.switchTab
+            : switchTab as BetaBrowserSwitchTabConfig?,
+        tripleClick: identical(
+          tripleClick,
+          sdkOmittedValue,
+        )
+            ? this.tripleClick
+            : tripleClick as BetaBrowserTripleClickConfig?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaBrowserTypeConfig?,
+        wait: identical(wait, sdkOmittedValue)
+            ? this.wait
+            : wait as BetaBrowserWaitConfig?,
+        zoom: identical(zoom, sdkOmittedValue)
+            ? this.zoom
+            : zoom as BetaBrowserZoomConfig?,
+        clear: clear,
+      );
 
-  factory BetaBrowserToolsetConfigs.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaBrowserToolsetConfigs(
-    closeTab: json['close_tab'] != null ? BetaBrowserCloseTabConfig.fromJson(
-      json['close_tab'] as Map<String, dynamic>
-    ) : null,
-    doubleClick: json['double_click'] != null ? BetaBrowserDoubleClickConfig.fromJson(
-      json['double_click'] as Map<String, dynamic>
-    ) : null,
-    fileUpload: json['file_upload'] != null ? BetaBrowserFileUploadConfig.fromJson(
-      json['file_upload'] as Map<String, dynamic>
-    ) : null,
-    find: json['find'] != null ? BetaBrowserFindConfig.fromJson(json['find'] as Map<String, dynamic>) : null,
-    formInput: json['form_input'] != null ? BetaBrowserFormInputConfig.fromJson(
-      json['form_input'] as Map<String, dynamic>
-    ) : null,
-    getPageText: json['get_page_text'] != null ? BetaBrowserGetPageTextConfig.fromJson(
-      json['get_page_text'] as Map<String, dynamic>
-    ) : null,
-    holdKey: json['hold_key'] != null ? BetaBrowserHoldKeyConfig.fromJson(
-      json['hold_key'] as Map<String, dynamic>
-    ) : null,
-    hover: json['hover'] != null ? BetaBrowserHoverConfig.fromJson(json['hover'] as Map<String, dynamic>) : null,
-    javascriptExec: json['javascript_exec'] != null ? BetaBrowserJavascriptExecConfig.fromJson(
-      json['javascript_exec'] as Map<String, dynamic>
-    ) : null,
-    key: json['key'] != null ? BetaBrowserKeyConfig.fromJson(json['key'] as Map<String, dynamic>) : null,
-    leftClick: json['left_click'] != null ? BetaBrowserLeftClickConfig.fromJson(
-      json['left_click'] as Map<String, dynamic>
-    ) : null,
-    leftClickDrag: json['left_click_drag'] != null ? BetaBrowserLeftClickDragConfig.fromJson(
-      json['left_click_drag'] as Map<String, dynamic>
-    ) : null,
-    leftMouseDown: json['left_mouse_down'] != null ? BetaBrowserLeftMouseDownConfig.fromJson(
-      json['left_mouse_down'] as Map<String, dynamic>
-    ) : null,
-    leftMouseUp: json['left_mouse_up'] != null ? BetaBrowserLeftMouseUpConfig.fromJson(
-      json['left_mouse_up'] as Map<String, dynamic>
-    ) : null,
-    listTabs: json['list_tabs'] != null ? BetaBrowserListTabsConfig.fromJson(
-      json['list_tabs'] as Map<String, dynamic>
-    ) : null,
-    middleClick: json['middle_click'] != null ? BetaBrowserMiddleClickConfig.fromJson(
-      json['middle_click'] as Map<String, dynamic>
-    ) : null,
-    mouseMove: json['mouse_move'] != null ? BetaBrowserMouseMoveConfig.fromJson(
-      json['mouse_move'] as Map<String, dynamic>
-    ) : null,
-    navigate: json['navigate'] != null ? BetaBrowserNavigateConfig.fromJson(
-      json['navigate'] as Map<String, dynamic>
-    ) : null,
-    newTab: json['new_tab'] != null ? BetaBrowserNewTabConfig.fromJson(json['new_tab'] as Map<String, dynamic>) : null,
-    readConsole: json['read_console'] != null ? BetaBrowserReadConsoleConfig.fromJson(
-      json['read_console'] as Map<String, dynamic>
-    ) : null,
-    readNetwork: json['read_network'] != null ? BetaBrowserReadNetworkConfig.fromJson(
-      json['read_network'] as Map<String, dynamic>
-    ) : null,
-    readPage: json['read_page'] != null ? BetaBrowserReadPageConfig.fromJson(
-      json['read_page'] as Map<String, dynamic>
-    ) : null,
-    rightClick: json['right_click'] != null ? BetaBrowserRightClickConfig.fromJson(
-      json['right_click'] as Map<String, dynamic>
-    ) : null,
-    screenshot: json['screenshot'] != null ? BetaBrowserScreenshotConfig.fromJson(
-      json['screenshot'] as Map<String, dynamic>
-    ) : null,
-    scroll: json['scroll'] != null ? BetaBrowserScrollConfig.fromJson(json['scroll'] as Map<String, dynamic>) : null,
-    scrollTo: json['scroll_to'] != null ? BetaBrowserScrollToConfig.fromJson(
-      json['scroll_to'] as Map<String, dynamic>
-    ) : null,
-    switchTab: json['switch_tab'] != null ? BetaBrowserSwitchTabConfig.fromJson(
-      json['switch_tab'] as Map<String, dynamic>
-    ) : null,
-    tripleClick: json['triple_click'] != null ? BetaBrowserTripleClickConfig.fromJson(
-      json['triple_click'] as Map<String, dynamic>
-    ) : null,
-    type: json['type'] != null ? BetaBrowserTypeConfig.fromJson(json['type'] as Map<String, dynamic>) : null,
-    wait: json['wait'] != null ? BetaBrowserWaitConfig.fromJson(json['wait'] as Map<String, dynamic>) : null,
-    zoom: json['zoom'] != null ? BetaBrowserZoomConfig.fromJson(json['zoom'] as Map<String, dynamic>) : null,
-  ), json);
+  factory BetaBrowserToolsetConfigs.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaBrowserToolsetConfigs(
+            closeTab: json['close_tab'] != null
+                ? BetaBrowserCloseTabConfig.fromJson(
+                    json['close_tab'] as Map<String, dynamic>)
+                : null,
+            doubleClick: json['double_click'] != null
+                ? BetaBrowserDoubleClickConfig.fromJson(
+                    json['double_click'] as Map<String, dynamic>)
+                : null,
+            fileUpload: json['file_upload'] != null
+                ? BetaBrowserFileUploadConfig.fromJson(
+                    json['file_upload'] as Map<String, dynamic>)
+                : null,
+            find: json['find'] != null
+                ? BetaBrowserFindConfig.fromJson(
+                    json['find'] as Map<String, dynamic>)
+                : null,
+            formInput: json['form_input'] != null
+                ? BetaBrowserFormInputConfig.fromJson(
+                    json['form_input'] as Map<String, dynamic>)
+                : null,
+            getPageText: json['get_page_text'] != null
+                ? BetaBrowserGetPageTextConfig.fromJson(
+                    json['get_page_text'] as Map<String, dynamic>)
+                : null,
+            holdKey: json['hold_key'] != null
+                ? BetaBrowserHoldKeyConfig.fromJson(
+                    json['hold_key'] as Map<String, dynamic>)
+                : null,
+            hover: json['hover'] != null
+                ? BetaBrowserHoverConfig.fromJson(
+                    json['hover'] as Map<String, dynamic>)
+                : null,
+            javascriptExec: json['javascript_exec'] != null
+                ? BetaBrowserJavascriptExecConfig.fromJson(
+                    json['javascript_exec'] as Map<String, dynamic>)
+                : null,
+            key: json['key'] != null
+                ? BetaBrowserKeyConfig.fromJson(
+                    json['key'] as Map<String, dynamic>)
+                : null,
+            leftClick: json['left_click'] != null
+                ? BetaBrowserLeftClickConfig.fromJson(
+                    json['left_click'] as Map<String, dynamic>)
+                : null,
+            leftClickDrag: json['left_click_drag'] != null
+                ? BetaBrowserLeftClickDragConfig.fromJson(
+                    json['left_click_drag'] as Map<String, dynamic>)
+                : null,
+            leftMouseDown: json['left_mouse_down'] != null
+                ? BetaBrowserLeftMouseDownConfig.fromJson(
+                    json['left_mouse_down'] as Map<String, dynamic>)
+                : null,
+            leftMouseUp: json['left_mouse_up'] != null
+                ? BetaBrowserLeftMouseUpConfig.fromJson(
+                    json['left_mouse_up'] as Map<String, dynamic>)
+                : null,
+            listTabs: json['list_tabs'] != null
+                ? BetaBrowserListTabsConfig.fromJson(
+                    json['list_tabs'] as Map<String, dynamic>)
+                : null,
+            middleClick: json['middle_click'] != null
+                ? BetaBrowserMiddleClickConfig.fromJson(
+                    json['middle_click'] as Map<String, dynamic>)
+                : null,
+            mouseMove: json['mouse_move'] != null
+                ? BetaBrowserMouseMoveConfig.fromJson(
+                    json['mouse_move'] as Map<String, dynamic>)
+                : null,
+            navigate: json['navigate'] != null
+                ? BetaBrowserNavigateConfig.fromJson(
+                    json['navigate'] as Map<String, dynamic>)
+                : null,
+            newTab: json['new_tab'] != null
+                ? BetaBrowserNewTabConfig.fromJson(
+                    json['new_tab'] as Map<String, dynamic>)
+                : null,
+            readConsole: json['read_console'] != null
+                ? BetaBrowserReadConsoleConfig.fromJson(
+                    json['read_console'] as Map<String, dynamic>)
+                : null,
+            readNetwork: json['read_network'] != null
+                ? BetaBrowserReadNetworkConfig.fromJson(
+                    json['read_network'] as Map<String, dynamic>)
+                : null,
+            readPage: json['read_page'] != null
+                ? BetaBrowserReadPageConfig.fromJson(
+                    json['read_page'] as Map<String, dynamic>)
+                : null,
+            rightClick: json['right_click'] != null
+                ? BetaBrowserRightClickConfig.fromJson(
+                    json['right_click'] as Map<String, dynamic>)
+                : null,
+            screenshot: json['screenshot'] != null
+                ? BetaBrowserScreenshotConfig.fromJson(
+                    json['screenshot'] as Map<String, dynamic>)
+                : null,
+            scroll: json['scroll'] != null
+                ? BetaBrowserScrollConfig.fromJson(
+                    json['scroll'] as Map<String, dynamic>)
+                : null,
+            scrollTo: json['scroll_to'] != null
+                ? BetaBrowserScrollToConfig.fromJson(
+                    json['scroll_to'] as Map<String, dynamic>)
+                : null,
+            switchTab: json['switch_tab'] != null
+                ? BetaBrowserSwitchTabConfig.fromJson(
+                    json['switch_tab'] as Map<String, dynamic>)
+                : null,
+            tripleClick: json['triple_click'] != null
+                ? BetaBrowserTripleClickConfig.fromJson(
+                    json['triple_click'] as Map<String, dynamic>)
+                : null,
+            type: json['type'] != null
+                ? BetaBrowserTypeConfig.fromJson(
+                    json['type'] as Map<String, dynamic>)
+                : null,
+            wait: json['wait'] != null
+                ? BetaBrowserWaitConfig.fromJson(
+                    json['wait'] as Map<String, dynamic>)
+                : null,
+            zoom: json['zoom'] != null
+                ? BetaBrowserZoomConfig.fromJson(
+                    json['zoom'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(
-      clear,
-      const {
-        'close_tab',
-        'double_click',
-        'file_upload',
-        'find',
-        'form_input',
-        'get_page_text',
-        'hold_key',
-        'hover',
-        'javascript_exec',
-        'key',
-        'left_click',
-        'left_click_drag',
-        'left_mouse_down',
-        'left_mouse_up',
-        'list_tabs',
-        'middle_click',
-        'mouse_move',
-        'navigate',
-        'new_tab',
-        'read_console',
-        'read_network',
-        'read_page',
-        'right_click',
-        'screenshot',
-        'scroll',
-        'scroll_to',
-        'switch_tab',
-        'triple_click',
-        'type',
-        'wait',
-        'zoom',
-      },
-    ),
-    if (closeTab case final value?) 'close_tab': value.toJson(),
-    if (doubleClick case final value?) 'double_click': value.toJson(),
-    if (fileUpload case final value?) 'file_upload': value.toJson(),
-    if (find case final value?) 'find': value.toJson(),
-    if (formInput case final value?) 'form_input': value.toJson(),
-    if (getPageText case final value?) 'get_page_text': value.toJson(),
-    if (holdKey case final value?) 'hold_key': value.toJson(),
-    if (hover case final value?) 'hover': value.toJson(),
-    if (javascriptExec case final value?) 'javascript_exec': value.toJson(),
-    if (key case final value?) 'key': value.toJson(),
-    if (leftClick case final value?) 'left_click': value.toJson(),
-    if (leftClickDrag case final value?) 'left_click_drag': value.toJson(),
-    if (leftMouseDown case final value?) 'left_mouse_down': value.toJson(),
-    if (leftMouseUp case final value?) 'left_mouse_up': value.toJson(),
-    if (listTabs case final value?) 'list_tabs': value.toJson(),
-    if (middleClick case final value?) 'middle_click': value.toJson(),
-    if (mouseMove case final value?) 'mouse_move': value.toJson(),
-    if (navigate case final value?) 'navigate': value.toJson(),
-    if (newTab case final value?) 'new_tab': value.toJson(),
-    if (readConsole case final value?) 'read_console': value.toJson(),
-    if (readNetwork case final value?) 'read_network': value.toJson(),
-    if (readPage case final value?) 'read_page': value.toJson(),
-    if (rightClick case final value?) 'right_click': value.toJson(),
-    if (screenshot case final value?) 'screenshot': value.toJson(),
-    if (scroll case final value?) 'scroll': value.toJson(),
-    if (scrollTo case final value?) 'scroll_to': value.toJson(),
-    if (switchTab case final value?) 'switch_tab': value.toJson(),
-    if (tripleClick case final value?) 'triple_click': value.toJson(),
-    if (type case final value?) 'type': value.toJson(),
-    if (wait case final value?) 'wait': value.toJson(),
-    if (zoom case final value?) 'zoom': value.toJson(),
-  };
+        ...sdkClearedFields(
+          clear,
+          const {
+            'close_tab',
+            'double_click',
+            'file_upload',
+            'find',
+            'form_input',
+            'get_page_text',
+            'hold_key',
+            'hover',
+            'javascript_exec',
+            'key',
+            'left_click',
+            'left_click_drag',
+            'left_mouse_down',
+            'left_mouse_up',
+            'list_tabs',
+            'middle_click',
+            'mouse_move',
+            'navigate',
+            'new_tab',
+            'read_console',
+            'read_network',
+            'read_page',
+            'right_click',
+            'screenshot',
+            'scroll',
+            'scroll_to',
+            'switch_tab',
+            'triple_click',
+            'type',
+            'wait',
+            'zoom',
+          },
+        ),
+        if (closeTab case final value?) 'close_tab': value.toJson(),
+        if (doubleClick case final value?) 'double_click': value.toJson(),
+        if (fileUpload case final value?) 'file_upload': value.toJson(),
+        if (find case final value?) 'find': value.toJson(),
+        if (formInput case final value?) 'form_input': value.toJson(),
+        if (getPageText case final value?) 'get_page_text': value.toJson(),
+        if (holdKey case final value?) 'hold_key': value.toJson(),
+        if (hover case final value?) 'hover': value.toJson(),
+        if (javascriptExec case final value?) 'javascript_exec': value.toJson(),
+        if (key case final value?) 'key': value.toJson(),
+        if (leftClick case final value?) 'left_click': value.toJson(),
+        if (leftClickDrag case final value?) 'left_click_drag': value.toJson(),
+        if (leftMouseDown case final value?) 'left_mouse_down': value.toJson(),
+        if (leftMouseUp case final value?) 'left_mouse_up': value.toJson(),
+        if (listTabs case final value?) 'list_tabs': value.toJson(),
+        if (middleClick case final value?) 'middle_click': value.toJson(),
+        if (mouseMove case final value?) 'mouse_move': value.toJson(),
+        if (navigate case final value?) 'navigate': value.toJson(),
+        if (newTab case final value?) 'new_tab': value.toJson(),
+        if (readConsole case final value?) 'read_console': value.toJson(),
+        if (readNetwork case final value?) 'read_network': value.toJson(),
+        if (readPage case final value?) 'read_page': value.toJson(),
+        if (rightClick case final value?) 'right_click': value.toJson(),
+        if (screenshot case final value?) 'screenshot': value.toJson(),
+        if (scroll case final value?) 'scroll': value.toJson(),
+        if (scrollTo case final value?) 'scroll_to': value.toJson(),
+        if (switchTab case final value?) 'switch_tab': value.toJson(),
+        if (tripleClick case final value?) 'triple_click': value.toJson(),
+        if (type case final value?) 'type': value.toJson(),
+        if (wait case final value?) 'wait': value.toJson(),
+        if (zoom case final value?) 'zoom': value.toJson(),
+      };
 }

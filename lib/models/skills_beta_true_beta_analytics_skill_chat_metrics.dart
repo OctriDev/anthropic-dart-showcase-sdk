@@ -14,26 +14,35 @@ class BetaAnalyticsSkillChatMetrics implements SdkJsonModel {
   /// be computed.
   final int? distinctConversationSkillUsedCount;
 
-  const BetaAnalyticsSkillChatMetrics({required this.distinctConversationSkillUsedCount});
+  const BetaAnalyticsSkillChatMetrics(
+      {required this.distinctConversationSkillUsedCount});
 
-  BetaAnalyticsSkillChatMetrics Function({int? distinctConversationSkillUsedCount}) get copyWith => _copyWith;
+  BetaAnalyticsSkillChatMetrics Function(
+      {int? distinctConversationSkillUsedCount}) get copyWith => _copyWith;
 
-  BetaAnalyticsSkillChatMetrics _copyWith({
-    Object? distinctConversationSkillUsedCount = sdkOmittedValue
-  }) => BetaAnalyticsSkillChatMetrics(
-    distinctConversationSkillUsedCount: identical(
-      distinctConversationSkillUsedCount,
-      sdkOmittedValue,
-    ) ? this.distinctConversationSkillUsedCount : distinctConversationSkillUsedCount as int?,
-  );
+  BetaAnalyticsSkillChatMetrics _copyWith(
+          {Object? distinctConversationSkillUsedCount = sdkOmittedValue}) =>
+      BetaAnalyticsSkillChatMetrics(
+        distinctConversationSkillUsedCount: identical(
+          distinctConversationSkillUsedCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctConversationSkillUsedCount
+            : distinctConversationSkillUsedCount as int?,
+      );
 
   factory BetaAnalyticsSkillChatMetrics.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAnalyticsSkillChatMetrics(
-    distinctConversationSkillUsedCount: (json['distinct_conversation_skill_used_count'] as num?)?.toInt(),
-  ), json);
+      sdkKeepRawJson(
+          BetaAnalyticsSkillChatMetrics(
+            distinctConversationSkillUsedCount:
+                (json['distinct_conversation_skill_used_count'] as num?)
+                    ?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'distinct_conversation_skill_used_count': distinctConversationSkillUsedCount,
-  };
+        'distinct_conversation_skill_used_count':
+            distinctConversationSkillUsedCount,
+      };
 }

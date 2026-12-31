@@ -5,17 +5,18 @@ part of '../anthropic.dart';
 
 class BetaOrganizationsSpendLimitsEffectiveNamespace {
   final ClientConfig _config;
-  BetaOrganizationsSpendLimitsEffectiveNamespace(ClientConfig config) : _config = config;
+  BetaOrganizationsSpendLimitsEffectiveNamespace(ClientConfig config)
+      : _config = config;
+
   /// List each member's effective spend limit and period-to-date spend. Returns one row per (member, period) the member
   /// resolves a spend limit for, with the `source` scope the spend limit was inherited from. Paginates by member, so a
   /// member's periods never split across pages.
-  Future<BetaListEffectiveSpendLimitsResponse>
-      retrieve(
-          {List<String>? userIds,
-          List<RetrieveBetaOrganizationsSpendLimitsEffectivePeriod>? period,
-          int? limit,
-          String? page,
-          RequestOptions? requestOptions}) async {
+  Future<BetaListEffectiveSpendLimitsResponse> retrieve(
+      {List<String>? userIds,
+      List<RetrieveBetaOrganizationsSpendLimitsEffectivePeriod>? period,
+      int? limit,
+      String? page,
+      RequestOptions? requestOptions}) async {
     return effective_methods.retrieveBetaOrganizationsSpendLimitsEffective(
       _config,
       userIds: userIds,
@@ -36,7 +37,8 @@ class BetaOrganizationsSpendLimitsEffectiveNamespace {
     String? page,
     RequestOptions? requestOptions,
   }) async* {
-    yield* effective_methods.retrieveBetaOrganizationsSpendLimitsEffectivePaginated(
+    yield* effective_methods
+        .retrieveBetaOrganizationsSpendLimitsEffectivePaginated(
       _config,
       userIds: userIds,
       period: period,
@@ -45,5 +47,4 @@ class BetaOrganizationsSpendLimitsEffectiveNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

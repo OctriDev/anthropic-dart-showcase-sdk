@@ -5,25 +5,30 @@ part of 'skills_beta_true.dart';
 
 // skills_beta_true domain models
 final class ListBetaOrganizationsAnalyticsSkillsGroupBy {
-
   final String value;
 
   const ListBetaOrganizationsAnalyticsSkillsGroupBy._(this.value);
 
   factory ListBetaOrganizationsAnalyticsSkillsGroupBy.fromJson(String value) =>
-    ListBetaOrganizationsAnalyticsSkillsGroupBy._(value);
+      ListBetaOrganizationsAnalyticsSkillsGroupBy._(value);
 
-  static const product = ListBetaOrganizationsAnalyticsSkillsGroupBy._('product');
-  static const rbacGroupId = ListBetaOrganizationsAnalyticsSkillsGroupBy._('rbac_group_id');
-  static const userId = ListBetaOrganizationsAnalyticsSkillsGroupBy._('user_id');
+  static const product =
+      ListBetaOrganizationsAnalyticsSkillsGroupBy._('product');
+  static const rbacGroupId =
+      ListBetaOrganizationsAnalyticsSkillsGroupBy._('rbac_group_id');
+  static const userId =
+      ListBetaOrganizationsAnalyticsSkillsGroupBy._('user_id');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ListBetaOrganizationsAnalyticsSkillsGroupBy && other.value == value;
+  bool operator ==(Object other) =>
+      other is ListBetaOrganizationsAnalyticsSkillsGroupBy &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -13,66 +13,97 @@ part of 'shared_browser.dart';
 class BrowserToolsetConfigs implements SdkJsonModel {
   /// Optional API value serialized in the `close_tab` wire field.
   final BrowserCloseTabConfig? closeTab;
+
   /// Optional API value serialized in the `double_click` wire field.
   final BrowserDoubleClickConfig? doubleClick;
+
   /// Optional API value serialized in the `file_upload` wire field.
   final BrowserFileUploadConfig? fileUpload;
+
   /// Optional API value serialized in the `find` wire field.
   final BrowserFindConfig? find;
+
   /// Optional API value serialized in the `form_input` wire field.
   final BrowserFormInputConfig? formInput;
+
   /// Optional API value serialized in the `get_page_text` wire field.
   final BrowserGetPageTextConfig? getPageText;
+
   /// Optional API value serialized in the `hold_key` wire field.
   final BrowserHoldKeyConfig? holdKey;
+
   /// Optional API value serialized in the `hover` wire field.
   final BrowserHoverConfig? hover;
+
   /// Optional API value serialized in the `javascript_exec` wire field.
   final BrowserJavascriptExecConfig? javascriptExec;
+
   /// Optional API value serialized in the `key` wire field.
   final BrowserKeyConfig? key;
+
   /// Optional API value serialized in the `left_click` wire field.
   final BrowserLeftClickConfig? leftClick;
+
   /// Optional API value serialized in the `left_click_drag` wire field.
   final BrowserLeftClickDragConfig? leftClickDrag;
+
   /// Optional API value serialized in the `left_mouse_down` wire field.
   final BrowserLeftMouseDownConfig? leftMouseDown;
+
   /// Optional API value serialized in the `left_mouse_up` wire field.
   final BrowserLeftMouseUpConfig? leftMouseUp;
+
   /// Optional API value serialized in the `list_tabs` wire field.
   final BrowserListTabsConfig? listTabs;
+
   /// Optional API value serialized in the `middle_click` wire field.
   final BrowserMiddleClickConfig? middleClick;
+
   /// Optional API value serialized in the `mouse_move` wire field.
   final BrowserMouseMoveConfig? mouseMove;
+
   /// Optional API value serialized in the `navigate` wire field.
   final BrowserNavigateConfig? navigate;
+
   /// Optional API value serialized in the `new_tab` wire field.
   final BrowserNewTabConfig? newTab;
+
   /// Optional API value serialized in the `read_console` wire field.
   final BrowserReadConsoleConfig? readConsole;
+
   /// Optional API value serialized in the `read_network` wire field.
   final BrowserReadNetworkConfig? readNetwork;
+
   /// Optional API value serialized in the `read_page` wire field.
   final BrowserReadPageConfig? readPage;
+
   /// Optional API value serialized in the `right_click` wire field.
   final BrowserRightClickConfig? rightClick;
+
   /// Optional API value serialized in the `screenshot` wire field.
   final BrowserScreenshotConfig? screenshot;
+
   /// Optional API value serialized in the `scroll` wire field.
   final BrowserScrollConfig? scroll;
+
   /// Optional API value serialized in the `scroll_to` wire field.
   final BrowserScrollToConfig? scrollTo;
+
   /// Optional API value serialized in the `switch_tab` wire field.
   final BrowserSwitchTabConfig? switchTab;
+
   /// Optional API value serialized in the `triple_click` wire field.
   final BrowserTripleClickConfig? tripleClick;
+
   /// Optional API value serialized in the `type` wire field.
   final BrowserTypeConfig? type;
+
   /// Optional API value serialized in the `wait` wire field.
   final BrowserWaitConfig? wait;
+
   /// Optional API value serialized in the `zoom` wire field.
   final BrowserZoomConfig? zoom;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -177,196 +208,310 @@ class BrowserToolsetConfigs implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? wait = sdkOmittedValue,
     Object? zoom = sdkOmittedValue,
-  }) => BrowserToolsetConfigs(
-    closeTab: identical(closeTab, sdkOmittedValue) ? this.closeTab : closeTab as BrowserCloseTabConfig?,
-    doubleClick: identical(doubleClick, sdkOmittedValue) ? this.doubleClick : doubleClick as BrowserDoubleClickConfig?,
-    fileUpload: identical(fileUpload, sdkOmittedValue) ? this.fileUpload : fileUpload as BrowserFileUploadConfig?,
-    find: identical(find, sdkOmittedValue) ? this.find : find as BrowserFindConfig?,
-    formInput: identical(formInput, sdkOmittedValue) ? this.formInput : formInput as BrowserFormInputConfig?,
-    getPageText: identical(getPageText, sdkOmittedValue) ? this.getPageText : getPageText as BrowserGetPageTextConfig?,
-    holdKey: identical(holdKey, sdkOmittedValue) ? this.holdKey : holdKey as BrowserHoldKeyConfig?,
-    hover: identical(hover, sdkOmittedValue) ? this.hover : hover as BrowserHoverConfig?,
-    javascriptExec: identical(
-      javascriptExec,
-      sdkOmittedValue,
-    ) ? this.javascriptExec : javascriptExec as BrowserJavascriptExecConfig?,
-    key: identical(key, sdkOmittedValue) ? this.key : key as BrowserKeyConfig?,
-    leftClick: identical(leftClick, sdkOmittedValue) ? this.leftClick : leftClick as BrowserLeftClickConfig?,
-    leftClickDrag: identical(
-      leftClickDrag,
-      sdkOmittedValue,
-    ) ? this.leftClickDrag : leftClickDrag as BrowserLeftClickDragConfig?,
-    leftMouseDown: identical(
-      leftMouseDown,
-      sdkOmittedValue,
-    ) ? this.leftMouseDown : leftMouseDown as BrowserLeftMouseDownConfig?,
-    leftMouseUp: identical(leftMouseUp, sdkOmittedValue) ? this.leftMouseUp : leftMouseUp as BrowserLeftMouseUpConfig?,
-    listTabs: identical(listTabs, sdkOmittedValue) ? this.listTabs : listTabs as BrowserListTabsConfig?,
-    middleClick: identical(middleClick, sdkOmittedValue) ? this.middleClick : middleClick as BrowserMiddleClickConfig?,
-    mouseMove: identical(mouseMove, sdkOmittedValue) ? this.mouseMove : mouseMove as BrowserMouseMoveConfig?,
-    navigate: identical(navigate, sdkOmittedValue) ? this.navigate : navigate as BrowserNavigateConfig?,
-    newTab: identical(newTab, sdkOmittedValue) ? this.newTab : newTab as BrowserNewTabConfig?,
-    readConsole: identical(readConsole, sdkOmittedValue) ? this.readConsole : readConsole as BrowserReadConsoleConfig?,
-    readNetwork: identical(readNetwork, sdkOmittedValue) ? this.readNetwork : readNetwork as BrowserReadNetworkConfig?,
-    readPage: identical(readPage, sdkOmittedValue) ? this.readPage : readPage as BrowserReadPageConfig?,
-    rightClick: identical(rightClick, sdkOmittedValue) ? this.rightClick : rightClick as BrowserRightClickConfig?,
-    screenshot: identical(screenshot, sdkOmittedValue) ? this.screenshot : screenshot as BrowserScreenshotConfig?,
-    scroll: identical(scroll, sdkOmittedValue) ? this.scroll : scroll as BrowserScrollConfig?,
-    scrollTo: identical(scrollTo, sdkOmittedValue) ? this.scrollTo : scrollTo as BrowserScrollToConfig?,
-    switchTab: identical(switchTab, sdkOmittedValue) ? this.switchTab : switchTab as BrowserSwitchTabConfig?,
-    tripleClick: identical(tripleClick, sdkOmittedValue) ? this.tripleClick : tripleClick as BrowserTripleClickConfig?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BrowserTypeConfig?,
-    wait: identical(wait, sdkOmittedValue) ? this.wait : wait as BrowserWaitConfig?,
-    zoom: identical(zoom, sdkOmittedValue) ? this.zoom : zoom as BrowserZoomConfig?,
-    clear: clear,
-  );
+  }) =>
+      BrowserToolsetConfigs(
+        closeTab: identical(closeTab, sdkOmittedValue)
+            ? this.closeTab
+            : closeTab as BrowserCloseTabConfig?,
+        doubleClick: identical(doubleClick, sdkOmittedValue)
+            ? this.doubleClick
+            : doubleClick as BrowserDoubleClickConfig?,
+        fileUpload: identical(fileUpload, sdkOmittedValue)
+            ? this.fileUpload
+            : fileUpload as BrowserFileUploadConfig?,
+        find: identical(find, sdkOmittedValue)
+            ? this.find
+            : find as BrowserFindConfig?,
+        formInput: identical(formInput, sdkOmittedValue)
+            ? this.formInput
+            : formInput as BrowserFormInputConfig?,
+        getPageText: identical(getPageText, sdkOmittedValue)
+            ? this.getPageText
+            : getPageText as BrowserGetPageTextConfig?,
+        holdKey: identical(holdKey, sdkOmittedValue)
+            ? this.holdKey
+            : holdKey as BrowserHoldKeyConfig?,
+        hover: identical(hover, sdkOmittedValue)
+            ? this.hover
+            : hover as BrowserHoverConfig?,
+        javascriptExec: identical(
+          javascriptExec,
+          sdkOmittedValue,
+        )
+            ? this.javascriptExec
+            : javascriptExec as BrowserJavascriptExecConfig?,
+        key: identical(key, sdkOmittedValue)
+            ? this.key
+            : key as BrowserKeyConfig?,
+        leftClick: identical(leftClick, sdkOmittedValue)
+            ? this.leftClick
+            : leftClick as BrowserLeftClickConfig?,
+        leftClickDrag: identical(
+          leftClickDrag,
+          sdkOmittedValue,
+        )
+            ? this.leftClickDrag
+            : leftClickDrag as BrowserLeftClickDragConfig?,
+        leftMouseDown: identical(
+          leftMouseDown,
+          sdkOmittedValue,
+        )
+            ? this.leftMouseDown
+            : leftMouseDown as BrowserLeftMouseDownConfig?,
+        leftMouseUp: identical(leftMouseUp, sdkOmittedValue)
+            ? this.leftMouseUp
+            : leftMouseUp as BrowserLeftMouseUpConfig?,
+        listTabs: identical(listTabs, sdkOmittedValue)
+            ? this.listTabs
+            : listTabs as BrowserListTabsConfig?,
+        middleClick: identical(middleClick, sdkOmittedValue)
+            ? this.middleClick
+            : middleClick as BrowserMiddleClickConfig?,
+        mouseMove: identical(mouseMove, sdkOmittedValue)
+            ? this.mouseMove
+            : mouseMove as BrowserMouseMoveConfig?,
+        navigate: identical(navigate, sdkOmittedValue)
+            ? this.navigate
+            : navigate as BrowserNavigateConfig?,
+        newTab: identical(newTab, sdkOmittedValue)
+            ? this.newTab
+            : newTab as BrowserNewTabConfig?,
+        readConsole: identical(readConsole, sdkOmittedValue)
+            ? this.readConsole
+            : readConsole as BrowserReadConsoleConfig?,
+        readNetwork: identical(readNetwork, sdkOmittedValue)
+            ? this.readNetwork
+            : readNetwork as BrowserReadNetworkConfig?,
+        readPage: identical(readPage, sdkOmittedValue)
+            ? this.readPage
+            : readPage as BrowserReadPageConfig?,
+        rightClick: identical(rightClick, sdkOmittedValue)
+            ? this.rightClick
+            : rightClick as BrowserRightClickConfig?,
+        screenshot: identical(screenshot, sdkOmittedValue)
+            ? this.screenshot
+            : screenshot as BrowserScreenshotConfig?,
+        scroll: identical(scroll, sdkOmittedValue)
+            ? this.scroll
+            : scroll as BrowserScrollConfig?,
+        scrollTo: identical(scrollTo, sdkOmittedValue)
+            ? this.scrollTo
+            : scrollTo as BrowserScrollToConfig?,
+        switchTab: identical(switchTab, sdkOmittedValue)
+            ? this.switchTab
+            : switchTab as BrowserSwitchTabConfig?,
+        tripleClick: identical(tripleClick, sdkOmittedValue)
+            ? this.tripleClick
+            : tripleClick as BrowserTripleClickConfig?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BrowserTypeConfig?,
+        wait: identical(wait, sdkOmittedValue)
+            ? this.wait
+            : wait as BrowserWaitConfig?,
+        zoom: identical(zoom, sdkOmittedValue)
+            ? this.zoom
+            : zoom as BrowserZoomConfig?,
+        clear: clear,
+      );
 
-  factory BrowserToolsetConfigs.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BrowserToolsetConfigs(
-    closeTab: json['close_tab'] != null ? BrowserCloseTabConfig.fromJson(
-      json['close_tab'] as Map<String, dynamic>
-    ) : null,
-    doubleClick: json['double_click'] != null ? BrowserDoubleClickConfig.fromJson(
-      json['double_click'] as Map<String, dynamic>
-    ) : null,
-    fileUpload: json['file_upload'] != null ? BrowserFileUploadConfig.fromJson(
-      json['file_upload'] as Map<String, dynamic>
-    ) : null,
-    find: json['find'] != null ? BrowserFindConfig.fromJson(json['find'] as Map<String, dynamic>) : null,
-    formInput: json['form_input'] != null ? BrowserFormInputConfig.fromJson(
-      json['form_input'] as Map<String, dynamic>
-    ) : null,
-    getPageText: json['get_page_text'] != null ? BrowserGetPageTextConfig.fromJson(
-      json['get_page_text'] as Map<String, dynamic>
-    ) : null,
-    holdKey: json['hold_key'] != null ? BrowserHoldKeyConfig.fromJson(json['hold_key'] as Map<String, dynamic>) : null,
-    hover: json['hover'] != null ? BrowserHoverConfig.fromJson(json['hover'] as Map<String, dynamic>) : null,
-    javascriptExec: json['javascript_exec'] != null ? BrowserJavascriptExecConfig.fromJson(
-      json['javascript_exec'] as Map<String, dynamic>
-    ) : null,
-    key: json['key'] != null ? BrowserKeyConfig.fromJson(json['key'] as Map<String, dynamic>) : null,
-    leftClick: json['left_click'] != null ? BrowserLeftClickConfig.fromJson(
-      json['left_click'] as Map<String, dynamic>
-    ) : null,
-    leftClickDrag: json['left_click_drag'] != null ? BrowserLeftClickDragConfig.fromJson(
-      json['left_click_drag'] as Map<String, dynamic>
-    ) : null,
-    leftMouseDown: json['left_mouse_down'] != null ? BrowserLeftMouseDownConfig.fromJson(
-      json['left_mouse_down'] as Map<String, dynamic>
-    ) : null,
-    leftMouseUp: json['left_mouse_up'] != null ? BrowserLeftMouseUpConfig.fromJson(
-      json['left_mouse_up'] as Map<String, dynamic>
-    ) : null,
-    listTabs: json['list_tabs'] != null ? BrowserListTabsConfig.fromJson(
-      json['list_tabs'] as Map<String, dynamic>
-    ) : null,
-    middleClick: json['middle_click'] != null ? BrowserMiddleClickConfig.fromJson(
-      json['middle_click'] as Map<String, dynamic>
-    ) : null,
-    mouseMove: json['mouse_move'] != null ? BrowserMouseMoveConfig.fromJson(
-      json['mouse_move'] as Map<String, dynamic>
-    ) : null,
-    navigate: json['navigate'] != null ? BrowserNavigateConfig.fromJson(
-      json['navigate'] as Map<String, dynamic>
-    ) : null,
-    newTab: json['new_tab'] != null ? BrowserNewTabConfig.fromJson(json['new_tab'] as Map<String, dynamic>) : null,
-    readConsole: json['read_console'] != null ? BrowserReadConsoleConfig.fromJson(
-      json['read_console'] as Map<String, dynamic>
-    ) : null,
-    readNetwork: json['read_network'] != null ? BrowserReadNetworkConfig.fromJson(
-      json['read_network'] as Map<String, dynamic>
-    ) : null,
-    readPage: json['read_page'] != null ? BrowserReadPageConfig.fromJson(
-      json['read_page'] as Map<String, dynamic>
-    ) : null,
-    rightClick: json['right_click'] != null ? BrowserRightClickConfig.fromJson(
-      json['right_click'] as Map<String, dynamic>
-    ) : null,
-    screenshot: json['screenshot'] != null ? BrowserScreenshotConfig.fromJson(
-      json['screenshot'] as Map<String, dynamic>
-    ) : null,
-    scroll: json['scroll'] != null ? BrowserScrollConfig.fromJson(json['scroll'] as Map<String, dynamic>) : null,
-    scrollTo: json['scroll_to'] != null ? BrowserScrollToConfig.fromJson(
-      json['scroll_to'] as Map<String, dynamic>
-    ) : null,
-    switchTab: json['switch_tab'] != null ? BrowserSwitchTabConfig.fromJson(
-      json['switch_tab'] as Map<String, dynamic>
-    ) : null,
-    tripleClick: json['triple_click'] != null ? BrowserTripleClickConfig.fromJson(
-      json['triple_click'] as Map<String, dynamic>
-    ) : null,
-    type: json['type'] != null ? BrowserTypeConfig.fromJson(json['type'] as Map<String, dynamic>) : null,
-    wait: json['wait'] != null ? BrowserWaitConfig.fromJson(json['wait'] as Map<String, dynamic>) : null,
-    zoom: json['zoom'] != null ? BrowserZoomConfig.fromJson(json['zoom'] as Map<String, dynamic>) : null,
-  ), json);
+  factory BrowserToolsetConfigs.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BrowserToolsetConfigs(
+            closeTab: json['close_tab'] != null
+                ? BrowserCloseTabConfig.fromJson(
+                    json['close_tab'] as Map<String, dynamic>)
+                : null,
+            doubleClick: json['double_click'] != null
+                ? BrowserDoubleClickConfig.fromJson(
+                    json['double_click'] as Map<String, dynamic>)
+                : null,
+            fileUpload: json['file_upload'] != null
+                ? BrowserFileUploadConfig.fromJson(
+                    json['file_upload'] as Map<String, dynamic>)
+                : null,
+            find: json['find'] != null
+                ? BrowserFindConfig.fromJson(
+                    json['find'] as Map<String, dynamic>)
+                : null,
+            formInput: json['form_input'] != null
+                ? BrowserFormInputConfig.fromJson(
+                    json['form_input'] as Map<String, dynamic>)
+                : null,
+            getPageText: json['get_page_text'] != null
+                ? BrowserGetPageTextConfig.fromJson(
+                    json['get_page_text'] as Map<String, dynamic>)
+                : null,
+            holdKey: json['hold_key'] != null
+                ? BrowserHoldKeyConfig.fromJson(
+                    json['hold_key'] as Map<String, dynamic>)
+                : null,
+            hover: json['hover'] != null
+                ? BrowserHoverConfig.fromJson(
+                    json['hover'] as Map<String, dynamic>)
+                : null,
+            javascriptExec: json['javascript_exec'] != null
+                ? BrowserJavascriptExecConfig.fromJson(
+                    json['javascript_exec'] as Map<String, dynamic>)
+                : null,
+            key: json['key'] != null
+                ? BrowserKeyConfig.fromJson(json['key'] as Map<String, dynamic>)
+                : null,
+            leftClick: json['left_click'] != null
+                ? BrowserLeftClickConfig.fromJson(
+                    json['left_click'] as Map<String, dynamic>)
+                : null,
+            leftClickDrag: json['left_click_drag'] != null
+                ? BrowserLeftClickDragConfig.fromJson(
+                    json['left_click_drag'] as Map<String, dynamic>)
+                : null,
+            leftMouseDown: json['left_mouse_down'] != null
+                ? BrowserLeftMouseDownConfig.fromJson(
+                    json['left_mouse_down'] as Map<String, dynamic>)
+                : null,
+            leftMouseUp: json['left_mouse_up'] != null
+                ? BrowserLeftMouseUpConfig.fromJson(
+                    json['left_mouse_up'] as Map<String, dynamic>)
+                : null,
+            listTabs: json['list_tabs'] != null
+                ? BrowserListTabsConfig.fromJson(
+                    json['list_tabs'] as Map<String, dynamic>)
+                : null,
+            middleClick: json['middle_click'] != null
+                ? BrowserMiddleClickConfig.fromJson(
+                    json['middle_click'] as Map<String, dynamic>)
+                : null,
+            mouseMove: json['mouse_move'] != null
+                ? BrowserMouseMoveConfig.fromJson(
+                    json['mouse_move'] as Map<String, dynamic>)
+                : null,
+            navigate: json['navigate'] != null
+                ? BrowserNavigateConfig.fromJson(
+                    json['navigate'] as Map<String, dynamic>)
+                : null,
+            newTab: json['new_tab'] != null
+                ? BrowserNewTabConfig.fromJson(
+                    json['new_tab'] as Map<String, dynamic>)
+                : null,
+            readConsole: json['read_console'] != null
+                ? BrowserReadConsoleConfig.fromJson(
+                    json['read_console'] as Map<String, dynamic>)
+                : null,
+            readNetwork: json['read_network'] != null
+                ? BrowserReadNetworkConfig.fromJson(
+                    json['read_network'] as Map<String, dynamic>)
+                : null,
+            readPage: json['read_page'] != null
+                ? BrowserReadPageConfig.fromJson(
+                    json['read_page'] as Map<String, dynamic>)
+                : null,
+            rightClick: json['right_click'] != null
+                ? BrowserRightClickConfig.fromJson(
+                    json['right_click'] as Map<String, dynamic>)
+                : null,
+            screenshot: json['screenshot'] != null
+                ? BrowserScreenshotConfig.fromJson(
+                    json['screenshot'] as Map<String, dynamic>)
+                : null,
+            scroll: json['scroll'] != null
+                ? BrowserScrollConfig.fromJson(
+                    json['scroll'] as Map<String, dynamic>)
+                : null,
+            scrollTo: json['scroll_to'] != null
+                ? BrowserScrollToConfig.fromJson(
+                    json['scroll_to'] as Map<String, dynamic>)
+                : null,
+            switchTab: json['switch_tab'] != null
+                ? BrowserSwitchTabConfig.fromJson(
+                    json['switch_tab'] as Map<String, dynamic>)
+                : null,
+            tripleClick: json['triple_click'] != null
+                ? BrowserTripleClickConfig.fromJson(
+                    json['triple_click'] as Map<String, dynamic>)
+                : null,
+            type: json['type'] != null
+                ? BrowserTypeConfig.fromJson(
+                    json['type'] as Map<String, dynamic>)
+                : null,
+            wait: json['wait'] != null
+                ? BrowserWaitConfig.fromJson(
+                    json['wait'] as Map<String, dynamic>)
+                : null,
+            zoom: json['zoom'] != null
+                ? BrowserZoomConfig.fromJson(
+                    json['zoom'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(
-      clear,
-      const {
-        'close_tab',
-        'double_click',
-        'file_upload',
-        'find',
-        'form_input',
-        'get_page_text',
-        'hold_key',
-        'hover',
-        'javascript_exec',
-        'key',
-        'left_click',
-        'left_click_drag',
-        'left_mouse_down',
-        'left_mouse_up',
-        'list_tabs',
-        'middle_click',
-        'mouse_move',
-        'navigate',
-        'new_tab',
-        'read_console',
-        'read_network',
-        'read_page',
-        'right_click',
-        'screenshot',
-        'scroll',
-        'scroll_to',
-        'switch_tab',
-        'triple_click',
-        'type',
-        'wait',
-        'zoom',
-      },
-    ),
-    if (closeTab case final value?) 'close_tab': value.toJson(),
-    if (doubleClick case final value?) 'double_click': value.toJson(),
-    if (fileUpload case final value?) 'file_upload': value.toJson(),
-    if (find case final value?) 'find': value.toJson(),
-    if (formInput case final value?) 'form_input': value.toJson(),
-    if (getPageText case final value?) 'get_page_text': value.toJson(),
-    if (holdKey case final value?) 'hold_key': value.toJson(),
-    if (hover case final value?) 'hover': value.toJson(),
-    if (javascriptExec case final value?) 'javascript_exec': value.toJson(),
-    if (key case final value?) 'key': value.toJson(),
-    if (leftClick case final value?) 'left_click': value.toJson(),
-    if (leftClickDrag case final value?) 'left_click_drag': value.toJson(),
-    if (leftMouseDown case final value?) 'left_mouse_down': value.toJson(),
-    if (leftMouseUp case final value?) 'left_mouse_up': value.toJson(),
-    if (listTabs case final value?) 'list_tabs': value.toJson(),
-    if (middleClick case final value?) 'middle_click': value.toJson(),
-    if (mouseMove case final value?) 'mouse_move': value.toJson(),
-    if (navigate case final value?) 'navigate': value.toJson(),
-    if (newTab case final value?) 'new_tab': value.toJson(),
-    if (readConsole case final value?) 'read_console': value.toJson(),
-    if (readNetwork case final value?) 'read_network': value.toJson(),
-    if (readPage case final value?) 'read_page': value.toJson(),
-    if (rightClick case final value?) 'right_click': value.toJson(),
-    if (screenshot case final value?) 'screenshot': value.toJson(),
-    if (scroll case final value?) 'scroll': value.toJson(),
-    if (scrollTo case final value?) 'scroll_to': value.toJson(),
-    if (switchTab case final value?) 'switch_tab': value.toJson(),
-    if (tripleClick case final value?) 'triple_click': value.toJson(),
-    if (type case final value?) 'type': value.toJson(),
-    if (wait case final value?) 'wait': value.toJson(),
-    if (zoom case final value?) 'zoom': value.toJson(),
-  };
+        ...sdkClearedFields(
+          clear,
+          const {
+            'close_tab',
+            'double_click',
+            'file_upload',
+            'find',
+            'form_input',
+            'get_page_text',
+            'hold_key',
+            'hover',
+            'javascript_exec',
+            'key',
+            'left_click',
+            'left_click_drag',
+            'left_mouse_down',
+            'left_mouse_up',
+            'list_tabs',
+            'middle_click',
+            'mouse_move',
+            'navigate',
+            'new_tab',
+            'read_console',
+            'read_network',
+            'read_page',
+            'right_click',
+            'screenshot',
+            'scroll',
+            'scroll_to',
+            'switch_tab',
+            'triple_click',
+            'type',
+            'wait',
+            'zoom',
+          },
+        ),
+        if (closeTab case final value?) 'close_tab': value.toJson(),
+        if (doubleClick case final value?) 'double_click': value.toJson(),
+        if (fileUpload case final value?) 'file_upload': value.toJson(),
+        if (find case final value?) 'find': value.toJson(),
+        if (formInput case final value?) 'form_input': value.toJson(),
+        if (getPageText case final value?) 'get_page_text': value.toJson(),
+        if (holdKey case final value?) 'hold_key': value.toJson(),
+        if (hover case final value?) 'hover': value.toJson(),
+        if (javascriptExec case final value?) 'javascript_exec': value.toJson(),
+        if (key case final value?) 'key': value.toJson(),
+        if (leftClick case final value?) 'left_click': value.toJson(),
+        if (leftClickDrag case final value?) 'left_click_drag': value.toJson(),
+        if (leftMouseDown case final value?) 'left_mouse_down': value.toJson(),
+        if (leftMouseUp case final value?) 'left_mouse_up': value.toJson(),
+        if (listTabs case final value?) 'list_tabs': value.toJson(),
+        if (middleClick case final value?) 'middle_click': value.toJson(),
+        if (mouseMove case final value?) 'mouse_move': value.toJson(),
+        if (navigate case final value?) 'navigate': value.toJson(),
+        if (newTab case final value?) 'new_tab': value.toJson(),
+        if (readConsole case final value?) 'read_console': value.toJson(),
+        if (readNetwork case final value?) 'read_network': value.toJson(),
+        if (readPage case final value?) 'read_page': value.toJson(),
+        if (rightClick case final value?) 'right_click': value.toJson(),
+        if (screenshot case final value?) 'screenshot': value.toJson(),
+        if (scroll case final value?) 'scroll': value.toJson(),
+        if (scrollTo case final value?) 'scroll_to': value.toJson(),
+        if (switchTab case final value?) 'switch_tab': value.toJson(),
+        if (tripleClick case final value?) 'triple_click': value.toJson(),
+        if (type case final value?) 'type': value.toJson(),
+        if (wait case final value?) 'wait': value.toJson(),
+        if (zoom case final value?) 'zoom': value.toJson(),
+      };
 }

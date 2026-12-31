@@ -8,10 +8,13 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsAgentMessageEvent implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsAgentMessageEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// Array of text blocks comprising the agent response.
   final List<BetaManagedAgentsAgentMessageContentBlock> content;
+
   /// Timestamp when this response was generated.
   final String processedAt;
 
@@ -34,35 +37,53 @@ class BetaManagedAgentsAgentMessageEvent implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? content = sdkOmittedValue,
     Object? processedAt = sdkOmittedValue,
-  }) => BetaManagedAgentsAgentMessageEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsAgentMessageEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    content: identical(
-      content,
-      sdkOmittedValue,
-    ) ? this.content : content as List<BetaManagedAgentsAgentMessageContentBlock>,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String,
-  );
+  }) =>
+      BetaManagedAgentsAgentMessageEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsAgentMessageEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        content: identical(
+          content,
+          sdkOmittedValue,
+        )
+            ? this.content
+            : content as List<BetaManagedAgentsAgentMessageContentBlock>,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String,
+      );
 
-  factory BetaManagedAgentsAgentMessageEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsAgentMessageEvent(
-    type: sdkRequired<BetaManagedAgentsAgentMessageEventType>(
-      json['type'] != null ? BetaManagedAgentsAgentMessageEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    content: sdkRequired<List<BetaManagedAgentsAgentMessageContentBlock>>(
-      (json['content'] as List?)?.map((e) => BetaManagedAgentsAgentMessageContentBlock.fromJson(e)).toList(),
-      'content',
-    ),
-    processedAt: sdkRequired<String>(json['processed_at'] as String?, 'processed_at'),
-  ), json);
+  factory BetaManagedAgentsAgentMessageEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsAgentMessageEvent(
+            type: sdkRequired<BetaManagedAgentsAgentMessageEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsAgentMessageEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            content:
+                sdkRequired<List<BetaManagedAgentsAgentMessageContentBlock>>(
+              (json['content'] as List?)
+                  ?.map((e) =>
+                      BetaManagedAgentsAgentMessageContentBlock.fromJson(e))
+                  .toList(),
+              'content',
+            ),
+            processedAt: sdkRequired<String>(
+                json['processed_at'] as String?, 'processed_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'content': content.map((item) => item.toJson()).toList(),
-    'processed_at': processedAt,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'content': content.map((item) => item.toJson()).toList(),
+        'processed_at': processedAt,
+      };
 }

@@ -7,15 +7,20 @@ part of 'shared_beta.dart';
 sealed class BetaTokenTaskBudgetRemaining extends SdkUnion {
   const BetaTokenTaskBudgetRemaining();
   factory BetaTokenTaskBudgetRemaining.fromJson(Object? json) {
-    if (json is num) { return BetaTokenTaskBudgetRemainingInt(json.toInt()); }
-    throw FormatException("No variant matched for BetaTokenTaskBudgetRemaining");
+    if (json is num) {
+      return BetaTokenTaskBudgetRemainingInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for BetaTokenTaskBudgetRemaining");
   }
 }
 
-final class BetaTokenTaskBudgetRemainingInt extends BetaTokenTaskBudgetRemaining {
+final class BetaTokenTaskBudgetRemainingInt
+    extends BetaTokenTaskBudgetRemaining {
   final int value;
   const BetaTokenTaskBudgetRemainingInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// User-configurable total token budget across contexts.
@@ -23,42 +28,62 @@ class BetaTokenTaskBudget implements SdkJsonModel {
   /// Remaining tokens in the budget. Use this to track usage across contexts when implementing compaction client-side.
   /// Defaults to total if not provided.
   final int? remaining;
+
   /// Total token budget across all contexts in the session.
   final int total;
+
   /// The budget type. Currently only 'tokens' is supported.
   final BetaTokenTaskBudgetType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaTokenTaskBudget({this.remaining, required this.total, required this.type, this.clear = const {}});
+  const BetaTokenTaskBudget(
+      {this.remaining,
+      required this.total,
+      required this.type,
+      this.clear = const {}});
 
-  BetaTokenTaskBudget Function({int? remaining, int total, BetaTokenTaskBudgetType type}) get copyWith => _copyWith;
+  BetaTokenTaskBudget Function(
+      {int? remaining,
+      int total,
+      BetaTokenTaskBudgetType type}) get copyWith => _copyWith;
 
   BetaTokenTaskBudget _copyWith({
     Object? remaining = sdkOmittedValue,
     Object? total = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaTokenTaskBudget(
-    remaining: identical(remaining, sdkOmittedValue) ? this.remaining : remaining as int?,
-    total: identical(total, sdkOmittedValue) ? this.total : total as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaTokenTaskBudgetType,
-    clear: clear,
-  );
+  }) =>
+      BetaTokenTaskBudget(
+        remaining: identical(remaining, sdkOmittedValue)
+            ? this.remaining
+            : remaining as int?,
+        total: identical(total, sdkOmittedValue) ? this.total : total as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaTokenTaskBudgetType,
+        clear: clear,
+      );
 
-  factory BetaTokenTaskBudget.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaTokenTaskBudget(
-    remaining: (json['remaining'] as num?)?.toInt(),
-    total: sdkRequired<int>((json['total'] as num?)?.toInt(), 'total'),
-    type: sdkRequired<BetaTokenTaskBudgetType>(
-      json['type'] != null ? BetaTokenTaskBudgetType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaTokenTaskBudget.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaTokenTaskBudget(
+            remaining: (json['remaining'] as num?)?.toInt(),
+            total: sdkRequired<int>((json['total'] as num?)?.toInt(), 'total'),
+            type: sdkRequired<BetaTokenTaskBudgetType>(
+              json['type'] != null
+                  ? BetaTokenTaskBudgetType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'remaining'}),
-    if (remaining case final value?) 'remaining': value,
-    'total': total,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'remaining'}),
+        if (remaining case final value?) 'remaining': value,
+        'total': total,
+        'type': type.toJson(),
+      };
 }

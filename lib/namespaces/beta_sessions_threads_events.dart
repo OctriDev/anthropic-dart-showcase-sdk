@@ -6,17 +6,17 @@ part of '../anthropic.dart';
 class BetaSessionsThreadsEventsNamespace {
   final ClientConfig _config;
   BetaSessionsThreadsEventsNamespace(ClientConfig config) : _config = config;
+
   /// Lists events for a specific execution thread, ordered by `processed_at`. Use `page` to continue from a previous
   /// response's cursor and `limit` to control the number of events requested per page.
-  Future<BetaManagedAgentsListSessionThreadEvents>
-      list(
-          {required String sessionId,
-          required String threadId,
-          int? limit,
-          String? page,
-          List<String>? anthropicBeta,
-          String? anthropicWorkspaceId,
-          RequestOptions? requestOptions}) async {
+  Future<BetaManagedAgentsListSessionThreadEvents> list(
+      {required String sessionId,
+      required String threadId,
+      int? limit,
+      String? page,
+      List<String>? anthropicBeta,
+      String? anthropicWorkspaceId,
+      RequestOptions? requestOptions}) async {
     return events_methods_import.listBetaSessionsThreadsEvents(
       _config,
       sessionId: sessionId,
@@ -51,5 +51,4 @@ class BetaSessionsThreadsEventsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

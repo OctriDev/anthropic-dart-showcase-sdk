@@ -8,8 +8,10 @@ part of 'shared_response_text.dart';
 class ResponseTextEditorCodeExecutionToolResultBlock implements SdkJsonModel {
   /// Required API value serialized in the `content` wire field.
   final ResponseTextEditorCodeExecutionToolResultBlockContent content;
+
   /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
+
   /// Required `string` value serialized in the `type` wire field.
   final ResponseTextEditorCodeExecutionToolResultBlockType type;
 
@@ -29,32 +31,51 @@ class ResponseTextEditorCodeExecutionToolResultBlock implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? toolUseId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseTextEditorCodeExecutionToolResultBlock(
-    content: identical(
-      content,
-      sdkOmittedValue,
-    ) ? this.content : content as ResponseTextEditorCodeExecutionToolResultBlockContent,
-    toolUseId: identical(toolUseId, sdkOmittedValue) ? this.toolUseId : toolUseId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseTextEditorCodeExecutionToolResultBlockType,
-  );
+  }) =>
+      ResponseTextEditorCodeExecutionToolResultBlock(
+        content: identical(
+          content,
+          sdkOmittedValue,
+        )
+            ? this.content
+            : content as ResponseTextEditorCodeExecutionToolResultBlockContent,
+        toolUseId: identical(toolUseId, sdkOmittedValue)
+            ? this.toolUseId
+            : toolUseId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseTextEditorCodeExecutionToolResultBlockType,
+      );
 
-  factory ResponseTextEditorCodeExecutionToolResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseTextEditorCodeExecutionToolResultBlock(
-    content: sdkRequired<ResponseTextEditorCodeExecutionToolResultBlockContent>(
-      json['content'] != null ? ResponseTextEditorCodeExecutionToolResultBlockContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    toolUseId: sdkRequired<String>(json['tool_use_id'] as String?, 'tool_use_id'),
-    type: sdkRequired<ResponseTextEditorCodeExecutionToolResultBlockType>(
-      json['type'] != null ? ResponseTextEditorCodeExecutionToolResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseTextEditorCodeExecutionToolResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseTextEditorCodeExecutionToolResultBlock(
+            content: sdkRequired<
+                ResponseTextEditorCodeExecutionToolResultBlockContent>(
+              json['content'] != null
+                  ? ResponseTextEditorCodeExecutionToolResultBlockContent
+                      .fromJson(json['content'])
+                  : null,
+              'content',
+            ),
+            toolUseId: sdkRequired<String>(
+                json['tool_use_id'] as String?, 'tool_use_id'),
+            type:
+                sdkRequired<ResponseTextEditorCodeExecutionToolResultBlockType>(
+              json['type'] != null
+                  ? ResponseTextEditorCodeExecutionToolResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content.toJson(),
-    'tool_use_id': toolUseId,
-    'type': type.toJson(),
-  };
+        'content': content.toJson(),
+        'tool_use_id': toolUseId,
+        'type': type.toJson(),
+      };
 }

@@ -7,27 +7,36 @@ part of 'shared_beta_browser.dart';
 sealed class BetaBrowserStateChangeDownloadFailedError extends SdkUnion {
   const BetaBrowserStateChangeDownloadFailedError();
   factory BetaBrowserStateChangeDownloadFailedError.fromJson(Object? json) {
-    if (json is String) { return BetaBrowserStateChangeDownloadFailedErrorString(json); }
-    throw FormatException("No variant matched for BetaBrowserStateChangeDownloadFailedError");
+    if (json is String) {
+      return BetaBrowserStateChangeDownloadFailedErrorString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaBrowserStateChangeDownloadFailedError");
   }
 }
 
-final class BetaBrowserStateChangeDownloadFailedErrorString extends BetaBrowserStateChangeDownloadFailedError {
+final class BetaBrowserStateChangeDownloadFailedErrorString
+    extends BetaBrowserStateChangeDownloadFailedError {
   final String value;
   const BetaBrowserStateChangeDownloadFailedErrorString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// A file download that failed — or was cancelled — during this call.
 class BetaBrowserStateChangeDownloadFailed implements SdkJsonModel {
   /// The caller-assigned identifier for this download, stable across the state changes reporting it.
   final String downloadId;
+
   /// The failure or cancellation detail, when known.
   final String? error;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaBrowserStateChangeDownloadFailedType type;
+
   /// The final post-redirect URL the download was served from.
   final String url;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -51,31 +60,44 @@ class BetaBrowserStateChangeDownloadFailed implements SdkJsonModel {
     Object? error = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => BetaBrowserStateChangeDownloadFailed(
-    downloadId: identical(downloadId, sdkOmittedValue) ? this.downloadId : downloadId as String,
-    error: identical(error, sdkOmittedValue) ? this.error : error as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaBrowserStateChangeDownloadFailedType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    clear: clear,
-  );
+  }) =>
+      BetaBrowserStateChangeDownloadFailed(
+        downloadId: identical(downloadId, sdkOmittedValue)
+            ? this.downloadId
+            : downloadId as String,
+        error:
+            identical(error, sdkOmittedValue) ? this.error : error as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaBrowserStateChangeDownloadFailedType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        clear: clear,
+      );
 
-  factory BetaBrowserStateChangeDownloadFailed.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaBrowserStateChangeDownloadFailed(
-    downloadId: sdkRequired<String>(json['download_id'] as String?, 'download_id'),
-    error: json['error'] as String?,
-    type: sdkRequired<BetaBrowserStateChangeDownloadFailedType>(
-      json['type'] != null ? BetaBrowserStateChangeDownloadFailedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory BetaBrowserStateChangeDownloadFailed.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaBrowserStateChangeDownloadFailed(
+            downloadId: sdkRequired<String>(
+                json['download_id'] as String?, 'download_id'),
+            error: json['error'] as String?,
+            type: sdkRequired<BetaBrowserStateChangeDownloadFailedType>(
+              json['type'] != null
+                  ? BetaBrowserStateChangeDownloadFailedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'error'}),
-    'download_id': downloadId,
-    if (error case final value?) 'error': value,
-    'type': type.toJson(),
-    'url': url,
-  };
+        ...sdkClearedFields(clear, const {'error'}),
+        'download_id': downloadId,
+        if (error case final value?) 'error': value,
+        'type': type.toJson(),
+        'url': url,
+      };
 }

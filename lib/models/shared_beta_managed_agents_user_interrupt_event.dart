@@ -8,10 +8,13 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsUserInterruptEvent implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsUserInterruptEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// Timestamp when the interrupt was processed.
   final String? processedAt;
+
   /// If absent, interrupts every non-archived thread in a multiagent session (or the primary alone in a single-agent
   /// session). If present, interrupts only the named thread.
   final String? sessionThreadId;
@@ -35,29 +38,42 @@ class BetaManagedAgentsUserInterruptEvent implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? processedAt = sdkOmittedValue,
     Object? sessionThreadId = sdkOmittedValue,
-  }) => BetaManagedAgentsUserInterruptEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsUserInterruptEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String?,
-    sessionThreadId: identical(sessionThreadId, sdkOmittedValue) ? this.sessionThreadId : sessionThreadId as String?,
-  );
+  }) =>
+      BetaManagedAgentsUserInterruptEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsUserInterruptEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String?,
+        sessionThreadId: identical(sessionThreadId, sdkOmittedValue)
+            ? this.sessionThreadId
+            : sessionThreadId as String?,
+      );
 
-  factory BetaManagedAgentsUserInterruptEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsUserInterruptEvent(
-    type: sdkRequired<BetaManagedAgentsUserInterruptEventType>(
-      json['type'] != null ? BetaManagedAgentsUserInterruptEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    processedAt: json['processed_at'] as String?,
-    sessionThreadId: json['session_thread_id'] as String?,
-  ), json);
+  factory BetaManagedAgentsUserInterruptEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsUserInterruptEvent(
+            type: sdkRequired<BetaManagedAgentsUserInterruptEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsUserInterruptEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            processedAt: json['processed_at'] as String?,
+            sessionThreadId: json['session_thread_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    if (processedAt case final value?) 'processed_at': value,
-    if (sessionThreadId case final value?) 'session_thread_id': value,
-  };
+        'type': type.toJson(),
+        'id': id,
+        if (processedAt case final value?) 'processed_at': value,
+        if (sessionThreadId case final value?) 'session_thread_id': value,
+      };
 }

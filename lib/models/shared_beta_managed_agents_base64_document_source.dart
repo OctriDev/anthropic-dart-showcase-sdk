@@ -8,12 +8,15 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsBase64DocumentSource implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsBase64DocumentSourceType type;
+
   /// MIME type of the document (e.g., "application/pdf").
   final String mediaType;
+
   /// Base64-encoded document data.
   final String data;
 
-  const BetaManagedAgentsBase64DocumentSource({required this.type, required this.mediaType, required this.data});
+  const BetaManagedAgentsBase64DocumentSource(
+      {required this.type, required this.mediaType, required this.data});
 
   BetaManagedAgentsBase64DocumentSource Function({
     BetaManagedAgentsBase64DocumentSourceType type,
@@ -25,26 +28,38 @@ class BetaManagedAgentsBase64DocumentSource implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? mediaType = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => BetaManagedAgentsBase64DocumentSource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsBase64DocumentSourceType,
-    mediaType: identical(mediaType, sdkOmittedValue) ? this.mediaType : mediaType as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as String,
-  );
+  }) =>
+      BetaManagedAgentsBase64DocumentSource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsBase64DocumentSourceType,
+        mediaType: identical(mediaType, sdkOmittedValue)
+            ? this.mediaType
+            : mediaType as String,
+        data: identical(data, sdkOmittedValue) ? this.data : data as String,
+      );
 
-  factory BetaManagedAgentsBase64DocumentSource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsBase64DocumentSource(
-    type: sdkRequired<BetaManagedAgentsBase64DocumentSourceType>(
-      json['type'] != null ? BetaManagedAgentsBase64DocumentSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    mediaType: sdkRequired<String>(json['media_type'] as String?, 'media_type'),
-    data: sdkRequired<String>(json['data'] as String?, 'data'),
-  ), json);
+  factory BetaManagedAgentsBase64DocumentSource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsBase64DocumentSource(
+            type: sdkRequired<BetaManagedAgentsBase64DocumentSourceType>(
+              json['type'] != null
+                  ? BetaManagedAgentsBase64DocumentSourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            mediaType: sdkRequired<String>(
+                json['media_type'] as String?, 'media_type'),
+            data: sdkRequired<String>(json['data'] as String?, 'data'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'media_type': mediaType,
-    'data': data,
-  };
+        'type': type.toJson(),
+        'media_type': mediaType,
+        'data': data,
+      };
 }

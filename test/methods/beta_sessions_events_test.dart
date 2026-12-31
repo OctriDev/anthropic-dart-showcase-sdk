@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_sessions_events.dart' as beta_sessions_events_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_sessions_events.dart'
+    as beta_sessions_events_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,28 +13,32 @@ void main() {
   groupMethodTests('beta_sessions_events', (config) {
     test('createBetaSessionsEvents', () async {
       final example = MethodExample('createBetaSessionsEvents');
-      final actual = await beta_sessions_events_methods.createBetaSessionsEvents(
+      final actual =
+          await beta_sessions_events_methods.createBetaSessionsEvents(
         config,
         sessionId: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
-        events: (example.argument('events') as List).map(
-          (element) => BetaManagedAgentsEventParams.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        events: (example.argument('events') as List)
+            .map((element) => BetaManagedAgentsEventParams.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         anthropicBeta: ['anthropic-beta'],
         anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
       );
       example.expectAnswer(actual);
     });
 
-    test('createBetaSessionsEvents answers 400 with its declared error body', () async {
+    test('createBetaSessionsEvents answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createBetaSessionsEvents', '400');
       await example.expectError(
         400,
         () => beta_sessions_events_methods.createBetaSessionsEvents(
           config,
           sessionId: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
-          events: (example.argument('events') as List).map(
-            (element) => BetaManagedAgentsEventParams.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          events: (example.argument('events') as List)
+              .map((element) => BetaManagedAgentsEventParams.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           anthropicBeta: ['anthropic-beta'],
           anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
         ),
@@ -58,7 +64,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaSessionsEvents answers 400 with its declared error body', () async {
+    test('listBetaSessionsEvents answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listBetaSessionsEvents', '400');
       await example.expectError(
         400,
@@ -81,24 +88,30 @@ void main() {
 
     test('streamBetaSessionsEvents', () async {
       final example = MethodExample('streamBetaSessionsEvents');
-      final actual = await beta_sessions_events_methods.streamBetaSessionsEvents(
+      final actual =
+          await beta_sessions_events_methods.streamBetaSessionsEvents(
         config,
         sessionId: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
-        eventDeltas: [BetaManagedAgentsEventDeltaType.fromJson('agent.message')],
+        eventDeltas: [
+          BetaManagedAgentsEventDeltaType.fromJson('agent.message')
+        ],
         anthropicBeta: ['anthropic-beta'],
         anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
       );
       example.expectAnswer(actual);
     });
 
-    test('streamBetaSessionsEvents answers 400 with its declared error body', () async {
+    test('streamBetaSessionsEvents answers 400 with its declared error body',
+        () async {
       final example = MethodExample('streamBetaSessionsEvents', '400');
       await example.expectError(
         400,
         () => beta_sessions_events_methods.streamBetaSessionsEvents(
           config,
           sessionId: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
-          eventDeltas: [BetaManagedAgentsEventDeltaType.fromJson('agent.message')],
+          eventDeltas: [
+            BetaManagedAgentsEventDeltaType.fromJson('agent.message')
+          ],
           anthropicBeta: ['anthropic-beta'],
           anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
         ),

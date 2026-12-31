@@ -11,12 +11,14 @@ part of 'memories.dart';
 class BetaManagedAgentsContentSha256Precondition implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsContentSha256PreconditionType type;
+
   /// Expected `content_sha256` of the stored memory (64 lowercase hexadecimal characters). Typically the
   /// `content_sha256` returned by a prior read or list call. Because the server applies no content normalization,
   /// clients can also compute this locally as the SHA-256 of the UTF-8 content bytes.
   final String? contentSha256;
 
-  const BetaManagedAgentsContentSha256Precondition({required this.type, this.contentSha256});
+  const BetaManagedAgentsContentSha256Precondition(
+      {required this.type, this.contentSha256});
 
   BetaManagedAgentsContentSha256Precondition Function({
     BetaManagedAgentsContentSha256PreconditionType type,
@@ -26,25 +28,36 @@ class BetaManagedAgentsContentSha256Precondition implements SdkJsonModel {
   BetaManagedAgentsContentSha256Precondition _copyWith({
     Object? type = sdkOmittedValue,
     Object? contentSha256 = sdkOmittedValue,
-  }) => BetaManagedAgentsContentSha256Precondition(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsContentSha256PreconditionType,
-    contentSha256: identical(contentSha256, sdkOmittedValue) ? this.contentSha256 : contentSha256 as String?,
-  );
+  }) =>
+      BetaManagedAgentsContentSha256Precondition(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsContentSha256PreconditionType,
+        contentSha256: identical(contentSha256, sdkOmittedValue)
+            ? this.contentSha256
+            : contentSha256 as String?,
+      );
 
-  factory BetaManagedAgentsContentSha256Precondition.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsContentSha256Precondition(
-    type: sdkRequired<BetaManagedAgentsContentSha256PreconditionType>(
-      json['type'] != null ? BetaManagedAgentsContentSha256PreconditionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    contentSha256: json['content_sha256'] as String?,
-  ), json);
+  factory BetaManagedAgentsContentSha256Precondition.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsContentSha256Precondition(
+            type: sdkRequired<BetaManagedAgentsContentSha256PreconditionType>(
+              json['type'] != null
+                  ? BetaManagedAgentsContentSha256PreconditionType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            contentSha256: json['content_sha256'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (contentSha256 case final value?) 'content_sha256': value,
-  };
+        'type': type.toJson(),
+        if (contentSha256 case final value?) 'content_sha256': value,
+      };
 }
 
 /// Tombstone returned by Delete a memory. Deleting a memory does not erase its version history: its versions remain
@@ -53,6 +66,7 @@ class BetaManagedAgentsContentSha256Precondition implements SdkJsonModel {
 class BetaManagedAgentsDeletedMemory implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsDeletedMemoryType type;
+
   /// ID of the deleted memory (a `mem_...` value).
   final String id;
 
@@ -66,25 +80,33 @@ class BetaManagedAgentsDeletedMemory implements SdkJsonModel {
   BetaManagedAgentsDeletedMemory _copyWith({
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => BetaManagedAgentsDeletedMemory(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsDeletedMemoryType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  }) =>
+      BetaManagedAgentsDeletedMemory(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsDeletedMemoryType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
   factory BetaManagedAgentsDeletedMemory.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsDeletedMemory(
-    type: sdkRequired<BetaManagedAgentsDeletedMemoryType>(
-      json['type'] != null ? BetaManagedAgentsDeletedMemoryType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsDeletedMemory(
+            type: sdkRequired<BetaManagedAgentsDeletedMemoryType>(
+              json['type'] != null
+                  ? BetaManagedAgentsDeletedMemoryType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-  };
+        'type': type.toJson(),
+        'id': id,
+      };
 }
 
 sealed class BetaManagedAgentsPrecondition extends SdkUnion {
@@ -92,42 +114,55 @@ sealed class BetaManagedAgentsPrecondition extends SdkUnion {
   factory BetaManagedAgentsPrecondition.fromJson(Object? json) {
     try {
       return BetaManagedAgentsPreconditionContentSha256(
-        BetaManagedAgentsContentSha256Precondition.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsContentSha256Precondition.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"content_sha256"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"content_sha256"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsPrecondition(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsPrecondition");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsPrecondition");
   }
 }
 
-final class BetaManagedAgentsPreconditionContentSha256 extends BetaManagedAgentsPrecondition {
+final class BetaManagedAgentsPreconditionContentSha256
+    extends BetaManagedAgentsPrecondition {
   final BetaManagedAgentsContentSha256Precondition value;
   const BetaManagedAgentsPreconditionContentSha256(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsPrecondition] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsPrecondition extends BetaManagedAgentsPrecondition {
+final class UnknownBetaManagedAgentsPrecondition
+    extends BetaManagedAgentsPrecondition {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsPrecondition(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 sealed class BetaManagedAgentsUpdateMemoryParamsPath extends SdkUnion {
   const BetaManagedAgentsUpdateMemoryParamsPath();
   factory BetaManagedAgentsUpdateMemoryParamsPath.fromJson(Object? json) {
-    if (json is String) { return BetaManagedAgentsUpdateMemoryParamsPathString(json); }
-    throw FormatException("No variant matched for BetaManagedAgentsUpdateMemoryParamsPath");
+    if (json is String) {
+      return BetaManagedAgentsUpdateMemoryParamsPathString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsUpdateMemoryParamsPath");
   }
 }
 
-final class BetaManagedAgentsUpdateMemoryParamsPathString extends BetaManagedAgentsUpdateMemoryParamsPath {
+final class BetaManagedAgentsUpdateMemoryParamsPathString
+    extends BetaManagedAgentsUpdateMemoryParamsPath {
   final String value;
   const BetaManagedAgentsUpdateMemoryParamsPathString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Request parameters for Update a memory. At least one of `content` or `path` must be provided. Renaming onto a path
@@ -138,19 +173,23 @@ class BetaManagedAgentsUpdateMemoryParams implements SdkJsonModel {
   /// New UTF-8 text content for the memory. Maximum 100 kB (102,400 bytes). Omit to leave the content unchanged (e.g.,
   /// for a rename-only update).
   final String? content;
+
   /// New path for the memory (a rename). Must start with `/`, contain at least one non-empty segment, and be at most
   /// 1,024 bytes. Must not contain empty segments, `.` or `..` segments, control or format characters, or the Unicode
   /// line and paragraph separators (U+2028, U+2029), and must be NFC-normalized. Paths are case-sensitive. The memory's
   /// `id` is preserved across renames. Omit to leave the path unchanged.
   final String? path;
+
   /// Optional optimistic-concurrency precondition. When supplied, the update applies only if the memory's current state
   /// matches; on mismatch the request returns `memory_precondition_failed_error` (HTTP 409). When omitted, the update
   /// is unconditional.
   final BetaManagedAgentsPrecondition? precondition;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaManagedAgentsUpdateMemoryParams({this.content, this.path, this.precondition, this.clear = const {}});
+  const BetaManagedAgentsUpdateMemoryParams(
+      {this.content, this.path, this.precondition, this.clear = const {}});
 
   BetaManagedAgentsUpdateMemoryParams Function({
     String? content,
@@ -162,28 +201,38 @@ class BetaManagedAgentsUpdateMemoryParams implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? path = sdkOmittedValue,
     Object? precondition = sdkOmittedValue,
-  }) => BetaManagedAgentsUpdateMemoryParams(
-    content: identical(content, sdkOmittedValue) ? this.content : content as String?,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String?,
-    precondition: identical(
-      precondition,
-      sdkOmittedValue,
-    ) ? this.precondition : precondition as BetaManagedAgentsPrecondition?,
-    clear: clear,
-  );
+  }) =>
+      BetaManagedAgentsUpdateMemoryParams(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String?,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String?,
+        precondition: identical(
+          precondition,
+          sdkOmittedValue,
+        )
+            ? this.precondition
+            : precondition as BetaManagedAgentsPrecondition?,
+        clear: clear,
+      );
 
-  factory BetaManagedAgentsUpdateMemoryParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsUpdateMemoryParams(
-    content: json['content'] as String?,
-    path: json['path'] as String?,
-    precondition: json['precondition'] != null ? BetaManagedAgentsPrecondition.fromJson(json['precondition']) : null,
-  ), json);
+  factory BetaManagedAgentsUpdateMemoryParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsUpdateMemoryParams(
+            content: json['content'] as String?,
+            path: json['path'] as String?,
+            precondition: json['precondition'] != null
+                ? BetaManagedAgentsPrecondition.fromJson(json['precondition'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'content', 'path'}),
-    if (content case final value?) 'content': value,
-    if (path case final value?) 'path': value,
-    if (precondition case final value?) 'precondition': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'content', 'path'}),
+        if (content case final value?) 'content': value,
+        if (path case final value?) 'path': value,
+        if (precondition case final value?) 'precondition': value.toJson(),
+      };
 }

@@ -8,14 +8,21 @@ part of 'shared_response_document.dart';
 class ResponseDocumentBlock implements SdkJsonModel {
   /// Citation configuration for the document
   final ResponseCitationsConfig? citations;
+
   /// Required API value serialized in the `source` wire field.
   final ResponseDocumentBlockSource source;
+
   /// The title of the document
   final String? title;
+
   /// Required `string` value serialized in the `type` wire field.
   final ResponseDocumentBlockType type;
 
-  const ResponseDocumentBlock({required this.citations, required this.source, required this.title, required this.type});
+  const ResponseDocumentBlock(
+      {required this.citations,
+      required this.source,
+      required this.title,
+      required this.type});
 
   ResponseDocumentBlock Function({
     ResponseCitationsConfig? citations,
@@ -29,35 +36,51 @@ class ResponseDocumentBlock implements SdkJsonModel {
     Object? source = sdkOmittedValue,
     Object? title = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseDocumentBlock(
-    citations: identical(citations, sdkOmittedValue) ? this.citations : citations as ResponseCitationsConfig?,
-    source: identical(source, sdkOmittedValue) ? this.source : source as ResponseDocumentBlockSource,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseDocumentBlockType,
-  );
+  }) =>
+      ResponseDocumentBlock(
+        citations: identical(citations, sdkOmittedValue)
+            ? this.citations
+            : citations as ResponseCitationsConfig?,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as ResponseDocumentBlockSource,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseDocumentBlockType,
+      );
 
-  factory ResponseDocumentBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseDocumentBlock(
-    citations: json['citations'] != null ? ResponseCitationsConfig.fromJson(
-      json['citations'] as Map<String, dynamic>
-    ) : null,
-    source: sdkRequired<ResponseDocumentBlockSource>(
-      json['source'] != null ? ResponseDocumentBlockSource.fromJson(json['source']) : null,
-      'source',
-    ),
-    title: json['title'] as String?,
-    type: sdkRequired<ResponseDocumentBlockType>(
-      json['type'] != null ? ResponseDocumentBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseDocumentBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseDocumentBlock(
+            citations: json['citations'] != null
+                ? ResponseCitationsConfig.fromJson(
+                    json['citations'] as Map<String, dynamic>)
+                : null,
+            source: sdkRequired<ResponseDocumentBlockSource>(
+              json['source'] != null
+                  ? ResponseDocumentBlockSource.fromJson(json['source'])
+                  : null,
+              'source',
+            ),
+            title: json['title'] as String?,
+            type: sdkRequired<ResponseDocumentBlockType>(
+              json['type'] != null
+                  ? ResponseDocumentBlockType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'citations': citations?.toJson(),
-    'source': source.toJson(),
-    'title': title,
-    'type': type.toJson(),
-  };
+        'citations': citations?.toJson(),
+        'source': source.toJson(),
+        'title': title,
+        'type': type.toJson(),
+      };
 }
 
 sealed class ResponseDocumentBlockSource extends SdkUnion {
@@ -66,42 +89,57 @@ sealed class ResponseDocumentBlockSource extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = Base64PDFSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponseDocumentBlockSourceBase64PDF(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponseDocumentBlockSourceBase64PDF(value);
+        }
       } catch (_) {}
       try {
         final value = PlainTextSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponseDocumentBlockSourcePlainText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponseDocumentBlockSourcePlainText(value);
+        }
       } catch (_) {}
     }
     try {
-      return ResponseDocumentBlockSourceBase64PDF(Base64PDFSource.fromJson(json as Map<String, dynamic>));
+      return ResponseDocumentBlockSourceBase64PDF(
+          Base64PDFSource.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ResponseDocumentBlockSourcePlainText(PlainTextSource.fromJson(json as Map<String, dynamic>));
+      return ResponseDocumentBlockSourcePlainText(
+          PlainTextSource.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"base64", "text"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"base64", "text"}.contains(json["type"])) {
       return UnknownResponseDocumentBlockSource(json);
     }
     throw FormatException("No variant matched for ResponseDocumentBlockSource");
   }
 }
 
-final class ResponseDocumentBlockSourceBase64PDF extends ResponseDocumentBlockSource {
+final class ResponseDocumentBlockSourceBase64PDF
+    extends ResponseDocumentBlockSource {
   final Base64PDFSource value;
   const ResponseDocumentBlockSourceBase64PDF(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseDocumentBlockSourcePlainText extends ResponseDocumentBlockSource {
+final class ResponseDocumentBlockSourcePlainText
+    extends ResponseDocumentBlockSource {
   final PlainTextSource value;
   const ResponseDocumentBlockSourcePlainText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ResponseDocumentBlockSource] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownResponseDocumentBlockSource extends ResponseDocumentBlockSource {
+final class UnknownResponseDocumentBlockSource
+    extends ResponseDocumentBlockSource {
   final Map<String, dynamic> raw;
   const UnknownResponseDocumentBlockSource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

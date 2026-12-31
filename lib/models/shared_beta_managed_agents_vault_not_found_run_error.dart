@@ -8,10 +8,12 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsVaultNotFoundRunError implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsVaultNotFoundRunErrorType type;
+
   /// Human-readable error description.
   final String message;
 
-  const BetaManagedAgentsVaultNotFoundRunError({required this.type, required this.message});
+  const BetaManagedAgentsVaultNotFoundRunError(
+      {required this.type, required this.message});
 
   BetaManagedAgentsVaultNotFoundRunError Function({
     BetaManagedAgentsVaultNotFoundRunErrorType type,
@@ -21,23 +23,34 @@ class BetaManagedAgentsVaultNotFoundRunError implements SdkJsonModel {
   BetaManagedAgentsVaultNotFoundRunError _copyWith({
     Object? type = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => BetaManagedAgentsVaultNotFoundRunError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsVaultNotFoundRunErrorType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  }) =>
+      BetaManagedAgentsVaultNotFoundRunError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsVaultNotFoundRunErrorType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory BetaManagedAgentsVaultNotFoundRunError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsVaultNotFoundRunError(
-    type: sdkRequired<BetaManagedAgentsVaultNotFoundRunErrorType>(
-      json['type'] != null ? BetaManagedAgentsVaultNotFoundRunErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory BetaManagedAgentsVaultNotFoundRunError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsVaultNotFoundRunError(
+            type: sdkRequired<BetaManagedAgentsVaultNotFoundRunErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsVaultNotFoundRunErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'message': message,
-  };
+        'type': type.toJson(),
+        'message': message,
+      };
 }

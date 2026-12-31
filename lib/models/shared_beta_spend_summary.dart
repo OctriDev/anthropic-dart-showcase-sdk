@@ -10,22 +10,29 @@ class BetaSpendSummary implements SdkJsonModel {
   /// null when the underlying account is unavailable or has been deleted;
   /// `deleted` is true only for deleted accounts.
   final BetaUserActorSchema actor;
+
   /// Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD).
   /// `null` means no limit applies for this row's `period` — each period resolves independently, so another period may
   /// still cap this member.
   final String? amount;
+
   /// ISO 4217 code of the organization's billing currency; the unit for `amount` and `period_to_date_spend`.
   final String currency;
+
   /// Period this row's effective limit and spend are reported for.
   final BetaSpendSummaryPeriod period;
+
   /// The member's spend so far in the current period, as a non-negative decimal string in the minor unit of `currency`
   /// (cents for USD). May carry fractional minor units up to three decimal places (e.g. `"12050.5"`) — metered usage is
   /// not rounded to whole cents. Reads as `"0"` when the spend reading is temporarily unavailable.
   final String periodToDateSpend;
+
   /// Scope selecting a single member of the organization.
   final BetaUserScope scope;
+
   /// Required API value serialized in the `source` wire field.
   final BetaSpendSummarySource source;
+
   /// Required `string` value serialized in the `spend_limit_id` wire field.
   final String spendLimitId;
 
@@ -60,52 +67,86 @@ class BetaSpendSummary implements SdkJsonModel {
     Object? scope = sdkOmittedValue,
     Object? source = sdkOmittedValue,
     Object? spendLimitId = sdkOmittedValue,
-  }) => BetaSpendSummary(
-    actor: identical(actor, sdkOmittedValue) ? this.actor : actor as BetaUserActorSchema,
-    amount: identical(amount, sdkOmittedValue) ? this.amount : amount as String?,
-    currency: identical(currency, sdkOmittedValue) ? this.currency : currency as String,
-    period: identical(period, sdkOmittedValue) ? this.period : period as BetaSpendSummaryPeriod,
-    periodToDateSpend: identical(
-      periodToDateSpend,
-      sdkOmittedValue,
-    ) ? this.periodToDateSpend : periodToDateSpend as String,
-    scope: identical(scope, sdkOmittedValue) ? this.scope : scope as BetaUserScope,
-    source: identical(source, sdkOmittedValue) ? this.source : source as BetaSpendSummarySource,
-    spendLimitId: identical(spendLimitId, sdkOmittedValue) ? this.spendLimitId : spendLimitId as String,
-  );
+  }) =>
+      BetaSpendSummary(
+        actor: identical(actor, sdkOmittedValue)
+            ? this.actor
+            : actor as BetaUserActorSchema,
+        amount: identical(amount, sdkOmittedValue)
+            ? this.amount
+            : amount as String?,
+        currency: identical(currency, sdkOmittedValue)
+            ? this.currency
+            : currency as String,
+        period: identical(period, sdkOmittedValue)
+            ? this.period
+            : period as BetaSpendSummaryPeriod,
+        periodToDateSpend: identical(
+          periodToDateSpend,
+          sdkOmittedValue,
+        )
+            ? this.periodToDateSpend
+            : periodToDateSpend as String,
+        scope: identical(scope, sdkOmittedValue)
+            ? this.scope
+            : scope as BetaUserScope,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as BetaSpendSummarySource,
+        spendLimitId: identical(spendLimitId, sdkOmittedValue)
+            ? this.spendLimitId
+            : spendLimitId as String,
+      );
 
-  factory BetaSpendSummary.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaSpendSummary(
-    actor: sdkRequired<BetaUserActorSchema>(
-      json['actor'] != null ? BetaUserActorSchema.fromJson(json['actor'] as Map<String, dynamic>) : null,
-      'actor',
-    ),
-    amount: json['amount'] as String?,
-    currency: sdkRequired<String>(json['currency'] as String?, 'currency'),
-    period: sdkRequired<BetaSpendSummaryPeriod>(
-      json['period'] != null ? BetaSpendSummaryPeriod.fromJson(json['period'] as String) : null,
-      'period',
-    ),
-    periodToDateSpend: sdkRequired<String>(json['period_to_date_spend'] as String?, 'period_to_date_spend'),
-    scope: sdkRequired<BetaUserScope>(
-      json['scope'] != null ? BetaUserScope.fromJson(json['scope'] as Map<String, dynamic>) : null,
-      'scope',
-    ),
-    source: sdkRequired<BetaSpendSummarySource>(
-      json['source'] != null ? BetaSpendSummarySource.fromJson(json['source']) : null,
-      'source',
-    ),
-    spendLimitId: sdkRequired<String>(json['spend_limit_id'] as String?, 'spend_limit_id'),
-  ), json);
+  factory BetaSpendSummary.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaSpendSummary(
+            actor: sdkRequired<BetaUserActorSchema>(
+              json['actor'] != null
+                  ? BetaUserActorSchema.fromJson(
+                      json['actor'] as Map<String, dynamic>)
+                  : null,
+              'actor',
+            ),
+            amount: json['amount'] as String?,
+            currency:
+                sdkRequired<String>(json['currency'] as String?, 'currency'),
+            period: sdkRequired<BetaSpendSummaryPeriod>(
+              json['period'] != null
+                  ? BetaSpendSummaryPeriod.fromJson(json['period'] as String)
+                  : null,
+              'period',
+            ),
+            periodToDateSpend: sdkRequired<String>(
+                json['period_to_date_spend'] as String?,
+                'period_to_date_spend'),
+            scope: sdkRequired<BetaUserScope>(
+              json['scope'] != null
+                  ? BetaUserScope.fromJson(
+                      json['scope'] as Map<String, dynamic>)
+                  : null,
+              'scope',
+            ),
+            source: sdkRequired<BetaSpendSummarySource>(
+              json['source'] != null
+                  ? BetaSpendSummarySource.fromJson(json['source'])
+                  : null,
+              'source',
+            ),
+            spendLimitId: sdkRequired<String>(
+                json['spend_limit_id'] as String?, 'spend_limit_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'actor': actor.toJson(),
-    'amount': amount,
-    'currency': currency,
-    'period': period.toJson(),
-    'period_to_date_spend': periodToDateSpend,
-    'scope': scope.toJson(),
-    'source': source.toJson(),
-    'spend_limit_id': spendLimitId,
-  };
+        'actor': actor.toJson(),
+        'amount': amount,
+        'currency': currency,
+        'period': period.toJson(),
+        'period_to_date_spend': periodToDateSpend,
+        'scope': scope.toJson(),
+        'source': source.toJson(),
+        'spend_limit_id': spendLimitId,
+      };
 }

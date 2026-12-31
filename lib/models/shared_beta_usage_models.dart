@@ -7,35 +7,48 @@ part of 'shared_beta_usage.dart';
 sealed class BetaUsageCacheCreationInputTokens extends SdkUnion {
   const BetaUsageCacheCreationInputTokens();
   factory BetaUsageCacheCreationInputTokens.fromJson(Object? json) {
-    if (json is num) { return BetaUsageCacheCreationInputTokensInt(json.toInt()); }
-    throw FormatException("No variant matched for BetaUsageCacheCreationInputTokens");
+    if (json is num) {
+      return BetaUsageCacheCreationInputTokensInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for BetaUsageCacheCreationInputTokens");
   }
 }
 
-final class BetaUsageCacheCreationInputTokensInt extends BetaUsageCacheCreationInputTokens {
+final class BetaUsageCacheCreationInputTokensInt
+    extends BetaUsageCacheCreationInputTokens {
   final int value;
   const BetaUsageCacheCreationInputTokensInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaUsageCacheReadInputTokens extends SdkUnion {
   const BetaUsageCacheReadInputTokens();
   factory BetaUsageCacheReadInputTokens.fromJson(Object? json) {
-    if (json is num) { return BetaUsageCacheReadInputTokensInt(json.toInt()); }
-    throw FormatException("No variant matched for BetaUsageCacheReadInputTokens");
+    if (json is num) {
+      return BetaUsageCacheReadInputTokensInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for BetaUsageCacheReadInputTokens");
   }
 }
 
-final class BetaUsageCacheReadInputTokensInt extends BetaUsageCacheReadInputTokens {
+final class BetaUsageCacheReadInputTokensInt
+    extends BetaUsageCacheReadInputTokens {
   final int value;
   const BetaUsageCacheReadInputTokensInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaUsageServiceTier extends SdkUnion {
   const BetaUsageServiceTier();
   factory BetaUsageServiceTier.fromJson(Object? json) {
-    try { return BetaUsageServiceTierPresetModel(BetaUsageServiceTierPreset.fromJson(json as String)); } catch (_) {}
+    try {
+      return BetaUsageServiceTierPresetModel(
+          BetaUsageServiceTierPreset.fromJson(json as String));
+    } catch (_) {}
     throw FormatException("No variant matched for BetaUsageServiceTier");
   }
 }
@@ -43,26 +56,33 @@ sealed class BetaUsageServiceTier extends SdkUnion {
 final class BetaUsageServiceTierPresetModel extends BetaUsageServiceTier {
   final BetaUsageServiceTierPreset value;
   const BetaUsageServiceTierPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// Typed representation of the `BetaUsage` API schema.
 class BetaUsage implements SdkJsonModel {
   /// Breakdown of cached tokens by TTL
   final BetaCacheCreation? cacheCreation;
+
   /// The number of input tokens used to create the cache entry.
   final int? cacheCreationInputTokens;
+
   /// The number of input tokens read from the cache.
   final int? cacheReadInputTokens;
+
   /// Outcome of the `fallback_credit_token` presented on this request.
   /// Present on every response to a non-batch request that carried a
   /// `fallback_credit_token`, in either redemption mode; absent otherwise (batch
   /// items accept and ignore the token and carry no outcome object).
   final BetaFallbackCreditUsage? fallbackCredit;
+
   /// The geographic region where inference was performed for this request.
   final String? inferenceGeo;
+
   /// The number of input tokens which were used.
   final int inputTokens;
+
   /// Per-iteration token usage breakdown.
   /// Each entry represents one sampling iteration, with its own input/output token counts and cache statistics,
   /// discriminated by `type`. For `message` entries (model sampling iterations, such as the turns of a server-side tool
@@ -79,18 +99,23 @@ class BetaUsage implements SdkJsonModel {
   /// entry closes a context that had reached at least that threshold, though the context can exceed it by the final
   /// iteration's output and tool results.
   final List<BetaUsageIterationsItem>? iterations;
+
   /// The number of output tokens which were used.
   final int outputTokens;
+
   /// Breakdown of output tokens by category.
   /// `output_tokens` remains the inclusive, authoritative total used for billing.
   /// This object provides a read-only decomposition for observability — for example,
   /// how many of the billed output tokens were spent on internal reasoning that may
   /// have been summarized before being returned to you.
   final BetaOutputTokensDetails? outputTokensDetails;
+
   /// The number of server tool requests.
   final BetaServerToolUsage? serverToolUse;
+
   /// If the request used the priority, standard, or batch tier.
   final BetaUsageServiceTierPreset? serviceTier;
+
   /// The inference speed mode used for this request.
   final BetaSpeed? speed;
 
@@ -137,79 +162,119 @@ class BetaUsage implements SdkJsonModel {
     Object? serverToolUse = sdkOmittedValue,
     Object? serviceTier = sdkOmittedValue,
     Object? speed = sdkOmittedValue,
-  }) => BetaUsage(
-    cacheCreation: identical(cacheCreation, sdkOmittedValue) ? this.cacheCreation : cacheCreation as BetaCacheCreation?,
-    cacheCreationInputTokens: identical(
-      cacheCreationInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheCreationInputTokens : cacheCreationInputTokens as int?,
-    cacheReadInputTokens: identical(
-      cacheReadInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheReadInputTokens : cacheReadInputTokens as int?,
-    fallbackCredit: identical(
-      fallbackCredit,
-      sdkOmittedValue,
-    ) ? this.fallbackCredit : fallbackCredit as BetaFallbackCreditUsage?,
-    inferenceGeo: identical(inferenceGeo, sdkOmittedValue) ? this.inferenceGeo : inferenceGeo as String?,
-    inputTokens: identical(inputTokens, sdkOmittedValue) ? this.inputTokens : inputTokens as int,
-    iterations: identical(iterations, sdkOmittedValue) ? this.iterations : iterations as List<BetaUsageIterationsItem>?,
-    outputTokens: identical(outputTokens, sdkOmittedValue) ? this.outputTokens : outputTokens as int,
-    outputTokensDetails: identical(
-      outputTokensDetails,
-      sdkOmittedValue,
-    ) ? this.outputTokensDetails : outputTokensDetails as BetaOutputTokensDetails?,
-    serverToolUse: identical(
-      serverToolUse,
-      sdkOmittedValue,
-    ) ? this.serverToolUse : serverToolUse as BetaServerToolUsage?,
-    serviceTier: identical(
-      serviceTier,
-      sdkOmittedValue,
-    ) ? this.serviceTier : serviceTier as BetaUsageServiceTierPreset?,
-    speed: identical(speed, sdkOmittedValue) ? this.speed : speed as BetaSpeed?,
-  );
+  }) =>
+      BetaUsage(
+        cacheCreation: identical(cacheCreation, sdkOmittedValue)
+            ? this.cacheCreation
+            : cacheCreation as BetaCacheCreation?,
+        cacheCreationInputTokens: identical(
+          cacheCreationInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheCreationInputTokens
+            : cacheCreationInputTokens as int?,
+        cacheReadInputTokens: identical(
+          cacheReadInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheReadInputTokens
+            : cacheReadInputTokens as int?,
+        fallbackCredit: identical(
+          fallbackCredit,
+          sdkOmittedValue,
+        )
+            ? this.fallbackCredit
+            : fallbackCredit as BetaFallbackCreditUsage?,
+        inferenceGeo: identical(inferenceGeo, sdkOmittedValue)
+            ? this.inferenceGeo
+            : inferenceGeo as String?,
+        inputTokens: identical(inputTokens, sdkOmittedValue)
+            ? this.inputTokens
+            : inputTokens as int,
+        iterations: identical(iterations, sdkOmittedValue)
+            ? this.iterations
+            : iterations as List<BetaUsageIterationsItem>?,
+        outputTokens: identical(outputTokens, sdkOmittedValue)
+            ? this.outputTokens
+            : outputTokens as int,
+        outputTokensDetails: identical(
+          outputTokensDetails,
+          sdkOmittedValue,
+        )
+            ? this.outputTokensDetails
+            : outputTokensDetails as BetaOutputTokensDetails?,
+        serverToolUse: identical(
+          serverToolUse,
+          sdkOmittedValue,
+        )
+            ? this.serverToolUse
+            : serverToolUse as BetaServerToolUsage?,
+        serviceTier: identical(
+          serviceTier,
+          sdkOmittedValue,
+        )
+            ? this.serviceTier
+            : serviceTier as BetaUsageServiceTierPreset?,
+        speed: identical(speed, sdkOmittedValue)
+            ? this.speed
+            : speed as BetaSpeed?,
+      );
 
-  factory BetaUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaUsage(
-    cacheCreation: json['cache_creation'] != null ? BetaCacheCreation.fromJson(
-      json['cache_creation'] as Map<String, dynamic>
-    ) : null,
-    cacheCreationInputTokens: (json['cache_creation_input_tokens'] as num?)?.toInt(),
-    cacheReadInputTokens: (json['cache_read_input_tokens'] as num?)?.toInt(),
-    fallbackCredit: json['fallback_credit'] != null ? BetaFallbackCreditUsage.fromJson(
-      json['fallback_credit'] as Map<String, dynamic>
-    ) : null,
-    inferenceGeo: json['inference_geo'] as String?,
-    inputTokens: sdkRequired<int>((json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
-    iterations: (json['iterations'] as List?)?.map((e) => BetaUsageIterationsItem.fromJson(e)).toList(),
-    outputTokens: sdkRequired<int>((json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
-    outputTokensDetails: json['output_tokens_details'] != null ? BetaOutputTokensDetails.fromJson(
-      json['output_tokens_details'] as Map<String, dynamic>
-    ) : null,
-    serverToolUse: json['server_tool_use'] != null ? BetaServerToolUsage.fromJson(
-      json['server_tool_use'] as Map<String, dynamic>
-    ) : null,
-    serviceTier: json['service_tier'] != null
-      ? BetaUsageServiceTierPreset.fromJson(json['service_tier'] as String)
-      : null,
-    speed: json['speed'] != null ? BetaSpeed.fromJson(json['speed'] as String) : null,
-  ), json);
+  factory BetaUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaUsage(
+        cacheCreation: json['cache_creation'] != null
+            ? BetaCacheCreation.fromJson(
+                json['cache_creation'] as Map<String, dynamic>)
+            : null,
+        cacheCreationInputTokens:
+            (json['cache_creation_input_tokens'] as num?)?.toInt(),
+        cacheReadInputTokens:
+            (json['cache_read_input_tokens'] as num?)?.toInt(),
+        fallbackCredit: json['fallback_credit'] != null
+            ? BetaFallbackCreditUsage.fromJson(
+                json['fallback_credit'] as Map<String, dynamic>)
+            : null,
+        inferenceGeo: json['inference_geo'] as String?,
+        inputTokens: sdkRequired<int>(
+            (json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
+        iterations: (json['iterations'] as List?)
+            ?.map((e) => BetaUsageIterationsItem.fromJson(e))
+            .toList(),
+        outputTokens: sdkRequired<int>(
+            (json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
+        outputTokensDetails: json['output_tokens_details'] != null
+            ? BetaOutputTokensDetails.fromJson(
+                json['output_tokens_details'] as Map<String, dynamic>)
+            : null,
+        serverToolUse: json['server_tool_use'] != null
+            ? BetaServerToolUsage.fromJson(
+                json['server_tool_use'] as Map<String, dynamic>)
+            : null,
+        serviceTier: json['service_tier'] != null
+            ? BetaUsageServiceTierPreset.fromJson(
+                json['service_tier'] as String)
+            : null,
+        speed: json['speed'] != null
+            ? BetaSpeed.fromJson(json['speed'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cache_creation': cacheCreation?.toJson(),
-    'cache_creation_input_tokens': cacheCreationInputTokens,
-    'cache_read_input_tokens': cacheReadInputTokens,
-    'fallback_credit': fallbackCredit?.toJson(),
-    'inference_geo': inferenceGeo,
-    'input_tokens': inputTokens,
-    'iterations': iterations?.map((item) => item.toJson()).toList(),
-    'output_tokens': outputTokens,
-    'output_tokens_details': outputTokensDetails?.toJson(),
-    'server_tool_use': serverToolUse?.toJson(),
-    'service_tier': serviceTier?.toJson(),
-    'speed': speed?.toJson(),
-  };
+        'cache_creation': cacheCreation?.toJson(),
+        'cache_creation_input_tokens': cacheCreationInputTokens,
+        'cache_read_input_tokens': cacheReadInputTokens,
+        'fallback_credit': fallbackCredit?.toJson(),
+        'inference_geo': inferenceGeo,
+        'input_tokens': inputTokens,
+        'iterations': iterations?.map((item) => item.toJson()).toList(),
+        'output_tokens': outputTokens,
+        'output_tokens_details': outputTokensDetails?.toJson(),
+        'server_tool_use': serverToolUse?.toJson(),
+        'service_tier': serviceTier?.toJson(),
+        'speed': speed?.toJson(),
+      };
 }
 
 sealed class BetaUsageIterationsItem extends SdkUnion {
@@ -218,81 +283,99 @@ sealed class BetaUsageIterationsItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaMessageIterationUsage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaUsageIterationsItemMessageIteration(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaUsageIterationsItemMessageIteration(value);
+        }
       } catch (_) {}
       try {
         final value = BetaCompactionIterationUsage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaUsageIterationsItemCompactionIteration(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaUsageIterationsItemCompactionIteration(value);
+        }
       } catch (_) {}
       try {
         final value = BetaAdvisorMessageIterationUsage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaUsageIterationsItemAdvisorMessageIteration(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaUsageIterationsItemAdvisorMessageIteration(value);
+        }
       } catch (_) {}
       try {
         final value = BetaFallbackMessageIterationUsage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaUsageIterationsItemFallbackMessageIteration(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaUsageIterationsItemFallbackMessageIteration(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaUsageIterationsItemMessageIteration(BetaMessageIterationUsage.fromJson(json as Map<String, dynamic>));
+      return BetaUsageIterationsItemMessageIteration(
+          BetaMessageIterationUsage.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaUsageIterationsItemCompactionIteration(
-        BetaCompactionIterationUsage.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCompactionIterationUsage.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaUsageIterationsItemAdvisorMessageIteration(
-        BetaAdvisorMessageIterationUsage.fromJson(json as Map<String, dynamic>)
-      );
+          BetaAdvisorMessageIterationUsage.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaUsageIterationsItemFallbackMessageIteration(
-        BetaFallbackMessageIterationUsage.fromJson(json as Map<String, dynamic>)
-      );
+          BetaFallbackMessageIterationUsage.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "advisor_message",
-        "compaction",
-        "fallback_message",
-        "message",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "advisor_message",
+          "compaction",
+          "fallback_message",
+          "message",
+        }.contains(json["type"])) {
       return UnknownBetaUsageIterationsItem(json);
     }
     throw FormatException("No variant matched for BetaUsageIterationsItem");
   }
 }
 
-final class BetaUsageIterationsItemMessageIteration extends BetaUsageIterationsItem {
+final class BetaUsageIterationsItemMessageIteration
+    extends BetaUsageIterationsItem {
   final BetaMessageIterationUsage value;
   const BetaUsageIterationsItemMessageIteration(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaUsageIterationsItemCompactionIteration extends BetaUsageIterationsItem {
+final class BetaUsageIterationsItemCompactionIteration
+    extends BetaUsageIterationsItem {
   final BetaCompactionIterationUsage value;
   const BetaUsageIterationsItemCompactionIteration(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaUsageIterationsItemAdvisorMessageIteration extends BetaUsageIterationsItem {
+final class BetaUsageIterationsItemAdvisorMessageIteration
+    extends BetaUsageIterationsItem {
   final BetaAdvisorMessageIterationUsage value;
   const BetaUsageIterationsItemAdvisorMessageIteration(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaUsageIterationsItemFallbackMessageIteration extends BetaUsageIterationsItem {
+final class BetaUsageIterationsItemFallbackMessageIteration
+    extends BetaUsageIterationsItem {
   final BetaFallbackMessageIterationUsage value;
   const BetaUsageIterationsItemFallbackMessageIteration(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaUsageIterationsItem] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaUsageIterationsItem extends BetaUsageIterationsItem {
   final Map<String, dynamic> raw;
   const UnknownBetaUsageIterationsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

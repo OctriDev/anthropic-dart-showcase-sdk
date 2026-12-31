@@ -10,33 +10,42 @@ sealed class BetaThinkingConfigParam extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaThinkingConfigEnabled.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaThinkingConfigParamEnabled(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaThinkingConfigParamEnabled(value);
+        }
       } catch (_) {}
       try {
         final value = BetaThinkingConfigDisabled.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaThinkingConfigParamDisabled(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaThinkingConfigParamDisabled(value);
+        }
       } catch (_) {}
       try {
         final value = BetaThinkingConfigAdaptive.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaThinkingConfigParamAdaptive(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaThinkingConfigParamAdaptive(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaThinkingConfigParamEnabled(BetaThinkingConfigEnabled.fromJson(json as Map<String, dynamic>));
+      return BetaThinkingConfigParamEnabled(
+          BetaThinkingConfigEnabled.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaThinkingConfigParamDisabled(BetaThinkingConfigDisabled.fromJson(json as Map<String, dynamic>));
+      return BetaThinkingConfigParamDisabled(
+          BetaThinkingConfigDisabled.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaThinkingConfigParamAdaptive(BetaThinkingConfigAdaptive.fromJson(json as Map<String, dynamic>));
+      return BetaThinkingConfigParamAdaptive(
+          BetaThinkingConfigAdaptive.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "adaptive",
-        "disabled",
-        "enabled",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "adaptive",
+          "disabled",
+          "enabled",
+        }.contains(json["type"])) {
       return UnknownBetaThinkingConfigParam(json);
     }
     throw FormatException("No variant matched for BetaThinkingConfigParam");
@@ -46,25 +55,30 @@ sealed class BetaThinkingConfigParam extends SdkUnion {
 final class BetaThinkingConfigParamEnabled extends BetaThinkingConfigParam {
   final BetaThinkingConfigEnabled value;
   const BetaThinkingConfigParamEnabled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaThinkingConfigParamDisabled extends BetaThinkingConfigParam {
   final BetaThinkingConfigDisabled value;
   const BetaThinkingConfigParamDisabled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaThinkingConfigParamAdaptive extends BetaThinkingConfigParam {
   final BetaThinkingConfigAdaptive value;
   const BetaThinkingConfigParamAdaptive(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaThinkingConfigParam] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaThinkingConfigParam extends BetaThinkingConfigParam {
   final Map<String, dynamic> raw;
   const UnknownBetaThinkingConfigParam(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

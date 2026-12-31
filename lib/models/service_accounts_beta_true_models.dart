@@ -7,25 +7,33 @@ part of 'service_accounts_beta_true.dart';
 sealed class BetaServiceAccountCreateParamsDescription extends SdkUnion {
   const BetaServiceAccountCreateParamsDescription();
   factory BetaServiceAccountCreateParamsDescription.fromJson(Object? json) {
-    if (json is String) { return BetaServiceAccountCreateParamsDescriptionString(json); }
-    throw FormatException("No variant matched for BetaServiceAccountCreateParamsDescription");
+    if (json is String) {
+      return BetaServiceAccountCreateParamsDescriptionString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaServiceAccountCreateParamsDescription");
   }
 }
 
-final class BetaServiceAccountCreateParamsDescriptionString extends BetaServiceAccountCreateParamsDescription {
+final class BetaServiceAccountCreateParamsDescriptionString
+    extends BetaServiceAccountCreateParamsDescription {
   final String value;
   const BetaServiceAccountCreateParamsDescriptionString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `BetaServiceAccountCreateParams` API schema.
 class BetaServiceAccountCreateParams implements SdkJsonModel {
   /// Optional free-text description.
   final String? description;
+
   /// Slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409.
   final String name;
+
   /// Org-level role. Defaults to `developer`.
   final BetaServiceAccountCreateParamsOrganizationRole? organizationRole;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -46,77 +54,103 @@ class BetaServiceAccountCreateParams implements SdkJsonModel {
     Object? description = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? organizationRole = sdkOmittedValue,
-  }) => BetaServiceAccountCreateParams(
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    organizationRole: identical(
-      organizationRole,
-      sdkOmittedValue,
-    ) ? this.organizationRole : organizationRole as BetaServiceAccountCreateParamsOrganizationRole?,
-    clear: clear,
-  );
+  }) =>
+      BetaServiceAccountCreateParams(
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        organizationRole: identical(
+          organizationRole,
+          sdkOmittedValue,
+        )
+            ? this.organizationRole
+            : organizationRole
+                as BetaServiceAccountCreateParamsOrganizationRole?,
+        clear: clear,
+      );
 
   factory BetaServiceAccountCreateParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaServiceAccountCreateParams(
-    description: json['description'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    organizationRole: json['organization_role'] != null
-      ? BetaServiceAccountCreateParamsOrganizationRole.fromJson(json['organization_role'] as String)
-      : null,
-  ), json);
+      sdkKeepRawJson(
+          BetaServiceAccountCreateParams(
+            description: json['description'] as String?,
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            organizationRole: json['organization_role'] != null
+                ? BetaServiceAccountCreateParamsOrganizationRole.fromJson(
+                    json['organization_role'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'description'}),
-    if (description case final value?) 'description': value,
-    'name': name,
-    if (organizationRole case final value?) 'organization_role': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'description'}),
+        if (description case final value?) 'description': value,
+        'name': name,
+        if (organizationRole case final value?)
+          'organization_role': value.toJson(),
+      };
 }
 
 /// Typed representation of the `BetaServiceAccountListResponse` API schema.
 class BetaServiceAccountListResponse implements SdkJsonModel {
   /// Required array value serialized in the `data` wire field.
   final List<BetaServiceAccount> data;
+
   /// Opaque cursor for the next page, or null if no more results.
   final String? nextPage;
 
-  const BetaServiceAccountListResponse({required this.data, required this.nextPage});
+  const BetaServiceAccountListResponse(
+      {required this.data, required this.nextPage});
 
-  BetaServiceAccountListResponse Function({List<BetaServiceAccount> data, String? nextPage}) get copyWith => _copyWith;
+  BetaServiceAccountListResponse Function(
+      {List<BetaServiceAccount> data,
+      String? nextPage}) get copyWith => _copyWith;
 
   BetaServiceAccountListResponse _copyWith({
     Object? data = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaServiceAccountListResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaServiceAccount>,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaServiceAccountListResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaServiceAccount>,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
   factory BetaServiceAccountListResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaServiceAccountListResponse(
-    data: sdkRequired<List<BetaServiceAccount>>(
-      (json['data'] as List?)?.map((e) => BetaServiceAccount.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    nextPage: json['next_page'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          BetaServiceAccountListResponse(
+            data: sdkRequired<List<BetaServiceAccount>>(
+              (json['data'] as List?)
+                  ?.map((e) =>
+                      BetaServiceAccount.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'next_page': nextPage,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'next_page': nextPage,
+      };
 }
 
 /// Typed representation of the `BetaServiceAccountWorkspaceMemberCreateParams` API schema.
 class BetaServiceAccountWorkspaceMemberCreateParams implements SdkJsonModel {
   /// Tagged service account ID to add.
   final String serviceAccountId;
+
   /// Role to assign to the service account in this workspace.
   final BetaNoBillingWorkspaceRoleSchema workspaceRole;
 
-  const BetaServiceAccountWorkspaceMemberCreateParams({required this.serviceAccountId, required this.workspaceRole});
+  const BetaServiceAccountWorkspaceMemberCreateParams(
+      {required this.serviceAccountId, required this.workspaceRole});
 
   BetaServiceAccountWorkspaceMemberCreateParams Function({
     String serviceAccountId,
@@ -126,28 +160,38 @@ class BetaServiceAccountWorkspaceMemberCreateParams implements SdkJsonModel {
   BetaServiceAccountWorkspaceMemberCreateParams _copyWith({
     Object? serviceAccountId = sdkOmittedValue,
     Object? workspaceRole = sdkOmittedValue,
-  }) => BetaServiceAccountWorkspaceMemberCreateParams(
-    serviceAccountId: identical(serviceAccountId, sdkOmittedValue) ? this.serviceAccountId : serviceAccountId as String,
-    workspaceRole: identical(
-      workspaceRole,
-      sdkOmittedValue,
-    ) ? this.workspaceRole : workspaceRole as BetaNoBillingWorkspaceRoleSchema,
-  );
+  }) =>
+      BetaServiceAccountWorkspaceMemberCreateParams(
+        serviceAccountId: identical(serviceAccountId, sdkOmittedValue)
+            ? this.serviceAccountId
+            : serviceAccountId as String,
+        workspaceRole: identical(
+          workspaceRole,
+          sdkOmittedValue,
+        )
+            ? this.workspaceRole
+            : workspaceRole as BetaNoBillingWorkspaceRoleSchema,
+      );
 
-  factory BetaServiceAccountWorkspaceMemberCreateParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaServiceAccountWorkspaceMemberCreateParams(
-    serviceAccountId: sdkRequired<String>(json['service_account_id'] as String?, 'service_account_id'),
-    workspaceRole: sdkRequired<BetaNoBillingWorkspaceRoleSchema>(
-      json['workspace_role'] != null
-        ? BetaNoBillingWorkspaceRoleSchema.fromJson(json['workspace_role'] as String)
-        : null,
-      'workspace_role',
-    ),
-  ), json);
+  factory BetaServiceAccountWorkspaceMemberCreateParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaServiceAccountWorkspaceMemberCreateParams(
+            serviceAccountId: sdkRequired<String>(
+                json['service_account_id'] as String?, 'service_account_id'),
+            workspaceRole: sdkRequired<BetaNoBillingWorkspaceRoleSchema>(
+              json['workspace_role'] != null
+                  ? BetaNoBillingWorkspaceRoleSchema.fromJson(
+                      json['workspace_role'] as String)
+                  : null,
+              'workspace_role',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'service_account_id': serviceAccountId,
-    'workspace_role': workspaceRole.toJson(),
-  };
+        'service_account_id': serviceAccountId,
+        'workspace_role': workspaceRole.toJson(),
+      };
 }

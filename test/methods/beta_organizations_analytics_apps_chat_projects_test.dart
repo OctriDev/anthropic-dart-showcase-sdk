@@ -2,23 +2,31 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_organizations_analytics_apps_chat_projects.dart' as beta_organizations_analytics_apps_chat_projects_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_organizations_analytics_apps_chat_projects.dart'
+    as beta_organizations_analytics_apps_chat_projects_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
 void main() {
   groupMethodTests('beta_organizations_analytics_apps_chat_projects', (config) {
     test('listBetaOrganizationsAnalyticsAppsChatProjects', () async {
-      final example = MethodExample('listBetaOrganizationsAnalyticsAppsChatProjects');
-      final actual = await beta_organizations_analytics_apps_chat_projects_methods.listBetaOrganizationsAnalyticsAppsChatProjects(
+      final example =
+          MethodExample('listBetaOrganizationsAnalyticsAppsChatProjects');
+      final actual =
+          await beta_organizations_analytics_apps_chat_projects_methods
+              .listBetaOrganizationsAnalyticsAppsChatProjects(
         config,
         date: '2024-01-01',
         startingDate: '2024-01-01',
         endingDate: '2024-01-01',
         limit: 1,
         page: 'page',
-        groupBy: [ListBetaOrganizationsAnalyticsAppsChatProjectsGroupBy.fromJson('rbac_group_id')],
+        groupBy: [
+          ListBetaOrganizationsAnalyticsAppsChatProjectsGroupBy.fromJson(
+              'rbac_group_id')
+        ],
         filter: ['filter[]'],
         orderBy: 'order_by',
         order: 'asc',
@@ -26,18 +34,25 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaOrganizationsAnalyticsAppsChatProjects answers 400 with its declared error body', () async {
-      final example = MethodExample('listBetaOrganizationsAnalyticsAppsChatProjects', '400');
+    test(
+        'listBetaOrganizationsAnalyticsAppsChatProjects answers 400 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'listBetaOrganizationsAnalyticsAppsChatProjects', '400');
       await example.expectError(
         400,
-        () => beta_organizations_analytics_apps_chat_projects_methods.listBetaOrganizationsAnalyticsAppsChatProjects(
+        () => beta_organizations_analytics_apps_chat_projects_methods
+            .listBetaOrganizationsAnalyticsAppsChatProjects(
           config,
           date: '2024-01-01',
           startingDate: '2024-01-01',
           endingDate: '2024-01-01',
           limit: 1,
           page: 'page',
-          groupBy: [ListBetaOrganizationsAnalyticsAppsChatProjectsGroupBy.fromJson('rbac_group_id')],
+          groupBy: [
+            ListBetaOrganizationsAnalyticsAppsChatProjectsGroupBy.fromJson(
+                'rbac_group_id')
+          ],
           filter: ['filter[]'],
           orderBy: 'order_by',
           order: 'asc',

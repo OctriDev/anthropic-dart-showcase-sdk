@@ -7,7 +7,9 @@ part of 'shared_beta.dart';
 sealed class BetaMetadataUserId extends SdkUnion {
   const BetaMetadataUserId();
   factory BetaMetadataUserId.fromJson(Object? json) {
-    if (json is String) { return BetaMetadataUserIdString(json); }
+    if (json is String) {
+      return BetaMetadataUserIdString(json);
+    }
     throw FormatException("No variant matched for BetaMetadataUserId");
   }
 }
@@ -15,7 +17,8 @@ sealed class BetaMetadataUserId extends SdkUnion {
 final class BetaMetadataUserIdString extends BetaMetadataUserId {
   final String value;
   const BetaMetadataUserIdString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `BetaMetadata` API schema.
@@ -24,6 +27,7 @@ class BetaMetadata implements SdkJsonModel {
   /// This should be a uuid, hash value, or other opaque identifier. Anthropic may use this id to help detect abuse. Do
   /// not include any identifying information such as name, email address, or phone number.
   final String? userId;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -32,17 +36,21 @@ class BetaMetadata implements SdkJsonModel {
   BetaMetadata Function({String? userId}) get copyWith => _copyWith;
 
   BetaMetadata _copyWith({Object? userId = sdkOmittedValue}) => BetaMetadata(
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-    clear: clear,
-  );
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+        clear: clear,
+      );
 
-  factory BetaMetadata.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaMetadata(
-    userId: json['user_id'] as String?,
-  ), json);
+  factory BetaMetadata.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaMetadata(
+        userId: json['user_id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'user_id'}),
-    if (userId case final value?) 'user_id': value,
-  };
+        ...sdkClearedFields(clear, const {'user_id'}),
+        if (userId case final value?) 'user_id': value,
+      };
 }

@@ -10,12 +10,16 @@ part of 'shared_beta_user.dart';
 class BetaUserActorSchema implements SdkJsonModel {
   /// True only when the underlying account has been deleted.
   final bool deleted;
+
   /// The user's email address. Null when the account is unavailable or has been deleted.
   final String? emailAddress;
+
   /// The user's current display name. Null when the account is unavailable, has been deleted, or has no name set.
   final String? name;
+
   /// Actor type. Always `user_actor`.
   final BetaUserActorSchemaType type;
+
   /// Tagged ID of the user.
   final String userId;
 
@@ -41,31 +45,44 @@ class BetaUserActorSchema implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? userId = sdkOmittedValue,
-  }) => BetaUserActorSchema(
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool,
-    emailAddress: identical(emailAddress, sdkOmittedValue) ? this.emailAddress : emailAddress as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaUserActorSchemaType,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String,
-  );
+  }) =>
+      BetaUserActorSchema(
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool,
+        emailAddress: identical(emailAddress, sdkOmittedValue)
+            ? this.emailAddress
+            : emailAddress as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaUserActorSchemaType,
+        userId:
+            identical(userId, sdkOmittedValue) ? this.userId : userId as String,
+      );
 
-  factory BetaUserActorSchema.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaUserActorSchema(
-    deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
-    emailAddress: json['email_address'] as String?,
-    name: json['name'] as String?,
-    type: sdkRequired<BetaUserActorSchemaType>(
-      json['type'] != null ? BetaUserActorSchemaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
-  ), json);
+  factory BetaUserActorSchema.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaUserActorSchema(
+            deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
+            emailAddress: json['email_address'] as String?,
+            name: json['name'] as String?,
+            type: sdkRequired<BetaUserActorSchemaType>(
+              json['type'] != null
+                  ? BetaUserActorSchemaType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'deleted': deleted,
-    'email_address': emailAddress,
-    'name': name,
-    'type': type.toJson(),
-    'user_id': userId,
-  };
+        'deleted': deleted,
+        'email_address': emailAddress,
+        'name': name,
+        'type': type.toJson(),
+        'user_id': userId,
+      };
 }

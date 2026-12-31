@@ -8,10 +8,12 @@ part of 'permissions_beta_true.dart';
 class BetaOrganizationPermissionResource implements SdkJsonModel {
   /// UUID of the organization the permission applies to.
   final String organizationId;
+
   /// Kind of resource the permission applies to.
   final BetaOrganizationPermissionResourceType type;
 
-  const BetaOrganizationPermissionResource({required this.organizationId, required this.type});
+  const BetaOrganizationPermissionResource(
+      {required this.organizationId, required this.type});
 
   BetaOrganizationPermissionResource Function({
     String organizationId,
@@ -21,23 +23,35 @@ class BetaOrganizationPermissionResource implements SdkJsonModel {
   BetaOrganizationPermissionResource _copyWith({
     Object? organizationId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaOrganizationPermissionResource(
-    organizationId: identical(organizationId, sdkOmittedValue) ? this.organizationId : organizationId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaOrganizationPermissionResourceType,
-  );
+  }) =>
+      BetaOrganizationPermissionResource(
+        organizationId: identical(organizationId, sdkOmittedValue)
+            ? this.organizationId
+            : organizationId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaOrganizationPermissionResourceType,
+      );
 
-  factory BetaOrganizationPermissionResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaOrganizationPermissionResource(
-    organizationId: sdkRequired<String>(json['organization_id'] as String?, 'organization_id'),
-    type: sdkRequired<BetaOrganizationPermissionResourceType>(
-      json['type'] != null ? BetaOrganizationPermissionResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaOrganizationPermissionResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaOrganizationPermissionResource(
+            organizationId: sdkRequired<String>(
+                json['organization_id'] as String?, 'organization_id'),
+            type: sdkRequired<BetaOrganizationPermissionResourceType>(
+              json['type'] != null
+                  ? BetaOrganizationPermissionResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'organization_id': organizationId,
-    'type': type.toJson(),
-  };
+        'organization_id': organizationId,
+        'type': type.toJson(),
+      };
 }

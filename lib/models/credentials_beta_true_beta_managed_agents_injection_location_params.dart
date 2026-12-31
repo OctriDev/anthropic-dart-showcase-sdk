@@ -8,30 +8,37 @@ part of 'credentials_beta_true.dart';
 class BetaManagedAgentsInjectionLocationParams implements SdkJsonModel {
   /// Substitute when the placeholder appears in a request header value.
   final bool? header;
+
   /// Substitute when the placeholder appears in the request body.
   final bool? body;
 
   const BetaManagedAgentsInjectionLocationParams({this.header, this.body});
 
-  BetaManagedAgentsInjectionLocationParams Function({bool? header, bool? body}) get copyWith => _copyWith;
+  BetaManagedAgentsInjectionLocationParams Function({bool? header, bool? body})
+      get copyWith => _copyWith;
 
   BetaManagedAgentsInjectionLocationParams _copyWith({
     Object? header = sdkOmittedValue,
     Object? body = sdkOmittedValue,
-  }) => BetaManagedAgentsInjectionLocationParams(
-    header: identical(header, sdkOmittedValue) ? this.header : header as bool?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as bool?,
-  );
+  }) =>
+      BetaManagedAgentsInjectionLocationParams(
+        header:
+            identical(header, sdkOmittedValue) ? this.header : header as bool?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as bool?,
+      );
 
-  factory BetaManagedAgentsInjectionLocationParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsInjectionLocationParams(
-    header: json['header'] as bool?,
-    body: json['body'] as bool?,
-  ), json);
+  factory BetaManagedAgentsInjectionLocationParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsInjectionLocationParams(
+            header: json['header'] as bool?,
+            body: json['body'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (header case final value?) 'header': value,
-    if (body case final value?) 'body': value,
-  };
+        if (header case final value?) 'header': value,
+        if (body case final value?) 'body': value,
+      };
 }

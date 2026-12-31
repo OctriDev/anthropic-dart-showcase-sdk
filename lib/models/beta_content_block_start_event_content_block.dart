@@ -23,7 +23,8 @@ sealed class BetaContentBlockStartEventContentBlock extends SdkUnion {
       try {
         final value = BetaResponseRedactedThinkingBlock.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaContentBlockStartEventContentBlockResponseRedactedThinking(value);
+          return BetaContentBlockStartEventContentBlockResponseRedactedThinking(
+              value);
         }
       } catch (_) {}
       try {
@@ -35,73 +36,87 @@ sealed class BetaContentBlockStartEventContentBlock extends SdkUnion {
       try {
         final value = BetaResponseServerToolUseBlock.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaContentBlockStartEventContentBlockResponseServerToolUse(value);
+          return BetaContentBlockStartEventContentBlockResponseServerToolUse(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaResponseWebSearchToolResultBlock.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaContentBlockStartEventContentBlockResponseWebSearchToolResult(value);
+          return BetaContentBlockStartEventContentBlockResponseWebSearchToolResult(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaResponseWebFetchToolResultBlock.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaContentBlockStartEventContentBlockResponseWebFetchToolResult(value);
+          return BetaContentBlockStartEventContentBlockResponseWebFetchToolResult(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaResponseAdvisorToolResultBlock.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaContentBlockStartEventContentBlockResponseAdvisorToolResult(value);
+          return BetaContentBlockStartEventContentBlockResponseAdvisorToolResult(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaResponseCodeExecutionToolResultBlock.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaContentBlockStartEventContentBlockResponseCodeExecutionToolResult(value);
+          return BetaContentBlockStartEventContentBlockResponseCodeExecutionToolResult(
+              value);
         }
       } catch (_) {}
       try {
-        final value = BetaResponseBashCodeExecutionToolResultBlock.fromJson(json);
+        final value =
+            BetaResponseBashCodeExecutionToolResultBlock.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaContentBlockStartEventContentBlockResponseBashCodeExecutionToolResult(value);
+          return BetaContentBlockStartEventContentBlockResponseBashCodeExecutionToolResult(
+              value);
         }
       } catch (_) {}
       try {
-        final value = BetaResponseTextEditorCodeExecutionToolResultBlock.fromJson(json);
+        final value =
+            BetaResponseTextEditorCodeExecutionToolResultBlock.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaContentBlockStartEventContentBlockResponseTextEditorCodeExecutionToolResult(value);
+          return BetaContentBlockStartEventContentBlockResponseTextEditorCodeExecutionToolResult(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaResponseToolSearchToolResultBlock.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaContentBlockStartEventContentBlockResponseToolSearchToolResult(value);
+          return BetaContentBlockStartEventContentBlockResponseToolSearchToolResult(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaResponseMCPToolUseBlock.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaContentBlockStartEventContentBlockResponseMCPToolUse(value);
+          return BetaContentBlockStartEventContentBlockResponseMCPToolUse(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaResponseMCPToolResultBlock.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaContentBlockStartEventContentBlockResponseMCPToolResult(value);
+          return BetaContentBlockStartEventContentBlockResponseMCPToolResult(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaResponseContainerUploadBlock.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaContentBlockStartEventContentBlockResponseContainerUpload(value);
+          return BetaContentBlockStartEventContentBlockResponseContainerUpload(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaResponseCompactionBlock.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaContentBlockStartEventContentBlockResponseCompaction(value);
+          return BetaContentBlockStartEventContentBlockResponseCompaction(
+              value);
         }
       } catch (_) {}
       try {
@@ -113,231 +128,263 @@ sealed class BetaContentBlockStartEventContentBlock extends SdkUnion {
     }
     try {
       return BetaContentBlockStartEventContentBlockResponseText(
-        BetaResponseTextBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseTextBlock.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaContentBlockStartEventContentBlockResponseThinking(
-        BetaResponseThinkingBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseThinkingBlock.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaContentBlockStartEventContentBlockResponseRedactedThinking(
-        BetaResponseRedactedThinkingBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseRedactedThinkingBlock.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaContentBlockStartEventContentBlockResponseToolUse(
-        BetaResponseToolUseBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseToolUseBlock.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaContentBlockStartEventContentBlockResponseServerToolUse(
-        BetaResponseServerToolUseBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseServerToolUseBlock.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaContentBlockStartEventContentBlockResponseWebSearchToolResult(
-        BetaResponseWebSearchToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseWebSearchToolResultBlock.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaContentBlockStartEventContentBlockResponseWebFetchToolResult(
-        BetaResponseWebFetchToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseWebFetchToolResultBlock.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaContentBlockStartEventContentBlockResponseAdvisorToolResult(
-        BetaResponseAdvisorToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseAdvisorToolResultBlock.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaContentBlockStartEventContentBlockResponseCodeExecutionToolResult(
-        BetaResponseCodeExecutionToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseCodeExecutionToolResultBlock.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaContentBlockStartEventContentBlockResponseBashCodeExecutionToolResult(
-        BetaResponseBashCodeExecutionToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseBashCodeExecutionToolResultBlock.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaContentBlockStartEventContentBlockResponseTextEditorCodeExecutionToolResult(
-        BetaResponseTextEditorCodeExecutionToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseTextEditorCodeExecutionToolResultBlock.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaContentBlockStartEventContentBlockResponseToolSearchToolResult(
-        BetaResponseToolSearchToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseToolSearchToolResultBlock.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaContentBlockStartEventContentBlockResponseMCPToolUse(
-        BetaResponseMCPToolUseBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseMCPToolUseBlock.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaContentBlockStartEventContentBlockResponseMCPToolResult(
-        BetaResponseMCPToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseMCPToolResultBlock.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaContentBlockStartEventContentBlockResponseContainerUpload(
-        BetaResponseContainerUploadBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseContainerUploadBlock.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaContentBlockStartEventContentBlockResponseCompaction(
-        BetaResponseCompactionBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseCompactionBlock.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaContentBlockStartEventContentBlockResponseFallback(
-        BetaResponseFallbackBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseFallbackBlock.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "advisor_tool_result",
-        "bash_code_execution_tool_result",
-        "code_execution_tool_result",
-        "compaction",
-        "container_upload",
-        "fallback",
-        "mcp_tool_result",
-        "mcp_tool_use",
-        "redacted_thinking",
-        "server_tool_use",
-        "text",
-        "text_editor_code_execution_tool_result",
-        "thinking",
-        "tool_search_tool_result",
-        "tool_use",
-        "web_fetch_tool_result",
-        "web_search_tool_result",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "advisor_tool_result",
+          "bash_code_execution_tool_result",
+          "code_execution_tool_result",
+          "compaction",
+          "container_upload",
+          "fallback",
+          "mcp_tool_result",
+          "mcp_tool_use",
+          "redacted_thinking",
+          "server_tool_use",
+          "text",
+          "text_editor_code_execution_tool_result",
+          "thinking",
+          "tool_search_tool_result",
+          "tool_use",
+          "web_fetch_tool_result",
+          "web_search_tool_result",
+        }.contains(json["type"])) {
       return UnknownBetaContentBlockStartEventContentBlock(json);
     }
-    throw FormatException("No variant matched for BetaContentBlockStartEventContentBlock");
+    throw FormatException(
+        "No variant matched for BetaContentBlockStartEventContentBlock");
   }
 }
 
-final class BetaContentBlockStartEventContentBlockResponseText extends BetaContentBlockStartEventContentBlock {
+final class BetaContentBlockStartEventContentBlockResponseText
+    extends BetaContentBlockStartEventContentBlock {
   final BetaResponseTextBlock value;
   const BetaContentBlockStartEventContentBlockResponseText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaContentBlockStartEventContentBlockResponseThinking extends BetaContentBlockStartEventContentBlock {
+final class BetaContentBlockStartEventContentBlockResponseThinking
+    extends BetaContentBlockStartEventContentBlock {
   final BetaResponseThinkingBlock value;
   const BetaContentBlockStartEventContentBlockResponseThinking(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaContentBlockStartEventContentBlockResponseRedactedThinking
-  extends BetaContentBlockStartEventContentBlock {
+    extends BetaContentBlockStartEventContentBlock {
   final BetaResponseRedactedThinkingBlock value;
-  const BetaContentBlockStartEventContentBlockResponseRedactedThinking(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaContentBlockStartEventContentBlockResponseRedactedThinking(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaContentBlockStartEventContentBlockResponseToolUse extends BetaContentBlockStartEventContentBlock {
+final class BetaContentBlockStartEventContentBlockResponseToolUse
+    extends BetaContentBlockStartEventContentBlock {
   final BetaResponseToolUseBlock value;
   const BetaContentBlockStartEventContentBlockResponseToolUse(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaContentBlockStartEventContentBlockResponseServerToolUse extends BetaContentBlockStartEventContentBlock {
+final class BetaContentBlockStartEventContentBlockResponseServerToolUse
+    extends BetaContentBlockStartEventContentBlock {
   final BetaResponseServerToolUseBlock value;
   const BetaContentBlockStartEventContentBlockResponseServerToolUse(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaContentBlockStartEventContentBlockResponseWebSearchToolResult
-  extends BetaContentBlockStartEventContentBlock {
+    extends BetaContentBlockStartEventContentBlock {
   final BetaResponseWebSearchToolResultBlock value;
-  const BetaContentBlockStartEventContentBlockResponseWebSearchToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaContentBlockStartEventContentBlockResponseWebSearchToolResult(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaContentBlockStartEventContentBlockResponseWebFetchToolResult
-  extends BetaContentBlockStartEventContentBlock {
+    extends BetaContentBlockStartEventContentBlock {
   final BetaResponseWebFetchToolResultBlock value;
-  const BetaContentBlockStartEventContentBlockResponseWebFetchToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaContentBlockStartEventContentBlockResponseWebFetchToolResult(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaContentBlockStartEventContentBlockResponseAdvisorToolResult
-  extends BetaContentBlockStartEventContentBlock {
+    extends BetaContentBlockStartEventContentBlock {
   final BetaResponseAdvisorToolResultBlock value;
-  const BetaContentBlockStartEventContentBlockResponseAdvisorToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaContentBlockStartEventContentBlockResponseAdvisorToolResult(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaContentBlockStartEventContentBlockResponseCodeExecutionToolResult
-  extends BetaContentBlockStartEventContentBlock {
+    extends BetaContentBlockStartEventContentBlock {
   final BetaResponseCodeExecutionToolResultBlock value;
-  const BetaContentBlockStartEventContentBlockResponseCodeExecutionToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaContentBlockStartEventContentBlockResponseCodeExecutionToolResult(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaContentBlockStartEventContentBlockResponseBashCodeExecutionToolResult
-  extends BetaContentBlockStartEventContentBlock {
+    extends BetaContentBlockStartEventContentBlock {
   final BetaResponseBashCodeExecutionToolResultBlock value;
-  const BetaContentBlockStartEventContentBlockResponseBashCodeExecutionToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaContentBlockStartEventContentBlockResponseBashCodeExecutionToolResult(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaContentBlockStartEventContentBlockResponseTextEditorCodeExecutionToolResult
-  extends BetaContentBlockStartEventContentBlock {
+    extends BetaContentBlockStartEventContentBlock {
   final BetaResponseTextEditorCodeExecutionToolResultBlock value;
-  const BetaContentBlockStartEventContentBlockResponseTextEditorCodeExecutionToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaContentBlockStartEventContentBlockResponseTextEditorCodeExecutionToolResult(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaContentBlockStartEventContentBlockResponseToolSearchToolResult
-  extends BetaContentBlockStartEventContentBlock {
+    extends BetaContentBlockStartEventContentBlock {
   final BetaResponseToolSearchToolResultBlock value;
-  const BetaContentBlockStartEventContentBlockResponseToolSearchToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaContentBlockStartEventContentBlockResponseToolSearchToolResult(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaContentBlockStartEventContentBlockResponseMCPToolUse extends BetaContentBlockStartEventContentBlock {
+final class BetaContentBlockStartEventContentBlockResponseMCPToolUse
+    extends BetaContentBlockStartEventContentBlock {
   final BetaResponseMCPToolUseBlock value;
   const BetaContentBlockStartEventContentBlockResponseMCPToolUse(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaContentBlockStartEventContentBlockResponseMCPToolResult extends BetaContentBlockStartEventContentBlock {
+final class BetaContentBlockStartEventContentBlockResponseMCPToolResult
+    extends BetaContentBlockStartEventContentBlock {
   final BetaResponseMCPToolResultBlock value;
   const BetaContentBlockStartEventContentBlockResponseMCPToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaContentBlockStartEventContentBlockResponseContainerUpload
-  extends BetaContentBlockStartEventContentBlock {
+    extends BetaContentBlockStartEventContentBlock {
   final BetaResponseContainerUploadBlock value;
-  const BetaContentBlockStartEventContentBlockResponseContainerUpload(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaContentBlockStartEventContentBlockResponseContainerUpload(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaContentBlockStartEventContentBlockResponseCompaction extends BetaContentBlockStartEventContentBlock {
+final class BetaContentBlockStartEventContentBlockResponseCompaction
+    extends BetaContentBlockStartEventContentBlock {
   final BetaResponseCompactionBlock value;
   const BetaContentBlockStartEventContentBlockResponseCompaction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaContentBlockStartEventContentBlockResponseFallback extends BetaContentBlockStartEventContentBlock {
+final class BetaContentBlockStartEventContentBlockResponseFallback
+    extends BetaContentBlockStartEventContentBlock {
   final BetaResponseFallbackBlock value;
   const BetaContentBlockStartEventContentBlockResponseFallback(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaContentBlockStartEventContentBlock] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaContentBlockStartEventContentBlock extends BetaContentBlockStartEventContentBlock {
+final class UnknownBetaContentBlockStartEventContentBlock
+    extends BetaContentBlockStartEventContentBlock {
   final Map<String, dynamic> raw;
   const UnknownBetaContentBlockStartEventContentBlock(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

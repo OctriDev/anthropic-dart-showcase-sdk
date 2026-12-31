@@ -11,21 +11,31 @@ class BetaThinkingConfigDisabled implements SdkJsonModel {
 
   const BetaThinkingConfigDisabled({required this.type});
 
-  BetaThinkingConfigDisabled Function({BetaThinkingConfigDisabledType type}) get copyWith => _copyWith;
+  BetaThinkingConfigDisabled Function({BetaThinkingConfigDisabledType type})
+      get copyWith => _copyWith;
 
-  BetaThinkingConfigDisabled _copyWith({Object? type = sdkOmittedValue}) => BetaThinkingConfigDisabled(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaThinkingConfigDisabledType,
-  );
+  BetaThinkingConfigDisabled _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaThinkingConfigDisabled(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaThinkingConfigDisabledType,
+      );
 
-  factory BetaThinkingConfigDisabled.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaThinkingConfigDisabled(
-    type: sdkRequired<BetaThinkingConfigDisabledType>(
-      json['type'] != null ? BetaThinkingConfigDisabledType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaThinkingConfigDisabled.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaThinkingConfigDisabled(
+            type: sdkRequired<BetaThinkingConfigDisabledType>(
+              json['type'] != null
+                  ? BetaThinkingConfigDisabledType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

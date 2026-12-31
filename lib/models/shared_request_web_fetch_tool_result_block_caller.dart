@@ -10,65 +10,81 @@ sealed class RequestWebFetchToolResultBlockCaller extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = DirectCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestWebFetchToolResultBlockCallerDirect(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RequestWebFetchToolResultBlockCallerDirect(value);
+        }
       } catch (_) {}
       try {
         final value = ServerToolCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestWebFetchToolResultBlockCallerServer(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RequestWebFetchToolResultBlockCallerServer(value);
+        }
       } catch (_) {}
       try {
         final value = ServerToolCaller20260120.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RequestWebFetchToolResultBlockCallerServerCaller20260120(value);
+          return RequestWebFetchToolResultBlockCallerServerCaller20260120(
+              value);
         }
       } catch (_) {}
     }
     try {
-      return RequestWebFetchToolResultBlockCallerDirect(DirectCaller.fromJson(json as Map<String, dynamic>));
+      return RequestWebFetchToolResultBlockCallerDirect(
+          DirectCaller.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RequestWebFetchToolResultBlockCallerServer(ServerToolCaller.fromJson(json as Map<String, dynamic>));
+      return RequestWebFetchToolResultBlockCallerServer(
+          ServerToolCaller.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RequestWebFetchToolResultBlockCallerServerCaller20260120(
-        ServerToolCaller20260120.fromJson(json as Map<String, dynamic>)
-      );
+          ServerToolCaller20260120.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "code_execution_20250825",
-        "code_execution_20260120",
-        "direct",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "code_execution_20250825",
+          "code_execution_20260120",
+          "direct",
+        }.contains(json["type"])) {
       return UnknownRequestWebFetchToolResultBlockCaller(json);
     }
-    throw FormatException("No variant matched for RequestWebFetchToolResultBlockCaller");
+    throw FormatException(
+        "No variant matched for RequestWebFetchToolResultBlockCaller");
   }
 }
 
-final class RequestWebFetchToolResultBlockCallerDirect extends RequestWebFetchToolResultBlockCaller {
+final class RequestWebFetchToolResultBlockCallerDirect
+    extends RequestWebFetchToolResultBlockCaller {
   final DirectCaller value;
   const RequestWebFetchToolResultBlockCallerDirect(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RequestWebFetchToolResultBlockCallerServer extends RequestWebFetchToolResultBlockCaller {
+final class RequestWebFetchToolResultBlockCallerServer
+    extends RequestWebFetchToolResultBlockCaller {
   final ServerToolCaller value;
   const RequestWebFetchToolResultBlockCallerServer(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RequestWebFetchToolResultBlockCallerServerCaller20260120 extends RequestWebFetchToolResultBlockCaller {
+final class RequestWebFetchToolResultBlockCallerServerCaller20260120
+    extends RequestWebFetchToolResultBlockCaller {
   final ServerToolCaller20260120 value;
   const RequestWebFetchToolResultBlockCallerServerCaller20260120(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestWebFetchToolResultBlockCaller] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRequestWebFetchToolResultBlockCaller extends RequestWebFetchToolResultBlockCaller {
+final class UnknownRequestWebFetchToolResultBlockCaller
+    extends RequestWebFetchToolResultBlockCaller {
   final Map<String, dynamic> raw;
   const UnknownRequestWebFetchToolResultBlockCaller(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -8,10 +8,13 @@ part of 'shared_beta_context.dart';
 class BetaContextManagementCapability implements SdkJsonModel {
   /// Whether the clear_thinking_20251015 strategy is supported.
   final BetaCapabilitySupport? clearThinking20251015;
+
   /// Whether the clear_tool_uses_20250919 strategy is supported.
   final BetaCapabilitySupport? clearToolUses20250919;
+
   /// Whether the compact_20260112 strategy is supported.
   final BetaCapabilitySupport? compact20260112;
+
   /// Whether this capability is supported by the model.
   final bool supported;
 
@@ -34,43 +37,58 @@ class BetaContextManagementCapability implements SdkJsonModel {
     Object? clearToolUses20250919 = sdkOmittedValue,
     Object? compact20260112 = sdkOmittedValue,
     Object? supported = sdkOmittedValue,
-  }) => BetaContextManagementCapability(
-    clearThinking20251015: identical(
-      clearThinking20251015,
-      sdkOmittedValue,
-    ) ? this.clearThinking20251015 : clearThinking20251015 as BetaCapabilitySupport?,
-    clearToolUses20250919: identical(
-      clearToolUses20250919,
-      sdkOmittedValue,
-    ) ? this.clearToolUses20250919 : clearToolUses20250919 as BetaCapabilitySupport?,
-    compact20260112: identical(
-      compact20260112,
-      sdkOmittedValue,
-    ) ? this.compact20260112 : compact20260112 as BetaCapabilitySupport?,
-    supported: identical(supported, sdkOmittedValue) ? this.supported : supported as bool,
-  );
+  }) =>
+      BetaContextManagementCapability(
+        clearThinking20251015: identical(
+          clearThinking20251015,
+          sdkOmittedValue,
+        )
+            ? this.clearThinking20251015
+            : clearThinking20251015 as BetaCapabilitySupport?,
+        clearToolUses20250919: identical(
+          clearToolUses20250919,
+          sdkOmittedValue,
+        )
+            ? this.clearToolUses20250919
+            : clearToolUses20250919 as BetaCapabilitySupport?,
+        compact20260112: identical(
+          compact20260112,
+          sdkOmittedValue,
+        )
+            ? this.compact20260112
+            : compact20260112 as BetaCapabilitySupport?,
+        supported: identical(supported, sdkOmittedValue)
+            ? this.supported
+            : supported as bool,
+      );
 
   factory BetaContextManagementCapability.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaContextManagementCapability(
-    clearThinking20251015: json['clear_thinking_20251015'] != null ? BetaCapabilitySupport.fromJson(
-      json['clear_thinking_20251015'] as Map<String, dynamic>
-    ) : null,
-    clearToolUses20250919: json['clear_tool_uses_20250919'] != null ? BetaCapabilitySupport.fromJson(
-      json['clear_tool_uses_20250919'] as Map<String, dynamic>
-    ) : null,
-    compact20260112: json['compact_20260112'] != null ? BetaCapabilitySupport.fromJson(
-      json['compact_20260112'] as Map<String, dynamic>
-    ) : null,
-    supported: sdkRequired<bool>(json['supported'] as bool?, 'supported'),
-  ), json);
+      sdkKeepRawJson(
+          BetaContextManagementCapability(
+            clearThinking20251015: json['clear_thinking_20251015'] != null
+                ? BetaCapabilitySupport.fromJson(
+                    json['clear_thinking_20251015'] as Map<String, dynamic>)
+                : null,
+            clearToolUses20250919: json['clear_tool_uses_20250919'] != null
+                ? BetaCapabilitySupport.fromJson(
+                    json['clear_tool_uses_20250919'] as Map<String, dynamic>)
+                : null,
+            compact20260112: json['compact_20260112'] != null
+                ? BetaCapabilitySupport.fromJson(
+                    json['compact_20260112'] as Map<String, dynamic>)
+                : null,
+            supported:
+                sdkRequired<bool>(json['supported'] as bool?, 'supported'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'clear_thinking_20251015': clearThinking20251015?.toJson(),
-    'clear_tool_uses_20250919': clearToolUses20250919?.toJson(),
-    'compact_20260112': compact20260112?.toJson(),
-    'supported': supported,
-  };
+        'clear_thinking_20251015': clearThinking20251015?.toJson(),
+        'clear_tool_uses_20250919': clearToolUses20250919?.toJson(),
+        'compact_20260112': compact20260112?.toJson(),
+        'supported': supported,
+      };
 }
 
 /// Typed representation of the `BetaContextManagementConfig` API schema.
@@ -80,20 +98,31 @@ class BetaContextManagementConfig implements SdkJsonModel {
 
   const BetaContextManagementConfig({this.edits});
 
-  BetaContextManagementConfig Function({List<BetaContextManagementConfigEditsItem>? edits}) get copyWith => _copyWith;
+  BetaContextManagementConfig Function(
+          {List<BetaContextManagementConfigEditsItem>? edits})
+      get copyWith => _copyWith;
 
-  BetaContextManagementConfig _copyWith({Object? edits = sdkOmittedValue}) => BetaContextManagementConfig(
-    edits: identical(edits, sdkOmittedValue) ? this.edits : edits as List<BetaContextManagementConfigEditsItem>?,
-  );
+  BetaContextManagementConfig _copyWith({Object? edits = sdkOmittedValue}) =>
+      BetaContextManagementConfig(
+        edits: identical(edits, sdkOmittedValue)
+            ? this.edits
+            : edits as List<BetaContextManagementConfigEditsItem>?,
+      );
 
-  factory BetaContextManagementConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaContextManagementConfig(
-    edits: (json['edits'] as List?)?.map((e) => BetaContextManagementConfigEditsItem.fromJson(e)).toList(),
-  ), json);
+  factory BetaContextManagementConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaContextManagementConfig(
+            edits: (json['edits'] as List?)
+                ?.map((e) => BetaContextManagementConfigEditsItem.fromJson(e))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (edits case final value?) 'edits': value.map((item) => item.toJson()).toList(),
-  };
+        if (edits case final value?)
+          'edits': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 sealed class BetaContextManagementConfigEditsItem extends SdkUnion {
@@ -103,13 +132,15 @@ sealed class BetaContextManagementConfigEditsItem extends SdkUnion {
       try {
         final value = BetaClearToolUses20250919.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaContextManagementConfigEditsItemClearToolUses20250919(value);
+          return BetaContextManagementConfigEditsItemClearToolUses20250919(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaClearThinking20251015.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaContextManagementConfigEditsItemClearThinking20251015(value);
+          return BetaContextManagementConfigEditsItemClearThinking20251015(
+              value);
         }
       } catch (_) {}
       try {
@@ -121,54 +152,61 @@ sealed class BetaContextManagementConfigEditsItem extends SdkUnion {
     }
     try {
       return BetaContextManagementConfigEditsItemClearToolUses20250919(
-        BetaClearToolUses20250919.fromJson(json as Map<String, dynamic>)
-      );
+          BetaClearToolUses20250919.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaContextManagementConfigEditsItemClearThinking20251015(
-        BetaClearThinking20251015.fromJson(json as Map<String, dynamic>)
-      );
+          BetaClearThinking20251015.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaContextManagementConfigEditsItemCompact20260112(
-        BetaCompact20260112.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCompact20260112.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "clear_thinking_20251015",
-        "clear_tool_uses_20250919",
-        "compact_20260112",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "clear_thinking_20251015",
+          "clear_tool_uses_20250919",
+          "compact_20260112",
+        }.contains(json["type"])) {
       return UnknownBetaContextManagementConfigEditsItem(json);
     }
-    throw FormatException("No variant matched for BetaContextManagementConfigEditsItem");
+    throw FormatException(
+        "No variant matched for BetaContextManagementConfigEditsItem");
   }
 }
 
-final class BetaContextManagementConfigEditsItemClearToolUses20250919 extends BetaContextManagementConfigEditsItem {
+final class BetaContextManagementConfigEditsItemClearToolUses20250919
+    extends BetaContextManagementConfigEditsItem {
   final BetaClearToolUses20250919 value;
   const BetaContextManagementConfigEditsItemClearToolUses20250919(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaContextManagementConfigEditsItemClearThinking20251015 extends BetaContextManagementConfigEditsItem {
+final class BetaContextManagementConfigEditsItemClearThinking20251015
+    extends BetaContextManagementConfigEditsItem {
   final BetaClearThinking20251015 value;
   const BetaContextManagementConfigEditsItemClearThinking20251015(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaContextManagementConfigEditsItemCompact20260112 extends BetaContextManagementConfigEditsItem {
+final class BetaContextManagementConfigEditsItemCompact20260112
+    extends BetaContextManagementConfigEditsItem {
   final BetaCompact20260112 value;
   const BetaContextManagementConfigEditsItemCompact20260112(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaContextManagementConfigEditsItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaContextManagementConfigEditsItem extends BetaContextManagementConfigEditsItem {
+final class UnknownBetaContextManagementConfigEditsItem
+    extends BetaContextManagementConfigEditsItem {
   final Map<String, dynamic> raw;
   const UnknownBetaContextManagementConfigEditsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

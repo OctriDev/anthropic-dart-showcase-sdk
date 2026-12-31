@@ -8,12 +8,16 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsWriteToolConfigParams implements SdkJsonModel {
   /// Optional `string` value serialized in the `type` wire field.
   final BetaManagedAgentsWriteToolConfigParamsType? type;
+
   /// Must be "write".
   final BetaManagedAgentsWriteToolConfigParamsName name;
+
   /// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
   final bool? enabled;
+
   /// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
   final BetaManagedAgentsPermissionPolicy? permissionPolicy;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -37,36 +41,56 @@ class BetaManagedAgentsWriteToolConfigParams implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
     Object? permissionPolicy = sdkOmittedValue,
-  }) => BetaManagedAgentsWriteToolConfigParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsWriteToolConfigParamsType?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as BetaManagedAgentsWriteToolConfigParamsName,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-    permissionPolicy: identical(
-      permissionPolicy,
-      sdkOmittedValue,
-    ) ? this.permissionPolicy : permissionPolicy as BetaManagedAgentsPermissionPolicy?,
-    clear: clear,
-  );
+  }) =>
+      BetaManagedAgentsWriteToolConfigParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsWriteToolConfigParamsType?,
+        name: identical(name, sdkOmittedValue)
+            ? this.name
+            : name as BetaManagedAgentsWriteToolConfigParamsName,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+        permissionPolicy: identical(
+          permissionPolicy,
+          sdkOmittedValue,
+        )
+            ? this.permissionPolicy
+            : permissionPolicy as BetaManagedAgentsPermissionPolicy?,
+        clear: clear,
+      );
 
-  factory BetaManagedAgentsWriteToolConfigParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsWriteToolConfigParams(
-    type: json['type'] != null ? BetaManagedAgentsWriteToolConfigParamsType.fromJson(json['type'] as String) : null,
-    name: sdkRequired<BetaManagedAgentsWriteToolConfigParamsName>(
-      json['name'] != null ? BetaManagedAgentsWriteToolConfigParamsName.fromJson(json['name'] as String) : null,
-      'name',
-    ),
-    enabled: json['enabled'] as bool?,
-    permissionPolicy: json['permission_policy'] != null
-      ? BetaManagedAgentsPermissionPolicy.fromJson(json['permission_policy'])
-      : null,
-  ), json);
+  factory BetaManagedAgentsWriteToolConfigParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsWriteToolConfigParams(
+            type: json['type'] != null
+                ? BetaManagedAgentsWriteToolConfigParamsType.fromJson(
+                    json['type'] as String)
+                : null,
+            name: sdkRequired<BetaManagedAgentsWriteToolConfigParamsName>(
+              json['name'] != null
+                  ? BetaManagedAgentsWriteToolConfigParamsName.fromJson(
+                      json['name'] as String)
+                  : null,
+              'name',
+            ),
+            enabled: json['enabled'] as bool?,
+            permissionPolicy: json['permission_policy'] != null
+                ? BetaManagedAgentsPermissionPolicy.fromJson(
+                    json['permission_policy'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'enabled', 'permission_policy'}),
-    if (type case final value?) 'type': value.toJson(),
-    'name': name.toJson(),
-    if (enabled case final value?) 'enabled': value,
-    if (permissionPolicy case final value?) 'permission_policy': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'enabled', 'permission_policy'}),
+        if (type case final value?) 'type': value.toJson(),
+        'name': name.toJson(),
+        if (enabled case final value?) 'enabled': value,
+        if (permissionPolicy case final value?)
+          'permission_policy': value.toJson(),
+      };
 }

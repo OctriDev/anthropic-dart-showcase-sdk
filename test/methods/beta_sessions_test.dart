@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_sessions.dart' as beta_sessions_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_sessions.dart'
+    as beta_sessions_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -20,7 +22,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('archiveBetaSessions answers 400 with its declared error body', () async {
+    test('archiveBetaSessions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('archiveBetaSessions', '400');
       await example.expectError(
         400,
@@ -37,7 +40,8 @@ void main() {
       final example = MethodExample('createBetaSessions');
       final actual = await beta_sessions_methods.createBetaSessions(
         config,
-        agent: BetaManagedAgentsCreateSessionAgentUnionParams.fromJson('agent_011CZkYpogX7uDKUyvBTophP'),
+        agent: BetaManagedAgentsCreateSessionAgentUnionParams.fromJson(
+            'agent_011CZkYpogX7uDKUyvBTophP'),
         environmentId: 'env_011CZkZ9X2dpNyB7HsEFoRfW',
         anthropicBeta: ['anthropic-beta'],
         anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
@@ -51,13 +55,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createBetaSessions answers 400 with its declared error body', () async {
+    test('createBetaSessions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createBetaSessions', '400');
       await example.expectError(
         400,
         () => beta_sessions_methods.createBetaSessions(
           config,
-          agent: BetaManagedAgentsCreateSessionAgentUnionParams.fromJson('agent_011CZkYpogX7uDKUyvBTophP'),
+          agent: BetaManagedAgentsCreateSessionAgentUnionParams.fromJson(
+              'agent_011CZkYpogX7uDKUyvBTophP'),
           environmentId: 'env_011CZkZ9X2dpNyB7HsEFoRfW',
           anthropicBeta: ['anthropic-beta'],
           anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
@@ -82,7 +88,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteBetaSessions answers 400 with its declared error body', () async {
+    test('deleteBetaSessions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteBetaSessions', '400');
       await example.expectError(
         400,
@@ -154,7 +161,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaSessions answers 400 with its declared error body', () async {
+    test('retrieveBetaSessions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveBetaSessions', '400');
       await example.expectError(
         400,
@@ -183,7 +191,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateBetaSessions answers 400 with its declared error body', () async {
+    test('updateBetaSessions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateBetaSessions', '400');
       await example.expectError(
         400,

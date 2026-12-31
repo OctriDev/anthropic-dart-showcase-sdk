@@ -10,89 +10,117 @@ sealed class ContentBlockDeltaEventDelta extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = TextContentBlockDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockDeltaEventDeltaText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ContentBlockDeltaEventDeltaText(value);
+        }
       } catch (_) {}
       try {
         final value = InputJsonContentBlockDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockDeltaEventDeltaInputJson(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ContentBlockDeltaEventDeltaInputJson(value);
+        }
       } catch (_) {}
       try {
         final value = CitationsDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockDeltaEventDeltaCitations(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ContentBlockDeltaEventDeltaCitations(value);
+        }
       } catch (_) {}
       try {
         final value = ThinkingContentBlockDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockDeltaEventDeltaThinking(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ContentBlockDeltaEventDeltaThinking(value);
+        }
       } catch (_) {}
       try {
         final value = SignatureContentBlockDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockDeltaEventDeltaSignature(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ContentBlockDeltaEventDeltaSignature(value);
+        }
       } catch (_) {}
     }
     try {
-      return ContentBlockDeltaEventDeltaText(TextContentBlockDelta.fromJson(json as Map<String, dynamic>));
+      return ContentBlockDeltaEventDeltaText(
+          TextContentBlockDelta.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ContentBlockDeltaEventDeltaInputJson(InputJsonContentBlockDelta.fromJson(json as Map<String, dynamic>));
+      return ContentBlockDeltaEventDeltaInputJson(
+          InputJsonContentBlockDelta.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ContentBlockDeltaEventDeltaCitations(CitationsDelta.fromJson(json as Map<String, dynamic>));
+      return ContentBlockDeltaEventDeltaCitations(
+          CitationsDelta.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ContentBlockDeltaEventDeltaThinking(ThinkingContentBlockDelta.fromJson(json as Map<String, dynamic>));
+      return ContentBlockDeltaEventDeltaThinking(
+          ThinkingContentBlockDelta.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ContentBlockDeltaEventDeltaSignature(SignatureContentBlockDelta.fromJson(json as Map<String, dynamic>));
+      return ContentBlockDeltaEventDeltaSignature(
+          SignatureContentBlockDelta.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "citations_delta",
-        "input_json_delta",
-        "signature_delta",
-        "text_delta",
-        "thinking_delta",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "citations_delta",
+          "input_json_delta",
+          "signature_delta",
+          "text_delta",
+          "thinking_delta",
+        }.contains(json["type"])) {
       return UnknownContentBlockDeltaEventDelta(json);
     }
     throw FormatException("No variant matched for ContentBlockDeltaEventDelta");
   }
 }
 
-final class ContentBlockDeltaEventDeltaText extends ContentBlockDeltaEventDelta {
+final class ContentBlockDeltaEventDeltaText
+    extends ContentBlockDeltaEventDelta {
   final TextContentBlockDelta value;
   const ContentBlockDeltaEventDeltaText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ContentBlockDeltaEventDeltaInputJson extends ContentBlockDeltaEventDelta {
+final class ContentBlockDeltaEventDeltaInputJson
+    extends ContentBlockDeltaEventDelta {
   final InputJsonContentBlockDelta value;
   const ContentBlockDeltaEventDeltaInputJson(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ContentBlockDeltaEventDeltaCitations extends ContentBlockDeltaEventDelta {
+final class ContentBlockDeltaEventDeltaCitations
+    extends ContentBlockDeltaEventDelta {
   final CitationsDelta value;
   const ContentBlockDeltaEventDeltaCitations(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ContentBlockDeltaEventDeltaThinking extends ContentBlockDeltaEventDelta {
+final class ContentBlockDeltaEventDeltaThinking
+    extends ContentBlockDeltaEventDelta {
   final ThinkingContentBlockDelta value;
   const ContentBlockDeltaEventDeltaThinking(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ContentBlockDeltaEventDeltaSignature extends ContentBlockDeltaEventDelta {
+final class ContentBlockDeltaEventDeltaSignature
+    extends ContentBlockDeltaEventDelta {
   final SignatureContentBlockDelta value;
   const ContentBlockDeltaEventDeltaSignature(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ContentBlockDeltaEventDelta] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownContentBlockDeltaEventDelta extends ContentBlockDeltaEventDelta {
+final class UnknownContentBlockDeltaEventDelta
+    extends ContentBlockDeltaEventDelta {
   final Map<String, dynamic> raw;
   const UnknownContentBlockDeltaEventDelta(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

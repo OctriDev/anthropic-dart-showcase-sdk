@@ -5,11 +5,14 @@ part of 'shared_beta_managed_agents.dart';
 
 // shared_beta_managed_agents domain models
 /// Indicates that context compaction (summarization) occurred during the session.
-class BetaManagedAgentsAgentThreadContextCompactedEvent implements SdkJsonModel {
+class BetaManagedAgentsAgentThreadContextCompactedEvent
+    implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsAgentThreadContextCompactedEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// Timestamp when compaction was processed.
   final String processedAt;
 
@@ -29,28 +32,39 @@ class BetaManagedAgentsAgentThreadContextCompactedEvent implements SdkJsonModel 
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? processedAt = sdkOmittedValue,
-  }) => BetaManagedAgentsAgentThreadContextCompactedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsAgentThreadContextCompactedEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String,
-  );
+  }) =>
+      BetaManagedAgentsAgentThreadContextCompactedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsAgentThreadContextCompactedEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String,
+      );
 
-  factory BetaManagedAgentsAgentThreadContextCompactedEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsAgentThreadContextCompactedEvent(
-    type: sdkRequired<BetaManagedAgentsAgentThreadContextCompactedEventType>(
-      json['type'] != null
-        ? BetaManagedAgentsAgentThreadContextCompactedEventType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    processedAt: sdkRequired<String>(json['processed_at'] as String?, 'processed_at'),
-  ), json);
+  factory BetaManagedAgentsAgentThreadContextCompactedEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsAgentThreadContextCompactedEvent(
+            type: sdkRequired<
+                BetaManagedAgentsAgentThreadContextCompactedEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsAgentThreadContextCompactedEventType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            processedAt: sdkRequired<String>(
+                json['processed_at'] as String?, 'processed_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'processed_at': processedAt,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'processed_at': processedAt,
+      };
 }

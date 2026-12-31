@@ -15,41 +15,57 @@ class BetaBrowserStateTabEntry implements SdkJsonModel {
   /// Whether this tab is the active tab after this call. Whenever `tabs` is non-empty, exactly one entry is marked
   /// `active: true`.
   final bool? active;
+
   /// The caller-assigned identifier for this tab, unique within the inventory.
   final String tabId;
+
   /// The title of the page the tab is showing. May be empty.
   final String title;
+
   /// The URL of the page the tab is showing. May be empty.
   final String url;
 
-  const BetaBrowserStateTabEntry({this.active, required this.tabId, required this.title, required this.url});
+  const BetaBrowserStateTabEntry(
+      {this.active,
+      required this.tabId,
+      required this.title,
+      required this.url});
 
-  BetaBrowserStateTabEntry Function({bool? active, String tabId, String title, String url}) get copyWith => _copyWith;
+  BetaBrowserStateTabEntry Function(
+      {bool? active,
+      String tabId,
+      String title,
+      String url}) get copyWith => _copyWith;
 
   BetaBrowserStateTabEntry _copyWith({
     Object? active = sdkOmittedValue,
     Object? tabId = sdkOmittedValue,
     Object? title = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => BetaBrowserStateTabEntry(
-    active: identical(active, sdkOmittedValue) ? this.active : active as bool?,
-    tabId: identical(tabId, sdkOmittedValue) ? this.tabId : tabId as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      BetaBrowserStateTabEntry(
+        active:
+            identical(active, sdkOmittedValue) ? this.active : active as bool?,
+        tabId: identical(tabId, sdkOmittedValue) ? this.tabId : tabId as String,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory BetaBrowserStateTabEntry.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaBrowserStateTabEntry(
-    active: json['active'] as bool?,
-    tabId: sdkRequired<String>(json['tab_id'] as String?, 'tab_id'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory BetaBrowserStateTabEntry.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaBrowserStateTabEntry(
+            active: json['active'] as bool?,
+            tabId: sdkRequired<String>(json['tab_id'] as String?, 'tab_id'),
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (active case final value?) 'active': value,
-    'tab_id': tabId,
-    'title': title,
-    'url': url,
-  };
+        if (active case final value?) 'active': value,
+        'tab_id': tabId,
+        'title': title,
+        'url': url,
+      };
 }

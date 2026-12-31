@@ -11,30 +11,43 @@ part of 'shared_beta_dream.dart';
 class BetaDream implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaDreamType type;
+
   /// Required `string` value serialized in the `id` wire field.
   final String id;
+
   /// Required array value serialized in the `inputs` wire field.
   final List<BetaDreamInput> inputs;
+
   /// Required array value serialized in the `outputs` wire field.
   final List<BetaDreamOutput> outputs;
+
   /// Lifecycle status of a Dream.
   final BetaDreamStatus status;
+
   /// A timestamp in RFC 3339 format
   final String createdAt;
+
   /// Required API value serialized in the `ended_at` wire field.
   final String? endedAt;
+
   /// Required API value serialized in the `archived_at` wire field.
   final String? archivedAt;
+
   /// Required API value serialized in the `error` wire field.
   final BetaDreamError? error;
+
   /// Model identifier and configuration applied to every pipeline stage. Same wire shape as the Agents API ModelConfig.
   final BetaDreamModelConfig model;
+
   /// Required `string` value serialized in the `instructions` wire field.
   final String? instructions;
+
   /// Required `string` value serialized in the `session_id` wire field.
   final String? sessionId;
+
   /// Cumulative token usage for the dream across every pipeline stage.
   final BetaDreamUsage usage;
+
   /// Required object value serialized in the `output_behavior` wire field.
   final BetaOutputBehavior outputBehavior;
 
@@ -87,79 +100,126 @@ class BetaDream implements SdkJsonModel {
     Object? sessionId = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
     Object? outputBehavior = sdkOmittedValue,
-  }) => BetaDream(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaDreamType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    inputs: identical(inputs, sdkOmittedValue) ? this.inputs : inputs as List<BetaDreamInput>,
-    outputs: identical(outputs, sdkOmittedValue) ? this.outputs : outputs as List<BetaDreamOutput>,
-    status: identical(status, sdkOmittedValue) ? this.status : status as BetaDreamStatus,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    endedAt: identical(endedAt, sdkOmittedValue) ? this.endedAt : endedAt as String?,
-    archivedAt: identical(archivedAt, sdkOmittedValue) ? this.archivedAt : archivedAt as String?,
-    error: identical(error, sdkOmittedValue) ? this.error : error as BetaDreamError?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as BetaDreamModelConfig,
-    instructions: identical(instructions, sdkOmittedValue) ? this.instructions : instructions as String?,
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String?,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as BetaDreamUsage,
-    outputBehavior: identical(
-      outputBehavior,
-      sdkOmittedValue,
-    ) ? this.outputBehavior : outputBehavior as BetaOutputBehavior,
-  );
+  }) =>
+      BetaDream(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaDreamType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        inputs: identical(inputs, sdkOmittedValue)
+            ? this.inputs
+            : inputs as List<BetaDreamInput>,
+        outputs: identical(outputs, sdkOmittedValue)
+            ? this.outputs
+            : outputs as List<BetaDreamOutput>,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as BetaDreamStatus,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        endedAt: identical(endedAt, sdkOmittedValue)
+            ? this.endedAt
+            : endedAt as String?,
+        archivedAt: identical(archivedAt, sdkOmittedValue)
+            ? this.archivedAt
+            : archivedAt as String?,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as BetaDreamError?,
+        model: identical(model, sdkOmittedValue)
+            ? this.model
+            : model as BetaDreamModelConfig,
+        instructions: identical(instructions, sdkOmittedValue)
+            ? this.instructions
+            : instructions as String?,
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String?,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as BetaDreamUsage,
+        outputBehavior: identical(
+          outputBehavior,
+          sdkOmittedValue,
+        )
+            ? this.outputBehavior
+            : outputBehavior as BetaOutputBehavior,
+      );
 
-  factory BetaDream.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaDream(
-    type: sdkRequired<BetaDreamType>(
-      json['type'] != null ? BetaDreamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    inputs: sdkRequired<List<BetaDreamInput>>(
-      (json['inputs'] as List?)?.map((e) => BetaDreamInput.fromJson(e)).toList(),
-      'inputs',
-    ),
-    outputs: sdkRequired<List<BetaDreamOutput>>(
-      (json['outputs'] as List?)?.map((e) => BetaDreamOutput.fromJson(e)).toList(),
-      'outputs',
-    ),
-    status: sdkRequired<BetaDreamStatus>(
-      json['status'] != null ? BetaDreamStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    endedAt: json['ended_at'] as String?,
-    archivedAt: json['archived_at'] as String?,
-    error: json['error'] != null ? BetaDreamError.fromJson(json['error'] as Map<String, dynamic>) : null,
-    model: sdkRequired<BetaDreamModelConfig>(
-      json['model'] != null ? BetaDreamModelConfig.fromJson(json['model'] as Map<String, dynamic>) : null,
-      'model',
-    ),
-    instructions: json['instructions'] as String?,
-    sessionId: json['session_id'] as String?,
-    usage: sdkRequired<BetaDreamUsage>(
-      json['usage'] != null ? BetaDreamUsage.fromJson(json['usage'] as Map<String, dynamic>) : null,
-      'usage',
-    ),
-    outputBehavior: sdkRequired<BetaOutputBehavior>(
-      json['output_behavior'] != null ? BetaOutputBehavior.fromJson(json['output_behavior']) : null,
-      'output_behavior',
-    ),
-  ), json);
+  factory BetaDream.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaDream(
+        type: sdkRequired<BetaDreamType>(
+          json['type'] != null
+              ? BetaDreamType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        inputs: sdkRequired<List<BetaDreamInput>>(
+          (json['inputs'] as List?)
+              ?.map((e) => BetaDreamInput.fromJson(e))
+              .toList(),
+          'inputs',
+        ),
+        outputs: sdkRequired<List<BetaDreamOutput>>(
+          (json['outputs'] as List?)
+              ?.map((e) => BetaDreamOutput.fromJson(e))
+              .toList(),
+          'outputs',
+        ),
+        status: sdkRequired<BetaDreamStatus>(
+          json['status'] != null
+              ? BetaDreamStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        endedAt: json['ended_at'] as String?,
+        archivedAt: json['archived_at'] as String?,
+        error: json['error'] != null
+            ? BetaDreamError.fromJson(json['error'] as Map<String, dynamic>)
+            : null,
+        model: sdkRequired<BetaDreamModelConfig>(
+          json['model'] != null
+              ? BetaDreamModelConfig.fromJson(
+                  json['model'] as Map<String, dynamic>)
+              : null,
+          'model',
+        ),
+        instructions: json['instructions'] as String?,
+        sessionId: json['session_id'] as String?,
+        usage: sdkRequired<BetaDreamUsage>(
+          json['usage'] != null
+              ? BetaDreamUsage.fromJson(json['usage'] as Map<String, dynamic>)
+              : null,
+          'usage',
+        ),
+        outputBehavior: sdkRequired<BetaOutputBehavior>(
+          json['output_behavior'] != null
+              ? BetaOutputBehavior.fromJson(json['output_behavior'])
+              : null,
+          'output_behavior',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'inputs': inputs.map((item) => item.toJson()).toList(),
-    'outputs': outputs.map((item) => item.toJson()).toList(),
-    'status': status.toJson(),
-    'created_at': createdAt,
-    'ended_at': endedAt,
-    'archived_at': archivedAt,
-    'error': error?.toJson(),
-    'model': model.toJson(),
-    'instructions': instructions,
-    'session_id': sessionId,
-    'usage': usage.toJson(),
-    'output_behavior': outputBehavior.toJson(),
-  };
+        'type': type.toJson(),
+        'id': id,
+        'inputs': inputs.map((item) => item.toJson()).toList(),
+        'outputs': outputs.map((item) => item.toJson()).toList(),
+        'status': status.toJson(),
+        'created_at': createdAt,
+        'ended_at': endedAt,
+        'archived_at': archivedAt,
+        'error': error?.toJson(),
+        'model': model.toJson(),
+        'instructions': instructions,
+        'session_id': sessionId,
+        'usage': usage.toJson(),
+        'output_behavior': outputBehavior.toJson(),
+      };
 }

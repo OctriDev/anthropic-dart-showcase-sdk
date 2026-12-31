@@ -10,54 +10,64 @@ sealed class RequestWebFetchToolResultBlockContent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = RequestWebFetchToolResultError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestWebFetchToolResultBlockContentError(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RequestWebFetchToolResultBlockContentError(value);
+        }
       } catch (_) {}
       try {
         final value = RequestWebFetchResultBlock.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RequestWebFetchToolResultBlockContentRequestWebFetchResultBlock(value);
+          return RequestWebFetchToolResultBlockContentRequestWebFetchResultBlock(
+              value);
         }
       } catch (_) {}
     }
     try {
       return RequestWebFetchToolResultBlockContentError(
-        RequestWebFetchToolResultError.fromJson(json as Map<String, dynamic>)
-      );
+          RequestWebFetchToolResultError.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RequestWebFetchToolResultBlockContentRequestWebFetchResultBlock(
-        RequestWebFetchResultBlock.fromJson(json as Map<String, dynamic>)
-      );
+          RequestWebFetchResultBlock.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "web_fetch_tool_result_error",
-        "web_fetch_result",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "web_fetch_tool_result_error",
+          "web_fetch_result",
+        }.contains(json["type"])) {
       return UnknownRequestWebFetchToolResultBlockContent(json);
     }
-    throw FormatException("No variant matched for RequestWebFetchToolResultBlockContent");
+    throw FormatException(
+        "No variant matched for RequestWebFetchToolResultBlockContent");
   }
 }
 
-final class RequestWebFetchToolResultBlockContentError extends RequestWebFetchToolResultBlockContent {
+final class RequestWebFetchToolResultBlockContentError
+    extends RequestWebFetchToolResultBlockContent {
   final RequestWebFetchToolResultError value;
   const RequestWebFetchToolResultBlockContentError(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RequestWebFetchToolResultBlockContentRequestWebFetchResultBlock
-  extends RequestWebFetchToolResultBlockContent {
+    extends RequestWebFetchToolResultBlockContent {
   final RequestWebFetchResultBlock value;
-  const RequestWebFetchToolResultBlockContentRequestWebFetchResultBlock(this.value);
-  @override Object? toJson() => value.toJson();
+  const RequestWebFetchToolResultBlockContentRequestWebFetchResultBlock(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestWebFetchToolResultBlockContent] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRequestWebFetchToolResultBlockContent extends RequestWebFetchToolResultBlockContent {
+final class UnknownRequestWebFetchToolResultBlockContent
+    extends RequestWebFetchToolResultBlockContent {
   final Map<String, dynamic> raw;
   const UnknownRequestWebFetchToolResultBlockContent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

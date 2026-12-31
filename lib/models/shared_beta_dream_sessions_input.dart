@@ -8,35 +8,48 @@ part of 'shared_beta_dream.dart';
 class BetaDreamSessionsInput implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaDreamSessionsInputType type;
+
   /// Required array value serialized in the `session_ids` wire field.
   final List<String> sessionIds;
 
   const BetaDreamSessionsInput({required this.type, required this.sessionIds});
 
-  BetaDreamSessionsInput Function({BetaDreamSessionsInputType type, List<String> sessionIds}) get copyWith => _copyWith;
+  BetaDreamSessionsInput Function(
+      {BetaDreamSessionsInputType type,
+      List<String> sessionIds}) get copyWith => _copyWith;
 
   BetaDreamSessionsInput _copyWith({
     Object? type = sdkOmittedValue,
     Object? sessionIds = sdkOmittedValue,
-  }) => BetaDreamSessionsInput(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaDreamSessionsInputType,
-    sessionIds: identical(sessionIds, sdkOmittedValue) ? this.sessionIds : sessionIds as List<String>,
-  );
+  }) =>
+      BetaDreamSessionsInput(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaDreamSessionsInputType,
+        sessionIds: identical(sessionIds, sdkOmittedValue)
+            ? this.sessionIds
+            : sessionIds as List<String>,
+      );
 
-  factory BetaDreamSessionsInput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaDreamSessionsInput(
-    type: sdkRequired<BetaDreamSessionsInputType>(
-      json['type'] != null ? BetaDreamSessionsInputType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sessionIds: sdkRequired<List<String>>(
-      (json['session_ids'] as List?)?.map((e) => e as String).toList(),
-      'session_ids',
-    ),
-  ), json);
+  factory BetaDreamSessionsInput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaDreamSessionsInput(
+            type: sdkRequired<BetaDreamSessionsInputType>(
+              json['type'] != null
+                  ? BetaDreamSessionsInputType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sessionIds: sdkRequired<List<String>>(
+              (json['session_ids'] as List?)?.map((e) => e as String).toList(),
+              'session_ids',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'session_ids': sessionIds,
-  };
+        'type': type.toJson(),
+        'session_ids': sessionIds,
+      };
 }

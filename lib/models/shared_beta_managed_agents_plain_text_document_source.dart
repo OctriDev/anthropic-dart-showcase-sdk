@@ -8,12 +8,15 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsPlainTextDocumentSource implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsPlainTextDocumentSourceType type;
+
   /// MIME type of the text content. Must be "text/plain".
   final BetaManagedAgentsPlainTextDocumentSourceMediaType mediaType;
+
   /// The plain text content.
   final String data;
 
-  const BetaManagedAgentsPlainTextDocumentSource({required this.type, required this.mediaType, required this.data});
+  const BetaManagedAgentsPlainTextDocumentSource(
+      {required this.type, required this.mediaType, required this.data});
 
   BetaManagedAgentsPlainTextDocumentSource Function({
     BetaManagedAgentsPlainTextDocumentSourceType type,
@@ -25,34 +28,47 @@ class BetaManagedAgentsPlainTextDocumentSource implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? mediaType = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => BetaManagedAgentsPlainTextDocumentSource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsPlainTextDocumentSourceType,
-    mediaType: identical(
-      mediaType,
-      sdkOmittedValue,
-    ) ? this.mediaType : mediaType as BetaManagedAgentsPlainTextDocumentSourceMediaType,
-    data: identical(data, sdkOmittedValue) ? this.data : data as String,
-  );
+  }) =>
+      BetaManagedAgentsPlainTextDocumentSource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsPlainTextDocumentSourceType,
+        mediaType: identical(
+          mediaType,
+          sdkOmittedValue,
+        )
+            ? this.mediaType
+            : mediaType as BetaManagedAgentsPlainTextDocumentSourceMediaType,
+        data: identical(data, sdkOmittedValue) ? this.data : data as String,
+      );
 
-  factory BetaManagedAgentsPlainTextDocumentSource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsPlainTextDocumentSource(
-    type: sdkRequired<BetaManagedAgentsPlainTextDocumentSourceType>(
-      json['type'] != null ? BetaManagedAgentsPlainTextDocumentSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    mediaType: sdkRequired<BetaManagedAgentsPlainTextDocumentSourceMediaType>(
-      json['media_type'] != null
-        ? BetaManagedAgentsPlainTextDocumentSourceMediaType.fromJson(json['media_type'] as String)
-        : null,
-      'media_type',
-    ),
-    data: sdkRequired<String>(json['data'] as String?, 'data'),
-  ), json);
+  factory BetaManagedAgentsPlainTextDocumentSource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsPlainTextDocumentSource(
+            type: sdkRequired<BetaManagedAgentsPlainTextDocumentSourceType>(
+              json['type'] != null
+                  ? BetaManagedAgentsPlainTextDocumentSourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            mediaType:
+                sdkRequired<BetaManagedAgentsPlainTextDocumentSourceMediaType>(
+              json['media_type'] != null
+                  ? BetaManagedAgentsPlainTextDocumentSourceMediaType.fromJson(
+                      json['media_type'] as String)
+                  : null,
+              'media_type',
+            ),
+            data: sdkRequired<String>(json['data'] as String?, 'data'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'media_type': mediaType.toJson(),
-    'data': data,
-  };
+        'type': type.toJson(),
+        'media_type': mediaType.toJson(),
+        'data': data,
+      };
 }

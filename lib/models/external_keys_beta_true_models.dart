@@ -7,29 +7,41 @@ part of 'external_keys_beta_true.dart';
 sealed class BetaExternalKeyCreateParamsDisplayName extends SdkUnion {
   const BetaExternalKeyCreateParamsDisplayName();
   factory BetaExternalKeyCreateParamsDisplayName.fromJson(Object? json) {
-    if (json is String) { return BetaExternalKeyCreateParamsDisplayNameString(json); }
-    throw FormatException("No variant matched for BetaExternalKeyCreateParamsDisplayName");
+    if (json is String) {
+      return BetaExternalKeyCreateParamsDisplayNameString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaExternalKeyCreateParamsDisplayName");
   }
 }
 
-final class BetaExternalKeyCreateParamsDisplayNameString extends BetaExternalKeyCreateParamsDisplayName {
+final class BetaExternalKeyCreateParamsDisplayNameString
+    extends BetaExternalKeyCreateParamsDisplayName {
   final String value;
   const BetaExternalKeyCreateParamsDisplayNameString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `BetaExternalKeyCreateParams` API schema.
 class BetaExternalKeyCreateParams implements SdkJsonModel {
   /// Human-friendly display name.
   final String? displayName;
+
   /// Data residency geo. Only `us` is supported.
   final BetaExternalKeyCreateParamsGeo? geo;
+
   /// KMS provider identity and auth coordinates.
   final BetaExternalKeyCreateParamsProviderConfig providerConfig;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaExternalKeyCreateParams({this.displayName, this.geo, required this.providerConfig, this.clear = const {}});
+  const BetaExternalKeyCreateParams(
+      {this.displayName,
+      this.geo,
+      required this.providerConfig,
+      this.clear = const {}});
 
   BetaExternalKeyCreateParams Function({
     String? displayName,
@@ -41,34 +53,48 @@ class BetaExternalKeyCreateParams implements SdkJsonModel {
     Object? displayName = sdkOmittedValue,
     Object? geo = sdkOmittedValue,
     Object? providerConfig = sdkOmittedValue,
-  }) => BetaExternalKeyCreateParams(
-    displayName: identical(displayName, sdkOmittedValue) ? this.displayName : displayName as String?,
-    geo: identical(geo, sdkOmittedValue) ? this.geo : geo as BetaExternalKeyCreateParamsGeo?,
-    providerConfig: identical(
-      providerConfig,
-      sdkOmittedValue,
-    ) ? this.providerConfig : providerConfig as BetaExternalKeyCreateParamsProviderConfig,
-    clear: clear,
-  );
+  }) =>
+      BetaExternalKeyCreateParams(
+        displayName: identical(displayName, sdkOmittedValue)
+            ? this.displayName
+            : displayName as String?,
+        geo: identical(geo, sdkOmittedValue)
+            ? this.geo
+            : geo as BetaExternalKeyCreateParamsGeo?,
+        providerConfig: identical(
+          providerConfig,
+          sdkOmittedValue,
+        )
+            ? this.providerConfig
+            : providerConfig as BetaExternalKeyCreateParamsProviderConfig,
+        clear: clear,
+      );
 
-  factory BetaExternalKeyCreateParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaExternalKeyCreateParams(
-    displayName: json['display_name'] as String?,
-    geo: json['geo'] != null ? BetaExternalKeyCreateParamsGeo.fromJson(json['geo'] as String) : null,
-    providerConfig: sdkRequired<BetaExternalKeyCreateParamsProviderConfig>(
-      json['provider_config'] != null
-        ? BetaExternalKeyCreateParamsProviderConfig.fromJson(json['provider_config'])
-        : null,
-      'provider_config',
-    ),
-  ), json);
+  factory BetaExternalKeyCreateParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaExternalKeyCreateParams(
+            displayName: json['display_name'] as String?,
+            geo: json['geo'] != null
+                ? BetaExternalKeyCreateParamsGeo.fromJson(json['geo'] as String)
+                : null,
+            providerConfig:
+                sdkRequired<BetaExternalKeyCreateParamsProviderConfig>(
+              json['provider_config'] != null
+                  ? BetaExternalKeyCreateParamsProviderConfig.fromJson(
+                      json['provider_config'])
+                  : null,
+              'provider_config',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'display_name'}),
-    if (displayName case final value?) 'display_name': value,
-    if (geo case final value?) 'geo': value.toJson(),
-    'provider_config': providerConfig.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'display_name'}),
+        if (displayName case final value?) 'display_name': value,
+        if (geo case final value?) 'geo': value.toJson(),
+        'provider_config': providerConfig.toJson(),
+      };
 }
 
 sealed class BetaExternalKeyCreateParamsProviderConfig extends SdkUnion {
@@ -77,97 +103,125 @@ sealed class BetaExternalKeyCreateParamsProviderConfig extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaAwsExternalKeyConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaExternalKeyCreateParamsProviderConfigAws(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaExternalKeyCreateParamsProviderConfigAws(value);
+        }
       } catch (_) {}
       try {
         final value = BetaGcpExternalKeyConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaExternalKeyCreateParamsProviderConfigGcp(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaExternalKeyCreateParamsProviderConfigGcp(value);
+        }
       } catch (_) {}
       try {
         final value = BetaAzureExternalKeyConfigParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaExternalKeyCreateParamsProviderConfigAzure(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaExternalKeyCreateParamsProviderConfigAzure(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaExternalKeyCreateParamsProviderConfigAws(
-        BetaAwsExternalKeyConfig.fromJson(json as Map<String, dynamic>)
-      );
+          BetaAwsExternalKeyConfig.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaExternalKeyCreateParamsProviderConfigGcp(
-        BetaGcpExternalKeyConfig.fromJson(json as Map<String, dynamic>)
-      );
+          BetaGcpExternalKeyConfig.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaExternalKeyCreateParamsProviderConfigAzure(
-        BetaAzureExternalKeyConfigParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaAzureExternalKeyConfigParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"aws", "azure", "gcp"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"aws", "azure", "gcp"}.contains(json["type"])) {
       return UnknownBetaExternalKeyCreateParamsProviderConfig(json);
     }
-    throw FormatException("No variant matched for BetaExternalKeyCreateParamsProviderConfig");
+    throw FormatException(
+        "No variant matched for BetaExternalKeyCreateParamsProviderConfig");
   }
 }
 
-final class BetaExternalKeyCreateParamsProviderConfigAws extends BetaExternalKeyCreateParamsProviderConfig {
+final class BetaExternalKeyCreateParamsProviderConfigAws
+    extends BetaExternalKeyCreateParamsProviderConfig {
   final BetaAwsExternalKeyConfig value;
   const BetaExternalKeyCreateParamsProviderConfigAws(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaExternalKeyCreateParamsProviderConfigGcp extends BetaExternalKeyCreateParamsProviderConfig {
+final class BetaExternalKeyCreateParamsProviderConfigGcp
+    extends BetaExternalKeyCreateParamsProviderConfig {
   final BetaGcpExternalKeyConfig value;
   const BetaExternalKeyCreateParamsProviderConfigGcp(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaExternalKeyCreateParamsProviderConfigAzure extends BetaExternalKeyCreateParamsProviderConfig {
+final class BetaExternalKeyCreateParamsProviderConfigAzure
+    extends BetaExternalKeyCreateParamsProviderConfig {
   final BetaAzureExternalKeyConfigParams value;
   const BetaExternalKeyCreateParamsProviderConfigAzure(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaExternalKeyCreateParamsProviderConfig] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaExternalKeyCreateParamsProviderConfig extends BetaExternalKeyCreateParamsProviderConfig {
+final class UnknownBetaExternalKeyCreateParamsProviderConfig
+    extends BetaExternalKeyCreateParamsProviderConfig {
   final Map<String, dynamic> raw;
   const UnknownBetaExternalKeyCreateParamsProviderConfig(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Opaque-cursor page of external keys, ordered by creation time (newest first).
 class BetaExternalKeyListResponse implements SdkJsonModel {
   /// Required array value serialized in the `data` wire field.
   final List<BetaExternalKey> data;
+
   /// Opaque cursor for the next page, or null if no more results. Pass as `?page=` to fetch the next page.
   final String? nextPage;
 
-  const BetaExternalKeyListResponse({required this.data, required this.nextPage});
+  const BetaExternalKeyListResponse(
+      {required this.data, required this.nextPage});
 
-  BetaExternalKeyListResponse Function({List<BetaExternalKey> data, String? nextPage}) get copyWith => _copyWith;
+  BetaExternalKeyListResponse Function(
+      {List<BetaExternalKey> data, String? nextPage}) get copyWith => _copyWith;
 
   BetaExternalKeyListResponse _copyWith({
     Object? data = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaExternalKeyListResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaExternalKey>,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaExternalKeyListResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaExternalKey>,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaExternalKeyListResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaExternalKeyListResponse(
-    data: sdkRequired<List<BetaExternalKey>>(
-      (json['data'] as List?)?.map((e) => BetaExternalKey.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaExternalKeyListResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaExternalKeyListResponse(
+            data: sdkRequired<List<BetaExternalKey>>(
+              (json['data'] as List?)
+                  ?.map((e) =>
+                      BetaExternalKey.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'next_page': nextPage,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'next_page': nextPage,
+      };
 }

@@ -8,29 +8,40 @@ part of 'shared_beta_thinking.dart';
 class BetaThinkingTurns implements SdkJsonModel {
   /// Required `string` value serialized in the `type` wire field.
   final BetaThinkingTurnsType type;
+
   /// Required `integer` value serialized in the `value` wire field.
   final int value;
 
   const BetaThinkingTurns({required this.type, required this.value});
 
-  BetaThinkingTurns Function({BetaThinkingTurnsType type, int value}) get copyWith => _copyWith;
+  BetaThinkingTurns Function({BetaThinkingTurnsType type, int value})
+      get copyWith => _copyWith;
 
-  BetaThinkingTurns _copyWith({Object? type = sdkOmittedValue, Object? value = sdkOmittedValue}) => BetaThinkingTurns(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaThinkingTurnsType,
-    value: identical(value, sdkOmittedValue) ? this.value : value as int,
-  );
+  BetaThinkingTurns _copyWith(
+          {Object? type = sdkOmittedValue, Object? value = sdkOmittedValue}) =>
+      BetaThinkingTurns(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaThinkingTurnsType,
+        value: identical(value, sdkOmittedValue) ? this.value : value as int,
+      );
 
-  factory BetaThinkingTurns.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaThinkingTurns(
-    type: sdkRequired<BetaThinkingTurnsType>(
-      json['type'] != null ? BetaThinkingTurnsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    value: sdkRequired<int>((json['value'] as num?)?.toInt(), 'value'),
-  ), json);
+  factory BetaThinkingTurns.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaThinkingTurns(
+            type: sdkRequired<BetaThinkingTurnsType>(
+              json['type'] != null
+                  ? BetaThinkingTurnsType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            value: sdkRequired<int>((json['value'] as num?)?.toInt(), 'value'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'value': value,
-  };
+        'type': type.toJson(),
+        'value': value,
+      };
 }

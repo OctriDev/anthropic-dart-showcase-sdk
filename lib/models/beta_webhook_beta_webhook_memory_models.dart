@@ -8,10 +8,13 @@ part of 'beta_webhook_beta_webhook_memory.dart';
 class BetaWebhookMemoryStoreArchivedEventData implements SdkJsonModel {
   /// Required `string` value serialized in the `type` wire field.
   final BetaWebhookMemoryStoreArchivedEventDataType type;
+
   /// ID of the memory store that triggered the event.
   final String id;
+
   /// Required `string` value serialized in the `organization_id` wire field.
   final String organizationId;
+
   /// Required `string` value serialized in the `workspace_id` wire field.
   final String workspaceId;
 
@@ -34,41 +37,59 @@ class BetaWebhookMemoryStoreArchivedEventData implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? organizationId = sdkOmittedValue,
     Object? workspaceId = sdkOmittedValue,
-  }) => BetaWebhookMemoryStoreArchivedEventData(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWebhookMemoryStoreArchivedEventDataType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    organizationId: identical(organizationId, sdkOmittedValue) ? this.organizationId : organizationId as String,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String,
-  );
+  }) =>
+      BetaWebhookMemoryStoreArchivedEventData(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWebhookMemoryStoreArchivedEventDataType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        organizationId: identical(organizationId, sdkOmittedValue)
+            ? this.organizationId
+            : organizationId as String,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String,
+      );
 
-  factory BetaWebhookMemoryStoreArchivedEventData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaWebhookMemoryStoreArchivedEventData(
-    type: sdkRequired<BetaWebhookMemoryStoreArchivedEventDataType>(
-      json['type'] != null ? BetaWebhookMemoryStoreArchivedEventDataType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    organizationId: sdkRequired<String>(json['organization_id'] as String?, 'organization_id'),
-    workspaceId: sdkRequired<String>(json['workspace_id'] as String?, 'workspace_id'),
-  ), json);
+  factory BetaWebhookMemoryStoreArchivedEventData.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebhookMemoryStoreArchivedEventData(
+            type: sdkRequired<BetaWebhookMemoryStoreArchivedEventDataType>(
+              json['type'] != null
+                  ? BetaWebhookMemoryStoreArchivedEventDataType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            organizationId: sdkRequired<String>(
+                json['organization_id'] as String?, 'organization_id'),
+            workspaceId: sdkRequired<String>(
+                json['workspace_id'] as String?, 'workspace_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'organization_id': organizationId,
-    'workspace_id': workspaceId,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'organization_id': organizationId,
+        'workspace_id': workspaceId,
+      };
 }
 
 /// Typed representation of the `BetaWebhookMemoryStoreCreatedEventData` API schema.
 class BetaWebhookMemoryStoreCreatedEventData implements SdkJsonModel {
   /// Required `string` value serialized in the `type` wire field.
   final BetaWebhookMemoryStoreCreatedEventDataType type;
+
   /// ID of the memory store that triggered the event.
   final String id;
+
   /// Required `string` value serialized in the `organization_id` wire field.
   final String organizationId;
+
   /// Required `string` value serialized in the `workspace_id` wire field.
   final String workspaceId;
 
@@ -91,41 +112,59 @@ class BetaWebhookMemoryStoreCreatedEventData implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? organizationId = sdkOmittedValue,
     Object? workspaceId = sdkOmittedValue,
-  }) => BetaWebhookMemoryStoreCreatedEventData(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWebhookMemoryStoreCreatedEventDataType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    organizationId: identical(organizationId, sdkOmittedValue) ? this.organizationId : organizationId as String,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String,
-  );
+  }) =>
+      BetaWebhookMemoryStoreCreatedEventData(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWebhookMemoryStoreCreatedEventDataType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        organizationId: identical(organizationId, sdkOmittedValue)
+            ? this.organizationId
+            : organizationId as String,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String,
+      );
 
-  factory BetaWebhookMemoryStoreCreatedEventData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaWebhookMemoryStoreCreatedEventData(
-    type: sdkRequired<BetaWebhookMemoryStoreCreatedEventDataType>(
-      json['type'] != null ? BetaWebhookMemoryStoreCreatedEventDataType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    organizationId: sdkRequired<String>(json['organization_id'] as String?, 'organization_id'),
-    workspaceId: sdkRequired<String>(json['workspace_id'] as String?, 'workspace_id'),
-  ), json);
+  factory BetaWebhookMemoryStoreCreatedEventData.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebhookMemoryStoreCreatedEventData(
+            type: sdkRequired<BetaWebhookMemoryStoreCreatedEventDataType>(
+              json['type'] != null
+                  ? BetaWebhookMemoryStoreCreatedEventDataType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            organizationId: sdkRequired<String>(
+                json['organization_id'] as String?, 'organization_id'),
+            workspaceId: sdkRequired<String>(
+                json['workspace_id'] as String?, 'workspace_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'organization_id': organizationId,
-    'workspace_id': workspaceId,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'organization_id': organizationId,
+        'workspace_id': workspaceId,
+      };
 }
 
 /// Typed representation of the `BetaWebhookMemoryStoreDeletedEventData` API schema.
 class BetaWebhookMemoryStoreDeletedEventData implements SdkJsonModel {
   /// Required `string` value serialized in the `type` wire field.
   final BetaWebhookMemoryStoreDeletedEventDataType type;
+
   /// ID of the memory store that triggered the event.
   final String id;
+
   /// Required `string` value serialized in the `organization_id` wire field.
   final String organizationId;
+
   /// Required `string` value serialized in the `workspace_id` wire field.
   final String workspaceId;
 
@@ -148,29 +187,44 @@ class BetaWebhookMemoryStoreDeletedEventData implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? organizationId = sdkOmittedValue,
     Object? workspaceId = sdkOmittedValue,
-  }) => BetaWebhookMemoryStoreDeletedEventData(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWebhookMemoryStoreDeletedEventDataType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    organizationId: identical(organizationId, sdkOmittedValue) ? this.organizationId : organizationId as String,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String,
-  );
+  }) =>
+      BetaWebhookMemoryStoreDeletedEventData(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWebhookMemoryStoreDeletedEventDataType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        organizationId: identical(organizationId, sdkOmittedValue)
+            ? this.organizationId
+            : organizationId as String,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String,
+      );
 
-  factory BetaWebhookMemoryStoreDeletedEventData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaWebhookMemoryStoreDeletedEventData(
-    type: sdkRequired<BetaWebhookMemoryStoreDeletedEventDataType>(
-      json['type'] != null ? BetaWebhookMemoryStoreDeletedEventDataType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    organizationId: sdkRequired<String>(json['organization_id'] as String?, 'organization_id'),
-    workspaceId: sdkRequired<String>(json['workspace_id'] as String?, 'workspace_id'),
-  ), json);
+  factory BetaWebhookMemoryStoreDeletedEventData.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebhookMemoryStoreDeletedEventData(
+            type: sdkRequired<BetaWebhookMemoryStoreDeletedEventDataType>(
+              json['type'] != null
+                  ? BetaWebhookMemoryStoreDeletedEventDataType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            organizationId: sdkRequired<String>(
+                json['organization_id'] as String?, 'organization_id'),
+            workspaceId: sdkRequired<String>(
+                json['workspace_id'] as String?, 'workspace_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'organization_id': organizationId,
-    'workspace_id': workspaceId,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'organization_id': organizationId,
+        'workspace_id': workspaceId,
+      };
 }

@@ -8,27 +8,33 @@ sealed class RequestWebSearchToolResultBlockContent extends SdkUnion {
   const RequestWebSearchToolResultBlockContent();
   factory RequestWebSearchToolResultBlockContent.fromJson(Object? json) {
     if (json is List) {
-      return RequestWebSearchToolResultBlockContentList(
-        json.map((item) => RequestWebSearchResultBlock.fromJson(item as Map<String, dynamic>)).toList()
-      );
+      return RequestWebSearchToolResultBlockContentList(json
+          .map((item) => RequestWebSearchResultBlock.fromJson(
+              item as Map<String, dynamic>))
+          .toList());
     }
     try {
       return RequestWebSearchToolResultBlockContentError(
-        RequestWebSearchToolResultError.fromJson(json as Map<String, dynamic>)
-      );
+          RequestWebSearchToolResultError.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for RequestWebSearchToolResultBlockContent");
+    throw FormatException(
+        "No variant matched for RequestWebSearchToolResultBlockContent");
   }
 }
 
-final class RequestWebSearchToolResultBlockContentList extends RequestWebSearchToolResultBlockContent {
+final class RequestWebSearchToolResultBlockContentList
+    extends RequestWebSearchToolResultBlockContent {
   final List<RequestWebSearchResultBlock> value;
   const RequestWebSearchToolResultBlockContentList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
-final class RequestWebSearchToolResultBlockContentError extends RequestWebSearchToolResultBlockContent {
+final class RequestWebSearchToolResultBlockContentError
+    extends RequestWebSearchToolResultBlockContent {
   final RequestWebSearchToolResultError value;
   const RequestWebSearchToolResultBlockContentError(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

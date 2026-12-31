@@ -8,27 +8,33 @@ sealed class ResponseWebSearchToolResultBlockContent extends SdkUnion {
   const ResponseWebSearchToolResultBlockContent();
   factory ResponseWebSearchToolResultBlockContent.fromJson(Object? json) {
     if (json is List) {
-      return ResponseWebSearchToolResultBlockContentList(
-        json.map((item) => ResponseWebSearchResultBlock.fromJson(item as Map<String, dynamic>)).toList()
-      );
+      return ResponseWebSearchToolResultBlockContentList(json
+          .map((item) => ResponseWebSearchResultBlock.fromJson(
+              item as Map<String, dynamic>))
+          .toList());
     }
     try {
       return ResponseWebSearchToolResultBlockContentError(
-        ResponseWebSearchToolResultError.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseWebSearchToolResultError.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for ResponseWebSearchToolResultBlockContent");
+    throw FormatException(
+        "No variant matched for ResponseWebSearchToolResultBlockContent");
   }
 }
 
-final class ResponseWebSearchToolResultBlockContentError extends ResponseWebSearchToolResultBlockContent {
+final class ResponseWebSearchToolResultBlockContentError
+    extends ResponseWebSearchToolResultBlockContent {
   final ResponseWebSearchToolResultError value;
   const ResponseWebSearchToolResultBlockContentError(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseWebSearchToolResultBlockContentList extends ResponseWebSearchToolResultBlockContent {
+final class ResponseWebSearchToolResultBlockContentList
+    extends ResponseWebSearchToolResultBlockContent {
   final List<ResponseWebSearchResultBlock> value;
   const ResponseWebSearchToolResultBlockContentList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

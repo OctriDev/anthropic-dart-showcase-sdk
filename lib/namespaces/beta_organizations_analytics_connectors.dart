@@ -5,25 +5,26 @@ part of '../anthropic.dart';
 
 class BetaOrganizationsAnalyticsConnectorsNamespace {
   final ClientConfig _config;
-  BetaOrganizationsAnalyticsConnectorsNamespace(ClientConfig config) : _config = config;
+  BetaOrganizationsAnalyticsConnectorsNamespace(ClientConfig config)
+      : _config = config;
+
   /// Get per-connector usage for a given day, with cursor-based pagination. Returns connector usage metrics for the
   /// organization, sorted by connector name. Connector names are normalized from their various sources — for example,
   /// "Atlassian MCP server" and "mcp-atlassian" both appear as "atlassian". Use `group_by[]` to break usage out per
   /// member, per RBAC group, or per product surface, and `filter[]` to scope results; the parameter descriptions list
   /// the supported dimensions. Available to organizations on a Claude Enterprise plan. Requires an API key with the
   /// `read:analytics` scope.
-  Future<BetaAnalyticsConnectorsResponse>
-      list(
-          {String? date,
-          String? startingDate,
-          String? endingDate,
-          int? limit,
-          String? page,
-          List<ListBetaOrganizationsAnalyticsConnectorsGroupBy>? groupBy,
-          List<String>? filter,
-          String? orderBy,
-          String? order,
-          RequestOptions? requestOptions}) async {
+  Future<BetaAnalyticsConnectorsResponse> list(
+      {String? date,
+      String? startingDate,
+      String? endingDate,
+      int? limit,
+      String? page,
+      List<ListBetaOrganizationsAnalyticsConnectorsGroupBy>? groupBy,
+      List<String>? filter,
+      String? orderBy,
+      String? order,
+      RequestOptions? requestOptions}) async {
     return connectors_methods.listBetaOrganizationsAnalyticsConnectors(
       _config,
       date: date,
@@ -71,5 +72,4 @@ class BetaOrganizationsAnalyticsConnectorsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

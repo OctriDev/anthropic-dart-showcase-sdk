@@ -9,32 +9,47 @@ class ThinkingContentBlockDelta implements SdkJsonModel {
   /// The incremental `thinking` text for this content block. Concatenate the `thinking` values of successive
   /// `thinking_delta` events to assemble the block's full `thinking` value.
   final String thinking;
+
   /// Required `string` value serialized in the `type` wire field.
   final ThinkingContentBlockDeltaType type;
 
   const ThinkingContentBlockDelta({required this.thinking, required this.type});
 
-  ThinkingContentBlockDelta Function({String thinking, ThinkingContentBlockDeltaType type}) get copyWith => _copyWith;
+  ThinkingContentBlockDelta Function(
+      {String thinking,
+      ThinkingContentBlockDeltaType type}) get copyWith => _copyWith;
 
   ThinkingContentBlockDelta _copyWith({
     Object? thinking = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ThinkingContentBlockDelta(
-    thinking: identical(thinking, sdkOmittedValue) ? this.thinking : thinking as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ThinkingContentBlockDeltaType,
-  );
+  }) =>
+      ThinkingContentBlockDelta(
+        thinking: identical(thinking, sdkOmittedValue)
+            ? this.thinking
+            : thinking as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ThinkingContentBlockDeltaType,
+      );
 
-  factory ThinkingContentBlockDelta.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ThinkingContentBlockDelta(
-    thinking: sdkRequired<String>(json['thinking'] as String?, 'thinking'),
-    type: sdkRequired<ThinkingContentBlockDeltaType>(
-      json['type'] != null ? ThinkingContentBlockDeltaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ThinkingContentBlockDelta.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ThinkingContentBlockDelta(
+            thinking:
+                sdkRequired<String>(json['thinking'] as String?, 'thinking'),
+            type: sdkRequired<ThinkingContentBlockDeltaType>(
+              json['type'] != null
+                  ? ThinkingContentBlockDeltaType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'thinking': thinking,
-    'type': type.toJson(),
-  };
+        'thinking': thinking,
+        'type': type.toJson(),
+      };
 }

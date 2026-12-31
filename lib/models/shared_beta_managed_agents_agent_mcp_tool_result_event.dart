@@ -8,14 +8,19 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsAgentMcpToolResultEvent implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsAgentMcpToolResultEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// The id of the `agent.mcp_tool_use` event this result corresponds to.
   final String mcpToolUseId;
+
   /// The result content returned by the tool.
   final List<BetaManagedAgentsToolResultContentBlock>? content;
+
   /// Whether the tool execution resulted in an error.
   final bool? isError;
+
   /// Timestamp when this event was processed.
   final String processedAt;
 
@@ -44,38 +49,61 @@ class BetaManagedAgentsAgentMcpToolResultEvent implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? isError = sdkOmittedValue,
     Object? processedAt = sdkOmittedValue,
-  }) => BetaManagedAgentsAgentMcpToolResultEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsAgentMcpToolResultEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    mcpToolUseId: identical(mcpToolUseId, sdkOmittedValue) ? this.mcpToolUseId : mcpToolUseId as String,
-    content: identical(
-      content,
-      sdkOmittedValue,
-    ) ? this.content : content as List<BetaManagedAgentsToolResultContentBlock>?,
-    isError: identical(isError, sdkOmittedValue) ? this.isError : isError as bool?,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String,
-  );
+  }) =>
+      BetaManagedAgentsAgentMcpToolResultEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsAgentMcpToolResultEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        mcpToolUseId: identical(mcpToolUseId, sdkOmittedValue)
+            ? this.mcpToolUseId
+            : mcpToolUseId as String,
+        content: identical(
+          content,
+          sdkOmittedValue,
+        )
+            ? this.content
+            : content as List<BetaManagedAgentsToolResultContentBlock>?,
+        isError: identical(isError, sdkOmittedValue)
+            ? this.isError
+            : isError as bool?,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String,
+      );
 
-  factory BetaManagedAgentsAgentMcpToolResultEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsAgentMcpToolResultEvent(
-    type: sdkRequired<BetaManagedAgentsAgentMcpToolResultEventType>(
-      json['type'] != null ? BetaManagedAgentsAgentMcpToolResultEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    mcpToolUseId: sdkRequired<String>(json['mcp_tool_use_id'] as String?, 'mcp_tool_use_id'),
-    content: (json['content'] as List?)?.map((e) => BetaManagedAgentsToolResultContentBlock.fromJson(e)).toList(),
-    isError: json['is_error'] as bool?,
-    processedAt: sdkRequired<String>(json['processed_at'] as String?, 'processed_at'),
-  ), json);
+  factory BetaManagedAgentsAgentMcpToolResultEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsAgentMcpToolResultEvent(
+            type: sdkRequired<BetaManagedAgentsAgentMcpToolResultEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsAgentMcpToolResultEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            mcpToolUseId: sdkRequired<String>(
+                json['mcp_tool_use_id'] as String?, 'mcp_tool_use_id'),
+            content: (json['content'] as List?)
+                ?.map(
+                    (e) => BetaManagedAgentsToolResultContentBlock.fromJson(e))
+                .toList(),
+            isError: json['is_error'] as bool?,
+            processedAt: sdkRequired<String>(
+                json['processed_at'] as String?, 'processed_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'mcp_tool_use_id': mcpToolUseId,
-    if (content case final value?) 'content': value.map((item) => item.toJson()).toList(),
-    if (isError case final value?) 'is_error': value,
-    'processed_at': processedAt,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'mcp_tool_use_id': mcpToolUseId,
+        if (content case final value?)
+          'content': value.map((item) => item.toJson()).toList(),
+        if (isError case final value?) 'is_error': value,
+        'processed_at': processedAt,
+      };
 }

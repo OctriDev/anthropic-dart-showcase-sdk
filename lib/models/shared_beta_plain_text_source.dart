@@ -8,12 +8,15 @@ part of 'shared_beta.dart';
 class BetaPlainTextSource implements SdkJsonModel {
   /// Required `string` value serialized in the `data` wire field.
   final String data;
+
   /// Required `string` value serialized in the `media_type` wire field.
   final BetaPlainTextSourceMediaType mediaType;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaPlainTextSourceType type;
 
-  const BetaPlainTextSource({required this.data, required this.mediaType, required this.type});
+  const BetaPlainTextSource(
+      {required this.data, required this.mediaType, required this.type});
 
   BetaPlainTextSource Function({
     String data,
@@ -25,28 +28,41 @@ class BetaPlainTextSource implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? mediaType = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaPlainTextSource(
-    data: identical(data, sdkOmittedValue) ? this.data : data as String,
-    mediaType: identical(mediaType, sdkOmittedValue) ? this.mediaType : mediaType as BetaPlainTextSourceMediaType,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaPlainTextSourceType,
-  );
+  }) =>
+      BetaPlainTextSource(
+        data: identical(data, sdkOmittedValue) ? this.data : data as String,
+        mediaType: identical(mediaType, sdkOmittedValue)
+            ? this.mediaType
+            : mediaType as BetaPlainTextSourceMediaType,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaPlainTextSourceType,
+      );
 
-  factory BetaPlainTextSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaPlainTextSource(
-    data: sdkRequired<String>(json['data'] as String?, 'data'),
-    mediaType: sdkRequired<BetaPlainTextSourceMediaType>(
-      json['media_type'] != null ? BetaPlainTextSourceMediaType.fromJson(json['media_type'] as String) : null,
-      'media_type',
-    ),
-    type: sdkRequired<BetaPlainTextSourceType>(
-      json['type'] != null ? BetaPlainTextSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaPlainTextSource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaPlainTextSource(
+            data: sdkRequired<String>(json['data'] as String?, 'data'),
+            mediaType: sdkRequired<BetaPlainTextSourceMediaType>(
+              json['media_type'] != null
+                  ? BetaPlainTextSourceMediaType.fromJson(
+                      json['media_type'] as String)
+                  : null,
+              'media_type',
+            ),
+            type: sdkRequired<BetaPlainTextSourceType>(
+              json['type'] != null
+                  ? BetaPlainTextSourceType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data,
-    'media_type': mediaType.toJson(),
-    'type': type.toJson(),
-  };
+        'data': data,
+        'media_type': mediaType.toJson(),
+        'type': type.toJson(),
+      };
 }

@@ -9,11 +9,13 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsSessionRequiresAction implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionRequiresActionType type;
+
   /// The ids of events the agent is blocked on. Resolving fewer than all re-emits `session.status_idle` with the
   /// remainder.
   final List<String> eventIds;
 
-  const BetaManagedAgentsSessionRequiresAction({required this.type, required this.eventIds});
+  const BetaManagedAgentsSessionRequiresAction(
+      {required this.type, required this.eventIds});
 
   BetaManagedAgentsSessionRequiresAction Function({
     BetaManagedAgentsSessionRequiresActionType type,
@@ -23,23 +25,36 @@ class BetaManagedAgentsSessionRequiresAction implements SdkJsonModel {
   BetaManagedAgentsSessionRequiresAction _copyWith({
     Object? type = sdkOmittedValue,
     Object? eventIds = sdkOmittedValue,
-  }) => BetaManagedAgentsSessionRequiresAction(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSessionRequiresActionType,
-    eventIds: identical(eventIds, sdkOmittedValue) ? this.eventIds : eventIds as List<String>,
-  );
+  }) =>
+      BetaManagedAgentsSessionRequiresAction(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSessionRequiresActionType,
+        eventIds: identical(eventIds, sdkOmittedValue)
+            ? this.eventIds
+            : eventIds as List<String>,
+      );
 
-  factory BetaManagedAgentsSessionRequiresAction.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSessionRequiresAction(
-    type: sdkRequired<BetaManagedAgentsSessionRequiresActionType>(
-      json['type'] != null ? BetaManagedAgentsSessionRequiresActionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    eventIds: sdkRequired<List<String>>((json['event_ids'] as List?)?.map((e) => e as String).toList(), 'event_ids'),
-  ), json);
+  factory BetaManagedAgentsSessionRequiresAction.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSessionRequiresAction(
+            type: sdkRequired<BetaManagedAgentsSessionRequiresActionType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSessionRequiresActionType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            eventIds: sdkRequired<List<String>>(
+                (json['event_ids'] as List?)?.map((e) => e as String).toList(),
+                'event_ids'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'event_ids': eventIds,
-  };
+        'type': type.toJson(),
+        'event_ids': eventIds,
+      };
 }

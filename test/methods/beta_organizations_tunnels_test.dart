@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_organizations_tunnels.dart' as beta_organizations_tunnels_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_organizations_tunnels.dart'
+    as beta_organizations_tunnels_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +13,8 @@ void main() {
   groupMethodTests('beta_organizations_tunnels', (config) {
     test('archiveBetaOrganizationsTunnels', () async {
       final example = MethodExample('archiveBetaOrganizationsTunnels');
-      final actual = await beta_organizations_tunnels_methods.archiveBetaOrganizationsTunnels(
+      final actual = await beta_organizations_tunnels_methods
+          .archiveBetaOrganizationsTunnels(
         config,
         tunnelId: 'tunnel-1',
         anthropicBeta: ['anthropic-beta'],
@@ -19,11 +22,14 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('archiveBetaOrganizationsTunnels answers 400 with its declared error body', () async {
+    test(
+        'archiveBetaOrganizationsTunnels answers 400 with its declared error body',
+        () async {
       final example = MethodExample('archiveBetaOrganizationsTunnels', '400');
       await example.expectError(
         400,
-        () => beta_organizations_tunnels_methods.archiveBetaOrganizationsTunnels(
+        () =>
+            beta_organizations_tunnels_methods.archiveBetaOrganizationsTunnels(
           config,
           tunnelId: 'tunnel-1',
           anthropicBeta: ['anthropic-beta'],
@@ -33,7 +39,8 @@ void main() {
 
     test('listBetaOrganizationsTunnels', () async {
       final example = MethodExample('listBetaOrganizationsTunnels');
-      final actual = await beta_organizations_tunnels_methods.listBetaOrganizationsTunnels(
+      final actual =
+          await beta_organizations_tunnels_methods.listBetaOrganizationsTunnels(
         config,
         anthropicBeta: ['anthropic-beta'],
         page: 'page_MjAyNS0wNS0xNFQwMDowMDowMFo=',
@@ -44,7 +51,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaOrganizationsTunnels answers 400 with its declared error body', () async {
+    test(
+        'listBetaOrganizationsTunnels answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listBetaOrganizationsTunnels', '400');
       await example.expectError(
         400,
@@ -61,7 +70,8 @@ void main() {
 
     test('retrieveBetaOrganizationsTunnels', () async {
       final example = MethodExample('retrieveBetaOrganizationsTunnels');
-      final actual = await beta_organizations_tunnels_methods.retrieveBetaOrganizationsTunnels(
+      final actual = await beta_organizations_tunnels_methods
+          .retrieveBetaOrganizationsTunnels(
         config,
         tunnelId: 'tunnel-1',
         anthropicBeta: ['anthropic-beta'],
@@ -69,11 +79,14 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaOrganizationsTunnels answers 400 with its declared error body', () async {
+    test(
+        'retrieveBetaOrganizationsTunnels answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveBetaOrganizationsTunnels', '400');
       await example.expectError(
         400,
-        () => beta_organizations_tunnels_methods.retrieveBetaOrganizationsTunnels(
+        () =>
+            beta_organizations_tunnels_methods.retrieveBetaOrganizationsTunnels(
           config,
           tunnelId: 'tunnel-1',
           anthropicBeta: ['anthropic-beta'],
@@ -83,7 +96,8 @@ void main() {
 
     test('revealBetaOrganizationsTunnelsToken', () async {
       final example = MethodExample('revealBetaOrganizationsTunnelsToken');
-      final actual = await beta_organizations_tunnels_methods.revealBetaOrganizationsTunnelsToken(
+      final actual = await beta_organizations_tunnels_methods
+          .revealBetaOrganizationsTunnelsToken(
         config,
         tunnelId: 'tunnel-1',
         anthropicBeta: ['anthropic-beta'],
@@ -91,11 +105,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('revealBetaOrganizationsTunnelsToken answers 400 with its declared error body', () async {
-      final example = MethodExample('revealBetaOrganizationsTunnelsToken', '400');
+    test(
+        'revealBetaOrganizationsTunnelsToken answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('revealBetaOrganizationsTunnelsToken', '400');
       await example.expectError(
         400,
-        () => beta_organizations_tunnels_methods.revealBetaOrganizationsTunnelsToken(
+        () => beta_organizations_tunnels_methods
+            .revealBetaOrganizationsTunnelsToken(
           config,
           tunnelId: 'tunnel-1',
           anthropicBeta: ['anthropic-beta'],
@@ -105,24 +123,31 @@ void main() {
 
     test('rotateBetaOrganizationsTunnelsToken', () async {
       final example = MethodExample('rotateBetaOrganizationsTunnelsToken');
-      final actual = await beta_organizations_tunnels_methods.rotateBetaOrganizationsTunnelsToken(
+      final actual = await beta_organizations_tunnels_methods
+          .rotateBetaOrganizationsTunnelsToken(
         config,
         tunnelId: 'tunnel-1',
         anthropicBeta: ['anthropic-beta'],
-        body: BetaRotateTunnelTokenParams.fromJson({'reason': 'Suspected key compromise'}),
+        body: BetaRotateTunnelTokenParams.fromJson(
+            {'reason': 'Suspected key compromise'}),
       );
       example.expectAnswer(actual);
     });
 
-    test('rotateBetaOrganizationsTunnelsToken answers 400 with its declared error body', () async {
-      final example = MethodExample('rotateBetaOrganizationsTunnelsToken', '400');
+    test(
+        'rotateBetaOrganizationsTunnelsToken answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('rotateBetaOrganizationsTunnelsToken', '400');
       await example.expectError(
         400,
-        () => beta_organizations_tunnels_methods.rotateBetaOrganizationsTunnelsToken(
+        () => beta_organizations_tunnels_methods
+            .rotateBetaOrganizationsTunnelsToken(
           config,
           tunnelId: 'tunnel-1',
           anthropicBeta: ['anthropic-beta'],
-          body: BetaRotateTunnelTokenParams.fromJson({'reason': 'Suspected key compromise'}),
+          body: BetaRotateTunnelTokenParams.fromJson(
+              {'reason': 'Suspected key compromise'}),
         ),
       );
     });

@@ -11,26 +11,34 @@ class BetaManagedAgentsRetryStatusTerminal implements SdkJsonModel {
 
   const BetaManagedAgentsRetryStatusTerminal({required this.type});
 
-  BetaManagedAgentsRetryStatusTerminal Function({
-    BetaManagedAgentsRetryStatusTerminalType type
-  }) get copyWith => _copyWith;
+  BetaManagedAgentsRetryStatusTerminal Function(
+          {BetaManagedAgentsRetryStatusTerminalType type})
+      get copyWith => _copyWith;
 
   BetaManagedAgentsRetryStatusTerminal _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaManagedAgentsRetryStatusTerminal(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsRetryStatusTerminalType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaManagedAgentsRetryStatusTerminal(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsRetryStatusTerminalType,
+      );
 
-  factory BetaManagedAgentsRetryStatusTerminal.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsRetryStatusTerminal(
-    type: sdkRequired<BetaManagedAgentsRetryStatusTerminalType>(
-      json['type'] != null ? BetaManagedAgentsRetryStatusTerminalType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaManagedAgentsRetryStatusTerminal.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsRetryStatusTerminal(
+            type: sdkRequired<BetaManagedAgentsRetryStatusTerminalType>(
+              json['type'] != null
+                  ? BetaManagedAgentsRetryStatusTerminalType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

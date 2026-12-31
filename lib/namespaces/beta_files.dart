@@ -6,6 +6,7 @@ part of '../anthropic.dart';
 class BetaFilesNamespace {
   final ClientConfig _config;
   BetaFilesNamespace(ClientConfig config) : _config = config;
+
   /// Uploads a file for use with the beta Files API. Send the file as multipart form data and optionally set
   /// `expires_in_seconds` to control when its bytes become unavailable; the value must be between 3600 and 7776000. The
   /// response includes the created file's metadata.
@@ -117,5 +118,4 @@ class BetaFilesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

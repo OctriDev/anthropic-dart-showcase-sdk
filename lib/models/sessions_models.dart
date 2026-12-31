@@ -8,6 +8,7 @@ part of 'sessions.dart';
 class BetaManagedAgentsDeletedSession implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsDeletedSessionType type;
+
   /// Required `string` value serialized in the `id` wire field.
   final String id;
 
@@ -21,25 +22,33 @@ class BetaManagedAgentsDeletedSession implements SdkJsonModel {
   BetaManagedAgentsDeletedSession _copyWith({
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => BetaManagedAgentsDeletedSession(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsDeletedSessionType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  }) =>
+      BetaManagedAgentsDeletedSession(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsDeletedSessionType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
   factory BetaManagedAgentsDeletedSession.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsDeletedSession(
-    type: sdkRequired<BetaManagedAgentsDeletedSessionType>(
-      json['type'] != null ? BetaManagedAgentsDeletedSessionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsDeletedSession(
+            type: sdkRequired<BetaManagedAgentsDeletedSessionType>(
+              json['type'] != null
+                  ? BetaManagedAgentsDeletedSessionType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-  };
+        'type': type.toJson(),
+        'id': id,
+      };
 }
 
 /// Mid-session agent configuration update. Only `tools` and `mcp_servers` are updatable. Full replacement: the provided
@@ -48,6 +57,7 @@ class BetaManagedAgentsSessionAgentUpdate implements SdkJsonModel {
   /// Replacement tool list. Full replacement: the provided array becomes the new value. Send an empty array to clear;
   /// omit to preserve.
   final List<BetaManagedAgentsAgentToolParams>? tools;
+
   /// Replacement MCP server list. Full replacement: the provided array becomes the new value. Send an empty array to
   /// clear; omit to preserve.
   final List<BetaManagedAgentsMCPServerParams>? mcpServers;
@@ -62,53 +72,76 @@ class BetaManagedAgentsSessionAgentUpdate implements SdkJsonModel {
   BetaManagedAgentsSessionAgentUpdate _copyWith({
     Object? tools = sdkOmittedValue,
     Object? mcpServers = sdkOmittedValue,
-  }) => BetaManagedAgentsSessionAgentUpdate(
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<BetaManagedAgentsAgentToolParams>?,
-    mcpServers: identical(
-      mcpServers,
-      sdkOmittedValue,
-    ) ? this.mcpServers : mcpServers as List<BetaManagedAgentsMCPServerParams>?,
-  );
+  }) =>
+      BetaManagedAgentsSessionAgentUpdate(
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<BetaManagedAgentsAgentToolParams>?,
+        mcpServers: identical(
+          mcpServers,
+          sdkOmittedValue,
+        )
+            ? this.mcpServers
+            : mcpServers as List<BetaManagedAgentsMCPServerParams>?,
+      );
 
-  factory BetaManagedAgentsSessionAgentUpdate.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSessionAgentUpdate(
-    tools: (json['tools'] as List?)?.map((e) => BetaManagedAgentsAgentToolParams.fromJson(e)).toList(),
-    mcpServers: (json['mcp_servers'] as List?)?.map((e) => BetaManagedAgentsMCPServerParams.fromJson(e)).toList(),
-  ), json);
+  factory BetaManagedAgentsSessionAgentUpdate.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSessionAgentUpdate(
+            tools: (json['tools'] as List?)
+                ?.map((e) => BetaManagedAgentsAgentToolParams.fromJson(e))
+                .toList(),
+            mcpServers: (json['mcp_servers'] as List?)
+                ?.map((e) => BetaManagedAgentsMCPServerParams.fromJson(e))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (tools case final value?) 'tools': value.map((item) => item.toJson()).toList(),
-    if (mcpServers case final value?) 'mcp_servers': value.map((item) => item.toJson()).toList(),
-  };
+        if (tools case final value?)
+          'tools': value.map((item) => item.toJson()).toList(),
+        if (mcpServers case final value?)
+          'mcp_servers': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 sealed class BetaManagedAgentsUpdateSessionParamsTitle extends SdkUnion {
   const BetaManagedAgentsUpdateSessionParamsTitle();
   factory BetaManagedAgentsUpdateSessionParamsTitle.fromJson(Object? json) {
-    if (json is String) { return BetaManagedAgentsUpdateSessionParamsTitleString(json); }
-    throw FormatException("No variant matched for BetaManagedAgentsUpdateSessionParamsTitle");
+    if (json is String) {
+      return BetaManagedAgentsUpdateSessionParamsTitleString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsUpdateSessionParamsTitle");
   }
 }
 
-final class BetaManagedAgentsUpdateSessionParamsTitleString extends BetaManagedAgentsUpdateSessionParamsTitle {
+final class BetaManagedAgentsUpdateSessionParamsTitleString
+    extends BetaManagedAgentsUpdateSessionParamsTitle {
   final String value;
   const BetaManagedAgentsUpdateSessionParamsTitleString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Request parameters for updating a `session`. Omit a field to preserve its current value.
 class BetaManagedAgentsUpdateSessionParams implements SdkJsonModel {
   /// Human-readable session title.
   final String? title;
+
   /// Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omit the field to preserve.
   final Map<String, String?>? metadata;
+
   /// Vault IDs (`vlt_*`) to attach to the session. Not yet supported; requests setting this field are rejected.
   /// Reserved for future use.
   final List<String>? vaultIds;
+
   /// Agent configuration update. Only `tools` and `mcp_servers` are updatable mid-session. Only valid for sessions
   /// created from an agent or deployment reference. The session must not be running.
   final BetaManagedAgentsSessionAgentUpdate? agent;
+
   /// Enforced spend ceiling for the session. Set an object to replace the budget of a session that was created with
   /// one, or `null` to remove it; omit to preserve. A budget cannot be added to a session created without one (rejected
   /// with reason `budget_create_only`), and a removed budget cannot be re-added. Allowed in any non-terminated status.
@@ -116,6 +149,7 @@ class BetaManagedAgentsUpdateSessionParams implements SdkJsonModel {
   /// `budget_not_raised`, and every model the session can run must have a public list price or the request is rejected
   /// with reason `model_not_budgetable`.
   final BetaManagedAgentsBudget? budget;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -142,35 +176,54 @@ class BetaManagedAgentsUpdateSessionParams implements SdkJsonModel {
     Object? vaultIds = sdkOmittedValue,
     Object? agent = sdkOmittedValue,
     Object? budget = sdkOmittedValue,
-  }) => BetaManagedAgentsUpdateSessionParams(
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String?>?,
-    vaultIds: identical(vaultIds, sdkOmittedValue) ? this.vaultIds : vaultIds as List<String>?,
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaManagedAgentsSessionAgentUpdate?,
-    budget: identical(budget, sdkOmittedValue) ? this.budget : budget as BetaManagedAgentsBudget?,
-    clear: clear,
-  );
+  }) =>
+      BetaManagedAgentsUpdateSessionParams(
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String?>?,
+        vaultIds: identical(vaultIds, sdkOmittedValue)
+            ? this.vaultIds
+            : vaultIds as List<String>?,
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaManagedAgentsSessionAgentUpdate?,
+        budget: identical(budget, sdkOmittedValue)
+            ? this.budget
+            : budget as BetaManagedAgentsBudget?,
+        clear: clear,
+      );
 
-  factory BetaManagedAgentsUpdateSessionParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsUpdateSessionParams(
-    title: json['title'] as String?,
-    metadata: json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-      (key, value) => MapEntry(key, value == null ? null : value as String)
-    ),
-    vaultIds: (json['vault_ids'] as List?)?.map((e) => e as String).toList(),
-    agent: json['agent'] != null
-      ? BetaManagedAgentsSessionAgentUpdate.fromJson(json['agent'] as Map<String, dynamic>)
-      : null,
-    budget: json['budget'] != null ? BetaManagedAgentsBudget.fromJson(json['budget']) : null,
-  ), json);
+  factory BetaManagedAgentsUpdateSessionParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsUpdateSessionParams(
+            title: json['title'] as String?,
+            metadata: json['metadata'] == null
+                ? null
+                : Map<String, dynamic>.from(json['metadata'] as Map).map(
+                    (key, value) =>
+                        MapEntry(key, value == null ? null : value as String)),
+            vaultIds:
+                (json['vault_ids'] as List?)?.map((e) => e as String).toList(),
+            agent: json['agent'] != null
+                ? BetaManagedAgentsSessionAgentUpdate.fromJson(
+                    json['agent'] as Map<String, dynamic>)
+                : null,
+            budget: json['budget'] != null
+                ? BetaManagedAgentsBudget.fromJson(json['budget'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'title', 'metadata', 'budget'}),
-    if (title case final value?) 'title': value,
-    if (metadata case final value?) 'metadata': value,
-    if (vaultIds case final value?) 'vault_ids': value,
-    if (agent case final value?) 'agent': value.toJson(),
-    if (budget case final value?) 'budget': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'title', 'metadata', 'budget'}),
+        if (title case final value?) 'title': value,
+        if (metadata case final value?) 'metadata': value,
+        if (vaultIds case final value?) 'vault_ids': value,
+        if (agent case final value?) 'agent': value.toJson(),
+        if (budget case final value?) 'budget': value.toJson(),
+      };
 }

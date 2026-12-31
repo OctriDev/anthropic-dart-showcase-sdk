@@ -8,12 +8,15 @@ part of 'shared_base64.dart';
 class Base64ImageSource implements SdkJsonModel {
   /// Required `byte`-formatted value serialized in the `data` wire field.
   final List<int> data;
+
   /// Required enumerated value serialized in the `media_type` wire field.
   final Base64ImageSourceMediaType mediaType;
+
   /// Required `string` value serialized in the `type` wire field.
   final Base64ImageSourceType type;
 
-  const Base64ImageSource({required this.data, required this.mediaType, required this.type});
+  const Base64ImageSource(
+      {required this.data, required this.mediaType, required this.type});
 
   Base64ImageSource Function({
     List<int> data,
@@ -25,42 +28,62 @@ class Base64ImageSource implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? mediaType = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => Base64ImageSource(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<int>,
-    mediaType: identical(mediaType, sdkOmittedValue) ? this.mediaType : mediaType as Base64ImageSourceMediaType,
-    type: identical(type, sdkOmittedValue) ? this.type : type as Base64ImageSourceType,
-  );
+  }) =>
+      Base64ImageSource(
+        data: identical(data, sdkOmittedValue) ? this.data : data as List<int>,
+        mediaType: identical(mediaType, sdkOmittedValue)
+            ? this.mediaType
+            : mediaType as Base64ImageSourceMediaType,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as Base64ImageSourceType,
+      );
 
-  factory Base64ImageSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Base64ImageSource(
-    data: sdkRequired<List<int>>(json['data'] != null ? base64Decode(json['data'] as String) : null, 'data'),
-    mediaType: sdkRequired<Base64ImageSourceMediaType>(
-      json['media_type'] != null ? Base64ImageSourceMediaType.fromJson(json['media_type'] as String) : null,
-      'media_type',
-    ),
-    type: sdkRequired<Base64ImageSourceType>(
-      json['type'] != null ? Base64ImageSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory Base64ImageSource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          Base64ImageSource(
+            data: sdkRequired<List<int>>(
+                json['data'] != null
+                    ? base64Decode(json['data'] as String)
+                    : null,
+                'data'),
+            mediaType: sdkRequired<Base64ImageSourceMediaType>(
+              json['media_type'] != null
+                  ? Base64ImageSourceMediaType.fromJson(
+                      json['media_type'] as String)
+                  : null,
+              'media_type',
+            ),
+            type: sdkRequired<Base64ImageSourceType>(
+              json['type'] != null
+                  ? Base64ImageSourceType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': base64Encode(data),
-    'media_type': mediaType.toJson(),
-    'type': type.toJson(),
-  };
+        'data': base64Encode(data),
+        'media_type': mediaType.toJson(),
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `Base64PDFSource` API schema.
 class Base64PDFSource implements SdkJsonModel {
   /// Required `byte`-formatted value serialized in the `data` wire field.
   final List<int> data;
+
   /// Required `string` value serialized in the `media_type` wire field.
   final Base64PDFSourceMediaType mediaType;
+
   /// Required `string` value serialized in the `type` wire field.
   final Base64PDFSourceType type;
 
-  const Base64PDFSource({required this.data, required this.mediaType, required this.type});
+  const Base64PDFSource(
+      {required this.data, required this.mediaType, required this.type});
 
   Base64PDFSource Function({
     List<int> data,
@@ -72,28 +95,41 @@ class Base64PDFSource implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? mediaType = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => Base64PDFSource(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<int>,
-    mediaType: identical(mediaType, sdkOmittedValue) ? this.mediaType : mediaType as Base64PDFSourceMediaType,
-    type: identical(type, sdkOmittedValue) ? this.type : type as Base64PDFSourceType,
-  );
+  }) =>
+      Base64PDFSource(
+        data: identical(data, sdkOmittedValue) ? this.data : data as List<int>,
+        mediaType: identical(mediaType, sdkOmittedValue)
+            ? this.mediaType
+            : mediaType as Base64PDFSourceMediaType,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as Base64PDFSourceType,
+      );
 
-  factory Base64PDFSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Base64PDFSource(
-    data: sdkRequired<List<int>>(json['data'] != null ? base64Decode(json['data'] as String) : null, 'data'),
-    mediaType: sdkRequired<Base64PDFSourceMediaType>(
-      json['media_type'] != null ? Base64PDFSourceMediaType.fromJson(json['media_type'] as String) : null,
-      'media_type',
-    ),
-    type: sdkRequired<Base64PDFSourceType>(
-      json['type'] != null ? Base64PDFSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory Base64PDFSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Base64PDFSource(
+        data: sdkRequired<List<int>>(
+            json['data'] != null ? base64Decode(json['data'] as String) : null,
+            'data'),
+        mediaType: sdkRequired<Base64PDFSourceMediaType>(
+          json['media_type'] != null
+              ? Base64PDFSourceMediaType.fromJson(json['media_type'] as String)
+              : null,
+          'media_type',
+        ),
+        type: sdkRequired<Base64PDFSourceType>(
+          json['type'] != null
+              ? Base64PDFSourceType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': base64Encode(data),
-    'media_type': mediaType.toJson(),
-    'type': type.toJson(),
-  };
+        'data': base64Encode(data),
+        'media_type': mediaType.toJson(),
+        'type': type.toJson(),
+      };
 }

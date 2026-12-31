@@ -9,14 +9,18 @@ class RequestCounts implements SdkJsonModel {
   /// Number of requests in the Message Batch that have been canceled.
   /// This is zero until processing of the entire Message Batch has ended.
   final int canceled;
+
   /// Number of requests in the Message Batch that encountered an error.
   /// This is zero until processing of the entire Message Batch has ended.
   final int errored;
+
   /// Number of requests in the Message Batch that have expired.
   /// This is zero until processing of the entire Message Batch has ended.
   final int expired;
+
   /// Number of requests in the Message Batch that are processing.
   final int processing;
+
   /// Number of requests in the Message Batch that have completed successfully.
   /// This is zero until processing of the entire Message Batch has ended.
   final int succeeded;
@@ -43,28 +47,44 @@ class RequestCounts implements SdkJsonModel {
     Object? expired = sdkOmittedValue,
     Object? processing = sdkOmittedValue,
     Object? succeeded = sdkOmittedValue,
-  }) => RequestCounts(
-    canceled: identical(canceled, sdkOmittedValue) ? this.canceled : canceled as int,
-    errored: identical(errored, sdkOmittedValue) ? this.errored : errored as int,
-    expired: identical(expired, sdkOmittedValue) ? this.expired : expired as int,
-    processing: identical(processing, sdkOmittedValue) ? this.processing : processing as int,
-    succeeded: identical(succeeded, sdkOmittedValue) ? this.succeeded : succeeded as int,
-  );
+  }) =>
+      RequestCounts(
+        canceled: identical(canceled, sdkOmittedValue)
+            ? this.canceled
+            : canceled as int,
+        errored:
+            identical(errored, sdkOmittedValue) ? this.errored : errored as int,
+        expired:
+            identical(expired, sdkOmittedValue) ? this.expired : expired as int,
+        processing: identical(processing, sdkOmittedValue)
+            ? this.processing
+            : processing as int,
+        succeeded: identical(succeeded, sdkOmittedValue)
+            ? this.succeeded
+            : succeeded as int,
+      );
 
-  factory RequestCounts.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RequestCounts(
-    canceled: sdkRequired<int>((json['canceled'] as num?)?.toInt(), 'canceled'),
-    errored: sdkRequired<int>((json['errored'] as num?)?.toInt(), 'errored'),
-    expired: sdkRequired<int>((json['expired'] as num?)?.toInt(), 'expired'),
-    processing: sdkRequired<int>((json['processing'] as num?)?.toInt(), 'processing'),
-    succeeded: sdkRequired<int>((json['succeeded'] as num?)?.toInt(), 'succeeded'),
-  ), json);
+  factory RequestCounts.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RequestCounts(
+        canceled:
+            sdkRequired<int>((json['canceled'] as num?)?.toInt(), 'canceled'),
+        errored:
+            sdkRequired<int>((json['errored'] as num?)?.toInt(), 'errored'),
+        expired:
+            sdkRequired<int>((json['expired'] as num?)?.toInt(), 'expired'),
+        processing: sdkRequired<int>(
+            (json['processing'] as num?)?.toInt(), 'processing'),
+        succeeded:
+            sdkRequired<int>((json['succeeded'] as num?)?.toInt(), 'succeeded'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'canceled': canceled,
-    'errored': errored,
-    'expired': expired,
-    'processing': processing,
-    'succeeded': succeeded,
-  };
+        'canceled': canceled,
+        'errored': errored,
+        'expired': expired,
+        'processing': processing,
+        'succeeded': succeeded,
+      };
 }

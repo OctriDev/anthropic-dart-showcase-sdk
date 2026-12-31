@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_organizations_users.dart' as beta_organizations_users_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_organizations_users.dart'
+    as beta_organizations_users_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,21 +13,26 @@ void main() {
   groupMethodTests('beta_organizations_users', (config) {
     test('deleteBetaOrganizationsUsers', () async {
       final example = MethodExample('deleteBetaOrganizationsUsers');
-      final actual = await beta_organizations_users_methods.deleteBetaOrganizationsUsers(config, userId: 'user-1');
+      final actual = await beta_organizations_users_methods
+          .deleteBetaOrganizationsUsers(config, userId: 'user-1');
       example.expectAnswer(actual);
     });
 
-    test('deleteBetaOrganizationsUsers answers 400 with its declared error body', () async {
+    test(
+        'deleteBetaOrganizationsUsers answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteBetaOrganizationsUsers', '400');
       await example.expectError(
         400,
-        () => beta_organizations_users_methods.deleteBetaOrganizationsUsers(config, userId: 'user-1'),
+        () => beta_organizations_users_methods
+            .deleteBetaOrganizationsUsers(config, userId: 'user-1'),
       );
     });
 
     test('listBetaOrganizationsUsers', () async {
       final example = MethodExample('listBetaOrganizationsUsers');
-      final actual = await beta_organizations_users_methods.listBetaOrganizationsUsers(
+      final actual =
+          await beta_organizations_users_methods.listBetaOrganizationsUsers(
         config,
         beforeId: 'before-1',
         afterId: 'after-1',
@@ -36,7 +43,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaOrganizationsUsers answers 400 with its declared error body', () async {
+    test('listBetaOrganizationsUsers answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listBetaOrganizationsUsers', '400');
       await example.expectError(
         400,
@@ -53,21 +61,26 @@ void main() {
 
     test('retrieveBetaOrganizationsUsers', () async {
       final example = MethodExample('retrieveBetaOrganizationsUsers');
-      final actual = await beta_organizations_users_methods.retrieveBetaOrganizationsUsers(config, userId: 'user-1');
+      final actual = await beta_organizations_users_methods
+          .retrieveBetaOrganizationsUsers(config, userId: 'user-1');
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaOrganizationsUsers answers 400 with its declared error body', () async {
+    test(
+        'retrieveBetaOrganizationsUsers answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveBetaOrganizationsUsers', '400');
       await example.expectError(
         400,
-        () => beta_organizations_users_methods.retrieveBetaOrganizationsUsers(config, userId: 'user-1'),
+        () => beta_organizations_users_methods
+            .retrieveBetaOrganizationsUsers(config, userId: 'user-1'),
       );
     });
 
     test('updateBetaOrganizationsUsers', () async {
       final example = MethodExample('updateBetaOrganizationsUsers');
-      final actual = await beta_organizations_users_methods.updateBetaOrganizationsUsers(
+      final actual =
+          await beta_organizations_users_methods.updateBetaOrganizationsUsers(
         config,
         userId: 'user-1',
         role: BetaUpdateUserParamsRole.fromJson('user'),
@@ -75,7 +88,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateBetaOrganizationsUsers answers 400 with its declared error body', () async {
+    test(
+        'updateBetaOrganizationsUsers answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateBetaOrganizationsUsers', '400');
       await example.expectError(
         400,

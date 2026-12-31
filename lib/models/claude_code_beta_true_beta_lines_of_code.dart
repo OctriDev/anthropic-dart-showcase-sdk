@@ -8,6 +8,7 @@ part of 'claude_code_beta_true.dart';
 class BetaLinesOfCode implements SdkJsonModel {
   /// Total number of lines of code added across all files by Claude Code.
   final int added;
+
   /// Total number of lines of code removed across all files by Claude Code.
   final int removed;
 
@@ -15,19 +16,26 @@ class BetaLinesOfCode implements SdkJsonModel {
 
   BetaLinesOfCode Function({int added, int removed}) get copyWith => _copyWith;
 
-  BetaLinesOfCode _copyWith({Object? added = sdkOmittedValue, Object? removed = sdkOmittedValue}) => BetaLinesOfCode(
-    added: identical(added, sdkOmittedValue) ? this.added : added as int,
-    removed: identical(removed, sdkOmittedValue) ? this.removed : removed as int,
-  );
+  BetaLinesOfCode _copyWith(
+          {Object? added = sdkOmittedValue,
+          Object? removed = sdkOmittedValue}) =>
+      BetaLinesOfCode(
+        added: identical(added, sdkOmittedValue) ? this.added : added as int,
+        removed:
+            identical(removed, sdkOmittedValue) ? this.removed : removed as int,
+      );
 
-  factory BetaLinesOfCode.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaLinesOfCode(
-    added: sdkRequired<int>((json['added'] as num?)?.toInt(), 'added'),
-    removed: sdkRequired<int>((json['removed'] as num?)?.toInt(), 'removed'),
-  ), json);
+  factory BetaLinesOfCode.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaLinesOfCode(
+        added: sdkRequired<int>((json['added'] as num?)?.toInt(), 'added'),
+        removed:
+            sdkRequired<int>((json['removed'] as num?)?.toInt(), 'removed'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'added': added,
-    'removed': removed,
-  };
+        'added': added,
+        'removed': removed,
+      };
 }

@@ -6,29 +6,37 @@ part of 'credentials.dart';
 // credentials domain models
 sealed class BetaManagedAgentsStaticBearerUpdateParamsToken extends SdkUnion {
   const BetaManagedAgentsStaticBearerUpdateParamsToken();
-  factory BetaManagedAgentsStaticBearerUpdateParamsToken.fromJson(Object? json) {
-    if (json is String) { return BetaManagedAgentsStaticBearerUpdateParamsTokenString(json); }
-    throw FormatException("No variant matched for BetaManagedAgentsStaticBearerUpdateParamsToken");
+  factory BetaManagedAgentsStaticBearerUpdateParamsToken.fromJson(
+      Object? json) {
+    if (json is String) {
+      return BetaManagedAgentsStaticBearerUpdateParamsTokenString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsStaticBearerUpdateParamsToken");
   }
 }
 
 final class BetaManagedAgentsStaticBearerUpdateParamsTokenString
-  extends BetaManagedAgentsStaticBearerUpdateParamsToken {
+    extends BetaManagedAgentsStaticBearerUpdateParamsToken {
   final String value;
   const BetaManagedAgentsStaticBearerUpdateParamsTokenString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Parameters for updating a static bearer token credential. The `mcp_server_url` is immutable.
 class BetaManagedAgentsStaticBearerUpdateParams implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsStaticBearerUpdateParamsType type;
+
   /// Updated static bearer token value.
   final String? token;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaManagedAgentsStaticBearerUpdateParams({required this.type, this.token, this.clear = const {}});
+  const BetaManagedAgentsStaticBearerUpdateParams(
+      {required this.type, this.token, this.clear = const {}});
 
   BetaManagedAgentsStaticBearerUpdateParams Function({
     BetaManagedAgentsStaticBearerUpdateParamsType type,
@@ -38,25 +46,35 @@ class BetaManagedAgentsStaticBearerUpdateParams implements SdkJsonModel {
   BetaManagedAgentsStaticBearerUpdateParams _copyWith({
     Object? type = sdkOmittedValue,
     Object? token = sdkOmittedValue,
-  }) => BetaManagedAgentsStaticBearerUpdateParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsStaticBearerUpdateParamsType,
-    token: identical(token, sdkOmittedValue) ? this.token : token as String?,
-    clear: clear,
-  );
+  }) =>
+      BetaManagedAgentsStaticBearerUpdateParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsStaticBearerUpdateParamsType,
+        token:
+            identical(token, sdkOmittedValue) ? this.token : token as String?,
+        clear: clear,
+      );
 
-  factory BetaManagedAgentsStaticBearerUpdateParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsStaticBearerUpdateParams(
-    type: sdkRequired<BetaManagedAgentsStaticBearerUpdateParamsType>(
-      json['type'] != null ? BetaManagedAgentsStaticBearerUpdateParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    token: json['token'] as String?,
-  ), json);
+  factory BetaManagedAgentsStaticBearerUpdateParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsStaticBearerUpdateParams(
+            type: sdkRequired<BetaManagedAgentsStaticBearerUpdateParamsType>(
+              json['type'] != null
+                  ? BetaManagedAgentsStaticBearerUpdateParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            token: json['token'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'token'}),
-    'type': type.toJson(),
-    if (token case final value?) 'token': value,
-  };
+        ...sdkClearedFields(clear, const {'token'}),
+        'type': type.toJson(),
+        if (token case final value?) 'token': value,
+      };
 }

@@ -8,10 +8,13 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsGitHubRepositoryResourceConfig implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsGitHubRepositoryResourceConfigType type;
+
   /// Github URL of the repository
   final String url;
+
   /// Mount path in the container. Defaults to `/workspace/&lt;repo-name&gt;`.
   final String? mountPath;
+
   /// Branch or commit to check out. Defaults to the repository's default branch.
   final BetaManagedAgentsRepositoryCheckout? checkout;
 
@@ -34,31 +37,45 @@ class BetaManagedAgentsGitHubRepositoryResourceConfig implements SdkJsonModel {
     Object? url = sdkOmittedValue,
     Object? mountPath = sdkOmittedValue,
     Object? checkout = sdkOmittedValue,
-  }) => BetaManagedAgentsGitHubRepositoryResourceConfig(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsGitHubRepositoryResourceConfigType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    mountPath: identical(mountPath, sdkOmittedValue) ? this.mountPath : mountPath as String?,
-    checkout: identical(checkout, sdkOmittedValue) ? this.checkout : checkout as BetaManagedAgentsRepositoryCheckout?,
-  );
+  }) =>
+      BetaManagedAgentsGitHubRepositoryResourceConfig(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsGitHubRepositoryResourceConfigType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        mountPath: identical(mountPath, sdkOmittedValue)
+            ? this.mountPath
+            : mountPath as String?,
+        checkout: identical(checkout, sdkOmittedValue)
+            ? this.checkout
+            : checkout as BetaManagedAgentsRepositoryCheckout?,
+      );
 
-  factory BetaManagedAgentsGitHubRepositoryResourceConfig.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsGitHubRepositoryResourceConfig(
-    type: sdkRequired<BetaManagedAgentsGitHubRepositoryResourceConfigType>(
-      json['type'] != null
-        ? BetaManagedAgentsGitHubRepositoryResourceConfigType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    mountPath: json['mount_path'] as String?,
-    checkout: json['checkout'] != null ? BetaManagedAgentsRepositoryCheckout.fromJson(json['checkout']) : null,
-  ), json);
+  factory BetaManagedAgentsGitHubRepositoryResourceConfig.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsGitHubRepositoryResourceConfig(
+            type: sdkRequired<
+                BetaManagedAgentsGitHubRepositoryResourceConfigType>(
+              json['type'] != null
+                  ? BetaManagedAgentsGitHubRepositoryResourceConfigType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            mountPath: json['mount_path'] as String?,
+            checkout: json['checkout'] != null
+                ? BetaManagedAgentsRepositoryCheckout.fromJson(json['checkout'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'url': url,
-    if (mountPath case final value?) 'mount_path': value,
-    if (checkout case final value?) 'checkout': value.toJson(),
-  };
+        'type': type.toJson(),
+        'url': url,
+        if (mountPath case final value?) 'mount_path': value,
+        if (checkout case final value?) 'checkout': value.toJson(),
+      };
 }

@@ -5,37 +5,47 @@ part of 'shared_beta_managed_agents.dart';
 
 // shared_beta_managed_agents domain models
 /// The deployment's agent was archived.
-class BetaManagedAgentsAgentArchivedDeploymentPausedReasonError implements SdkJsonModel {
+class BetaManagedAgentsAgentArchivedDeploymentPausedReasonError
+    implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsAgentArchivedDeploymentPausedReasonErrorType type;
 
-  const BetaManagedAgentsAgentArchivedDeploymentPausedReasonError({required this.type});
+  const BetaManagedAgentsAgentArchivedDeploymentPausedReasonError(
+      {required this.type});
 
-  BetaManagedAgentsAgentArchivedDeploymentPausedReasonError Function({
-    BetaManagedAgentsAgentArchivedDeploymentPausedReasonErrorType type
-  }) get copyWith => _copyWith;
+  BetaManagedAgentsAgentArchivedDeploymentPausedReasonError Function(
+          {BetaManagedAgentsAgentArchivedDeploymentPausedReasonErrorType type})
+      get copyWith => _copyWith;
 
   BetaManagedAgentsAgentArchivedDeploymentPausedReasonError _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaManagedAgentsAgentArchivedDeploymentPausedReasonError(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as BetaManagedAgentsAgentArchivedDeploymentPausedReasonErrorType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaManagedAgentsAgentArchivedDeploymentPausedReasonError(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as BetaManagedAgentsAgentArchivedDeploymentPausedReasonErrorType,
+      );
 
-  factory BetaManagedAgentsAgentArchivedDeploymentPausedReasonError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsAgentArchivedDeploymentPausedReasonError(
-    type: sdkRequired<BetaManagedAgentsAgentArchivedDeploymentPausedReasonErrorType>(
-      json['type'] != null
-        ? BetaManagedAgentsAgentArchivedDeploymentPausedReasonErrorType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-  ), json);
+  factory BetaManagedAgentsAgentArchivedDeploymentPausedReasonError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsAgentArchivedDeploymentPausedReasonError(
+            type: sdkRequired<
+                BetaManagedAgentsAgentArchivedDeploymentPausedReasonErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsAgentArchivedDeploymentPausedReasonErrorType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

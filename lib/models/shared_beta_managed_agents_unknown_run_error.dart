@@ -9,10 +9,12 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsUnknownRunError implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsUnknownRunErrorType type;
+
   /// Human-readable error description.
   final String message;
 
-  const BetaManagedAgentsUnknownRunError({required this.type, required this.message});
+  const BetaManagedAgentsUnknownRunError(
+      {required this.type, required this.message});
 
   BetaManagedAgentsUnknownRunError Function({
     BetaManagedAgentsUnknownRunErrorType type,
@@ -22,23 +24,34 @@ class BetaManagedAgentsUnknownRunError implements SdkJsonModel {
   BetaManagedAgentsUnknownRunError _copyWith({
     Object? type = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => BetaManagedAgentsUnknownRunError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsUnknownRunErrorType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  }) =>
+      BetaManagedAgentsUnknownRunError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsUnknownRunErrorType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory BetaManagedAgentsUnknownRunError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsUnknownRunError(
-    type: sdkRequired<BetaManagedAgentsUnknownRunErrorType>(
-      json['type'] != null ? BetaManagedAgentsUnknownRunErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory BetaManagedAgentsUnknownRunError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsUnknownRunError(
+            type: sdkRequired<BetaManagedAgentsUnknownRunErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsUnknownRunErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'message': message,
-  };
+        'type': type.toJson(),
+        'message': message,
+      };
 }

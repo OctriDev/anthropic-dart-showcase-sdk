@@ -18,13 +18,13 @@ import '../types.dart';
 ///   `1000`. When omitted, every remaining entry is returned in a single page and
 ///   `next_page` is `null`.
 /// [page] Opaque cursor from a previous response's `next_page`.
-Future<BetaRateLimitListResponse>
-    listBetaOrganizationsRateLimits(ClientConfig config,
-        {String? model,
-        String? groupType,
-        int? limit,
-        String? page,
-        RequestOptions? requestOptions}) async {
+Future<BetaRateLimitListResponse> listBetaOrganizationsRateLimits(
+    ClientConfig config,
+    {String? model,
+    String? groupType,
+    int? limit,
+    String? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaRateLimitListResponse>(
           'GET', '/v1/organizations/rate_limits?beta=true',
           config: config,
@@ -35,30 +35,45 @@ Future<BetaRateLimitListResponse>
             'page': page
           },
           operationId: 'listBetaOrganizationsRateLimits',
-          fromJsonRaw: (value) => BetaRateLimitListResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaRateLimitListResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// List Messages API rate limits for your organization. Each entry corresponds to one rate-limit group (either a model
 /// family or an API-surface category such as the Files API or Message Batches) and contains the set of limiter values
@@ -74,28 +89,32 @@ Future<BetaRateLimitListResponse>
 ///   `next_page` is `null`.
 /// [page] Opaque cursor from a previous response's `next_page`.
 Stream<BetaRateLimit> listBetaOrganizationsRateLimitsPaginated(
-  ClientConfig config,
-  {String? model, String? groupType, int? limit, String? page, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listBetaOrganizationsRateLimitsPages(
-      config,
-      model: model,
-      groupType: groupType,
-      limit: limit,
-      page: page,
-      requestOptions: requestOptions,
-    )
-  ) {
+    ClientConfig config,
+    {String? model,
+    String? groupType,
+    int? limit,
+    String? page,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listBetaOrganizationsRateLimitsPages(
+    config,
+    model: model,
+    groupType: groupType,
+    limit: limit,
+    page: page,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listBetaOrganizationsRateLimitsPaginated], each with the answer it came in.
-Stream<SdkPage<BetaRateLimitListResponse, BetaRateLimit>> listBetaOrganizationsRateLimitsPages(
-  ClientConfig config,
-  {String? model, String? groupType, int? limit, String? page, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<BetaRateLimitListResponse, BetaRateLimit>>
+    listBetaOrganizationsRateLimitsPages(ClientConfig config,
+        {String? model,
+        String? groupType,
+        int? limit,
+        String? page,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await listBetaOrganizationsRateLimits(

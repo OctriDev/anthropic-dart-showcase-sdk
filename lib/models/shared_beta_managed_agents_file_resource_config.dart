@@ -8,12 +8,15 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsFileResourceConfig implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsFileResourceConfigType type;
+
   /// ID of a previously uploaded file.
   final String fileId;
+
   /// Mount path in the container. Defaults to `/mnt/session/uploads/&lt;file_id&gt;`.
   final String? mountPath;
 
-  const BetaManagedAgentsFileResourceConfig({required this.type, required this.fileId, this.mountPath});
+  const BetaManagedAgentsFileResourceConfig(
+      {required this.type, required this.fileId, this.mountPath});
 
   BetaManagedAgentsFileResourceConfig Function({
     BetaManagedAgentsFileResourceConfigType type,
@@ -25,26 +28,38 @@ class BetaManagedAgentsFileResourceConfig implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? fileId = sdkOmittedValue,
     Object? mountPath = sdkOmittedValue,
-  }) => BetaManagedAgentsFileResourceConfig(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsFileResourceConfigType,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-    mountPath: identical(mountPath, sdkOmittedValue) ? this.mountPath : mountPath as String?,
-  );
+  }) =>
+      BetaManagedAgentsFileResourceConfig(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsFileResourceConfigType,
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+        mountPath: identical(mountPath, sdkOmittedValue)
+            ? this.mountPath
+            : mountPath as String?,
+      );
 
-  factory BetaManagedAgentsFileResourceConfig.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsFileResourceConfig(
-    type: sdkRequired<BetaManagedAgentsFileResourceConfigType>(
-      json['type'] != null ? BetaManagedAgentsFileResourceConfigType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-    mountPath: json['mount_path'] as String?,
-  ), json);
+  factory BetaManagedAgentsFileResourceConfig.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsFileResourceConfig(
+            type: sdkRequired<BetaManagedAgentsFileResourceConfigType>(
+              json['type'] != null
+                  ? BetaManagedAgentsFileResourceConfigType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+            mountPath: json['mount_path'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'file_id': fileId,
-    if (mountPath case final value?) 'mount_path': value,
-  };
+        'type': type.toJson(),
+        'file_id': fileId,
+        if (mountPath case final value?) 'mount_path': value,
+      };
 }

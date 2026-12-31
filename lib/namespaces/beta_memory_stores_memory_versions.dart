@@ -5,26 +5,27 @@ part of '../anthropic.dart';
 
 class BetaMemoryStoresMemoryVersionsNamespace {
   final ClientConfig _config;
-  BetaMemoryStoresMemoryVersionsNamespace(ClientConfig config) : _config = config;
+  BetaMemoryStoresMemoryVersionsNamespace(ClientConfig config)
+      : _config = config;
+
   /// Lists a memory store's version history, with optional filters for memory, actor, operation, and creation time.
   /// Results are ordered newest first; use `page` with the response's `next_page` cursor to continue through the
   /// history. Set `view` to choose whether version content is populated.
-  Future<BetaManagedAgentsListMemoryVersionsResult>
-      list(
-          {required String memoryStoreId,
-          String? memoryId,
-          String? sessionId,
-          String? apiKeyId,
-          String? serviceAccountId,
-          BetaManagedAgentsMemoryVersionOperation? operation,
-          String? createdAtGte,
-          String? createdAtLte,
-          int? limit,
-          String? page,
-          BetaManagedAgentsMemoryView? view,
-          List<String>? anthropicBeta,
-          String? anthropicWorkspaceId,
-          RequestOptions? requestOptions}) async {
+  Future<BetaManagedAgentsListMemoryVersionsResult> list(
+      {required String memoryStoreId,
+      String? memoryId,
+      String? sessionId,
+      String? apiKeyId,
+      String? serviceAccountId,
+      BetaManagedAgentsMemoryVersionOperation? operation,
+      String? createdAtGte,
+      String? createdAtLte,
+      int? limit,
+      String? page,
+      BetaManagedAgentsMemoryView? view,
+      List<String>? anthropicBeta,
+      String? anthropicWorkspaceId,
+      RequestOptions? requestOptions}) async {
     return memory_versions_methods.listBetaMemoryStoresMemoryVersions(
       _config,
       memoryStoreId: memoryStoreId,
@@ -121,5 +122,4 @@ class BetaMemoryStoresMemoryVersionsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

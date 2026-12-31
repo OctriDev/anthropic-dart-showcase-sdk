@@ -8,12 +8,15 @@ part of 'beta_content_block.dart';
 class BetaContentBlockDeltaEvent implements SdkJsonModel {
   /// Required API value serialized in the `delta` wire field.
   final BetaContentBlockDeltaEventDelta delta;
+
   /// Required `integer` value serialized in the `index` wire field.
   final int index;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaContentBlockDeltaEventType type;
 
-  const BetaContentBlockDeltaEvent({required this.delta, required this.index, required this.type});
+  const BetaContentBlockDeltaEvent(
+      {required this.delta, required this.index, required this.type});
 
   BetaContentBlockDeltaEvent Function({
     BetaContentBlockDeltaEventDelta delta,
@@ -25,28 +28,41 @@ class BetaContentBlockDeltaEvent implements SdkJsonModel {
     Object? delta = sdkOmittedValue,
     Object? index = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaContentBlockDeltaEvent(
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as BetaContentBlockDeltaEventDelta,
-    index: identical(index, sdkOmittedValue) ? this.index : index as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaContentBlockDeltaEventType,
-  );
+  }) =>
+      BetaContentBlockDeltaEvent(
+        delta: identical(delta, sdkOmittedValue)
+            ? this.delta
+            : delta as BetaContentBlockDeltaEventDelta,
+        index: identical(index, sdkOmittedValue) ? this.index : index as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaContentBlockDeltaEventType,
+      );
 
-  factory BetaContentBlockDeltaEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaContentBlockDeltaEvent(
-    delta: sdkRequired<BetaContentBlockDeltaEventDelta>(
-      json['delta'] != null ? BetaContentBlockDeltaEventDelta.fromJson(json['delta']) : null,
-      'delta',
-    ),
-    index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
-    type: sdkRequired<BetaContentBlockDeltaEventType>(
-      json['type'] != null ? BetaContentBlockDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaContentBlockDeltaEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaContentBlockDeltaEvent(
+            delta: sdkRequired<BetaContentBlockDeltaEventDelta>(
+              json['delta'] != null
+                  ? BetaContentBlockDeltaEventDelta.fromJson(json['delta'])
+                  : null,
+              'delta',
+            ),
+            index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
+            type: sdkRequired<BetaContentBlockDeltaEventType>(
+              json['type'] != null
+                  ? BetaContentBlockDeltaEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'delta': delta.toJson(),
-    'index': index,
-    'type': type.toJson(),
-  };
+        'delta': delta.toJson(),
+        'index': index,
+        'type': type.toJson(),
+      };
 }

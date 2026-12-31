@@ -9,6 +9,7 @@ class MessagesNamespace {
   MessagesNamespace(ClientConfig config) : _config = config {
     batches = MessagesBatchesNamespace(config);
   }
+
   /// Send a structured list of input messages with text and/or image content, and the model will generate the next
   /// message in the conversation. The Messages API can be used for either single queries or stateless multi-turn
   /// conversations. Learn more about the Messages API in our [user
@@ -142,5 +143,4 @@ class MessagesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

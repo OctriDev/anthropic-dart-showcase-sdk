@@ -5,13 +5,16 @@ part of '../anthropic.dart';
 
 class BetaOrganizationsComplianceSettingsNamespace {
   final ClientConfig _config;
-  BetaOrganizationsComplianceSettingsNamespace(ClientConfig config) : _config = config;
+  BetaOrganizationsComplianceSettingsNamespace(ClientConfig config)
+      : _config = config;
+
   /// Retrieve your organization's Compliance Settings. Compliance Settings is a singleton resource: there is exactly
   /// one per organization, addressed without an identifier. The `state` field reflects whether the Compliance API is
   /// enabled. An organization with a parent organization reads the state inherited from the parent's configuration.
-  Future<BetaComplianceSettings> list(
-      {RequestOptions? requestOptions}) async {
-    return compliance_settings_methods.listBetaOrganizationsComplianceSettings(_config, requestOptions: requestOptions);
+  Future<BetaComplianceSettings> list({RequestOptions? requestOptions}) async {
+    return compliance_settings_methods.listBetaOrganizationsComplianceSettings(
+        _config,
+        requestOptions: requestOptions);
   }
 
   /// Update your organization's Compliance Settings. Setting `state` to `enabled` turns on the Compliance API and
@@ -24,11 +27,11 @@ class BetaOrganizationsComplianceSettingsNamespace {
   Future<BetaComplianceSettings> create(
       {required BetaComplianceSettingsUpdateParamsState state,
       RequestOptions? requestOptions}) async {
-    return compliance_settings_methods.createBetaOrganizationsComplianceSettings(
+    return compliance_settings_methods
+        .createBetaOrganizationsComplianceSettings(
       _config,
       state: state,
       requestOptions: requestOptions,
     );
   }
-
 }

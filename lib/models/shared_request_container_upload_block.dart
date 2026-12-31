@@ -9,28 +9,35 @@ sealed class RequestContainerUploadBlockCacheControl extends SdkUnion {
   factory RequestContainerUploadBlockCacheControl.fromJson(Object? json) {
     try {
       return RequestContainerUploadBlockCacheControlEphemeral(
-        CacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownRequestContainerUploadBlockCacheControl(json);
     }
-    throw FormatException("No variant matched for RequestContainerUploadBlockCacheControl");
+    throw FormatException(
+        "No variant matched for RequestContainerUploadBlockCacheControl");
   }
 }
 
-final class RequestContainerUploadBlockCacheControlEphemeral extends RequestContainerUploadBlockCacheControl {
+final class RequestContainerUploadBlockCacheControlEphemeral
+    extends RequestContainerUploadBlockCacheControl {
   final CacheControlEphemeral value;
   const RequestContainerUploadBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestContainerUploadBlockCacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRequestContainerUploadBlockCacheControl extends RequestContainerUploadBlockCacheControl {
+final class UnknownRequestContainerUploadBlockCacheControl
+    extends RequestContainerUploadBlockCacheControl {
   final Map<String, dynamic> raw;
   const UnknownRequestContainerUploadBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// A content block that represents a file to be uploaded to the container
@@ -38,10 +45,13 @@ final class UnknownRequestContainerUploadBlockCacheControl extends RequestContai
 class RequestContainerUploadBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
+
   /// Required `string` value serialized in the `file_id` wire field.
   final String fileId;
+
   /// Required `string` value serialized in the `type` wire field.
   final RequestContainerUploadBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -62,29 +72,42 @@ class RequestContainerUploadBlock implements SdkJsonModel {
     Object? cacheControl = sdkOmittedValue,
     Object? fileId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RequestContainerUploadBlock(
-    cacheControl: identical(cacheControl, sdkOmittedValue) ? this.cacheControl : cacheControl as CacheControlEphemeral?,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RequestContainerUploadBlockType,
-    clear: clear,
-  );
+  }) =>
+      RequestContainerUploadBlock(
+        cacheControl: identical(cacheControl, sdkOmittedValue)
+            ? this.cacheControl
+            : cacheControl as CacheControlEphemeral?,
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RequestContainerUploadBlockType,
+        clear: clear,
+      );
 
-  factory RequestContainerUploadBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RequestContainerUploadBlock(
-    cacheControl: json['cache_control'] != null ? CacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-    type: sdkRequired<RequestContainerUploadBlockType>(
-      json['type'] != null ? RequestContainerUploadBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RequestContainerUploadBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RequestContainerUploadBlock(
+            cacheControl: json['cache_control'] != null
+                ? CacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+            type: sdkRequired<RequestContainerUploadBlockType>(
+              json['type'] != null
+                  ? RequestContainerUploadBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    'file_id': fileId,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        'file_id': fileId,
+        'type': type.toJson(),
+      };
 }

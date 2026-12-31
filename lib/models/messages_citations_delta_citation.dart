@@ -10,11 +10,15 @@ sealed class CitationsDeltaCitation extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ResponseCharLocationCitation.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CitationsDeltaCitationResponseCharLocation(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CitationsDeltaCitationResponseCharLocation(value);
+        }
       } catch (_) {}
       try {
         final value = ResponsePageLocationCitation.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CitationsDeltaCitationResponsePageLocation(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CitationsDeltaCitationResponsePageLocation(value);
+        }
       } catch (_) {}
       try {
         final value = ResponseContentBlockLocationCitation.fromJson(json);
@@ -37,78 +41,88 @@ sealed class CitationsDeltaCitation extends SdkUnion {
     }
     try {
       return CitationsDeltaCitationResponseCharLocation(
-        ResponseCharLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseCharLocationCitation.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CitationsDeltaCitationResponsePageLocation(
-        ResponsePageLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsePageLocationCitation.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CitationsDeltaCitationResponseContentBlockLocation(
-        ResponseContentBlockLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseContentBlockLocationCitation.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CitationsDeltaCitationResponseWebSearchResultLocation(
-        ResponseWebSearchResultLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseWebSearchResultLocationCitation.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CitationsDeltaCitationResponseSearchResultLocation(
-        ResponseSearchResultLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseSearchResultLocationCitation.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "char_location",
-        "content_block_location",
-        "page_location",
-        "search_result_location",
-        "web_search_result_location",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "char_location",
+          "content_block_location",
+          "page_location",
+          "search_result_location",
+          "web_search_result_location",
+        }.contains(json["type"])) {
       return UnknownCitationsDeltaCitation(json);
     }
     throw FormatException("No variant matched for CitationsDeltaCitation");
   }
 }
 
-final class CitationsDeltaCitationResponseCharLocation extends CitationsDeltaCitation {
+final class CitationsDeltaCitationResponseCharLocation
+    extends CitationsDeltaCitation {
   final ResponseCharLocationCitation value;
   const CitationsDeltaCitationResponseCharLocation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CitationsDeltaCitationResponsePageLocation extends CitationsDeltaCitation {
+final class CitationsDeltaCitationResponsePageLocation
+    extends CitationsDeltaCitation {
   final ResponsePageLocationCitation value;
   const CitationsDeltaCitationResponsePageLocation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CitationsDeltaCitationResponseContentBlockLocation extends CitationsDeltaCitation {
+final class CitationsDeltaCitationResponseContentBlockLocation
+    extends CitationsDeltaCitation {
   final ResponseContentBlockLocationCitation value;
   const CitationsDeltaCitationResponseContentBlockLocation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CitationsDeltaCitationResponseWebSearchResultLocation extends CitationsDeltaCitation {
+final class CitationsDeltaCitationResponseWebSearchResultLocation
+    extends CitationsDeltaCitation {
   final ResponseWebSearchResultLocationCitation value;
   const CitationsDeltaCitationResponseWebSearchResultLocation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CitationsDeltaCitationResponseSearchResultLocation extends CitationsDeltaCitation {
+final class CitationsDeltaCitationResponseSearchResultLocation
+    extends CitationsDeltaCitation {
   final ResponseSearchResultLocationCitation value;
   const CitationsDeltaCitationResponseSearchResultLocation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CitationsDeltaCitation] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownCitationsDeltaCitation extends CitationsDeltaCitation {
   final Map<String, dynamic> raw;
   const UnknownCitationsDeltaCitation(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

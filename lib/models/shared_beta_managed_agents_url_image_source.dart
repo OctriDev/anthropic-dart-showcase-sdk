@@ -8,10 +8,12 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsURLImageSource implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsURLImageSourceType type;
+
   /// URL of the image to fetch.
   final String url;
 
-  const BetaManagedAgentsURLImageSource({required this.type, required this.url});
+  const BetaManagedAgentsURLImageSource(
+      {required this.type, required this.url});
 
   BetaManagedAgentsURLImageSource Function({
     BetaManagedAgentsURLImageSourceType type,
@@ -21,23 +23,31 @@ class BetaManagedAgentsURLImageSource implements SdkJsonModel {
   BetaManagedAgentsURLImageSource _copyWith({
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => BetaManagedAgentsURLImageSource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsURLImageSourceType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      BetaManagedAgentsURLImageSource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsURLImageSourceType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
   factory BetaManagedAgentsURLImageSource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsURLImageSource(
-    type: sdkRequired<BetaManagedAgentsURLImageSourceType>(
-      json['type'] != null ? BetaManagedAgentsURLImageSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsURLImageSource(
+            type: sdkRequired<BetaManagedAgentsURLImageSourceType>(
+              json['type'] != null
+                  ? BetaManagedAgentsURLImageSourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'url': url,
-  };
+        'type': type.toJson(),
+        'url': url,
+      };
 }

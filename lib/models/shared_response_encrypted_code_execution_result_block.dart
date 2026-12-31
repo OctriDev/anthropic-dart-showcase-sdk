@@ -8,12 +8,16 @@ part of 'shared_response.dart';
 class ResponseEncryptedCodeExecutionResultBlock implements SdkJsonModel {
   /// Required array value serialized in the `content` wire field.
   final List<ResponseCodeExecutionOutputBlock> content;
+
   /// Required `string` value serialized in the `encrypted_stdout` wire field.
   final String encryptedStdout;
+
   /// Required `integer` value serialized in the `return_code` wire field.
   final int returnCode;
+
   /// Required `string` value serialized in the `stderr` wire field.
   final String stderr;
+
   /// Required `string` value serialized in the `type` wire field.
   final ResponseEncryptedCodeExecutionResultBlockType type;
 
@@ -39,37 +43,56 @@ class ResponseEncryptedCodeExecutionResultBlock implements SdkJsonModel {
     Object? returnCode = sdkOmittedValue,
     Object? stderr = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseEncryptedCodeExecutionResultBlock(
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<ResponseCodeExecutionOutputBlock>,
-    encryptedStdout: identical(encryptedStdout, sdkOmittedValue) ? this.encryptedStdout : encryptedStdout as String,
-    returnCode: identical(returnCode, sdkOmittedValue) ? this.returnCode : returnCode as int,
-    stderr: identical(stderr, sdkOmittedValue) ? this.stderr : stderr as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseEncryptedCodeExecutionResultBlockType,
-  );
+  }) =>
+      ResponseEncryptedCodeExecutionResultBlock(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<ResponseCodeExecutionOutputBlock>,
+        encryptedStdout: identical(encryptedStdout, sdkOmittedValue)
+            ? this.encryptedStdout
+            : encryptedStdout as String,
+        returnCode: identical(returnCode, sdkOmittedValue)
+            ? this.returnCode
+            : returnCode as int,
+        stderr:
+            identical(stderr, sdkOmittedValue) ? this.stderr : stderr as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseEncryptedCodeExecutionResultBlockType,
+      );
 
-  factory ResponseEncryptedCodeExecutionResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseEncryptedCodeExecutionResultBlock(
-    content: sdkRequired<List<ResponseCodeExecutionOutputBlock>>(
-      (json['content'] as List?)?.map(
-        (e) => ResponseCodeExecutionOutputBlock.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'content',
-    ),
-    encryptedStdout: sdkRequired<String>(json['encrypted_stdout'] as String?, 'encrypted_stdout'),
-    returnCode: sdkRequired<int>((json['return_code'] as num?)?.toInt(), 'return_code'),
-    stderr: sdkRequired<String>(json['stderr'] as String?, 'stderr'),
-    type: sdkRequired<ResponseEncryptedCodeExecutionResultBlockType>(
-      json['type'] != null ? ResponseEncryptedCodeExecutionResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseEncryptedCodeExecutionResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseEncryptedCodeExecutionResultBlock(
+            content: sdkRequired<List<ResponseCodeExecutionOutputBlock>>(
+              (json['content'] as List?)
+                  ?.map((e) => ResponseCodeExecutionOutputBlock.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'content',
+            ),
+            encryptedStdout: sdkRequired<String>(
+                json['encrypted_stdout'] as String?, 'encrypted_stdout'),
+            returnCode: sdkRequired<int>(
+                (json['return_code'] as num?)?.toInt(), 'return_code'),
+            stderr: sdkRequired<String>(json['stderr'] as String?, 'stderr'),
+            type: sdkRequired<ResponseEncryptedCodeExecutionResultBlockType>(
+              json['type'] != null
+                  ? ResponseEncryptedCodeExecutionResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content.map((item) => item.toJson()).toList(),
-    'encrypted_stdout': encryptedStdout,
-    'return_code': returnCode,
-    'stderr': stderr,
-    'type': type.toJson(),
-  };
+        'content': content.map((item) => item.toJson()).toList(),
+        'encrypted_stdout': encryptedStdout,
+        'return_code': returnCode,
+        'stderr': stderr,
+        'type': type.toJson(),
+      };
 }

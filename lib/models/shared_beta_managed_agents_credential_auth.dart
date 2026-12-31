@@ -10,7 +10,9 @@ sealed class BetaManagedAgentsCredentialAuth extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaManagedAgentsMcpOauthAuthResponse.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsCredentialAuthMcpOauthResponse(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsCredentialAuthMcpOauthResponse(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsStaticBearerAuthResponse.fromJson(json);
@@ -19,62 +21,74 @@ sealed class BetaManagedAgentsCredentialAuth extends SdkUnion {
         }
       } catch (_) {}
       try {
-        final value = BetaManagedAgentsEnvironmentVariableAuthResponse.fromJson(json);
+        final value =
+            BetaManagedAgentsEnvironmentVariableAuthResponse.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsCredentialAuthEnvironmentVariableResponse(value);
+          return BetaManagedAgentsCredentialAuthEnvironmentVariableResponse(
+              value);
         }
       } catch (_) {}
     }
     try {
       return BetaManagedAgentsCredentialAuthMcpOauthResponse(
-        BetaManagedAgentsMcpOauthAuthResponse.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsMcpOauthAuthResponse.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsCredentialAuthStaticBearerResponse(
-        BetaManagedAgentsStaticBearerAuthResponse.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsStaticBearerAuthResponse.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsCredentialAuthEnvironmentVariableResponse(
-        BetaManagedAgentsEnvironmentVariableAuthResponse.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsEnvironmentVariableAuthResponse.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "mcp_oauth",
-        "static_bearer",
-        "environment_variable",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "mcp_oauth",
+          "static_bearer",
+          "environment_variable",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsCredentialAuth(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsCredentialAuth");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsCredentialAuth");
   }
 }
 
-final class BetaManagedAgentsCredentialAuthMcpOauthResponse extends BetaManagedAgentsCredentialAuth {
+final class BetaManagedAgentsCredentialAuthMcpOauthResponse
+    extends BetaManagedAgentsCredentialAuth {
   final BetaManagedAgentsMcpOauthAuthResponse value;
   const BetaManagedAgentsCredentialAuthMcpOauthResponse(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsCredentialAuthStaticBearerResponse extends BetaManagedAgentsCredentialAuth {
+final class BetaManagedAgentsCredentialAuthStaticBearerResponse
+    extends BetaManagedAgentsCredentialAuth {
   final BetaManagedAgentsStaticBearerAuthResponse value;
   const BetaManagedAgentsCredentialAuthStaticBearerResponse(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsCredentialAuthEnvironmentVariableResponse extends BetaManagedAgentsCredentialAuth {
+final class BetaManagedAgentsCredentialAuthEnvironmentVariableResponse
+    extends BetaManagedAgentsCredentialAuth {
   final BetaManagedAgentsEnvironmentVariableAuthResponse value;
   const BetaManagedAgentsCredentialAuthEnvironmentVariableResponse(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsCredentialAuth] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsCredentialAuth extends BetaManagedAgentsCredentialAuth {
+final class UnknownBetaManagedAgentsCredentialAuth
+    extends BetaManagedAgentsCredentialAuth {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsCredentialAuth(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

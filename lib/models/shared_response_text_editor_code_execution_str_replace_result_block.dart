@@ -5,17 +5,23 @@ part of 'shared_response_text.dart';
 
 // shared_response_text domain models
 /// Typed representation of the `ResponseTextEditorCodeExecutionStrReplaceResultBlock` API schema.
-class ResponseTextEditorCodeExecutionStrReplaceResultBlock implements SdkJsonModel {
+class ResponseTextEditorCodeExecutionStrReplaceResultBlock
+    implements SdkJsonModel {
   /// Required array value serialized in the `lines` wire field.
   final List<String>? lines;
+
   /// Required `integer` value serialized in the `new_lines` wire field.
   final int? newLines;
+
   /// Required `integer` value serialized in the `new_start` wire field.
   final int? newStart;
+
   /// Required `integer` value serialized in the `old_lines` wire field.
   final int? oldLines;
+
   /// Required `integer` value serialized in the `old_start` wire field.
   final int? oldStart;
+
   /// Required `string` value serialized in the `type` wire field.
   final ResponseTextEditorCodeExecutionStrReplaceResultBlockType type;
 
@@ -44,40 +50,58 @@ class ResponseTextEditorCodeExecutionStrReplaceResultBlock implements SdkJsonMod
     Object? oldLines = sdkOmittedValue,
     Object? oldStart = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseTextEditorCodeExecutionStrReplaceResultBlock(
-    lines: identical(lines, sdkOmittedValue) ? this.lines : lines as List<String>?,
-    newLines: identical(newLines, sdkOmittedValue) ? this.newLines : newLines as int?,
-    newStart: identical(newStart, sdkOmittedValue) ? this.newStart : newStart as int?,
-    oldLines: identical(oldLines, sdkOmittedValue) ? this.oldLines : oldLines as int?,
-    oldStart: identical(oldStart, sdkOmittedValue) ? this.oldStart : oldStart as int?,
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as ResponseTextEditorCodeExecutionStrReplaceResultBlockType,
-  );
+  }) =>
+      ResponseTextEditorCodeExecutionStrReplaceResultBlock(
+        lines: identical(lines, sdkOmittedValue)
+            ? this.lines
+            : lines as List<String>?,
+        newLines: identical(newLines, sdkOmittedValue)
+            ? this.newLines
+            : newLines as int?,
+        newStart: identical(newStart, sdkOmittedValue)
+            ? this.newStart
+            : newStart as int?,
+        oldLines: identical(oldLines, sdkOmittedValue)
+            ? this.oldLines
+            : oldLines as int?,
+        oldStart: identical(oldStart, sdkOmittedValue)
+            ? this.oldStart
+            : oldStart as int?,
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type as ResponseTextEditorCodeExecutionStrReplaceResultBlockType,
+      );
 
-  factory ResponseTextEditorCodeExecutionStrReplaceResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseTextEditorCodeExecutionStrReplaceResultBlock(
-    lines: (json['lines'] as List?)?.map((e) => e as String).toList(),
-    newLines: (json['new_lines'] as num?)?.toInt(),
-    newStart: (json['new_start'] as num?)?.toInt(),
-    oldLines: (json['old_lines'] as num?)?.toInt(),
-    oldStart: (json['old_start'] as num?)?.toInt(),
-    type: sdkRequired<ResponseTextEditorCodeExecutionStrReplaceResultBlockType>(
-      json['type'] != null
-        ? ResponseTextEditorCodeExecutionStrReplaceResultBlockType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseTextEditorCodeExecutionStrReplaceResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseTextEditorCodeExecutionStrReplaceResultBlock(
+            lines: (json['lines'] as List?)?.map((e) => e as String).toList(),
+            newLines: (json['new_lines'] as num?)?.toInt(),
+            newStart: (json['new_start'] as num?)?.toInt(),
+            oldLines: (json['old_lines'] as num?)?.toInt(),
+            oldStart: (json['old_start'] as num?)?.toInt(),
+            type: sdkRequired<
+                ResponseTextEditorCodeExecutionStrReplaceResultBlockType>(
+              json['type'] != null
+                  ? ResponseTextEditorCodeExecutionStrReplaceResultBlockType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'lines': lines,
-    'new_lines': newLines,
-    'new_start': newStart,
-    'old_lines': oldLines,
-    'old_start': oldStart,
-    'type': type.toJson(),
-  };
+        'lines': lines,
+        'new_lines': newLines,
+        'new_start': newStart,
+        'old_lines': oldLines,
+        'old_start': oldStart,
+        'type': type.toJson(),
+      };
 }

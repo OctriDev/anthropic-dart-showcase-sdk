@@ -29,20 +29,20 @@ import '../types.dart';
 ///   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
 ///   on more than one Workspace. A credential that belongs to a specific
 ///   Workspace may omit it; if sent, it must match that Workspace.
-Future<BetaManagedAgentsListDeploymentRunsData>
-    listBetaDeploymentRuns(ClientConfig config,
-        {int? limit,
-        String? page,
-        String? deploymentId,
-        BetaManagedAgentsTriggerType? triggerType,
-        bool? hasError,
-        String? createdAtGte,
-        String? createdAtLte,
-        String? createdAtGt,
-        String? createdAtLt,
-        List<String>? anthropicBeta,
-        String? anthropicWorkspaceId,
-        RequestOptions? requestOptions}) async {
+Future<BetaManagedAgentsListDeploymentRunsData> listBetaDeploymentRuns(
+    ClientConfig config,
+    {int? limit,
+    String? page,
+    String? deploymentId,
+    BetaManagedAgentsTriggerType? triggerType,
+    bool? hasError,
+    String? createdAtGte,
+    String? createdAtLte,
+    String? createdAtGt,
+    String? createdAtLt,
+    List<String>? anthropicBeta,
+    String? anthropicWorkspaceId,
+    RequestOptions? requestOptions}) async {
   if (createdAtGte != null) {
     sdkValidateDateTime('created_at[gte]', createdAtGte);
   }
@@ -75,29 +75,44 @@ Future<BetaManagedAgentsListDeploymentRunsData>
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'listBetaDeploymentRuns',
-          fromJsonRaw: (value) => BetaManagedAgentsListDeploymentRunsData.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaManagedAgentsListDeploymentRunsData.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists deployment runs in the selected Workspace, sorted with the most recent runs first. Filter by deployment,
 /// trigger type, error state, or creation time, and use `page` to continue through the results. The response includes a
@@ -122,61 +137,57 @@ Future<BetaManagedAgentsListDeploymentRunsData>
 ///   on more than one Workspace. A credential that belongs to a specific
 ///   Workspace may omit it; if sent, it must match that Workspace.
 Stream<BetaManagedAgentsDeploymentRun> listBetaDeploymentRunsPaginated(
-  ClientConfig config,
-  {
-    int? limit,
-    String? page,
-    String? deploymentId,
-    BetaManagedAgentsTriggerType? triggerType,
-    bool? hasError,
-    String? createdAtGte,
-    String? createdAtLte,
-    String? createdAtGt,
-    String? createdAtLt,
-    List<String>? anthropicBeta,
-    String? anthropicWorkspaceId,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listBetaDeploymentRunsPages(
-      config,
-      limit: limit,
-      page: page,
-      deploymentId: deploymentId,
-      triggerType: triggerType,
-      hasError: hasError,
-      createdAtGte: createdAtGte,
-      createdAtLte: createdAtLte,
-      createdAtGt: createdAtGt,
-      createdAtLt: createdAtLt,
-      anthropicBeta: anthropicBeta,
-      anthropicWorkspaceId: anthropicWorkspaceId,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  int? limit,
+  String? page,
+  String? deploymentId,
+  BetaManagedAgentsTriggerType? triggerType,
+  bool? hasError,
+  String? createdAtGte,
+  String? createdAtLte,
+  String? createdAtGt,
+  String? createdAtLt,
+  List<String>? anthropicBeta,
+  String? anthropicWorkspaceId,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listBetaDeploymentRunsPages(
+    config,
+    limit: limit,
+    page: page,
+    deploymentId: deploymentId,
+    triggerType: triggerType,
+    hasError: hasError,
+    createdAtGte: createdAtGte,
+    createdAtLte: createdAtLte,
+    createdAtGt: createdAtGt,
+    createdAtLt: createdAtLt,
+    anthropicBeta: anthropicBeta,
+    anthropicWorkspaceId: anthropicWorkspaceId,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listBetaDeploymentRunsPaginated], each with the answer it came in.
-Stream<SdkPage<BetaManagedAgentsListDeploymentRunsData, BetaManagedAgentsDeploymentRun>> listBetaDeploymentRunsPages(
-  ClientConfig config,
-  {
-    int? limit,
-    String? page,
-    String? deploymentId,
-    BetaManagedAgentsTriggerType? triggerType,
-    bool? hasError,
-    String? createdAtGte,
-    String? createdAtLte,
-    String? createdAtGt,
-    String? createdAtLt,
-    List<String>? anthropicBeta,
-    String? anthropicWorkspaceId,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<
+    SdkPage<BetaManagedAgentsListDeploymentRunsData,
+        BetaManagedAgentsDeploymentRun>> listBetaDeploymentRunsPages(
+  ClientConfig config, {
+  int? limit,
+  String? page,
+  String? deploymentId,
+  BetaManagedAgentsTriggerType? triggerType,
+  bool? hasError,
+  String? createdAtGte,
+  String? createdAtLte,
+  String? createdAtGt,
+  String? createdAtLt,
+  List<String>? anthropicBeta,
+  String? anthropicWorkspaceId,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await listBetaDeploymentRuns(
@@ -204,7 +215,6 @@ Stream<SdkPage<BetaManagedAgentsListDeploymentRunsData, BetaManagedAgentsDeploym
   }
 }
 
-
 /// Retrieves the record for a specific deployment run. Use `deployment_run_id` to identify the run and inspect its
 /// trigger context, agent snapshot, and session-creation outcome. The run record is append-only and does not track the
 /// session lifecycle.
@@ -215,39 +225,56 @@ Stream<SdkPage<BetaManagedAgentsListDeploymentRunsData, BetaManagedAgentsDeploym
 ///   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
 ///   on more than one Workspace. A credential that belongs to a specific
 ///   Workspace may omit it; if sent, it must match that Workspace.
-Future<BetaManagedAgentsDeploymentRun>
-    retrieveBetaDeploymentRuns(ClientConfig config,
-        {required String deploymentRunId,
-        List<String>? anthropicBeta,
-        String? anthropicWorkspaceId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaManagedAgentsDeploymentRun>('GET',
+Future<BetaManagedAgentsDeploymentRun> retrieveBetaDeploymentRuns(
+    ClientConfig config,
+    {required String deploymentRunId,
+    List<String>? anthropicBeta,
+    String? anthropicWorkspaceId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<BetaManagedAgentsDeploymentRun>(
+          'GET',
           '/v1/deployment_runs'
-'/${SdkUtils.pathSegment('deployment_run_id', deploymentRunId)}?beta=true',
+              '/${SdkUtils.pathSegment('deployment_run_id', deploymentRunId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'retrieveBetaDeploymentRuns',
-          fromJsonRaw: (value) => BetaManagedAgentsDeploymentRun.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaManagedAgentsDeploymentRun.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

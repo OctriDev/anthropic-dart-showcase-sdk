@@ -8,16 +8,19 @@ part of 'invites_beta_true.dart';
 class BetaCreateInviteParams implements SdkJsonModel {
   /// Email of the User.
   final String email;
+
   /// RBAC group IDs to assign to the User when the Invite is accepted. A non-empty array is accepted only for a Claude
   /// Enterprise organization with RBAC groups, and requires the key to carry the `write:rbac_groups` scope.
   final List<String>? rbacGroupIds;
+
   /// Role for the invited User.
   /// The accepted values depend on the organization type. Console and API organizations accept `user`, `developer`,
   /// `billing`, and `claude_code_user`; `admin` cannot be assigned through the API. Claude Enterprise organizations
   /// accept `user` and `managed`.
   final BetaCreateInviteParamsRole role;
 
-  const BetaCreateInviteParams({required this.email, this.rbacGroupIds, required this.role});
+  const BetaCreateInviteParams(
+      {required this.email, this.rbacGroupIds, required this.role});
 
   BetaCreateInviteParams Function({
     String email,
@@ -29,37 +32,52 @@ class BetaCreateInviteParams implements SdkJsonModel {
     Object? email = sdkOmittedValue,
     Object? rbacGroupIds = sdkOmittedValue,
     Object? role = sdkOmittedValue,
-  }) => BetaCreateInviteParams(
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-    rbacGroupIds: identical(rbacGroupIds, sdkOmittedValue) ? this.rbacGroupIds : rbacGroupIds as List<String>?,
-    role: identical(role, sdkOmittedValue) ? this.role : role as BetaCreateInviteParamsRole,
-  );
+  }) =>
+      BetaCreateInviteParams(
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+        rbacGroupIds: identical(rbacGroupIds, sdkOmittedValue)
+            ? this.rbacGroupIds
+            : rbacGroupIds as List<String>?,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as BetaCreateInviteParamsRole,
+      );
 
-  factory BetaCreateInviteParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaCreateInviteParams(
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-    rbacGroupIds: (json['rbac_group_ids'] as List?)?.map((e) => e as String).toList(),
-    role: sdkRequired<BetaCreateInviteParamsRole>(
-      json['role'] != null ? BetaCreateInviteParamsRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-  ), json);
+  factory BetaCreateInviteParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaCreateInviteParams(
+            email: sdkRequired<String>(json['email'] as String?, 'email'),
+            rbacGroupIds: (json['rbac_group_ids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            role: sdkRequired<BetaCreateInviteParamsRole>(
+              json['role'] != null
+                  ? BetaCreateInviteParamsRole.fromJson(json['role'] as String)
+                  : null,
+              'role',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'email': email,
-    if (rbacGroupIds case final value?) 'rbac_group_ids': value,
-    'role': role.toJson(),
-  };
+        'email': email,
+        if (rbacGroupIds case final value?) 'rbac_group_ids': value,
+        'role': role.toJson(),
+      };
 }
 
 /// Typed representation of the `BetaListResponse_InviteSchema_` API schema.
 class BetaListResponseInviteSchema implements SdkJsonModel {
   /// Required array value serialized in the `data` wire field.
   final List<BetaInviteSchema> data;
+
   /// First ID in the `data` list. Can be used as the `before_id` for the previous page.
   final String? firstId;
+
   /// Indicates if there are more results in the requested page direction.
   final bool hasMore;
+
   /// Last ID in the `data` list. Can be used as the `after_id` for the next page.
   final String? lastId;
 
@@ -82,40 +100,54 @@ class BetaListResponseInviteSchema implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
-  }) => BetaListResponseInviteSchema(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaInviteSchema>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-  );
+  }) =>
+      BetaListResponseInviteSchema(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaInviteSchema>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+      );
 
   factory BetaListResponseInviteSchema.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaListResponseInviteSchema(
-    data: sdkRequired<List<BetaInviteSchema>>(
-      (json['data'] as List?)?.map((e) => BetaInviteSchema.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: json['first_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-    lastId: json['last_id'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          BetaListResponseInviteSchema(
+            data: sdkRequired<List<BetaInviteSchema>>(
+              (json['data'] as List?)
+                  ?.map((e) =>
+                      BetaInviteSchema.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId: json['first_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+            lastId: json['last_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'has_more': hasMore,
-    'last_id': lastId,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'has_more': hasMore,
+        'last_id': lastId,
+      };
 }
 
 final class ListBetaOrganizationsInvitesStatuses {
-
   final String value;
 
   const ListBetaOrganizationsInvitesStatuses._(this.value);
 
-  factory ListBetaOrganizationsInvitesStatuses.fromJson(String value) => ListBetaOrganizationsInvitesStatuses._(value);
+  factory ListBetaOrganizationsInvitesStatuses.fromJson(String value) =>
+      ListBetaOrganizationsInvitesStatuses._(value);
 
   static const accepted = ListBetaOrganizationsInvitesStatuses._('accepted');
   static const expired = ListBetaOrganizationsInvitesStatuses._('expired');
@@ -123,10 +155,13 @@ final class ListBetaOrganizationsInvitesStatuses {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListBetaOrganizationsInvitesStatuses && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListBetaOrganizationsInvitesStatuses && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

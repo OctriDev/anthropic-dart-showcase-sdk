@@ -6,6 +6,7 @@ part of '../anthropic.dart';
 class BetaAgentsVersionsNamespace {
   final ClientConfig _config;
   BetaAgentsVersionsNamespace(ClientConfig config) : _config = config;
+
   /// Lists the versions recorded for a specific agent. Use `page` to continue from a previous response and `limit` to
   /// control the page size; the response provides a `next_page` cursor when more versions are available.
   Future<BetaManagedAgentsListAgentVersions> list(
@@ -46,5 +47,4 @@ class BetaAgentsVersionsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -8,10 +8,12 @@ part of 'shared_beta_request_bash.dart';
 class BetaRequestBashCodeExecutionOutputBlock implements SdkJsonModel {
   /// Required `string` value serialized in the `file_id` wire field.
   final String fileId;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaRequestBashCodeExecutionOutputBlockType type;
 
-  const BetaRequestBashCodeExecutionOutputBlock({required this.fileId, required this.type});
+  const BetaRequestBashCodeExecutionOutputBlock(
+      {required this.fileId, required this.type});
 
   BetaRequestBashCodeExecutionOutputBlock Function({
     String fileId,
@@ -21,37 +23,51 @@ class BetaRequestBashCodeExecutionOutputBlock implements SdkJsonModel {
   BetaRequestBashCodeExecutionOutputBlock _copyWith({
     Object? fileId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestBashCodeExecutionOutputBlock(
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestBashCodeExecutionOutputBlockType,
-  );
+  }) =>
+      BetaRequestBashCodeExecutionOutputBlock(
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestBashCodeExecutionOutputBlockType,
+      );
 
-  factory BetaRequestBashCodeExecutionOutputBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaRequestBashCodeExecutionOutputBlock(
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-    type: sdkRequired<BetaRequestBashCodeExecutionOutputBlockType>(
-      json['type'] != null ? BetaRequestBashCodeExecutionOutputBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRequestBashCodeExecutionOutputBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestBashCodeExecutionOutputBlock(
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+            type: sdkRequired<BetaRequestBashCodeExecutionOutputBlockType>(
+              json['type'] != null
+                  ? BetaRequestBashCodeExecutionOutputBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'file_id': fileId,
-    'type': type.toJson(),
-  };
+        'file_id': fileId,
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `BetaRequestBashCodeExecutionResultBlock` API schema.
 class BetaRequestBashCodeExecutionResultBlock implements SdkJsonModel {
   /// Required array value serialized in the `content` wire field.
   final List<BetaRequestBashCodeExecutionOutputBlock> content;
+
   /// Required `integer` value serialized in the `return_code` wire field.
   final int returnCode;
+
   /// Required `string` value serialized in the `stderr` wire field.
   final String stderr;
+
   /// Required `string` value serialized in the `stdout` wire field.
   final String stdout;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaRequestBashCodeExecutionResultBlockType type;
 
@@ -77,86 +93,117 @@ class BetaRequestBashCodeExecutionResultBlock implements SdkJsonModel {
     Object? stderr = sdkOmittedValue,
     Object? stdout = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestBashCodeExecutionResultBlock(
-    content: identical(
-      content,
-      sdkOmittedValue,
-    ) ? this.content : content as List<BetaRequestBashCodeExecutionOutputBlock>,
-    returnCode: identical(returnCode, sdkOmittedValue) ? this.returnCode : returnCode as int,
-    stderr: identical(stderr, sdkOmittedValue) ? this.stderr : stderr as String,
-    stdout: identical(stdout, sdkOmittedValue) ? this.stdout : stdout as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestBashCodeExecutionResultBlockType,
-  );
+  }) =>
+      BetaRequestBashCodeExecutionResultBlock(
+        content: identical(
+          content,
+          sdkOmittedValue,
+        )
+            ? this.content
+            : content as List<BetaRequestBashCodeExecutionOutputBlock>,
+        returnCode: identical(returnCode, sdkOmittedValue)
+            ? this.returnCode
+            : returnCode as int,
+        stderr:
+            identical(stderr, sdkOmittedValue) ? this.stderr : stderr as String,
+        stdout:
+            identical(stdout, sdkOmittedValue) ? this.stdout : stdout as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestBashCodeExecutionResultBlockType,
+      );
 
-  factory BetaRequestBashCodeExecutionResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaRequestBashCodeExecutionResultBlock(
-    content: sdkRequired<List<BetaRequestBashCodeExecutionOutputBlock>>(
-      (json['content'] as List?)?.map(
-        (e) => BetaRequestBashCodeExecutionOutputBlock.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'content',
-    ),
-    returnCode: sdkRequired<int>((json['return_code'] as num?)?.toInt(), 'return_code'),
-    stderr: sdkRequired<String>(json['stderr'] as String?, 'stderr'),
-    stdout: sdkRequired<String>(json['stdout'] as String?, 'stdout'),
-    type: sdkRequired<BetaRequestBashCodeExecutionResultBlockType>(
-      json['type'] != null ? BetaRequestBashCodeExecutionResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRequestBashCodeExecutionResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestBashCodeExecutionResultBlock(
+            content: sdkRequired<List<BetaRequestBashCodeExecutionOutputBlock>>(
+              (json['content'] as List?)
+                  ?.map((e) => BetaRequestBashCodeExecutionOutputBlock.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'content',
+            ),
+            returnCode: sdkRequired<int>(
+                (json['return_code'] as num?)?.toInt(), 'return_code'),
+            stderr: sdkRequired<String>(json['stderr'] as String?, 'stderr'),
+            stdout: sdkRequired<String>(json['stdout'] as String?, 'stdout'),
+            type: sdkRequired<BetaRequestBashCodeExecutionResultBlockType>(
+              json['type'] != null
+                  ? BetaRequestBashCodeExecutionResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content.map((item) => item.toJson()).toList(),
-    'return_code': returnCode,
-    'stderr': stderr,
-    'stdout': stdout,
-    'type': type.toJson(),
-  };
+        'content': content.map((item) => item.toJson()).toList(),
+        'return_code': returnCode,
+        'stderr': stderr,
+        'stdout': stdout,
+        'type': type.toJson(),
+      };
 }
 
-sealed class BetaRequestBashCodeExecutionToolResultBlockCacheControl extends SdkUnion {
+sealed class BetaRequestBashCodeExecutionToolResultBlockCacheControl
+    extends SdkUnion {
   const BetaRequestBashCodeExecutionToolResultBlockCacheControl();
-  factory BetaRequestBashCodeExecutionToolResultBlockCacheControl.fromJson(Object? json) {
+  factory BetaRequestBashCodeExecutionToolResultBlockCacheControl.fromJson(
+      Object? json) {
     try {
       return BetaRequestBashCodeExecutionToolResultBlockCacheControlEphemeral(
-        BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
-      return UnknownBetaRequestBashCodeExecutionToolResultBlockCacheControl(json);
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
+      return UnknownBetaRequestBashCodeExecutionToolResultBlockCacheControl(
+          json);
     }
-    throw FormatException("No variant matched for BetaRequestBashCodeExecutionToolResultBlockCacheControl");
+    throw FormatException(
+        "No variant matched for BetaRequestBashCodeExecutionToolResultBlockCacheControl");
   }
 }
 
 final class BetaRequestBashCodeExecutionToolResultBlockCacheControlEphemeral
-  extends BetaRequestBashCodeExecutionToolResultBlockCacheControl {
+    extends BetaRequestBashCodeExecutionToolResultBlockCacheControl {
   final BetaCacheControlEphemeral value;
-  const BetaRequestBashCodeExecutionToolResultBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaRequestBashCodeExecutionToolResultBlockCacheControlEphemeral(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRequestBashCodeExecutionToolResultBlockCacheControl] whose `type` names no branch this SDK knows, kept as
 /// received.
 final class UnknownBetaRequestBashCodeExecutionToolResultBlockCacheControl
-  extends BetaRequestBashCodeExecutionToolResultBlockCacheControl {
+    extends BetaRequestBashCodeExecutionToolResultBlockCacheControl {
   final Map<String, dynamic> raw;
-  const UnknownBetaRequestBashCodeExecutionToolResultBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  const UnknownBetaRequestBashCodeExecutionToolResultBlockCacheControl(
+      this.raw);
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Typed representation of the `BetaRequestBashCodeExecutionToolResultBlock` API schema.
 class BetaRequestBashCodeExecutionToolResultBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
+
   /// Required API value serialized in the `content` wire field.
   final BetaRequestBashCodeExecutionToolResultBlockContent content;
+
   /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaRequestBashCodeExecutionToolResultBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -180,52 +227,76 @@ class BetaRequestBashCodeExecutionToolResultBlock implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? toolUseId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestBashCodeExecutionToolResultBlock(
-    cacheControl: identical(
-      cacheControl,
-      sdkOmittedValue,
-    ) ? this.cacheControl : cacheControl as BetaCacheControlEphemeral?,
-    content: identical(
-      content,
-      sdkOmittedValue,
-    ) ? this.content : content as BetaRequestBashCodeExecutionToolResultBlockContent,
-    toolUseId: identical(toolUseId, sdkOmittedValue) ? this.toolUseId : toolUseId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestBashCodeExecutionToolResultBlockType,
-    clear: clear,
-  );
+  }) =>
+      BetaRequestBashCodeExecutionToolResultBlock(
+        cacheControl: identical(
+          cacheControl,
+          sdkOmittedValue,
+        )
+            ? this.cacheControl
+            : cacheControl as BetaCacheControlEphemeral?,
+        content: identical(
+          content,
+          sdkOmittedValue,
+        )
+            ? this.content
+            : content as BetaRequestBashCodeExecutionToolResultBlockContent,
+        toolUseId: identical(toolUseId, sdkOmittedValue)
+            ? this.toolUseId
+            : toolUseId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestBashCodeExecutionToolResultBlockType,
+        clear: clear,
+      );
 
-  factory BetaRequestBashCodeExecutionToolResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaRequestBashCodeExecutionToolResultBlock(
-    cacheControl: json['cache_control'] != null ? BetaCacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    content: sdkRequired<BetaRequestBashCodeExecutionToolResultBlockContent>(
-      json['content'] != null ? BetaRequestBashCodeExecutionToolResultBlockContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    toolUseId: sdkRequired<String>(json['tool_use_id'] as String?, 'tool_use_id'),
-    type: sdkRequired<BetaRequestBashCodeExecutionToolResultBlockType>(
-      json['type'] != null ? BetaRequestBashCodeExecutionToolResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRequestBashCodeExecutionToolResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestBashCodeExecutionToolResultBlock(
+            cacheControl: json['cache_control'] != null
+                ? BetaCacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            content:
+                sdkRequired<BetaRequestBashCodeExecutionToolResultBlockContent>(
+              json['content'] != null
+                  ? BetaRequestBashCodeExecutionToolResultBlockContent.fromJson(
+                      json['content'])
+                  : null,
+              'content',
+            ),
+            toolUseId: sdkRequired<String>(
+                json['tool_use_id'] as String?, 'tool_use_id'),
+            type: sdkRequired<BetaRequestBashCodeExecutionToolResultBlockType>(
+              json['type'] != null
+                  ? BetaRequestBashCodeExecutionToolResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    'content': content.toJson(),
-    'tool_use_id': toolUseId,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        'content': content.toJson(),
+        'tool_use_id': toolUseId,
+        'type': type.toJson(),
+      };
 }
 
-sealed class BetaRequestBashCodeExecutionToolResultBlockContent extends SdkUnion {
+sealed class BetaRequestBashCodeExecutionToolResultBlockContent
+    extends SdkUnion {
   const BetaRequestBashCodeExecutionToolResultBlockContent();
-  factory BetaRequestBashCodeExecutionToolResultBlockContent.fromJson(Object? json) {
+  factory BetaRequestBashCodeExecutionToolResultBlockContent.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = BetaRequestBashCodeExecutionToolResultError.fromJson(json);
+        final value =
+            BetaRequestBashCodeExecutionToolResultError.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return BetaRequestBashCodeExecutionToolResultBlockContentError(value);
         }
@@ -233,64 +304,73 @@ sealed class BetaRequestBashCodeExecutionToolResultBlockContent extends SdkUnion
       try {
         final value = BetaRequestBashCodeExecutionResultBlock.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaRequestBashCodeExecutionToolResultBlockContentBetaRequestBashCodeExecutionResultBlock(value);
+          return BetaRequestBashCodeExecutionToolResultBlockContentBetaRequestBashCodeExecutionResultBlock(
+              value);
         }
       } catch (_) {}
     }
     try {
       return BetaRequestBashCodeExecutionToolResultBlockContentError(
-        BetaRequestBashCodeExecutionToolResultError.fromJson(json as Map<String, dynamic>)
-      );
+          BetaRequestBashCodeExecutionToolResultError.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaRequestBashCodeExecutionToolResultBlockContentBetaRequestBashCodeExecutionResultBlock(
-        BetaRequestBashCodeExecutionResultBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaRequestBashCodeExecutionResultBlock.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "bash_code_execution_tool_result_error",
-        "bash_code_execution_result",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "bash_code_execution_tool_result_error",
+          "bash_code_execution_result",
+        }.contains(json["type"])) {
       return UnknownBetaRequestBashCodeExecutionToolResultBlockContent(json);
     }
-    throw FormatException("No variant matched for BetaRequestBashCodeExecutionToolResultBlockContent");
+    throw FormatException(
+        "No variant matched for BetaRequestBashCodeExecutionToolResultBlockContent");
   }
 }
 
 final class BetaRequestBashCodeExecutionToolResultBlockContentError
-  extends BetaRequestBashCodeExecutionToolResultBlockContent {
+    extends BetaRequestBashCodeExecutionToolResultBlockContent {
   final BetaRequestBashCodeExecutionToolResultError value;
   const BetaRequestBashCodeExecutionToolResultBlockContentError(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaRequestBashCodeExecutionToolResultBlockContentBetaRequestBashCodeExecutionResultBlock
-  extends BetaRequestBashCodeExecutionToolResultBlockContent {
+    extends BetaRequestBashCodeExecutionToolResultBlockContent {
   final BetaRequestBashCodeExecutionResultBlock value;
-  const BetaRequestBashCodeExecutionToolResultBlockContentBetaRequestBashCodeExecutionResultBlock(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaRequestBashCodeExecutionToolResultBlockContentBetaRequestBashCodeExecutionResultBlock(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRequestBashCodeExecutionToolResultBlockContent] whose `type` names no branch this SDK knows, kept as
 /// received.
 final class UnknownBetaRequestBashCodeExecutionToolResultBlockContent
-  extends BetaRequestBashCodeExecutionToolResultBlockContent {
+    extends BetaRequestBashCodeExecutionToolResultBlockContent {
   final Map<String, dynamic> raw;
   const UnknownBetaRequestBashCodeExecutionToolResultBlockContent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Typed representation of the `BetaRequestBashCodeExecutionToolResultError` API schema.
 class BetaRequestBashCodeExecutionToolResultError implements SdkJsonModel {
   /// Required enumerated value serialized in the `error_code` wire field.
   final BetaBashCodeExecutionToolResultErrorCode errorCode;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaRequestBashCodeExecutionToolResultErrorType type;
 
-  const BetaRequestBashCodeExecutionToolResultError({required this.errorCode, required this.type});
+  const BetaRequestBashCodeExecutionToolResultError(
+      {required this.errorCode, required this.type});
 
   BetaRequestBashCodeExecutionToolResultError Function({
     BetaBashCodeExecutionToolResultErrorCode errorCode,
@@ -300,31 +380,43 @@ class BetaRequestBashCodeExecutionToolResultError implements SdkJsonModel {
   BetaRequestBashCodeExecutionToolResultError _copyWith({
     Object? errorCode = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestBashCodeExecutionToolResultError(
-    errorCode: identical(
-      errorCode,
-      sdkOmittedValue,
-    ) ? this.errorCode : errorCode as BetaBashCodeExecutionToolResultErrorCode,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestBashCodeExecutionToolResultErrorType,
-  );
+  }) =>
+      BetaRequestBashCodeExecutionToolResultError(
+        errorCode: identical(
+          errorCode,
+          sdkOmittedValue,
+        )
+            ? this.errorCode
+            : errorCode as BetaBashCodeExecutionToolResultErrorCode,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestBashCodeExecutionToolResultErrorType,
+      );
 
-  factory BetaRequestBashCodeExecutionToolResultError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaRequestBashCodeExecutionToolResultError(
-    errorCode: sdkRequired<BetaBashCodeExecutionToolResultErrorCode>(
-      json['error_code'] != null
-        ? BetaBashCodeExecutionToolResultErrorCode.fromJson(json['error_code'] as String)
-        : null,
-      'error_code',
-    ),
-    type: sdkRequired<BetaRequestBashCodeExecutionToolResultErrorType>(
-      json['type'] != null ? BetaRequestBashCodeExecutionToolResultErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRequestBashCodeExecutionToolResultError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestBashCodeExecutionToolResultError(
+            errorCode: sdkRequired<BetaBashCodeExecutionToolResultErrorCode>(
+              json['error_code'] != null
+                  ? BetaBashCodeExecutionToolResultErrorCode.fromJson(
+                      json['error_code'] as String)
+                  : null,
+              'error_code',
+            ),
+            type: sdkRequired<BetaRequestBashCodeExecutionToolResultErrorType>(
+              json['type'] != null
+                  ? BetaRequestBashCodeExecutionToolResultErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'error_code': errorCode.toJson(),
-    'type': type.toJson(),
-  };
+        'error_code': errorCode.toJson(),
+        'type': type.toJson(),
+      };
 }

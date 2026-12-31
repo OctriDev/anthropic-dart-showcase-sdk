@@ -8,6 +8,7 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsImageBlock implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsImageBlockType type;
+
   /// The source of the image data.
   final BetaManagedAgentsImageSource source;
 
@@ -21,25 +22,38 @@ class BetaManagedAgentsImageBlock implements SdkJsonModel {
   BetaManagedAgentsImageBlock _copyWith({
     Object? type = sdkOmittedValue,
     Object? source = sdkOmittedValue,
-  }) => BetaManagedAgentsImageBlock(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsImageBlockType,
-    source: identical(source, sdkOmittedValue) ? this.source : source as BetaManagedAgentsImageSource,
-  );
+  }) =>
+      BetaManagedAgentsImageBlock(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsImageBlockType,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as BetaManagedAgentsImageSource,
+      );
 
-  factory BetaManagedAgentsImageBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaManagedAgentsImageBlock(
-    type: sdkRequired<BetaManagedAgentsImageBlockType>(
-      json['type'] != null ? BetaManagedAgentsImageBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    source: sdkRequired<BetaManagedAgentsImageSource>(
-      json['source'] != null ? BetaManagedAgentsImageSource.fromJson(json['source']) : null,
-      'source',
-    ),
-  ), json);
+  factory BetaManagedAgentsImageBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsImageBlock(
+            type: sdkRequired<BetaManagedAgentsImageBlockType>(
+              json['type'] != null
+                  ? BetaManagedAgentsImageBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            source: sdkRequired<BetaManagedAgentsImageSource>(
+              json['source'] != null
+                  ? BetaManagedAgentsImageSource.fromJson(json['source'])
+                  : null,
+              'source',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'source': source.toJson(),
-  };
+        'type': type.toJson(),
+        'source': source.toJson(),
+      };
 }

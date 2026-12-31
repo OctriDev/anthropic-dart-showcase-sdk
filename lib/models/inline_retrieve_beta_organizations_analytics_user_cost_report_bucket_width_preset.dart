@@ -5,217 +5,284 @@ part of 'inline.dart';
 
 // Inline operation models
 final class RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset {
-
   final String value;
 
-  const RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset._(this.value);
+  const RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset._(
+      this.value);
 
-  factory RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset.fromJson(String value) =>
-    RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset._(value);
+  factory RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset.fromJson(
+          String value) =>
+      RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset._(
+          value);
 
-  static const v1d = RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset._('1d');
-  static const v1h = RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset._('1h');
-  static const v1m = RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset._('1m');
+  static const v1d =
+      RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset._('1d');
+  static const v1h =
+      RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset._('1h');
+  static const v1m =
+      RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset._('1m');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset && other.value == value;
+      other
+          is RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset {
-
   final String value;
 
-  const RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset._(this.value);
+  const RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset._(
+      this.value);
 
-  factory RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset.fromJson(String value) =>
-    RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset._(value);
+  factory RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset.fromJson(
+          String value) =>
+      RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset._(
+          value);
 
-  static const v1d = RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset._('1d');
-  static const v1h = RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset._('1h');
-  static const v1m = RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset._('1m');
+  static const v1d =
+      RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset._(
+          '1d');
+  static const v1h =
+      RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset._(
+          '1h');
+  static const v1m =
+      RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset._(
+          '1m');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset && other.value == value;
+      other
+          is RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ListBetaOrganizationsAnalyticsUsersOrderPreset {
-
   final String value;
 
   const ListBetaOrganizationsAnalyticsUsersOrderPreset._(this.value);
 
-  factory ListBetaOrganizationsAnalyticsUsersOrderPreset.fromJson(String value) =>
-    ListBetaOrganizationsAnalyticsUsersOrderPreset._(value);
+  factory ListBetaOrganizationsAnalyticsUsersOrderPreset.fromJson(
+          String value) =>
+      ListBetaOrganizationsAnalyticsUsersOrderPreset._(value);
 
   static const asc = ListBetaOrganizationsAnalyticsUsersOrderPreset._('asc');
   static const desc = ListBetaOrganizationsAnalyticsUsersOrderPreset._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ListBetaOrganizationsAnalyticsUsersOrderPreset && other.value == value;
+  bool operator ==(Object other) =>
+      other is ListBetaOrganizationsAnalyticsUsersOrderPreset &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ListBetaOrganizationsApiKeysStatusPreset {
-
   final String value;
 
   const ListBetaOrganizationsApiKeysStatusPreset._(this.value);
 
   factory ListBetaOrganizationsApiKeysStatusPreset.fromJson(String value) =>
-    ListBetaOrganizationsApiKeysStatusPreset._(value);
+      ListBetaOrganizationsApiKeysStatusPreset._(value);
 
   static const active = ListBetaOrganizationsApiKeysStatusPreset._('active');
-  static const archived = ListBetaOrganizationsApiKeysStatusPreset._('archived');
+  static const archived =
+      ListBetaOrganizationsApiKeysStatusPreset._('archived');
   static const expired = ListBetaOrganizationsApiKeysStatusPreset._('expired');
-  static const inactive = ListBetaOrganizationsApiKeysStatusPreset._('inactive');
+  static const inactive =
+      ListBetaOrganizationsApiKeysStatusPreset._('inactive');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListBetaOrganizationsApiKeysStatusPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListBetaOrganizationsApiKeysStatusPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ListBetaOrganizationsRateLimitsGroupTypePreset {
-
   final String value;
 
   const ListBetaOrganizationsRateLimitsGroupTypePreset._(this.value);
 
-  factory ListBetaOrganizationsRateLimitsGroupTypePreset.fromJson(String value) =>
-    ListBetaOrganizationsRateLimitsGroupTypePreset._(value);
+  factory ListBetaOrganizationsRateLimitsGroupTypePreset.fromJson(
+          String value) =>
+      ListBetaOrganizationsRateLimitsGroupTypePreset._(value);
 
-  static const batch = ListBetaOrganizationsRateLimitsGroupTypePreset._('batch');
-  static const files = ListBetaOrganizationsRateLimitsGroupTypePreset._('files');
-  static const modelGroup = ListBetaOrganizationsRateLimitsGroupTypePreset._('model_group');
-  static const skills = ListBetaOrganizationsRateLimitsGroupTypePreset._('skills');
-  static const tokenCount = ListBetaOrganizationsRateLimitsGroupTypePreset._('token_count');
-  static const webSearch = ListBetaOrganizationsRateLimitsGroupTypePreset._('web_search');
+  static const batch =
+      ListBetaOrganizationsRateLimitsGroupTypePreset._('batch');
+  static const files =
+      ListBetaOrganizationsRateLimitsGroupTypePreset._('files');
+  static const modelGroup =
+      ListBetaOrganizationsRateLimitsGroupTypePreset._('model_group');
+  static const skills =
+      ListBetaOrganizationsRateLimitsGroupTypePreset._('skills');
+  static const tokenCount =
+      ListBetaOrganizationsRateLimitsGroupTypePreset._('token_count');
+  static const webSearch =
+      ListBetaOrganizationsRateLimitsGroupTypePreset._('web_search');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ListBetaOrganizationsRateLimitsGroupTypePreset && other.value == value;
+  bool operator ==(Object other) =>
+      other is ListBetaOrganizationsRateLimitsGroupTypePreset &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ListBetaOrganizationsWorkspacesRateLimitsGroupTypePreset {
-
   final String value;
 
   const ListBetaOrganizationsWorkspacesRateLimitsGroupTypePreset._(this.value);
 
-  factory ListBetaOrganizationsWorkspacesRateLimitsGroupTypePreset.fromJson(String value) =>
-    ListBetaOrganizationsWorkspacesRateLimitsGroupTypePreset._(value);
+  factory ListBetaOrganizationsWorkspacesRateLimitsGroupTypePreset.fromJson(
+          String value) =>
+      ListBetaOrganizationsWorkspacesRateLimitsGroupTypePreset._(value);
 
-  static const batch = ListBetaOrganizationsWorkspacesRateLimitsGroupTypePreset._('batch');
-  static const files = ListBetaOrganizationsWorkspacesRateLimitsGroupTypePreset._('files');
-  static const modelGroup = ListBetaOrganizationsWorkspacesRateLimitsGroupTypePreset._('model_group');
-  static const skills = ListBetaOrganizationsWorkspacesRateLimitsGroupTypePreset._('skills');
-  static const tokenCount = ListBetaOrganizationsWorkspacesRateLimitsGroupTypePreset._('token_count');
-  static const webSearch = ListBetaOrganizationsWorkspacesRateLimitsGroupTypePreset._('web_search');
+  static const batch =
+      ListBetaOrganizationsWorkspacesRateLimitsGroupTypePreset._('batch');
+  static const files =
+      ListBetaOrganizationsWorkspacesRateLimitsGroupTypePreset._('files');
+  static const modelGroup =
+      ListBetaOrganizationsWorkspacesRateLimitsGroupTypePreset._('model_group');
+  static const skills =
+      ListBetaOrganizationsWorkspacesRateLimitsGroupTypePreset._('skills');
+  static const tokenCount =
+      ListBetaOrganizationsWorkspacesRateLimitsGroupTypePreset._('token_count');
+  static const webSearch =
+      ListBetaOrganizationsWorkspacesRateLimitsGroupTypePreset._('web_search');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ListBetaOrganizationsWorkspacesRateLimitsGroupTypePreset && other.value == value;
+      other is ListBetaOrganizationsWorkspacesRateLimitsGroupTypePreset &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 class UploadFilesRequestBody implements SdkJsonModel {
   /// The file to upload. Only the final path component of the part's `filename` is kept; an absent or empty `filename`
   /// is replaced with `unnamed` plus the extension for the file's stored `mime_type`, when known.
   final List<int> file;
+
   /// Seconds from upload until the file expires and its bytes become permanently unavailable. Must be between 3600 (one
   /// hour) and 7776000 (ninety days).
   final int? expiresInSeconds;
 
   const UploadFilesRequestBody({required this.file, this.expiresInSeconds});
 
-  UploadFilesRequestBody Function({List<int> file, int? expiresInSeconds}) get copyWith => _copyWith;
+  UploadFilesRequestBody Function({List<int> file, int? expiresInSeconds})
+      get copyWith => _copyWith;
 
   UploadFilesRequestBody _copyWith({
     Object? file = sdkOmittedValue,
     Object? expiresInSeconds = sdkOmittedValue,
-  }) => UploadFilesRequestBody(
-    file: identical(file, sdkOmittedValue) ? this.file : file as List<int>,
-    expiresInSeconds: identical(expiresInSeconds, sdkOmittedValue) ? this.expiresInSeconds : expiresInSeconds as int?,
-  );
+  }) =>
+      UploadFilesRequestBody(
+        file: identical(file, sdkOmittedValue) ? this.file : file as List<int>,
+        expiresInSeconds: identical(expiresInSeconds, sdkOmittedValue)
+            ? this.expiresInSeconds
+            : expiresInSeconds as int?,
+      );
 
-  factory UploadFilesRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UploadFilesRequestBody(
-    file: sdkRequired<List<int>>(json['file'] != null ? base64Decode(json['file'] as String) : null, 'file'),
-    expiresInSeconds: (json['expires_in_seconds'] as num?)?.toInt(),
-  ), json);
+  factory UploadFilesRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UploadFilesRequestBody(
+            file: sdkRequired<List<int>>(
+                json['file'] != null
+                    ? base64Decode(json['file'] as String)
+                    : null,
+                'file'),
+            expiresInSeconds: (json['expires_in_seconds'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'file': base64Encode(file),
-    if (expiresInSeconds case final value?) 'expires_in_seconds': value,
-  };
+        'file': base64Encode(file),
+        if (expiresInSeconds case final value?) 'expires_in_seconds': value,
+      };
 }
 
 class UploadBetaFilesRequestBody implements SdkJsonModel {
   /// The file to upload. Only the final path component of the part's `filename` is kept; an absent or empty `filename`
   /// is replaced with `unnamed` plus the extension for the file's stored `mime_type`, when known.
   final List<int> file;
+
   /// Seconds from upload until the file expires and its bytes become permanently unavailable. Must be between 3600 (one
   /// hour) and 7776000 (ninety days).
   final int? expiresInSeconds;
 
   const UploadBetaFilesRequestBody({required this.file, this.expiresInSeconds});
 
-  UploadBetaFilesRequestBody Function({List<int> file, int? expiresInSeconds}) get copyWith => _copyWith;
+  UploadBetaFilesRequestBody Function({List<int> file, int? expiresInSeconds})
+      get copyWith => _copyWith;
 
   UploadBetaFilesRequestBody _copyWith({
     Object? file = sdkOmittedValue,
     Object? expiresInSeconds = sdkOmittedValue,
-  }) => UploadBetaFilesRequestBody(
-    file: identical(file, sdkOmittedValue) ? this.file : file as List<int>,
-    expiresInSeconds: identical(expiresInSeconds, sdkOmittedValue) ? this.expiresInSeconds : expiresInSeconds as int?,
-  );
+  }) =>
+      UploadBetaFilesRequestBody(
+        file: identical(file, sdkOmittedValue) ? this.file : file as List<int>,
+        expiresInSeconds: identical(expiresInSeconds, sdkOmittedValue)
+            ? this.expiresInSeconds
+            : expiresInSeconds as int?,
+      );
 
-  factory UploadBetaFilesRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UploadBetaFilesRequestBody(
-    file: sdkRequired<List<int>>(json['file'] != null ? base64Decode(json['file'] as String) : null, 'file'),
-    expiresInSeconds: (json['expires_in_seconds'] as num?)?.toInt(),
-  ), json);
+  factory UploadBetaFilesRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UploadBetaFilesRequestBody(
+            file: sdkRequired<List<int>>(
+                json['file'] != null
+                    ? base64Decode(json['file'] as String)
+                    : null,
+                'file'),
+            expiresInSeconds: (json['expires_in_seconds'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'file': base64Encode(file),
-    if (expiresInSeconds case final value?) 'expires_in_seconds': value,
-  };
+        'file': base64Encode(file),
+        if (expiresInSeconds case final value?) 'expires_in_seconds': value,
+      };
 }

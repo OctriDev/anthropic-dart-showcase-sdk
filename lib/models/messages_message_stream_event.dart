@@ -10,51 +10,75 @@ sealed class MessageStreamEvent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = MessageStartEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageStreamEventStart(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessageStreamEventStart(value);
+        }
       } catch (_) {}
       try {
         final value = MessageDeltaEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageStreamEventDelta(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessageStreamEventDelta(value);
+        }
       } catch (_) {}
       try {
         final value = MessageStopEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageStreamEventStop(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessageStreamEventStop(value);
+        }
       } catch (_) {}
       try {
         final value = ContentBlockStartEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageStreamEventContentBlockStart(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessageStreamEventContentBlockStart(value);
+        }
       } catch (_) {}
       try {
         final value = ContentBlockDeltaEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageStreamEventContentBlockDelta(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessageStreamEventContentBlockDelta(value);
+        }
       } catch (_) {}
       try {
         final value = ContentBlockStopEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageStreamEventContentBlockStop(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessageStreamEventContentBlockStop(value);
+        }
       } catch (_) {}
     }
-    try { return MessageStreamEventStart(MessageStartEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return MessageStreamEventDelta(MessageDeltaEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return MessageStreamEventStop(MessageStopEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return MessageStreamEventContentBlockStart(ContentBlockStartEvent.fromJson(json as Map<String, dynamic>));
+      return MessageStreamEventStart(
+          MessageStartEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return MessageStreamEventContentBlockDelta(ContentBlockDeltaEvent.fromJson(json as Map<String, dynamic>));
+      return MessageStreamEventDelta(
+          MessageDeltaEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return MessageStreamEventContentBlockStop(ContentBlockStopEvent.fromJson(json as Map<String, dynamic>));
+      return MessageStreamEventStop(
+          MessageStopEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "content_block_delta",
-        "content_block_start",
-        "content_block_stop",
-        "message_delta",
-        "message_start",
-        "message_stop",
-      }.contains(json["type"])
-    ) {
+    try {
+      return MessageStreamEventContentBlockStart(
+          ContentBlockStartEvent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return MessageStreamEventContentBlockDelta(
+          ContentBlockDeltaEvent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return MessageStreamEventContentBlockStop(
+          ContentBlockStopEvent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "content_block_delta",
+          "content_block_start",
+          "content_block_stop",
+          "message_delta",
+          "message_start",
+          "message_stop",
+        }.contains(json["type"])) {
       return UnknownMessageStreamEvent(json);
     }
     throw FormatException("No variant matched for MessageStreamEvent");
@@ -64,43 +88,51 @@ sealed class MessageStreamEvent extends SdkUnion {
 final class MessageStreamEventStart extends MessageStreamEvent {
   final MessageStartEvent value;
   const MessageStreamEventStart(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class MessageStreamEventDelta extends MessageStreamEvent {
   final MessageDeltaEvent value;
   const MessageStreamEventDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class MessageStreamEventStop extends MessageStreamEvent {
   final MessageStopEvent value;
   const MessageStreamEventStop(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class MessageStreamEventContentBlockStart extends MessageStreamEvent {
   final ContentBlockStartEvent value;
   const MessageStreamEventContentBlockStart(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class MessageStreamEventContentBlockDelta extends MessageStreamEvent {
   final ContentBlockDeltaEvent value;
   const MessageStreamEventContentBlockDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class MessageStreamEventContentBlockStop extends MessageStreamEvent {
   final ContentBlockStopEvent value;
   const MessageStreamEventContentBlockStop(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [MessageStreamEvent] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownMessageStreamEvent extends MessageStreamEvent {
   final Map<String, dynamic> raw;
   const UnknownMessageStreamEvent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

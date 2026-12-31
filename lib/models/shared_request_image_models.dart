@@ -8,41 +8,54 @@ sealed class RequestImageBlockCacheControl extends SdkUnion {
   const RequestImageBlockCacheControl();
   factory RequestImageBlockCacheControl.fromJson(Object? json) {
     try {
-      return RequestImageBlockCacheControlEphemeral(CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
+      return RequestImageBlockCacheControlEphemeral(
+          CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownRequestImageBlockCacheControl(json);
     }
-    throw FormatException("No variant matched for RequestImageBlockCacheControl");
+    throw FormatException(
+        "No variant matched for RequestImageBlockCacheControl");
   }
 }
 
-final class RequestImageBlockCacheControlEphemeral extends RequestImageBlockCacheControl {
+final class RequestImageBlockCacheControlEphemeral
+    extends RequestImageBlockCacheControl {
   final CacheControlEphemeral value;
   const RequestImageBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestImageBlockCacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRequestImageBlockCacheControl extends RequestImageBlockCacheControl {
+final class UnknownRequestImageBlockCacheControl
+    extends RequestImageBlockCacheControl {
   final Map<String, dynamic> raw;
   const UnknownRequestImageBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Typed representation of the `RequestImageBlock` API schema.
 class RequestImageBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
+
   /// Required API value serialized in the `source` wire field.
   final RequestImageBlockSource source;
+
   /// Configures the transformations the server applies to this image before the model observes it. Each key names a
   /// condition the server transforms images for; its value selects the transformation applied. Omitted keys keep their
   /// default behavior, and an empty object is equivalent to omitting the field.
   final RequestImageTransformations? transformations;
+
   /// Required `string` value serialized in the `type` wire field.
   final RequestImageBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -66,42 +79,61 @@ class RequestImageBlock implements SdkJsonModel {
     Object? source = sdkOmittedValue,
     Object? transformations = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RequestImageBlock(
-    cacheControl: identical(cacheControl, sdkOmittedValue) ? this.cacheControl : cacheControl as CacheControlEphemeral?,
-    source: identical(source, sdkOmittedValue) ? this.source : source as RequestImageBlockSource,
-    transformations: identical(
-      transformations,
-      sdkOmittedValue,
-    ) ? this.transformations : transformations as RequestImageTransformations?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RequestImageBlockType,
-    clear: clear,
-  );
+  }) =>
+      RequestImageBlock(
+        cacheControl: identical(cacheControl, sdkOmittedValue)
+            ? this.cacheControl
+            : cacheControl as CacheControlEphemeral?,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as RequestImageBlockSource,
+        transformations: identical(
+          transformations,
+          sdkOmittedValue,
+        )
+            ? this.transformations
+            : transformations as RequestImageTransformations?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RequestImageBlockType,
+        clear: clear,
+      );
 
-  factory RequestImageBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RequestImageBlock(
-    cacheControl: json['cache_control'] != null ? CacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    source: sdkRequired<RequestImageBlockSource>(
-      json['source'] != null ? RequestImageBlockSource.fromJson(json['source']) : null,
-      'source',
-    ),
-    transformations: json['transformations'] != null ? RequestImageTransformations.fromJson(
-      json['transformations'] as Map<String, dynamic>
-    ) : null,
-    type: sdkRequired<RequestImageBlockType>(
-      json['type'] != null ? RequestImageBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RequestImageBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RequestImageBlock(
+            cacheControl: json['cache_control'] != null
+                ? CacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            source: sdkRequired<RequestImageBlockSource>(
+              json['source'] != null
+                  ? RequestImageBlockSource.fromJson(json['source'])
+                  : null,
+              'source',
+            ),
+            transformations: json['transformations'] != null
+                ? RequestImageTransformations.fromJson(
+                    json['transformations'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<RequestImageBlockType>(
+              json['type'] != null
+                  ? RequestImageBlockType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control', 'transformations'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    'source': source.toJson(),
-    if (transformations case final value?) 'transformations': value.toJson(),
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control', 'transformations'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        'source': source.toJson(),
+        if (transformations case final value?)
+          'transformations': value.toJson(),
+        'type': type.toJson(),
+      };
 }
 
 sealed class RequestImageBlockSource extends SdkUnion {
@@ -110,23 +142,38 @@ sealed class RequestImageBlockSource extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = Base64ImageSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestImageBlockSourceBase64(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RequestImageBlockSourceBase64(value);
+        }
       } catch (_) {}
       try {
         final value = URLImageSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestImageBlockSourceURL(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RequestImageBlockSourceURL(value);
+        }
       } catch (_) {}
       try {
         final value = FileImageSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestImageBlockSourceFile(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RequestImageBlockSourceFile(value);
+        }
       } catch (_) {}
     }
-    try { return RequestImageBlockSourceBase64(Base64ImageSource.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return RequestImageBlockSourceURL(URLImageSource.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return RequestImageBlockSourceFile(FileImageSource.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"base64", "file", "url"}.contains(json["type"])
-    ) {
+    try {
+      return RequestImageBlockSourceBase64(
+          Base64ImageSource.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return RequestImageBlockSourceURL(
+          URLImageSource.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return RequestImageBlockSourceFile(
+          FileImageSource.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"base64", "file", "url"}.contains(json["type"])) {
       return UnknownRequestImageBlockSource(json);
     }
     throw FormatException("No variant matched for RequestImageBlockSource");
@@ -136,27 +183,32 @@ sealed class RequestImageBlockSource extends SdkUnion {
 final class RequestImageBlockSourceBase64 extends RequestImageBlockSource {
   final Base64ImageSource value;
   const RequestImageBlockSourceBase64(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RequestImageBlockSourceURL extends RequestImageBlockSource {
   final URLImageSource value;
   const RequestImageBlockSourceURL(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RequestImageBlockSourceFile extends RequestImageBlockSource {
   final FileImageSource value;
   const RequestImageBlockSourceFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestImageBlockSource] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownRequestImageBlockSource extends RequestImageBlockSource {
   final Map<String, dynamic> raw;
   const UnknownRequestImageBlockSource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Configures the transformations the server applies to this image before the model observes it. Each key names a
@@ -171,25 +223,33 @@ class RequestImageTransformations implements SdkJsonModel {
 
   const RequestImageTransformations({this.oversizedImage});
 
-  RequestImageTransformations Function({
-    RequestImageTransformationsOversizedImage? oversizedImage
-  }) get copyWith => _copyWith;
+  RequestImageTransformations Function(
+          {RequestImageTransformationsOversizedImage? oversizedImage})
+      get copyWith => _copyWith;
 
-  RequestImageTransformations _copyWith({Object? oversizedImage = sdkOmittedValue}) => RequestImageTransformations(
-    oversizedImage: identical(
-      oversizedImage,
-      sdkOmittedValue,
-    ) ? this.oversizedImage : oversizedImage as RequestImageTransformationsOversizedImage?,
-  );
+  RequestImageTransformations _copyWith(
+          {Object? oversizedImage = sdkOmittedValue}) =>
+      RequestImageTransformations(
+        oversizedImage: identical(
+          oversizedImage,
+          sdkOmittedValue,
+        )
+            ? this.oversizedImage
+            : oversizedImage as RequestImageTransformationsOversizedImage?,
+      );
 
-  factory RequestImageTransformations.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RequestImageTransformations(
-    oversizedImage: json['oversized_image'] != null
-      ? RequestImageTransformationsOversizedImage.fromJson(json['oversized_image'] as String)
-      : null,
-  ), json);
+  factory RequestImageTransformations.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RequestImageTransformations(
+            oversizedImage: json['oversized_image'] != null
+                ? RequestImageTransformationsOversizedImage.fromJson(
+                    json['oversized_image'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (oversizedImage case final value?) 'oversized_image': value.toJson(),
-  };
+        if (oversizedImage case final value?) 'oversized_image': value.toJson(),
+      };
 }

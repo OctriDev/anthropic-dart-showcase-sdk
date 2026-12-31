@@ -9,6 +9,7 @@ class BetaVaultsNamespace {
   BetaVaultsNamespace(ClientConfig config) : _config = config {
     credentials = BetaVaultsCredentialsNamespace(config);
   }
+
   /// Creates a vault for storing credentials that agents can use during sessions. Supply a `display_name` and
   /// optionally attach metadata to describe the vault. The response contains the created vault and its generated
   /// identifier.
@@ -138,5 +139,4 @@ class BetaVaultsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

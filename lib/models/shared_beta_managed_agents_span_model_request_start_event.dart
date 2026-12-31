@@ -8,12 +8,15 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsSpanModelRequestStartEvent implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSpanModelRequestStartEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// Timestamp when the model request started.
   final String processedAt;
 
-  const BetaManagedAgentsSpanModelRequestStartEvent({required this.type, required this.id, required this.processedAt});
+  const BetaManagedAgentsSpanModelRequestStartEvent(
+      {required this.type, required this.id, required this.processedAt});
 
   BetaManagedAgentsSpanModelRequestStartEvent Function({
     BetaManagedAgentsSpanModelRequestStartEventType type,
@@ -25,26 +28,38 @@ class BetaManagedAgentsSpanModelRequestStartEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? processedAt = sdkOmittedValue,
-  }) => BetaManagedAgentsSpanModelRequestStartEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSpanModelRequestStartEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String,
-  );
+  }) =>
+      BetaManagedAgentsSpanModelRequestStartEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSpanModelRequestStartEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String,
+      );
 
-  factory BetaManagedAgentsSpanModelRequestStartEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSpanModelRequestStartEvent(
-    type: sdkRequired<BetaManagedAgentsSpanModelRequestStartEventType>(
-      json['type'] != null ? BetaManagedAgentsSpanModelRequestStartEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    processedAt: sdkRequired<String>(json['processed_at'] as String?, 'processed_at'),
-  ), json);
+  factory BetaManagedAgentsSpanModelRequestStartEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSpanModelRequestStartEvent(
+            type: sdkRequired<BetaManagedAgentsSpanModelRequestStartEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSpanModelRequestStartEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            processedAt: sdkRequired<String>(
+                json['processed_at'] as String?, 'processed_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'processed_at': processedAt,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'processed_at': processedAt,
+      };
 }

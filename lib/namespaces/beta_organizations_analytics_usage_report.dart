@@ -5,27 +5,28 @@ part of '../anthropic.dart';
 
 class BetaOrganizationsAnalyticsUsageReportNamespace {
   final ClientConfig _config;
-  BetaOrganizationsAnalyticsUsageReportNamespace(ClientConfig config) : _config = config;
+  BetaOrganizationsAnalyticsUsageReportNamespace(ClientConfig config)
+      : _config = config;
+
   /// Get token usage over time across a date range. Returns token usage bucketed by minute, hour, or day, optionally
   /// broken down by product, model, context window, inference region, or speed. Available to organizations on a Claude
   /// Enterprise plan. Requires an API key with the `read:analytics` scope.
-  Future<BetaAnalyticsUsageBucketedResponse>
-      retrieve(
-          {required String startingAt,
-          String? endingAt,
-          RetrieveBetaOrganizationsAnalyticsUsageReportBucketWidth? bucketWidth,
-          List<BetaAnalyticsProductFilter>? products,
-          List<String>? models,
-          List<BetaMessagesUsageReportContextWindow>? contextWindows,
-          List<BetaInferenceGeoFilter>? inferenceGeos,
-          List<RetrieveBetaOrganizationsAnalyticsUsageReportSpeeds>? speeds,
-          List<String>? slackChannelIds,
-          List<String>? rbacGroupIds,
-          List<String>? userIds,
-          int? limit,
-          String? page,
-          List<RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy>? groupBy,
-          RequestOptions? requestOptions}) async {
+  Future<BetaAnalyticsUsageBucketedResponse> retrieve(
+      {required String startingAt,
+      String? endingAt,
+      RetrieveBetaOrganizationsAnalyticsUsageReportBucketWidth? bucketWidth,
+      List<BetaAnalyticsProductFilter>? products,
+      List<String>? models,
+      List<BetaMessagesUsageReportContextWindow>? contextWindows,
+      List<BetaInferenceGeoFilter>? inferenceGeos,
+      List<RetrieveBetaOrganizationsAnalyticsUsageReportSpeeds>? speeds,
+      List<String>? slackChannelIds,
+      List<String>? rbacGroupIds,
+      List<String>? userIds,
+      int? limit,
+      String? page,
+      List<RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy>? groupBy,
+      RequestOptions? requestOptions}) async {
     return usage_report_methods.retrieveBetaOrganizationsAnalyticsUsageReport(
       _config,
       startingAt: startingAt,
@@ -66,7 +67,8 @@ class BetaOrganizationsAnalyticsUsageReportNamespace {
     List<RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy>? groupBy,
     RequestOptions? requestOptions,
   }) async* {
-    yield* usage_report_methods.retrieveBetaOrganizationsAnalyticsUsageReportPaginated(
+    yield* usage_report_methods
+        .retrieveBetaOrganizationsAnalyticsUsageReportPaginated(
       _config,
       startingAt: startingAt,
       endingAt: endingAt,
@@ -85,5 +87,4 @@ class BetaOrganizationsAnalyticsUsageReportNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

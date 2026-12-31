@@ -23,19 +23,22 @@ sealed class BetaManagedAgentsStreamSessionEvents extends SdkUnion {
       try {
         final value = BetaManagedAgentsUserToolConfirmationEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsStreamSessionEventsUserToolConfirmationEvent(value);
+          return BetaManagedAgentsStreamSessionEventsUserToolConfirmationEvent(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsUserCustomToolResultEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsStreamSessionEventsUserCustomToolResultEvent(value);
+          return BetaManagedAgentsStreamSessionEventsUserCustomToolResultEvent(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsAgentCustomToolUseEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsStreamSessionEventsAgentCustomToolUseEvent(value);
+          return BetaManagedAgentsStreamSessionEventsAgentCustomToolUseEvent(
+              value);
         }
       } catch (_) {}
       try {
@@ -53,13 +56,15 @@ sealed class BetaManagedAgentsStreamSessionEvents extends SdkUnion {
       try {
         final value = BetaManagedAgentsAgentMcpToolUseEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsStreamSessionEventsAgentMcpToolUseEvent(value);
+          return BetaManagedAgentsStreamSessionEventsAgentMcpToolUseEvent(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsAgentMcpToolResultEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsStreamSessionEventsAgentMcpToolResultEvent(value);
+          return BetaManagedAgentsStreamSessionEventsAgentMcpToolResultEvent(
+              value);
         }
       } catch (_) {}
       try {
@@ -71,35 +76,46 @@ sealed class BetaManagedAgentsStreamSessionEvents extends SdkUnion {
       try {
         final value = BetaManagedAgentsAgentToolResultEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsStreamSessionEventsAgentToolResultEvent(value);
+          return BetaManagedAgentsStreamSessionEventsAgentToolResultEvent(
+              value);
         }
       } catch (_) {}
       try {
-        final value = BetaManagedAgentsAgentThreadMessageReceivedEvent.fromJson(json);
+        final value =
+            BetaManagedAgentsAgentThreadMessageReceivedEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsStreamSessionEventsAgentThreadMessageReceivedEvent(value);
+          return BetaManagedAgentsStreamSessionEventsAgentThreadMessageReceivedEvent(
+              value);
         }
       } catch (_) {}
       try {
-        final value = BetaManagedAgentsAgentThreadMessageSentEvent.fromJson(json);
+        final value =
+            BetaManagedAgentsAgentThreadMessageSentEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsStreamSessionEventsAgentThreadMessageSentEvent(value);
+          return BetaManagedAgentsStreamSessionEventsAgentThreadMessageSentEvent(
+              value);
         }
       } catch (_) {}
       try {
-        final value = BetaManagedAgentsAgentThreadContextCompactedEvent.fromJson(json);
+        final value =
+            BetaManagedAgentsAgentThreadContextCompactedEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsStreamSessionEventsAgentThreadContextCompactedEvent(value);
+          return BetaManagedAgentsStreamSessionEventsAgentThreadContextCompactedEvent(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsSessionErrorEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsStreamSessionEventsErrorEvent(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsStreamSessionEventsErrorEvent(value);
+        }
       } catch (_) {}
       try {
-        final value = BetaManagedAgentsSessionStatusRescheduledEvent.fromJson(json);
+        final value =
+            BetaManagedAgentsSessionStatusRescheduledEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsStreamSessionEventsStatusRescheduledEvent(value);
+          return BetaManagedAgentsStreamSessionEventsStatusRescheduledEvent(
+              value);
         }
       } catch (_) {}
       try {
@@ -115,9 +131,11 @@ sealed class BetaManagedAgentsStreamSessionEvents extends SdkUnion {
         }
       } catch (_) {}
       try {
-        final value = BetaManagedAgentsSessionStatusTerminatedEvent.fromJson(json);
+        final value =
+            BetaManagedAgentsSessionStatusTerminatedEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsStreamSessionEventsStatusTerminatedEvent(value);
+          return BetaManagedAgentsStreamSessionEventsStatusTerminatedEvent(
+              value);
         }
       } catch (_) {}
       try {
@@ -127,61 +145,79 @@ sealed class BetaManagedAgentsStreamSessionEvents extends SdkUnion {
         }
       } catch (_) {}
       try {
-        final value = BetaManagedAgentsSpanOutcomeEvaluationStartEvent.fromJson(json);
+        final value =
+            BetaManagedAgentsSpanOutcomeEvaluationStartEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsStreamSessionEventsSpanOutcomeEvaluationStartEvent(value);
+          return BetaManagedAgentsStreamSessionEventsSpanOutcomeEvaluationStartEvent(
+              value);
         }
       } catch (_) {}
       try {
-        final value = BetaManagedAgentsSpanOutcomeEvaluationEndEvent.fromJson(json);
+        final value =
+            BetaManagedAgentsSpanOutcomeEvaluationEndEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsStreamSessionEventsSpanOutcomeEvaluationEndEvent(value);
+          return BetaManagedAgentsStreamSessionEventsSpanOutcomeEvaluationEndEvent(
+              value);
         }
       } catch (_) {}
       try {
-        final value = BetaManagedAgentsSpanModelRequestStartEvent.fromJson(json);
+        final value =
+            BetaManagedAgentsSpanModelRequestStartEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsStreamSessionEventsSpanModelRequestStartEvent(value);
+          return BetaManagedAgentsStreamSessionEventsSpanModelRequestStartEvent(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsSpanModelRequestEndEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsStreamSessionEventsSpanModelRequestEndEvent(value);
+          return BetaManagedAgentsStreamSessionEventsSpanModelRequestEndEvent(
+              value);
         }
       } catch (_) {}
       try {
-        final value = BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent.fromJson(json);
+        final value =
+            BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsStreamSessionEventsSpanOutcomeEvaluationOngoingEvent(value);
+          return BetaManagedAgentsStreamSessionEventsSpanOutcomeEvaluationOngoingEvent(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsUserDefineOutcomeEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsStreamSessionEventsUserDefineOutcomeEvent(value);
+          return BetaManagedAgentsStreamSessionEventsUserDefineOutcomeEvent(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsSessionDeletedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsStreamSessionEventsDeletedEvent(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsSessionThreadStatusRunningEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsStreamSessionEventsThreadStatusRunningEvent(value);
+          return BetaManagedAgentsStreamSessionEventsDeletedEvent(value);
         }
       } catch (_) {}
       try {
-        final value = BetaManagedAgentsSessionThreadStatusIdleEvent.fromJson(json);
+        final value =
+            BetaManagedAgentsSessionThreadStatusRunningEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsStreamSessionEventsThreadStatusIdleEvent(value);
+          return BetaManagedAgentsStreamSessionEventsThreadStatusRunningEvent(
+              value);
         }
       } catch (_) {}
       try {
-        final value = BetaManagedAgentsSessionThreadStatusTerminatedEvent.fromJson(json);
+        final value =
+            BetaManagedAgentsSessionThreadStatusIdleEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsStreamSessionEventsThreadStatusTerminatedEvent(value);
+          return BetaManagedAgentsStreamSessionEventsThreadStatusIdleEvent(
+              value);
+        }
+      } catch (_) {}
+      try {
+        final value =
+            BetaManagedAgentsSessionThreadStatusTerminatedEvent.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsStreamSessionEventsThreadStatusTerminatedEvent(
+              value);
         }
       } catch (_) {}
       try {
@@ -191,14 +227,18 @@ sealed class BetaManagedAgentsStreamSessionEvents extends SdkUnion {
         }
       } catch (_) {}
       try {
-        final value = BetaManagedAgentsSessionThreadStatusRescheduledEvent.fromJson(json);
+        final value =
+            BetaManagedAgentsSessionThreadStatusRescheduledEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsStreamSessionEventsThreadStatusRescheduledEvent(value);
+          return BetaManagedAgentsStreamSessionEventsThreadStatusRescheduledEvent(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsSessionUpdatedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsStreamSessionEventsUpdatedEvent(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsStreamSessionEventsUpdatedEvent(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsEventStartEvent.fromJson(json);
@@ -220,431 +260,500 @@ sealed class BetaManagedAgentsStreamSessionEvents extends SdkUnion {
       } catch (_) {}
       try {
         final value = BetaManagedAgentsSessionUsageEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsStreamSessionEventsUsageEvent(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsStreamSessionEventsUsageEvent(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaManagedAgentsStreamSessionEventsUserMessageEvent(
-        BetaManagedAgentsUserMessageEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsUserMessageEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsUserInterruptEvent(
-        BetaManagedAgentsUserInterruptEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsUserInterruptEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsUserToolConfirmationEvent(
-        BetaManagedAgentsUserToolConfirmationEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsUserToolConfirmationEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsUserCustomToolResultEvent(
-        BetaManagedAgentsUserCustomToolResultEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsUserCustomToolResultEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsAgentCustomToolUseEvent(
-        BetaManagedAgentsAgentCustomToolUseEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsAgentCustomToolUseEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsAgentMessageEvent(
-        BetaManagedAgentsAgentMessageEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsAgentMessageEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsAgentThinkingEvent(
-        BetaManagedAgentsAgentThinkingEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsAgentThinkingEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsAgentMcpToolUseEvent(
-        BetaManagedAgentsAgentMcpToolUseEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsAgentMcpToolUseEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsAgentMcpToolResultEvent(
-        BetaManagedAgentsAgentMcpToolResultEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsAgentMcpToolResultEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsAgentToolUseEvent(
-        BetaManagedAgentsAgentToolUseEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsAgentToolUseEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsAgentToolResultEvent(
-        BetaManagedAgentsAgentToolResultEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsAgentToolResultEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsAgentThreadMessageReceivedEvent(
-        BetaManagedAgentsAgentThreadMessageReceivedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsAgentThreadMessageReceivedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsAgentThreadMessageSentEvent(
-        BetaManagedAgentsAgentThreadMessageSentEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsAgentThreadMessageSentEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsAgentThreadContextCompactedEvent(
-        BetaManagedAgentsAgentThreadContextCompactedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsAgentThreadContextCompactedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsErrorEvent(
-        BetaManagedAgentsSessionErrorEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsSessionErrorEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsStatusRescheduledEvent(
-        BetaManagedAgentsSessionStatusRescheduledEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsSessionStatusRescheduledEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsStatusRunningEvent(
-        BetaManagedAgentsSessionStatusRunningEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsSessionStatusRunningEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsStatusIdleEvent(
-        BetaManagedAgentsSessionStatusIdleEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsSessionStatusIdleEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsStatusTerminatedEvent(
-        BetaManagedAgentsSessionStatusTerminatedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsSessionStatusTerminatedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsThreadCreatedEvent(
-        BetaManagedAgentsSessionThreadCreatedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsSessionThreadCreatedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsSpanOutcomeEvaluationStartEvent(
-        BetaManagedAgentsSpanOutcomeEvaluationStartEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsSpanOutcomeEvaluationStartEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsSpanOutcomeEvaluationEndEvent(
-        BetaManagedAgentsSpanOutcomeEvaluationEndEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsSpanOutcomeEvaluationEndEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsSpanModelRequestStartEvent(
-        BetaManagedAgentsSpanModelRequestStartEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsSpanModelRequestStartEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsSpanModelRequestEndEvent(
-        BetaManagedAgentsSpanModelRequestEndEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsSpanModelRequestEndEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsSpanOutcomeEvaluationOngoingEvent(
-        BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsUserDefineOutcomeEvent(
-        BetaManagedAgentsUserDefineOutcomeEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsUserDefineOutcomeEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsDeletedEvent(
-        BetaManagedAgentsSessionDeletedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsSessionDeletedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsThreadStatusRunningEvent(
-        BetaManagedAgentsSessionThreadStatusRunningEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsSessionThreadStatusRunningEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsThreadStatusIdleEvent(
-        BetaManagedAgentsSessionThreadStatusIdleEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsSessionThreadStatusIdleEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsThreadStatusTerminatedEvent(
-        BetaManagedAgentsSessionThreadStatusTerminatedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsSessionThreadStatusTerminatedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsUserToolResultEvent(
-        BetaManagedAgentsUserToolResultEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsUserToolResultEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsThreadStatusRescheduledEvent(
-        BetaManagedAgentsSessionThreadStatusRescheduledEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsSessionThreadStatusRescheduledEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsUpdatedEvent(
-        BetaManagedAgentsSessionUpdatedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsSessionUpdatedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsEventStartEvent(
-        BetaManagedAgentsEventStartEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsEventStartEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsEventDeltaEvent(
-        BetaManagedAgentsEventDeltaEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsEventDeltaEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsSystemMessageEvent(
-        BetaManagedAgentsSystemMessageEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsSystemMessageEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsStreamSessionEventsUsageEvent(
-        BetaManagedAgentsSessionUsageEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsSessionUsageEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "user.message",
-        "user.interrupt",
-        "user.tool_confirmation",
-        "user.custom_tool_result",
-        "agent.custom_tool_use",
-        "agent.message",
-        "agent.thinking",
-        "agent.mcp_tool_use",
-        "agent.mcp_tool_result",
-        "agent.tool_use",
-        "agent.tool_result",
-        "agent.thread_message_received",
-        "agent.thread_message_sent",
-        "agent.thread_context_compacted",
-        "session.error",
-        "session.status_rescheduled",
-        "session.status_running",
-        "session.status_idle",
-        "session.status_terminated",
-        "session.thread_created",
-        "span.outcome_evaluation_start",
-        "span.outcome_evaluation_end",
-        "span.model_request_start",
-        "span.model_request_end",
-        "span.outcome_evaluation_ongoing",
-        "user.define_outcome",
-        "session.deleted",
-        "session.thread_status_running",
-        "session.thread_status_idle",
-        "session.thread_status_terminated",
-        "user.tool_result",
-        "session.thread_status_rescheduled",
-        "session.updated",
-        "event_start",
-        "event_delta",
-        "system.message",
-        "session.usage",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "user.message",
+          "user.interrupt",
+          "user.tool_confirmation",
+          "user.custom_tool_result",
+          "agent.custom_tool_use",
+          "agent.message",
+          "agent.thinking",
+          "agent.mcp_tool_use",
+          "agent.mcp_tool_result",
+          "agent.tool_use",
+          "agent.tool_result",
+          "agent.thread_message_received",
+          "agent.thread_message_sent",
+          "agent.thread_context_compacted",
+          "session.error",
+          "session.status_rescheduled",
+          "session.status_running",
+          "session.status_idle",
+          "session.status_terminated",
+          "session.thread_created",
+          "span.outcome_evaluation_start",
+          "span.outcome_evaluation_end",
+          "span.model_request_start",
+          "span.model_request_end",
+          "span.outcome_evaluation_ongoing",
+          "user.define_outcome",
+          "session.deleted",
+          "session.thread_status_running",
+          "session.thread_status_idle",
+          "session.thread_status_terminated",
+          "user.tool_result",
+          "session.thread_status_rescheduled",
+          "session.updated",
+          "event_start",
+          "event_delta",
+          "system.message",
+          "session.usage",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsStreamSessionEvents(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsStreamSessionEvents");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsStreamSessionEvents");
   }
 }
 
-final class BetaManagedAgentsStreamSessionEventsUserMessageEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsUserMessageEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsUserMessageEvent value;
   const BetaManagedAgentsStreamSessionEventsUserMessageEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsUserInterruptEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsUserInterruptEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsUserInterruptEvent value;
   const BetaManagedAgentsStreamSessionEventsUserInterruptEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsUserToolConfirmationEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsUserToolConfirmationEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsUserToolConfirmationEvent value;
-  const BetaManagedAgentsStreamSessionEventsUserToolConfirmationEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsStreamSessionEventsUserToolConfirmationEvent(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsUserCustomToolResultEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsUserCustomToolResultEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsUserCustomToolResultEvent value;
-  const BetaManagedAgentsStreamSessionEventsUserCustomToolResultEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsStreamSessionEventsUserCustomToolResultEvent(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsAgentCustomToolUseEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsAgentCustomToolUseEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsAgentCustomToolUseEvent value;
   const BetaManagedAgentsStreamSessionEventsAgentCustomToolUseEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsAgentMessageEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsAgentMessageEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsAgentMessageEvent value;
   const BetaManagedAgentsStreamSessionEventsAgentMessageEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsAgentThinkingEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsAgentThinkingEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsAgentThinkingEvent value;
   const BetaManagedAgentsStreamSessionEventsAgentThinkingEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsAgentMcpToolUseEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsAgentMcpToolUseEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsAgentMcpToolUseEvent value;
   const BetaManagedAgentsStreamSessionEventsAgentMcpToolUseEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsAgentMcpToolResultEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsAgentMcpToolResultEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsAgentMcpToolResultEvent value;
   const BetaManagedAgentsStreamSessionEventsAgentMcpToolResultEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsAgentToolUseEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsAgentToolUseEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsAgentToolUseEvent value;
   const BetaManagedAgentsStreamSessionEventsAgentToolUseEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsAgentToolResultEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsAgentToolResultEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsAgentToolResultEvent value;
   const BetaManagedAgentsStreamSessionEventsAgentToolResultEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsStreamSessionEventsAgentThreadMessageReceivedEvent
-  extends BetaManagedAgentsStreamSessionEvents {
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsAgentThreadMessageReceivedEvent value;
-  const BetaManagedAgentsStreamSessionEventsAgentThreadMessageReceivedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsStreamSessionEventsAgentThreadMessageReceivedEvent(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsStreamSessionEventsAgentThreadMessageSentEvent
-  extends BetaManagedAgentsStreamSessionEvents {
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsAgentThreadMessageSentEvent value;
-  const BetaManagedAgentsStreamSessionEventsAgentThreadMessageSentEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsStreamSessionEventsAgentThreadMessageSentEvent(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsStreamSessionEventsAgentThreadContextCompactedEvent
-  extends BetaManagedAgentsStreamSessionEvents {
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsAgentThreadContextCompactedEvent value;
-  const BetaManagedAgentsStreamSessionEventsAgentThreadContextCompactedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsStreamSessionEventsAgentThreadContextCompactedEvent(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsErrorEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsErrorEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsSessionErrorEvent value;
   const BetaManagedAgentsStreamSessionEventsErrorEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsStatusRescheduledEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsStatusRescheduledEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsSessionStatusRescheduledEvent value;
   const BetaManagedAgentsStreamSessionEventsStatusRescheduledEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsStatusRunningEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsStatusRunningEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsSessionStatusRunningEvent value;
   const BetaManagedAgentsStreamSessionEventsStatusRunningEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsStatusIdleEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsStatusIdleEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsSessionStatusIdleEvent value;
   const BetaManagedAgentsStreamSessionEventsStatusIdleEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsStatusTerminatedEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsStatusTerminatedEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsSessionStatusTerminatedEvent value;
   const BetaManagedAgentsStreamSessionEventsStatusTerminatedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsThreadCreatedEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsThreadCreatedEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsSessionThreadCreatedEvent value;
   const BetaManagedAgentsStreamSessionEventsThreadCreatedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsStreamSessionEventsSpanOutcomeEvaluationStartEvent
-  extends BetaManagedAgentsStreamSessionEvents {
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsSpanOutcomeEvaluationStartEvent value;
-  const BetaManagedAgentsStreamSessionEventsSpanOutcomeEvaluationStartEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsStreamSessionEventsSpanOutcomeEvaluationStartEvent(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsStreamSessionEventsSpanOutcomeEvaluationEndEvent
-  extends BetaManagedAgentsStreamSessionEvents {
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsSpanOutcomeEvaluationEndEvent value;
-  const BetaManagedAgentsStreamSessionEventsSpanOutcomeEvaluationEndEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsStreamSessionEventsSpanOutcomeEvaluationEndEvent(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsStreamSessionEventsSpanModelRequestStartEvent
-  extends BetaManagedAgentsStreamSessionEvents {
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsSpanModelRequestStartEvent value;
-  const BetaManagedAgentsStreamSessionEventsSpanModelRequestStartEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsStreamSessionEventsSpanModelRequestStartEvent(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsSpanModelRequestEndEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsSpanModelRequestEndEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsSpanModelRequestEndEvent value;
-  const BetaManagedAgentsStreamSessionEventsSpanModelRequestEndEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsStreamSessionEventsSpanModelRequestEndEvent(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsStreamSessionEventsSpanOutcomeEvaluationOngoingEvent
-  extends BetaManagedAgentsStreamSessionEvents {
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent value;
-  const BetaManagedAgentsStreamSessionEventsSpanOutcomeEvaluationOngoingEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsStreamSessionEventsSpanOutcomeEvaluationOngoingEvent(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsUserDefineOutcomeEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsUserDefineOutcomeEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsUserDefineOutcomeEvent value;
   const BetaManagedAgentsStreamSessionEventsUserDefineOutcomeEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsDeletedEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsDeletedEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsSessionDeletedEvent value;
   const BetaManagedAgentsStreamSessionEventsDeletedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsThreadStatusRunningEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsThreadStatusRunningEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsSessionThreadStatusRunningEvent value;
-  const BetaManagedAgentsStreamSessionEventsThreadStatusRunningEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsStreamSessionEventsThreadStatusRunningEvent(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsThreadStatusIdleEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsThreadStatusIdleEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsSessionThreadStatusIdleEvent value;
   const BetaManagedAgentsStreamSessionEventsThreadStatusIdleEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsStreamSessionEventsThreadStatusTerminatedEvent
-  extends BetaManagedAgentsStreamSessionEvents {
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsSessionThreadStatusTerminatedEvent value;
-  const BetaManagedAgentsStreamSessionEventsThreadStatusTerminatedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsStreamSessionEventsThreadStatusTerminatedEvent(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionEventsUserToolResultEvent extends BetaManagedAgentsStreamSessionEvents {
+final class BetaManagedAgentsStreamSessionEventsUserToolResultEvent
+    extends BetaManagedAgentsStreamSessionEvents {
   final BetaManagedAgentsUserToolResultEvent value;
   const BetaManagedAgentsStreamSessionEventsUserToolResultEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

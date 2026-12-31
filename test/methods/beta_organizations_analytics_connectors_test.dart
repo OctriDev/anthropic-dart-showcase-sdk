@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_organizations_analytics_connectors.dart' as beta_organizations_analytics_connectors_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_organizations_analytics_connectors.dart'
+    as beta_organizations_analytics_connectors_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,14 +13,17 @@ void main() {
   groupMethodTests('beta_organizations_analytics_connectors', (config) {
     test('listBetaOrganizationsAnalyticsConnectors', () async {
       final example = MethodExample('listBetaOrganizationsAnalyticsConnectors');
-      final actual = await beta_organizations_analytics_connectors_methods.listBetaOrganizationsAnalyticsConnectors(
+      final actual = await beta_organizations_analytics_connectors_methods
+          .listBetaOrganizationsAnalyticsConnectors(
         config,
         date: '2024-01-01',
         startingDate: '2024-01-01',
         endingDate: '2024-01-01',
         limit: 1,
         page: 'page',
-        groupBy: [ListBetaOrganizationsAnalyticsConnectorsGroupBy.fromJson('product')],
+        groupBy: [
+          ListBetaOrganizationsAnalyticsConnectorsGroupBy.fromJson('product')
+        ],
         filter: ['filter[]'],
         orderBy: 'order_by',
         order: 'asc',
@@ -26,18 +31,24 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaOrganizationsAnalyticsConnectors answers 400 with its declared error body', () async {
-      final example = MethodExample('listBetaOrganizationsAnalyticsConnectors', '400');
+    test(
+        'listBetaOrganizationsAnalyticsConnectors answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('listBetaOrganizationsAnalyticsConnectors', '400');
       await example.expectError(
         400,
-        () => beta_organizations_analytics_connectors_methods.listBetaOrganizationsAnalyticsConnectors(
+        () => beta_organizations_analytics_connectors_methods
+            .listBetaOrganizationsAnalyticsConnectors(
           config,
           date: '2024-01-01',
           startingDate: '2024-01-01',
           endingDate: '2024-01-01',
           limit: 1,
           page: 'page',
-          groupBy: [ListBetaOrganizationsAnalyticsConnectorsGroupBy.fromJson('product')],
+          groupBy: [
+            ListBetaOrganizationsAnalyticsConnectorsGroupBy.fromJson('product')
+          ],
           filter: ['filter[]'],
           orderBy: 'order_by',
           order: 'asc',

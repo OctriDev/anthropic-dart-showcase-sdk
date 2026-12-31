@@ -8,10 +8,12 @@ part of 'shared_beta_tool.dart';
 class BetaToolChangeMCPToolsetReference implements SdkJsonModel {
   /// Required `string` value serialized in the `server_name` wire field.
   final String serverName;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaToolChangeMCPToolsetReferenceType type;
 
-  const BetaToolChangeMCPToolsetReference({required this.serverName, required this.type});
+  const BetaToolChangeMCPToolsetReference(
+      {required this.serverName, required this.type});
 
   BetaToolChangeMCPToolsetReference Function({
     String serverName,
@@ -21,23 +23,35 @@ class BetaToolChangeMCPToolsetReference implements SdkJsonModel {
   BetaToolChangeMCPToolsetReference _copyWith({
     Object? serverName = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaToolChangeMCPToolsetReference(
-    serverName: identical(serverName, sdkOmittedValue) ? this.serverName : serverName as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaToolChangeMCPToolsetReferenceType,
-  );
+  }) =>
+      BetaToolChangeMCPToolsetReference(
+        serverName: identical(serverName, sdkOmittedValue)
+            ? this.serverName
+            : serverName as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaToolChangeMCPToolsetReferenceType,
+      );
 
-  factory BetaToolChangeMCPToolsetReference.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaToolChangeMCPToolsetReference(
-    serverName: sdkRequired<String>(json['server_name'] as String?, 'server_name'),
-    type: sdkRequired<BetaToolChangeMCPToolsetReferenceType>(
-      json['type'] != null ? BetaToolChangeMCPToolsetReferenceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaToolChangeMCPToolsetReference.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaToolChangeMCPToolsetReference(
+            serverName: sdkRequired<String>(
+                json['server_name'] as String?, 'server_name'),
+            type: sdkRequired<BetaToolChangeMCPToolsetReferenceType>(
+              json['type'] != null
+                  ? BetaToolChangeMCPToolsetReferenceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'server_name': serverName,
-    'type': type.toJson(),
-  };
+        'server_name': serverName,
+        'type': type.toJson(),
+      };
 }

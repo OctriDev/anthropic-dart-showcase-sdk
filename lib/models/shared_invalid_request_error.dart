@@ -8,32 +8,44 @@ part of 'shared.dart';
 class InvalidRequestError implements SdkJsonModel {
   /// Required `string` value serialized in the `message` wire field.
   final String message;
+
   /// Required `string` value serialized in the `type` wire field.
   final InvalidRequestErrorType type;
 
   const InvalidRequestError({required this.message, required this.type});
 
-  InvalidRequestError Function({String message, InvalidRequestErrorType type}) get copyWith => _copyWith;
+  InvalidRequestError Function({String message, InvalidRequestErrorType type})
+      get copyWith => _copyWith;
 
   InvalidRequestError _copyWith({
     Object? message = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => InvalidRequestError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as InvalidRequestErrorType,
-  );
+  }) =>
+      InvalidRequestError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as InvalidRequestErrorType,
+      );
 
-  factory InvalidRequestError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InvalidRequestError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    type: sdkRequired<InvalidRequestErrorType>(
-      json['type'] != null ? InvalidRequestErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory InvalidRequestError.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InvalidRequestError(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            type: sdkRequired<InvalidRequestErrorType>(
+              json['type'] != null
+                  ? InvalidRequestErrorType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    'type': type.toJson(),
-  };
+        'message': message,
+        'type': type.toJson(),
+      };
 }

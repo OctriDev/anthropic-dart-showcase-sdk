@@ -8,10 +8,13 @@ part of 'shared_beta_response_web.dart';
 class BetaResponseWebFetchResultBlock implements SdkJsonModel {
   /// Required object value serialized in the `content` wire field.
   final BetaResponseDocumentBlock content;
+
   /// ISO 8601 timestamp when the content was retrieved
   final String? retrievedAt;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaResponseWebFetchResultBlockType type;
+
   /// Fetched content URL
   final String url;
 
@@ -34,32 +37,47 @@ class BetaResponseWebFetchResultBlock implements SdkJsonModel {
     Object? retrievedAt = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => BetaResponseWebFetchResultBlock(
-    content: identical(content, sdkOmittedValue) ? this.content : content as BetaResponseDocumentBlock,
-    retrievedAt: identical(retrievedAt, sdkOmittedValue) ? this.retrievedAt : retrievedAt as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseWebFetchResultBlockType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      BetaResponseWebFetchResultBlock(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as BetaResponseDocumentBlock,
+        retrievedAt: identical(retrievedAt, sdkOmittedValue)
+            ? this.retrievedAt
+            : retrievedAt as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseWebFetchResultBlockType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
   factory BetaResponseWebFetchResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseWebFetchResultBlock(
-    content: sdkRequired<BetaResponseDocumentBlock>(
-      json['content'] != null ? BetaResponseDocumentBlock.fromJson(json['content'] as Map<String, dynamic>) : null,
-      'content',
-    ),
-    retrievedAt: json['retrieved_at'] as String?,
-    type: sdkRequired<BetaResponseWebFetchResultBlockType>(
-      json['type'] != null ? BetaResponseWebFetchResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+      sdkKeepRawJson(
+          BetaResponseWebFetchResultBlock(
+            content: sdkRequired<BetaResponseDocumentBlock>(
+              json['content'] != null
+                  ? BetaResponseDocumentBlock.fromJson(
+                      json['content'] as Map<String, dynamic>)
+                  : null,
+              'content',
+            ),
+            retrievedAt: json['retrieved_at'] as String?,
+            type: sdkRequired<BetaResponseWebFetchResultBlockType>(
+              json['type'] != null
+                  ? BetaResponseWebFetchResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content.toJson(),
-    'retrieved_at': retrievedAt,
-    'type': type.toJson(),
-    'url': url,
-  };
+        'content': content.toJson(),
+        'retrieved_at': retrievedAt,
+        'type': type.toJson(),
+        'url': url,
+      };
 }

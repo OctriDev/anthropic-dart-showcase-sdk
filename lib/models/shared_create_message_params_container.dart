@@ -7,22 +7,30 @@ part of 'shared_create.dart';
 sealed class CreateMessageParamsContainer extends SdkUnion {
   const CreateMessageParamsContainer();
   factory CreateMessageParamsContainer.fromJson(Object? json) {
-    if (json is String) { return CreateMessageParamsContainerString(json); }
+    if (json is String) {
+      return CreateMessageParamsContainerString(json);
+    }
     try {
-      return CreateMessageParamsContainerContainerParams(ContainerParams.fromJson(json as Map<String, dynamic>));
+      return CreateMessageParamsContainerContainerParams(
+          ContainerParams.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for CreateMessageParamsContainer");
+    throw FormatException(
+        "No variant matched for CreateMessageParamsContainer");
   }
 }
 
-final class CreateMessageParamsContainerContainerParams extends CreateMessageParamsContainer {
+final class CreateMessageParamsContainerContainerParams
+    extends CreateMessageParamsContainer {
   final ContainerParams value;
   const CreateMessageParamsContainerContainerParams(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageParamsContainerString extends CreateMessageParamsContainer {
+final class CreateMessageParamsContainerString
+    extends CreateMessageParamsContainer {
   final String value;
   const CreateMessageParamsContainerString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

@@ -8,47 +8,63 @@ sealed class MemoryTool20250818CacheControl extends SdkUnion {
   const MemoryTool20250818CacheControl();
   factory MemoryTool20250818CacheControl.fromJson(Object? json) {
     try {
-      return MemoryTool20250818CacheControlEphemeral(CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
+      return MemoryTool20250818CacheControlEphemeral(
+          CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownMemoryTool20250818CacheControl(json);
     }
-    throw FormatException("No variant matched for MemoryTool20250818CacheControl");
+    throw FormatException(
+        "No variant matched for MemoryTool20250818CacheControl");
   }
 }
 
-final class MemoryTool20250818CacheControlEphemeral extends MemoryTool20250818CacheControl {
+final class MemoryTool20250818CacheControlEphemeral
+    extends MemoryTool20250818CacheControl {
   final CacheControlEphemeral value;
   const MemoryTool20250818CacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [MemoryTool20250818CacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownMemoryTool20250818CacheControl extends MemoryTool20250818CacheControl {
+final class UnknownMemoryTool20250818CacheControl
+    extends MemoryTool20250818CacheControl {
   final Map<String, dynamic> raw;
   const UnknownMemoryTool20250818CacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Typed representation of the `MemoryTool_20250818` API schema.
 class MemoryTool20250818 implements SdkJsonModel {
   /// Optional array value serialized in the `allowed_callers` wire field.
   final List<AllowedCaller>? allowedCallers;
+
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
+
   /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
   /// tool search.
   final bool? deferLoading;
+
   /// Optional array value serialized in the `input_examples` wire field.
   final List<Map<String, dynamic>>? inputExamples;
+
   /// Name of the tool.
   /// This is how the tool will be called by the model and in `tool_use` blocks.
   final MemoryTool20250818Name name;
+
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
+
   /// Required `string` value serialized in the `type` wire field.
   final MemoryTool20250818Type type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -81,50 +97,77 @@ class MemoryTool20250818 implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? strict = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => MemoryTool20250818(
-    allowedCallers: identical(
-      allowedCallers,
-      sdkOmittedValue,
-    ) ? this.allowedCallers : allowedCallers as List<AllowedCaller>?,
-    cacheControl: identical(cacheControl, sdkOmittedValue) ? this.cacheControl : cacheControl as CacheControlEphemeral?,
-    deferLoading: identical(deferLoading, sdkOmittedValue) ? this.deferLoading : deferLoading as bool?,
-    inputExamples: identical(
-      inputExamples,
-      sdkOmittedValue,
-    ) ? this.inputExamples : inputExamples as List<Map<String, dynamic>>?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as MemoryTool20250818Name,
-    strict: identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as MemoryTool20250818Type,
-    clear: clear,
-  );
+  }) =>
+      MemoryTool20250818(
+        allowedCallers: identical(
+          allowedCallers,
+          sdkOmittedValue,
+        )
+            ? this.allowedCallers
+            : allowedCallers as List<AllowedCaller>?,
+        cacheControl: identical(cacheControl, sdkOmittedValue)
+            ? this.cacheControl
+            : cacheControl as CacheControlEphemeral?,
+        deferLoading: identical(deferLoading, sdkOmittedValue)
+            ? this.deferLoading
+            : deferLoading as bool?,
+        inputExamples: identical(
+          inputExamples,
+          sdkOmittedValue,
+        )
+            ? this.inputExamples
+            : inputExamples as List<Map<String, dynamic>>?,
+        name: identical(name, sdkOmittedValue)
+            ? this.name
+            : name as MemoryTool20250818Name,
+        strict:
+            identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MemoryTool20250818Type,
+        clear: clear,
+      );
 
-  factory MemoryTool20250818.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MemoryTool20250818(
-    allowedCallers: (json['allowed_callers'] as List?)?.map((e) => AllowedCaller.fromJson(e as String)).toList(),
-    cacheControl: json['cache_control'] != null ? CacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    deferLoading: json['defer_loading'] as bool?,
-    inputExamples: (json['input_examples'] as List?)?.map((e) => e as Map<String, dynamic>).toList(),
-    name: sdkRequired<MemoryTool20250818Name>(
-      json['name'] != null ? MemoryTool20250818Name.fromJson(json['name'] as String) : null,
-      'name',
-    ),
-    strict: json['strict'] as bool?,
-    type: sdkRequired<MemoryTool20250818Type>(
-      json['type'] != null ? MemoryTool20250818Type.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory MemoryTool20250818.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MemoryTool20250818(
+            allowedCallers: (json['allowed_callers'] as List?)
+                ?.map((e) => AllowedCaller.fromJson(e as String))
+                .toList(),
+            cacheControl: json['cache_control'] != null
+                ? CacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            deferLoading: json['defer_loading'] as bool?,
+            inputExamples: (json['input_examples'] as List?)
+                ?.map((e) => e as Map<String, dynamic>)
+                .toList(),
+            name: sdkRequired<MemoryTool20250818Name>(
+              json['name'] != null
+                  ? MemoryTool20250818Name.fromJson(json['name'] as String)
+                  : null,
+              'name',
+            ),
+            strict: json['strict'] as bool?,
+            type: sdkRequired<MemoryTool20250818Type>(
+              json['type'] != null
+                  ? MemoryTool20250818Type.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control'}),
-    if (allowedCallers case final value?) 'allowed_callers': value.map((item) => item.toJson()).toList(),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (deferLoading case final value?) 'defer_loading': value,
-    if (inputExamples case final value?) 'input_examples': value,
-    'name': name.toJson(),
-    if (strict case final value?) 'strict': value,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control'}),
+        if (allowedCallers case final value?)
+          'allowed_callers': value.map((item) => item.toJson()).toList(),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (deferLoading case final value?) 'defer_loading': value,
+        if (inputExamples case final value?) 'input_examples': value,
+        'name': name.toJson(),
+        if (strict case final value?) 'strict': value,
+        'type': type.toJson(),
+      };
 }

@@ -10,107 +10,137 @@ sealed class RequestToolResultBlockContentItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = RequestTextBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestToolResultBlockContentItemText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RequestToolResultBlockContentItemText(value);
+        }
       } catch (_) {}
       try {
         final value = RequestImageBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestToolResultBlockContentItemImage(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RequestToolResultBlockContentItemImage(value);
+        }
       } catch (_) {}
       try {
         final value = RequestSearchResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestToolResultBlockContentItemSearch(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RequestToolResultBlockContentItemSearch(value);
+        }
       } catch (_) {}
       try {
         final value = RequestDocumentBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestToolResultBlockContentItemDocument(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RequestToolResultBlockContentItemDocument(value);
+        }
       } catch (_) {}
       try {
         final value = RequestToolReferenceBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestToolResultBlockContentItemReference(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RequestToolResultBlockContentItemReference(value);
+        }
       } catch (_) {}
       try {
         final value = RequestBrowserStateBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestToolResultBlockContentItemBrowserState(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RequestToolResultBlockContentItemBrowserState(value);
+        }
       } catch (_) {}
     }
     try {
-      return RequestToolResultBlockContentItemText(RequestTextBlock.fromJson(json as Map<String, dynamic>));
+      return RequestToolResultBlockContentItemText(
+          RequestTextBlock.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RequestToolResultBlockContentItemImage(RequestImageBlock.fromJson(json as Map<String, dynamic>));
+      return RequestToolResultBlockContentItemImage(
+          RequestImageBlock.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RequestToolResultBlockContentItemSearch(RequestSearchResultBlock.fromJson(json as Map<String, dynamic>));
+      return RequestToolResultBlockContentItemSearch(
+          RequestSearchResultBlock.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RequestToolResultBlockContentItemDocument(RequestDocumentBlock.fromJson(json as Map<String, dynamic>));
+      return RequestToolResultBlockContentItemDocument(
+          RequestDocumentBlock.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RequestToolResultBlockContentItemReference(
-        RequestToolReferenceBlock.fromJson(json as Map<String, dynamic>)
-      );
+          RequestToolReferenceBlock.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RequestToolResultBlockContentItemBrowserState(
-        RequestBrowserStateBlock.fromJson(json as Map<String, dynamic>)
-      );
+          RequestBrowserStateBlock.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "browser_state",
-        "document",
-        "image",
-        "search_result",
-        "text",
-        "tool_reference",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "browser_state",
+          "document",
+          "image",
+          "search_result",
+          "text",
+          "tool_reference",
+        }.contains(json["type"])) {
       return UnknownRequestToolResultBlockContentItem(json);
     }
-    throw FormatException("No variant matched for RequestToolResultBlockContentItem");
+    throw FormatException(
+        "No variant matched for RequestToolResultBlockContentItem");
   }
 }
 
-final class RequestToolResultBlockContentItemText extends RequestToolResultBlockContentItem {
+final class RequestToolResultBlockContentItemText
+    extends RequestToolResultBlockContentItem {
   final RequestTextBlock value;
   const RequestToolResultBlockContentItemText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RequestToolResultBlockContentItemImage extends RequestToolResultBlockContentItem {
+final class RequestToolResultBlockContentItemImage
+    extends RequestToolResultBlockContentItem {
   final RequestImageBlock value;
   const RequestToolResultBlockContentItemImage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RequestToolResultBlockContentItemSearch extends RequestToolResultBlockContentItem {
+final class RequestToolResultBlockContentItemSearch
+    extends RequestToolResultBlockContentItem {
   final RequestSearchResultBlock value;
   const RequestToolResultBlockContentItemSearch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RequestToolResultBlockContentItemDocument extends RequestToolResultBlockContentItem {
+final class RequestToolResultBlockContentItemDocument
+    extends RequestToolResultBlockContentItem {
   final RequestDocumentBlock value;
   const RequestToolResultBlockContentItemDocument(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RequestToolResultBlockContentItemReference extends RequestToolResultBlockContentItem {
+final class RequestToolResultBlockContentItemReference
+    extends RequestToolResultBlockContentItem {
   final RequestToolReferenceBlock value;
   const RequestToolResultBlockContentItemReference(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RequestToolResultBlockContentItemBrowserState extends RequestToolResultBlockContentItem {
+final class RequestToolResultBlockContentItemBrowserState
+    extends RequestToolResultBlockContentItem {
   final RequestBrowserStateBlock value;
   const RequestToolResultBlockContentItemBrowserState(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestToolResultBlockContentItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRequestToolResultBlockContentItem extends RequestToolResultBlockContentItem {
+final class UnknownRequestToolResultBlockContentItem
+    extends RequestToolResultBlockContentItem {
   final Map<String, dynamic> raw;
   const UnknownRequestToolResultBlockContentItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

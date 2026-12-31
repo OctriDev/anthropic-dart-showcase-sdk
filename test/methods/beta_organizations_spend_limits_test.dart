@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_organizations_spend_limits.dart' as beta_organizations_spend_limits_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_organizations_spend_limits.dart'
+    as beta_organizations_spend_limits_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,23 +13,30 @@ void main() {
   groupMethodTests('beta_organizations_spend_limits', (config) {
     test('createBetaOrganizationsSpendLimits', () async {
       final example = MethodExample('createBetaOrganizationsSpendLimits');
-      final actual = await beta_organizations_spend_limits_methods.createBetaOrganizationsSpendLimits(
+      final actual = await beta_organizations_spend_limits_methods
+          .createBetaOrganizationsSpendLimits(
         config,
         amount: '50000',
-        scope: BetaUserScope.fromJson({'type': 'user', 'user_id': 'user_01WCz1FkmYMm4gnmykNKUu3Q'}),
+        scope: BetaUserScope.fromJson(
+            {'type': 'user', 'user_id': 'user_01WCz1FkmYMm4gnmykNKUu3Q'}),
         period: BetaSetSpendLimitParamsPeriod.fromJson('monthly'),
       );
       example.expectAnswer(actual);
     });
 
-    test('createBetaOrganizationsSpendLimits answers 400 with its declared error body', () async {
-      final example = MethodExample('createBetaOrganizationsSpendLimits', '400');
+    test(
+        'createBetaOrganizationsSpendLimits answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('createBetaOrganizationsSpendLimits', '400');
       await example.expectError(
         400,
-        () => beta_organizations_spend_limits_methods.createBetaOrganizationsSpendLimits(
+        () => beta_organizations_spend_limits_methods
+            .createBetaOrganizationsSpendLimits(
           config,
           amount: '50000',
-          scope: BetaUserScope.fromJson({'type': 'user', 'user_id': 'user_01WCz1FkmYMm4gnmykNKUu3Q'}),
+          scope: BetaUserScope.fromJson(
+              {'type': 'user', 'user_id': 'user_01WCz1FkmYMm4gnmykNKUu3Q'}),
           period: BetaSetSpendLimitParamsPeriod.fromJson('monthly'),
         ),
       );
@@ -35,18 +44,23 @@ void main() {
 
     test('deleteBetaOrganizationsSpendLimits', () async {
       final example = MethodExample('deleteBetaOrganizationsSpendLimits');
-      final actual = await beta_organizations_spend_limits_methods.deleteBetaOrganizationsSpendLimits(
+      final actual = await beta_organizations_spend_limits_methods
+          .deleteBetaOrganizationsSpendLimits(
         config,
         spendLimitId: 'spend_limit-1',
       );
       example.expectAnswer(actual);
     });
 
-    test('deleteBetaOrganizationsSpendLimits answers 400 with its declared error body', () async {
-      final example = MethodExample('deleteBetaOrganizationsSpendLimits', '400');
+    test(
+        'deleteBetaOrganizationsSpendLimits answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('deleteBetaOrganizationsSpendLimits', '400');
       await example.expectError(
         400,
-        () => beta_organizations_spend_limits_methods.deleteBetaOrganizationsSpendLimits(
+        () => beta_organizations_spend_limits_methods
+            .deleteBetaOrganizationsSpendLimits(
           config,
           spendLimitId: 'spend_limit-1',
         ),
@@ -55,18 +69,23 @@ void main() {
 
     test('retrieveBetaOrganizationsSpendLimits', () async {
       final example = MethodExample('retrieveBetaOrganizationsSpendLimits');
-      final actual = await beta_organizations_spend_limits_methods.retrieveBetaOrganizationsSpendLimits(
+      final actual = await beta_organizations_spend_limits_methods
+          .retrieveBetaOrganizationsSpendLimits(
         config,
         spendLimitId: 'spend_limit-1',
       );
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaOrganizationsSpendLimits answers 400 with its declared error body', () async {
-      final example = MethodExample('retrieveBetaOrganizationsSpendLimits', '400');
+    test(
+        'retrieveBetaOrganizationsSpendLimits answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('retrieveBetaOrganizationsSpendLimits', '400');
       await example.expectError(
         400,
-        () => beta_organizations_spend_limits_methods.retrieveBetaOrganizationsSpendLimits(
+        () => beta_organizations_spend_limits_methods
+            .retrieveBetaOrganizationsSpendLimits(
           config,
           spendLimitId: 'spend_limit-1',
         ),

@@ -9,11 +9,13 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsBudgetLimit implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsBudgetLimitType type;
+
   /// Maximum list cost the session may accrue. List price is used regardless of any negotiated discount, so the cap
   /// fires at or before the actual charge.
   final BetaMonetaryAmount maxListCost;
 
-  const BetaManagedAgentsBudgetLimit({required this.type, required this.maxListCost});
+  const BetaManagedAgentsBudgetLimit(
+      {required this.type, required this.maxListCost});
 
   BetaManagedAgentsBudgetLimit Function({
     BetaManagedAgentsBudgetLimitType type,
@@ -23,26 +25,39 @@ class BetaManagedAgentsBudgetLimit implements SdkJsonModel {
   BetaManagedAgentsBudgetLimit _copyWith({
     Object? type = sdkOmittedValue,
     Object? maxListCost = sdkOmittedValue,
-  }) => BetaManagedAgentsBudgetLimit(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsBudgetLimitType,
-    maxListCost: identical(maxListCost, sdkOmittedValue) ? this.maxListCost : maxListCost as BetaMonetaryAmount,
-  );
+  }) =>
+      BetaManagedAgentsBudgetLimit(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsBudgetLimitType,
+        maxListCost: identical(maxListCost, sdkOmittedValue)
+            ? this.maxListCost
+            : maxListCost as BetaMonetaryAmount,
+      );
 
   factory BetaManagedAgentsBudgetLimit.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsBudgetLimit(
-    type: sdkRequired<BetaManagedAgentsBudgetLimitType>(
-      json['type'] != null ? BetaManagedAgentsBudgetLimitType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    maxListCost: sdkRequired<BetaMonetaryAmount>(
-      json['max_list_cost'] != null ? BetaMonetaryAmount.fromJson(json['max_list_cost'] as Map<String, dynamic>) : null,
-      'max_list_cost',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsBudgetLimit(
+            type: sdkRequired<BetaManagedAgentsBudgetLimitType>(
+              json['type'] != null
+                  ? BetaManagedAgentsBudgetLimitType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            maxListCost: sdkRequired<BetaMonetaryAmount>(
+              json['max_list_cost'] != null
+                  ? BetaMonetaryAmount.fromJson(
+                      json['max_list_cost'] as Map<String, dynamic>)
+                  : null,
+              'max_list_cost',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'max_list_cost': maxListCost.toJson(),
-  };
+        'type': type.toJson(),
+        'max_list_cost': maxListCost.toJson(),
+      };
 }

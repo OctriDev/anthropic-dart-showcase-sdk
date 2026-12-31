@@ -7,46 +7,61 @@ part of 'user_profiles.dart';
 sealed class BetaUpdateUserProfileRequestBodyExternalId extends SdkUnion {
   const BetaUpdateUserProfileRequestBodyExternalId();
   factory BetaUpdateUserProfileRequestBodyExternalId.fromJson(Object? json) {
-    if (json is String) { return BetaUpdateUserProfileRequestBodyExternalIdString(json); }
-    throw FormatException("No variant matched for BetaUpdateUserProfileRequestBodyExternalId");
+    if (json is String) {
+      return BetaUpdateUserProfileRequestBodyExternalIdString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaUpdateUserProfileRequestBodyExternalId");
   }
 }
 
-final class BetaUpdateUserProfileRequestBodyExternalIdString extends BetaUpdateUserProfileRequestBodyExternalId {
+final class BetaUpdateUserProfileRequestBodyExternalIdString
+    extends BetaUpdateUserProfileRequestBodyExternalId {
   final String value;
   const BetaUpdateUserProfileRequestBodyExternalIdString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaUpdateUserProfileRequestBodyName extends SdkUnion {
   const BetaUpdateUserProfileRequestBodyName();
   factory BetaUpdateUserProfileRequestBodyName.fromJson(Object? json) {
-    if (json is String) { return BetaUpdateUserProfileRequestBodyNameString(json); }
-    throw FormatException("No variant matched for BetaUpdateUserProfileRequestBodyName");
+    if (json is String) {
+      return BetaUpdateUserProfileRequestBodyNameString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaUpdateUserProfileRequestBodyName");
   }
 }
 
-final class BetaUpdateUserProfileRequestBodyNameString extends BetaUpdateUserProfileRequestBodyName {
+final class BetaUpdateUserProfileRequestBodyNameString
+    extends BetaUpdateUserProfileRequestBodyName {
   final String value;
   const BetaUpdateUserProfileRequestBodyNameString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `BetaUpdateUserProfileRequestBody` API schema.
 class BetaUpdateUserProfileRequestBody implements SdkJsonModel {
   /// If present, replaces the stored external_id. Omit to leave unchanged. Maximum 255 characters.
   final String? externalId;
+
   /// Key-value pairs to merge into the stored metadata. Keys provided overwrite existing values. To remove a key, set
   /// its value to an empty string. Keys not provided are left unchanged. Maximum 16 keys, with keys up to 64 characters
   /// and values up to 512 characters.
   final Map<String, String>? metadata;
+
   /// If present, replaces the stored name. Omit to leave unchanged. Maximum 255 characters.
   final String? name;
+
   /// If present, replaces the stored access type. Omit to leave unchanged.
   final BetaUserProfileAccessType? accessType;
+
   /// If present, replaces the stored account creation time. Omit to leave unchanged; once set, the value cannot be
   /// cleared and `null` is rejected. Must be a complete RFC 3339 timestamp no more than 1 minute in the future.
   final String? externalUserOnboardedAt;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -73,36 +88,55 @@ class BetaUpdateUserProfileRequestBody implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? accessType = sdkOmittedValue,
     Object? externalUserOnboardedAt = sdkOmittedValue,
-  }) => BetaUpdateUserProfileRequestBody(
-    externalId: identical(externalId, sdkOmittedValue) ? this.externalId : externalId as String?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String>?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    accessType: identical(accessType, sdkOmittedValue) ? this.accessType : accessType as BetaUserProfileAccessType?,
-    externalUserOnboardedAt: identical(
-      externalUserOnboardedAt,
-      sdkOmittedValue,
-    ) ? this.externalUserOnboardedAt : externalUserOnboardedAt as String?,
-    clear: clear,
-  );
+  }) =>
+      BetaUpdateUserProfileRequestBody(
+        externalId: identical(externalId, sdkOmittedValue)
+            ? this.externalId
+            : externalId as String?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String>?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        accessType: identical(accessType, sdkOmittedValue)
+            ? this.accessType
+            : accessType as BetaUserProfileAccessType?,
+        externalUserOnboardedAt: identical(
+          externalUserOnboardedAt,
+          sdkOmittedValue,
+        )
+            ? this.externalUserOnboardedAt
+            : externalUserOnboardedAt as String?,
+        clear: clear,
+      );
 
-  factory BetaUpdateUserProfileRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaUpdateUserProfileRequestBody(
-    externalId: json['external_id'] as String?,
-    metadata: json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    name: json['name'] as String?,
-    accessType: json['access_type'] != null ? BetaUserProfileAccessType.fromJson(json['access_type'] as String) : null,
-    externalUserOnboardedAt: json['external_user_onboarded_at'] as String?,
-  ), json);
+  factory BetaUpdateUserProfileRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaUpdateUserProfileRequestBody(
+            externalId: json['external_id'] as String?,
+            metadata: json['metadata'] == null
+                ? null
+                : Map<String, dynamic>.from(json['metadata'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            name: json['name'] as String?,
+            accessType: json['access_type'] != null
+                ? BetaUserProfileAccessType.fromJson(
+                    json['access_type'] as String)
+                : null,
+            externalUserOnboardedAt:
+                json['external_user_onboarded_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'external_id', 'name', 'access_type'}),
-    if (externalId case final value?) 'external_id': value,
-    if (metadata case final value?) 'metadata': value,
-    if (name case final value?) 'name': value,
-    if (accessType case final value?) 'access_type': value.toJson(),
-    if (externalUserOnboardedAt case final value?) 'external_user_onboarded_at': value,
-  };
+        ...sdkClearedFields(
+            clear, const {'external_id', 'name', 'access_type'}),
+        if (externalId case final value?) 'external_id': value,
+        if (metadata case final value?) 'metadata': value,
+        if (name case final value?) 'name': value,
+        if (accessType case final value?) 'access_type': value.toJson(),
+        if (externalUserOnboardedAt case final value?)
+          'external_user_onboarded_at': value,
+      };
 }

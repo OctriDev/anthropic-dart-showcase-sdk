@@ -9,70 +9,85 @@ sealed class BetaManagedAgentsSessionResourceConfig extends SdkUnion {
   factory BetaManagedAgentsSessionResourceConfig.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = BetaManagedAgentsGitHubRepositoryResourceConfig.fromJson(json);
+        final value =
+            BetaManagedAgentsGitHubRepositoryResourceConfig.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return BetaManagedAgentsSessionResourceConfigGitHubRepository(value);
         }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsFileResourceConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsSessionResourceConfigFile(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsSessionResourceConfigFile(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsMemoryStoreResourceConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsSessionResourceConfigMemoryStore(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsSessionResourceConfigMemoryStore(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaManagedAgentsSessionResourceConfigGitHubRepository(
-        BetaManagedAgentsGitHubRepositoryResourceConfig.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsGitHubRepositoryResourceConfig.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsSessionResourceConfigFile(
-        BetaManagedAgentsFileResourceConfig.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsFileResourceConfig.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsSessionResourceConfigMemoryStore(
-        BetaManagedAgentsMemoryStoreResourceConfig.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsMemoryStoreResourceConfig.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "github_repository",
-        "file",
-        "memory_store",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "github_repository",
+          "file",
+          "memory_store",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsSessionResourceConfig(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsSessionResourceConfig");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsSessionResourceConfig");
   }
 }
 
-final class BetaManagedAgentsSessionResourceConfigGitHubRepository extends BetaManagedAgentsSessionResourceConfig {
+final class BetaManagedAgentsSessionResourceConfigGitHubRepository
+    extends BetaManagedAgentsSessionResourceConfig {
   final BetaManagedAgentsGitHubRepositoryResourceConfig value;
   const BetaManagedAgentsSessionResourceConfigGitHubRepository(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsSessionResourceConfigFile extends BetaManagedAgentsSessionResourceConfig {
+final class BetaManagedAgentsSessionResourceConfigFile
+    extends BetaManagedAgentsSessionResourceConfig {
   final BetaManagedAgentsFileResourceConfig value;
   const BetaManagedAgentsSessionResourceConfigFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsSessionResourceConfigMemoryStore extends BetaManagedAgentsSessionResourceConfig {
+final class BetaManagedAgentsSessionResourceConfigMemoryStore
+    extends BetaManagedAgentsSessionResourceConfig {
   final BetaManagedAgentsMemoryStoreResourceConfig value;
   const BetaManagedAgentsSessionResourceConfigMemoryStore(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsSessionResourceConfig] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsSessionResourceConfig extends BetaManagedAgentsSessionResourceConfig {
+final class UnknownBetaManagedAgentsSessionResourceConfig
+    extends BetaManagedAgentsSessionResourceConfig {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsSessionResourceConfig(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

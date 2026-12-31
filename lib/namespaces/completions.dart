@@ -6,6 +6,7 @@ part of '../anthropic.dart';
 class CompletionsNamespace {
   final ClientConfig _config;
   CompletionsNamespace(ClientConfig config) : _config = config;
+
   /// [Legacy] Create a Text Completion. The Text Completions API is a legacy API. We recommend using the [Messages
   /// API](https://platform.claude.com/docs/en/api/messages) going forward. Future models and features will not be
   /// compatible with Text Completions. See our [migration
@@ -40,5 +41,4 @@ class CompletionsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

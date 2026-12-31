@@ -8,12 +8,15 @@ part of 'claude_code_beta_true.dart';
 class BetaGetClaudeCodeUsageReportResponse implements SdkJsonModel {
   /// List of Claude Code usage records for the requested date.
   final List<BetaClaudeCodeUsageReportItem> data;
+
   /// True if there are more records available beyond the current page.
   final bool hasMore;
+
   /// Opaque cursor token for fetching the next page of results, or null if no more pages are available.
   final String? nextPage;
 
-  const BetaGetClaudeCodeUsageReportResponse({required this.data, required this.hasMore, required this.nextPage});
+  const BetaGetClaudeCodeUsageReportResponse(
+      {required this.data, required this.hasMore, required this.nextPage});
 
   BetaGetClaudeCodeUsageReportResponse Function({
     List<BetaClaudeCodeUsageReportItem> data,
@@ -25,26 +28,39 @@ class BetaGetClaudeCodeUsageReportResponse implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaGetClaudeCodeUsageReportResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaClaudeCodeUsageReportItem>,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaGetClaudeCodeUsageReportResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaClaudeCodeUsageReportItem>,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaGetClaudeCodeUsageReportResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaGetClaudeCodeUsageReportResponse(
-    data: sdkRequired<List<BetaClaudeCodeUsageReportItem>>(
-      (json['data'] as List?)?.map((e) => BetaClaudeCodeUsageReportItem.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaGetClaudeCodeUsageReportResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaGetClaudeCodeUsageReportResponse(
+            data: sdkRequired<List<BetaClaudeCodeUsageReportItem>>(
+              (json['data'] as List?)
+                  ?.map((e) => BetaClaudeCodeUsageReportItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'has_more': hasMore,
-    'next_page': nextPage,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'has_more': hasMore,
+        'next_page': nextPage,
+      };
 }

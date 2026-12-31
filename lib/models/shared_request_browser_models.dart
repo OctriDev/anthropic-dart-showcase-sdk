@@ -9,28 +9,35 @@ sealed class RequestBrowserStateBlockCacheControl extends SdkUnion {
   factory RequestBrowserStateBlockCacheControl.fromJson(Object? json) {
     try {
       return RequestBrowserStateBlockCacheControlEphemeral(
-        CacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownRequestBrowserStateBlockCacheControl(json);
     }
-    throw FormatException("No variant matched for RequestBrowserStateBlockCacheControl");
+    throw FormatException(
+        "No variant matched for RequestBrowserStateBlockCacheControl");
   }
 }
 
-final class RequestBrowserStateBlockCacheControlEphemeral extends RequestBrowserStateBlockCacheControl {
+final class RequestBrowserStateBlockCacheControlEphemeral
+    extends RequestBrowserStateBlockCacheControl {
   final CacheControlEphemeral value;
   const RequestBrowserStateBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestBrowserStateBlockCacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRequestBrowserStateBlockCacheControl extends RequestBrowserStateBlockCacheControl {
+final class UnknownRequestBrowserStateBlockCacheControl
+    extends RequestBrowserStateBlockCacheControl {
   final Map<String, dynamic> raw;
   const UnknownRequestBrowserStateBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// The caller's browser state after a browser toolset member call —
@@ -42,14 +49,18 @@ final class UnknownRequestBrowserStateBlockCacheControl extends RequestBrowserSt
 class RequestBrowserStateBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
+
   /// Tabs opened and download state changes during this call. "Nothing to report" is expressed by omitting the field,
   /// never by an empty list.
   final List<RequestBrowserStateBlockStateChangesItem>? stateChanges;
+
   /// All tabs open in the browser after this call — the full inventory, not a delta. May be empty. Whenever non-empty,
   /// exactly one entry carries `active: true`.
   final List<BrowserStateTabEntry> tabs;
+
   /// Required `string` value serialized in the `type` wire field.
   final RequestBrowserStateBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -73,42 +84,63 @@ class RequestBrowserStateBlock implements SdkJsonModel {
     Object? stateChanges = sdkOmittedValue,
     Object? tabs = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RequestBrowserStateBlock(
-    cacheControl: identical(cacheControl, sdkOmittedValue) ? this.cacheControl : cacheControl as CacheControlEphemeral?,
-    stateChanges: identical(
-      stateChanges,
-      sdkOmittedValue,
-    ) ? this.stateChanges : stateChanges as List<RequestBrowserStateBlockStateChangesItem>?,
-    tabs: identical(tabs, sdkOmittedValue) ? this.tabs : tabs as List<BrowserStateTabEntry>,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RequestBrowserStateBlockType,
-    clear: clear,
-  );
+  }) =>
+      RequestBrowserStateBlock(
+        cacheControl: identical(cacheControl, sdkOmittedValue)
+            ? this.cacheControl
+            : cacheControl as CacheControlEphemeral?,
+        stateChanges: identical(
+          stateChanges,
+          sdkOmittedValue,
+        )
+            ? this.stateChanges
+            : stateChanges as List<RequestBrowserStateBlockStateChangesItem>?,
+        tabs: identical(tabs, sdkOmittedValue)
+            ? this.tabs
+            : tabs as List<BrowserStateTabEntry>,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RequestBrowserStateBlockType,
+        clear: clear,
+      );
 
-  factory RequestBrowserStateBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RequestBrowserStateBlock(
-    cacheControl: json['cache_control'] != null ? CacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    stateChanges: (json['state_changes'] as List?)?.map(
-      (e) => RequestBrowserStateBlockStateChangesItem.fromJson(e)
-    ).toList(),
-    tabs: sdkRequired<List<BrowserStateTabEntry>>(
-      (json['tabs'] as List?)?.map((e) => BrowserStateTabEntry.fromJson(e as Map<String, dynamic>)).toList(),
-      'tabs',
-    ),
-    type: sdkRequired<RequestBrowserStateBlockType>(
-      json['type'] != null ? RequestBrowserStateBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RequestBrowserStateBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RequestBrowserStateBlock(
+            cacheControl: json['cache_control'] != null
+                ? CacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            stateChanges: (json['state_changes'] as List?)
+                ?.map(
+                    (e) => RequestBrowserStateBlockStateChangesItem.fromJson(e))
+                .toList(),
+            tabs: sdkRequired<List<BrowserStateTabEntry>>(
+              (json['tabs'] as List?)
+                  ?.map((e) =>
+                      BrowserStateTabEntry.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'tabs',
+            ),
+            type: sdkRequired<RequestBrowserStateBlockType>(
+              json['type'] != null
+                  ? RequestBrowserStateBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control', 'state_changes'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (stateChanges case final value?) 'state_changes': value.map((item) => item.toJson()).toList(),
-    'tabs': tabs.map((item) => item.toJson()).toList(),
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control', 'state_changes'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (stateChanges case final value?)
+          'state_changes': value.map((item) => item.toJson()).toList(),
+        'tabs': tabs.map((item) => item.toJson()).toList(),
+        'type': type.toJson(),
+      };
 }
 
 sealed class RequestBrowserStateBlockStateChangesItem extends SdkUnion {
@@ -124,87 +156,101 @@ sealed class RequestBrowserStateBlockStateChangesItem extends SdkUnion {
       try {
         final value = BrowserStateChangeDownloadStarted.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RequestBrowserStateBlockStateChangesItemChangeDownloadStarted(value);
+          return RequestBrowserStateBlockStateChangesItemChangeDownloadStarted(
+              value);
         }
       } catch (_) {}
       try {
         final value = BrowserStateChangeDownloadCompleted.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RequestBrowserStateBlockStateChangesItemChangeDownloadCompleted(value);
+          return RequestBrowserStateBlockStateChangesItemChangeDownloadCompleted(
+              value);
         }
       } catch (_) {}
       try {
         final value = BrowserStateChangeDownloadFailed.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RequestBrowserStateBlockStateChangesItemChangeDownloadFailed(value);
+          return RequestBrowserStateBlockStateChangesItemChangeDownloadFailed(
+              value);
         }
       } catch (_) {}
     }
     try {
       return RequestBrowserStateBlockStateChangesItemChangeTabOpened(
-        BrowserStateChangeTabOpened.fromJson(json as Map<String, dynamic>)
-      );
+          BrowserStateChangeTabOpened.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RequestBrowserStateBlockStateChangesItemChangeDownloadStarted(
-        BrowserStateChangeDownloadStarted.fromJson(json as Map<String, dynamic>)
-      );
+          BrowserStateChangeDownloadStarted.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RequestBrowserStateBlockStateChangesItemChangeDownloadCompleted(
-        BrowserStateChangeDownloadCompleted.fromJson(json as Map<String, dynamic>)
-      );
+          BrowserStateChangeDownloadCompleted.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RequestBrowserStateBlockStateChangesItemChangeDownloadFailed(
-        BrowserStateChangeDownloadFailed.fromJson(json as Map<String, dynamic>)
-      );
+          BrowserStateChangeDownloadFailed.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "download_completed",
-        "download_failed",
-        "download_started",
-        "tab_opened",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "download_completed",
+          "download_failed",
+          "download_started",
+          "tab_opened",
+        }.contains(json["type"])) {
       return UnknownRequestBrowserStateBlockStateChangesItem(json);
     }
-    throw FormatException("No variant matched for RequestBrowserStateBlockStateChangesItem");
+    throw FormatException(
+        "No variant matched for RequestBrowserStateBlockStateChangesItem");
   }
 }
 
-final class RequestBrowserStateBlockStateChangesItemChangeTabOpened extends RequestBrowserStateBlockStateChangesItem {
+final class RequestBrowserStateBlockStateChangesItemChangeTabOpened
+    extends RequestBrowserStateBlockStateChangesItem {
   final BrowserStateChangeTabOpened value;
   const RequestBrowserStateBlockStateChangesItemChangeTabOpened(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RequestBrowserStateBlockStateChangesItemChangeDownloadStarted
-  extends RequestBrowserStateBlockStateChangesItem {
+    extends RequestBrowserStateBlockStateChangesItem {
   final BrowserStateChangeDownloadStarted value;
-  const RequestBrowserStateBlockStateChangesItemChangeDownloadStarted(this.value);
-  @override Object? toJson() => value.toJson();
+  const RequestBrowserStateBlockStateChangesItemChangeDownloadStarted(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RequestBrowserStateBlockStateChangesItemChangeDownloadCompleted
-  extends RequestBrowserStateBlockStateChangesItem {
+    extends RequestBrowserStateBlockStateChangesItem {
   final BrowserStateChangeDownloadCompleted value;
-  const RequestBrowserStateBlockStateChangesItemChangeDownloadCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  const RequestBrowserStateBlockStateChangesItemChangeDownloadCompleted(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RequestBrowserStateBlockStateChangesItemChangeDownloadFailed
-  extends RequestBrowserStateBlockStateChangesItem {
+    extends RequestBrowserStateBlockStateChangesItem {
   final BrowserStateChangeDownloadFailed value;
-  const RequestBrowserStateBlockStateChangesItemChangeDownloadFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  const RequestBrowserStateBlockStateChangesItemChangeDownloadFailed(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestBrowserStateBlockStateChangesItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRequestBrowserStateBlockStateChangesItem extends RequestBrowserStateBlockStateChangesItem {
+final class UnknownRequestBrowserStateBlockStateChangesItem
+    extends RequestBrowserStateBlockStateChangesItem {
   final Map<String, dynamic> raw;
   const UnknownRequestBrowserStateBlockStateChangesItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

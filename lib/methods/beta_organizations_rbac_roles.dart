@@ -23,30 +23,45 @@ Future<BetaRbacRoleList> listBetaOrganizationsRbacRoles(ClientConfig config,
           config: config,
           query: {'limit': limit, 'page': page},
           operationId: 'listBetaOrganizationsRbacRoles',
-          fromJsonRaw: (value) => BetaRbacRoleList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaRbacRoleList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise organizations only.
 ///
@@ -54,26 +69,24 @@ Future<BetaRbacRoleList> listBetaOrganizationsRbacRoles(ClientConfig config,
 ///   `1` to `1000`.
 /// [page] Optionally set to the `next_page` token from the previous response.
 Stream<BetaRbacRole> listBetaOrganizationsRbacRolesPaginated(
-  ClientConfig config,
-  {int? limit, String? page, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listBetaOrganizationsRbacRolesPages(
-      config,
-      limit: limit,
-      page: page,
-      requestOptions: requestOptions,
-    )
-  ) {
+    ClientConfig config,
+    {int? limit,
+    String? page,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listBetaOrganizationsRbacRolesPages(
+    config,
+    limit: limit,
+    page: page,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listBetaOrganizationsRbacRolesPaginated], each with the answer it came in.
-Stream<SdkPage<BetaRbacRoleList, BetaRbacRole>> listBetaOrganizationsRbacRolesPages(
-  ClientConfig config,
-  {int? limit, String? page, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<BetaRbacRoleList, BetaRbacRole>>
+    listBetaOrganizationsRbacRolesPages(ClientConfig config,
+        {int? limit, String? page, RequestOptions? requestOptions}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await listBetaOrganizationsRbacRoles(
@@ -92,40 +105,56 @@ Stream<SdkPage<BetaRbacRoleList, BetaRbacRole>> listBetaOrganizationsRbacRolesPa
   }
 }
 
-
 /// Retrieve an RBAC Role by ID. The RBAC Roles API is available to Claude Enterprise organizations only.
 ///
 /// [roleId] ID of the RBAC Role.
 Future<BetaRbacRole> retrieveBetaOrganizationsRbacRoles(ClientConfig config,
     {required String roleId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaRbacRole>('GET',
+  return (await sdkRequest<BetaRbacRole>(
+          'GET',
           '/v1/organizations/rbac_roles'
-'/${SdkUtils.pathSegment('role_id', roleId)}?beta=true',
+              '/${SdkUtils.pathSegment('role_id', roleId)}?beta=true',
           config: config,
           operationId: 'retrieveBetaOrganizationsRbacRoles',
-          fromJsonRaw: (value) => BetaRbacRole.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaRbacRole.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '529': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude Enterprise organizations only.
 ///
@@ -133,46 +162,62 @@ Future<BetaRbacRole> retrieveBetaOrganizationsRbacRoles(ClientConfig config,
 /// [limit] Number of items to return per page. Defaults to `20`. Ranges from
 ///   `1` to `1000`.
 /// [page] Optionally set to the `next_page` token from the previous response.
-Future<BetaRbacRolePermissionList>
-    permissionsBetaOrganizationsRbacRoles(ClientConfig config,
-        {required String roleId,
-        int? limit,
-        String? page,
-        RequestOptions? requestOptions}) async {
+Future<BetaRbacRolePermissionList> permissionsBetaOrganizationsRbacRoles(
+    ClientConfig config,
+    {required String roleId,
+    int? limit,
+    String? page,
+    RequestOptions? requestOptions}) async {
   if (limit != null) {
     validateRange('limit', limit, min: 1, max: 1000);
   }
 
-  return (await sdkRequest<BetaRbacRolePermissionList>('GET',
+  return (await sdkRequest<BetaRbacRolePermissionList>(
+          'GET',
           '/v1/organizations/rbac_roles'
-'/${SdkUtils.pathSegment('role_id', roleId)}/permissions?beta=true',
+              '/${SdkUtils.pathSegment('role_id', roleId)}/permissions?beta=true',
           config: config,
           query: {'limit': limit, 'page': page},
           operationId: 'permissionsBetaOrganizationsRbacRoles',
-          fromJsonRaw: (value) => BetaRbacRolePermissionList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaRbacRolePermissionList.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude Enterprise organizations only.
 ///
@@ -181,27 +226,29 @@ Future<BetaRbacRolePermissionList>
 ///   `1` to `1000`.
 /// [page] Optionally set to the `next_page` token from the previous response.
 Stream<BetaRbacRolePermission> permissionsBetaOrganizationsRbacRolesPaginated(
-  ClientConfig config,
-  {required String roleId, int? limit, String? page, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in permissionsBetaOrganizationsRbacRolesPages(
-      config,
-      roleId: roleId,
-      limit: limit,
-      page: page,
-      requestOptions: requestOptions,
-    )
-  ) {
+    ClientConfig config,
+    {required String roleId,
+    int? limit,
+    String? page,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in permissionsBetaOrganizationsRbacRolesPages(
+    config,
+    roleId: roleId,
+    limit: limit,
+    page: page,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [permissionsBetaOrganizationsRbacRolesPaginated], each with the answer it came in.
-Stream<SdkPage<BetaRbacRolePermissionList, BetaRbacRolePermission>> permissionsBetaOrganizationsRbacRolesPages(
-  ClientConfig config,
-  {required String roleId, int? limit, String? page, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<BetaRbacRolePermissionList, BetaRbacRolePermission>>
+    permissionsBetaOrganizationsRbacRolesPages(ClientConfig config,
+        {required String roleId,
+        int? limit,
+        String? page,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await permissionsBetaOrganizationsRbacRoles(

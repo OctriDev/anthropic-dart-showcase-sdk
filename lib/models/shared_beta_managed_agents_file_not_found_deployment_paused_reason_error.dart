@@ -5,37 +5,47 @@ part of 'shared_beta_managed_agents.dart';
 
 // shared_beta_managed_agents domain models
 /// A file resource referenced by the deployment no longer exists.
-class BetaManagedAgentsFileNotFoundDeploymentPausedReasonError implements SdkJsonModel {
+class BetaManagedAgentsFileNotFoundDeploymentPausedReasonError
+    implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorType type;
 
-  const BetaManagedAgentsFileNotFoundDeploymentPausedReasonError({required this.type});
+  const BetaManagedAgentsFileNotFoundDeploymentPausedReasonError(
+      {required this.type});
 
-  BetaManagedAgentsFileNotFoundDeploymentPausedReasonError Function({
-    BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorType type
-  }) get copyWith => _copyWith;
+  BetaManagedAgentsFileNotFoundDeploymentPausedReasonError Function(
+          {BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorType type})
+      get copyWith => _copyWith;
 
   BetaManagedAgentsFileNotFoundDeploymentPausedReasonError _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaManagedAgentsFileNotFoundDeploymentPausedReasonError(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaManagedAgentsFileNotFoundDeploymentPausedReasonError(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorType,
+      );
 
-  factory BetaManagedAgentsFileNotFoundDeploymentPausedReasonError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsFileNotFoundDeploymentPausedReasonError(
-    type: sdkRequired<BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorType>(
-      json['type'] != null
-        ? BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-  ), json);
+  factory BetaManagedAgentsFileNotFoundDeploymentPausedReasonError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsFileNotFoundDeploymentPausedReasonError(
+            type: sdkRequired<
+                BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

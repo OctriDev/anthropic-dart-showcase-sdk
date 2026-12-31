@@ -18,7 +18,8 @@ class BetaOrganizationsNamespace {
   late final BetaOrganizationsServiceAccountsNamespace serviceAccounts;
   late final BetaOrganizationsFederationIssuersNamespace federationIssuers;
   late final BetaOrganizationsFederationRulesNamespace federationRules;
-  late final BetaOrganizationsSpendLimitIncreaseRequestsNamespace spendLimitIncreaseRequests;
+  late final BetaOrganizationsSpendLimitIncreaseRequestsNamespace
+      spendLimitIncreaseRequests;
   late final BetaOrganizationsTunnelsNamespace tunnels;
   late final BetaOrganizationsRbacGroupsNamespace rbacGroups;
   late final BetaOrganizationsRbacRolesNamespace rbacRoles;
@@ -38,7 +39,8 @@ class BetaOrganizationsNamespace {
     serviceAccounts = BetaOrganizationsServiceAccountsNamespace(config);
     federationIssuers = BetaOrganizationsFederationIssuersNamespace(config);
     federationRules = BetaOrganizationsFederationRulesNamespace(config);
-    spendLimitIncreaseRequests = BetaOrganizationsSpendLimitIncreaseRequestsNamespace(config);
+    spendLimitIncreaseRequests =
+        BetaOrganizationsSpendLimitIncreaseRequestsNamespace(config);
     tunnels = BetaOrganizationsTunnelsNamespace(config);
     rbacGroups = BetaOrganizationsRbacGroupsNamespace(config);
     rbacRoles = BetaOrganizationsRbacRolesNamespace(config);

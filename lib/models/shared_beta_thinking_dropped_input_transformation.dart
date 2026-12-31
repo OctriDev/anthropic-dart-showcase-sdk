@@ -10,6 +10,7 @@ class BetaThinkingDroppedInputTransformation implements SdkJsonModel {
   /// `i` indexes the `messages` array you sent and `j` that message's `content`
   /// array — the same form error messages use.
   final String path;
+
   /// Which binding check removed the block: `model_binding_mismatch` — it was
   /// created by a model whose reasoning the requested model may not read;
   /// `prefix_binding_mismatch` — the conversation before it differs from the
@@ -24,10 +25,12 @@ class BetaThinkingDroppedInputTransformation implements SdkJsonModel {
   /// `organization_binding_mismatch`, `end_user_binding_mismatch`,
   /// `model_binding_mismatch`, `prefix_binding_mismatch`.
   final BetaThinkingDroppedInputTransformationReason reason;
+
   /// Always `thinking_dropped` for this entry type.
   final BetaThinkingDroppedInputTransformationType type;
 
-  const BetaThinkingDroppedInputTransformation({required this.path, required this.reason, required this.type});
+  const BetaThinkingDroppedInputTransformation(
+      {required this.path, required this.reason, required this.type});
 
   BetaThinkingDroppedInputTransformation Function({
     String path,
@@ -39,29 +42,43 @@ class BetaThinkingDroppedInputTransformation implements SdkJsonModel {
     Object? path = sdkOmittedValue,
     Object? reason = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaThinkingDroppedInputTransformation(
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as BetaThinkingDroppedInputTransformationReason,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaThinkingDroppedInputTransformationType,
-  );
+  }) =>
+      BetaThinkingDroppedInputTransformation(
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as BetaThinkingDroppedInputTransformationReason,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaThinkingDroppedInputTransformationType,
+      );
 
-  factory BetaThinkingDroppedInputTransformation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaThinkingDroppedInputTransformation(
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    reason: sdkRequired<BetaThinkingDroppedInputTransformationReason>(
-      json['reason'] != null ? BetaThinkingDroppedInputTransformationReason.fromJson(json['reason'] as String) : null,
-      'reason',
-    ),
-    type: sdkRequired<BetaThinkingDroppedInputTransformationType>(
-      json['type'] != null ? BetaThinkingDroppedInputTransformationType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaThinkingDroppedInputTransformation.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaThinkingDroppedInputTransformation(
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            reason: sdkRequired<BetaThinkingDroppedInputTransformationReason>(
+              json['reason'] != null
+                  ? BetaThinkingDroppedInputTransformationReason.fromJson(
+                      json['reason'] as String)
+                  : null,
+              'reason',
+            ),
+            type: sdkRequired<BetaThinkingDroppedInputTransformationType>(
+              json['type'] != null
+                  ? BetaThinkingDroppedInputTransformationType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'path': path,
-    'reason': reason.toJson(),
-    'type': type.toJson(),
-  };
+        'path': path,
+        'reason': reason.toJson(),
+        'type': type.toJson(),
+      };
 }

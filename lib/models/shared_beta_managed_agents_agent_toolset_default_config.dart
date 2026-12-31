@@ -8,10 +8,12 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsAgentToolsetDefaultConfig implements SdkJsonModel {
   /// Required `boolean` value serialized in the `enabled` wire field.
   final bool enabled;
+
   /// Permission policy for tool execution.
   final BetaManagedAgentsPermissionPolicy permissionPolicy;
 
-  const BetaManagedAgentsAgentToolsetDefaultConfig({required this.enabled, required this.permissionPolicy});
+  const BetaManagedAgentsAgentToolsetDefaultConfig(
+      {required this.enabled, required this.permissionPolicy});
 
   BetaManagedAgentsAgentToolsetDefaultConfig Function({
     bool enabled,
@@ -21,26 +23,37 @@ class BetaManagedAgentsAgentToolsetDefaultConfig implements SdkJsonModel {
   BetaManagedAgentsAgentToolsetDefaultConfig _copyWith({
     Object? enabled = sdkOmittedValue,
     Object? permissionPolicy = sdkOmittedValue,
-  }) => BetaManagedAgentsAgentToolsetDefaultConfig(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-    permissionPolicy: identical(
-      permissionPolicy,
-      sdkOmittedValue,
-    ) ? this.permissionPolicy : permissionPolicy as BetaManagedAgentsPermissionPolicy,
-  );
+  }) =>
+      BetaManagedAgentsAgentToolsetDefaultConfig(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+        permissionPolicy: identical(
+          permissionPolicy,
+          sdkOmittedValue,
+        )
+            ? this.permissionPolicy
+            : permissionPolicy as BetaManagedAgentsPermissionPolicy,
+      );
 
-  factory BetaManagedAgentsAgentToolsetDefaultConfig.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsAgentToolsetDefaultConfig(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-    permissionPolicy: sdkRequired<BetaManagedAgentsPermissionPolicy>(
-      json['permission_policy'] != null ? BetaManagedAgentsPermissionPolicy.fromJson(json['permission_policy']) : null,
-      'permission_policy',
-    ),
-  ), json);
+  factory BetaManagedAgentsAgentToolsetDefaultConfig.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsAgentToolsetDefaultConfig(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+            permissionPolicy: sdkRequired<BetaManagedAgentsPermissionPolicy>(
+              json['permission_policy'] != null
+                  ? BetaManagedAgentsPermissionPolicy.fromJson(
+                      json['permission_policy'])
+                  : null,
+              'permission_policy',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-    'permission_policy': permissionPolicy.toJson(),
-  };
+        'enabled': enabled,
+        'permission_policy': permissionPolicy.toJson(),
+      };
 }

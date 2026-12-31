@@ -8,10 +8,12 @@ part of 'count_tokens_beta_true.dart';
 class BetaCountMessageTokensResponse implements SdkJsonModel {
   /// Information about context management applied to the message.
   final BetaContextManagementResponse? contextManagement;
+
   /// The total number of tokens across the provided list of messages, system prompt, and tools.
   final int inputTokens;
 
-  const BetaCountMessageTokensResponse({required this.contextManagement, required this.inputTokens});
+  const BetaCountMessageTokensResponse(
+      {required this.contextManagement, required this.inputTokens});
 
   BetaCountMessageTokensResponse Function({
     BetaContextManagementResponse? contextManagement,
@@ -21,25 +23,34 @@ class BetaCountMessageTokensResponse implements SdkJsonModel {
   BetaCountMessageTokensResponse _copyWith({
     Object? contextManagement = sdkOmittedValue,
     Object? inputTokens = sdkOmittedValue,
-  }) => BetaCountMessageTokensResponse(
-    contextManagement: identical(
-      contextManagement,
-      sdkOmittedValue,
-    ) ? this.contextManagement : contextManagement as BetaContextManagementResponse?,
-    inputTokens: identical(inputTokens, sdkOmittedValue) ? this.inputTokens : inputTokens as int,
-  );
+  }) =>
+      BetaCountMessageTokensResponse(
+        contextManagement: identical(
+          contextManagement,
+          sdkOmittedValue,
+        )
+            ? this.contextManagement
+            : contextManagement as BetaContextManagementResponse?,
+        inputTokens: identical(inputTokens, sdkOmittedValue)
+            ? this.inputTokens
+            : inputTokens as int,
+      );
 
   factory BetaCountMessageTokensResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaCountMessageTokensResponse(
-    contextManagement: json['context_management'] != null ? BetaContextManagementResponse.fromJson(
-      json['context_management'] as Map<String, dynamic>
-    ) : null,
-    inputTokens: sdkRequired<int>((json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
-  ), json);
+      sdkKeepRawJson(
+          BetaCountMessageTokensResponse(
+            contextManagement: json['context_management'] != null
+                ? BetaContextManagementResponse.fromJson(
+                    json['context_management'] as Map<String, dynamic>)
+                : null,
+            inputTokens: sdkRequired<int>(
+                (json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'context_management': contextManagement?.toJson(),
-    'input_tokens': inputTokens,
-  };
+        'context_management': contextManagement?.toJson(),
+        'input_tokens': inputTokens,
+      };
 }

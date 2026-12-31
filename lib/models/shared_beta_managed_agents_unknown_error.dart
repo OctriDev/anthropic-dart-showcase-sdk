@@ -9,12 +9,15 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsUnknownError implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsUnknownErrorType type;
+
   /// Human-readable error description.
   final String message;
+
   /// What the client should do next.
   final BetaManagedAgentsRetryStatus retryStatus;
 
-  const BetaManagedAgentsUnknownError({required this.type, required this.message, required this.retryStatus});
+  const BetaManagedAgentsUnknownError(
+      {required this.type, required this.message, required this.retryStatus});
 
   BetaManagedAgentsUnknownError Function({
     BetaManagedAgentsUnknownErrorType type,
@@ -26,32 +29,46 @@ class BetaManagedAgentsUnknownError implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? message = sdkOmittedValue,
     Object? retryStatus = sdkOmittedValue,
-  }) => BetaManagedAgentsUnknownError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsUnknownErrorType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    retryStatus: identical(
-      retryStatus,
-      sdkOmittedValue,
-    ) ? this.retryStatus : retryStatus as BetaManagedAgentsRetryStatus,
-  );
+  }) =>
+      BetaManagedAgentsUnknownError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsUnknownErrorType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        retryStatus: identical(
+          retryStatus,
+          sdkOmittedValue,
+        )
+            ? this.retryStatus
+            : retryStatus as BetaManagedAgentsRetryStatus,
+      );
 
   factory BetaManagedAgentsUnknownError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsUnknownError(
-    type: sdkRequired<BetaManagedAgentsUnknownErrorType>(
-      json['type'] != null ? BetaManagedAgentsUnknownErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    retryStatus: sdkRequired<BetaManagedAgentsRetryStatus>(
-      json['retry_status'] != null ? BetaManagedAgentsRetryStatus.fromJson(json['retry_status']) : null,
-      'retry_status',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsUnknownError(
+            type: sdkRequired<BetaManagedAgentsUnknownErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsUnknownErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            retryStatus: sdkRequired<BetaManagedAgentsRetryStatus>(
+              json['retry_status'] != null
+                  ? BetaManagedAgentsRetryStatus.fromJson(json['retry_status'])
+                  : null,
+              'retry_status',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'message': message,
-    'retry_status': retryStatus.toJson(),
-  };
+        'type': type.toJson(),
+        'message': message,
+        'retry_status': retryStatus.toJson(),
+      };
 }

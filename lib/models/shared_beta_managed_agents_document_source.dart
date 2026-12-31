@@ -10,83 +10,103 @@ sealed class BetaManagedAgentsDocumentSource extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaManagedAgentsBase64DocumentSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsDocumentSourceBase64(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsDocumentSourceBase64(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsPlainTextDocumentSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsDocumentSourcePlainText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsDocumentSourcePlainText(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsURLDocumentSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsDocumentSourceURL(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsDocumentSourceURL(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsFileDocumentSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsDocumentSourceFile(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsDocumentSourceFile(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaManagedAgentsDocumentSourceBase64(
-        BetaManagedAgentsBase64DocumentSource.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsBase64DocumentSource.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsDocumentSourcePlainText(
-        BetaManagedAgentsPlainTextDocumentSource.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsPlainTextDocumentSource.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsDocumentSourceURL(
-        BetaManagedAgentsURLDocumentSource.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsURLDocumentSource.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsDocumentSourceFile(
-        BetaManagedAgentsFileDocumentSource.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsFileDocumentSource.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "base64",
-        "text",
-        "url",
-        "file",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "base64",
+          "text",
+          "url",
+          "file",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsDocumentSource(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsDocumentSource");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsDocumentSource");
   }
 }
 
-final class BetaManagedAgentsDocumentSourceBase64 extends BetaManagedAgentsDocumentSource {
+final class BetaManagedAgentsDocumentSourceBase64
+    extends BetaManagedAgentsDocumentSource {
   final BetaManagedAgentsBase64DocumentSource value;
   const BetaManagedAgentsDocumentSourceBase64(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsDocumentSourcePlainText extends BetaManagedAgentsDocumentSource {
+final class BetaManagedAgentsDocumentSourcePlainText
+    extends BetaManagedAgentsDocumentSource {
   final BetaManagedAgentsPlainTextDocumentSource value;
   const BetaManagedAgentsDocumentSourcePlainText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsDocumentSourceURL extends BetaManagedAgentsDocumentSource {
+final class BetaManagedAgentsDocumentSourceURL
+    extends BetaManagedAgentsDocumentSource {
   final BetaManagedAgentsURLDocumentSource value;
   const BetaManagedAgentsDocumentSourceURL(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsDocumentSourceFile extends BetaManagedAgentsDocumentSource {
+final class BetaManagedAgentsDocumentSourceFile
+    extends BetaManagedAgentsDocumentSource {
   final BetaManagedAgentsFileDocumentSource value;
   const BetaManagedAgentsDocumentSourceFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsDocumentSource] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsDocumentSource extends BetaManagedAgentsDocumentSource {
+final class UnknownBetaManagedAgentsDocumentSource
+    extends BetaManagedAgentsDocumentSource {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsDocumentSource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

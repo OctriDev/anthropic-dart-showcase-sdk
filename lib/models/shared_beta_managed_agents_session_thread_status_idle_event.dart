@@ -9,14 +9,19 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsSessionThreadStatusIdleEvent implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionThreadStatusIdleEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// Public sthr_ ID of the thread that went idle.
   final String sessionThreadId;
+
   /// Timestamp of the status transition.
   final String processedAt;
+
   /// Name of the agent the thread runs.
   final String agentName;
+
   /// Required object value serialized in the `stop_reason` wire field.
   final BetaManagedAgentsSessionThreadStatusIdleEventStopReason stopReason;
 
@@ -45,43 +50,67 @@ class BetaManagedAgentsSessionThreadStatusIdleEvent implements SdkJsonModel {
     Object? processedAt = sdkOmittedValue,
     Object? agentName = sdkOmittedValue,
     Object? stopReason = sdkOmittedValue,
-  }) => BetaManagedAgentsSessionThreadStatusIdleEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSessionThreadStatusIdleEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    sessionThreadId: identical(sessionThreadId, sdkOmittedValue) ? this.sessionThreadId : sessionThreadId as String,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String,
-    agentName: identical(agentName, sdkOmittedValue) ? this.agentName : agentName as String,
-    stopReason: identical(
-      stopReason,
-      sdkOmittedValue,
-    ) ? this.stopReason : stopReason as BetaManagedAgentsSessionThreadStatusIdleEventStopReason,
-  );
+  }) =>
+      BetaManagedAgentsSessionThreadStatusIdleEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSessionThreadStatusIdleEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        sessionThreadId: identical(sessionThreadId, sdkOmittedValue)
+            ? this.sessionThreadId
+            : sessionThreadId as String,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String,
+        agentName: identical(agentName, sdkOmittedValue)
+            ? this.agentName
+            : agentName as String,
+        stopReason: identical(
+          stopReason,
+          sdkOmittedValue,
+        )
+            ? this.stopReason
+            : stopReason
+                as BetaManagedAgentsSessionThreadStatusIdleEventStopReason,
+      );
 
-  factory BetaManagedAgentsSessionThreadStatusIdleEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSessionThreadStatusIdleEvent(
-    type: sdkRequired<BetaManagedAgentsSessionThreadStatusIdleEventType>(
-      json['type'] != null ? BetaManagedAgentsSessionThreadStatusIdleEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    sessionThreadId: sdkRequired<String>(json['session_thread_id'] as String?, 'session_thread_id'),
-    processedAt: sdkRequired<String>(json['processed_at'] as String?, 'processed_at'),
-    agentName: sdkRequired<String>(json['agent_name'] as String?, 'agent_name'),
-    stopReason: sdkRequired<BetaManagedAgentsSessionThreadStatusIdleEventStopReason>(
-      json['stop_reason'] != null
-        ? BetaManagedAgentsSessionThreadStatusIdleEventStopReason.fromJson(json['stop_reason'])
-        : null,
-      'stop_reason',
-    ),
-  ), json);
+  factory BetaManagedAgentsSessionThreadStatusIdleEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSessionThreadStatusIdleEvent(
+            type:
+                sdkRequired<BetaManagedAgentsSessionThreadStatusIdleEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSessionThreadStatusIdleEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            sessionThreadId: sdkRequired<String>(
+                json['session_thread_id'] as String?, 'session_thread_id'),
+            processedAt: sdkRequired<String>(
+                json['processed_at'] as String?, 'processed_at'),
+            agentName: sdkRequired<String>(
+                json['agent_name'] as String?, 'agent_name'),
+            stopReason: sdkRequired<
+                BetaManagedAgentsSessionThreadStatusIdleEventStopReason>(
+              json['stop_reason'] != null
+                  ? BetaManagedAgentsSessionThreadStatusIdleEventStopReason
+                      .fromJson(json['stop_reason'])
+                  : null,
+              'stop_reason',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'session_thread_id': sessionThreadId,
-    'processed_at': processedAt,
-    'agent_name': agentName,
-    'stop_reason': stopReason.toJson(),
-  };
+        'type': type.toJson(),
+        'id': id,
+        'session_thread_id': sessionThreadId,
+        'processed_at': processedAt,
+        'agent_name': agentName,
+        'stop_reason': stopReason.toJson(),
+      };
 }

@@ -8,10 +8,12 @@ part of 'effective_beta_true.dart';
 class BetaListEffectiveSpendLimitsResponse implements SdkJsonModel {
   /// Required array value serialized in the `data` wire field.
   final List<BetaSpendSummary> data;
+
   /// Required `string` value serialized in the `next_page` wire field.
   final String? nextPage;
 
-  const BetaListEffectiveSpendLimitsResponse({required this.data, required this.nextPage});
+  const BetaListEffectiveSpendLimitsResponse(
+      {required this.data, required this.nextPage});
 
   BetaListEffectiveSpendLimitsResponse Function({
     List<BetaSpendSummary> data,
@@ -21,48 +23,64 @@ class BetaListEffectiveSpendLimitsResponse implements SdkJsonModel {
   BetaListEffectiveSpendLimitsResponse _copyWith({
     Object? data = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaListEffectiveSpendLimitsResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaSpendSummary>,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaListEffectiveSpendLimitsResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaSpendSummary>,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaListEffectiveSpendLimitsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaListEffectiveSpendLimitsResponse(
-    data: sdkRequired<List<BetaSpendSummary>>(
-      (json['data'] as List?)?.map((e) => BetaSpendSummary.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaListEffectiveSpendLimitsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaListEffectiveSpendLimitsResponse(
+            data: sdkRequired<List<BetaSpendSummary>>(
+              (json['data'] as List?)
+                  ?.map((e) =>
+                      BetaSpendSummary.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'next_page': nextPage,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'next_page': nextPage,
+      };
 }
 
 final class RetrieveBetaOrganizationsSpendLimitsEffectivePeriod {
-
   final String value;
 
   const RetrieveBetaOrganizationsSpendLimitsEffectivePeriod._(this.value);
 
-  factory RetrieveBetaOrganizationsSpendLimitsEffectivePeriod.fromJson(String value) =>
-    RetrieveBetaOrganizationsSpendLimitsEffectivePeriod._(value);
+  factory RetrieveBetaOrganizationsSpendLimitsEffectivePeriod.fromJson(
+          String value) =>
+      RetrieveBetaOrganizationsSpendLimitsEffectivePeriod._(value);
 
-  static const daily = RetrieveBetaOrganizationsSpendLimitsEffectivePeriod._('daily');
-  static const monthly = RetrieveBetaOrganizationsSpendLimitsEffectivePeriod._('monthly');
-  static const weekly = RetrieveBetaOrganizationsSpendLimitsEffectivePeriod._('weekly');
+  static const daily =
+      RetrieveBetaOrganizationsSpendLimitsEffectivePeriod._('daily');
+  static const monthly =
+      RetrieveBetaOrganizationsSpendLimitsEffectivePeriod._('monthly');
+  static const weekly =
+      RetrieveBetaOrganizationsSpendLimitsEffectivePeriod._('weekly');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RetrieveBetaOrganizationsSpendLimitsEffectivePeriod && other.value == value;
+      other is RetrieveBetaOrganizationsSpendLimitsEffectivePeriod &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

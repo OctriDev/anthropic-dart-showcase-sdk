@@ -9,11 +9,14 @@ class BetaMessageDelta implements SdkJsonModel {
   /// Information about the container used in this request.
   /// This will be non-null if a container tool (e.g. code execution) was used.
   final BetaContainer? container;
+
   /// Structured information about why model output stopped.
   /// This is `null` when the `stop_reason` has no additional detail to report.
   final BetaRefusalStopDetails? stopDetails;
+
   /// Required API value serialized in the `stop_reason` wire field.
   final BetaStopReason? stopReason;
+
   /// Required `string` value serialized in the `stop_sequence` wire field.
   final String? stopSequence;
 
@@ -36,27 +39,45 @@ class BetaMessageDelta implements SdkJsonModel {
     Object? stopDetails = sdkOmittedValue,
     Object? stopReason = sdkOmittedValue,
     Object? stopSequence = sdkOmittedValue,
-  }) => BetaMessageDelta(
-    container: identical(container, sdkOmittedValue) ? this.container : container as BetaContainer?,
-    stopDetails: identical(stopDetails, sdkOmittedValue) ? this.stopDetails : stopDetails as BetaRefusalStopDetails?,
-    stopReason: identical(stopReason, sdkOmittedValue) ? this.stopReason : stopReason as BetaStopReason?,
-    stopSequence: identical(stopSequence, sdkOmittedValue) ? this.stopSequence : stopSequence as String?,
-  );
+  }) =>
+      BetaMessageDelta(
+        container: identical(container, sdkOmittedValue)
+            ? this.container
+            : container as BetaContainer?,
+        stopDetails: identical(stopDetails, sdkOmittedValue)
+            ? this.stopDetails
+            : stopDetails as BetaRefusalStopDetails?,
+        stopReason: identical(stopReason, sdkOmittedValue)
+            ? this.stopReason
+            : stopReason as BetaStopReason?,
+        stopSequence: identical(stopSequence, sdkOmittedValue)
+            ? this.stopSequence
+            : stopSequence as String?,
+      );
 
-  factory BetaMessageDelta.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaMessageDelta(
-    container: json['container'] != null ? BetaContainer.fromJson(json['container'] as Map<String, dynamic>) : null,
-    stopDetails: json['stop_details'] != null ? BetaRefusalStopDetails.fromJson(
-      json['stop_details'] as Map<String, dynamic>
-    ) : null,
-    stopReason: json['stop_reason'] != null ? BetaStopReason.fromJson(json['stop_reason'] as String) : null,
-    stopSequence: json['stop_sequence'] as String?,
-  ), json);
+  factory BetaMessageDelta.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMessageDelta(
+            container: json['container'] != null
+                ? BetaContainer.fromJson(
+                    json['container'] as Map<String, dynamic>)
+                : null,
+            stopDetails: json['stop_details'] != null
+                ? BetaRefusalStopDetails.fromJson(
+                    json['stop_details'] as Map<String, dynamic>)
+                : null,
+            stopReason: json['stop_reason'] != null
+                ? BetaStopReason.fromJson(json['stop_reason'] as String)
+                : null,
+            stopSequence: json['stop_sequence'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'container': container?.toJson(),
-    'stop_details': stopDetails?.toJson(),
-    'stop_reason': stopReason?.toJson(),
-    'stop_sequence': stopSequence,
-  };
+        'container': container?.toJson(),
+        'stop_details': stopDetails?.toJson(),
+        'stop_reason': stopReason?.toJson(),
+        'stop_sequence': stopSequence,
+      };
 }

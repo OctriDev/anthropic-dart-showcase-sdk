@@ -8,57 +8,77 @@ sealed class RequestToolResultBlockCacheControl extends SdkUnion {
   const RequestToolResultBlockCacheControl();
   factory RequestToolResultBlockCacheControl.fromJson(Object? json) {
     try {
-      return RequestToolResultBlockCacheControlEphemeral(CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
+      return RequestToolResultBlockCacheControlEphemeral(
+          CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownRequestToolResultBlockCacheControl(json);
     }
-    throw FormatException("No variant matched for RequestToolResultBlockCacheControl");
+    throw FormatException(
+        "No variant matched for RequestToolResultBlockCacheControl");
   }
 }
 
-final class RequestToolResultBlockCacheControlEphemeral extends RequestToolResultBlockCacheControl {
+final class RequestToolResultBlockCacheControlEphemeral
+    extends RequestToolResultBlockCacheControl {
   final CacheControlEphemeral value;
   const RequestToolResultBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestToolResultBlockCacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRequestToolResultBlockCacheControl extends RequestToolResultBlockCacheControl {
+final class UnknownRequestToolResultBlockCacheControl
+    extends RequestToolResultBlockCacheControl {
   final Map<String, dynamic> raw;
   const UnknownRequestToolResultBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 sealed class RequestToolResultBlockToolsetName extends SdkUnion {
   const RequestToolResultBlockToolsetName();
   factory RequestToolResultBlockToolsetName.fromJson(Object? json) {
-    if (json is String) { return RequestToolResultBlockToolsetNameString(json); }
-    throw FormatException("No variant matched for RequestToolResultBlockToolsetName");
+    if (json is String) {
+      return RequestToolResultBlockToolsetNameString(json);
+    }
+    throw FormatException(
+        "No variant matched for RequestToolResultBlockToolsetName");
   }
 }
 
-final class RequestToolResultBlockToolsetNameString extends RequestToolResultBlockToolsetName {
+final class RequestToolResultBlockToolsetNameString
+    extends RequestToolResultBlockToolsetName {
   final String value;
   const RequestToolResultBlockToolsetNameString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `RequestToolResultBlock` API schema.
 class RequestToolResultBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
+
   /// Optional API value serialized in the `content` wire field.
   final RequestToolResultBlockContent? content;
+
   /// Optional `boolean` value serialized in the `is_error` wire field.
   final bool? isError;
+
   /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
+
   /// For a toolset member tool_result, the toolset family of the paired tool_use.
   final String? toolsetName;
+
   /// Required `string` value serialized in the `type` wire field.
   final RequestToolResultBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -88,38 +108,60 @@ class RequestToolResultBlock implements SdkJsonModel {
     Object? toolUseId = sdkOmittedValue,
     Object? toolsetName = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RequestToolResultBlock(
-    cacheControl: identical(cacheControl, sdkOmittedValue) ? this.cacheControl : cacheControl as CacheControlEphemeral?,
-    content: identical(content, sdkOmittedValue) ? this.content : content as RequestToolResultBlockContent?,
-    isError: identical(isError, sdkOmittedValue) ? this.isError : isError as bool?,
-    toolUseId: identical(toolUseId, sdkOmittedValue) ? this.toolUseId : toolUseId as String,
-    toolsetName: identical(toolsetName, sdkOmittedValue) ? this.toolsetName : toolsetName as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RequestToolResultBlockType,
-    clear: clear,
-  );
+  }) =>
+      RequestToolResultBlock(
+        cacheControl: identical(cacheControl, sdkOmittedValue)
+            ? this.cacheControl
+            : cacheControl as CacheControlEphemeral?,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as RequestToolResultBlockContent?,
+        isError: identical(isError, sdkOmittedValue)
+            ? this.isError
+            : isError as bool?,
+        toolUseId: identical(toolUseId, sdkOmittedValue)
+            ? this.toolUseId
+            : toolUseId as String,
+        toolsetName: identical(toolsetName, sdkOmittedValue)
+            ? this.toolsetName
+            : toolsetName as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RequestToolResultBlockType,
+        clear: clear,
+      );
 
-  factory RequestToolResultBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RequestToolResultBlock(
-    cacheControl: json['cache_control'] != null ? CacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    content: json['content'] != null ? RequestToolResultBlockContent.fromJson(json['content']) : null,
-    isError: json['is_error'] as bool?,
-    toolUseId: sdkRequired<String>(json['tool_use_id'] as String?, 'tool_use_id'),
-    toolsetName: json['toolset_name'] as String?,
-    type: sdkRequired<RequestToolResultBlockType>(
-      json['type'] != null ? RequestToolResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RequestToolResultBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RequestToolResultBlock(
+            cacheControl: json['cache_control'] != null
+                ? CacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            content: json['content'] != null
+                ? RequestToolResultBlockContent.fromJson(json['content'])
+                : null,
+            isError: json['is_error'] as bool?,
+            toolUseId: sdkRequired<String>(
+                json['tool_use_id'] as String?, 'tool_use_id'),
+            toolsetName: json['toolset_name'] as String?,
+            type: sdkRequired<RequestToolResultBlockType>(
+              json['type'] != null
+                  ? RequestToolResultBlockType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control', 'toolset_name'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (content case final value?) 'content': value.toJson(),
-    if (isError case final value?) 'is_error': value,
-    'tool_use_id': toolUseId,
-    if (toolsetName case final value?) 'toolset_name': value,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control', 'toolset_name'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (content case final value?) 'content': value.toJson(),
+        if (isError case final value?) 'is_error': value,
+        'tool_use_id': toolUseId,
+        if (toolsetName case final value?) 'toolset_name': value,
+        'type': type.toJson(),
+      };
 }

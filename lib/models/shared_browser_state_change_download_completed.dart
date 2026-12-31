@@ -7,29 +7,39 @@ part of 'shared_browser.dart';
 sealed class BrowserStateChangeDownloadCompletedPath extends SdkUnion {
   const BrowserStateChangeDownloadCompletedPath();
   factory BrowserStateChangeDownloadCompletedPath.fromJson(Object? json) {
-    if (json is String) { return BrowserStateChangeDownloadCompletedPathString(json); }
-    throw FormatException("No variant matched for BrowserStateChangeDownloadCompletedPath");
+    if (json is String) {
+      return BrowserStateChangeDownloadCompletedPathString(json);
+    }
+    throw FormatException(
+        "No variant matched for BrowserStateChangeDownloadCompletedPath");
   }
 }
 
-final class BrowserStateChangeDownloadCompletedPathString extends BrowserStateChangeDownloadCompletedPath {
+final class BrowserStateChangeDownloadCompletedPathString
+    extends BrowserStateChangeDownloadCompletedPath {
   final String value;
   const BrowserStateChangeDownloadCompletedPathString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BrowserStateChangeDownloadCompletedSizeBytes extends SdkUnion {
   const BrowserStateChangeDownloadCompletedSizeBytes();
   factory BrowserStateChangeDownloadCompletedSizeBytes.fromJson(Object? json) {
-    if (json is num) { return BrowserStateChangeDownloadCompletedSizeBytesInt(json.toInt()); }
-    throw FormatException("No variant matched for BrowserStateChangeDownloadCompletedSizeBytes");
+    if (json is num) {
+      return BrowserStateChangeDownloadCompletedSizeBytesInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for BrowserStateChangeDownloadCompletedSizeBytes");
   }
 }
 
-final class BrowserStateChangeDownloadCompletedSizeBytesInt extends BrowserStateChangeDownloadCompletedSizeBytes {
+final class BrowserStateChangeDownloadCompletedSizeBytesInt
+    extends BrowserStateChangeDownloadCompletedSizeBytes {
   final int value;
   const BrowserStateChangeDownloadCompletedSizeBytesInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// A file download that finished during this call, reported with the
@@ -39,15 +49,20 @@ final class BrowserStateChangeDownloadCompletedSizeBytesInt extends BrowserState
 class BrowserStateChangeDownloadCompleted implements SdkJsonModel {
   /// The caller-assigned identifier for this download, stable across the state changes reporting it.
   final String downloadId;
+
   /// Where the executor saved the file, on the executor's filesystem. Only included when another tool in the same
   /// environment can read the file at that path.
   final String? path;
+
   /// The completed download's size.
   final int? sizeBytes;
+
   /// Required `string` value serialized in the `type` wire field.
   final BrowserStateChangeDownloadCompletedType type;
+
   /// The final post-redirect URL the download was served from.
   final String url;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -74,34 +89,48 @@ class BrowserStateChangeDownloadCompleted implements SdkJsonModel {
     Object? sizeBytes = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => BrowserStateChangeDownloadCompleted(
-    downloadId: identical(downloadId, sdkOmittedValue) ? this.downloadId : downloadId as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String?,
-    sizeBytes: identical(sizeBytes, sdkOmittedValue) ? this.sizeBytes : sizeBytes as int?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BrowserStateChangeDownloadCompletedType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    clear: clear,
-  );
+  }) =>
+      BrowserStateChangeDownloadCompleted(
+        downloadId: identical(downloadId, sdkOmittedValue)
+            ? this.downloadId
+            : downloadId as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String?,
+        sizeBytes: identical(sizeBytes, sdkOmittedValue)
+            ? this.sizeBytes
+            : sizeBytes as int?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BrowserStateChangeDownloadCompletedType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        clear: clear,
+      );
 
-  factory BrowserStateChangeDownloadCompleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BrowserStateChangeDownloadCompleted(
-    downloadId: sdkRequired<String>(json['download_id'] as String?, 'download_id'),
-    path: json['path'] as String?,
-    sizeBytes: (json['size_bytes'] as num?)?.toInt(),
-    type: sdkRequired<BrowserStateChangeDownloadCompletedType>(
-      json['type'] != null ? BrowserStateChangeDownloadCompletedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory BrowserStateChangeDownloadCompleted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BrowserStateChangeDownloadCompleted(
+            downloadId: sdkRequired<String>(
+                json['download_id'] as String?, 'download_id'),
+            path: json['path'] as String?,
+            sizeBytes: (json['size_bytes'] as num?)?.toInt(),
+            type: sdkRequired<BrowserStateChangeDownloadCompletedType>(
+              json['type'] != null
+                  ? BrowserStateChangeDownloadCompletedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'path', 'size_bytes'}),
-    'download_id': downloadId,
-    if (path case final value?) 'path': value,
-    if (sizeBytes case final value?) 'size_bytes': value,
-    'type': type.toJson(),
-    'url': url,
-  };
+        ...sdkClearedFields(clear, const {'path', 'size_bytes'}),
+        'download_id': downloadId,
+        if (path case final value?) 'path': value,
+        if (sizeBytes case final value?) 'size_bytes': value,
+        'type': type.toJson(),
+        'url': url,
+      };
 }

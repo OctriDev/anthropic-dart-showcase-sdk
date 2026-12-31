@@ -39,14 +39,14 @@ import '../types.dart';
 ///   each covered UTC day (time-of-usage attribution); `user_id` takes a tagged
 ///   user id (`user_...`), as emitted in responses. An unsupported dimension
 ///   returns 400. At most 100 entries.
-Future<BetaAnalyticsArtifactsResponse>
-    listBetaOrganizationsAnalyticsArtifacts(ClientConfig config,
-        {required String date,
-        int? limit,
-        String? page,
-        List<ListBetaOrganizationsAnalyticsArtifactsGroupBy>? groupBy,
-        List<String>? filter,
-        RequestOptions? requestOptions}) async {
+Future<BetaAnalyticsArtifactsResponse> listBetaOrganizationsAnalyticsArtifacts(
+    ClientConfig config,
+    {required String date,
+    int? limit,
+    String? page,
+    List<ListBetaOrganizationsAnalyticsArtifactsGroupBy>? groupBy,
+    List<String>? filter,
+    RequestOptions? requestOptions}) async {
   sdkValidateDate('date', date);
   if (groupBy != null) {
     validateItems('group_by[]', groupBy, max: 100);
@@ -66,30 +66,45 @@ Future<BetaAnalyticsArtifactsResponse>
             'filter[]': filter
           },
           operationId: 'listBetaOrganizationsAnalyticsArtifacts',
-          fromJsonRaw: (value) => BetaAnalyticsArtifactsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaAnalyticsArtifactsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Get artifact-creation activity for a given day, broken out by MIME type. Returns the full (`artifact_type`,
 /// `is_shared`) cube for the organization; `next_page` is null except for grouped queries, which paginate. The cube can
@@ -124,44 +139,40 @@ Future<BetaAnalyticsArtifactsResponse>
 ///   each covered UTC day (time-of-usage attribution); `user_id` takes a tagged
 ///   user id (`user_...`), as emitted in responses. An unsupported dimension
 ///   returns 400. At most 100 entries.
-Stream<BetaAnalyticsArtifactActivity> listBetaOrganizationsAnalyticsArtifactsPaginated(
-  ClientConfig config,
-  {
-    required String date,
-    int? limit,
-    String? page,
-    List<ListBetaOrganizationsAnalyticsArtifactsGroupBy>? groupBy,
-    List<String>? filter,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listBetaOrganizationsAnalyticsArtifactsPages(
-      config,
-      date: date,
-      limit: limit,
-      page: page,
-      groupBy: groupBy,
-      filter: filter,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<BetaAnalyticsArtifactActivity>
+    listBetaOrganizationsAnalyticsArtifactsPaginated(
+  ClientConfig config, {
+  required String date,
+  int? limit,
+  String? page,
+  List<ListBetaOrganizationsAnalyticsArtifactsGroupBy>? groupBy,
+  List<String>? filter,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listBetaOrganizationsAnalyticsArtifactsPages(
+    config,
+    date: date,
+    limit: limit,
+    page: page,
+    groupBy: groupBy,
+    filter: filter,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listBetaOrganizationsAnalyticsArtifactsPaginated], each with the answer it came in.
-Stream<SdkPage<BetaAnalyticsArtifactsResponse, BetaAnalyticsArtifactActivity>> listBetaOrganizationsAnalyticsArtifactsPages(
-  ClientConfig config,
-  {
-    required String date,
-    int? limit,
-    String? page,
-    List<ListBetaOrganizationsAnalyticsArtifactsGroupBy>? groupBy,
-    List<String>? filter,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<BetaAnalyticsArtifactsResponse, BetaAnalyticsArtifactActivity>>
+    listBetaOrganizationsAnalyticsArtifactsPages(
+  ClientConfig config, {
+  required String date,
+  int? limit,
+  String? page,
+  List<ListBetaOrganizationsAnalyticsArtifactsGroupBy>? groupBy,
+  List<String>? filter,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await listBetaOrganizationsAnalyticsArtifacts(

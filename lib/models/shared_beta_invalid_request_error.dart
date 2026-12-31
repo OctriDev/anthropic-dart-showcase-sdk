@@ -8,32 +8,45 @@ part of 'shared_beta.dart';
 class BetaInvalidRequestError implements SdkJsonModel {
   /// Required `string` value serialized in the `message` wire field.
   final String message;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaInvalidRequestErrorType type;
 
   const BetaInvalidRequestError({required this.message, required this.type});
 
-  BetaInvalidRequestError Function({String message, BetaInvalidRequestErrorType type}) get copyWith => _copyWith;
+  BetaInvalidRequestError Function(
+      {String message,
+      BetaInvalidRequestErrorType type}) get copyWith => _copyWith;
 
   BetaInvalidRequestError _copyWith({
     Object? message = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaInvalidRequestError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaInvalidRequestErrorType,
-  );
+  }) =>
+      BetaInvalidRequestError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaInvalidRequestErrorType,
+      );
 
-  factory BetaInvalidRequestError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaInvalidRequestError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    type: sdkRequired<BetaInvalidRequestErrorType>(
-      json['type'] != null ? BetaInvalidRequestErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaInvalidRequestError.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaInvalidRequestError(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            type: sdkRequired<BetaInvalidRequestErrorType>(
+              json['type'] != null
+                  ? BetaInvalidRequestErrorType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    'type': type.toJson(),
-  };
+        'message': message,
+        'type': type.toJson(),
+      };
 }

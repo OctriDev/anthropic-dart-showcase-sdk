@@ -10,54 +10,65 @@ sealed class BetaRequestToolSearchToolResultBlockContent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaRequestToolSearchToolResultError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestToolSearchToolResultBlockContentError(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaRequestToolSearchToolResultBlockContentError(value);
+        }
       } catch (_) {}
       try {
         final value = BetaRequestToolSearchToolSearchResultBlock.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaRequestToolSearchToolResultBlockContentBetaRequestToolSearchToolSearchResultBlock(value);
+          return BetaRequestToolSearchToolResultBlockContentBetaRequestToolSearchToolSearchResultBlock(
+              value);
         }
       } catch (_) {}
     }
     try {
       return BetaRequestToolSearchToolResultBlockContentError(
-        BetaRequestToolSearchToolResultError.fromJson(json as Map<String, dynamic>)
-      );
+          BetaRequestToolSearchToolResultError.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaRequestToolSearchToolResultBlockContentBetaRequestToolSearchToolSearchResultBlock(
-        BetaRequestToolSearchToolSearchResultBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaRequestToolSearchToolSearchResultBlock.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "tool_search_tool_result_error",
-        "tool_search_tool_search_result",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "tool_search_tool_result_error",
+          "tool_search_tool_search_result",
+        }.contains(json["type"])) {
       return UnknownBetaRequestToolSearchToolResultBlockContent(json);
     }
-    throw FormatException("No variant matched for BetaRequestToolSearchToolResultBlockContent");
+    throw FormatException(
+        "No variant matched for BetaRequestToolSearchToolResultBlockContent");
   }
 }
 
-final class BetaRequestToolSearchToolResultBlockContentError extends BetaRequestToolSearchToolResultBlockContent {
+final class BetaRequestToolSearchToolResultBlockContentError
+    extends BetaRequestToolSearchToolResultBlockContent {
   final BetaRequestToolSearchToolResultError value;
   const BetaRequestToolSearchToolResultBlockContentError(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaRequestToolSearchToolResultBlockContentBetaRequestToolSearchToolSearchResultBlock
-  extends BetaRequestToolSearchToolResultBlockContent {
+    extends BetaRequestToolSearchToolResultBlockContent {
   final BetaRequestToolSearchToolSearchResultBlock value;
-  const BetaRequestToolSearchToolResultBlockContentBetaRequestToolSearchToolSearchResultBlock(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaRequestToolSearchToolResultBlockContentBetaRequestToolSearchToolSearchResultBlock(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRequestToolSearchToolResultBlockContent] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaRequestToolSearchToolResultBlockContent extends BetaRequestToolSearchToolResultBlockContent {
+final class UnknownBetaRequestToolSearchToolResultBlockContent
+    extends BetaRequestToolSearchToolResultBlockContent {
   final Map<String, dynamic> raw;
   const UnknownBetaRequestToolSearchToolResultBlockContent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

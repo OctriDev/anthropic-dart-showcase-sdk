@@ -8,11 +8,13 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsScheduleTriggerContext implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsScheduleTriggerContextType type;
+
   /// The UTC instant at which the cron expression matched in the configured timezone, before jitter is applied. At most
   /// one run is recorded per (`deployment_id`, `scheduled_at`) pair.
   final String scheduledAt;
 
-  const BetaManagedAgentsScheduleTriggerContext({required this.type, required this.scheduledAt});
+  const BetaManagedAgentsScheduleTriggerContext(
+      {required this.type, required this.scheduledAt});
 
   BetaManagedAgentsScheduleTriggerContext Function({
     BetaManagedAgentsScheduleTriggerContextType type,
@@ -22,23 +24,35 @@ class BetaManagedAgentsScheduleTriggerContext implements SdkJsonModel {
   BetaManagedAgentsScheduleTriggerContext _copyWith({
     Object? type = sdkOmittedValue,
     Object? scheduledAt = sdkOmittedValue,
-  }) => BetaManagedAgentsScheduleTriggerContext(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsScheduleTriggerContextType,
-    scheduledAt: identical(scheduledAt, sdkOmittedValue) ? this.scheduledAt : scheduledAt as String,
-  );
+  }) =>
+      BetaManagedAgentsScheduleTriggerContext(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsScheduleTriggerContextType,
+        scheduledAt: identical(scheduledAt, sdkOmittedValue)
+            ? this.scheduledAt
+            : scheduledAt as String,
+      );
 
-  factory BetaManagedAgentsScheduleTriggerContext.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsScheduleTriggerContext(
-    type: sdkRequired<BetaManagedAgentsScheduleTriggerContextType>(
-      json['type'] != null ? BetaManagedAgentsScheduleTriggerContextType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    scheduledAt: sdkRequired<String>(json['scheduled_at'] as String?, 'scheduled_at'),
-  ), json);
+  factory BetaManagedAgentsScheduleTriggerContext.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsScheduleTriggerContext(
+            type: sdkRequired<BetaManagedAgentsScheduleTriggerContextType>(
+              json['type'] != null
+                  ? BetaManagedAgentsScheduleTriggerContextType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            scheduledAt: sdkRequired<String>(
+                json['scheduled_at'] as String?, 'scheduled_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'scheduled_at': scheduledAt,
-  };
+        'type': type.toJson(),
+        'scheduled_at': scheduledAt,
+      };
 }

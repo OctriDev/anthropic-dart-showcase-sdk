@@ -10,24 +10,32 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsSpanOutcomeEvaluationEndEvent implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSpanOutcomeEvaluationEndEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// Timestamp when outcome evaluation ended.
   final String processedAt;
+
   /// The id of the corresponding `span.outcome_evaluation_start` event.
   final String outcomeEvaluationStartId;
+
   /// 0-indexed revision cycle, matching the corresponding `span.outcome_evaluation_start`.
   final int iteration;
+
   /// Evaluation verdict. 'satisfied': criteria met, session goes idle. 'needs_revision': criteria not met, another
   /// revision cycle follows. 'max_iterations_reached': evaluation budget exhausted with criteria still unmet — one
   /// final acknowledgment turn follows before the session goes idle, but no further evaluation runs. 'failed': grader
   /// determined the rubric does not apply to the deliverables. 'interrupted': user sent an interrupt while evaluation
   /// was in progress.
   final String result;
+
   /// Human-readable explanation of the verdict. For `needs_revision`, describes which criteria failed and why.
   final String explanation;
+
   /// Aggregate token usage for this evaluation cycle. Sums across all grader model requests within the cycle.
   final BetaManagedAgentsSpanModelUsage usage;
+
   /// The `outc_` ID of the outcome being evaluated.
   final String outcomeId;
 
@@ -65,53 +73,83 @@ class BetaManagedAgentsSpanOutcomeEvaluationEndEvent implements SdkJsonModel {
     Object? explanation = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
     Object? outcomeId = sdkOmittedValue,
-  }) => BetaManagedAgentsSpanOutcomeEvaluationEndEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSpanOutcomeEvaluationEndEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String,
-    outcomeEvaluationStartId: identical(
-      outcomeEvaluationStartId,
-      sdkOmittedValue,
-    ) ? this.outcomeEvaluationStartId : outcomeEvaluationStartId as String,
-    iteration: identical(iteration, sdkOmittedValue) ? this.iteration : iteration as int,
-    result: identical(result, sdkOmittedValue) ? this.result : result as String,
-    explanation: identical(explanation, sdkOmittedValue) ? this.explanation : explanation as String,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as BetaManagedAgentsSpanModelUsage,
-    outcomeId: identical(outcomeId, sdkOmittedValue) ? this.outcomeId : outcomeId as String,
-  );
+  }) =>
+      BetaManagedAgentsSpanOutcomeEvaluationEndEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSpanOutcomeEvaluationEndEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String,
+        outcomeEvaluationStartId: identical(
+          outcomeEvaluationStartId,
+          sdkOmittedValue,
+        )
+            ? this.outcomeEvaluationStartId
+            : outcomeEvaluationStartId as String,
+        iteration: identical(iteration, sdkOmittedValue)
+            ? this.iteration
+            : iteration as int,
+        result:
+            identical(result, sdkOmittedValue) ? this.result : result as String,
+        explanation: identical(explanation, sdkOmittedValue)
+            ? this.explanation
+            : explanation as String,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as BetaManagedAgentsSpanModelUsage,
+        outcomeId: identical(outcomeId, sdkOmittedValue)
+            ? this.outcomeId
+            : outcomeId as String,
+      );
 
-  factory BetaManagedAgentsSpanOutcomeEvaluationEndEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSpanOutcomeEvaluationEndEvent(
-    type: sdkRequired<BetaManagedAgentsSpanOutcomeEvaluationEndEventType>(
-      json['type'] != null ? BetaManagedAgentsSpanOutcomeEvaluationEndEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    processedAt: sdkRequired<String>(json['processed_at'] as String?, 'processed_at'),
-    outcomeEvaluationStartId: sdkRequired<String>(
-      json['outcome_evaluation_start_id'] as String?,
-      'outcome_evaluation_start_id',
-    ),
-    iteration: sdkRequired<int>((json['iteration'] as num?)?.toInt(), 'iteration'),
-    result: sdkRequired<String>(json['result'] as String?, 'result'),
-    explanation: sdkRequired<String>(json['explanation'] as String?, 'explanation'),
-    usage: sdkRequired<BetaManagedAgentsSpanModelUsage>(
-      json['usage'] != null ? BetaManagedAgentsSpanModelUsage.fromJson(json['usage'] as Map<String, dynamic>) : null,
-      'usage',
-    ),
-    outcomeId: sdkRequired<String>(json['outcome_id'] as String?, 'outcome_id'),
-  ), json);
+  factory BetaManagedAgentsSpanOutcomeEvaluationEndEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSpanOutcomeEvaluationEndEvent(
+            type:
+                sdkRequired<BetaManagedAgentsSpanOutcomeEvaluationEndEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSpanOutcomeEvaluationEndEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            processedAt: sdkRequired<String>(
+                json['processed_at'] as String?, 'processed_at'),
+            outcomeEvaluationStartId: sdkRequired<String>(
+              json['outcome_evaluation_start_id'] as String?,
+              'outcome_evaluation_start_id',
+            ),
+            iteration: sdkRequired<int>(
+                (json['iteration'] as num?)?.toInt(), 'iteration'),
+            result: sdkRequired<String>(json['result'] as String?, 'result'),
+            explanation: sdkRequired<String>(
+                json['explanation'] as String?, 'explanation'),
+            usage: sdkRequired<BetaManagedAgentsSpanModelUsage>(
+              json['usage'] != null
+                  ? BetaManagedAgentsSpanModelUsage.fromJson(
+                      json['usage'] as Map<String, dynamic>)
+                  : null,
+              'usage',
+            ),
+            outcomeId: sdkRequired<String>(
+                json['outcome_id'] as String?, 'outcome_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'processed_at': processedAt,
-    'outcome_evaluation_start_id': outcomeEvaluationStartId,
-    'iteration': iteration,
-    'result': result,
-    'explanation': explanation,
-    'usage': usage.toJson(),
-    'outcome_id': outcomeId,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'processed_at': processedAt,
+        'outcome_evaluation_start_id': outcomeEvaluationStartId,
+        'iteration': iteration,
+        'result': result,
+        'explanation': explanation,
+        'usage': usage.toJson(),
+        'outcome_id': outcomeId,
+      };
 }

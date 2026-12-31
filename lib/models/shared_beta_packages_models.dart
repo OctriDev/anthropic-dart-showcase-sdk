@@ -8,16 +8,22 @@ part of 'shared_beta_packages.dart';
 class BetaPackages implements SdkJsonModel {
   /// Ubuntu/Debian packages to install
   final List<String> apt;
+
   /// Rust packages to install
   final List<String> cargo;
+
   /// Ruby packages to install
   final List<String> gem;
+
   /// Go packages to install
   final List<String> go;
+
   /// Node.js packages to install
   final List<String> npm;
+
   /// Python packages to install
   final List<String> pip;
+
   /// Package configuration type
   final BetaPackagesType? type;
 
@@ -49,36 +55,52 @@ class BetaPackages implements SdkJsonModel {
     Object? npm = sdkOmittedValue,
     Object? pip = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaPackages(
-    apt: identical(apt, sdkOmittedValue) ? this.apt : apt as List<String>,
-    cargo: identical(cargo, sdkOmittedValue) ? this.cargo : cargo as List<String>,
-    gem: identical(gem, sdkOmittedValue) ? this.gem : gem as List<String>,
-    go: identical(go, sdkOmittedValue) ? this.go : go as List<String>,
-    npm: identical(npm, sdkOmittedValue) ? this.npm : npm as List<String>,
-    pip: identical(pip, sdkOmittedValue) ? this.pip : pip as List<String>,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaPackagesType?,
-  );
+  }) =>
+      BetaPackages(
+        apt: identical(apt, sdkOmittedValue) ? this.apt : apt as List<String>,
+        cargo: identical(cargo, sdkOmittedValue)
+            ? this.cargo
+            : cargo as List<String>,
+        gem: identical(gem, sdkOmittedValue) ? this.gem : gem as List<String>,
+        go: identical(go, sdkOmittedValue) ? this.go : go as List<String>,
+        npm: identical(npm, sdkOmittedValue) ? this.npm : npm as List<String>,
+        pip: identical(pip, sdkOmittedValue) ? this.pip : pip as List<String>,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaPackagesType?,
+      );
 
-  factory BetaPackages.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaPackages(
-    apt: sdkRequired<List<String>>((json['apt'] as List?)?.map((e) => e as String).toList(), 'apt'),
-    cargo: sdkRequired<List<String>>((json['cargo'] as List?)?.map((e) => e as String).toList(), 'cargo'),
-    gem: sdkRequired<List<String>>((json['gem'] as List?)?.map((e) => e as String).toList(), 'gem'),
-    go: sdkRequired<List<String>>((json['go'] as List?)?.map((e) => e as String).toList(), 'go'),
-    npm: sdkRequired<List<String>>((json['npm'] as List?)?.map((e) => e as String).toList(), 'npm'),
-    pip: sdkRequired<List<String>>((json['pip'] as List?)?.map((e) => e as String).toList(), 'pip'),
-    type: json['type'] != null ? BetaPackagesType.fromJson(json['type'] as String) : null,
-  ), json);
+  factory BetaPackages.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaPackages(
+        apt: sdkRequired<List<String>>(
+            (json['apt'] as List?)?.map((e) => e as String).toList(), 'apt'),
+        cargo: sdkRequired<List<String>>(
+            (json['cargo'] as List?)?.map((e) => e as String).toList(),
+            'cargo'),
+        gem: sdkRequired<List<String>>(
+            (json['gem'] as List?)?.map((e) => e as String).toList(), 'gem'),
+        go: sdkRequired<List<String>>(
+            (json['go'] as List?)?.map((e) => e as String).toList(), 'go'),
+        npm: sdkRequired<List<String>>(
+            (json['npm'] as List?)?.map((e) => e as String).toList(), 'npm'),
+        pip: sdkRequired<List<String>>(
+            (json['pip'] as List?)?.map((e) => e as String).toList(), 'pip'),
+        type: json['type'] != null
+            ? BetaPackagesType.fromJson(json['type'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'apt': apt,
-    'cargo': cargo,
-    'gem': gem,
-    'go': go,
-    'npm': npm,
-    'pip': pip,
-    if (type case final value?) 'type': value.toJson(),
-  };
+        'apt': apt,
+        'cargo': cargo,
+        'gem': gem,
+        'go': go,
+        'npm': npm,
+        'pip': pip,
+        if (type case final value?) 'type': value.toJson(),
+      };
 }
 
 /// Specify packages (and optionally their versions) available in this environment.
@@ -88,18 +110,25 @@ class BetaPackages implements SdkJsonModel {
 class BetaPackagesParams implements SdkJsonModel {
   /// Ubuntu/Debian packages to install
   final List<String>? apt;
+
   /// Rust packages to install
   final List<String>? cargo;
+
   /// Ruby packages to install
   final List<String>? gem;
+
   /// Go packages to install
   final List<String>? go;
+
   /// Node.js packages to install
   final List<String>? npm;
+
   /// Python packages to install
   final List<String>? pip;
+
   /// Package configuration type
   final BetaPackagesParamsType? type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -132,36 +161,47 @@ class BetaPackagesParams implements SdkJsonModel {
     Object? npm = sdkOmittedValue,
     Object? pip = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaPackagesParams(
-    apt: identical(apt, sdkOmittedValue) ? this.apt : apt as List<String>?,
-    cargo: identical(cargo, sdkOmittedValue) ? this.cargo : cargo as List<String>?,
-    gem: identical(gem, sdkOmittedValue) ? this.gem : gem as List<String>?,
-    go: identical(go, sdkOmittedValue) ? this.go : go as List<String>?,
-    npm: identical(npm, sdkOmittedValue) ? this.npm : npm as List<String>?,
-    pip: identical(pip, sdkOmittedValue) ? this.pip : pip as List<String>?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaPackagesParamsType?,
-    clear: clear,
-  );
+  }) =>
+      BetaPackagesParams(
+        apt: identical(apt, sdkOmittedValue) ? this.apt : apt as List<String>?,
+        cargo: identical(cargo, sdkOmittedValue)
+            ? this.cargo
+            : cargo as List<String>?,
+        gem: identical(gem, sdkOmittedValue) ? this.gem : gem as List<String>?,
+        go: identical(go, sdkOmittedValue) ? this.go : go as List<String>?,
+        npm: identical(npm, sdkOmittedValue) ? this.npm : npm as List<String>?,
+        pip: identical(pip, sdkOmittedValue) ? this.pip : pip as List<String>?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaPackagesParamsType?,
+        clear: clear,
+      );
 
-  factory BetaPackagesParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaPackagesParams(
-    apt: (json['apt'] as List?)?.map((e) => e as String).toList(),
-    cargo: (json['cargo'] as List?)?.map((e) => e as String).toList(),
-    gem: (json['gem'] as List?)?.map((e) => e as String).toList(),
-    go: (json['go'] as List?)?.map((e) => e as String).toList(),
-    npm: (json['npm'] as List?)?.map((e) => e as String).toList(),
-    pip: (json['pip'] as List?)?.map((e) => e as String).toList(),
-    type: json['type'] != null ? BetaPackagesParamsType.fromJson(json['type'] as String) : null,
-  ), json);
+  factory BetaPackagesParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaPackagesParams(
+            apt: (json['apt'] as List?)?.map((e) => e as String).toList(),
+            cargo: (json['cargo'] as List?)?.map((e) => e as String).toList(),
+            gem: (json['gem'] as List?)?.map((e) => e as String).toList(),
+            go: (json['go'] as List?)?.map((e) => e as String).toList(),
+            npm: (json['npm'] as List?)?.map((e) => e as String).toList(),
+            pip: (json['pip'] as List?)?.map((e) => e as String).toList(),
+            type: json['type'] != null
+                ? BetaPackagesParamsType.fromJson(json['type'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'apt', 'cargo', 'gem', 'go', 'npm', 'pip'}),
-    if (apt case final value?) 'apt': value,
-    if (cargo case final value?) 'cargo': value,
-    if (gem case final value?) 'gem': value,
-    if (go case final value?) 'go': value,
-    if (npm case final value?) 'npm': value,
-    if (pip case final value?) 'pip': value,
-    if (type case final value?) 'type': value.toJson(),
-  };
+        ...sdkClearedFields(
+            clear, const {'apt', 'cargo', 'gem', 'go', 'npm', 'pip'}),
+        if (apt case final value?) 'apt': value,
+        if (cargo case final value?) 'cargo': value,
+        if (gem case final value?) 'gem': value,
+        if (go case final value?) 'go': value,
+        if (npm case final value?) 'npm': value,
+        if (pip case final value?) 'pip': value,
+        if (type case final value?) 'type': value.toJson(),
+      };
 }

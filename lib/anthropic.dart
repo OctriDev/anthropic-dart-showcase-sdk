@@ -32,7 +32,8 @@ import 'methods/beta_deployment_runs.dart' as deployment_runs_methods;
 import 'methods/beta_vaults.dart' as vaults_methods;
 import 'methods/beta_vaults_credentials.dart' as credentials_methods;
 import 'methods/beta_memory_stores_memories.dart' as memories_methods;
-import 'methods/beta_memory_stores_memory_versions.dart' as memory_versions_methods;
+import 'methods/beta_memory_stores_memory_versions.dart'
+    as memory_versions_methods;
 import 'methods/beta_memory_stores.dart' as memory_stores_methods;
 import 'methods/beta_user_profiles.dart' as user_profiles_methods;
 import 'methods/beta_tunnels.dart' as tunnels_methods_import;
@@ -41,41 +42,64 @@ import 'methods/beta_dreams.dart' as dreams_methods;
 import 'methods/beta_organizations_invites.dart' as invites_methods;
 import 'methods/beta_organizations_users.dart' as users_methods_import;
 import 'methods/beta_organizations_workspaces.dart' as workspaces_methods_2;
-import 'methods/beta_organizations_workspaces_members.dart' as members_methods_import;
+import 'methods/beta_organizations_workspaces_members.dart'
+    as members_methods_import;
 import 'methods/beta_organizations_api_keys.dart' as api_keys_methods;
-import 'methods/beta_organizations_usage_report_messages.dart' as messages_methods_import;
-import 'methods/beta_organizations_usage_report_claude_code.dart' as claude_code_methods;
-import 'methods/beta_organizations_cost_report.dart' as cost_report_methods_import;
+import 'methods/beta_organizations_usage_report_messages.dart'
+    as messages_methods_import;
+import 'methods/beta_organizations_usage_report_claude_code.dart'
+    as claude_code_methods;
+import 'methods/beta_organizations_cost_report.dart'
+    as cost_report_methods_import;
 import 'methods/beta_organizations_me.dart' as me_methods;
 import 'methods/beta_organizations_external_keys.dart' as external_keys_methods;
-import 'methods/beta_organizations_compliance_settings.dart' as compliance_settings_methods;
+import 'methods/beta_organizations_compliance_settings.dart'
+    as compliance_settings_methods;
 import 'methods/beta_organizations_rate_limits.dart' as rate_limits_methods;
-import 'methods/beta_organizations_workspaces_rate_limits.dart' as rate_limits_methods_import;
-import 'methods/beta_organizations_spend_limits_effective.dart' as effective_methods;
+import 'methods/beta_organizations_workspaces_rate_limits.dart'
+    as rate_limits_methods_import;
+import 'methods/beta_organizations_spend_limits_effective.dart'
+    as effective_methods;
 import 'methods/beta_organizations_spend_limits.dart' as spend_limits_methods;
-import 'methods/beta_organizations_service_accounts.dart' as service_accounts_methods;
-import 'methods/beta_organizations_workspaces_service_accounts.dart' as service_accounts_methods_import;
-import 'methods/beta_organizations_service_accounts_workspaces.dart' as workspaces_methods_import;
-import 'methods/beta_organizations_federation_issuers.dart' as federation_issuers_methods;
-import 'methods/beta_organizations_federation_rules.dart' as federation_rules_methods;
-import 'methods/beta_organizations_federation_rules_workspaces.dart' as workspaces_methods;
-import 'methods/beta_organizations_spend_limit_increase_requests.dart' as spend_limit_increase_requests_methods;
+import 'methods/beta_organizations_service_accounts.dart'
+    as service_accounts_methods;
+import 'methods/beta_organizations_workspaces_service_accounts.dart'
+    as service_accounts_methods_import;
+import 'methods/beta_organizations_service_accounts_workspaces.dart'
+    as workspaces_methods_import;
+import 'methods/beta_organizations_federation_issuers.dart'
+    as federation_issuers_methods;
+import 'methods/beta_organizations_federation_rules.dart'
+    as federation_rules_methods;
+import 'methods/beta_organizations_federation_rules_workspaces.dart'
+    as workspaces_methods;
+import 'methods/beta_organizations_spend_limit_increase_requests.dart'
+    as spend_limit_increase_requests_methods;
 import 'methods/beta_organizations_tunnels.dart' as tunnels_methods;
-import 'methods/beta_organizations_tunnels_certificates.dart' as certificates_methods;
+import 'methods/beta_organizations_tunnels_certificates.dart'
+    as certificates_methods;
 import 'methods/beta_organizations_rbac_groups.dart' as rbac_groups_methods;
 import 'methods/beta_organizations_rbac_groups_members.dart' as members_methods;
 import 'methods/beta_organizations_rbac_roles.dart' as rbac_roles_methods;
-import 'methods/beta_organizations_analytics_user_usage_report.dart' as user_usage_report_methods;
-import 'methods/beta_organizations_analytics_user_cost_report.dart' as user_cost_report_methods;
-import 'methods/beta_organizations_analytics_usage_report.dart' as usage_report_methods;
-import 'methods/beta_organizations_analytics_cost_report.dart' as cost_report_methods;
-import 'methods/beta_organizations_analytics_summaries.dart' as summaries_methods;
+import 'methods/beta_organizations_analytics_user_usage_report.dart'
+    as user_usage_report_methods;
+import 'methods/beta_organizations_analytics_user_cost_report.dart'
+    as user_cost_report_methods;
+import 'methods/beta_organizations_analytics_usage_report.dart'
+    as usage_report_methods;
+import 'methods/beta_organizations_analytics_cost_report.dart'
+    as cost_report_methods;
+import 'methods/beta_organizations_analytics_summaries.dart'
+    as summaries_methods;
 import 'methods/beta_organizations_analytics_users.dart' as users_methods;
-import 'methods/beta_organizations_analytics_apps_chat_projects.dart' as projects_methods;
+import 'methods/beta_organizations_analytics_apps_chat_projects.dart'
+    as projects_methods;
 import 'methods/beta_organizations_analytics_skills.dart' as skills_methods;
-import 'methods/beta_organizations_analytics_connectors.dart' as connectors_methods;
+import 'methods/beta_organizations_analytics_connectors.dart'
+    as connectors_methods;
 import 'methods/beta_organizations_analytics_plugins.dart' as plugins_methods;
-import 'methods/beta_organizations_analytics_artifacts.dart' as artifacts_methods;
+import 'methods/beta_organizations_analytics_artifacts.dart'
+    as artifacts_methods;
 
 part 'namespaces/messages_batches.dart';
 part 'namespaces/messages.dart';
@@ -198,5 +222,4 @@ class Anthropic {
     logging.enabled = enabled ?? true;
     return logging;
   }
-
 }

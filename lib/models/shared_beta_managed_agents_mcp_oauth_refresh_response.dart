@@ -8,14 +8,19 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsMcpOauthRefreshResponse implements SdkJsonModel {
   /// Token endpoint URL used to refresh the access token.
   final String tokenEndpoint;
+
   /// OAuth client ID.
   final String clientId;
+
   /// OAuth resource indicator.
   final String? resource;
+
   /// OAuth scope for the refresh request.
   final String? scope;
+
   /// Required object value serialized in the `token_endpoint_auth` wire field.
-  final BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth tokenEndpointAuth;
+  final BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth
+      tokenEndpointAuth;
 
   const BetaManagedAgentsMcpOauthRefreshResponse({
     required this.tokenEndpoint,
@@ -39,37 +44,55 @@ class BetaManagedAgentsMcpOauthRefreshResponse implements SdkJsonModel {
     Object? resource = sdkOmittedValue,
     Object? scope = sdkOmittedValue,
     Object? tokenEndpointAuth = sdkOmittedValue,
-  }) => BetaManagedAgentsMcpOauthRefreshResponse(
-    tokenEndpoint: identical(tokenEndpoint, sdkOmittedValue) ? this.tokenEndpoint : tokenEndpoint as String,
-    clientId: identical(clientId, sdkOmittedValue) ? this.clientId : clientId as String,
-    resource: identical(resource, sdkOmittedValue) ? this.resource : resource as String?,
-    scope: identical(scope, sdkOmittedValue) ? this.scope : scope as String?,
-    tokenEndpointAuth: identical(
-      tokenEndpointAuth,
-      sdkOmittedValue,
-    ) ? this.tokenEndpointAuth : tokenEndpointAuth as BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth,
-  );
+  }) =>
+      BetaManagedAgentsMcpOauthRefreshResponse(
+        tokenEndpoint: identical(tokenEndpoint, sdkOmittedValue)
+            ? this.tokenEndpoint
+            : tokenEndpoint as String,
+        clientId: identical(clientId, sdkOmittedValue)
+            ? this.clientId
+            : clientId as String,
+        resource: identical(resource, sdkOmittedValue)
+            ? this.resource
+            : resource as String?,
+        scope:
+            identical(scope, sdkOmittedValue) ? this.scope : scope as String?,
+        tokenEndpointAuth: identical(
+          tokenEndpointAuth,
+          sdkOmittedValue,
+        )
+            ? this.tokenEndpointAuth
+            : tokenEndpointAuth
+                as BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth,
+      );
 
-  factory BetaManagedAgentsMcpOauthRefreshResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsMcpOauthRefreshResponse(
-    tokenEndpoint: sdkRequired<String>(json['token_endpoint'] as String?, 'token_endpoint'),
-    clientId: sdkRequired<String>(json['client_id'] as String?, 'client_id'),
-    resource: json['resource'] as String?,
-    scope: json['scope'] as String?,
-    tokenEndpointAuth: sdkRequired<BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth>(
-      json['token_endpoint_auth'] != null
-        ? BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth.fromJson(json['token_endpoint_auth'])
-        : null,
-      'token_endpoint_auth',
-    ),
-  ), json);
+  factory BetaManagedAgentsMcpOauthRefreshResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsMcpOauthRefreshResponse(
+            tokenEndpoint: sdkRequired<String>(
+                json['token_endpoint'] as String?, 'token_endpoint'),
+            clientId:
+                sdkRequired<String>(json['client_id'] as String?, 'client_id'),
+            resource: json['resource'] as String?,
+            scope: json['scope'] as String?,
+            tokenEndpointAuth: sdkRequired<
+                BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth>(
+              json['token_endpoint_auth'] != null
+                  ? BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth
+                      .fromJson(json['token_endpoint_auth'])
+                  : null,
+              'token_endpoint_auth',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'token_endpoint': tokenEndpoint,
-    'client_id': clientId,
-    if (resource case final value?) 'resource': value,
-    if (scope case final value?) 'scope': value,
-    'token_endpoint_auth': tokenEndpointAuth.toJson(),
-  };
+        'token_endpoint': tokenEndpoint,
+        'client_id': clientId,
+        if (resource case final value?) 'resource': value,
+        if (scope case final value?) 'scope': value,
+        'token_endpoint_auth': tokenEndpointAuth.toJson(),
+      };
 }

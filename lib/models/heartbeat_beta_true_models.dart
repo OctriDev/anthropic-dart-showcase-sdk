@@ -8,12 +8,16 @@ part of 'heartbeat_beta_true.dart';
 class BetaSelfHostedWorkHeartbeatResponse implements SdkJsonModel {
   /// RFC 3339 timestamp of the actual heartbeat from DB
   final String lastHeartbeat;
+
   /// Whether the heartbeat succeeded in extending the lease
   final bool leaseExtended;
+
   /// Current state of the work item (active/stopping/stopped)
   final BetaSelfHostedWorkHeartbeatResponseState state;
+
   /// Effective TTL applied to the lease
   final int ttlSeconds;
+
   /// The type of response
   final BetaSelfHostedWorkHeartbeatResponseType type;
 
@@ -39,35 +43,58 @@ class BetaSelfHostedWorkHeartbeatResponse implements SdkJsonModel {
     Object? state = sdkOmittedValue,
     Object? ttlSeconds = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaSelfHostedWorkHeartbeatResponse(
-    lastHeartbeat: identical(lastHeartbeat, sdkOmittedValue) ? this.lastHeartbeat : lastHeartbeat as String,
-    leaseExtended: identical(leaseExtended, sdkOmittedValue) ? this.leaseExtended : leaseExtended as bool,
-    state: identical(state, sdkOmittedValue) ? this.state : state as BetaSelfHostedWorkHeartbeatResponseState,
-    ttlSeconds: identical(ttlSeconds, sdkOmittedValue) ? this.ttlSeconds : ttlSeconds as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaSelfHostedWorkHeartbeatResponseType,
-  );
+  }) =>
+      BetaSelfHostedWorkHeartbeatResponse(
+        lastHeartbeat: identical(lastHeartbeat, sdkOmittedValue)
+            ? this.lastHeartbeat
+            : lastHeartbeat as String,
+        leaseExtended: identical(leaseExtended, sdkOmittedValue)
+            ? this.leaseExtended
+            : leaseExtended as bool,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as BetaSelfHostedWorkHeartbeatResponseState,
+        ttlSeconds: identical(ttlSeconds, sdkOmittedValue)
+            ? this.ttlSeconds
+            : ttlSeconds as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaSelfHostedWorkHeartbeatResponseType,
+      );
 
-  factory BetaSelfHostedWorkHeartbeatResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaSelfHostedWorkHeartbeatResponse(
-    lastHeartbeat: sdkRequired<String>(json['last_heartbeat'] as String?, 'last_heartbeat'),
-    leaseExtended: sdkRequired<bool>(json['lease_extended'] as bool?, 'lease_extended'),
-    state: sdkRequired<BetaSelfHostedWorkHeartbeatResponseState>(
-      json['state'] != null ? BetaSelfHostedWorkHeartbeatResponseState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    ttlSeconds: sdkRequired<int>((json['ttl_seconds'] as num?)?.toInt(), 'ttl_seconds'),
-    type: sdkRequired<BetaSelfHostedWorkHeartbeatResponseType>(
-      json['type'] != null ? BetaSelfHostedWorkHeartbeatResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaSelfHostedWorkHeartbeatResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaSelfHostedWorkHeartbeatResponse(
+            lastHeartbeat: sdkRequired<String>(
+                json['last_heartbeat'] as String?, 'last_heartbeat'),
+            leaseExtended: sdkRequired<bool>(
+                json['lease_extended'] as bool?, 'lease_extended'),
+            state: sdkRequired<BetaSelfHostedWorkHeartbeatResponseState>(
+              json['state'] != null
+                  ? BetaSelfHostedWorkHeartbeatResponseState.fromJson(
+                      json['state'] as String)
+                  : null,
+              'state',
+            ),
+            ttlSeconds: sdkRequired<int>(
+                (json['ttl_seconds'] as num?)?.toInt(), 'ttl_seconds'),
+            type: sdkRequired<BetaSelfHostedWorkHeartbeatResponseType>(
+              json['type'] != null
+                  ? BetaSelfHostedWorkHeartbeatResponseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'last_heartbeat': lastHeartbeat,
-    'lease_extended': leaseExtended,
-    'state': state.toJson(),
-    'ttl_seconds': ttlSeconds,
-    'type': type.toJson(),
-  };
+        'last_heartbeat': lastHeartbeat,
+        'lease_extended': leaseExtended,
+        'state': state.toJson(),
+        'ttl_seconds': ttlSeconds,
+        'type': type.toJson(),
+      };
 }

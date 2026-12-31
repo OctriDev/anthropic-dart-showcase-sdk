@@ -8,27 +8,36 @@ sealed class CreateMessageParamsCacheControl extends SdkUnion {
   const CreateMessageParamsCacheControl();
   factory CreateMessageParamsCacheControl.fromJson(Object? json) {
     try {
-      return CreateMessageParamsCacheControlEphemeral(CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
+      return CreateMessageParamsCacheControlEphemeral(
+          CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownCreateMessageParamsCacheControl(json);
     }
-    throw FormatException("No variant matched for CreateMessageParamsCacheControl");
+    throw FormatException(
+        "No variant matched for CreateMessageParamsCacheControl");
   }
 }
 
-final class CreateMessageParamsCacheControlEphemeral extends CreateMessageParamsCacheControl {
+final class CreateMessageParamsCacheControlEphemeral
+    extends CreateMessageParamsCacheControl {
   final CacheControlEphemeral value;
   const CreateMessageParamsCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CreateMessageParamsCacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownCreateMessageParamsCacheControl extends CreateMessageParamsCacheControl {
+final class UnknownCreateMessageParamsCacheControl
+    extends CreateMessageParamsCacheControl {
   final Map<String, dynamic> raw;
   const UnknownCreateMessageParamsCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Typed representation of the `CreateMessageParams` API schema.
@@ -36,6 +45,7 @@ class CreateMessageParams implements SdkJsonModel {
   /// The model that will complete your prompt.
   /// See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
   final Model model;
+
   /// Input messages.
   /// Our models are trained to operate on alternating `user` and `assistant` conversational turns. When creating a new
   /// `Message`, you specify the prior conversational turns with the `messages` parameter, and the model then generates
@@ -79,13 +89,17 @@ class CreateMessageParams implements SdkJsonModel {
   /// you can use the top-level `system` parameter — there is no `"system"` role for input messages in the Messages API.
   /// There is a limit of 100,000 messages in a single request.
   final List<InputMessage> messages;
+
   /// Top-level cache control automatically applies a cache_control marker to the last cacheable block in the request.
   final CacheControlEphemeral? cacheControl;
+
   /// Container identifier for reuse across requests.
   final CreateMessageParamsContainer? container;
+
   /// Specifies the geographic region for inference processing. If not specified, the workspace's
   /// `default_inference_geo` is used.
   final String? inferenceGeo;
+
   /// The maximum number of tokens to generate before stopping.
   /// Note that our models may stop _before_ reaching this maximum. This parameter only specifies the absolute maximum
   /// number of tokens to generate.
@@ -95,14 +109,18 @@ class CreateMessageParams implements SdkJsonModel {
   /// Different models have different maximum values for this parameter. See
   /// [models](https://platform.claude.com/docs/en/about-claude/models/overview) for details.
   final int maxTokens;
+
   /// An object describing metadata about the request.
   final Metadata? metadata;
+
   /// Configuration options for the model's output, such as the output format.
   final OutputConfig? outputConfig;
+
   /// Determines whether to use priority capacity (if available) or standard capacity for this request.
   /// Anthropic offers different levels of service for your API requests. See
   /// [service-tiers](https://platform.claude.com/docs/en/api/service-tiers) for details.
   final CreateMessageParamsServiceTier? serviceTier;
+
   /// Custom text sequences that will cause the model to stop generating.
   /// Our models will normally stop when they have naturally completed their turn, which will result in a response
   /// `stop_reason` of `"end_turn"`.
@@ -110,27 +128,33 @@ class CreateMessageParams implements SdkJsonModel {
   /// `stop_sequences` parameter. If the model encounters one of the custom sequences, the response `stop_reason` value
   /// will be `"stop_sequence"` and the response `stop_sequence` value will contain the matched stop sequence.
   final List<String>? stopSequences;
+
   /// Whether to incrementally stream the response using server-sent events.
   /// See [streaming](https://platform.claude.com/docs/en/build-with-claude/streaming) for details.
   final bool? stream;
+
   /// System prompt.
   /// A system prompt is a way of providing context and instructions to Claude, such as specifying a particular goal or
   /// role. See our [guide to system
   /// prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role).
   final CreateMessageParamsSystem? system;
+
   /// Amount of randomness injected into the response.
   /// Defaults to `1.0`. Ranges from `0.0` to `1.0`. Use `temperature` closer to `0.0` for analytical / multiple choice,
   /// and closer to `1.0` for creative and generative tasks.
   /// Note that even with `temperature` of `0.0`, the results will not be fully deterministic.
   final double? temperature;
+
   /// Configuration for enabling Claude's extended thinking.
   /// When enabled, responses include `thinking` content blocks showing Claude's thinking process before the final
   /// answer. Requires a minimum budget of 1,024 tokens and counts towards your `max_tokens` limit.
   /// See [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) for details.
   final ThinkingConfigParam? thinking;
+
   /// How the model should use the provided tools. The model can use a specific tool, any available tool, decide by
   /// itself, or not use tools at all.
   final ToolChoice? toolChoice;
+
   /// Definitions of tools that the model may use.
   /// If you include `tools` in your API request, the model may return `tool_use` content blocks that represent the
   /// model's use of those tools. You can then run those tools using the tool input generated by the model and then
@@ -190,16 +214,19 @@ class CreateMessageParams implements SdkJsonModel {
   /// you want the model to produce a particular JSON structure of output.
   /// See our [guide](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) for more details.
   final List<CreateMessageParamsToolsItem>? tools;
+
   /// Only sample from the top K options for each subsequent token.
   /// Used to remove "long tail" low probability responses. [Learn more technical details
   /// here](https://towardsdatascience.com/how-to-sample-from-language-models-682bceb97277).
   /// Recommended for advanced use cases only.
   final int? topK;
+
   /// Use nucleus sampling.
   /// In nucleus sampling, we compute the cumulative distribution over all the options for each subsequent token in
   /// decreasing probability order and cut it off once it reaches a particular probability specified by `top_p`.
   /// Recommended for advanced use cases only.
   final double? topP;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -265,81 +292,140 @@ class CreateMessageParams implements SdkJsonModel {
     Object? tools = sdkOmittedValue,
     Object? topK = sdkOmittedValue,
     Object? topP = sdkOmittedValue,
-  }) => CreateMessageParams(
-    model: identical(model, sdkOmittedValue) ? this.model : model as Model,
-    messages: identical(messages, sdkOmittedValue) ? this.messages : messages as List<InputMessage>,
-    cacheControl: identical(cacheControl, sdkOmittedValue) ? this.cacheControl : cacheControl as CacheControlEphemeral?,
-    container: identical(container, sdkOmittedValue) ? this.container : container as CreateMessageParamsContainer?,
-    inferenceGeo: identical(inferenceGeo, sdkOmittedValue) ? this.inferenceGeo : inferenceGeo as String?,
-    maxTokens: identical(maxTokens, sdkOmittedValue) ? this.maxTokens : maxTokens as int,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Metadata?,
-    outputConfig: identical(outputConfig, sdkOmittedValue) ? this.outputConfig : outputConfig as OutputConfig?,
-    serviceTier: identical(
-      serviceTier,
-      sdkOmittedValue,
-    ) ? this.serviceTier : serviceTier as CreateMessageParamsServiceTier?,
-    stopSequences: identical(stopSequences, sdkOmittedValue) ? this.stopSequences : stopSequences as List<String>?,
-    stream: identical(stream, sdkOmittedValue) ? this.stream : stream as bool?,
-    system: identical(system, sdkOmittedValue) ? this.system : system as CreateMessageParamsSystem?,
-    temperature: identical(temperature, sdkOmittedValue) ? this.temperature : temperature as double?,
-    thinking: identical(thinking, sdkOmittedValue) ? this.thinking : thinking as ThinkingConfigParam?,
-    toolChoice: identical(toolChoice, sdkOmittedValue) ? this.toolChoice : toolChoice as ToolChoice?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<CreateMessageParamsToolsItem>?,
-    topK: identical(topK, sdkOmittedValue) ? this.topK : topK as int?,
-    topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
-    clear: clear,
-  );
+  }) =>
+      CreateMessageParams(
+        model: identical(model, sdkOmittedValue) ? this.model : model as Model,
+        messages: identical(messages, sdkOmittedValue)
+            ? this.messages
+            : messages as List<InputMessage>,
+        cacheControl: identical(cacheControl, sdkOmittedValue)
+            ? this.cacheControl
+            : cacheControl as CacheControlEphemeral?,
+        container: identical(container, sdkOmittedValue)
+            ? this.container
+            : container as CreateMessageParamsContainer?,
+        inferenceGeo: identical(inferenceGeo, sdkOmittedValue)
+            ? this.inferenceGeo
+            : inferenceGeo as String?,
+        maxTokens: identical(maxTokens, sdkOmittedValue)
+            ? this.maxTokens
+            : maxTokens as int,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Metadata?,
+        outputConfig: identical(outputConfig, sdkOmittedValue)
+            ? this.outputConfig
+            : outputConfig as OutputConfig?,
+        serviceTier: identical(
+          serviceTier,
+          sdkOmittedValue,
+        )
+            ? this.serviceTier
+            : serviceTier as CreateMessageParamsServiceTier?,
+        stopSequences: identical(stopSequences, sdkOmittedValue)
+            ? this.stopSequences
+            : stopSequences as List<String>?,
+        stream:
+            identical(stream, sdkOmittedValue) ? this.stream : stream as bool?,
+        system: identical(system, sdkOmittedValue)
+            ? this.system
+            : system as CreateMessageParamsSystem?,
+        temperature: identical(temperature, sdkOmittedValue)
+            ? this.temperature
+            : temperature as double?,
+        thinking: identical(thinking, sdkOmittedValue)
+            ? this.thinking
+            : thinking as ThinkingConfigParam?,
+        toolChoice: identical(toolChoice, sdkOmittedValue)
+            ? this.toolChoice
+            : toolChoice as ToolChoice?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<CreateMessageParamsToolsItem>?,
+        topK: identical(topK, sdkOmittedValue) ? this.topK : topK as int?,
+        topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
+        clear: clear,
+      );
 
-  factory CreateMessageParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateMessageParams(
-    model: sdkRequired<Model>(json['model'] != null ? Model.fromJson(json['model'] as String) : null, 'model'),
-    messages: sdkRequired<List<InputMessage>>(
-      (json['messages'] as List?)?.map((e) => InputMessage.fromJson(e as Map<String, dynamic>)).toList(),
-      'messages',
-    ),
-    cacheControl: json['cache_control'] != null ? CacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    container: json['container'] != null ? CreateMessageParamsContainer.fromJson(json['container']) : null,
-    inferenceGeo: json['inference_geo'] as String?,
-    maxTokens: sdkRequired<int>((json['max_tokens'] as num?)?.toInt(), 'max_tokens'),
-    metadata: json['metadata'] != null ? Metadata.fromJson(json['metadata'] as Map<String, dynamic>) : null,
-    outputConfig: json['output_config'] != null ? OutputConfig.fromJson(
-      json['output_config'] as Map<String, dynamic>
-    ) : null,
-    serviceTier: json['service_tier'] != null
-      ? CreateMessageParamsServiceTier.fromJson(json['service_tier'] as String)
-      : null,
-    stopSequences: (json['stop_sequences'] as List?)?.map((e) => e as String).toList(),
-    stream: json['stream'] as bool?,
-    system: json['system'] != null ? CreateMessageParamsSystem.fromJson(json['system']) : null,
-    temperature: (json['temperature'] as num?)?.toDouble(),
-    thinking: json['thinking'] != null ? ThinkingConfigParam.fromJson(json['thinking']) : null,
-    toolChoice: json['tool_choice'] != null ? ToolChoice.fromJson(json['tool_choice']) : null,
-    tools: (json['tools'] as List?)?.map((e) => CreateMessageParamsToolsItem.fromJson(e)).toList(),
-    topK: (json['top_k'] as num?)?.toInt(),
-    topP: (json['top_p'] as num?)?.toDouble(),
-  ), json);
+  factory CreateMessageParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateMessageParams(
+            model: sdkRequired<Model>(
+                json['model'] != null
+                    ? Model.fromJson(json['model'] as String)
+                    : null,
+                'model'),
+            messages: sdkRequired<List<InputMessage>>(
+              (json['messages'] as List?)
+                  ?.map((e) => InputMessage.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'messages',
+            ),
+            cacheControl: json['cache_control'] != null
+                ? CacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            container: json['container'] != null
+                ? CreateMessageParamsContainer.fromJson(json['container'])
+                : null,
+            inferenceGeo: json['inference_geo'] as String?,
+            maxTokens: sdkRequired<int>(
+                (json['max_tokens'] as num?)?.toInt(), 'max_tokens'),
+            metadata: json['metadata'] != null
+                ? Metadata.fromJson(json['metadata'] as Map<String, dynamic>)
+                : null,
+            outputConfig: json['output_config'] != null
+                ? OutputConfig.fromJson(
+                    json['output_config'] as Map<String, dynamic>)
+                : null,
+            serviceTier: json['service_tier'] != null
+                ? CreateMessageParamsServiceTier.fromJson(
+                    json['service_tier'] as String)
+                : null,
+            stopSequences: (json['stop_sequences'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            stream: json['stream'] as bool?,
+            system: json['system'] != null
+                ? CreateMessageParamsSystem.fromJson(json['system'])
+                : null,
+            temperature: (json['temperature'] as num?)?.toDouble(),
+            thinking: json['thinking'] != null
+                ? ThinkingConfigParam.fromJson(json['thinking'])
+                : null,
+            toolChoice: json['tool_choice'] != null
+                ? ToolChoice.fromJson(json['tool_choice'])
+                : null,
+            tools: (json['tools'] as List?)
+                ?.map((e) => CreateMessageParamsToolsItem.fromJson(e))
+                .toList(),
+            topK: (json['top_k'] as num?)?.toInt(),
+            topP: (json['top_p'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control', 'container', 'inference_geo'}),
-    'model': model.toJson(),
-    'messages': messages.map((item) => item.toJson()).toList(),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (container case final value?) 'container': value.toJson(),
-    if (inferenceGeo case final value?) 'inference_geo': value,
-    'max_tokens': maxTokens,
-    if (metadata case final value?) 'metadata': value.toJson(),
-    if (outputConfig case final value?) 'output_config': value.toJson(),
-    if (serviceTier case final value?) 'service_tier': value.toJson(),
-    if (stopSequences case final value?) 'stop_sequences': value,
-    if (stream case final value?) 'stream': value,
-    if (system case final value?) 'system': value.toJson(),
-    if (temperature case final value?) 'temperature': value,
-    if (thinking case final value?) 'thinking': value.toJson(),
-    if (toolChoice case final value?) 'tool_choice': value.toJson(),
-    if (tools case final value?) 'tools': value.map((item) => item.toJson()).toList(),
-    if (topK case final value?) 'top_k': value,
-    if (topP case final value?) 'top_p': value,
-  };
+        ...sdkClearedFields(
+            clear, const {'cache_control', 'container', 'inference_geo'}),
+        'model': model.toJson(),
+        'messages': messages.map((item) => item.toJson()).toList(),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (container case final value?) 'container': value.toJson(),
+        if (inferenceGeo case final value?) 'inference_geo': value,
+        'max_tokens': maxTokens,
+        if (metadata case final value?) 'metadata': value.toJson(),
+        if (outputConfig case final value?) 'output_config': value.toJson(),
+        if (serviceTier case final value?) 'service_tier': value.toJson(),
+        if (stopSequences case final value?) 'stop_sequences': value,
+        if (stream case final value?) 'stream': value,
+        if (system case final value?) 'system': value.toJson(),
+        if (temperature case final value?) 'temperature': value,
+        if (thinking case final value?) 'thinking': value.toJson(),
+        if (toolChoice case final value?) 'tool_choice': value.toJson(),
+        if (tools case final value?)
+          'tools': value.map((item) => item.toJson()).toList(),
+        if (topK case final value?) 'top_k': value,
+        if (topP case final value?) 'top_p': value,
+      };
 }

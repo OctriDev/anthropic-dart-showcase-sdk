@@ -8,25 +8,31 @@ sealed class BetaManagedAgentsModelParams extends SdkUnion {
   const BetaManagedAgentsModelParams();
   factory BetaManagedAgentsModelParams.fromJson(Object? json) {
     try {
-      return BetaManagedAgentsModelParamsBetaManagedAgentsModel(BetaManagedAgentsModel.fromJson(json as String));
+      return BetaManagedAgentsModelParamsBetaManagedAgentsModel(
+          BetaManagedAgentsModel.fromJson(json as String));
     } catch (_) {}
     try {
       return BetaManagedAgentsModelParamsConfig(
-        BetaManagedAgentsModelConfigParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsModelConfigParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for BetaManagedAgentsModelParams");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsModelParams");
   }
 }
 
-final class BetaManagedAgentsModelParamsBetaManagedAgentsModel extends BetaManagedAgentsModelParams {
+final class BetaManagedAgentsModelParamsBetaManagedAgentsModel
+    extends BetaManagedAgentsModelParams {
   final BetaManagedAgentsModel value;
   const BetaManagedAgentsModelParamsBetaManagedAgentsModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsModelParamsConfig extends BetaManagedAgentsModelParams {
+final class BetaManagedAgentsModelParamsConfig
+    extends BetaManagedAgentsModelParams {
   final BetaManagedAgentsModelConfigParams value;
   const BetaManagedAgentsModelParamsConfig(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

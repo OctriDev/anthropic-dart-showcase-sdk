@@ -6,6 +6,7 @@ part of '../anthropic.dart';
 class BetaOrganizationsApiKeysNamespace {
   final ClientConfig _config;
   BetaOrganizationsApiKeysNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves a specific API key by its ID. Use `api_key_id` to identify the key whose metadata you need. The response
   /// includes its status, scope, creation and expiration details, and a partially redacted key hint.
   Future<BetaApiKey> retrieve(
@@ -56,5 +57,4 @@ class BetaOrganizationsApiKeysNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

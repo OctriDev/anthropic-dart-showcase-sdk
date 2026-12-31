@@ -8,13 +8,17 @@ part of 'users_beta_true.dart';
 class BetaAnalyticsScienceMetrics implements SdkJsonModel {
   /// Number of delegations (handoffs to a specialized agent) in Claude Science sessions
   final int delegationCount;
+
   /// Number of distinct Claude Science sessions. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on
   /// aggregated rows where a distinct count cannot be computed.
   final int? distinctSessionCount;
+
   /// Number of messages sent in Claude Science sessions
   final int messageCount;
+
   /// Number of remote compute jobs launched from Claude Science sessions
   final int remoteComputeJobCount;
+
   /// Total number of skill invocations in Claude Science sessions
   final int skillsUsedCount;
 
@@ -40,37 +44,57 @@ class BetaAnalyticsScienceMetrics implements SdkJsonModel {
     Object? messageCount = sdkOmittedValue,
     Object? remoteComputeJobCount = sdkOmittedValue,
     Object? skillsUsedCount = sdkOmittedValue,
-  }) => BetaAnalyticsScienceMetrics(
-    delegationCount: identical(delegationCount, sdkOmittedValue) ? this.delegationCount : delegationCount as int,
-    distinctSessionCount: identical(
-      distinctSessionCount,
-      sdkOmittedValue,
-    ) ? this.distinctSessionCount : distinctSessionCount as int?,
-    messageCount: identical(messageCount, sdkOmittedValue) ? this.messageCount : messageCount as int,
-    remoteComputeJobCount: identical(
-      remoteComputeJobCount,
-      sdkOmittedValue,
-    ) ? this.remoteComputeJobCount : remoteComputeJobCount as int,
-    skillsUsedCount: identical(skillsUsedCount, sdkOmittedValue) ? this.skillsUsedCount : skillsUsedCount as int,
-  );
+  }) =>
+      BetaAnalyticsScienceMetrics(
+        delegationCount: identical(delegationCount, sdkOmittedValue)
+            ? this.delegationCount
+            : delegationCount as int,
+        distinctSessionCount: identical(
+          distinctSessionCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctSessionCount
+            : distinctSessionCount as int?,
+        messageCount: identical(messageCount, sdkOmittedValue)
+            ? this.messageCount
+            : messageCount as int,
+        remoteComputeJobCount: identical(
+          remoteComputeJobCount,
+          sdkOmittedValue,
+        )
+            ? this.remoteComputeJobCount
+            : remoteComputeJobCount as int,
+        skillsUsedCount: identical(skillsUsedCount, sdkOmittedValue)
+            ? this.skillsUsedCount
+            : skillsUsedCount as int,
+      );
 
-  factory BetaAnalyticsScienceMetrics.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaAnalyticsScienceMetrics(
-    delegationCount: sdkRequired<int>((json['delegation_count'] as num?)?.toInt(), 'delegation_count'),
-    distinctSessionCount: (json['distinct_session_count'] as num?)?.toInt(),
-    messageCount: sdkRequired<int>((json['message_count'] as num?)?.toInt(), 'message_count'),
-    remoteComputeJobCount: sdkRequired<int>(
-      (json['remote_compute_job_count'] as num?)?.toInt(),
-      'remote_compute_job_count',
-    ),
-    skillsUsedCount: sdkRequired<int>((json['skills_used_count'] as num?)?.toInt(), 'skills_used_count'),
-  ), json);
+  factory BetaAnalyticsScienceMetrics.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAnalyticsScienceMetrics(
+            delegationCount: sdkRequired<int>(
+                (json['delegation_count'] as num?)?.toInt(),
+                'delegation_count'),
+            distinctSessionCount:
+                (json['distinct_session_count'] as num?)?.toInt(),
+            messageCount: sdkRequired<int>(
+                (json['message_count'] as num?)?.toInt(), 'message_count'),
+            remoteComputeJobCount: sdkRequired<int>(
+              (json['remote_compute_job_count'] as num?)?.toInt(),
+              'remote_compute_job_count',
+            ),
+            skillsUsedCount: sdkRequired<int>(
+                (json['skills_used_count'] as num?)?.toInt(),
+                'skills_used_count'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'delegation_count': delegationCount,
-    'distinct_session_count': distinctSessionCount,
-    'message_count': messageCount,
-    'remote_compute_job_count': remoteComputeJobCount,
-    'skills_used_count': skillsUsedCount,
-  };
+        'delegation_count': delegationCount,
+        'distinct_session_count': distinctSessionCount,
+        'message_count': messageCount,
+        'remote_compute_job_count': remoteComputeJobCount,
+        'skills_used_count': skillsUsedCount,
+      };
 }

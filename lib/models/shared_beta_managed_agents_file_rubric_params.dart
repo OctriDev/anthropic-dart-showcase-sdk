@@ -8,10 +8,12 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsFileRubricParams implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsFileRubricParamsType type;
+
   /// ID of the rubric file.
   final String fileId;
 
-  const BetaManagedAgentsFileRubricParams({required this.type, required this.fileId});
+  const BetaManagedAgentsFileRubricParams(
+      {required this.type, required this.fileId});
 
   BetaManagedAgentsFileRubricParams Function({
     BetaManagedAgentsFileRubricParamsType type,
@@ -21,23 +23,33 @@ class BetaManagedAgentsFileRubricParams implements SdkJsonModel {
   BetaManagedAgentsFileRubricParams _copyWith({
     Object? type = sdkOmittedValue,
     Object? fileId = sdkOmittedValue,
-  }) => BetaManagedAgentsFileRubricParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsFileRubricParamsType,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-  );
+  }) =>
+      BetaManagedAgentsFileRubricParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsFileRubricParamsType,
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+      );
 
-  factory BetaManagedAgentsFileRubricParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsFileRubricParams(
-    type: sdkRequired<BetaManagedAgentsFileRubricParamsType>(
-      json['type'] != null ? BetaManagedAgentsFileRubricParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-  ), json);
+  factory BetaManagedAgentsFileRubricParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsFileRubricParams(
+            type: sdkRequired<BetaManagedAgentsFileRubricParamsType>(
+              json['type'] != null
+                  ? BetaManagedAgentsFileRubricParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'file_id': fileId,
-  };
+        'type': type.toJson(),
+        'file_id': fileId,
+      };
 }

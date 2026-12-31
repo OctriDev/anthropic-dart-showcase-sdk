@@ -9,35 +9,49 @@ class BetaToolChoiceAny implements SdkJsonModel {
   /// Whether to disable parallel tool use.
   /// Defaults to `false`. If set to `true`, the model will output exactly one tool use.
   final bool? disableParallelToolUse;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaToolChoiceAnyType type;
 
   const BetaToolChoiceAny({this.disableParallelToolUse, required this.type});
 
-  BetaToolChoiceAny Function({bool? disableParallelToolUse, BetaToolChoiceAnyType type}) get copyWith => _copyWith;
+  BetaToolChoiceAny Function(
+      {bool? disableParallelToolUse,
+      BetaToolChoiceAnyType type}) get copyWith => _copyWith;
 
   BetaToolChoiceAny _copyWith({
     Object? disableParallelToolUse = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaToolChoiceAny(
-    disableParallelToolUse: identical(
-      disableParallelToolUse,
-      sdkOmittedValue,
-    ) ? this.disableParallelToolUse : disableParallelToolUse as bool?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaToolChoiceAnyType,
-  );
+  }) =>
+      BetaToolChoiceAny(
+        disableParallelToolUse: identical(
+          disableParallelToolUse,
+          sdkOmittedValue,
+        )
+            ? this.disableParallelToolUse
+            : disableParallelToolUse as bool?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaToolChoiceAnyType,
+      );
 
-  factory BetaToolChoiceAny.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaToolChoiceAny(
-    disableParallelToolUse: json['disable_parallel_tool_use'] as bool?,
-    type: sdkRequired<BetaToolChoiceAnyType>(
-      json['type'] != null ? BetaToolChoiceAnyType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaToolChoiceAny.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaToolChoiceAny(
+            disableParallelToolUse: json['disable_parallel_tool_use'] as bool?,
+            type: sdkRequired<BetaToolChoiceAnyType>(
+              json['type'] != null
+                  ? BetaToolChoiceAnyType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (disableParallelToolUse case final value?) 'disable_parallel_tool_use': value,
-    'type': type.toJson(),
-  };
+        if (disableParallelToolUse case final value?)
+          'disable_parallel_tool_use': value,
+        'type': type.toJson(),
+      };
 }

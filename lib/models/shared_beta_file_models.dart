@@ -8,104 +8,140 @@ part of 'shared_beta_file.dart';
 class BetaFileDocumentSource implements SdkJsonModel {
   /// Required `string` value serialized in the `file_id` wire field.
   final String fileId;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaFileDocumentSourceType type;
 
   const BetaFileDocumentSource({required this.fileId, required this.type});
 
-  BetaFileDocumentSource Function({String fileId, BetaFileDocumentSourceType type}) get copyWith => _copyWith;
+  BetaFileDocumentSource Function(
+      {String fileId,
+      BetaFileDocumentSourceType type}) get copyWith => _copyWith;
 
   BetaFileDocumentSource _copyWith({
     Object? fileId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaFileDocumentSource(
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaFileDocumentSourceType,
-  );
+  }) =>
+      BetaFileDocumentSource(
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaFileDocumentSourceType,
+      );
 
-  factory BetaFileDocumentSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaFileDocumentSource(
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-    type: sdkRequired<BetaFileDocumentSourceType>(
-      json['type'] != null ? BetaFileDocumentSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaFileDocumentSource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFileDocumentSource(
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+            type: sdkRequired<BetaFileDocumentSourceType>(
+              json['type'] != null
+                  ? BetaFileDocumentSourceType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'file_id': fileId,
-    'type': type.toJson(),
-  };
+        'file_id': fileId,
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `BetaFileImageSource` API schema.
 class BetaFileImageSource implements SdkJsonModel {
   /// Required `string` value serialized in the `file_id` wire field.
   final String fileId;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaFileImageSourceType type;
 
   const BetaFileImageSource({required this.fileId, required this.type});
 
-  BetaFileImageSource Function({String fileId, BetaFileImageSourceType type}) get copyWith => _copyWith;
+  BetaFileImageSource Function({String fileId, BetaFileImageSourceType type})
+      get copyWith => _copyWith;
 
   BetaFileImageSource _copyWith({
     Object? fileId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaFileImageSource(
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaFileImageSourceType,
-  );
+  }) =>
+      BetaFileImageSource(
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaFileImageSourceType,
+      );
 
-  factory BetaFileImageSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaFileImageSource(
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-    type: sdkRequired<BetaFileImageSourceType>(
-      json['type'] != null ? BetaFileImageSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaFileImageSource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFileImageSource(
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+            type: sdkRequired<BetaFileImageSourceType>(
+              json['type'] != null
+                  ? BetaFileImageSourceType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'file_id': fileId,
-    'type': type.toJson(),
-  };
+        'file_id': fileId,
+        'type': type.toJson(),
+      };
 }
 
 sealed class BetaFileMetadataSchemaExpiresAt extends SdkUnion {
   const BetaFileMetadataSchemaExpiresAt();
   factory BetaFileMetadataSchemaExpiresAt.fromJson(Object? json) {
-    if (json is String) { return BetaFileMetadataSchemaExpiresAtString(json); }
-    throw FormatException("No variant matched for BetaFileMetadataSchemaExpiresAt");
+    if (json is String) {
+      return BetaFileMetadataSchemaExpiresAtString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaFileMetadataSchemaExpiresAt");
   }
 }
 
-final class BetaFileMetadataSchemaExpiresAtString extends BetaFileMetadataSchemaExpiresAt {
+final class BetaFileMetadataSchemaExpiresAtString
+    extends BetaFileMetadataSchemaExpiresAt {
   final String value;
   const BetaFileMetadataSchemaExpiresAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `BetaFileMetadataSchema` API schema.
 class BetaFileMetadataSchema implements SdkJsonModel {
   /// RFC 3339 datetime string representing when the file was created.
   final String createdAt;
+
   /// Whether the file can be downloaded.
   final bool? downloadable;
+
   /// RFC 3339 datetime string representing when the file will expire and become unavailable for download. Null if the
   /// file does not expire. For files uploaded with `expires_in_seconds`, this is the upload time plus that value.
   final String? expiresAt;
+
   /// Original filename of the uploaded file.
   final String filename;
+
   /// Unique object identifier.
   /// The format and length of IDs may change over time.
   final String id;
+
   /// MIME type of the file.
   final String mimeType;
+
   /// The scope of this file, indicating the context in which it was created (e.g., a session).
   final BetaFileScope? scope;
+
   /// Size of the file in bytes.
   final int sizeBytes;
+
   /// Object type.
   /// For files, this is always `"file"`.
   final BetaFileMetadataSchemaType type;
@@ -144,74 +180,112 @@ class BetaFileMetadataSchema implements SdkJsonModel {
     Object? scope = sdkOmittedValue,
     Object? sizeBytes = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaFileMetadataSchema(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    downloadable: identical(downloadable, sdkOmittedValue) ? this.downloadable : downloadable as bool?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-    filename: identical(filename, sdkOmittedValue) ? this.filename : filename as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    mimeType: identical(mimeType, sdkOmittedValue) ? this.mimeType : mimeType as String,
-    scope: identical(scope, sdkOmittedValue) ? this.scope : scope as BetaFileScope?,
-    sizeBytes: identical(sizeBytes, sdkOmittedValue) ? this.sizeBytes : sizeBytes as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaFileMetadataSchemaType,
-  );
+  }) =>
+      BetaFileMetadataSchema(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        downloadable: identical(downloadable, sdkOmittedValue)
+            ? this.downloadable
+            : downloadable as bool?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+        filename: identical(filename, sdkOmittedValue)
+            ? this.filename
+            : filename as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        mimeType: identical(mimeType, sdkOmittedValue)
+            ? this.mimeType
+            : mimeType as String,
+        scope: identical(scope, sdkOmittedValue)
+            ? this.scope
+            : scope as BetaFileScope?,
+        sizeBytes: identical(sizeBytes, sdkOmittedValue)
+            ? this.sizeBytes
+            : sizeBytes as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaFileMetadataSchemaType,
+      );
 
-  factory BetaFileMetadataSchema.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaFileMetadataSchema(
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    downloadable: json['downloadable'] as bool?,
-    expiresAt: json['expires_at'] as String?,
-    filename: sdkRequired<String>(json['filename'] as String?, 'filename'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    mimeType: sdkRequired<String>(json['mime_type'] as String?, 'mime_type'),
-    scope: json['scope'] != null ? BetaFileScope.fromJson(json['scope'] as Map<String, dynamic>) : null,
-    sizeBytes: sdkRequired<int>((json['size_bytes'] as num?)?.toInt(), 'size_bytes'),
-    type: sdkRequired<BetaFileMetadataSchemaType>(
-      json['type'] != null ? BetaFileMetadataSchemaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaFileMetadataSchema.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFileMetadataSchema(
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            downloadable: json['downloadable'] as bool?,
+            expiresAt: json['expires_at'] as String?,
+            filename:
+                sdkRequired<String>(json['filename'] as String?, 'filename'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            mimeType:
+                sdkRequired<String>(json['mime_type'] as String?, 'mime_type'),
+            scope: json['scope'] != null
+                ? BetaFileScope.fromJson(json['scope'] as Map<String, dynamic>)
+                : null,
+            sizeBytes: sdkRequired<int>(
+                (json['size_bytes'] as num?)?.toInt(), 'size_bytes'),
+            type: sdkRequired<BetaFileMetadataSchemaType>(
+              json['type'] != null
+                  ? BetaFileMetadataSchemaType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    if (downloadable case final value?) 'downloadable': value,
-    if (expiresAt case final value?) 'expires_at': value,
-    'filename': filename,
-    'id': id,
-    'mime_type': mimeType,
-    if (scope case final value?) 'scope': value.toJson(),
-    'size_bytes': sizeBytes,
-    'type': type.toJson(),
-  };
+        'created_at': createdAt,
+        if (downloadable case final value?) 'downloadable': value,
+        if (expiresAt case final value?) 'expires_at': value,
+        'filename': filename,
+        'id': id,
+        'mime_type': mimeType,
+        if (scope case final value?) 'scope': value.toJson(),
+        'size_bytes': sizeBytes,
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `BetaFileScope` API schema.
 class BetaFileScope implements SdkJsonModel {
   /// The ID of the scoping resource (e.g., the session ID).
   final String id;
+
   /// The type of scope (e.g., `"session"`).
   final BetaFileScopeType type;
 
   const BetaFileScope({required this.id, required this.type});
 
-  BetaFileScope Function({String id, BetaFileScopeType type}) get copyWith => _copyWith;
+  BetaFileScope Function({String id, BetaFileScopeType type}) get copyWith =>
+      _copyWith;
 
-  BetaFileScope _copyWith({Object? id = sdkOmittedValue, Object? type = sdkOmittedValue}) => BetaFileScope(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaFileScopeType,
-  );
+  BetaFileScope _copyWith(
+          {Object? id = sdkOmittedValue, Object? type = sdkOmittedValue}) =>
+      BetaFileScope(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaFileScopeType,
+      );
 
-  factory BetaFileScope.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaFileScope(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<BetaFileScopeType>(
-      json['type'] != null ? BetaFileScopeType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaFileScope.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaFileScope(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        type: sdkRequired<BetaFileScopeType>(
+          json['type'] != null
+              ? BetaFileScopeType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'type': type.toJson(),
-  };
+        'id': id,
+        'type': type.toJson(),
+      };
 }

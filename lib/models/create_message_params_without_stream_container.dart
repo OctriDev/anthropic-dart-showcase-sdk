@@ -7,24 +7,30 @@ part of 'create_message_params.dart';
 sealed class CreateMessageParamsWithoutStreamContainer extends SdkUnion {
   const CreateMessageParamsWithoutStreamContainer();
   factory CreateMessageParamsWithoutStreamContainer.fromJson(Object? json) {
-    if (json is String) { return CreateMessageParamsWithoutStreamContainerString(json); }
+    if (json is String) {
+      return CreateMessageParamsWithoutStreamContainerString(json);
+    }
     try {
       return CreateMessageParamsWithoutStreamContainerContainerParams(
-        ContainerParams.fromJson(json as Map<String, dynamic>)
-      );
+          ContainerParams.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for CreateMessageParamsWithoutStreamContainer");
+    throw FormatException(
+        "No variant matched for CreateMessageParamsWithoutStreamContainer");
   }
 }
 
-final class CreateMessageParamsWithoutStreamContainerContainerParams extends CreateMessageParamsWithoutStreamContainer {
+final class CreateMessageParamsWithoutStreamContainerContainerParams
+    extends CreateMessageParamsWithoutStreamContainer {
   final ContainerParams value;
   const CreateMessageParamsWithoutStreamContainerContainerParams(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageParamsWithoutStreamContainerString extends CreateMessageParamsWithoutStreamContainer {
+final class CreateMessageParamsWithoutStreamContainerString
+    extends CreateMessageParamsWithoutStreamContainer {
   final String value;
   const CreateMessageParamsWithoutStreamContainerString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

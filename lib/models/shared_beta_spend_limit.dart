@@ -10,18 +10,25 @@ class BetaSpendLimit implements SdkJsonModel {
   /// $500.00. `null` means no numeric cap is configured at this scope — see the effective report for whether a limit
   /// applies.
   final String? amount;
+
   /// RFC 3339 datetime at which the spend limit was created.
   final String createdAt;
+
   /// ISO 4217 code of the organization's billing currency; the unit for `amount`.
   final String currency;
+
   /// Unique tagged ID of the spend limit (`spl_...`).
   final String id;
+
   /// Length of the window the limit resets over. `amount` caps spend within each period.
   final BetaSpendLimitPeriod period;
+
   /// What the limit applies to. A tagged union on `type`; each variant carries the identifier for its scope.
   final BetaSpendLimitScope scope;
+
   /// Object type. Always `spend_limit`.
   final BetaSpendLimitType type;
+
   /// RFC 3339 datetime at which the spend limit was last modified.
   final String updatedAt;
 
@@ -56,46 +63,71 @@ class BetaSpendLimit implements SdkJsonModel {
     Object? scope = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => BetaSpendLimit(
-    amount: identical(amount, sdkOmittedValue) ? this.amount : amount as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    currency: identical(currency, sdkOmittedValue) ? this.currency : currency as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    period: identical(period, sdkOmittedValue) ? this.period : period as BetaSpendLimitPeriod,
-    scope: identical(scope, sdkOmittedValue) ? this.scope : scope as BetaSpendLimitScope,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaSpendLimitType,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      BetaSpendLimit(
+        amount: identical(amount, sdkOmittedValue)
+            ? this.amount
+            : amount as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        currency: identical(currency, sdkOmittedValue)
+            ? this.currency
+            : currency as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        period: identical(period, sdkOmittedValue)
+            ? this.period
+            : period as BetaSpendLimitPeriod,
+        scope: identical(scope, sdkOmittedValue)
+            ? this.scope
+            : scope as BetaSpendLimitScope,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaSpendLimitType,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory BetaSpendLimit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaSpendLimit(
-    amount: json['amount'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    currency: sdkRequired<String>(json['currency'] as String?, 'currency'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    period: sdkRequired<BetaSpendLimitPeriod>(
-      json['period'] != null ? BetaSpendLimitPeriod.fromJson(json['period'] as String) : null,
-      'period',
-    ),
-    scope: sdkRequired<BetaSpendLimitScope>(
-      json['scope'] != null ? BetaSpendLimitScope.fromJson(json['scope']) : null,
-      'scope',
-    ),
-    type: sdkRequired<BetaSpendLimitType>(
-      json['type'] != null ? BetaSpendLimitType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory BetaSpendLimit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaSpendLimit(
+        amount: json['amount'] as String?,
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        currency: sdkRequired<String>(json['currency'] as String?, 'currency'),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        period: sdkRequired<BetaSpendLimitPeriod>(
+          json['period'] != null
+              ? BetaSpendLimitPeriod.fromJson(json['period'] as String)
+              : null,
+          'period',
+        ),
+        scope: sdkRequired<BetaSpendLimitScope>(
+          json['scope'] != null
+              ? BetaSpendLimitScope.fromJson(json['scope'])
+              : null,
+          'scope',
+        ),
+        type: sdkRequired<BetaSpendLimitType>(
+          json['type'] != null
+              ? BetaSpendLimitType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'amount': amount,
-    'created_at': createdAt,
-    'currency': currency,
-    'id': id,
-    'period': period.toJson(),
-    'scope': scope.toJson(),
-    'type': type.toJson(),
-    'updated_at': updatedAt,
-  };
+        'amount': amount,
+        'created_at': createdAt,
+        'currency': currency,
+        'id': id,
+        'period': period.toJson(),
+        'scope': scope.toJson(),
+        'type': type.toJson(),
+        'updated_at': updatedAt,
+      };
 }

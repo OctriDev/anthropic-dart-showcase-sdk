@@ -11,22 +11,31 @@ class BetaManagedAgentsSessionEndTurn implements SdkJsonModel {
 
   const BetaManagedAgentsSessionEndTurn({required this.type});
 
-  BetaManagedAgentsSessionEndTurn Function({BetaManagedAgentsSessionEndTurnType type}) get copyWith => _copyWith;
+  BetaManagedAgentsSessionEndTurn Function(
+      {BetaManagedAgentsSessionEndTurnType type}) get copyWith => _copyWith;
 
-  BetaManagedAgentsSessionEndTurn _copyWith({Object? type = sdkOmittedValue}) => BetaManagedAgentsSessionEndTurn(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSessionEndTurnType,
-  );
+  BetaManagedAgentsSessionEndTurn _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaManagedAgentsSessionEndTurn(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSessionEndTurnType,
+      );
 
   factory BetaManagedAgentsSessionEndTurn.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSessionEndTurn(
-    type: sdkRequired<BetaManagedAgentsSessionEndTurnType>(
-      json['type'] != null ? BetaManagedAgentsSessionEndTurnType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsSessionEndTurn(
+            type: sdkRequired<BetaManagedAgentsSessionEndTurnType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSessionEndTurnType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

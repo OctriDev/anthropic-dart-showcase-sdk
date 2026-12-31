@@ -8,12 +8,15 @@ part of 'shared_beta_cloud.dart';
 class BetaCloudConfig implements SdkJsonModel {
   /// Network configuration policy.
   final BetaCloudConfigNetworking networking;
+
   /// Package manager configuration.
   final BetaPackages packages;
+
   /// Environment type
   final BetaCloudConfigType type;
 
-  const BetaCloudConfig({required this.networking, required this.packages, required this.type});
+  const BetaCloudConfig(
+      {required this.networking, required this.packages, required this.type});
 
   BetaCloudConfig Function({
     BetaCloudConfigNetworking networking,
@@ -25,30 +28,48 @@ class BetaCloudConfig implements SdkJsonModel {
     Object? networking = sdkOmittedValue,
     Object? packages = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaCloudConfig(
-    networking: identical(networking, sdkOmittedValue) ? this.networking : networking as BetaCloudConfigNetworking,
-    packages: identical(packages, sdkOmittedValue) ? this.packages : packages as BetaPackages,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaCloudConfigType,
-  );
+  }) =>
+      BetaCloudConfig(
+        networking: identical(networking, sdkOmittedValue)
+            ? this.networking
+            : networking as BetaCloudConfigNetworking,
+        packages: identical(packages, sdkOmittedValue)
+            ? this.packages
+            : packages as BetaPackages,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaCloudConfigType,
+      );
 
-  factory BetaCloudConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaCloudConfig(
-    networking: sdkRequired<BetaCloudConfigNetworking>(
-      json['networking'] != null ? BetaCloudConfigNetworking.fromJson(json['networking']) : null,
-      'networking',
-    ),
-    packages: sdkRequired<BetaPackages>(json['packages'] != null ? BetaPackages.fromJson(json['packages'] as Map<String, dynamic>) : null, 'packages'),
-    type: sdkRequired<BetaCloudConfigType>(
-      json['type'] != null ? BetaCloudConfigType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaCloudConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaCloudConfig(
+        networking: sdkRequired<BetaCloudConfigNetworking>(
+          json['networking'] != null
+              ? BetaCloudConfigNetworking.fromJson(json['networking'])
+              : null,
+          'networking',
+        ),
+        packages: sdkRequired<BetaPackages>(
+            json['packages'] != null
+                ? BetaPackages.fromJson(
+                    json['packages'] as Map<String, dynamic>)
+                : null,
+            'packages'),
+        type: sdkRequired<BetaCloudConfigType>(
+          json['type'] != null
+              ? BetaCloudConfigType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'networking': networking.toJson(),
-    'packages': packages.toJson(),
-    'type': type.toJson(),
-  };
+        'networking': networking.toJson(),
+        'packages': packages.toJson(),
+        'type': type.toJson(),
+      };
 }
 
 sealed class BetaCloudConfigNetworking extends SdkUnion {
@@ -57,51 +78,61 @@ sealed class BetaCloudConfigNetworking extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaUnrestrictedNetwork.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaCloudConfigNetworkingUnrestrictedNetwork(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaCloudConfigNetworkingUnrestrictedNetwork(value);
+        }
       } catch (_) {}
       try {
         final value = BetaLimitedNetwork.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaCloudConfigNetworkingLimitedNetwork(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaCloudConfigNetworkingLimitedNetwork(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaCloudConfigNetworkingUnrestrictedNetwork(
-        BetaUnrestrictedNetwork.fromJson(json as Map<String, dynamic>)
-      );
+          BetaUnrestrictedNetwork.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaCloudConfigNetworkingLimitedNetwork(BetaLimitedNetwork.fromJson(json as Map<String, dynamic>));
+      return BetaCloudConfigNetworkingLimitedNetwork(
+          BetaLimitedNetwork.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "limited",
-        "unrestricted",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "limited",
+          "unrestricted",
+        }.contains(json["type"])) {
       return UnknownBetaCloudConfigNetworking(json);
     }
     throw FormatException("No variant matched for BetaCloudConfigNetworking");
   }
 }
 
-final class BetaCloudConfigNetworkingUnrestrictedNetwork extends BetaCloudConfigNetworking {
+final class BetaCloudConfigNetworkingUnrestrictedNetwork
+    extends BetaCloudConfigNetworking {
   final BetaUnrestrictedNetwork value;
   const BetaCloudConfigNetworkingUnrestrictedNetwork(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCloudConfigNetworkingLimitedNetwork extends BetaCloudConfigNetworking {
+final class BetaCloudConfigNetworkingLimitedNetwork
+    extends BetaCloudConfigNetworking {
   final BetaLimitedNetwork value;
   const BetaCloudConfigNetworkingLimitedNetwork(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaCloudConfigNetworking] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaCloudConfigNetworking extends BetaCloudConfigNetworking {
   final Map<String, dynamic> raw;
   const UnknownBetaCloudConfigNetworking(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Request params for `cloud` environment configuration.
@@ -110,15 +141,22 @@ final class UnknownBetaCloudConfigNetworking extends BetaCloudConfigNetworking {
 class BetaCloudConfigParams implements SdkJsonModel {
   /// Network configuration policy. Omit on update to preserve the existing value.
   final BetaCloudConfigParamsNetworking? networking;
+
   /// Package manager configuration. Under `limited` networking, requires `networking.allow_package_managers` to be
   /// `true`. Omit on update to preserve the existing value.
   final BetaPackagesParams? packages;
+
   /// Environment type
   final BetaCloudConfigParamsType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaCloudConfigParams({this.networking, this.packages, required this.type, this.clear = const {}});
+  const BetaCloudConfigParams(
+      {this.networking,
+      this.packages,
+      required this.type,
+      this.clear = const {}});
 
   BetaCloudConfigParams Function({
     BetaCloudConfigParamsNetworking? networking,
@@ -130,32 +168,49 @@ class BetaCloudConfigParams implements SdkJsonModel {
     Object? networking = sdkOmittedValue,
     Object? packages = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaCloudConfigParams(
-    networking: identical(
-      networking,
-      sdkOmittedValue,
-    ) ? this.networking : networking as BetaCloudConfigParamsNetworking?,
-    packages: identical(packages, sdkOmittedValue) ? this.packages : packages as BetaPackagesParams?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaCloudConfigParamsType,
-    clear: clear,
-  );
+  }) =>
+      BetaCloudConfigParams(
+        networking: identical(
+          networking,
+          sdkOmittedValue,
+        )
+            ? this.networking
+            : networking as BetaCloudConfigParamsNetworking?,
+        packages: identical(packages, sdkOmittedValue)
+            ? this.packages
+            : packages as BetaPackagesParams?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaCloudConfigParamsType,
+        clear: clear,
+      );
 
-  factory BetaCloudConfigParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaCloudConfigParams(
-    networking: json['networking'] != null ? BetaCloudConfigParamsNetworking.fromJson(json['networking']) : null,
-    packages: json['packages'] != null ? BetaPackagesParams.fromJson(json['packages'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaCloudConfigParamsType>(
-      json['type'] != null ? BetaCloudConfigParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaCloudConfigParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaCloudConfigParams(
+            networking: json['networking'] != null
+                ? BetaCloudConfigParamsNetworking.fromJson(json['networking'])
+                : null,
+            packages: json['packages'] != null
+                ? BetaPackagesParams.fromJson(
+                    json['packages'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaCloudConfigParamsType>(
+              json['type'] != null
+                  ? BetaCloudConfigParamsType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'networking', 'packages'}),
-    if (networking case final value?) 'networking': value.toJson(),
-    if (packages case final value?) 'packages': value.toJson(),
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'networking', 'packages'}),
+        if (networking case final value?) 'networking': value.toJson(),
+        if (packages case final value?) 'packages': value.toJson(),
+        'type': type.toJson(),
+      };
 }
 
 sealed class BetaCloudConfigParamsNetworking extends SdkUnion {
@@ -170,47 +225,55 @@ sealed class BetaCloudConfigParamsNetworking extends SdkUnion {
       } catch (_) {}
       try {
         final value = BetaLimitedNetworkParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaCloudConfigParamsNetworkingLimitedNetwork(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaCloudConfigParamsNetworkingLimitedNetwork(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaCloudConfigParamsNetworkingUnrestrictedNetwork(
-        BetaUnrestrictedNetwork.fromJson(json as Map<String, dynamic>)
-      );
+          BetaUnrestrictedNetwork.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaCloudConfigParamsNetworkingLimitedNetwork(
-        BetaLimitedNetworkParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaLimitedNetworkParams.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "limited",
-        "unrestricted",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "limited",
+          "unrestricted",
+        }.contains(json["type"])) {
       return UnknownBetaCloudConfigParamsNetworking(json);
     }
-    throw FormatException("No variant matched for BetaCloudConfigParamsNetworking");
+    throw FormatException(
+        "No variant matched for BetaCloudConfigParamsNetworking");
   }
 }
 
-final class BetaCloudConfigParamsNetworkingUnrestrictedNetwork extends BetaCloudConfigParamsNetworking {
+final class BetaCloudConfigParamsNetworkingUnrestrictedNetwork
+    extends BetaCloudConfigParamsNetworking {
   final BetaUnrestrictedNetwork value;
   const BetaCloudConfigParamsNetworkingUnrestrictedNetwork(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCloudConfigParamsNetworkingLimitedNetwork extends BetaCloudConfigParamsNetworking {
+final class BetaCloudConfigParamsNetworkingLimitedNetwork
+    extends BetaCloudConfigParamsNetworking {
   final BetaLimitedNetworkParams value;
   const BetaCloudConfigParamsNetworkingLimitedNetwork(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaCloudConfigParamsNetworking] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaCloudConfigParamsNetworking extends BetaCloudConfigParamsNetworking {
+final class UnknownBetaCloudConfigParamsNetworking
+    extends BetaCloudConfigParamsNetworking {
   final Map<String, dynamic> raw;
   const UnknownBetaCloudConfigParamsNetworking(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

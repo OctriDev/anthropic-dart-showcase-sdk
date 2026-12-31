@@ -10,147 +10,183 @@ sealed class BetaManagedAgentsAgentToolConfigUnion extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaManagedAgentsBashToolConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolConfigUnionBash(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsAgentToolConfigUnionBash(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsEditToolConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolConfigUnionEdit(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsAgentToolConfigUnionEdit(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsReadToolConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolConfigUnionRead(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsAgentToolConfigUnionRead(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsWriteToolConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolConfigUnionWrite(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsAgentToolConfigUnionWrite(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsGlobToolConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolConfigUnionGlob(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsAgentToolConfigUnionGlob(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsGrepToolConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolConfigUnionGrep(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsAgentToolConfigUnionGrep(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsWebFetchToolConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolConfigUnionWebFetch(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsAgentToolConfigUnionWebFetch(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsWebSearchToolConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolConfigUnionWebSearch(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsAgentToolConfigUnionWebSearch(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaManagedAgentsAgentToolConfigUnionBash(
-        BetaManagedAgentsBashToolConfig.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsBashToolConfig.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsAgentToolConfigUnionEdit(
-        BetaManagedAgentsEditToolConfig.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsEditToolConfig.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsAgentToolConfigUnionRead(
-        BetaManagedAgentsReadToolConfig.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsReadToolConfig.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsAgentToolConfigUnionWrite(
-        BetaManagedAgentsWriteToolConfig.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsWriteToolConfig.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsAgentToolConfigUnionGlob(
-        BetaManagedAgentsGlobToolConfig.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsGlobToolConfig.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsAgentToolConfigUnionGrep(
-        BetaManagedAgentsGrepToolConfig.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsGrepToolConfig.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsAgentToolConfigUnionWebFetch(
-        BetaManagedAgentsWebFetchToolConfig.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsWebFetchToolConfig.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsAgentToolConfigUnionWebSearch(
-        BetaManagedAgentsWebSearchToolConfig.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsWebSearchToolConfig.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "bash",
-        "edit",
-        "read",
-        "write",
-        "glob",
-        "grep",
-        "web_fetch",
-        "web_search",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "bash",
+          "edit",
+          "read",
+          "write",
+          "glob",
+          "grep",
+          "web_fetch",
+          "web_search",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsAgentToolConfigUnion(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsAgentToolConfigUnion");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsAgentToolConfigUnion");
   }
 }
 
-final class BetaManagedAgentsAgentToolConfigUnionBash extends BetaManagedAgentsAgentToolConfigUnion {
+final class BetaManagedAgentsAgentToolConfigUnionBash
+    extends BetaManagedAgentsAgentToolConfigUnion {
   final BetaManagedAgentsBashToolConfig value;
   const BetaManagedAgentsAgentToolConfigUnionBash(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsAgentToolConfigUnionEdit extends BetaManagedAgentsAgentToolConfigUnion {
+final class BetaManagedAgentsAgentToolConfigUnionEdit
+    extends BetaManagedAgentsAgentToolConfigUnion {
   final BetaManagedAgentsEditToolConfig value;
   const BetaManagedAgentsAgentToolConfigUnionEdit(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsAgentToolConfigUnionRead extends BetaManagedAgentsAgentToolConfigUnion {
+final class BetaManagedAgentsAgentToolConfigUnionRead
+    extends BetaManagedAgentsAgentToolConfigUnion {
   final BetaManagedAgentsReadToolConfig value;
   const BetaManagedAgentsAgentToolConfigUnionRead(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsAgentToolConfigUnionWrite extends BetaManagedAgentsAgentToolConfigUnion {
+final class BetaManagedAgentsAgentToolConfigUnionWrite
+    extends BetaManagedAgentsAgentToolConfigUnion {
   final BetaManagedAgentsWriteToolConfig value;
   const BetaManagedAgentsAgentToolConfigUnionWrite(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsAgentToolConfigUnionGlob extends BetaManagedAgentsAgentToolConfigUnion {
+final class BetaManagedAgentsAgentToolConfigUnionGlob
+    extends BetaManagedAgentsAgentToolConfigUnion {
   final BetaManagedAgentsGlobToolConfig value;
   const BetaManagedAgentsAgentToolConfigUnionGlob(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsAgentToolConfigUnionGrep extends BetaManagedAgentsAgentToolConfigUnion {
+final class BetaManagedAgentsAgentToolConfigUnionGrep
+    extends BetaManagedAgentsAgentToolConfigUnion {
   final BetaManagedAgentsGrepToolConfig value;
   const BetaManagedAgentsAgentToolConfigUnionGrep(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsAgentToolConfigUnionWebFetch extends BetaManagedAgentsAgentToolConfigUnion {
+final class BetaManagedAgentsAgentToolConfigUnionWebFetch
+    extends BetaManagedAgentsAgentToolConfigUnion {
   final BetaManagedAgentsWebFetchToolConfig value;
   const BetaManagedAgentsAgentToolConfigUnionWebFetch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsAgentToolConfigUnionWebSearch extends BetaManagedAgentsAgentToolConfigUnion {
+final class BetaManagedAgentsAgentToolConfigUnionWebSearch
+    extends BetaManagedAgentsAgentToolConfigUnion {
   final BetaManagedAgentsWebSearchToolConfig value;
   const BetaManagedAgentsAgentToolConfigUnionWebSearch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsAgentToolConfigUnion] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsAgentToolConfigUnion extends BetaManagedAgentsAgentToolConfigUnion {
+final class UnknownBetaManagedAgentsAgentToolConfigUnion
+    extends BetaManagedAgentsAgentToolConfigUnion {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsAgentToolConfigUnion(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

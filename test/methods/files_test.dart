@@ -5,7 +5,8 @@ import 'dart:convert';
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
 import 'package:octridev_anthropic/methods/files.dart' as files_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -94,7 +95,8 @@ void main() {
       final example = MethodExample('uploadFiles');
       final actual = await files_methods.uploadFiles(
         config,
-        file: SdkUploadFile(utf8.encode(example.argument('file') as String), filename: 'mock.bin'),
+        file: SdkUploadFile(utf8.encode(example.argument('file') as String),
+            filename: 'mock.bin'),
         anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
         expiresInSeconds: 3600,
       );
@@ -107,7 +109,8 @@ void main() {
         400,
         () => files_methods.uploadFiles(
           config,
-          file: SdkUploadFile(utf8.encode(example.argument('file') as String), filename: 'mock.bin'),
+          file: SdkUploadFile(utf8.encode(example.argument('file') as String),
+              filename: 'mock.bin'),
           anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
           expiresInSeconds: 3600,
         ),

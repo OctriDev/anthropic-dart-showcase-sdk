@@ -7,7 +7,9 @@ part of 'shared_beta.dart';
 sealed class BetaRuleMatchAudience extends SdkUnion {
   const BetaRuleMatchAudience();
   factory BetaRuleMatchAudience.fromJson(Object? json) {
-    if (json is String) { return BetaRuleMatchAudienceString(json); }
+    if (json is String) {
+      return BetaRuleMatchAudienceString(json);
+    }
     throw FormatException("No variant matched for BetaRuleMatchAudience");
   }
 }
@@ -15,13 +17,16 @@ sealed class BetaRuleMatchAudience extends SdkUnion {
 final class BetaRuleMatchAudienceString extends BetaRuleMatchAudience {
   final String value;
   const BetaRuleMatchAudienceString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaRuleMatchCondition extends SdkUnion {
   const BetaRuleMatchCondition();
   factory BetaRuleMatchCondition.fromJson(Object? json) {
-    if (json is String) { return BetaRuleMatchConditionString(json); }
+    if (json is String) {
+      return BetaRuleMatchConditionString(json);
+    }
     throw FormatException("No variant matched for BetaRuleMatchCondition");
   }
 }
@@ -29,21 +34,26 @@ sealed class BetaRuleMatchCondition extends SdkUnion {
 final class BetaRuleMatchConditionString extends BetaRuleMatchCondition {
   final String value;
   const BetaRuleMatchConditionString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaRuleMatchSubjectPrefix extends SdkUnion {
   const BetaRuleMatchSubjectPrefix();
   factory BetaRuleMatchSubjectPrefix.fromJson(Object? json) {
-    if (json is String) { return BetaRuleMatchSubjectPrefixString(json); }
+    if (json is String) {
+      return BetaRuleMatchSubjectPrefixString(json);
+    }
     throw FormatException("No variant matched for BetaRuleMatchSubjectPrefix");
   }
 }
 
-final class BetaRuleMatchSubjectPrefixString extends BetaRuleMatchSubjectPrefix {
+final class BetaRuleMatchSubjectPrefixString
+    extends BetaRuleMatchSubjectPrefix {
   final String value;
   const BetaRuleMatchSubjectPrefixString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Does the incoming JWT qualify?
@@ -54,19 +64,28 @@ class BetaRuleMatch implements SdkJsonModel {
   /// Exact match against the `aud` claim (any element if array). When omitted, the JWT's `aud` must still equal
   /// Anthropic's expected audience for the issuer; setting this field overrides that default.
   final String? audience;
+
   /// Exact-match `{claim: value}` pairs against top-level claims. Only string-valued claims can be matched; use
   /// `condition` for non-string claims.
   final Map<String, String>? claims;
+
   /// CEL expression over claims for logic the structural fields can't express. Must evaluate to a boolean and may
   /// reference only the `claims` variable; a constant-true expression (such as `true`) is rejected with 400.
   final String? condition;
+
   /// Match the verified JWT `sub` claim. Exact match unless the value ends with `*`, in which case it is a prefix
   /// match. Example: `repo:my-org/my-repo:ref:refs/heads/main`.
   final String? subjectPrefix;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaRuleMatch({this.audience, this.claims, this.condition, this.subjectPrefix, this.clear = const {}});
+  const BetaRuleMatch(
+      {this.audience,
+      this.claims,
+      this.condition,
+      this.subjectPrefix,
+      this.clear = const {}});
 
   BetaRuleMatch Function({
     String? audience,
@@ -80,29 +99,42 @@ class BetaRuleMatch implements SdkJsonModel {
     Object? claims = sdkOmittedValue,
     Object? condition = sdkOmittedValue,
     Object? subjectPrefix = sdkOmittedValue,
-  }) => BetaRuleMatch(
-    audience: identical(audience, sdkOmittedValue) ? this.audience : audience as String?,
-    claims: identical(claims, sdkOmittedValue) ? this.claims : claims as Map<String, String>?,
-    condition: identical(condition, sdkOmittedValue) ? this.condition : condition as String?,
-    subjectPrefix: identical(subjectPrefix, sdkOmittedValue) ? this.subjectPrefix : subjectPrefix as String?,
-    clear: clear,
-  );
+  }) =>
+      BetaRuleMatch(
+        audience: identical(audience, sdkOmittedValue)
+            ? this.audience
+            : audience as String?,
+        claims: identical(claims, sdkOmittedValue)
+            ? this.claims
+            : claims as Map<String, String>?,
+        condition: identical(condition, sdkOmittedValue)
+            ? this.condition
+            : condition as String?,
+        subjectPrefix: identical(subjectPrefix, sdkOmittedValue)
+            ? this.subjectPrefix
+            : subjectPrefix as String?,
+        clear: clear,
+      );
 
-  factory BetaRuleMatch.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRuleMatch(
-    audience: json['audience'] as String?,
-    claims: json['claims'] == null ? null : Map<String, dynamic>.from(json['claims'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    condition: json['condition'] as String?,
-    subjectPrefix: json['subject_prefix'] as String?,
-  ), json);
+  factory BetaRuleMatch.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaRuleMatch(
+        audience: json['audience'] as String?,
+        claims: json['claims'] == null
+            ? null
+            : Map<String, dynamic>.from(json['claims'] as Map)
+                .map((key, value) => MapEntry(key, value as String)),
+        condition: json['condition'] as String?,
+        subjectPrefix: json['subject_prefix'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'audience', 'claims', 'condition', 'subject_prefix'}),
-    if (audience case final value?) 'audience': value,
-    if (claims case final value?) 'claims': value,
-    if (condition case final value?) 'condition': value,
-    if (subjectPrefix case final value?) 'subject_prefix': value,
-  };
+        ...sdkClearedFields(
+            clear, const {'audience', 'claims', 'condition', 'subject_prefix'}),
+        if (audience case final value?) 'audience': value,
+        if (claims case final value?) 'claims': value,
+        if (condition case final value?) 'condition': value,
+        if (subjectPrefix case final value?) 'subject_prefix': value,
+      };
 }

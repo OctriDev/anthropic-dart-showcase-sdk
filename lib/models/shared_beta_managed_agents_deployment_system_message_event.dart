@@ -9,10 +9,12 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsDeploymentSystemMessageEvent implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsDeploymentSystemMessageEventType type;
+
   /// System content blocks to append. Text-only.
   final List<BetaManagedAgentsSystemContentBlock> content;
 
-  const BetaManagedAgentsDeploymentSystemMessageEvent({required this.type, required this.content});
+  const BetaManagedAgentsDeploymentSystemMessageEvent(
+      {required this.type, required this.content});
 
   BetaManagedAgentsDeploymentSystemMessageEvent Function({
     BetaManagedAgentsDeploymentSystemMessageEventType type,
@@ -22,26 +24,40 @@ class BetaManagedAgentsDeploymentSystemMessageEvent implements SdkJsonModel {
   BetaManagedAgentsDeploymentSystemMessageEvent _copyWith({
     Object? type = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => BetaManagedAgentsDeploymentSystemMessageEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsDeploymentSystemMessageEventType,
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<BetaManagedAgentsSystemContentBlock>,
-  );
+  }) =>
+      BetaManagedAgentsDeploymentSystemMessageEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsDeploymentSystemMessageEventType,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<BetaManagedAgentsSystemContentBlock>,
+      );
 
-  factory BetaManagedAgentsDeploymentSystemMessageEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsDeploymentSystemMessageEvent(
-    type: sdkRequired<BetaManagedAgentsDeploymentSystemMessageEventType>(
-      json['type'] != null ? BetaManagedAgentsDeploymentSystemMessageEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    content: sdkRequired<List<BetaManagedAgentsSystemContentBlock>>(
-      (json['content'] as List?)?.map((e) => BetaManagedAgentsSystemContentBlock.fromJson(e)).toList(),
-      'content',
-    ),
-  ), json);
+  factory BetaManagedAgentsDeploymentSystemMessageEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsDeploymentSystemMessageEvent(
+            type:
+                sdkRequired<BetaManagedAgentsDeploymentSystemMessageEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsDeploymentSystemMessageEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            content: sdkRequired<List<BetaManagedAgentsSystemContentBlock>>(
+              (json['content'] as List?)
+                  ?.map((e) => BetaManagedAgentsSystemContentBlock.fromJson(e))
+                  .toList(),
+              'content',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'content': content.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        'content': content.map((item) => item.toJson()).toList(),
+      };
 }

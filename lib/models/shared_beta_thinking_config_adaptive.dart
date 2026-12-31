@@ -9,16 +9,23 @@ class BetaThinkingConfigAdaptive implements SdkJsonModel {
   /// Controls for block binding: what happens when a thinking block this request sends back fails the conversation
   /// check. `null`, absent or an empty object means every default.
   final BetaThinkingBlockBinding? blockBinding;
+
   /// Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally.
   /// When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity.
   /// Defaults to `summarized`.
   final BetaThinkingDisplayMode? display;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaThinkingConfigAdaptiveType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaThinkingConfigAdaptive({this.blockBinding, this.display, required this.type, this.clear = const {}});
+  const BetaThinkingConfigAdaptive(
+      {this.blockBinding,
+      this.display,
+      required this.type,
+      this.clear = const {}});
 
   BetaThinkingConfigAdaptive Function({
     BetaThinkingBlockBinding? blockBinding,
@@ -30,32 +37,48 @@ class BetaThinkingConfigAdaptive implements SdkJsonModel {
     Object? blockBinding = sdkOmittedValue,
     Object? display = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaThinkingConfigAdaptive(
-    blockBinding: identical(
-      blockBinding,
-      sdkOmittedValue,
-    ) ? this.blockBinding : blockBinding as BetaThinkingBlockBinding?,
-    display: identical(display, sdkOmittedValue) ? this.display : display as BetaThinkingDisplayMode?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaThinkingConfigAdaptiveType,
-    clear: clear,
-  );
+  }) =>
+      BetaThinkingConfigAdaptive(
+        blockBinding: identical(
+          blockBinding,
+          sdkOmittedValue,
+        )
+            ? this.blockBinding
+            : blockBinding as BetaThinkingBlockBinding?,
+        display: identical(display, sdkOmittedValue)
+            ? this.display
+            : display as BetaThinkingDisplayMode?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaThinkingConfigAdaptiveType,
+        clear: clear,
+      );
 
-  factory BetaThinkingConfigAdaptive.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaThinkingConfigAdaptive(
-    blockBinding: json['block_binding'] != null ? BetaThinkingBlockBinding.fromJson(
-      json['block_binding'] as Map<String, dynamic>
-    ) : null,
-    display: json['display'] != null ? BetaThinkingDisplayMode.fromJson(json['display'] as String) : null,
-    type: sdkRequired<BetaThinkingConfigAdaptiveType>(
-      json['type'] != null ? BetaThinkingConfigAdaptiveType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaThinkingConfigAdaptive.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaThinkingConfigAdaptive(
+            blockBinding: json['block_binding'] != null
+                ? BetaThinkingBlockBinding.fromJson(
+                    json['block_binding'] as Map<String, dynamic>)
+                : null,
+            display: json['display'] != null
+                ? BetaThinkingDisplayMode.fromJson(json['display'] as String)
+                : null,
+            type: sdkRequired<BetaThinkingConfigAdaptiveType>(
+              json['type'] != null
+                  ? BetaThinkingConfigAdaptiveType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'block_binding', 'display'}),
-    if (blockBinding case final value?) 'block_binding': value.toJson(),
-    if (display case final value?) 'display': value.toJson(),
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'block_binding', 'display'}),
+        if (blockBinding case final value?) 'block_binding': value.toJson(),
+        if (display case final value?) 'display': value.toJson(),
+        'type': type.toJson(),
+      };
 }

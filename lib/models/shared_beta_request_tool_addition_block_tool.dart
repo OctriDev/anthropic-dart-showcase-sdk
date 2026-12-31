@@ -10,7 +10,9 @@ sealed class BetaRequestToolAdditionBlockTool extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaToolChangeToolReference.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestToolAdditionBlockToolChangeReference(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaRequestToolAdditionBlockToolChangeReference(value);
+        }
       } catch (_) {}
       try {
         final value = BetaToolChangeMCPToolReference.fromJson(json);
@@ -21,60 +23,70 @@ sealed class BetaRequestToolAdditionBlockTool extends SdkUnion {
       try {
         final value = BetaToolChangeMCPToolsetReference.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaRequestToolAdditionBlockToolChangeMCPToolsetReference(value);
+          return BetaRequestToolAdditionBlockToolChangeMCPToolsetReference(
+              value);
         }
       } catch (_) {}
     }
     try {
       return BetaRequestToolAdditionBlockToolChangeReference(
-        BetaToolChangeToolReference.fromJson(json as Map<String, dynamic>)
-      );
+          BetaToolChangeToolReference.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaRequestToolAdditionBlockToolChangeMCPReference(
-        BetaToolChangeMCPToolReference.fromJson(json as Map<String, dynamic>)
-      );
+          BetaToolChangeMCPToolReference.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaRequestToolAdditionBlockToolChangeMCPToolsetReference(
-        BetaToolChangeMCPToolsetReference.fromJson(json as Map<String, dynamic>)
-      );
+          BetaToolChangeMCPToolsetReference.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "mcp_tool_reference",
-        "mcp_toolset_reference",
-        "tool_reference",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "mcp_tool_reference",
+          "mcp_toolset_reference",
+          "tool_reference",
+        }.contains(json["type"])) {
       return UnknownBetaRequestToolAdditionBlockTool(json);
     }
-    throw FormatException("No variant matched for BetaRequestToolAdditionBlockTool");
+    throw FormatException(
+        "No variant matched for BetaRequestToolAdditionBlockTool");
   }
 }
 
-final class BetaRequestToolAdditionBlockToolChangeReference extends BetaRequestToolAdditionBlockTool {
+final class BetaRequestToolAdditionBlockToolChangeReference
+    extends BetaRequestToolAdditionBlockTool {
   final BetaToolChangeToolReference value;
   const BetaRequestToolAdditionBlockToolChangeReference(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRequestToolAdditionBlockToolChangeMCPReference extends BetaRequestToolAdditionBlockTool {
+final class BetaRequestToolAdditionBlockToolChangeMCPReference
+    extends BetaRequestToolAdditionBlockTool {
   final BetaToolChangeMCPToolReference value;
   const BetaRequestToolAdditionBlockToolChangeMCPReference(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRequestToolAdditionBlockToolChangeMCPToolsetReference extends BetaRequestToolAdditionBlockTool {
+final class BetaRequestToolAdditionBlockToolChangeMCPToolsetReference
+    extends BetaRequestToolAdditionBlockTool {
   final BetaToolChangeMCPToolsetReference value;
   const BetaRequestToolAdditionBlockToolChangeMCPToolsetReference(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRequestToolAdditionBlockTool] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaRequestToolAdditionBlockTool extends BetaRequestToolAdditionBlockTool {
+final class UnknownBetaRequestToolAdditionBlockTool
+    extends BetaRequestToolAdditionBlockTool {
   final Map<String, dynamic> raw;
   const UnknownBetaRequestToolAdditionBlockTool(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

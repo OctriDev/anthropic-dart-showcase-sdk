@@ -8,14 +8,19 @@ part of 'workspaces_beta_true.dart';
 class BetaFederationRuleWorkspace implements SdkJsonModel {
   /// When this workspace was enabled for the rule.
   final String createdAt;
+
   /// Tagged ID (`user_...` or `svac_...`) of the actor that enabled this workspace for the rule, if known.
   final String? createdByActorId;
+
   /// Tagged ID of the federation rule.
   final String federationRuleId;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaFederationRuleWorkspaceType type;
+
   /// Tagged ID of the workspace this rule is enabled for.
   final String workspaceId;
+
   /// Workspace display name. Populated when listing; null in the enable response.
   final String? workspaceName;
 
@@ -44,37 +49,59 @@ class BetaFederationRuleWorkspace implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? workspaceId = sdkOmittedValue,
     Object? workspaceName = sdkOmittedValue,
-  }) => BetaFederationRuleWorkspace(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    createdByActorId: identical(
-      createdByActorId,
-      sdkOmittedValue,
-    ) ? this.createdByActorId : createdByActorId as String?,
-    federationRuleId: identical(federationRuleId, sdkOmittedValue) ? this.federationRuleId : federationRuleId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaFederationRuleWorkspaceType,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String,
-    workspaceName: identical(workspaceName, sdkOmittedValue) ? this.workspaceName : workspaceName as String?,
-  );
+  }) =>
+      BetaFederationRuleWorkspace(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        createdByActorId: identical(
+          createdByActorId,
+          sdkOmittedValue,
+        )
+            ? this.createdByActorId
+            : createdByActorId as String?,
+        federationRuleId: identical(federationRuleId, sdkOmittedValue)
+            ? this.federationRuleId
+            : federationRuleId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaFederationRuleWorkspaceType,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String,
+        workspaceName: identical(workspaceName, sdkOmittedValue)
+            ? this.workspaceName
+            : workspaceName as String?,
+      );
 
-  factory BetaFederationRuleWorkspace.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaFederationRuleWorkspace(
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    createdByActorId: json['created_by_actor_id'] as String?,
-    federationRuleId: sdkRequired<String>(json['federation_rule_id'] as String?, 'federation_rule_id'),
-    type: sdkRequired<BetaFederationRuleWorkspaceType>(
-      json['type'] != null ? BetaFederationRuleWorkspaceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    workspaceId: sdkRequired<String>(json['workspace_id'] as String?, 'workspace_id'),
-    workspaceName: json['workspace_name'] as String?,
-  ), json);
+  factory BetaFederationRuleWorkspace.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFederationRuleWorkspace(
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            createdByActorId: json['created_by_actor_id'] as String?,
+            federationRuleId: sdkRequired<String>(
+                json['federation_rule_id'] as String?, 'federation_rule_id'),
+            type: sdkRequired<BetaFederationRuleWorkspaceType>(
+              json['type'] != null
+                  ? BetaFederationRuleWorkspaceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            workspaceId: sdkRequired<String>(
+                json['workspace_id'] as String?, 'workspace_id'),
+            workspaceName: json['workspace_name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'created_by_actor_id': createdByActorId,
-    'federation_rule_id': federationRuleId,
-    'type': type.toJson(),
-    'workspace_id': workspaceId,
-    'workspace_name': workspaceName,
-  };
+        'created_at': createdAt,
+        'created_by_actor_id': createdByActorId,
+        'federation_rule_id': federationRuleId,
+        'type': type.toJson(),
+        'workspace_id': workspaceId,
+        'workspace_name': workspaceName,
+      };
 }

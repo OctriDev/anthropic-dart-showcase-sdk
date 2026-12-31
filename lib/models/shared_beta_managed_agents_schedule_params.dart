@@ -9,26 +9,34 @@ sealed class BetaManagedAgentsScheduleParams extends SdkUnion {
   factory BetaManagedAgentsScheduleParams.fromJson(Object? json) {
     try {
       return BetaManagedAgentsScheduleParamsCron(
-        BetaManagedAgentsCronScheduleParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsCronScheduleParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"cron"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"cron"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsScheduleParams(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsScheduleParams");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsScheduleParams");
   }
 }
 
-final class BetaManagedAgentsScheduleParamsCron extends BetaManagedAgentsScheduleParams {
+final class BetaManagedAgentsScheduleParamsCron
+    extends BetaManagedAgentsScheduleParams {
   final BetaManagedAgentsCronScheduleParams value;
   const BetaManagedAgentsScheduleParamsCron(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsScheduleParams] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsScheduleParams extends BetaManagedAgentsScheduleParams {
+final class UnknownBetaManagedAgentsScheduleParams
+    extends BetaManagedAgentsScheduleParams {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsScheduleParams(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

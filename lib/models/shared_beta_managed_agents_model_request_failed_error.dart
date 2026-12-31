@@ -8,8 +8,10 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsModelRequestFailedError implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsModelRequestFailedErrorType type;
+
   /// Human-readable error description.
   final String message;
+
   /// What the client should do next.
   final BetaManagedAgentsRetryStatus retryStatus;
 
@@ -29,32 +31,47 @@ class BetaManagedAgentsModelRequestFailedError implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? message = sdkOmittedValue,
     Object? retryStatus = sdkOmittedValue,
-  }) => BetaManagedAgentsModelRequestFailedError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsModelRequestFailedErrorType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    retryStatus: identical(
-      retryStatus,
-      sdkOmittedValue,
-    ) ? this.retryStatus : retryStatus as BetaManagedAgentsRetryStatus,
-  );
+  }) =>
+      BetaManagedAgentsModelRequestFailedError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsModelRequestFailedErrorType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        retryStatus: identical(
+          retryStatus,
+          sdkOmittedValue,
+        )
+            ? this.retryStatus
+            : retryStatus as BetaManagedAgentsRetryStatus,
+      );
 
-  factory BetaManagedAgentsModelRequestFailedError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsModelRequestFailedError(
-    type: sdkRequired<BetaManagedAgentsModelRequestFailedErrorType>(
-      json['type'] != null ? BetaManagedAgentsModelRequestFailedErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    retryStatus: sdkRequired<BetaManagedAgentsRetryStatus>(
-      json['retry_status'] != null ? BetaManagedAgentsRetryStatus.fromJson(json['retry_status']) : null,
-      'retry_status',
-    ),
-  ), json);
+  factory BetaManagedAgentsModelRequestFailedError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsModelRequestFailedError(
+            type: sdkRequired<BetaManagedAgentsModelRequestFailedErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsModelRequestFailedErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            retryStatus: sdkRequired<BetaManagedAgentsRetryStatus>(
+              json['retry_status'] != null
+                  ? BetaManagedAgentsRetryStatus.fromJson(json['retry_status'])
+                  : null,
+              'retry_status',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'message': message,
-    'retry_status': retryStatus.toJson(),
-  };
+        'type': type.toJson(),
+        'message': message,
+        'retry_status': retryStatus.toJson(),
+      };
 }

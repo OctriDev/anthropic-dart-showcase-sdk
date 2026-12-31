@@ -10,131 +10,166 @@ sealed class BetaManagedAgentsEventParams extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaManagedAgentsUserMessageEventParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsEventParamsUserMessage(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsEventParamsUserMessage(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsUserInterruptEventParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsEventParamsUserInterrupt(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsEventParamsUserInterrupt(value);
+        }
       } catch (_) {}
       try {
-        final value = BetaManagedAgentsUserToolConfirmationEventParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsEventParamsUserToolConfirmation(value); }
+        final value =
+            BetaManagedAgentsUserToolConfirmationEventParams.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsEventParamsUserToolConfirmation(value);
+        }
       } catch (_) {}
       try {
-        final value = BetaManagedAgentsUserCustomToolResultEventParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsEventParamsUserCustomToolResult(value); }
+        final value =
+            BetaManagedAgentsUserCustomToolResultEventParams.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsEventParamsUserCustomToolResult(value);
+        }
       } catch (_) {}
       try {
-        final value = BetaManagedAgentsUserDefineOutcomeEventParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsEventParamsUserDefineOutcome(value); }
+        final value =
+            BetaManagedAgentsUserDefineOutcomeEventParams.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsEventParamsUserDefineOutcome(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsUserToolResultEventParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsEventParamsUserToolResult(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsEventParamsUserToolResult(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsSystemMessageEventParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsEventParamsSystemMessage(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsEventParamsSystemMessage(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaManagedAgentsEventParamsUserMessage(
-        BetaManagedAgentsUserMessageEventParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsUserMessageEventParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsEventParamsUserInterrupt(
-        BetaManagedAgentsUserInterruptEventParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsUserInterruptEventParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsEventParamsUserToolConfirmation(
-        BetaManagedAgentsUserToolConfirmationEventParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsUserToolConfirmationEventParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsEventParamsUserCustomToolResult(
-        BetaManagedAgentsUserCustomToolResultEventParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsUserCustomToolResultEventParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsEventParamsUserDefineOutcome(
-        BetaManagedAgentsUserDefineOutcomeEventParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsUserDefineOutcomeEventParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsEventParamsUserToolResult(
-        BetaManagedAgentsUserToolResultEventParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsUserToolResultEventParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsEventParamsSystemMessage(
-        BetaManagedAgentsSystemMessageEventParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsSystemMessageEventParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "user.message",
-        "user.interrupt",
-        "user.tool_confirmation",
-        "user.custom_tool_result",
-        "user.define_outcome",
-        "user.tool_result",
-        "system.message",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "user.message",
+          "user.interrupt",
+          "user.tool_confirmation",
+          "user.custom_tool_result",
+          "user.define_outcome",
+          "user.tool_result",
+          "system.message",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsEventParams(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsEventParams");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsEventParams");
   }
 }
 
-final class BetaManagedAgentsEventParamsUserMessage extends BetaManagedAgentsEventParams {
+final class BetaManagedAgentsEventParamsUserMessage
+    extends BetaManagedAgentsEventParams {
   final BetaManagedAgentsUserMessageEventParams value;
   const BetaManagedAgentsEventParamsUserMessage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsEventParamsUserInterrupt extends BetaManagedAgentsEventParams {
+final class BetaManagedAgentsEventParamsUserInterrupt
+    extends BetaManagedAgentsEventParams {
   final BetaManagedAgentsUserInterruptEventParams value;
   const BetaManagedAgentsEventParamsUserInterrupt(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsEventParamsUserToolConfirmation extends BetaManagedAgentsEventParams {
+final class BetaManagedAgentsEventParamsUserToolConfirmation
+    extends BetaManagedAgentsEventParams {
   final BetaManagedAgentsUserToolConfirmationEventParams value;
   const BetaManagedAgentsEventParamsUserToolConfirmation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsEventParamsUserCustomToolResult extends BetaManagedAgentsEventParams {
+final class BetaManagedAgentsEventParamsUserCustomToolResult
+    extends BetaManagedAgentsEventParams {
   final BetaManagedAgentsUserCustomToolResultEventParams value;
   const BetaManagedAgentsEventParamsUserCustomToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsEventParamsUserDefineOutcome extends BetaManagedAgentsEventParams {
+final class BetaManagedAgentsEventParamsUserDefineOutcome
+    extends BetaManagedAgentsEventParams {
   final BetaManagedAgentsUserDefineOutcomeEventParams value;
   const BetaManagedAgentsEventParamsUserDefineOutcome(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsEventParamsUserToolResult extends BetaManagedAgentsEventParams {
+final class BetaManagedAgentsEventParamsUserToolResult
+    extends BetaManagedAgentsEventParams {
   final BetaManagedAgentsUserToolResultEventParams value;
   const BetaManagedAgentsEventParamsUserToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsEventParamsSystemMessage extends BetaManagedAgentsEventParams {
+final class BetaManagedAgentsEventParamsSystemMessage
+    extends BetaManagedAgentsEventParams {
   final BetaManagedAgentsSystemMessageEventParams value;
   const BetaManagedAgentsEventParamsSystemMessage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsEventParams] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsEventParams extends BetaManagedAgentsEventParams {
+final class UnknownBetaManagedAgentsEventParams
+    extends BetaManagedAgentsEventParams {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsEventParams(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

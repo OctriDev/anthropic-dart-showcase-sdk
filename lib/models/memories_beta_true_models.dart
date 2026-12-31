@@ -13,33 +13,42 @@ class BetaManagedAgentsCreateMemoryParams implements SdkJsonModel {
   /// format characters, or the Unicode line and paragraph separators (U+2028, U+2029), and must be NFC-normalized.
   /// Paths are case-sensitive.
   final String path;
+
   /// UTF-8 text content for the new memory. Maximum 100 kB (102,400 bytes). Required; pass `""` explicitly to create an
   /// empty memory.
   final String? content;
 
-  const BetaManagedAgentsCreateMemoryParams({required this.path, required this.content});
+  const BetaManagedAgentsCreateMemoryParams(
+      {required this.path, required this.content});
 
-  BetaManagedAgentsCreateMemoryParams Function({String path, String? content}) get copyWith => _copyWith;
+  BetaManagedAgentsCreateMemoryParams Function({String path, String? content})
+      get copyWith => _copyWith;
 
   BetaManagedAgentsCreateMemoryParams _copyWith({
     Object? path = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => BetaManagedAgentsCreateMemoryParams(
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    content: identical(content, sdkOmittedValue) ? this.content : content as String?,
-  );
+  }) =>
+      BetaManagedAgentsCreateMemoryParams(
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String?,
+      );
 
-  factory BetaManagedAgentsCreateMemoryParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsCreateMemoryParams(
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    content: json['content'] as String?,
-  ), json);
+  factory BetaManagedAgentsCreateMemoryParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsCreateMemoryParams(
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            content: json['content'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'path': path,
-    'content': content,
-  };
+        'path': path,
+        'content': content,
+      };
 }
 
 /// Response payload for List memories.
@@ -47,6 +56,7 @@ class BetaManagedAgentsListMemoriesResult implements SdkJsonModel {
   /// One page of results. Each item is either a `memory` object or, when `depth` was set, a `memory_prefix` rollup
   /// marker. Items are returned in a stable, server-defined order.
   final List<BetaManagedAgentsMemoryListItem>? data;
+
   /// Opaque cursor for the next page (a `page_...` value), or `null` if there are no more results. Pass as `page` on
   /// the next request.
   final String? nextPage;
@@ -61,22 +71,33 @@ class BetaManagedAgentsListMemoriesResult implements SdkJsonModel {
   BetaManagedAgentsListMemoriesResult _copyWith({
     Object? data = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaManagedAgentsListMemoriesResult(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaManagedAgentsMemoryListItem>?,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaManagedAgentsListMemoriesResult(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaManagedAgentsMemoryListItem>?,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaManagedAgentsListMemoriesResult.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsListMemoriesResult(
-    data: (json['data'] as List?)?.map((e) => BetaManagedAgentsMemoryListItem.fromJson(e)).toList(),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaManagedAgentsListMemoriesResult.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsListMemoriesResult(
+            data: (json['data'] as List?)
+                ?.map((e) => BetaManagedAgentsMemoryListItem.fromJson(e))
+                .toList(),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-    if (nextPage case final value?) 'next_page': value,
-  };
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+        if (nextPage case final value?) 'next_page': value,
+      };
 }
 
 sealed class BetaManagedAgentsMemoryListItem extends SdkUnion {
@@ -91,49 +112,57 @@ sealed class BetaManagedAgentsMemoryListItem extends SdkUnion {
       } catch (_) {}
       try {
         final value = BetaManagedAgentsMemoryPrefix.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsMemoryListItemPrefix(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsMemoryListItemPrefix(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaManagedAgentsMemoryListItemBetaManagedAgentsMemory(
-        BetaManagedAgentsMemory.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsMemory.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsMemoryListItemPrefix(
-        BetaManagedAgentsMemoryPrefix.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsMemoryPrefix.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "memory",
-        "memory_prefix",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "memory",
+          "memory_prefix",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsMemoryListItem(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsMemoryListItem");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsMemoryListItem");
   }
 }
 
-final class BetaManagedAgentsMemoryListItemBetaManagedAgentsMemory extends BetaManagedAgentsMemoryListItem {
+final class BetaManagedAgentsMemoryListItemBetaManagedAgentsMemory
+    extends BetaManagedAgentsMemoryListItem {
   final BetaManagedAgentsMemory value;
   const BetaManagedAgentsMemoryListItemBetaManagedAgentsMemory(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsMemoryListItemPrefix extends BetaManagedAgentsMemoryListItem {
+final class BetaManagedAgentsMemoryListItemPrefix
+    extends BetaManagedAgentsMemoryListItem {
   final BetaManagedAgentsMemoryPrefix value;
   const BetaManagedAgentsMemoryListItemPrefix(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsMemoryListItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsMemoryListItem extends BetaManagedAgentsMemoryListItem {
+final class UnknownBetaManagedAgentsMemoryListItem
+    extends BetaManagedAgentsMemoryListItem {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsMemoryListItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// A rolled-up directory marker returned by List memories when `depth` is set. Indicates that one or more memories
@@ -143,6 +172,7 @@ final class UnknownBetaManagedAgentsMemoryListItem extends BetaManagedAgentsMemo
 class BetaManagedAgentsMemoryPrefix implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMemoryPrefixType type;
+
   /// The rolled-up path prefix, including a trailing `/` (e.g. `/projects/foo/`). Pass this value as `path_prefix` on a
   /// subsequent list call to drill into the directory.
   final String path;
@@ -157,23 +187,31 @@ class BetaManagedAgentsMemoryPrefix implements SdkJsonModel {
   BetaManagedAgentsMemoryPrefix _copyWith({
     Object? type = sdkOmittedValue,
     Object? path = sdkOmittedValue,
-  }) => BetaManagedAgentsMemoryPrefix(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsMemoryPrefixType,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-  );
+  }) =>
+      BetaManagedAgentsMemoryPrefix(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsMemoryPrefixType,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+      );
 
   factory BetaManagedAgentsMemoryPrefix.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsMemoryPrefix(
-    type: sdkRequired<BetaManagedAgentsMemoryPrefixType>(
-      json['type'] != null ? BetaManagedAgentsMemoryPrefixType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsMemoryPrefix(
+            type: sdkRequired<BetaManagedAgentsMemoryPrefixType>(
+              json['type'] != null
+                  ? BetaManagedAgentsMemoryPrefixType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'path': path,
-  };
+        'type': type.toJson(),
+        'path': path,
+      };
 }

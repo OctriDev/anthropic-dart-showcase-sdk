@@ -11,29 +11,40 @@ class BetaResponseContextManagement implements SdkJsonModel {
 
   const BetaResponseContextManagement({required this.appliedEdits});
 
-  BetaResponseContextManagement Function({
-    List<BetaResponseContextManagementAppliedEditsItem> appliedEdits
-  }) get copyWith => _copyWith;
+  BetaResponseContextManagement Function(
+          {List<BetaResponseContextManagementAppliedEditsItem> appliedEdits})
+      get copyWith => _copyWith;
 
-  BetaResponseContextManagement _copyWith({Object? appliedEdits = sdkOmittedValue}) => BetaResponseContextManagement(
-    appliedEdits: identical(
-      appliedEdits,
-      sdkOmittedValue,
-    ) ? this.appliedEdits : appliedEdits as List<BetaResponseContextManagementAppliedEditsItem>,
-  );
+  BetaResponseContextManagement _copyWith(
+          {Object? appliedEdits = sdkOmittedValue}) =>
+      BetaResponseContextManagement(
+        appliedEdits: identical(
+          appliedEdits,
+          sdkOmittedValue,
+        )
+            ? this.appliedEdits
+            : appliedEdits
+                as List<BetaResponseContextManagementAppliedEditsItem>,
+      );
 
   factory BetaResponseContextManagement.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseContextManagement(
-    appliedEdits: sdkRequired<List<BetaResponseContextManagementAppliedEditsItem>>(
-      (json['applied_edits'] as List?)?.map((e) => BetaResponseContextManagementAppliedEditsItem.fromJson(e)).toList(),
-      'applied_edits',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaResponseContextManagement(
+            appliedEdits: sdkRequired<
+                List<BetaResponseContextManagementAppliedEditsItem>>(
+              (json['applied_edits'] as List?)
+                  ?.map((e) =>
+                      BetaResponseContextManagementAppliedEditsItem.fromJson(e))
+                  .toList(),
+              'applied_edits',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'applied_edits': appliedEdits.map((item) => item.toJson()).toList(),
-  };
+        'applied_edits': appliedEdits.map((item) => item.toJson()).toList(),
+      };
 }
 
 sealed class BetaResponseContextManagementAppliedEditsItem extends SdkUnion {
@@ -43,56 +54,66 @@ sealed class BetaResponseContextManagementAppliedEditsItem extends SdkUnion {
       try {
         final value = BetaResponseClearToolUses20250919Edit.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaResponseContextManagementAppliedEditsItemClearToolUses20250919Edit(value);
+          return BetaResponseContextManagementAppliedEditsItemClearToolUses20250919Edit(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaResponseClearThinking20251015Edit.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaResponseContextManagementAppliedEditsItemClearThinking20251015Edit(value);
+          return BetaResponseContextManagementAppliedEditsItemClearThinking20251015Edit(
+              value);
         }
       } catch (_) {}
     }
     try {
       return BetaResponseContextManagementAppliedEditsItemClearToolUses20250919Edit(
-        BetaResponseClearToolUses20250919Edit.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseClearToolUses20250919Edit.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseContextManagementAppliedEditsItemClearThinking20251015Edit(
-        BetaResponseClearThinking20251015Edit.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseClearThinking20251015Edit.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "clear_thinking_20251015",
-        "clear_tool_uses_20250919",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "clear_thinking_20251015",
+          "clear_tool_uses_20250919",
+        }.contains(json["type"])) {
       return UnknownBetaResponseContextManagementAppliedEditsItem(json);
     }
-    throw FormatException("No variant matched for BetaResponseContextManagementAppliedEditsItem");
+    throw FormatException(
+        "No variant matched for BetaResponseContextManagementAppliedEditsItem");
   }
 }
 
 final class BetaResponseContextManagementAppliedEditsItemClearToolUses20250919Edit
-  extends BetaResponseContextManagementAppliedEditsItem {
+    extends BetaResponseContextManagementAppliedEditsItem {
   final BetaResponseClearToolUses20250919Edit value;
-  const BetaResponseContextManagementAppliedEditsItemClearToolUses20250919Edit(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponseContextManagementAppliedEditsItemClearToolUses20250919Edit(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponseContextManagementAppliedEditsItemClearThinking20251015Edit
-  extends BetaResponseContextManagementAppliedEditsItem {
+    extends BetaResponseContextManagementAppliedEditsItem {
   final BetaResponseClearThinking20251015Edit value;
-  const BetaResponseContextManagementAppliedEditsItemClearThinking20251015Edit(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponseContextManagementAppliedEditsItemClearThinking20251015Edit(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaResponseContextManagementAppliedEditsItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaResponseContextManagementAppliedEditsItem extends BetaResponseContextManagementAppliedEditsItem {
+final class UnknownBetaResponseContextManagementAppliedEditsItem
+    extends BetaResponseContextManagementAppliedEditsItem {
   final Map<String, dynamic> raw;
   const UnknownBetaResponseContextManagementAppliedEditsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

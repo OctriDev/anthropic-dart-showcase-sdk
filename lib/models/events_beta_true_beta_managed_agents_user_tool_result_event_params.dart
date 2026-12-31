@@ -9,15 +9,19 @@ part of 'events_beta_true.dart';
 class BetaManagedAgentsUserToolResultEventParams implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsUserToolResultEventParamsType type;
+
   /// The id of the `agent.tool_use` event this result corresponds to, which can be found in the last
   /// `session.status_idle`
   /// [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids)
   /// `stop_reason.event_ids` field.
   final String toolUseId;
+
   /// The result content returned by the tool.
   final List<BetaManagedAgentsToolResultContentBlock>? content;
+
   /// Whether the tool execution resulted in an error.
   final bool? isError;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -41,34 +45,54 @@ class BetaManagedAgentsUserToolResultEventParams implements SdkJsonModel {
     Object? toolUseId = sdkOmittedValue,
     Object? content = sdkOmittedValue,
     Object? isError = sdkOmittedValue,
-  }) => BetaManagedAgentsUserToolResultEventParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsUserToolResultEventParamsType,
-    toolUseId: identical(toolUseId, sdkOmittedValue) ? this.toolUseId : toolUseId as String,
-    content: identical(
-      content,
-      sdkOmittedValue,
-    ) ? this.content : content as List<BetaManagedAgentsToolResultContentBlock>?,
-    isError: identical(isError, sdkOmittedValue) ? this.isError : isError as bool?,
-    clear: clear,
-  );
+  }) =>
+      BetaManagedAgentsUserToolResultEventParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsUserToolResultEventParamsType,
+        toolUseId: identical(toolUseId, sdkOmittedValue)
+            ? this.toolUseId
+            : toolUseId as String,
+        content: identical(
+          content,
+          sdkOmittedValue,
+        )
+            ? this.content
+            : content as List<BetaManagedAgentsToolResultContentBlock>?,
+        isError: identical(isError, sdkOmittedValue)
+            ? this.isError
+            : isError as bool?,
+        clear: clear,
+      );
 
-  factory BetaManagedAgentsUserToolResultEventParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsUserToolResultEventParams(
-    type: sdkRequired<BetaManagedAgentsUserToolResultEventParamsType>(
-      json['type'] != null ? BetaManagedAgentsUserToolResultEventParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    toolUseId: sdkRequired<String>(json['tool_use_id'] as String?, 'tool_use_id'),
-    content: (json['content'] as List?)?.map((e) => BetaManagedAgentsToolResultContentBlock.fromJson(e)).toList(),
-    isError: json['is_error'] as bool?,
-  ), json);
+  factory BetaManagedAgentsUserToolResultEventParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsUserToolResultEventParams(
+            type: sdkRequired<BetaManagedAgentsUserToolResultEventParamsType>(
+              json['type'] != null
+                  ? BetaManagedAgentsUserToolResultEventParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            toolUseId: sdkRequired<String>(
+                json['tool_use_id'] as String?, 'tool_use_id'),
+            content: (json['content'] as List?)
+                ?.map(
+                    (e) => BetaManagedAgentsToolResultContentBlock.fromJson(e))
+                .toList(),
+            isError: json['is_error'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'is_error'}),
-    'type': type.toJson(),
-    'tool_use_id': toolUseId,
-    if (content case final value?) 'content': value.map((item) => item.toJson()).toList(),
-    if (isError case final value?) 'is_error': value,
-  };
+        ...sdkClearedFields(clear, const {'is_error'}),
+        'type': type.toJson(),
+        'tool_use_id': toolUseId,
+        if (content case final value?)
+          'content': value.map((item) => item.toJson()).toList(),
+        if (isError case final value?) 'is_error': value,
+      };
 }

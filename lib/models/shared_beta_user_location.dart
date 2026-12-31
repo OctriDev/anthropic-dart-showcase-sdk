@@ -7,7 +7,9 @@ part of 'shared_beta_user.dart';
 sealed class BetaUserLocationCity extends SdkUnion {
   const BetaUserLocationCity();
   factory BetaUserLocationCity.fromJson(Object? json) {
-    if (json is String) { return BetaUserLocationCityString(json); }
+    if (json is String) {
+      return BetaUserLocationCityString(json);
+    }
     throw FormatException("No variant matched for BetaUserLocationCity");
   }
 }
@@ -15,13 +17,16 @@ sealed class BetaUserLocationCity extends SdkUnion {
 final class BetaUserLocationCityString extends BetaUserLocationCity {
   final String value;
   const BetaUserLocationCityString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaUserLocationCountry extends SdkUnion {
   const BetaUserLocationCountry();
   factory BetaUserLocationCountry.fromJson(Object? json) {
-    if (json is String) { return BetaUserLocationCountryString(json); }
+    if (json is String) {
+      return BetaUserLocationCountryString(json);
+    }
     throw FormatException("No variant matched for BetaUserLocationCountry");
   }
 }
@@ -29,13 +34,16 @@ sealed class BetaUserLocationCountry extends SdkUnion {
 final class BetaUserLocationCountryString extends BetaUserLocationCountry {
   final String value;
   const BetaUserLocationCountryString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaUserLocationRegion extends SdkUnion {
   const BetaUserLocationRegion();
   factory BetaUserLocationRegion.fromJson(Object? json) {
-    if (json is String) { return BetaUserLocationRegionString(json); }
+    if (json is String) {
+      return BetaUserLocationRegionString(json);
+    }
     throw FormatException("No variant matched for BetaUserLocationRegion");
   }
 }
@@ -43,13 +51,16 @@ sealed class BetaUserLocationRegion extends SdkUnion {
 final class BetaUserLocationRegionString extends BetaUserLocationRegion {
   final String value;
   const BetaUserLocationRegionString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaUserLocationTimezone extends SdkUnion {
   const BetaUserLocationTimezone();
   factory BetaUserLocationTimezone.fromJson(Object? json) {
-    if (json is String) { return BetaUserLocationTimezoneString(json); }
+    if (json is String) {
+      return BetaUserLocationTimezoneString(json);
+    }
     throw FormatException("No variant matched for BetaUserLocationTimezone");
   }
 }
@@ -57,21 +68,27 @@ sealed class BetaUserLocationTimezone extends SdkUnion {
 final class BetaUserLocationTimezoneString extends BetaUserLocationTimezone {
   final String value;
   const BetaUserLocationTimezoneString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `BetaUserLocation` API schema.
 class BetaUserLocation implements SdkJsonModel {
   /// The city of the user.
   final String? city;
+
   /// The two letter [ISO country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) of the user.
   final String? country;
+
   /// The region of the user.
   final String? region;
+
   /// The [IANA timezone](https://nodatime.org/TimeZones) of the user.
   final String? timezone;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaUserLocationType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -98,33 +115,48 @@ class BetaUserLocation implements SdkJsonModel {
     Object? region = sdkOmittedValue,
     Object? timezone = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaUserLocation(
-    city: identical(city, sdkOmittedValue) ? this.city : city as String?,
-    country: identical(country, sdkOmittedValue) ? this.country : country as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    timezone: identical(timezone, sdkOmittedValue) ? this.timezone : timezone as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaUserLocationType,
-    clear: clear,
-  );
+  }) =>
+      BetaUserLocation(
+        city: identical(city, sdkOmittedValue) ? this.city : city as String?,
+        country: identical(country, sdkOmittedValue)
+            ? this.country
+            : country as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        timezone: identical(timezone, sdkOmittedValue)
+            ? this.timezone
+            : timezone as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaUserLocationType,
+        clear: clear,
+      );
 
-  factory BetaUserLocation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaUserLocation(
-    city: json['city'] as String?,
-    country: json['country'] as String?,
-    region: json['region'] as String?,
-    timezone: json['timezone'] as String?,
-    type: sdkRequired<BetaUserLocationType>(
-      json['type'] != null ? BetaUserLocationType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaUserLocation.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaUserLocation(
+            city: json['city'] as String?,
+            country: json['country'] as String?,
+            region: json['region'] as String?,
+            timezone: json['timezone'] as String?,
+            type: sdkRequired<BetaUserLocationType>(
+              json['type'] != null
+                  ? BetaUserLocationType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'city', 'country', 'region', 'timezone'}),
-    if (city case final value?) 'city': value,
-    if (country case final value?) 'country': value,
-    if (region case final value?) 'region': value,
-    if (timezone case final value?) 'timezone': value,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(
+            clear, const {'city', 'country', 'region', 'timezone'}),
+        if (city case final value?) 'city': value,
+        if (country case final value?) 'country': value,
+        if (region case final value?) 'region': value,
+        if (timezone case final value?) 'timezone': value,
+        'type': type.toJson(),
+      };
 }

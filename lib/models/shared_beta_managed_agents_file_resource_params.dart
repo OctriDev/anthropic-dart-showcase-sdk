@@ -7,25 +7,33 @@ part of 'shared_beta_managed_agents.dart';
 sealed class BetaManagedAgentsFileResourceParamsMountPath extends SdkUnion {
   const BetaManagedAgentsFileResourceParamsMountPath();
   factory BetaManagedAgentsFileResourceParamsMountPath.fromJson(Object? json) {
-    if (json is String) { return BetaManagedAgentsFileResourceParamsMountPathString(json); }
-    throw FormatException("No variant matched for BetaManagedAgentsFileResourceParamsMountPath");
+    if (json is String) {
+      return BetaManagedAgentsFileResourceParamsMountPathString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsFileResourceParamsMountPath");
   }
 }
 
-final class BetaManagedAgentsFileResourceParamsMountPathString extends BetaManagedAgentsFileResourceParamsMountPath {
+final class BetaManagedAgentsFileResourceParamsMountPathString
+    extends BetaManagedAgentsFileResourceParamsMountPath {
   final String value;
   const BetaManagedAgentsFileResourceParamsMountPathString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Mount a file uploaded via the Files API into the session.
 class BetaManagedAgentsFileResourceParams implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsFileResourceParamsType type;
+
   /// ID of a previously uploaded file.
   final String fileId;
+
   /// Mount path in the container. Defaults to `/mnt/session/uploads/&lt;file_id&gt;`.
   final String? mountPath;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -46,28 +54,40 @@ class BetaManagedAgentsFileResourceParams implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? fileId = sdkOmittedValue,
     Object? mountPath = sdkOmittedValue,
-  }) => BetaManagedAgentsFileResourceParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsFileResourceParamsType,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-    mountPath: identical(mountPath, sdkOmittedValue) ? this.mountPath : mountPath as String?,
-    clear: clear,
-  );
+  }) =>
+      BetaManagedAgentsFileResourceParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsFileResourceParamsType,
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+        mountPath: identical(mountPath, sdkOmittedValue)
+            ? this.mountPath
+            : mountPath as String?,
+        clear: clear,
+      );
 
-  factory BetaManagedAgentsFileResourceParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsFileResourceParams(
-    type: sdkRequired<BetaManagedAgentsFileResourceParamsType>(
-      json['type'] != null ? BetaManagedAgentsFileResourceParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-    mountPath: json['mount_path'] as String?,
-  ), json);
+  factory BetaManagedAgentsFileResourceParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsFileResourceParams(
+            type: sdkRequired<BetaManagedAgentsFileResourceParamsType>(
+              json['type'] != null
+                  ? BetaManagedAgentsFileResourceParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+            mountPath: json['mount_path'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'mount_path'}),
-    'type': type.toJson(),
-    'file_id': fileId,
-    if (mountPath case final value?) 'mount_path': value,
-  };
+        ...sdkClearedFields(clear, const {'mount_path'}),
+        'type': type.toJson(),
+        'file_id': fileId,
+        if (mountPath case final value?) 'mount_path': value,
+      };
 }

@@ -8,29 +8,39 @@ part of 'shared.dart';
 class URLImageSource implements SdkJsonModel {
   /// Required `string` value serialized in the `type` wire field.
   final URLImageSourceType type;
+
   /// Required `string` value serialized in the `url` wire field.
   final String url;
 
   const URLImageSource({required this.type, required this.url});
 
-  URLImageSource Function({URLImageSourceType type, String url}) get copyWith => _copyWith;
+  URLImageSource Function({URLImageSourceType type, String url}) get copyWith =>
+      _copyWith;
 
-  URLImageSource _copyWith({Object? type = sdkOmittedValue, Object? url = sdkOmittedValue}) => URLImageSource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as URLImageSourceType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  URLImageSource _copyWith(
+          {Object? type = sdkOmittedValue, Object? url = sdkOmittedValue}) =>
+      URLImageSource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as URLImageSourceType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory URLImageSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(URLImageSource(
-    type: sdkRequired<URLImageSourceType>(
-      json['type'] != null ? URLImageSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory URLImageSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      URLImageSource(
+        type: sdkRequired<URLImageSourceType>(
+          json['type'] != null
+              ? URLImageSourceType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'url': url,
-  };
+        'type': type.toJson(),
+        'url': url,
+      };
 }

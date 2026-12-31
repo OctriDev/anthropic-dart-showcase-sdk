@@ -9,12 +9,16 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsSessionThreadCreatedEvent implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionThreadCreatedEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// Timestamp when the thread was created.
   final String processedAt;
+
   /// Name of the callable agent the thread runs.
   final String agentName;
+
   /// Public `sthr_` ID of the newly created thread.
   final String sessionThreadId;
 
@@ -40,32 +44,50 @@ class BetaManagedAgentsSessionThreadCreatedEvent implements SdkJsonModel {
     Object? processedAt = sdkOmittedValue,
     Object? agentName = sdkOmittedValue,
     Object? sessionThreadId = sdkOmittedValue,
-  }) => BetaManagedAgentsSessionThreadCreatedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSessionThreadCreatedEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String,
-    agentName: identical(agentName, sdkOmittedValue) ? this.agentName : agentName as String,
-    sessionThreadId: identical(sessionThreadId, sdkOmittedValue) ? this.sessionThreadId : sessionThreadId as String,
-  );
+  }) =>
+      BetaManagedAgentsSessionThreadCreatedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSessionThreadCreatedEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String,
+        agentName: identical(agentName, sdkOmittedValue)
+            ? this.agentName
+            : agentName as String,
+        sessionThreadId: identical(sessionThreadId, sdkOmittedValue)
+            ? this.sessionThreadId
+            : sessionThreadId as String,
+      );
 
-  factory BetaManagedAgentsSessionThreadCreatedEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSessionThreadCreatedEvent(
-    type: sdkRequired<BetaManagedAgentsSessionThreadCreatedEventType>(
-      json['type'] != null ? BetaManagedAgentsSessionThreadCreatedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    processedAt: sdkRequired<String>(json['processed_at'] as String?, 'processed_at'),
-    agentName: sdkRequired<String>(json['agent_name'] as String?, 'agent_name'),
-    sessionThreadId: sdkRequired<String>(json['session_thread_id'] as String?, 'session_thread_id'),
-  ), json);
+  factory BetaManagedAgentsSessionThreadCreatedEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSessionThreadCreatedEvent(
+            type: sdkRequired<BetaManagedAgentsSessionThreadCreatedEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSessionThreadCreatedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            processedAt: sdkRequired<String>(
+                json['processed_at'] as String?, 'processed_at'),
+            agentName: sdkRequired<String>(
+                json['agent_name'] as String?, 'agent_name'),
+            sessionThreadId: sdkRequired<String>(
+                json['session_thread_id'] as String?, 'session_thread_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'processed_at': processedAt,
-    'agent_name': agentName,
-    'session_thread_id': sessionThreadId,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'processed_at': processedAt,
+        'agent_name': agentName,
+        'session_thread_id': sessionThreadId,
+      };
 }

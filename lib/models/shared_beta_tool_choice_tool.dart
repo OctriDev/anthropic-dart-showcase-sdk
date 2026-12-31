@@ -9,12 +9,15 @@ class BetaToolChoiceTool implements SdkJsonModel {
   /// Whether to disable parallel tool use.
   /// Defaults to `false`. If set to `true`, the model will output exactly one tool use.
   final bool? disableParallelToolUse;
+
   /// The name of the tool to use.
   final String name;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaToolChoiceToolType type;
 
-  const BetaToolChoiceTool({this.disableParallelToolUse, required this.name, required this.type});
+  const BetaToolChoiceTool(
+      {this.disableParallelToolUse, required this.name, required this.type});
 
   BetaToolChoiceTool Function({
     bool? disableParallelToolUse,
@@ -26,28 +29,39 @@ class BetaToolChoiceTool implements SdkJsonModel {
     Object? disableParallelToolUse = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaToolChoiceTool(
-    disableParallelToolUse: identical(
-      disableParallelToolUse,
-      sdkOmittedValue,
-    ) ? this.disableParallelToolUse : disableParallelToolUse as bool?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaToolChoiceToolType,
-  );
+  }) =>
+      BetaToolChoiceTool(
+        disableParallelToolUse: identical(
+          disableParallelToolUse,
+          sdkOmittedValue,
+        )
+            ? this.disableParallelToolUse
+            : disableParallelToolUse as bool?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaToolChoiceToolType,
+      );
 
-  factory BetaToolChoiceTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaToolChoiceTool(
-    disableParallelToolUse: json['disable_parallel_tool_use'] as bool?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    type: sdkRequired<BetaToolChoiceToolType>(
-      json['type'] != null ? BetaToolChoiceToolType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaToolChoiceTool.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaToolChoiceTool(
+            disableParallelToolUse: json['disable_parallel_tool_use'] as bool?,
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            type: sdkRequired<BetaToolChoiceToolType>(
+              json['type'] != null
+                  ? BetaToolChoiceToolType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (disableParallelToolUse case final value?) 'disable_parallel_tool_use': value,
-    'name': name,
-    'type': type.toJson(),
-  };
+        if (disableParallelToolUse case final value?)
+          'disable_parallel_tool_use': value,
+        'name': name,
+        'type': type.toJson(),
+      };
 }

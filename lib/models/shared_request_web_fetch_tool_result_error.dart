@@ -8,10 +8,12 @@ part of 'shared_request_web.dart';
 class RequestWebFetchToolResultError implements SdkJsonModel {
   /// Required enumerated value serialized in the `error_code` wire field.
   final WebFetchToolResultErrorCode errorCode;
+
   /// Required `string` value serialized in the `type` wire field.
   final RequestWebFetchToolResultErrorType type;
 
-  const RequestWebFetchToolResultError({required this.errorCode, required this.type});
+  const RequestWebFetchToolResultError(
+      {required this.errorCode, required this.type});
 
   RequestWebFetchToolResultError Function({
     WebFetchToolResultErrorCode errorCode,
@@ -21,26 +23,39 @@ class RequestWebFetchToolResultError implements SdkJsonModel {
   RequestWebFetchToolResultError _copyWith({
     Object? errorCode = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RequestWebFetchToolResultError(
-    errorCode: identical(errorCode, sdkOmittedValue) ? this.errorCode : errorCode as WebFetchToolResultErrorCode,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RequestWebFetchToolResultErrorType,
-  );
+  }) =>
+      RequestWebFetchToolResultError(
+        errorCode: identical(errorCode, sdkOmittedValue)
+            ? this.errorCode
+            : errorCode as WebFetchToolResultErrorCode,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RequestWebFetchToolResultErrorType,
+      );
 
   factory RequestWebFetchToolResultError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RequestWebFetchToolResultError(
-    errorCode: sdkRequired<WebFetchToolResultErrorCode>(
-      json['error_code'] != null ? WebFetchToolResultErrorCode.fromJson(json['error_code'] as String) : null,
-      'error_code',
-    ),
-    type: sdkRequired<RequestWebFetchToolResultErrorType>(
-      json['type'] != null ? RequestWebFetchToolResultErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          RequestWebFetchToolResultError(
+            errorCode: sdkRequired<WebFetchToolResultErrorCode>(
+              json['error_code'] != null
+                  ? WebFetchToolResultErrorCode.fromJson(
+                      json['error_code'] as String)
+                  : null,
+              'error_code',
+            ),
+            type: sdkRequired<RequestWebFetchToolResultErrorType>(
+              json['type'] != null
+                  ? RequestWebFetchToolResultErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'error_code': errorCode.toJson(),
-    'type': type.toJson(),
-  };
+        'error_code': errorCode.toJson(),
+        'type': type.toJson(),
+      };
 }

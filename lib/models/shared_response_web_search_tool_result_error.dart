@@ -8,10 +8,12 @@ part of 'shared_response_web.dart';
 class ResponseWebSearchToolResultError implements SdkJsonModel {
   /// Required enumerated value serialized in the `error_code` wire field.
   final WebSearchToolResultErrorCode errorCode;
+
   /// Required `string` value serialized in the `type` wire field.
   final ResponseWebSearchToolResultErrorType type;
 
-  const ResponseWebSearchToolResultError({required this.errorCode, required this.type});
+  const ResponseWebSearchToolResultError(
+      {required this.errorCode, required this.type});
 
   ResponseWebSearchToolResultError Function({
     WebSearchToolResultErrorCode errorCode,
@@ -21,26 +23,40 @@ class ResponseWebSearchToolResultError implements SdkJsonModel {
   ResponseWebSearchToolResultError _copyWith({
     Object? errorCode = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseWebSearchToolResultError(
-    errorCode: identical(errorCode, sdkOmittedValue) ? this.errorCode : errorCode as WebSearchToolResultErrorCode,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseWebSearchToolResultErrorType,
-  );
+  }) =>
+      ResponseWebSearchToolResultError(
+        errorCode: identical(errorCode, sdkOmittedValue)
+            ? this.errorCode
+            : errorCode as WebSearchToolResultErrorCode,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseWebSearchToolResultErrorType,
+      );
 
-  factory ResponseWebSearchToolResultError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseWebSearchToolResultError(
-    errorCode: sdkRequired<WebSearchToolResultErrorCode>(
-      json['error_code'] != null ? WebSearchToolResultErrorCode.fromJson(json['error_code'] as String) : null,
-      'error_code',
-    ),
-    type: sdkRequired<ResponseWebSearchToolResultErrorType>(
-      json['type'] != null ? ResponseWebSearchToolResultErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseWebSearchToolResultError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseWebSearchToolResultError(
+            errorCode: sdkRequired<WebSearchToolResultErrorCode>(
+              json['error_code'] != null
+                  ? WebSearchToolResultErrorCode.fromJson(
+                      json['error_code'] as String)
+                  : null,
+              'error_code',
+            ),
+            type: sdkRequired<ResponseWebSearchToolResultErrorType>(
+              json['type'] != null
+                  ? ResponseWebSearchToolResultErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'error_code': errorCode.toJson(),
-    'type': type.toJson(),
-  };
+        'error_code': errorCode.toJson(),
+        'type': type.toJson(),
+      };
 }

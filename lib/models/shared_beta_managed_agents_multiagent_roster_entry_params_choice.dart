@@ -4,9 +4,11 @@
 part of 'shared_beta_managed_agents.dart';
 
 // shared_beta_managed_agents domain models
-sealed class BetaManagedAgentsMultiagentRosterEntryParamsChoice extends SdkUnion {
+sealed class BetaManagedAgentsMultiagentRosterEntryParamsChoice
+    extends SdkUnion {
   const BetaManagedAgentsMultiagentRosterEntryParamsChoice();
-  factory BetaManagedAgentsMultiagentRosterEntryParamsChoice.fromJson(Object? json) {
+  factory BetaManagedAgentsMultiagentRosterEntryParamsChoice.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaManagedAgentsAgentParams.fromJson(json);
@@ -23,65 +25,71 @@ sealed class BetaManagedAgentsMultiagentRosterEntryParamsChoice extends SdkUnion
       try {
         final value = BetaManagedAgentsAdvisorParams.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsMultiagentRosterEntryParamsChoiceAdvisor(value);
+          return BetaManagedAgentsMultiagentRosterEntryParamsChoiceAdvisor(
+              value);
         }
       } catch (_) {}
     }
     try {
       return BetaManagedAgentsMultiagentRosterEntryParamsChoiceAgent(
-        BetaManagedAgentsAgentParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsAgentParams.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsMultiagentRosterEntryParamsChoiceSelf(
-        BetaManagedAgentsMultiagentSelfParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsMultiagentSelfParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsMultiagentRosterEntryParamsChoiceAdvisor(
-        BetaManagedAgentsAdvisorParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsAdvisorParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "agent",
-        "self",
-        "advisor",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "agent",
+          "self",
+          "advisor",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsMultiagentRosterEntryParamsChoice(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsMultiagentRosterEntryParamsChoice");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsMultiagentRosterEntryParamsChoice");
   }
 }
 
 final class BetaManagedAgentsMultiagentRosterEntryParamsChoiceAgent
-  extends BetaManagedAgentsMultiagentRosterEntryParamsChoice {
+    extends BetaManagedAgentsMultiagentRosterEntryParamsChoice {
   final BetaManagedAgentsAgentParams value;
   const BetaManagedAgentsMultiagentRosterEntryParamsChoiceAgent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsMultiagentRosterEntryParamsChoiceSelf
-  extends BetaManagedAgentsMultiagentRosterEntryParamsChoice {
+    extends BetaManagedAgentsMultiagentRosterEntryParamsChoice {
   final BetaManagedAgentsMultiagentSelfParams value;
   const BetaManagedAgentsMultiagentRosterEntryParamsChoiceSelf(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsMultiagentRosterEntryParamsChoiceAdvisor
-  extends BetaManagedAgentsMultiagentRosterEntryParamsChoice {
+    extends BetaManagedAgentsMultiagentRosterEntryParamsChoice {
   final BetaManagedAgentsAdvisorParams value;
   const BetaManagedAgentsMultiagentRosterEntryParamsChoiceAdvisor(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsMultiagentRosterEntryParamsChoice] whose `type` names no branch this SDK knows, kept as
 /// received.
 final class UnknownBetaManagedAgentsMultiagentRosterEntryParamsChoice
-  extends BetaManagedAgentsMultiagentRosterEntryParamsChoice {
+    extends BetaManagedAgentsMultiagentRosterEntryParamsChoice {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsMultiagentRosterEntryParamsChoice(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

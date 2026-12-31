@@ -11,22 +11,31 @@ class BetaManagedAgentsEffortMedium implements SdkJsonModel {
 
   const BetaManagedAgentsEffortMedium({required this.type});
 
-  BetaManagedAgentsEffortMedium Function({BetaManagedAgentsEffortMediumType type}) get copyWith => _copyWith;
+  BetaManagedAgentsEffortMedium Function(
+      {BetaManagedAgentsEffortMediumType type}) get copyWith => _copyWith;
 
-  BetaManagedAgentsEffortMedium _copyWith({Object? type = sdkOmittedValue}) => BetaManagedAgentsEffortMedium(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsEffortMediumType,
-  );
+  BetaManagedAgentsEffortMedium _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaManagedAgentsEffortMedium(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsEffortMediumType,
+      );
 
   factory BetaManagedAgentsEffortMedium.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsEffortMedium(
-    type: sdkRequired<BetaManagedAgentsEffortMediumType>(
-      json['type'] != null ? BetaManagedAgentsEffortMediumType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsEffortMedium(
+            type: sdkRequired<BetaManagedAgentsEffortMediumType>(
+              json['type'] != null
+                  ? BetaManagedAgentsEffortMediumType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

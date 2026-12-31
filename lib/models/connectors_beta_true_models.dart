@@ -8,8 +8,10 @@ part of 'connectors_beta_true.dart';
 class BetaAnalyticsConnectorActivity implements SdkJsonModel {
   /// Claude.ai activity metrics for a single connector on a given day.
   final BetaAnalyticsConnectorChatMetrics chatMetrics;
+
   /// Claude Code activity metrics for a single connector on a given day.
   final BetaAnalyticsConnectorClaudeCodeMetrics claudeCodeMetrics;
+
   /// Human-readable display name for rows whose `connector_name` is an opaque connector id rather than a readable name,
   /// resolved at request time from the organization's connectors (including connectors that have since been removed).
   /// `connector_name` remains the row's stable key for sorting and pagination, and `filter[]=connector_name:{value}`
@@ -18,20 +20,25 @@ class BetaAnalyticsConnectorActivity implements SdkJsonModel {
   /// name, when the id cannot be resolved to one of the organization's connectors, or when display-name resolution is
   /// not enabled for this organization.
   final String? connectorDisplayName;
+
   /// Name of the connector. Some rows carry an opaque connector id here instead of a readable name;
   /// `connector_display_name` holds the resolved name for those rows.
   final String connectorName;
+
   /// Cowork activity metrics for a single connector on a given day.
   final BetaAnalyticsConnectorCoworkMetrics coworkMetrics;
+
   /// Number of distinct users who used the connector on the requested day, or, in date-range mode, over the requested
   /// window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day
   /// values.
   final int distinctUserCount;
+
   /// Number of distinct users whose use of this connector on the requested day ran on their own individual credential,
   /// connected through their own consent flow. Companion bucket to `managed_auth_distinct_user_count`, which carries
   /// the measurement, attribution, and null rules. Users whose requests used no stored credential count in neither
   /// bucket.
   final int? individualAuthDistinctUserCount;
+
   /// Number of distinct users whose use of this connector on the requested day ran on Enterprise Managed Auth (an
   /// organization-managed credential provisioned through the organization's identity provider), read from the token
   /// record each request used. Null, never 0, when managed-auth reporting is not enabled for the organization, the
@@ -47,8 +54,10 @@ class BetaAnalyticsConnectorActivity implements SdkJsonModel {
   /// window starts on or after 2026-07-01, with the null-versus-0 and mint-event rules applying with the window in
   /// place of the day; a range starting earlier reports every managed-auth field as null, never a partial-window value.
   final int? managedAuthDistinctUserCount;
+
   /// Office Agent activity metrics for a single connector on a given day, broken out by Office product.
   final BetaAnalyticsConnectorOfficeMetrics officeMetrics;
+
   /// Product that produced this row's activity: one of `chat`, `claude_code`, `cowork`, or `office_agent` (the
   /// canonical Cost & Usage product naming; an `office_agent` row's per-surface breakdown is in its `office_metrics`).
   /// On `/plugins` only `cowork` and `claude_code` occur (the only surfaces with plugin attribution); on `/artifacts`
@@ -56,12 +65,15 @@ class BetaAnalyticsConnectorActivity implements SdkJsonModel {
   /// not support the product dimension (a `product` entry in `group_by[]` or `filter[]` there is rejected). Present
   /// only when the request grouped by `product`.
   final String? product;
+
   /// Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API spelling. Present only when the
   /// request grouped by `rbac_group_id`.
   final String? rbacGroupId;
+
   /// Resolved RBAC group display name, alongside `rbac_group_id` when name resolution is available. Null if the group
   /// has been deleted or its name could not be resolved; `rbac_group_id` remains the stable key.
   final String? rbacGroupName;
+
   /// Number of connector tool calls on the requested day whose trusted read-only annotation marked them read-only. Call
   /// count, not distinct users. Every call recorded on a classified surface lands in exactly one of `read_call_count`,
   /// `write_call_count`, or `unclassified_call_count`, so the three sum to the day's classified calls. Classification
@@ -72,14 +84,17 @@ class BetaAnalyticsConnectorActivity implements SdkJsonModel {
   /// window that extends before 2026-05-29 as null rather than summing only its covered days — date-range rollup mode
   /// (`starting_date`/`ending_date`) applies both rules server-side.
   final int? readCallCount;
+
   /// Number of connector tool calls on the requested day with no trusted read-only annotation — the annotation is
   /// optional in the MCP spec and is discarded when connector access controls are active, so unclassified calls are
   /// common. This field shows how much of the day's classified activity the read/write split actually covers. Call
   /// count, not distinct users. One of the three call-classification buckets; see `read_call_count` for the per-surface
   /// data-start dates, null conditions, and date-range guidance.
   final int? unclassifiedCallCount;
+
   /// Tagged user identifier (e.g. `user_...`). Present only when the request grouped by `user_id`.
   final String? userId;
+
   /// Number of connector tool calls on the requested day whose trusted read-only annotation marked them not read-only.
   /// Call count, not distinct users. One of the three call-classification buckets; see `read_call_count` for the
   /// per-surface data-start dates, null conditions, and date-range guidance.
@@ -140,111 +155,161 @@ class BetaAnalyticsConnectorActivity implements SdkJsonModel {
     Object? unclassifiedCallCount = sdkOmittedValue,
     Object? userId = sdkOmittedValue,
     Object? writeCallCount = sdkOmittedValue,
-  }) => BetaAnalyticsConnectorActivity(
-    chatMetrics: identical(
-      chatMetrics,
-      sdkOmittedValue,
-    ) ? this.chatMetrics : chatMetrics as BetaAnalyticsConnectorChatMetrics,
-    claudeCodeMetrics: identical(
-      claudeCodeMetrics,
-      sdkOmittedValue,
-    ) ? this.claudeCodeMetrics : claudeCodeMetrics as BetaAnalyticsConnectorClaudeCodeMetrics,
-    connectorDisplayName: identical(
-      connectorDisplayName,
-      sdkOmittedValue,
-    ) ? this.connectorDisplayName : connectorDisplayName as String?,
-    connectorName: identical(connectorName, sdkOmittedValue) ? this.connectorName : connectorName as String,
-    coworkMetrics: identical(
-      coworkMetrics,
-      sdkOmittedValue,
-    ) ? this.coworkMetrics : coworkMetrics as BetaAnalyticsConnectorCoworkMetrics,
-    distinctUserCount: identical(
-      distinctUserCount,
-      sdkOmittedValue,
-    ) ? this.distinctUserCount : distinctUserCount as int,
-    individualAuthDistinctUserCount: identical(
-      individualAuthDistinctUserCount,
-      sdkOmittedValue,
-    ) ? this.individualAuthDistinctUserCount : individualAuthDistinctUserCount as int?,
-    managedAuthDistinctUserCount: identical(
-      managedAuthDistinctUserCount,
-      sdkOmittedValue,
-    ) ? this.managedAuthDistinctUserCount : managedAuthDistinctUserCount as int?,
-    officeMetrics: identical(
-      officeMetrics,
-      sdkOmittedValue,
-    ) ? this.officeMetrics : officeMetrics as BetaAnalyticsConnectorOfficeMetrics,
-    product: identical(product, sdkOmittedValue) ? this.product : product as String?,
-    rbacGroupId: identical(rbacGroupId, sdkOmittedValue) ? this.rbacGroupId : rbacGroupId as String?,
-    rbacGroupName: identical(rbacGroupName, sdkOmittedValue) ? this.rbacGroupName : rbacGroupName as String?,
-    readCallCount: identical(readCallCount, sdkOmittedValue) ? this.readCallCount : readCallCount as int?,
-    unclassifiedCallCount: identical(
-      unclassifiedCallCount,
-      sdkOmittedValue,
-    ) ? this.unclassifiedCallCount : unclassifiedCallCount as int?,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-    writeCallCount: identical(writeCallCount, sdkOmittedValue) ? this.writeCallCount : writeCallCount as int?,
-  );
+  }) =>
+      BetaAnalyticsConnectorActivity(
+        chatMetrics: identical(
+          chatMetrics,
+          sdkOmittedValue,
+        )
+            ? this.chatMetrics
+            : chatMetrics as BetaAnalyticsConnectorChatMetrics,
+        claudeCodeMetrics: identical(
+          claudeCodeMetrics,
+          sdkOmittedValue,
+        )
+            ? this.claudeCodeMetrics
+            : claudeCodeMetrics as BetaAnalyticsConnectorClaudeCodeMetrics,
+        connectorDisplayName: identical(
+          connectorDisplayName,
+          sdkOmittedValue,
+        )
+            ? this.connectorDisplayName
+            : connectorDisplayName as String?,
+        connectorName: identical(connectorName, sdkOmittedValue)
+            ? this.connectorName
+            : connectorName as String,
+        coworkMetrics: identical(
+          coworkMetrics,
+          sdkOmittedValue,
+        )
+            ? this.coworkMetrics
+            : coworkMetrics as BetaAnalyticsConnectorCoworkMetrics,
+        distinctUserCount: identical(
+          distinctUserCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctUserCount
+            : distinctUserCount as int,
+        individualAuthDistinctUserCount: identical(
+          individualAuthDistinctUserCount,
+          sdkOmittedValue,
+        )
+            ? this.individualAuthDistinctUserCount
+            : individualAuthDistinctUserCount as int?,
+        managedAuthDistinctUserCount: identical(
+          managedAuthDistinctUserCount,
+          sdkOmittedValue,
+        )
+            ? this.managedAuthDistinctUserCount
+            : managedAuthDistinctUserCount as int?,
+        officeMetrics: identical(
+          officeMetrics,
+          sdkOmittedValue,
+        )
+            ? this.officeMetrics
+            : officeMetrics as BetaAnalyticsConnectorOfficeMetrics,
+        product: identical(product, sdkOmittedValue)
+            ? this.product
+            : product as String?,
+        rbacGroupId: identical(rbacGroupId, sdkOmittedValue)
+            ? this.rbacGroupId
+            : rbacGroupId as String?,
+        rbacGroupName: identical(rbacGroupName, sdkOmittedValue)
+            ? this.rbacGroupName
+            : rbacGroupName as String?,
+        readCallCount: identical(readCallCount, sdkOmittedValue)
+            ? this.readCallCount
+            : readCallCount as int?,
+        unclassifiedCallCount: identical(
+          unclassifiedCallCount,
+          sdkOmittedValue,
+        )
+            ? this.unclassifiedCallCount
+            : unclassifiedCallCount as int?,
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+        writeCallCount: identical(writeCallCount, sdkOmittedValue)
+            ? this.writeCallCount
+            : writeCallCount as int?,
+      );
 
   factory BetaAnalyticsConnectorActivity.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAnalyticsConnectorActivity(
-    chatMetrics: sdkRequired<BetaAnalyticsConnectorChatMetrics>(
-      json['chat_metrics'] != null ? BetaAnalyticsConnectorChatMetrics.fromJson(
-        json['chat_metrics'] as Map<String, dynamic>
-      ) : null,
-      'chat_metrics',
-    ),
-    claudeCodeMetrics: sdkRequired<BetaAnalyticsConnectorClaudeCodeMetrics>(
-      json['claude_code_metrics'] != null ? BetaAnalyticsConnectorClaudeCodeMetrics.fromJson(
-        json['claude_code_metrics'] as Map<String, dynamic>
-      ) : null,
-      'claude_code_metrics',
-    ),
-    connectorDisplayName: json['connector_display_name'] as String?,
-    connectorName: sdkRequired<String>(json['connector_name'] as String?, 'connector_name'),
-    coworkMetrics: sdkRequired<BetaAnalyticsConnectorCoworkMetrics>(
-      json['cowork_metrics'] != null ? BetaAnalyticsConnectorCoworkMetrics.fromJson(
-        json['cowork_metrics'] as Map<String, dynamic>
-      ) : null,
-      'cowork_metrics',
-    ),
-    distinctUserCount: sdkRequired<int>((json['distinct_user_count'] as num?)?.toInt(), 'distinct_user_count'),
-    individualAuthDistinctUserCount: (json['individual_auth_distinct_user_count'] as num?)?.toInt(),
-    managedAuthDistinctUserCount: (json['managed_auth_distinct_user_count'] as num?)?.toInt(),
-    officeMetrics: sdkRequired<BetaAnalyticsConnectorOfficeMetrics>(
-      json['office_metrics'] != null ? BetaAnalyticsConnectorOfficeMetrics.fromJson(
-        json['office_metrics'] as Map<String, dynamic>
-      ) : null,
-      'office_metrics',
-    ),
-    product: json['product'] as String?,
-    rbacGroupId: json['rbac_group_id'] as String?,
-    rbacGroupName: json['rbac_group_name'] as String?,
-    readCallCount: (json['read_call_count'] as num?)?.toInt(),
-    unclassifiedCallCount: (json['unclassified_call_count'] as num?)?.toInt(),
-    userId: json['user_id'] as String?,
-    writeCallCount: (json['write_call_count'] as num?)?.toInt(),
-  ), json);
+      sdkKeepRawJson(
+          BetaAnalyticsConnectorActivity(
+            chatMetrics: sdkRequired<BetaAnalyticsConnectorChatMetrics>(
+              json['chat_metrics'] != null
+                  ? BetaAnalyticsConnectorChatMetrics.fromJson(
+                      json['chat_metrics'] as Map<String, dynamic>)
+                  : null,
+              'chat_metrics',
+            ),
+            claudeCodeMetrics:
+                sdkRequired<BetaAnalyticsConnectorClaudeCodeMetrics>(
+              json['claude_code_metrics'] != null
+                  ? BetaAnalyticsConnectorClaudeCodeMetrics.fromJson(
+                      json['claude_code_metrics'] as Map<String, dynamic>)
+                  : null,
+              'claude_code_metrics',
+            ),
+            connectorDisplayName: json['connector_display_name'] as String?,
+            connectorName: sdkRequired<String>(
+                json['connector_name'] as String?, 'connector_name'),
+            coworkMetrics: sdkRequired<BetaAnalyticsConnectorCoworkMetrics>(
+              json['cowork_metrics'] != null
+                  ? BetaAnalyticsConnectorCoworkMetrics.fromJson(
+                      json['cowork_metrics'] as Map<String, dynamic>)
+                  : null,
+              'cowork_metrics',
+            ),
+            distinctUserCount: sdkRequired<int>(
+                (json['distinct_user_count'] as num?)?.toInt(),
+                'distinct_user_count'),
+            individualAuthDistinctUserCount:
+                (json['individual_auth_distinct_user_count'] as num?)?.toInt(),
+            managedAuthDistinctUserCount:
+                (json['managed_auth_distinct_user_count'] as num?)?.toInt(),
+            officeMetrics: sdkRequired<BetaAnalyticsConnectorOfficeMetrics>(
+              json['office_metrics'] != null
+                  ? BetaAnalyticsConnectorOfficeMetrics.fromJson(
+                      json['office_metrics'] as Map<String, dynamic>)
+                  : null,
+              'office_metrics',
+            ),
+            product: json['product'] as String?,
+            rbacGroupId: json['rbac_group_id'] as String?,
+            rbacGroupName: json['rbac_group_name'] as String?,
+            readCallCount: (json['read_call_count'] as num?)?.toInt(),
+            unclassifiedCallCount:
+                (json['unclassified_call_count'] as num?)?.toInt(),
+            userId: json['user_id'] as String?,
+            writeCallCount: (json['write_call_count'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'chat_metrics': chatMetrics.toJson(),
-    'claude_code_metrics': claudeCodeMetrics.toJson(),
-    if (connectorDisplayName case final value?) 'connector_display_name': value,
-    'connector_name': connectorName,
-    'cowork_metrics': coworkMetrics.toJson(),
-    'distinct_user_count': distinctUserCount,
-    if (individualAuthDistinctUserCount case final value?) 'individual_auth_distinct_user_count': value,
-    if (managedAuthDistinctUserCount case final value?) 'managed_auth_distinct_user_count': value,
-    'office_metrics': officeMetrics.toJson(),
-    if (product case final value?) 'product': value,
-    if (rbacGroupId case final value?) 'rbac_group_id': value,
-    if (rbacGroupName case final value?) 'rbac_group_name': value,
-    if (readCallCount case final value?) 'read_call_count': value,
-    if (unclassifiedCallCount case final value?) 'unclassified_call_count': value,
-    if (userId case final value?) 'user_id': value,
-    if (writeCallCount case final value?) 'write_call_count': value,
-  };
+        'chat_metrics': chatMetrics.toJson(),
+        'claude_code_metrics': claudeCodeMetrics.toJson(),
+        if (connectorDisplayName case final value?)
+          'connector_display_name': value,
+        'connector_name': connectorName,
+        'cowork_metrics': coworkMetrics.toJson(),
+        'distinct_user_count': distinctUserCount,
+        if (individualAuthDistinctUserCount case final value?)
+          'individual_auth_distinct_user_count': value,
+        if (managedAuthDistinctUserCount case final value?)
+          'managed_auth_distinct_user_count': value,
+        'office_metrics': officeMetrics.toJson(),
+        if (product case final value?) 'product': value,
+        if (rbacGroupId case final value?) 'rbac_group_id': value,
+        if (rbacGroupName case final value?) 'rbac_group_name': value,
+        if (readCallCount case final value?) 'read_call_count': value,
+        if (unclassifiedCallCount case final value?)
+          'unclassified_call_count': value,
+        if (userId case final value?) 'user_id': value,
+        if (writeCallCount case final value?) 'write_call_count': value,
+      };
 }
 
 /// Claude.ai activity metrics for a single connector on a given day.
@@ -253,28 +318,38 @@ class BetaAnalyticsConnectorChatMetrics implements SdkJsonModel {
   /// date-range mode. Null on aggregated rows where a distinct count cannot be computed.
   final int? distinctConversationConnectorUsedCount;
 
-  const BetaAnalyticsConnectorChatMetrics({required this.distinctConversationConnectorUsedCount});
+  const BetaAnalyticsConnectorChatMetrics(
+      {required this.distinctConversationConnectorUsedCount});
 
-  BetaAnalyticsConnectorChatMetrics Function({int? distinctConversationConnectorUsedCount}) get copyWith => _copyWith;
+  BetaAnalyticsConnectorChatMetrics Function(
+      {int? distinctConversationConnectorUsedCount}) get copyWith => _copyWith;
 
-  BetaAnalyticsConnectorChatMetrics _copyWith({
-    Object? distinctConversationConnectorUsedCount = sdkOmittedValue
-  }) => BetaAnalyticsConnectorChatMetrics(
-    distinctConversationConnectorUsedCount: identical(
-      distinctConversationConnectorUsedCount,
-      sdkOmittedValue,
-    ) ? this.distinctConversationConnectorUsedCount : distinctConversationConnectorUsedCount as int?,
-  );
+  BetaAnalyticsConnectorChatMetrics _copyWith(
+          {Object? distinctConversationConnectorUsedCount = sdkOmittedValue}) =>
+      BetaAnalyticsConnectorChatMetrics(
+        distinctConversationConnectorUsedCount: identical(
+          distinctConversationConnectorUsedCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctConversationConnectorUsedCount
+            : distinctConversationConnectorUsedCount as int?,
+      );
 
-  factory BetaAnalyticsConnectorChatMetrics.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAnalyticsConnectorChatMetrics(
-    distinctConversationConnectorUsedCount: (json['distinct_conversation_connector_used_count'] as num?)?.toInt(),
-  ), json);
+  factory BetaAnalyticsConnectorChatMetrics.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAnalyticsConnectorChatMetrics(
+            distinctConversationConnectorUsedCount:
+                (json['distinct_conversation_connector_used_count'] as num?)
+                    ?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'distinct_conversation_connector_used_count': distinctConversationConnectorUsedCount,
-  };
+        'distinct_conversation_connector_used_count':
+            distinctConversationConnectorUsedCount,
+      };
 }
 
 /// Claude Code activity metrics for a single connector on a given day.
@@ -283,28 +358,38 @@ class BetaAnalyticsConnectorClaudeCodeMetrics implements SdkJsonModel {
   /// in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
   final int? distinctSessionConnectorUsedCount;
 
-  const BetaAnalyticsConnectorClaudeCodeMetrics({required this.distinctSessionConnectorUsedCount});
+  const BetaAnalyticsConnectorClaudeCodeMetrics(
+      {required this.distinctSessionConnectorUsedCount});
 
-  BetaAnalyticsConnectorClaudeCodeMetrics Function({int? distinctSessionConnectorUsedCount}) get copyWith => _copyWith;
+  BetaAnalyticsConnectorClaudeCodeMetrics Function(
+      {int? distinctSessionConnectorUsedCount}) get copyWith => _copyWith;
 
-  BetaAnalyticsConnectorClaudeCodeMetrics _copyWith({
-    Object? distinctSessionConnectorUsedCount = sdkOmittedValue
-  }) => BetaAnalyticsConnectorClaudeCodeMetrics(
-    distinctSessionConnectorUsedCount: identical(
-      distinctSessionConnectorUsedCount,
-      sdkOmittedValue,
-    ) ? this.distinctSessionConnectorUsedCount : distinctSessionConnectorUsedCount as int?,
-  );
+  BetaAnalyticsConnectorClaudeCodeMetrics _copyWith(
+          {Object? distinctSessionConnectorUsedCount = sdkOmittedValue}) =>
+      BetaAnalyticsConnectorClaudeCodeMetrics(
+        distinctSessionConnectorUsedCount: identical(
+          distinctSessionConnectorUsedCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctSessionConnectorUsedCount
+            : distinctSessionConnectorUsedCount as int?,
+      );
 
-  factory BetaAnalyticsConnectorClaudeCodeMetrics.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAnalyticsConnectorClaudeCodeMetrics(
-    distinctSessionConnectorUsedCount: (json['distinct_session_connector_used_count'] as num?)?.toInt(),
-  ), json);
+  factory BetaAnalyticsConnectorClaudeCodeMetrics.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAnalyticsConnectorClaudeCodeMetrics(
+            distinctSessionConnectorUsedCount:
+                (json['distinct_session_connector_used_count'] as num?)
+                    ?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'distinct_session_connector_used_count': distinctSessionConnectorUsedCount,
-  };
+        'distinct_session_connector_used_count':
+            distinctSessionConnectorUsedCount,
+      };
 }
 
 /// Cowork activity metrics for a single connector on a given day.
@@ -313,38 +398,51 @@ class BetaAnalyticsConnectorCoworkMetrics implements SdkJsonModel {
   /// date-range mode. Null on aggregated rows where a distinct count cannot be computed.
   final int? distinctSessionConnectorUsedCount;
 
-  const BetaAnalyticsConnectorCoworkMetrics({required this.distinctSessionConnectorUsedCount});
+  const BetaAnalyticsConnectorCoworkMetrics(
+      {required this.distinctSessionConnectorUsedCount});
 
-  BetaAnalyticsConnectorCoworkMetrics Function({int? distinctSessionConnectorUsedCount}) get copyWith => _copyWith;
+  BetaAnalyticsConnectorCoworkMetrics Function(
+      {int? distinctSessionConnectorUsedCount}) get copyWith => _copyWith;
 
-  BetaAnalyticsConnectorCoworkMetrics _copyWith({
-    Object? distinctSessionConnectorUsedCount = sdkOmittedValue
-  }) => BetaAnalyticsConnectorCoworkMetrics(
-    distinctSessionConnectorUsedCount: identical(
-      distinctSessionConnectorUsedCount,
-      sdkOmittedValue,
-    ) ? this.distinctSessionConnectorUsedCount : distinctSessionConnectorUsedCount as int?,
-  );
+  BetaAnalyticsConnectorCoworkMetrics _copyWith(
+          {Object? distinctSessionConnectorUsedCount = sdkOmittedValue}) =>
+      BetaAnalyticsConnectorCoworkMetrics(
+        distinctSessionConnectorUsedCount: identical(
+          distinctSessionConnectorUsedCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctSessionConnectorUsedCount
+            : distinctSessionConnectorUsedCount as int?,
+      );
 
-  factory BetaAnalyticsConnectorCoworkMetrics.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAnalyticsConnectorCoworkMetrics(
-    distinctSessionConnectorUsedCount: (json['distinct_session_connector_used_count'] as num?)?.toInt(),
-  ), json);
+  factory BetaAnalyticsConnectorCoworkMetrics.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAnalyticsConnectorCoworkMetrics(
+            distinctSessionConnectorUsedCount:
+                (json['distinct_session_connector_used_count'] as num?)
+                    ?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'distinct_session_connector_used_count': distinctSessionConnectorUsedCount,
-  };
+        'distinct_session_connector_used_count':
+            distinctSessionConnectorUsedCount,
+      };
 }
 
 /// Office Agent activity metrics for a single connector on a given day, broken out by Office product.
 class BetaAnalyticsConnectorOfficeMetrics implements SdkJsonModel {
   /// Office Agent activity metrics for a single connector on a given day within one Office product.
   final BetaAnalyticsConnectorOfficeProductMetrics excel;
+
   /// Office Agent activity metrics for a single connector on a given day within one Office product.
   final BetaAnalyticsConnectorOfficeProductMetrics outlook;
+
   /// Office Agent activity metrics for a single connector on a given day within one Office product.
   final BetaAnalyticsConnectorOfficeProductMetrics powerpoint;
+
   /// Office Agent activity metrics for a single connector on a given day within one Office product.
   final BetaAnalyticsConnectorOfficeProductMetrics word;
 
@@ -367,51 +465,67 @@ class BetaAnalyticsConnectorOfficeMetrics implements SdkJsonModel {
     Object? outlook = sdkOmittedValue,
     Object? powerpoint = sdkOmittedValue,
     Object? word = sdkOmittedValue,
-  }) => BetaAnalyticsConnectorOfficeMetrics(
-    excel: identical(excel, sdkOmittedValue) ? this.excel : excel as BetaAnalyticsConnectorOfficeProductMetrics,
-    outlook: identical(outlook, sdkOmittedValue) ? this.outlook : outlook as BetaAnalyticsConnectorOfficeProductMetrics,
-    powerpoint: identical(
-      powerpoint,
-      sdkOmittedValue,
-    ) ? this.powerpoint : powerpoint as BetaAnalyticsConnectorOfficeProductMetrics,
-    word: identical(word, sdkOmittedValue) ? this.word : word as BetaAnalyticsConnectorOfficeProductMetrics,
-  );
+  }) =>
+      BetaAnalyticsConnectorOfficeMetrics(
+        excel: identical(excel, sdkOmittedValue)
+            ? this.excel
+            : excel as BetaAnalyticsConnectorOfficeProductMetrics,
+        outlook: identical(outlook, sdkOmittedValue)
+            ? this.outlook
+            : outlook as BetaAnalyticsConnectorOfficeProductMetrics,
+        powerpoint: identical(
+          powerpoint,
+          sdkOmittedValue,
+        )
+            ? this.powerpoint
+            : powerpoint as BetaAnalyticsConnectorOfficeProductMetrics,
+        word: identical(word, sdkOmittedValue)
+            ? this.word
+            : word as BetaAnalyticsConnectorOfficeProductMetrics,
+      );
 
-  factory BetaAnalyticsConnectorOfficeMetrics.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAnalyticsConnectorOfficeMetrics(
-    excel: sdkRequired<BetaAnalyticsConnectorOfficeProductMetrics>(
-      json['excel'] != null
-        ? BetaAnalyticsConnectorOfficeProductMetrics.fromJson(json['excel'] as Map<String, dynamic>)
-        : null,
-      'excel',
-    ),
-    outlook: sdkRequired<BetaAnalyticsConnectorOfficeProductMetrics>(
-      json['outlook'] != null
-        ? BetaAnalyticsConnectorOfficeProductMetrics.fromJson(json['outlook'] as Map<String, dynamic>)
-        : null,
-      'outlook',
-    ),
-    powerpoint: sdkRequired<BetaAnalyticsConnectorOfficeProductMetrics>(
-      json['powerpoint'] != null ? BetaAnalyticsConnectorOfficeProductMetrics.fromJson(
-        json['powerpoint'] as Map<String, dynamic>
-      ) : null,
-      'powerpoint',
-    ),
-    word: sdkRequired<BetaAnalyticsConnectorOfficeProductMetrics>(
-      json['word'] != null
-        ? BetaAnalyticsConnectorOfficeProductMetrics.fromJson(json['word'] as Map<String, dynamic>)
-        : null,
-      'word',
-    ),
-  ), json);
+  factory BetaAnalyticsConnectorOfficeMetrics.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAnalyticsConnectorOfficeMetrics(
+            excel: sdkRequired<BetaAnalyticsConnectorOfficeProductMetrics>(
+              json['excel'] != null
+                  ? BetaAnalyticsConnectorOfficeProductMetrics.fromJson(
+                      json['excel'] as Map<String, dynamic>)
+                  : null,
+              'excel',
+            ),
+            outlook: sdkRequired<BetaAnalyticsConnectorOfficeProductMetrics>(
+              json['outlook'] != null
+                  ? BetaAnalyticsConnectorOfficeProductMetrics.fromJson(
+                      json['outlook'] as Map<String, dynamic>)
+                  : null,
+              'outlook',
+            ),
+            powerpoint: sdkRequired<BetaAnalyticsConnectorOfficeProductMetrics>(
+              json['powerpoint'] != null
+                  ? BetaAnalyticsConnectorOfficeProductMetrics.fromJson(
+                      json['powerpoint'] as Map<String, dynamic>)
+                  : null,
+              'powerpoint',
+            ),
+            word: sdkRequired<BetaAnalyticsConnectorOfficeProductMetrics>(
+              json['word'] != null
+                  ? BetaAnalyticsConnectorOfficeProductMetrics.fromJson(
+                      json['word'] as Map<String, dynamic>)
+                  : null,
+              'word',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'excel': excel.toJson(),
-    'outlook': outlook.toJson(),
-    'powerpoint': powerpoint.toJson(),
-    'word': word.toJson(),
-  };
+        'excel': excel.toJson(),
+        'outlook': outlook.toJson(),
+        'powerpoint': powerpoint.toJson(),
+        'word': word.toJson(),
+      };
 }
 
 /// Office Agent activity metrics for a single connector on a given day within one Office product.
@@ -420,40 +534,50 @@ class BetaAnalyticsConnectorOfficeProductMetrics implements SdkJsonModel {
   /// in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
   final int? distinctSessionConnectorUsedCount;
 
-  const BetaAnalyticsConnectorOfficeProductMetrics({required this.distinctSessionConnectorUsedCount});
+  const BetaAnalyticsConnectorOfficeProductMetrics(
+      {required this.distinctSessionConnectorUsedCount});
 
   BetaAnalyticsConnectorOfficeProductMetrics Function(
-    {int? distinctSessionConnectorUsedCount}
-  ) get copyWith => _copyWith;
+      {int? distinctSessionConnectorUsedCount}) get copyWith => _copyWith;
 
-  BetaAnalyticsConnectorOfficeProductMetrics _copyWith({
-    Object? distinctSessionConnectorUsedCount = sdkOmittedValue
-  }) => BetaAnalyticsConnectorOfficeProductMetrics(
-    distinctSessionConnectorUsedCount: identical(
-      distinctSessionConnectorUsedCount,
-      sdkOmittedValue,
-    ) ? this.distinctSessionConnectorUsedCount : distinctSessionConnectorUsedCount as int?,
-  );
+  BetaAnalyticsConnectorOfficeProductMetrics _copyWith(
+          {Object? distinctSessionConnectorUsedCount = sdkOmittedValue}) =>
+      BetaAnalyticsConnectorOfficeProductMetrics(
+        distinctSessionConnectorUsedCount: identical(
+          distinctSessionConnectorUsedCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctSessionConnectorUsedCount
+            : distinctSessionConnectorUsedCount as int?,
+      );
 
-  factory BetaAnalyticsConnectorOfficeProductMetrics.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAnalyticsConnectorOfficeProductMetrics(
-    distinctSessionConnectorUsedCount: (json['distinct_session_connector_used_count'] as num?)?.toInt(),
-  ), json);
+  factory BetaAnalyticsConnectorOfficeProductMetrics.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAnalyticsConnectorOfficeProductMetrics(
+            distinctSessionConnectorUsedCount:
+                (json['distinct_session_connector_used_count'] as num?)
+                    ?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'distinct_session_connector_used_count': distinctSessionConnectorUsedCount,
-  };
+        'distinct_session_connector_used_count':
+            distinctSessionConnectorUsedCount,
+      };
 }
 
 /// Response for GET /v1/organizations/analytics/connectors.
 class BetaAnalyticsConnectorsResponse implements SdkJsonModel {
   /// Required array value serialized in the `data` wire field.
   final List<BetaAnalyticsConnectorActivity> data;
+
   /// Opaque cursor for the next page, or null if no more results
   final String? nextPage;
 
-  const BetaAnalyticsConnectorsResponse({required this.data, required this.nextPage});
+  const BetaAnalyticsConnectorsResponse(
+      {required this.data, required this.nextPage});
 
   BetaAnalyticsConnectorsResponse Function({
     List<BetaAnalyticsConnectorActivity> data,
@@ -463,47 +587,63 @@ class BetaAnalyticsConnectorsResponse implements SdkJsonModel {
   BetaAnalyticsConnectorsResponse _copyWith({
     Object? data = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaAnalyticsConnectorsResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaAnalyticsConnectorActivity>,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaAnalyticsConnectorsResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaAnalyticsConnectorActivity>,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
   factory BetaAnalyticsConnectorsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAnalyticsConnectorsResponse(
-    data: sdkRequired<List<BetaAnalyticsConnectorActivity>>(
-      (json['data'] as List?)?.map((e) => BetaAnalyticsConnectorActivity.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    nextPage: json['next_page'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          BetaAnalyticsConnectorsResponse(
+            data: sdkRequired<List<BetaAnalyticsConnectorActivity>>(
+              (json['data'] as List?)
+                  ?.map((e) => BetaAnalyticsConnectorActivity.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'next_page': nextPage,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'next_page': nextPage,
+      };
 }
 
 final class ListBetaOrganizationsAnalyticsConnectorsGroupBy {
-
   final String value;
 
   const ListBetaOrganizationsAnalyticsConnectorsGroupBy._(this.value);
 
-  factory ListBetaOrganizationsAnalyticsConnectorsGroupBy.fromJson(String value) =>
-    ListBetaOrganizationsAnalyticsConnectorsGroupBy._(value);
+  factory ListBetaOrganizationsAnalyticsConnectorsGroupBy.fromJson(
+          String value) =>
+      ListBetaOrganizationsAnalyticsConnectorsGroupBy._(value);
 
-  static const product = ListBetaOrganizationsAnalyticsConnectorsGroupBy._('product');
-  static const rbacGroupId = ListBetaOrganizationsAnalyticsConnectorsGroupBy._('rbac_group_id');
-  static const userId = ListBetaOrganizationsAnalyticsConnectorsGroupBy._('user_id');
+  static const product =
+      ListBetaOrganizationsAnalyticsConnectorsGroupBy._('product');
+  static const rbacGroupId =
+      ListBetaOrganizationsAnalyticsConnectorsGroupBy._('rbac_group_id');
+  static const userId =
+      ListBetaOrganizationsAnalyticsConnectorsGroupBy._('user_id');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ListBetaOrganizationsAnalyticsConnectorsGroupBy && other.value == value;
+  bool operator ==(Object other) =>
+      other is ListBetaOrganizationsAnalyticsConnectorsGroupBy &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -13,19 +13,26 @@ class BetaExternalKey implements SdkJsonModel {
   /// workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by
   /// the encryption path; an `unattached` config is inert and can be deleted.
   final BetaExternalKeyAttachment attachment;
+
   /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// Human-friendly display name. Null if none was set.
   final String? displayName;
+
   /// Data residency geo. Selects which regional validator handles this key's encrypt/decrypt roundtrips.
   final String geo;
+
   /// Identifier of the external key config. A tagged ID prefixed `ekey_`, or — for organizations on the Claude Platform
   /// on AWS — the AWS KMS key ARN.
   final String id;
+
   /// KMS provider identity and auth coordinates.
   final BetaExternalKeyProviderConfig providerConfig;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaExternalKeyType type;
+
   /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
 
@@ -60,51 +67,74 @@ class BetaExternalKey implements SdkJsonModel {
     Object? providerConfig = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => BetaExternalKey(
-    attachment: identical(attachment, sdkOmittedValue) ? this.attachment : attachment as BetaExternalKeyAttachment,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    displayName: identical(displayName, sdkOmittedValue) ? this.displayName : displayName as String?,
-    geo: identical(geo, sdkOmittedValue) ? this.geo : geo as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    providerConfig: identical(
-      providerConfig,
-      sdkOmittedValue,
-    ) ? this.providerConfig : providerConfig as BetaExternalKeyProviderConfig,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaExternalKeyType,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      BetaExternalKey(
+        attachment: identical(attachment, sdkOmittedValue)
+            ? this.attachment
+            : attachment as BetaExternalKeyAttachment,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        displayName: identical(displayName, sdkOmittedValue)
+            ? this.displayName
+            : displayName as String?,
+        geo: identical(geo, sdkOmittedValue) ? this.geo : geo as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        providerConfig: identical(
+          providerConfig,
+          sdkOmittedValue,
+        )
+            ? this.providerConfig
+            : providerConfig as BetaExternalKeyProviderConfig,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaExternalKeyType,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory BetaExternalKey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaExternalKey(
-    attachment: sdkRequired<BetaExternalKeyAttachment>(
-      json['attachment'] != null ? BetaExternalKeyAttachment.fromJson(json['attachment']) : null,
-      'attachment',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    displayName: json['display_name'] as String?,
-    geo: sdkRequired<String>(json['geo'] as String?, 'geo'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    providerConfig: sdkRequired<BetaExternalKeyProviderConfig>(
-      json['provider_config'] != null ? BetaExternalKeyProviderConfig.fromJson(json['provider_config']) : null,
-      'provider_config',
-    ),
-    type: sdkRequired<BetaExternalKeyType>(
-      json['type'] != null ? BetaExternalKeyType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory BetaExternalKey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaExternalKey(
+        attachment: sdkRequired<BetaExternalKeyAttachment>(
+          json['attachment'] != null
+              ? BetaExternalKeyAttachment.fromJson(json['attachment'])
+              : null,
+          'attachment',
+        ),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        displayName: json['display_name'] as String?,
+        geo: sdkRequired<String>(json['geo'] as String?, 'geo'),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        providerConfig: sdkRequired<BetaExternalKeyProviderConfig>(
+          json['provider_config'] != null
+              ? BetaExternalKeyProviderConfig.fromJson(json['provider_config'])
+              : null,
+          'provider_config',
+        ),
+        type: sdkRequired<BetaExternalKeyType>(
+          json['type'] != null
+              ? BetaExternalKeyType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'attachment': attachment.toJson(),
-    'created_at': createdAt,
-    'display_name': displayName,
-    'geo': geo,
-    'id': id,
-    'provider_config': providerConfig.toJson(),
-    'type': type.toJson(),
-    'updated_at': updatedAt,
-  };
+        'attachment': attachment.toJson(),
+        'created_at': createdAt,
+        'display_name': displayName,
+        'geo': geo,
+        'id': id,
+        'provider_config': providerConfig.toJson(),
+        'type': type.toJson(),
+        'updated_at': updatedAt,
+      };
 }
 
 sealed class BetaExternalKeyAttachment extends SdkUnion {
@@ -113,46 +143,58 @@ sealed class BetaExternalKeyAttachment extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaAttachedAttachment.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaExternalKeyAttachmentAttached(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaExternalKeyAttachmentAttached(value);
+        }
       } catch (_) {}
       try {
         final value = BetaUnattachedAttachment.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaExternalKeyAttachmentUnattached(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaExternalKeyAttachmentUnattached(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaExternalKeyAttachmentAttached(BetaAttachedAttachment.fromJson(json as Map<String, dynamic>));
+      return BetaExternalKeyAttachmentAttached(
+          BetaAttachedAttachment.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaExternalKeyAttachmentUnattached(BetaUnattachedAttachment.fromJson(json as Map<String, dynamic>));
+      return BetaExternalKeyAttachmentUnattached(
+          BetaUnattachedAttachment.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"attached", "unattached"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"attached", "unattached"}.contains(json["type"])) {
       return UnknownBetaExternalKeyAttachment(json);
     }
     throw FormatException("No variant matched for BetaExternalKeyAttachment");
   }
 }
 
-final class BetaExternalKeyAttachmentAttached extends BetaExternalKeyAttachment {
+final class BetaExternalKeyAttachmentAttached
+    extends BetaExternalKeyAttachment {
   final BetaAttachedAttachment value;
   const BetaExternalKeyAttachmentAttached(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaExternalKeyAttachmentUnattached extends BetaExternalKeyAttachment {
+final class BetaExternalKeyAttachmentUnattached
+    extends BetaExternalKeyAttachment {
   final BetaUnattachedAttachment value;
   const BetaExternalKeyAttachmentUnattached(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaExternalKeyAttachment] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaExternalKeyAttachment extends BetaExternalKeyAttachment {
   final Map<String, dynamic> raw;
   const UnknownBetaExternalKeyAttachment(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 sealed class BetaExternalKeyProviderConfig extends SdkUnion {
@@ -161,57 +203,76 @@ sealed class BetaExternalKeyProviderConfig extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaAwsExternalKeyConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaExternalKeyProviderConfigAws(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaExternalKeyProviderConfigAws(value);
+        }
       } catch (_) {}
       try {
         final value = BetaGcpExternalKeyConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaExternalKeyProviderConfigGcp(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaExternalKeyProviderConfigGcp(value);
+        }
       } catch (_) {}
       try {
         final value = BetaAzureExternalKeyConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaExternalKeyProviderConfigAzure(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaExternalKeyProviderConfigAzure(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaExternalKeyProviderConfigAws(BetaAwsExternalKeyConfig.fromJson(json as Map<String, dynamic>));
+      return BetaExternalKeyProviderConfigAws(
+          BetaAwsExternalKeyConfig.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaExternalKeyProviderConfigGcp(BetaGcpExternalKeyConfig.fromJson(json as Map<String, dynamic>));
+      return BetaExternalKeyProviderConfigGcp(
+          BetaGcpExternalKeyConfig.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaExternalKeyProviderConfigAzure(BetaAzureExternalKeyConfig.fromJson(json as Map<String, dynamic>));
+      return BetaExternalKeyProviderConfigAzure(
+          BetaAzureExternalKeyConfig.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"aws", "azure", "gcp"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"aws", "azure", "gcp"}.contains(json["type"])) {
       return UnknownBetaExternalKeyProviderConfig(json);
     }
-    throw FormatException("No variant matched for BetaExternalKeyProviderConfig");
+    throw FormatException(
+        "No variant matched for BetaExternalKeyProviderConfig");
   }
 }
 
-final class BetaExternalKeyProviderConfigAws extends BetaExternalKeyProviderConfig {
+final class BetaExternalKeyProviderConfigAws
+    extends BetaExternalKeyProviderConfig {
   final BetaAwsExternalKeyConfig value;
   const BetaExternalKeyProviderConfigAws(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaExternalKeyProviderConfigGcp extends BetaExternalKeyProviderConfig {
+final class BetaExternalKeyProviderConfigGcp
+    extends BetaExternalKeyProviderConfig {
   final BetaGcpExternalKeyConfig value;
   const BetaExternalKeyProviderConfigGcp(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaExternalKeyProviderConfigAzure extends BetaExternalKeyProviderConfig {
+final class BetaExternalKeyProviderConfigAzure
+    extends BetaExternalKeyProviderConfig {
   final BetaAzureExternalKeyConfig value;
   const BetaExternalKeyProviderConfigAzure(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaExternalKeyProviderConfig] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaExternalKeyProviderConfig extends BetaExternalKeyProviderConfig {
+final class UnknownBetaExternalKeyProviderConfig
+    extends BetaExternalKeyProviderConfig {
   final Map<String, dynamic> raw;
   const UnknownBetaExternalKeyProviderConfig(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

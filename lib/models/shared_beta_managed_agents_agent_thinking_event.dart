@@ -8,12 +8,15 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsAgentThinkingEvent implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsAgentThinkingEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// Timestamp when this thinking was produced.
   final String processedAt;
 
-  const BetaManagedAgentsAgentThinkingEvent({required this.type, required this.id, required this.processedAt});
+  const BetaManagedAgentsAgentThinkingEvent(
+      {required this.type, required this.id, required this.processedAt});
 
   BetaManagedAgentsAgentThinkingEvent Function({
     BetaManagedAgentsAgentThinkingEventType type,
@@ -25,26 +28,38 @@ class BetaManagedAgentsAgentThinkingEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? processedAt = sdkOmittedValue,
-  }) => BetaManagedAgentsAgentThinkingEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsAgentThinkingEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String,
-  );
+  }) =>
+      BetaManagedAgentsAgentThinkingEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsAgentThinkingEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String,
+      );
 
-  factory BetaManagedAgentsAgentThinkingEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsAgentThinkingEvent(
-    type: sdkRequired<BetaManagedAgentsAgentThinkingEventType>(
-      json['type'] != null ? BetaManagedAgentsAgentThinkingEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    processedAt: sdkRequired<String>(json['processed_at'] as String?, 'processed_at'),
-  ), json);
+  factory BetaManagedAgentsAgentThinkingEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsAgentThinkingEvent(
+            type: sdkRequired<BetaManagedAgentsAgentThinkingEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsAgentThinkingEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            processedAt: sdkRequired<String>(
+                json['processed_at'] as String?, 'processed_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'processed_at': processedAt,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'processed_at': processedAt,
+      };
 }

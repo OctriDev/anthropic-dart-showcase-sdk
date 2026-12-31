@@ -7,24 +7,32 @@ part of 'count_tokens_beta_true.dart';
 sealed class BetaCountMessageTokensParamsSystem extends SdkUnion {
   const BetaCountMessageTokensParamsSystem();
   factory BetaCountMessageTokensParamsSystem.fromJson(Object? json) {
-    if (json is String) { return BetaCountMessageTokensParamsSystemString(json); }
-    if (json is List) {
-      return BetaCountMessageTokensParamsSystemList(
-        json.map((item) => BetaRequestTextBlock.fromJson(item as Map<String, dynamic>)).toList()
-      );
+    if (json is String) {
+      return BetaCountMessageTokensParamsSystemString(json);
     }
-    throw FormatException("No variant matched for BetaCountMessageTokensParamsSystem");
+    if (json is List) {
+      return BetaCountMessageTokensParamsSystemList(json
+          .map((item) =>
+              BetaRequestTextBlock.fromJson(item as Map<String, dynamic>))
+          .toList());
+    }
+    throw FormatException(
+        "No variant matched for BetaCountMessageTokensParamsSystem");
   }
 }
 
-final class BetaCountMessageTokensParamsSystemString extends BetaCountMessageTokensParamsSystem {
+final class BetaCountMessageTokensParamsSystemString
+    extends BetaCountMessageTokensParamsSystem {
   final String value;
   const BetaCountMessageTokensParamsSystemString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class BetaCountMessageTokensParamsSystemList extends BetaCountMessageTokensParamsSystem {
+final class BetaCountMessageTokensParamsSystemList
+    extends BetaCountMessageTokensParamsSystem {
   final List<BetaRequestTextBlock> value;
   const BetaCountMessageTokensParamsSystemList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

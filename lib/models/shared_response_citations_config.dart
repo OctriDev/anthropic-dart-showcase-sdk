@@ -13,16 +13,22 @@ class ResponseCitationsConfig implements SdkJsonModel {
 
   ResponseCitationsConfig Function({bool enabled}) get copyWith => _copyWith;
 
-  ResponseCitationsConfig _copyWith({Object? enabled = sdkOmittedValue}) => ResponseCitationsConfig(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-  );
+  ResponseCitationsConfig _copyWith({Object? enabled = sdkOmittedValue}) =>
+      ResponseCitationsConfig(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+      );
 
-  factory ResponseCitationsConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseCitationsConfig(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-  ), json);
+  factory ResponseCitationsConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseCitationsConfig(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-  };
+        'enabled': enabled,
+      };
 }

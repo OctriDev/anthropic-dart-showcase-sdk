@@ -4,33 +4,46 @@
 part of 'shared_beta_managed_agents.dart';
 
 // shared_beta_managed_agents domain models
-sealed class BetaManagedAgentsGitHubRepositoryResourceParamsMountPath extends SdkUnion {
+sealed class BetaManagedAgentsGitHubRepositoryResourceParamsMountPath
+    extends SdkUnion {
   const BetaManagedAgentsGitHubRepositoryResourceParamsMountPath();
-  factory BetaManagedAgentsGitHubRepositoryResourceParamsMountPath.fromJson(Object? json) {
-    if (json is String) { return BetaManagedAgentsGitHubRepositoryResourceParamsMountPathString(json); }
-    throw FormatException("No variant matched for BetaManagedAgentsGitHubRepositoryResourceParamsMountPath");
+  factory BetaManagedAgentsGitHubRepositoryResourceParamsMountPath.fromJson(
+      Object? json) {
+    if (json is String) {
+      return BetaManagedAgentsGitHubRepositoryResourceParamsMountPathString(
+          json);
+    }
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsGitHubRepositoryResourceParamsMountPath");
   }
 }
 
 final class BetaManagedAgentsGitHubRepositoryResourceParamsMountPathString
-  extends BetaManagedAgentsGitHubRepositoryResourceParamsMountPath {
+    extends BetaManagedAgentsGitHubRepositoryResourceParamsMountPath {
   final String value;
-  const BetaManagedAgentsGitHubRepositoryResourceParamsMountPathString(this.value);
-  @override Object? toJson() => value;
+  const BetaManagedAgentsGitHubRepositoryResourceParamsMountPathString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 /// Mount a GitHub repository into the session's container.
 class BetaManagedAgentsGitHubRepositoryResourceParams implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsGitHubRepositoryResourceParamsType type;
+
   /// Github URL of the repository
   final String url;
+
   /// GitHub authorization token used to clone the repository.
   final String authorizationToken;
+
   /// Mount path in the container. Defaults to `/workspace/&lt;repo-name&gt;`.
   final String? mountPath;
+
   /// Branch or commit to check out. Defaults to the repository's default branch.
   final BetaManagedAgentsRepositoryCheckout? checkout;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -57,39 +70,56 @@ class BetaManagedAgentsGitHubRepositoryResourceParams implements SdkJsonModel {
     Object? authorizationToken = sdkOmittedValue,
     Object? mountPath = sdkOmittedValue,
     Object? checkout = sdkOmittedValue,
-  }) => BetaManagedAgentsGitHubRepositoryResourceParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsGitHubRepositoryResourceParamsType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    authorizationToken: identical(
-      authorizationToken,
-      sdkOmittedValue,
-    ) ? this.authorizationToken : authorizationToken as String,
-    mountPath: identical(mountPath, sdkOmittedValue) ? this.mountPath : mountPath as String?,
-    checkout: identical(checkout, sdkOmittedValue) ? this.checkout : checkout as BetaManagedAgentsRepositoryCheckout?,
-    clear: clear,
-  );
+  }) =>
+      BetaManagedAgentsGitHubRepositoryResourceParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsGitHubRepositoryResourceParamsType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        authorizationToken: identical(
+          authorizationToken,
+          sdkOmittedValue,
+        )
+            ? this.authorizationToken
+            : authorizationToken as String,
+        mountPath: identical(mountPath, sdkOmittedValue)
+            ? this.mountPath
+            : mountPath as String?,
+        checkout: identical(checkout, sdkOmittedValue)
+            ? this.checkout
+            : checkout as BetaManagedAgentsRepositoryCheckout?,
+        clear: clear,
+      );
 
-  factory BetaManagedAgentsGitHubRepositoryResourceParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsGitHubRepositoryResourceParams(
-    type: sdkRequired<BetaManagedAgentsGitHubRepositoryResourceParamsType>(
-      json['type'] != null
-        ? BetaManagedAgentsGitHubRepositoryResourceParamsType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    authorizationToken: sdkRequired<String>(json['authorization_token'] as String?, 'authorization_token'),
-    mountPath: json['mount_path'] as String?,
-    checkout: json['checkout'] != null ? BetaManagedAgentsRepositoryCheckout.fromJson(json['checkout']) : null,
-  ), json);
+  factory BetaManagedAgentsGitHubRepositoryResourceParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsGitHubRepositoryResourceParams(
+            type: sdkRequired<
+                BetaManagedAgentsGitHubRepositoryResourceParamsType>(
+              json['type'] != null
+                  ? BetaManagedAgentsGitHubRepositoryResourceParamsType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            authorizationToken: sdkRequired<String>(
+                json['authorization_token'] as String?, 'authorization_token'),
+            mountPath: json['mount_path'] as String?,
+            checkout: json['checkout'] != null
+                ? BetaManagedAgentsRepositoryCheckout.fromJson(json['checkout'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'mount_path', 'checkout'}),
-    'type': type.toJson(),
-    'url': url,
-    'authorization_token': authorizationToken,
-    if (mountPath case final value?) 'mount_path': value,
-    if (checkout case final value?) 'checkout': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'mount_path', 'checkout'}),
+        'type': type.toJson(),
+        'url': url,
+        'authorization_token': authorizationToken,
+        if (mountPath case final value?) 'mount_path': value,
+        if (checkout case final value?) 'checkout': value.toJson(),
+      };
 }

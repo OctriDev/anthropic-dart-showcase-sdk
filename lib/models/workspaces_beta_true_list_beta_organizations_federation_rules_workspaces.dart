@@ -8,10 +8,12 @@ part of 'workspaces_beta_true.dart';
 class BetaFederationRuleWorkspaceListResponse implements SdkJsonModel {
   /// Required array value serialized in the `data` wire field.
   final List<BetaFederationRuleWorkspace> data;
+
   /// Opaque cursor for the next page; null when there are no more results.
   final String? nextPage;
 
-  const BetaFederationRuleWorkspaceListResponse({required this.data, required this.nextPage});
+  const BetaFederationRuleWorkspaceListResponse(
+      {required this.data, required this.nextPage});
 
   BetaFederationRuleWorkspaceListResponse Function({
     List<BetaFederationRuleWorkspace> data,
@@ -21,23 +23,34 @@ class BetaFederationRuleWorkspaceListResponse implements SdkJsonModel {
   BetaFederationRuleWorkspaceListResponse _copyWith({
     Object? data = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaFederationRuleWorkspaceListResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaFederationRuleWorkspace>,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaFederationRuleWorkspaceListResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaFederationRuleWorkspace>,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaFederationRuleWorkspaceListResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaFederationRuleWorkspaceListResponse(
-    data: sdkRequired<List<BetaFederationRuleWorkspace>>(
-      (json['data'] as List?)?.map((e) => BetaFederationRuleWorkspace.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaFederationRuleWorkspaceListResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFederationRuleWorkspaceListResponse(
+            data: sdkRequired<List<BetaFederationRuleWorkspace>>(
+              (json['data'] as List?)
+                  ?.map((e) => BetaFederationRuleWorkspace.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'next_page': nextPage,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'next_page': nextPage,
+      };
 }

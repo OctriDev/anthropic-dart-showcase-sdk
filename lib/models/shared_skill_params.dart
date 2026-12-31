@@ -8,38 +8,52 @@ part of 'shared.dart';
 class SkillParams implements SdkJsonModel {
   /// Skill ID
   final String skillId;
+
   /// Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined)
   final SkillParamsType type;
+
   /// Skill version or 'latest' for most recent version
   final String? version;
 
   const SkillParams({required this.skillId, required this.type, this.version});
 
-  SkillParams Function({String skillId, SkillParamsType type, String? version}) get copyWith => _copyWith;
+  SkillParams Function({String skillId, SkillParamsType type, String? version})
+      get copyWith => _copyWith;
 
   SkillParams _copyWith({
     Object? skillId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? version = sdkOmittedValue,
-  }) => SkillParams(
-    skillId: identical(skillId, sdkOmittedValue) ? this.skillId : skillId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as SkillParamsType,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-  );
+  }) =>
+      SkillParams(
+        skillId: identical(skillId, sdkOmittedValue)
+            ? this.skillId
+            : skillId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SkillParamsType,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+      );
 
-  factory SkillParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SkillParams(
-    skillId: sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
-    type: sdkRequired<SkillParamsType>(
-      json['type'] != null ? SkillParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    version: json['version'] as String?,
-  ), json);
+  factory SkillParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SkillParams(
+        skillId: sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
+        type: sdkRequired<SkillParamsType>(
+          json['type'] != null
+              ? SkillParamsType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        version: json['version'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'skill_id': skillId,
-    'type': type.toJson(),
-    if (version case final value?) 'version': value,
-  };
+        'skill_id': skillId,
+        'type': type.toJson(),
+        if (version case final value?) 'version': value,
+      };
 }

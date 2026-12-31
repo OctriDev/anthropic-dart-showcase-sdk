@@ -8,60 +8,80 @@ part of 'shared_beta_mcptool.dart';
 class BetaMCPToolConfig implements SdkJsonModel {
   /// Optional `boolean` value serialized in the `defer_loading` wire field.
   final bool? deferLoading;
+
   /// Optional `boolean` value serialized in the `enabled` wire field.
   final bool? enabled;
 
   const BetaMCPToolConfig({this.deferLoading, this.enabled});
 
-  BetaMCPToolConfig Function({bool? deferLoading, bool? enabled}) get copyWith => _copyWith;
+  BetaMCPToolConfig Function({bool? deferLoading, bool? enabled})
+      get copyWith => _copyWith;
 
   BetaMCPToolConfig _copyWith({
     Object? deferLoading = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
-  }) => BetaMCPToolConfig(
-    deferLoading: identical(deferLoading, sdkOmittedValue) ? this.deferLoading : deferLoading as bool?,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  }) =>
+      BetaMCPToolConfig(
+        deferLoading: identical(deferLoading, sdkOmittedValue)
+            ? this.deferLoading
+            : deferLoading as bool?,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
-  factory BetaMCPToolConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaMCPToolConfig(
-    deferLoading: json['defer_loading'] as bool?,
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory BetaMCPToolConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMCPToolConfig(
+            deferLoading: json['defer_loading'] as bool?,
+            enabled: json['enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (deferLoading case final value?) 'defer_loading': value,
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (deferLoading case final value?) 'defer_loading': value,
+        if (enabled case final value?) 'enabled': value,
+      };
 }
 
 /// Default configuration for tools in an MCP toolset.
 class BetaMCPToolDefaultConfig implements SdkJsonModel {
   /// Optional `boolean` value serialized in the `defer_loading` wire field.
   final bool? deferLoading;
+
   /// Optional `boolean` value serialized in the `enabled` wire field.
   final bool? enabled;
 
   const BetaMCPToolDefaultConfig({this.deferLoading, this.enabled});
 
-  BetaMCPToolDefaultConfig Function({bool? deferLoading, bool? enabled}) get copyWith => _copyWith;
+  BetaMCPToolDefaultConfig Function({bool? deferLoading, bool? enabled})
+      get copyWith => _copyWith;
 
   BetaMCPToolDefaultConfig _copyWith({
     Object? deferLoading = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
-  }) => BetaMCPToolDefaultConfig(
-    deferLoading: identical(deferLoading, sdkOmittedValue) ? this.deferLoading : deferLoading as bool?,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  }) =>
+      BetaMCPToolDefaultConfig(
+        deferLoading: identical(deferLoading, sdkOmittedValue)
+            ? this.deferLoading
+            : deferLoading as bool?,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
-  factory BetaMCPToolDefaultConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaMCPToolDefaultConfig(
-    deferLoading: json['defer_loading'] as bool?,
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory BetaMCPToolDefaultConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMCPToolDefaultConfig(
+            deferLoading: json['defer_loading'] as bool?,
+            enabled: json['enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (deferLoading case final value?) 'defer_loading': value,
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (deferLoading case final value?) 'defer_loading': value,
+        if (enabled case final value?) 'enabled': value,
+      };
 }

@@ -11,41 +11,52 @@ class BetaCreateMessageBatchParams implements SdkJsonModel {
 
   const BetaCreateMessageBatchParams({required this.requests});
 
-  BetaCreateMessageBatchParams Function({
-    List<BetaMessageBatchIndividualRequestParams> requests
-  }) get copyWith => _copyWith;
+  BetaCreateMessageBatchParams Function(
+          {List<BetaMessageBatchIndividualRequestParams> requests})
+      get copyWith => _copyWith;
 
-  BetaCreateMessageBatchParams _copyWith({Object? requests = sdkOmittedValue}) => BetaCreateMessageBatchParams(
-    requests: identical(
-      requests,
-      sdkOmittedValue,
-    ) ? this.requests : requests as List<BetaMessageBatchIndividualRequestParams>,
-  );
+  BetaCreateMessageBatchParams _copyWith(
+          {Object? requests = sdkOmittedValue}) =>
+      BetaCreateMessageBatchParams(
+        requests: identical(
+          requests,
+          sdkOmittedValue,
+        )
+            ? this.requests
+            : requests as List<BetaMessageBatchIndividualRequestParams>,
+      );
 
   factory BetaCreateMessageBatchParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaCreateMessageBatchParams(
-    requests: sdkRequired<List<BetaMessageBatchIndividualRequestParams>>(
-      (json['requests'] as List?)?.map(
-        (e) => BetaMessageBatchIndividualRequestParams.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'requests',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaCreateMessageBatchParams(
+            requests:
+                sdkRequired<List<BetaMessageBatchIndividualRequestParams>>(
+              (json['requests'] as List?)
+                  ?.map((e) => BetaMessageBatchIndividualRequestParams.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'requests',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'requests': requests.map((item) => item.toJson()).toList(),
-  };
+        'requests': requests.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Typed representation of the `BetaListResponse_MessageBatch_` API schema.
 class BetaListResponseMessageBatch implements SdkJsonModel {
   /// Required array value serialized in the `data` wire field.
   final List<BetaMessageBatch> data;
+
   /// First ID in the `data` list. Can be used as the `before_id` for the previous page.
   final String? firstId;
+
   /// Indicates if there are more results in the requested page direction.
   final bool hasMore;
+
   /// Last ID in the `data` list. Can be used as the `after_id` for the next page.
   final String? lastId;
 
@@ -68,31 +79,45 @@ class BetaListResponseMessageBatch implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
-  }) => BetaListResponseMessageBatch(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaMessageBatch>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-  );
+  }) =>
+      BetaListResponseMessageBatch(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaMessageBatch>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+      );
 
   factory BetaListResponseMessageBatch.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaListResponseMessageBatch(
-    data: sdkRequired<List<BetaMessageBatch>>(
-      (json['data'] as List?)?.map((e) => BetaMessageBatch.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: json['first_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-    lastId: json['last_id'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          BetaListResponseMessageBatch(
+            data: sdkRequired<List<BetaMessageBatch>>(
+              (json['data'] as List?)
+                  ?.map((e) =>
+                      BetaMessageBatch.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId: json['first_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+            lastId: json['last_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'has_more': hasMore,
-    'last_id': lastId,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'has_more': hasMore,
+        'last_id': lastId,
+      };
 }
 
 /// Typed representation of the `BetaMessageBatchIndividualRequestParams` API schema.
@@ -101,12 +126,14 @@ class BetaMessageBatchIndividualRequestParams implements SdkJsonModel {
   /// results may be given out of request order.
   /// Must be unique for each request within the Message Batch.
   final String customId;
+
   /// Messages API creation parameters for the individual request.
   /// See the [Messages API reference](https://platform.claude.com/docs/en/api/messages) for full documentation on
   /// available parameters.
   final BetaCreateMessageParams params;
 
-  const BetaMessageBatchIndividualRequestParams({required this.customId, required this.params});
+  const BetaMessageBatchIndividualRequestParams(
+      {required this.customId, required this.params});
 
   BetaMessageBatchIndividualRequestParams Function({
     String customId,
@@ -116,23 +143,35 @@ class BetaMessageBatchIndividualRequestParams implements SdkJsonModel {
   BetaMessageBatchIndividualRequestParams _copyWith({
     Object? customId = sdkOmittedValue,
     Object? params = sdkOmittedValue,
-  }) => BetaMessageBatchIndividualRequestParams(
-    customId: identical(customId, sdkOmittedValue) ? this.customId : customId as String,
-    params: identical(params, sdkOmittedValue) ? this.params : params as BetaCreateMessageParams,
-  );
+  }) =>
+      BetaMessageBatchIndividualRequestParams(
+        customId: identical(customId, sdkOmittedValue)
+            ? this.customId
+            : customId as String,
+        params: identical(params, sdkOmittedValue)
+            ? this.params
+            : params as BetaCreateMessageParams,
+      );
 
-  factory BetaMessageBatchIndividualRequestParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaMessageBatchIndividualRequestParams(
-    customId: sdkRequired<String>(json['custom_id'] as String?, 'custom_id'),
-    params: sdkRequired<BetaCreateMessageParams>(
-      json['params'] != null ? BetaCreateMessageParams.fromJson(json['params'] as Map<String, dynamic>) : null,
-      'params',
-    ),
-  ), json);
+  factory BetaMessageBatchIndividualRequestParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMessageBatchIndividualRequestParams(
+            customId:
+                sdkRequired<String>(json['custom_id'] as String?, 'custom_id'),
+            params: sdkRequired<BetaCreateMessageParams>(
+              json['params'] != null
+                  ? BetaCreateMessageParams.fromJson(
+                      json['params'] as Map<String, dynamic>)
+                  : null,
+              'params',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'custom_id': customId,
-    'params': params.toJson(),
-  };
+        'custom_id': customId,
+        'params': params.toJson(),
+      };
 }

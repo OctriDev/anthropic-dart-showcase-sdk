@@ -29,90 +29,105 @@ sealed class ResponseTextBlockCitationsItem extends SdkUnion {
       try {
         final value = ResponseWebSearchResultLocationCitation.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponseTextBlockCitationsItemWebSearchResultLocationCitation(value);
+          return ResponseTextBlockCitationsItemWebSearchResultLocationCitation(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseSearchResultLocationCitation.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponseTextBlockCitationsItemSearchResultLocationCitation(value);
+          return ResponseTextBlockCitationsItemSearchResultLocationCitation(
+              value);
         }
       } catch (_) {}
     }
     try {
       return ResponseTextBlockCitationsItemCharLocationCitation(
-        ResponseCharLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseCharLocationCitation.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponseTextBlockCitationsItemPageLocationCitation(
-        ResponsePageLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsePageLocationCitation.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponseTextBlockCitationsItemContentLocationCitation(
-        ResponseContentBlockLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseContentBlockLocationCitation.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponseTextBlockCitationsItemWebSearchResultLocationCitation(
-        ResponseWebSearchResultLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseWebSearchResultLocationCitation.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponseTextBlockCitationsItemSearchResultLocationCitation(
-        ResponseSearchResultLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseSearchResultLocationCitation.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "char_location",
-        "content_block_location",
-        "page_location",
-        "search_result_location",
-        "web_search_result_location",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "char_location",
+          "content_block_location",
+          "page_location",
+          "search_result_location",
+          "web_search_result_location",
+        }.contains(json["type"])) {
       return UnknownResponseTextBlockCitationsItem(json);
     }
-    throw FormatException("No variant matched for ResponseTextBlockCitationsItem");
+    throw FormatException(
+        "No variant matched for ResponseTextBlockCitationsItem");
   }
 }
 
-final class ResponseTextBlockCitationsItemCharLocationCitation extends ResponseTextBlockCitationsItem {
+final class ResponseTextBlockCitationsItemCharLocationCitation
+    extends ResponseTextBlockCitationsItem {
   final ResponseCharLocationCitation value;
   const ResponseTextBlockCitationsItemCharLocationCitation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseTextBlockCitationsItemPageLocationCitation extends ResponseTextBlockCitationsItem {
+final class ResponseTextBlockCitationsItemPageLocationCitation
+    extends ResponseTextBlockCitationsItem {
   final ResponsePageLocationCitation value;
   const ResponseTextBlockCitationsItemPageLocationCitation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseTextBlockCitationsItemContentLocationCitation extends ResponseTextBlockCitationsItem {
+final class ResponseTextBlockCitationsItemContentLocationCitation
+    extends ResponseTextBlockCitationsItem {
   final ResponseContentBlockLocationCitation value;
   const ResponseTextBlockCitationsItemContentLocationCitation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseTextBlockCitationsItemWebSearchResultLocationCitation extends ResponseTextBlockCitationsItem {
+final class ResponseTextBlockCitationsItemWebSearchResultLocationCitation
+    extends ResponseTextBlockCitationsItem {
   final ResponseWebSearchResultLocationCitation value;
-  const ResponseTextBlockCitationsItemWebSearchResultLocationCitation(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponseTextBlockCitationsItemWebSearchResultLocationCitation(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseTextBlockCitationsItemSearchResultLocationCitation extends ResponseTextBlockCitationsItem {
+final class ResponseTextBlockCitationsItemSearchResultLocationCitation
+    extends ResponseTextBlockCitationsItem {
   final ResponseSearchResultLocationCitation value;
   const ResponseTextBlockCitationsItemSearchResultLocationCitation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ResponseTextBlockCitationsItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownResponseTextBlockCitationsItem extends ResponseTextBlockCitationsItem {
+final class UnknownResponseTextBlockCitationsItem
+    extends ResponseTextBlockCitationsItem {
   final Map<String, dynamic> raw;
   const UnknownResponseTextBlockCitationsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

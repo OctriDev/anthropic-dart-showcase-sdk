@@ -4,27 +4,38 @@
 part of 'credentials.dart';
 
 // credentials domain models
-sealed class BetaManagedAgentsTokenEndpointAuthBasicUpdateParamClientSecret extends SdkUnion {
+sealed class BetaManagedAgentsTokenEndpointAuthBasicUpdateParamClientSecret
+    extends SdkUnion {
   const BetaManagedAgentsTokenEndpointAuthBasicUpdateParamClientSecret();
-  factory BetaManagedAgentsTokenEndpointAuthBasicUpdateParamClientSecret.fromJson(Object? json) {
-    if (json is String) { return BetaManagedAgentsTokenEndpointAuthBasicUpdateParamClientSecretString(json); }
-    throw FormatException("No variant matched for BetaManagedAgentsTokenEndpointAuthBasicUpdateParamClientSecret");
+  factory BetaManagedAgentsTokenEndpointAuthBasicUpdateParamClientSecret.fromJson(
+      Object? json) {
+    if (json is String) {
+      return BetaManagedAgentsTokenEndpointAuthBasicUpdateParamClientSecretString(
+          json);
+    }
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsTokenEndpointAuthBasicUpdateParamClientSecret");
   }
 }
 
 final class BetaManagedAgentsTokenEndpointAuthBasicUpdateParamClientSecretString
-  extends BetaManagedAgentsTokenEndpointAuthBasicUpdateParamClientSecret {
+    extends BetaManagedAgentsTokenEndpointAuthBasicUpdateParamClientSecret {
   final String value;
-  const BetaManagedAgentsTokenEndpointAuthBasicUpdateParamClientSecretString(this.value);
-  @override Object? toJson() => value;
+  const BetaManagedAgentsTokenEndpointAuthBasicUpdateParamClientSecretString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 /// Updated HTTP Basic authentication parameters for the token endpoint.
-class BetaManagedAgentsTokenEndpointAuthBasicUpdateParam implements SdkJsonModel {
+class BetaManagedAgentsTokenEndpointAuthBasicUpdateParam
+    implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType type;
+
   /// Updated OAuth client secret.
   final String? clientSecret;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -42,27 +53,37 @@ class BetaManagedAgentsTokenEndpointAuthBasicUpdateParam implements SdkJsonModel
   BetaManagedAgentsTokenEndpointAuthBasicUpdateParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? clientSecret = sdkOmittedValue,
-  }) => BetaManagedAgentsTokenEndpointAuthBasicUpdateParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType,
-    clientSecret: identical(clientSecret, sdkOmittedValue) ? this.clientSecret : clientSecret as String?,
-    clear: clear,
-  );
+  }) =>
+      BetaManagedAgentsTokenEndpointAuthBasicUpdateParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType,
+        clientSecret: identical(clientSecret, sdkOmittedValue)
+            ? this.clientSecret
+            : clientSecret as String?,
+        clear: clear,
+      );
 
-  factory BetaManagedAgentsTokenEndpointAuthBasicUpdateParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsTokenEndpointAuthBasicUpdateParam(
-    type: sdkRequired<BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType>(
-      json['type'] != null
-        ? BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    clientSecret: json['client_secret'] as String?,
-  ), json);
+  factory BetaManagedAgentsTokenEndpointAuthBasicUpdateParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsTokenEndpointAuthBasicUpdateParam(
+            type: sdkRequired<
+                BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType>(
+              json['type'] != null
+                  ? BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            clientSecret: json['client_secret'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'client_secret'}),
-    'type': type.toJson(),
-    if (clientSecret case final value?) 'client_secret': value,
-  };
+        ...sdkClearedFields(clear, const {'client_secret'}),
+        'type': type.toJson(),
+        if (clientSecret case final value?) 'client_secret': value,
+      };
 }

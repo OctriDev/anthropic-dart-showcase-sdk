@@ -9,10 +9,12 @@ class BetaFallbackRefusalTrigger implements SdkJsonModel {
   /// The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to
   /// a named category. Same vocabulary as `stop_details.category`.
   final BetaRefusalCategory? category;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaFallbackRefusalTriggerType type;
 
-  const BetaFallbackRefusalTrigger({required this.category, required this.type});
+  const BetaFallbackRefusalTrigger(
+      {required this.category, required this.type});
 
   BetaFallbackRefusalTrigger Function({
     BetaRefusalCategory? category,
@@ -22,22 +24,35 @@ class BetaFallbackRefusalTrigger implements SdkJsonModel {
   BetaFallbackRefusalTrigger _copyWith({
     Object? category = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaFallbackRefusalTrigger(
-    category: identical(category, sdkOmittedValue) ? this.category : category as BetaRefusalCategory?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaFallbackRefusalTriggerType,
-  );
+  }) =>
+      BetaFallbackRefusalTrigger(
+        category: identical(category, sdkOmittedValue)
+            ? this.category
+            : category as BetaRefusalCategory?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaFallbackRefusalTriggerType,
+      );
 
-  factory BetaFallbackRefusalTrigger.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaFallbackRefusalTrigger(
-    category: json['category'] != null ? BetaRefusalCategory.fromJson(json['category'] as String) : null,
-    type: sdkRequired<BetaFallbackRefusalTriggerType>(
-      json['type'] != null ? BetaFallbackRefusalTriggerType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaFallbackRefusalTrigger.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFallbackRefusalTrigger(
+            category: json['category'] != null
+                ? BetaRefusalCategory.fromJson(json['category'] as String)
+                : null,
+            type: sdkRequired<BetaFallbackRefusalTriggerType>(
+              json['type'] != null
+                  ? BetaFallbackRefusalTriggerType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'category': category?.toJson(),
-    'type': type.toJson(),
-  };
+        'category': category?.toJson(),
+        'type': type.toJson(),
+      };
 }

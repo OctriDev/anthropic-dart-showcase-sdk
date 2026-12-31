@@ -3,7 +3,8 @@
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
 import 'package:octridev_anthropic/methods/messages.dart' as messages_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -13,7 +14,9 @@ void main() {
       final example = MethodExample('countMessagesTokens');
       final actual = await messages_methods.countMessagesTokens(
         config,
-        messages: [InputMessage.fromJson({'content': 'Hello, world', 'role': 'user'})],
+        messages: [
+          InputMessage.fromJson({'content': 'Hello, world', 'role': 'user'})
+        ],
         model: Model.fromJson('claude-opus-5'),
         anthropicUserProfileId: 'anthropic-user-profile-1',
         anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
@@ -27,13 +30,16 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('countMessagesTokens answers 400 with its declared error body', () async {
+    test('countMessagesTokens answers 400 with its declared error body',
+        () async {
       final example = MethodExample('countMessagesTokens', '400');
       await example.expectError(
         400,
         () => messages_methods.countMessagesTokens(
           config,
-          messages: [InputMessage.fromJson({'content': 'Hello, world', 'role': 'user'})],
+          messages: [
+            InputMessage.fromJson({'content': 'Hello, world', 'role': 'user'})
+          ],
           model: Model.fromJson('claude-opus-5'),
           anthropicUserProfileId: 'anthropic-user-profile-1',
           anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
@@ -52,7 +58,9 @@ void main() {
       final actual = await messages_methods.createMessages(
         config,
         model: Model.fromJson('claude-opus-5'),
-        messages: [InputMessage.fromJson({'content': 'Hello, world', 'role': 'user'})],
+        messages: [
+          InputMessage.fromJson({'content': 'Hello, world', 'role': 'user'})
+        ],
         maxTokens: 1024,
         anthropicUserProfileId: 'anthropic-user-profile-1',
         anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
@@ -82,7 +90,9 @@ void main() {
         () => messages_methods.createMessages(
           config,
           model: Model.fromJson('claude-opus-5'),
-          messages: [InputMessage.fromJson({'content': 'Hello, world', 'role': 'user'})],
+          messages: [
+            InputMessage.fromJson({'content': 'Hello, world', 'role': 'user'})
+          ],
           maxTokens: 1024,
           anthropicUserProfileId: 'anthropic-user-profile-1',
           anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
@@ -107,28 +117,32 @@ void main() {
 
     test('createMessagesStream', () async {
       final example = MethodExample('createMessages', 'createMessagesStream');
-      final actual = await messages_methods.createMessagesStream(
-        config,
-        model: Model.fromJson('claude-opus-5'),
-        messages: [InputMessage.fromJson({'content': 'Hello, world', 'role': 'user'})],
-        maxTokens: 1024,
-        anthropicUserProfileId: 'anthropic-user-profile-1',
-        anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
-        cacheControl: null,
-        container: null,
-        inferenceGeo: null,
-        metadata: null,
-        outputConfig: null,
-        serviceTier: null,
-        stopSequences: null,
-        system: null,
-        temperature: null,
-        thinking: null,
-        toolChoice: null,
-        tools: null,
-        topK: null,
-        topP: null,
-      ).first;
+      final actual = await messages_methods
+          .createMessagesStream(
+            config,
+            model: Model.fromJson('claude-opus-5'),
+            messages: [
+              InputMessage.fromJson({'content': 'Hello, world', 'role': 'user'})
+            ],
+            maxTokens: 1024,
+            anthropicUserProfileId: 'anthropic-user-profile-1',
+            anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+            cacheControl: null,
+            container: null,
+            inferenceGeo: null,
+            metadata: null,
+            outputConfig: null,
+            serviceTier: null,
+            stopSequences: null,
+            system: null,
+            temperature: null,
+            thinking: null,
+            toolChoice: null,
+            tools: null,
+            topK: null,
+            topP: null,
+          )
+          .first;
       example.expectAnswer(actual);
     });
   });

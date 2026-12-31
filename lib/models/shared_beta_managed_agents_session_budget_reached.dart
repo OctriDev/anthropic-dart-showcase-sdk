@@ -13,26 +13,34 @@ class BetaManagedAgentsSessionBudgetReached implements SdkJsonModel {
 
   const BetaManagedAgentsSessionBudgetReached({required this.type});
 
-  BetaManagedAgentsSessionBudgetReached Function({
-    BetaManagedAgentsSessionBudgetReachedType type
-  }) get copyWith => _copyWith;
+  BetaManagedAgentsSessionBudgetReached Function(
+          {BetaManagedAgentsSessionBudgetReachedType type})
+      get copyWith => _copyWith;
 
   BetaManagedAgentsSessionBudgetReached _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaManagedAgentsSessionBudgetReached(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSessionBudgetReachedType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaManagedAgentsSessionBudgetReached(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSessionBudgetReachedType,
+      );
 
-  factory BetaManagedAgentsSessionBudgetReached.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSessionBudgetReached(
-    type: sdkRequired<BetaManagedAgentsSessionBudgetReachedType>(
-      json['type'] != null ? BetaManagedAgentsSessionBudgetReachedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaManagedAgentsSessionBudgetReached.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSessionBudgetReached(
+            type: sdkRequired<BetaManagedAgentsSessionBudgetReachedType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSessionBudgetReachedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

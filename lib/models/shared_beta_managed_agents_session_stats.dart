@@ -8,30 +8,41 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsSessionStats implements SdkJsonModel {
   /// Elapsed time since session creation in seconds. For terminated sessions, frozen at the final update.
   final double? durationSeconds;
+
   /// Cumulative time in seconds the session spent in `running` status. Excludes idle time.
   final double? activeSeconds;
 
-  const BetaManagedAgentsSessionStats({this.durationSeconds, this.activeSeconds});
+  const BetaManagedAgentsSessionStats(
+      {this.durationSeconds, this.activeSeconds});
 
-  BetaManagedAgentsSessionStats Function({double? durationSeconds, double? activeSeconds}) get copyWith => _copyWith;
+  BetaManagedAgentsSessionStats Function(
+      {double? durationSeconds,
+      double? activeSeconds}) get copyWith => _copyWith;
 
   BetaManagedAgentsSessionStats _copyWith({
     Object? durationSeconds = sdkOmittedValue,
     Object? activeSeconds = sdkOmittedValue,
-  }) => BetaManagedAgentsSessionStats(
-    durationSeconds: identical(durationSeconds, sdkOmittedValue) ? this.durationSeconds : durationSeconds as double?,
-    activeSeconds: identical(activeSeconds, sdkOmittedValue) ? this.activeSeconds : activeSeconds as double?,
-  );
+  }) =>
+      BetaManagedAgentsSessionStats(
+        durationSeconds: identical(durationSeconds, sdkOmittedValue)
+            ? this.durationSeconds
+            : durationSeconds as double?,
+        activeSeconds: identical(activeSeconds, sdkOmittedValue)
+            ? this.activeSeconds
+            : activeSeconds as double?,
+      );
 
   factory BetaManagedAgentsSessionStats.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSessionStats(
-    durationSeconds: (json['duration_seconds'] as num?)?.toDouble(),
-    activeSeconds: (json['active_seconds'] as num?)?.toDouble(),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsSessionStats(
+            durationSeconds: (json['duration_seconds'] as num?)?.toDouble(),
+            activeSeconds: (json['active_seconds'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (durationSeconds case final value?) 'duration_seconds': value,
-    if (activeSeconds case final value?) 'active_seconds': value,
-  };
+        if (durationSeconds case final value?) 'duration_seconds': value,
+        if (activeSeconds case final value?) 'active_seconds': value,
+      };
 }

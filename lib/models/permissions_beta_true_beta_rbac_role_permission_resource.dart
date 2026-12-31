@@ -10,99 +10,123 @@ sealed class BetaRbacRolePermissionResource extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaOrganizationPermissionResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRbacRolePermissionResourceOrganization(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaRbacRolePermissionResourceOrganization(value);
+        }
       } catch (_) {}
       try {
         final value = BetaConnectorToolPermissionResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRbacRolePermissionResourceConnectorTool(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaRbacRolePermissionResourceConnectorTool(value);
+        }
       } catch (_) {}
       try {
         final value = BetaConnectorScopePermissionResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRbacRolePermissionResourceConnectorScope(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaRbacRolePermissionResourceConnectorScope(value);
+        }
       } catch (_) {}
       try {
         final value = BetaConnectorPermissionResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRbacRolePermissionResourceConnector(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaRbacRolePermissionResourceConnector(value);
+        }
       } catch (_) {}
       try {
         final value = BetaAllConnectorsPermissionResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRbacRolePermissionResourceAllConnectors(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaRbacRolePermissionResourceAllConnectors(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaRbacRolePermissionResourceOrganization(
-        BetaOrganizationPermissionResource.fromJson(json as Map<String, dynamic>)
-      );
+          BetaOrganizationPermissionResource.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaRbacRolePermissionResourceConnectorTool(
-        BetaConnectorToolPermissionResource.fromJson(json as Map<String, dynamic>)
-      );
+          BetaConnectorToolPermissionResource.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaRbacRolePermissionResourceConnectorScope(
-        BetaConnectorScopePermissionResource.fromJson(json as Map<String, dynamic>)
-      );
+          BetaConnectorScopePermissionResource.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaRbacRolePermissionResourceConnector(
-        BetaConnectorPermissionResource.fromJson(json as Map<String, dynamic>)
-      );
+          BetaConnectorPermissionResource.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaRbacRolePermissionResourceAllConnectors(
-        BetaAllConnectorsPermissionResource.fromJson(json as Map<String, dynamic>)
-      );
+          BetaAllConnectorsPermissionResource.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "all_connectors",
-        "connector",
-        "connector_scope",
-        "connector_tool",
-        "organization",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "all_connectors",
+          "connector",
+          "connector_scope",
+          "connector_tool",
+          "organization",
+        }.contains(json["type"])) {
       return UnknownBetaRbacRolePermissionResource(json);
     }
-    throw FormatException("No variant matched for BetaRbacRolePermissionResource");
+    throw FormatException(
+        "No variant matched for BetaRbacRolePermissionResource");
   }
 }
 
-final class BetaRbacRolePermissionResourceOrganization extends BetaRbacRolePermissionResource {
+final class BetaRbacRolePermissionResourceOrganization
+    extends BetaRbacRolePermissionResource {
   final BetaOrganizationPermissionResource value;
   const BetaRbacRolePermissionResourceOrganization(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRbacRolePermissionResourceConnectorTool extends BetaRbacRolePermissionResource {
+final class BetaRbacRolePermissionResourceConnectorTool
+    extends BetaRbacRolePermissionResource {
   final BetaConnectorToolPermissionResource value;
   const BetaRbacRolePermissionResourceConnectorTool(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRbacRolePermissionResourceConnectorScope extends BetaRbacRolePermissionResource {
+final class BetaRbacRolePermissionResourceConnectorScope
+    extends BetaRbacRolePermissionResource {
   final BetaConnectorScopePermissionResource value;
   const BetaRbacRolePermissionResourceConnectorScope(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRbacRolePermissionResourceConnector extends BetaRbacRolePermissionResource {
+final class BetaRbacRolePermissionResourceConnector
+    extends BetaRbacRolePermissionResource {
   final BetaConnectorPermissionResource value;
   const BetaRbacRolePermissionResourceConnector(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRbacRolePermissionResourceAllConnectors extends BetaRbacRolePermissionResource {
+final class BetaRbacRolePermissionResourceAllConnectors
+    extends BetaRbacRolePermissionResource {
   final BetaAllConnectorsPermissionResource value;
   const BetaRbacRolePermissionResourceAllConnectors(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRbacRolePermissionResource] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaRbacRolePermissionResource extends BetaRbacRolePermissionResource {
+final class UnknownBetaRbacRolePermissionResource
+    extends BetaRbacRolePermissionResource {
   final Map<String, dynamic> raw;
   const UnknownBetaRbacRolePermissionResource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

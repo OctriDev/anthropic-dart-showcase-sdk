@@ -5,37 +5,47 @@ part of 'shared_beta_managed_agents.dart';
 
 // shared_beta_managed_agents domain models
 /// An MCP server host used by the deployment's agent is blocked by the environment's network policy.
-class BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError implements SdkJsonModel {
+class BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError
+    implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorType type;
 
-  const BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError({required this.type});
+  const BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError(
+      {required this.type});
 
-  BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError Function({
-    BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorType type
-  }) get copyWith => _copyWith;
+  BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError Function(
+      {BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorType
+          type}) get copyWith => _copyWith;
 
   BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorType,
+      );
 
-  factory BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError(
-    type: sdkRequired<BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorType>(
-      json['type'] != null
-        ? BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-  ), json);
+  factory BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError(
+            type: sdkRequired<
+                BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

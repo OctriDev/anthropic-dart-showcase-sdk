@@ -23,96 +23,115 @@ sealed class BetaRequestTextBlockCitationsItem extends SdkUnion {
       try {
         final value = BetaRequestContentBlockLocationCitation.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaRequestTextBlockCitationsItemContentLocationCitation(value);
+          return BetaRequestTextBlockCitationsItemContentLocationCitation(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaRequestWebSearchResultLocationCitation.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaRequestTextBlockCitationsItemWebSearchResultLocationCitation(value);
+          return BetaRequestTextBlockCitationsItemWebSearchResultLocationCitation(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaRequestSearchResultLocationCitation.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaRequestTextBlockCitationsItemSearchResultLocationCitation(value);
+          return BetaRequestTextBlockCitationsItemSearchResultLocationCitation(
+              value);
         }
       } catch (_) {}
     }
     try {
       return BetaRequestTextBlockCitationsItemCharLocationCitation(
-        BetaRequestCharLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
+          BetaRequestCharLocationCitation.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaRequestTextBlockCitationsItemPageLocationCitation(
-        BetaRequestPageLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
+          BetaRequestPageLocationCitation.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaRequestTextBlockCitationsItemContentLocationCitation(
-        BetaRequestContentBlockLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
+          BetaRequestContentBlockLocationCitation.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaRequestTextBlockCitationsItemWebSearchResultLocationCitation(
-        BetaRequestWebSearchResultLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
+          BetaRequestWebSearchResultLocationCitation.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaRequestTextBlockCitationsItemSearchResultLocationCitation(
-        BetaRequestSearchResultLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
+          BetaRequestSearchResultLocationCitation.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "char_location",
-        "content_block_location",
-        "page_location",
-        "search_result_location",
-        "web_search_result_location",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "char_location",
+          "content_block_location",
+          "page_location",
+          "search_result_location",
+          "web_search_result_location",
+        }.contains(json["type"])) {
       return UnknownBetaRequestTextBlockCitationsItem(json);
     }
-    throw FormatException("No variant matched for BetaRequestTextBlockCitationsItem");
+    throw FormatException(
+        "No variant matched for BetaRequestTextBlockCitationsItem");
   }
 }
 
-final class BetaRequestTextBlockCitationsItemCharLocationCitation extends BetaRequestTextBlockCitationsItem {
+final class BetaRequestTextBlockCitationsItemCharLocationCitation
+    extends BetaRequestTextBlockCitationsItem {
   final BetaRequestCharLocationCitation value;
   const BetaRequestTextBlockCitationsItemCharLocationCitation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRequestTextBlockCitationsItemPageLocationCitation extends BetaRequestTextBlockCitationsItem {
+final class BetaRequestTextBlockCitationsItemPageLocationCitation
+    extends BetaRequestTextBlockCitationsItem {
   final BetaRequestPageLocationCitation value;
   const BetaRequestTextBlockCitationsItemPageLocationCitation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRequestTextBlockCitationsItemContentLocationCitation extends BetaRequestTextBlockCitationsItem {
+final class BetaRequestTextBlockCitationsItemContentLocationCitation
+    extends BetaRequestTextBlockCitationsItem {
   final BetaRequestContentBlockLocationCitation value;
   const BetaRequestTextBlockCitationsItemContentLocationCitation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRequestTextBlockCitationsItemWebSearchResultLocationCitation extends BetaRequestTextBlockCitationsItem {
+final class BetaRequestTextBlockCitationsItemWebSearchResultLocationCitation
+    extends BetaRequestTextBlockCitationsItem {
   final BetaRequestWebSearchResultLocationCitation value;
-  const BetaRequestTextBlockCitationsItemWebSearchResultLocationCitation(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaRequestTextBlockCitationsItemWebSearchResultLocationCitation(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRequestTextBlockCitationsItemSearchResultLocationCitation extends BetaRequestTextBlockCitationsItem {
+final class BetaRequestTextBlockCitationsItemSearchResultLocationCitation
+    extends BetaRequestTextBlockCitationsItem {
   final BetaRequestSearchResultLocationCitation value;
-  const BetaRequestTextBlockCitationsItemSearchResultLocationCitation(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaRequestTextBlockCitationsItemSearchResultLocationCitation(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRequestTextBlockCitationsItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaRequestTextBlockCitationsItem extends BetaRequestTextBlockCitationsItem {
+final class UnknownBetaRequestTextBlockCitationsItem
+    extends BetaRequestTextBlockCitationsItem {
   final Map<String, dynamic> raw;
   const UnknownBetaRequestTextBlockCitationsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

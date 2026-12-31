@@ -4,48 +4,63 @@
 part of 'shared_beta_request_text.dart';
 
 // shared_beta_request_text domain models
-sealed class BetaRequestTextEditorCodeExecutionToolResultBlockCacheControl extends SdkUnion {
+sealed class BetaRequestTextEditorCodeExecutionToolResultBlockCacheControl
+    extends SdkUnion {
   const BetaRequestTextEditorCodeExecutionToolResultBlockCacheControl();
-  factory BetaRequestTextEditorCodeExecutionToolResultBlockCacheControl.fromJson(Object? json) {
+  factory BetaRequestTextEditorCodeExecutionToolResultBlockCacheControl.fromJson(
+      Object? json) {
     try {
       return BetaRequestTextEditorCodeExecutionToolResultBlockCacheControlEphemeral(
-        BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
-      return UnknownBetaRequestTextEditorCodeExecutionToolResultBlockCacheControl(json);
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
+      return UnknownBetaRequestTextEditorCodeExecutionToolResultBlockCacheControl(
+          json);
     }
-    throw FormatException("No variant matched for BetaRequestTextEditorCodeExecutionToolResultBlockCacheControl");
+    throw FormatException(
+        "No variant matched for BetaRequestTextEditorCodeExecutionToolResultBlockCacheControl");
   }
 }
 
 final class BetaRequestTextEditorCodeExecutionToolResultBlockCacheControlEphemeral
-  extends BetaRequestTextEditorCodeExecutionToolResultBlockCacheControl {
+    extends BetaRequestTextEditorCodeExecutionToolResultBlockCacheControl {
   final BetaCacheControlEphemeral value;
-  const BetaRequestTextEditorCodeExecutionToolResultBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaRequestTextEditorCodeExecutionToolResultBlockCacheControlEphemeral(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRequestTextEditorCodeExecutionToolResultBlockCacheControl] whose `type` names no branch this SDK knows, kept
 /// as received.
 final class UnknownBetaRequestTextEditorCodeExecutionToolResultBlockCacheControl
-  extends BetaRequestTextEditorCodeExecutionToolResultBlockCacheControl {
+    extends BetaRequestTextEditorCodeExecutionToolResultBlockCacheControl {
   final Map<String, dynamic> raw;
-  const UnknownBetaRequestTextEditorCodeExecutionToolResultBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  const UnknownBetaRequestTextEditorCodeExecutionToolResultBlockCacheControl(
+      this.raw);
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Typed representation of the `BetaRequestTextEditorCodeExecutionToolResultBlock` API schema.
-class BetaRequestTextEditorCodeExecutionToolResultBlock implements SdkJsonModel {
+class BetaRequestTextEditorCodeExecutionToolResultBlock
+    implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
+
   /// Required API value serialized in the `content` wire field.
   final BetaRequestTextEditorCodeExecutionToolResultBlockContent content;
+
   /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaRequestTextEditorCodeExecutionToolResultBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -69,46 +84,65 @@ class BetaRequestTextEditorCodeExecutionToolResultBlock implements SdkJsonModel 
     Object? content = sdkOmittedValue,
     Object? toolUseId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestTextEditorCodeExecutionToolResultBlock(
-    cacheControl: identical(
-      cacheControl,
-      sdkOmittedValue,
-    ) ? this.cacheControl : cacheControl as BetaCacheControlEphemeral?,
-    content: identical(
-      content,
-      sdkOmittedValue,
-    ) ? this.content : content as BetaRequestTextEditorCodeExecutionToolResultBlockContent,
-    toolUseId: identical(toolUseId, sdkOmittedValue) ? this.toolUseId : toolUseId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestTextEditorCodeExecutionToolResultBlockType,
-    clear: clear,
-  );
+  }) =>
+      BetaRequestTextEditorCodeExecutionToolResultBlock(
+        cacheControl: identical(
+          cacheControl,
+          sdkOmittedValue,
+        )
+            ? this.cacheControl
+            : cacheControl as BetaCacheControlEphemeral?,
+        content: identical(
+          content,
+          sdkOmittedValue,
+        )
+            ? this.content
+            : content
+                as BetaRequestTextEditorCodeExecutionToolResultBlockContent,
+        toolUseId: identical(toolUseId, sdkOmittedValue)
+            ? this.toolUseId
+            : toolUseId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestTextEditorCodeExecutionToolResultBlockType,
+        clear: clear,
+      );
 
-  factory BetaRequestTextEditorCodeExecutionToolResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaRequestTextEditorCodeExecutionToolResultBlock(
-    cacheControl: json['cache_control'] != null ? BetaCacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    content: sdkRequired<BetaRequestTextEditorCodeExecutionToolResultBlockContent>(
-      json['content'] != null
-        ? BetaRequestTextEditorCodeExecutionToolResultBlockContent.fromJson(json['content'])
-        : null,
-      'content',
-    ),
-    toolUseId: sdkRequired<String>(json['tool_use_id'] as String?, 'tool_use_id'),
-    type: sdkRequired<BetaRequestTextEditorCodeExecutionToolResultBlockType>(
-      json['type'] != null
-        ? BetaRequestTextEditorCodeExecutionToolResultBlockType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRequestTextEditorCodeExecutionToolResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestTextEditorCodeExecutionToolResultBlock(
+            cacheControl: json['cache_control'] != null
+                ? BetaCacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            content: sdkRequired<
+                BetaRequestTextEditorCodeExecutionToolResultBlockContent>(
+              json['content'] != null
+                  ? BetaRequestTextEditorCodeExecutionToolResultBlockContent
+                      .fromJson(json['content'])
+                  : null,
+              'content',
+            ),
+            toolUseId: sdkRequired<String>(
+                json['tool_use_id'] as String?, 'tool_use_id'),
+            type: sdkRequired<
+                BetaRequestTextEditorCodeExecutionToolResultBlockType>(
+              json['type'] != null
+                  ? BetaRequestTextEditorCodeExecutionToolResultBlockType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    'content': content.toJson(),
-    'tool_use_id': toolUseId,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        'content': content.toJson(),
+        'tool_use_id': toolUseId,
+        'type': type.toJson(),
+      };
 }

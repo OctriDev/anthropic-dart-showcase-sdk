@@ -8,32 +8,44 @@ part of 'shared_beta.dart';
 class BetaRateLimitError implements SdkJsonModel {
   /// Required `string` value serialized in the `message` wire field.
   final String message;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaRateLimitErrorType type;
 
   const BetaRateLimitError({required this.message, required this.type});
 
-  BetaRateLimitError Function({String message, BetaRateLimitErrorType type}) get copyWith => _copyWith;
+  BetaRateLimitError Function({String message, BetaRateLimitErrorType type})
+      get copyWith => _copyWith;
 
   BetaRateLimitError _copyWith({
     Object? message = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRateLimitError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRateLimitErrorType,
-  );
+  }) =>
+      BetaRateLimitError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRateLimitErrorType,
+      );
 
-  factory BetaRateLimitError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRateLimitError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    type: sdkRequired<BetaRateLimitErrorType>(
-      json['type'] != null ? BetaRateLimitErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRateLimitError.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRateLimitError(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            type: sdkRequired<BetaRateLimitErrorType>(
+              json['type'] != null
+                  ? BetaRateLimitErrorType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    'type': type.toJson(),
-  };
+        'message': message,
+        'type': type.toJson(),
+      };
 }

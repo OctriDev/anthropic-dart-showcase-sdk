@@ -10,14 +10,19 @@ enum BetaResponseToolSearchToolResultErrorType {
 
   static BetaResponseToolSearchToolResultErrorType fromJson(String value) {
     switch (value) {
-      case 'tool_search_tool_result_error': return BetaResponseToolSearchToolResultErrorType.toolSearchToolResultError;
-      default: throw ArgumentError('Unknown BetaResponseToolSearchToolResultErrorType: $value');
+      case 'tool_search_tool_result_error':
+        return BetaResponseToolSearchToolResultErrorType
+            .toolSearchToolResultError;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseToolSearchToolResultErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseToolSearchToolResultErrorType.toolSearchToolResultError: return 'tool_search_tool_result_error';
+      case BetaResponseToolSearchToolResultErrorType.toolSearchToolResultError:
+        return 'tool_search_tool_result_error';
     }
   }
 
@@ -29,16 +34,23 @@ enum BetaResponseToolSearchToolResultErrorType {
 enum BetaResponseToolSearchToolSearchResultBlockType {
   toolSearchToolSearchResult;
 
-  static BetaResponseToolSearchToolSearchResultBlockType fromJson(String value) {
+  static BetaResponseToolSearchToolSearchResultBlockType fromJson(
+      String value) {
     switch (value) {
-      case 'tool_search_tool_search_result': return BetaResponseToolSearchToolSearchResultBlockType.toolSearchToolSearchResult;
-      default: throw ArgumentError('Unknown BetaResponseToolSearchToolSearchResultBlockType: $value');
+      case 'tool_search_tool_search_result':
+        return BetaResponseToolSearchToolSearchResultBlockType
+            .toolSearchToolSearchResult;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseToolSearchToolSearchResultBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseToolSearchToolSearchResultBlockType.toolSearchToolSearchResult: return 'tool_search_tool_search_result';
+      case BetaResponseToolSearchToolSearchResultBlockType
+            .toolSearchToolSearchResult:
+        return 'tool_search_tool_search_result';
     }
   }
 
@@ -52,14 +64,17 @@ enum BetaResponseToolUseBlockType {
 
   static BetaResponseToolUseBlockType fromJson(String value) {
     switch (value) {
-      case 'tool_use': return BetaResponseToolUseBlockType.toolUse;
-      default: throw ArgumentError('Unknown BetaResponseToolUseBlockType: $value');
+      case 'tool_use':
+        return BetaResponseToolUseBlockType.toolUse;
+      default:
+        throw ArgumentError('Unknown BetaResponseToolUseBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseToolUseBlockType.toolUse: return 'tool_use';
+      case BetaResponseToolUseBlockType.toolUse:
+        return 'tool_use';
     }
   }
 
@@ -73,14 +88,18 @@ enum BetaResponseWebFetchResultBlockType {
 
   static BetaResponseWebFetchResultBlockType fromJson(String value) {
     switch (value) {
-      case 'web_fetch_result': return BetaResponseWebFetchResultBlockType.webFetchResult;
-      default: throw ArgumentError('Unknown BetaResponseWebFetchResultBlockType: $value');
+      case 'web_fetch_result':
+        return BetaResponseWebFetchResultBlockType.webFetchResult;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseWebFetchResultBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseWebFetchResultBlockType.webFetchResult: return 'web_fetch_result';
+      case BetaResponseWebFetchResultBlockType.webFetchResult:
+        return 'web_fetch_result';
     }
   }
 
@@ -94,14 +113,18 @@ enum BetaResponseWebFetchToolResultBlockType {
 
   static BetaResponseWebFetchToolResultBlockType fromJson(String value) {
     switch (value) {
-      case 'web_fetch_tool_result': return BetaResponseWebFetchToolResultBlockType.webFetchToolResult;
-      default: throw ArgumentError('Unknown BetaResponseWebFetchToolResultBlockType: $value');
+      case 'web_fetch_tool_result':
+        return BetaResponseWebFetchToolResultBlockType.webFetchToolResult;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseWebFetchToolResultBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseWebFetchToolResultBlockType.webFetchToolResult: return 'web_fetch_tool_result';
+      case BetaResponseWebFetchToolResultBlockType.webFetchToolResult:
+        return 'web_fetch_tool_result';
     }
   }
 
@@ -115,14 +138,18 @@ enum BetaResponseWebFetchToolResultErrorType {
 
   static BetaResponseWebFetchToolResultErrorType fromJson(String value) {
     switch (value) {
-      case 'web_fetch_tool_result_error': return BetaResponseWebFetchToolResultErrorType.webFetchToolResultError;
-      default: throw ArgumentError('Unknown BetaResponseWebFetchToolResultErrorType: $value');
+      case 'web_fetch_tool_result_error':
+        return BetaResponseWebFetchToolResultErrorType.webFetchToolResultError;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseWebFetchToolResultErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseWebFetchToolResultErrorType.webFetchToolResultError: return 'web_fetch_tool_result_error';
+      case BetaResponseWebFetchToolResultErrorType.webFetchToolResultError:
+        return 'web_fetch_tool_result_error';
     }
   }
 
@@ -136,14 +163,18 @@ enum BetaResponseWebSearchResultBlockType {
 
   static BetaResponseWebSearchResultBlockType fromJson(String value) {
     switch (value) {
-      case 'web_search_result': return BetaResponseWebSearchResultBlockType.webSearchResult;
-      default: throw ArgumentError('Unknown BetaResponseWebSearchResultBlockType: $value');
+      case 'web_search_result':
+        return BetaResponseWebSearchResultBlockType.webSearchResult;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseWebSearchResultBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseWebSearchResultBlockType.webSearchResult: return 'web_search_result';
+      case BetaResponseWebSearchResultBlockType.webSearchResult:
+        return 'web_search_result';
     }
   }
 
@@ -155,16 +186,23 @@ enum BetaResponseWebSearchResultBlockType {
 enum BetaResponseWebSearchResultLocationCitationType {
   webSearchResultLocation;
 
-  static BetaResponseWebSearchResultLocationCitationType fromJson(String value) {
+  static BetaResponseWebSearchResultLocationCitationType fromJson(
+      String value) {
     switch (value) {
-      case 'web_search_result_location': return BetaResponseWebSearchResultLocationCitationType.webSearchResultLocation;
-      default: throw ArgumentError('Unknown BetaResponseWebSearchResultLocationCitationType: $value');
+      case 'web_search_result_location':
+        return BetaResponseWebSearchResultLocationCitationType
+            .webSearchResultLocation;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseWebSearchResultLocationCitationType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseWebSearchResultLocationCitationType.webSearchResultLocation: return 'web_search_result_location';
+      case BetaResponseWebSearchResultLocationCitationType
+            .webSearchResultLocation:
+        return 'web_search_result_location';
     }
   }
 
@@ -178,14 +216,18 @@ enum BetaResponseWebSearchToolResultBlockType {
 
   static BetaResponseWebSearchToolResultBlockType fromJson(String value) {
     switch (value) {
-      case 'web_search_tool_result': return BetaResponseWebSearchToolResultBlockType.webSearchToolResult;
-      default: throw ArgumentError('Unknown BetaResponseWebSearchToolResultBlockType: $value');
+      case 'web_search_tool_result':
+        return BetaResponseWebSearchToolResultBlockType.webSearchToolResult;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseWebSearchToolResultBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseWebSearchToolResultBlockType.webSearchToolResult: return 'web_search_tool_result';
+      case BetaResponseWebSearchToolResultBlockType.webSearchToolResult:
+        return 'web_search_tool_result';
     }
   }
 
@@ -199,14 +241,19 @@ enum BetaResponseWebSearchToolResultErrorType {
 
   static BetaResponseWebSearchToolResultErrorType fromJson(String value) {
     switch (value) {
-      case 'web_search_tool_result_error': return BetaResponseWebSearchToolResultErrorType.webSearchToolResultError;
-      default: throw ArgumentError('Unknown BetaResponseWebSearchToolResultErrorType: $value');
+      case 'web_search_tool_result_error':
+        return BetaResponseWebSearchToolResultErrorType
+            .webSearchToolResultError;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseWebSearchToolResultErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseWebSearchToolResultErrorType.webSearchToolResultError: return 'web_search_tool_result_error';
+      case BetaResponseWebSearchToolResultErrorType.webSearchToolResultError:
+        return 'web_search_tool_result_error';
     }
   }
 
@@ -220,14 +267,17 @@ enum BetaScopedApiKeyActorSchemaType {
 
   static BetaScopedApiKeyActorSchemaType fromJson(String value) {
     switch (value) {
-      case 'scoped_api_key_actor': return BetaScopedApiKeyActorSchemaType.scopedApiKeyActor;
-      default: throw ArgumentError('Unknown BetaScopedApiKeyActorSchemaType: $value');
+      case 'scoped_api_key_actor':
+        return BetaScopedApiKeyActorSchemaType.scopedApiKeyActor;
+      default:
+        throw ArgumentError('Unknown BetaScopedApiKeyActorSchemaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaScopedApiKeyActorSchemaType.scopedApiKeyActor: return 'scoped_api_key_actor';
+      case BetaScopedApiKeyActorSchemaType.scopedApiKeyActor:
+        return 'scoped_api_key_actor';
     }
   }
 
@@ -241,14 +291,17 @@ enum BetaSeatTierScopeType {
 
   static BetaSeatTierScopeType fromJson(String value) {
     switch (value) {
-      case 'seat_tier': return BetaSeatTierScopeType.seatTier;
-      default: throw ArgumentError('Unknown BetaSeatTierScopeType: $value');
+      case 'seat_tier':
+        return BetaSeatTierScopeType.seatTier;
+      default:
+        throw ArgumentError('Unknown BetaSeatTierScopeType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaSeatTierScopeType.seatTier: return 'seat_tier';
+      case BetaSeatTierScopeType.seatTier:
+        return 'seat_tier';
     }
   }
 
@@ -262,14 +315,17 @@ enum BetaSelfHostedConfigType {
 
   static BetaSelfHostedConfigType fromJson(String value) {
     switch (value) {
-      case 'self_hosted': return BetaSelfHostedConfigType.selfHosted;
-      default: throw ArgumentError('Unknown BetaSelfHostedConfigType: $value');
+      case 'self_hosted':
+        return BetaSelfHostedConfigType.selfHosted;
+      default:
+        throw ArgumentError('Unknown BetaSelfHostedConfigType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaSelfHostedConfigType.selfHosted: return 'self_hosted';
+      case BetaSelfHostedConfigType.selfHosted:
+        return 'self_hosted';
     }
   }
 

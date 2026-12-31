@@ -10,14 +10,17 @@ enum ServerToolCaller20260120Type {
 
   static ServerToolCaller20260120Type fromJson(String value) {
     switch (value) {
-      case 'code_execution_20260120': return ServerToolCaller20260120Type.codeExecution20260120;
-      default: throw ArgumentError('Unknown ServerToolCaller20260120Type: $value');
+      case 'code_execution_20260120':
+        return ServerToolCaller20260120Type.codeExecution20260120;
+      default:
+        throw ArgumentError('Unknown ServerToolCaller20260120Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ServerToolCaller20260120Type.codeExecution20260120: return 'code_execution_20260120';
+      case ServerToolCaller20260120Type.codeExecution20260120:
+        return 'code_execution_20260120';
     }
   }
 
@@ -31,14 +34,17 @@ enum ServerToolCallerType {
 
   static ServerToolCallerType fromJson(String value) {
     switch (value) {
-      case 'code_execution_20250825': return ServerToolCallerType.codeExecution20250825;
-      default: throw ArgumentError('Unknown ServerToolCallerType: $value');
+      case 'code_execution_20250825':
+        return ServerToolCallerType.codeExecution20250825;
+      default:
+        throw ArgumentError('Unknown ServerToolCallerType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ServerToolCallerType.codeExecution20250825: return 'code_execution_20250825';
+      case ServerToolCallerType.codeExecution20250825:
+        return 'code_execution_20250825';
     }
   }
 
@@ -52,14 +58,17 @@ enum SignatureContentBlockDeltaType {
 
   static SignatureContentBlockDeltaType fromJson(String value) {
     switch (value) {
-      case 'signature_delta': return SignatureContentBlockDeltaType.signatureDelta;
-      default: throw ArgumentError('Unknown SignatureContentBlockDeltaType: $value');
+      case 'signature_delta':
+        return SignatureContentBlockDeltaType.signatureDelta;
+      default:
+        throw ArgumentError('Unknown SignatureContentBlockDeltaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case SignatureContentBlockDeltaType.signatureDelta: return 'signature_delta';
+      case SignatureContentBlockDeltaType.signatureDelta:
+        return 'signature_delta';
     }
   }
 
@@ -74,14 +83,17 @@ enum SkillType {
 
   static SkillType fromJson(String value) {
     switch (value) {
-      case 'skill': return SkillType.skill;
-      default: throw ArgumentError('Unknown SkillType: $value');
+      case 'skill':
+        return SkillType.skill;
+      default:
+        throw ArgumentError('Unknown SkillType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case SkillType.skill: return 'skill';
+      case SkillType.skill:
+        return 'skill';
     }
   }
 
@@ -91,7 +103,6 @@ enum SkillType {
 
 /// Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined)
 final class SkillParamsType {
-
   final String value;
 
   const SkillParamsType._(this.value);
@@ -103,12 +114,15 @@ final class SkillParamsType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SkillParamsType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SkillParamsType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Where the Skill comes from.
@@ -118,7 +132,6 @@ final class SkillParamsType {
 /// * `"anthropic_example"`: Anthropic-published sample Skill
 /// * `"plugin"`: resolved from an installed plugin
 final class SkillSourceType {
-
   final String value;
 
   const SkillSourceType._(this.value);
@@ -132,12 +145,15 @@ final class SkillSourceType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SkillSourceType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SkillSourceType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Object type.
@@ -147,14 +163,17 @@ enum SkillVersionType {
 
   static SkillVersionType fromJson(String value) {
     switch (value) {
-      case 'skill_version': return SkillVersionType.skillVersion;
-      default: throw ArgumentError('Unknown SkillVersionType: $value');
+      case 'skill_version':
+        return SkillVersionType.skillVersion;
+      default:
+        throw ArgumentError('Unknown SkillVersionType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case SkillVersionType.skillVersion: return 'skill_version';
+      case SkillVersionType.skillVersion:
+        return 'skill_version';
     }
   }
 
@@ -168,14 +187,17 @@ enum SucceededResultType {
 
   static SucceededResultType fromJson(String value) {
     switch (value) {
-      case 'succeeded': return SucceededResultType.succeeded;
-      default: throw ArgumentError('Unknown SucceededResultType: $value');
+      case 'succeeded':
+        return SucceededResultType.succeeded;
+      default:
+        throw ArgumentError('Unknown SucceededResultType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case SucceededResultType.succeeded: return 'succeeded';
+      case SucceededResultType.succeeded:
+        return 'succeeded';
     }
   }
 
@@ -189,14 +211,17 @@ enum TextContentBlockDeltaType {
 
   static TextContentBlockDeltaType fromJson(String value) {
     switch (value) {
-      case 'text_delta': return TextContentBlockDeltaType.textDelta;
-      default: throw ArgumentError('Unknown TextContentBlockDeltaType: $value');
+      case 'text_delta':
+        return TextContentBlockDeltaType.textDelta;
+      default:
+        throw ArgumentError('Unknown TextContentBlockDeltaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case TextContentBlockDeltaType.textDelta: return 'text_delta';
+      case TextContentBlockDeltaType.textDelta:
+        return 'text_delta';
     }
   }
 
@@ -211,14 +236,17 @@ enum TextEditor20250124Name {
 
   static TextEditor20250124Name fromJson(String value) {
     switch (value) {
-      case 'str_replace_editor': return TextEditor20250124Name.strReplaceEditor;
-      default: throw ArgumentError('Unknown TextEditor20250124Name: $value');
+      case 'str_replace_editor':
+        return TextEditor20250124Name.strReplaceEditor;
+      default:
+        throw ArgumentError('Unknown TextEditor20250124Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case TextEditor20250124Name.strReplaceEditor: return 'str_replace_editor';
+      case TextEditor20250124Name.strReplaceEditor:
+        return 'str_replace_editor';
     }
   }
 
@@ -232,14 +260,17 @@ enum TextEditor20250124Type {
 
   static TextEditor20250124Type fromJson(String value) {
     switch (value) {
-      case 'text_editor_20250124': return TextEditor20250124Type.textEditor20250124;
-      default: throw ArgumentError('Unknown TextEditor20250124Type: $value');
+      case 'text_editor_20250124':
+        return TextEditor20250124Type.textEditor20250124;
+      default:
+        throw ArgumentError('Unknown TextEditor20250124Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case TextEditor20250124Type.textEditor20250124: return 'text_editor_20250124';
+      case TextEditor20250124Type.textEditor20250124:
+        return 'text_editor_20250124';
     }
   }
 
@@ -254,14 +285,17 @@ enum TextEditor20250429Name {
 
   static TextEditor20250429Name fromJson(String value) {
     switch (value) {
-      case 'str_replace_based_edit_tool': return TextEditor20250429Name.strReplaceBasedEditTool;
-      default: throw ArgumentError('Unknown TextEditor20250429Name: $value');
+      case 'str_replace_based_edit_tool':
+        return TextEditor20250429Name.strReplaceBasedEditTool;
+      default:
+        throw ArgumentError('Unknown TextEditor20250429Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case TextEditor20250429Name.strReplaceBasedEditTool: return 'str_replace_based_edit_tool';
+      case TextEditor20250429Name.strReplaceBasedEditTool:
+        return 'str_replace_based_edit_tool';
     }
   }
 
@@ -275,14 +309,17 @@ enum TextEditor20250429Type {
 
   static TextEditor20250429Type fromJson(String value) {
     switch (value) {
-      case 'text_editor_20250429': return TextEditor20250429Type.textEditor20250429;
-      default: throw ArgumentError('Unknown TextEditor20250429Type: $value');
+      case 'text_editor_20250429':
+        return TextEditor20250429Type.textEditor20250429;
+      default:
+        throw ArgumentError('Unknown TextEditor20250429Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case TextEditor20250429Type.textEditor20250429: return 'text_editor_20250429';
+      case TextEditor20250429Type.textEditor20250429:
+        return 'text_editor_20250429';
     }
   }
 

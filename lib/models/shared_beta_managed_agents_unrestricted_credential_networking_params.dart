@@ -6,37 +6,47 @@ part of 'shared_beta_managed_agents.dart';
 // shared_beta_managed_agents domain models
 /// Substitute the secret on any host the session's Environment network policy permits egress to. The Environment's
 /// network policy is the only boundary on where the secret can reach.
-class BetaManagedAgentsUnrestrictedCredentialNetworkingParams implements SdkJsonModel {
+class BetaManagedAgentsUnrestrictedCredentialNetworkingParams
+    implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsUnrestrictedCredentialNetworkingParamsType type;
 
-  const BetaManagedAgentsUnrestrictedCredentialNetworkingParams({required this.type});
+  const BetaManagedAgentsUnrestrictedCredentialNetworkingParams(
+      {required this.type});
 
-  BetaManagedAgentsUnrestrictedCredentialNetworkingParams Function({
-    BetaManagedAgentsUnrestrictedCredentialNetworkingParamsType type
-  }) get copyWith => _copyWith;
+  BetaManagedAgentsUnrestrictedCredentialNetworkingParams Function(
+          {BetaManagedAgentsUnrestrictedCredentialNetworkingParamsType type})
+      get copyWith => _copyWith;
 
   BetaManagedAgentsUnrestrictedCredentialNetworkingParams _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaManagedAgentsUnrestrictedCredentialNetworkingParams(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as BetaManagedAgentsUnrestrictedCredentialNetworkingParamsType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaManagedAgentsUnrestrictedCredentialNetworkingParams(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as BetaManagedAgentsUnrestrictedCredentialNetworkingParamsType,
+      );
 
-  factory BetaManagedAgentsUnrestrictedCredentialNetworkingParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsUnrestrictedCredentialNetworkingParams(
-    type: sdkRequired<BetaManagedAgentsUnrestrictedCredentialNetworkingParamsType>(
-      json['type'] != null
-        ? BetaManagedAgentsUnrestrictedCredentialNetworkingParamsType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-  ), json);
+  factory BetaManagedAgentsUnrestrictedCredentialNetworkingParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsUnrestrictedCredentialNetworkingParams(
+            type: sdkRequired<
+                BetaManagedAgentsUnrestrictedCredentialNetworkingParamsType>(
+              json['type'] != null
+                  ? BetaManagedAgentsUnrestrictedCredentialNetworkingParamsType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

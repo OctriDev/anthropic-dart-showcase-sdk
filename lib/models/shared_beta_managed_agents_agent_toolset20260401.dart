@@ -8,12 +8,15 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsAgentToolset20260401 implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsAgentToolset20260401Type type;
+
   /// Resolved default configuration for agent tools.
   final BetaManagedAgentsAgentToolsetDefaultConfig defaultConfig;
+
   /// Required array value serialized in the `configs` wire field.
   final List<BetaManagedAgentsAgentToolConfigUnion> configs;
 
-  const BetaManagedAgentsAgentToolset20260401({required this.type, required this.defaultConfig, required this.configs});
+  const BetaManagedAgentsAgentToolset20260401(
+      {required this.type, required this.defaultConfig, required this.configs});
 
   BetaManagedAgentsAgentToolset20260401 Function({
     BetaManagedAgentsAgentToolset20260401Type type,
@@ -25,40 +28,58 @@ class BetaManagedAgentsAgentToolset20260401 implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? defaultConfig = sdkOmittedValue,
     Object? configs = sdkOmittedValue,
-  }) => BetaManagedAgentsAgentToolset20260401(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsAgentToolset20260401Type,
-    defaultConfig: identical(
-      defaultConfig,
-      sdkOmittedValue,
-    ) ? this.defaultConfig : defaultConfig as BetaManagedAgentsAgentToolsetDefaultConfig,
-    configs: identical(
-      configs,
-      sdkOmittedValue,
-    ) ? this.configs : configs as List<BetaManagedAgentsAgentToolConfigUnion>,
-  );
+  }) =>
+      BetaManagedAgentsAgentToolset20260401(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsAgentToolset20260401Type,
+        defaultConfig: identical(
+          defaultConfig,
+          sdkOmittedValue,
+        )
+            ? this.defaultConfig
+            : defaultConfig as BetaManagedAgentsAgentToolsetDefaultConfig,
+        configs: identical(
+          configs,
+          sdkOmittedValue,
+        )
+            ? this.configs
+            : configs as List<BetaManagedAgentsAgentToolConfigUnion>,
+      );
 
-  factory BetaManagedAgentsAgentToolset20260401.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsAgentToolset20260401(
-    type: sdkRequired<BetaManagedAgentsAgentToolset20260401Type>(
-      json['type'] != null ? BetaManagedAgentsAgentToolset20260401Type.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    defaultConfig: sdkRequired<BetaManagedAgentsAgentToolsetDefaultConfig>(
-      json['default_config'] != null ? BetaManagedAgentsAgentToolsetDefaultConfig.fromJson(
-        json['default_config'] as Map<String, dynamic>
-      ) : null,
-      'default_config',
-    ),
-    configs: sdkRequired<List<BetaManagedAgentsAgentToolConfigUnion>>(
-      (json['configs'] as List?)?.map((e) => BetaManagedAgentsAgentToolConfigUnion.fromJson(e)).toList(),
-      'configs',
-    ),
-  ), json);
+  factory BetaManagedAgentsAgentToolset20260401.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsAgentToolset20260401(
+            type: sdkRequired<BetaManagedAgentsAgentToolset20260401Type>(
+              json['type'] != null
+                  ? BetaManagedAgentsAgentToolset20260401Type.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            defaultConfig:
+                sdkRequired<BetaManagedAgentsAgentToolsetDefaultConfig>(
+              json['default_config'] != null
+                  ? BetaManagedAgentsAgentToolsetDefaultConfig.fromJson(
+                      json['default_config'] as Map<String, dynamic>)
+                  : null,
+              'default_config',
+            ),
+            configs: sdkRequired<List<BetaManagedAgentsAgentToolConfigUnion>>(
+              (json['configs'] as List?)
+                  ?.map(
+                      (e) => BetaManagedAgentsAgentToolConfigUnion.fromJson(e))
+                  .toList(),
+              'configs',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'default_config': defaultConfig.toJson(),
-    'configs': configs.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        'default_config': defaultConfig.toJson(),
+        'configs': configs.map((item) => item.toJson()).toList(),
+      };
 }

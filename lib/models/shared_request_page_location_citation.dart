@@ -7,29 +7,39 @@ part of 'shared_request.dart';
 sealed class RequestPageLocationCitationDocumentTitle extends SdkUnion {
   const RequestPageLocationCitationDocumentTitle();
   factory RequestPageLocationCitationDocumentTitle.fromJson(Object? json) {
-    if (json is String) { return RequestPageLocationCitationDocumentTitleString(json); }
-    throw FormatException("No variant matched for RequestPageLocationCitationDocumentTitle");
+    if (json is String) {
+      return RequestPageLocationCitationDocumentTitleString(json);
+    }
+    throw FormatException(
+        "No variant matched for RequestPageLocationCitationDocumentTitle");
   }
 }
 
-final class RequestPageLocationCitationDocumentTitleString extends RequestPageLocationCitationDocumentTitle {
+final class RequestPageLocationCitationDocumentTitleString
+    extends RequestPageLocationCitationDocumentTitle {
   final String value;
   const RequestPageLocationCitationDocumentTitleString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `RequestPageLocationCitation` API schema.
 class RequestPageLocationCitation implements SdkJsonModel {
   /// Required `string` value serialized in the `cited_text` wire field.
   final String citedText;
+
   /// Required `integer` value serialized in the `document_index` wire field.
   final int documentIndex;
+
   /// Required API value serialized in the `document_title` wire field.
   final String? documentTitle;
+
   /// Required `integer` value serialized in the `end_page_number` wire field.
   final int endPageNumber;
+
   /// Required `integer` value serialized in the `start_page_number` wire field.
   final int startPageNumber;
+
   /// Required `string` value serialized in the `type` wire field.
   final RequestPageLocationCitationType type;
 
@@ -58,34 +68,58 @@ class RequestPageLocationCitation implements SdkJsonModel {
     Object? endPageNumber = sdkOmittedValue,
     Object? startPageNumber = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RequestPageLocationCitation(
-    citedText: identical(citedText, sdkOmittedValue) ? this.citedText : citedText as String,
-    documentIndex: identical(documentIndex, sdkOmittedValue) ? this.documentIndex : documentIndex as int,
-    documentTitle: identical(documentTitle, sdkOmittedValue) ? this.documentTitle : documentTitle as String?,
-    endPageNumber: identical(endPageNumber, sdkOmittedValue) ? this.endPageNumber : endPageNumber as int,
-    startPageNumber: identical(startPageNumber, sdkOmittedValue) ? this.startPageNumber : startPageNumber as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RequestPageLocationCitationType,
-  );
+  }) =>
+      RequestPageLocationCitation(
+        citedText: identical(citedText, sdkOmittedValue)
+            ? this.citedText
+            : citedText as String,
+        documentIndex: identical(documentIndex, sdkOmittedValue)
+            ? this.documentIndex
+            : documentIndex as int,
+        documentTitle: identical(documentTitle, sdkOmittedValue)
+            ? this.documentTitle
+            : documentTitle as String?,
+        endPageNumber: identical(endPageNumber, sdkOmittedValue)
+            ? this.endPageNumber
+            : endPageNumber as int,
+        startPageNumber: identical(startPageNumber, sdkOmittedValue)
+            ? this.startPageNumber
+            : startPageNumber as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RequestPageLocationCitationType,
+      );
 
-  factory RequestPageLocationCitation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RequestPageLocationCitation(
-    citedText: sdkRequired<String>(json['cited_text'] as String?, 'cited_text'),
-    documentIndex: sdkRequired<int>((json['document_index'] as num?)?.toInt(), 'document_index'),
-    documentTitle: json['document_title'] as String?,
-    endPageNumber: sdkRequired<int>((json['end_page_number'] as num?)?.toInt(), 'end_page_number'),
-    startPageNumber: sdkRequired<int>((json['start_page_number'] as num?)?.toInt(), 'start_page_number'),
-    type: sdkRequired<RequestPageLocationCitationType>(
-      json['type'] != null ? RequestPageLocationCitationType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RequestPageLocationCitation.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RequestPageLocationCitation(
+            citedText: sdkRequired<String>(
+                json['cited_text'] as String?, 'cited_text'),
+            documentIndex: sdkRequired<int>(
+                (json['document_index'] as num?)?.toInt(), 'document_index'),
+            documentTitle: json['document_title'] as String?,
+            endPageNumber: sdkRequired<int>(
+                (json['end_page_number'] as num?)?.toInt(), 'end_page_number'),
+            startPageNumber: sdkRequired<int>(
+                (json['start_page_number'] as num?)?.toInt(),
+                'start_page_number'),
+            type: sdkRequired<RequestPageLocationCitationType>(
+              json['type'] != null
+                  ? RequestPageLocationCitationType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cited_text': citedText,
-    'document_index': documentIndex,
-    'document_title': documentTitle,
-    'end_page_number': endPageNumber,
-    'start_page_number': startPageNumber,
-    'type': type.toJson(),
-  };
+        'cited_text': citedText,
+        'document_index': documentIndex,
+        'document_title': documentTitle,
+        'end_page_number': endPageNumber,
+        'start_page_number': startPageNumber,
+        'type': type.toJson(),
+      };
 }

@@ -8,8 +8,10 @@ part of 'credentials_beta_true.dart';
 class BetaManagedAgentsStaticBearerCreateParams implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsStaticBearerCreateParamsType type;
+
   /// Static bearer token value.
   final String token;
+
   /// URL of the MCP server this credential authenticates against.
   final String mcpServerUrl;
 
@@ -29,26 +31,38 @@ class BetaManagedAgentsStaticBearerCreateParams implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? token = sdkOmittedValue,
     Object? mcpServerUrl = sdkOmittedValue,
-  }) => BetaManagedAgentsStaticBearerCreateParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsStaticBearerCreateParamsType,
-    token: identical(token, sdkOmittedValue) ? this.token : token as String,
-    mcpServerUrl: identical(mcpServerUrl, sdkOmittedValue) ? this.mcpServerUrl : mcpServerUrl as String,
-  );
+  }) =>
+      BetaManagedAgentsStaticBearerCreateParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsStaticBearerCreateParamsType,
+        token: identical(token, sdkOmittedValue) ? this.token : token as String,
+        mcpServerUrl: identical(mcpServerUrl, sdkOmittedValue)
+            ? this.mcpServerUrl
+            : mcpServerUrl as String,
+      );
 
-  factory BetaManagedAgentsStaticBearerCreateParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsStaticBearerCreateParams(
-    type: sdkRequired<BetaManagedAgentsStaticBearerCreateParamsType>(
-      json['type'] != null ? BetaManagedAgentsStaticBearerCreateParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    token: sdkRequired<String>(json['token'] as String?, 'token'),
-    mcpServerUrl: sdkRequired<String>(json['mcp_server_url'] as String?, 'mcp_server_url'),
-  ), json);
+  factory BetaManagedAgentsStaticBearerCreateParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsStaticBearerCreateParams(
+            type: sdkRequired<BetaManagedAgentsStaticBearerCreateParamsType>(
+              json['type'] != null
+                  ? BetaManagedAgentsStaticBearerCreateParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            token: sdkRequired<String>(json['token'] as String?, 'token'),
+            mcpServerUrl: sdkRequired<String>(
+                json['mcp_server_url'] as String?, 'mcp_server_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'token': token,
-    'mcp_server_url': mcpServerUrl,
-  };
+        'type': type.toJson(),
+        'token': token,
+        'mcp_server_url': mcpServerUrl,
+      };
 }

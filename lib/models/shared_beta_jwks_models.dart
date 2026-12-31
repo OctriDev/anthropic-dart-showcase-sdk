@@ -7,29 +7,40 @@ part of 'shared_beta_jwks.dart';
 sealed class BetaJwksDiscoveryCaCertPem extends SdkUnion {
   const BetaJwksDiscoveryCaCertPem();
   factory BetaJwksDiscoveryCaCertPem.fromJson(Object? json) {
-    if (json is String) { return BetaJwksDiscoveryCaCertPemString(json); }
+    if (json is String) {
+      return BetaJwksDiscoveryCaCertPemString(json);
+    }
     throw FormatException("No variant matched for BetaJwksDiscoveryCaCertPem");
   }
 }
 
-final class BetaJwksDiscoveryCaCertPemString extends BetaJwksDiscoveryCaCertPem {
+final class BetaJwksDiscoveryCaCertPemString
+    extends BetaJwksDiscoveryCaCertPem {
   final String value;
   const BetaJwksDiscoveryCaCertPemString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// JWKS via the issuer's OIDC discovery document.
 class BetaJwksDiscovery implements SdkJsonModel {
   /// Optional custom CA (PEM) for TLS verification of the JWKS fetch.
   final String? caCertPem;
+
   /// Set when the discovery URL differs from `issuer_url`.
   final String? discoveryBase;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaJwksDiscoveryType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaJwksDiscovery({this.caCertPem, this.discoveryBase, required this.type, this.clear = const {}});
+  const BetaJwksDiscovery(
+      {this.caCertPem,
+      this.discoveryBase,
+      required this.type,
+      this.clear = const {}});
 
   BetaJwksDiscovery Function({
     String? caCertPem,
@@ -41,121 +52,172 @@ class BetaJwksDiscovery implements SdkJsonModel {
     Object? caCertPem = sdkOmittedValue,
     Object? discoveryBase = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaJwksDiscovery(
-    caCertPem: identical(caCertPem, sdkOmittedValue) ? this.caCertPem : caCertPem as String?,
-    discoveryBase: identical(discoveryBase, sdkOmittedValue) ? this.discoveryBase : discoveryBase as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaJwksDiscoveryType,
-    clear: clear,
-  );
+  }) =>
+      BetaJwksDiscovery(
+        caCertPem: identical(caCertPem, sdkOmittedValue)
+            ? this.caCertPem
+            : caCertPem as String?,
+        discoveryBase: identical(discoveryBase, sdkOmittedValue)
+            ? this.discoveryBase
+            : discoveryBase as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaJwksDiscoveryType,
+        clear: clear,
+      );
 
-  factory BetaJwksDiscovery.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaJwksDiscovery(
-    caCertPem: json['ca_cert_pem'] as String?,
-    discoveryBase: json['discovery_base'] as String?,
-    type: sdkRequired<BetaJwksDiscoveryType>(
-      json['type'] != null ? BetaJwksDiscoveryType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaJwksDiscovery.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaJwksDiscovery(
+            caCertPem: json['ca_cert_pem'] as String?,
+            discoveryBase: json['discovery_base'] as String?,
+            type: sdkRequired<BetaJwksDiscoveryType>(
+              json['type'] != null
+                  ? BetaJwksDiscoveryType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'ca_cert_pem', 'discovery_base'}),
-    if (caCertPem case final value?) 'ca_cert_pem': value,
-    if (discoveryBase case final value?) 'discovery_base': value,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'ca_cert_pem', 'discovery_base'}),
+        if (caCertPem case final value?) 'ca_cert_pem': value,
+        if (discoveryBase case final value?) 'discovery_base': value,
+        'type': type.toJson(),
+      };
 }
 
 sealed class BetaJwksExplicitUrlCaCertPem extends SdkUnion {
   const BetaJwksExplicitUrlCaCertPem();
   factory BetaJwksExplicitUrlCaCertPem.fromJson(Object? json) {
-    if (json is String) { return BetaJwksExplicitUrlCaCertPemString(json); }
-    throw FormatException("No variant matched for BetaJwksExplicitUrlCaCertPem");
+    if (json is String) {
+      return BetaJwksExplicitUrlCaCertPemString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaJwksExplicitUrlCaCertPem");
   }
 }
 
-final class BetaJwksExplicitUrlCaCertPemString extends BetaJwksExplicitUrlCaCertPem {
+final class BetaJwksExplicitUrlCaCertPemString
+    extends BetaJwksExplicitUrlCaCertPem {
   final String value;
   const BetaJwksExplicitUrlCaCertPemString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// JWKS fetched from a fixed endpoint.
 class BetaJwksExplicitUrl implements SdkJsonModel {
   /// Optional custom CA (PEM) for TLS verification of the JWKS fetch.
   final String? caCertPem;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaJwksExplicitUrlType type;
+
   /// JWKS endpoint.
   final String url;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaJwksExplicitUrl({this.caCertPem, required this.type, required this.url, this.clear = const {}});
+  const BetaJwksExplicitUrl(
+      {this.caCertPem,
+      required this.type,
+      required this.url,
+      this.clear = const {}});
 
-  BetaJwksExplicitUrl Function({String? caCertPem, BetaJwksExplicitUrlType type, String url}) get copyWith => _copyWith;
+  BetaJwksExplicitUrl Function(
+      {String? caCertPem,
+      BetaJwksExplicitUrlType type,
+      String url}) get copyWith => _copyWith;
 
   BetaJwksExplicitUrl _copyWith({
     Object? caCertPem = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => BetaJwksExplicitUrl(
-    caCertPem: identical(caCertPem, sdkOmittedValue) ? this.caCertPem : caCertPem as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaJwksExplicitUrlType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    clear: clear,
-  );
+  }) =>
+      BetaJwksExplicitUrl(
+        caCertPem: identical(caCertPem, sdkOmittedValue)
+            ? this.caCertPem
+            : caCertPem as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaJwksExplicitUrlType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        clear: clear,
+      );
 
-  factory BetaJwksExplicitUrl.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaJwksExplicitUrl(
-    caCertPem: json['ca_cert_pem'] as String?,
-    type: sdkRequired<BetaJwksExplicitUrlType>(
-      json['type'] != null ? BetaJwksExplicitUrlType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory BetaJwksExplicitUrl.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaJwksExplicitUrl(
+            caCertPem: json['ca_cert_pem'] as String?,
+            type: sdkRequired<BetaJwksExplicitUrlType>(
+              json['type'] != null
+                  ? BetaJwksExplicitUrlType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'ca_cert_pem'}),
-    if (caCertPem case final value?) 'ca_cert_pem': value,
-    'type': type.toJson(),
-    'url': url,
-  };
+        ...sdkClearedFields(clear, const {'ca_cert_pem'}),
+        if (caCertPem case final value?) 'ca_cert_pem': value,
+        'type': type.toJson(),
+        'url': url,
+      };
 }
 
 /// JWKS supplied directly; no network fetch.
 class BetaJwksInline implements SdkJsonModel {
   /// Inline JWK objects.
   final List<Map<String, Object?>> keys;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaJwksInlineType type;
 
   const BetaJwksInline({required this.keys, required this.type});
 
-  BetaJwksInline Function({List<Map<String, Object?>> keys, BetaJwksInlineType type}) get copyWith => _copyWith;
+  BetaJwksInline Function(
+      {List<Map<String, Object?>> keys,
+      BetaJwksInlineType type}) get copyWith => _copyWith;
 
-  BetaJwksInline _copyWith({Object? keys = sdkOmittedValue, Object? type = sdkOmittedValue}) => BetaJwksInline(
-    keys: identical(keys, sdkOmittedValue) ? this.keys : keys as List<Map<String, Object?>>,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaJwksInlineType,
-  );
+  BetaJwksInline _copyWith(
+          {Object? keys = sdkOmittedValue, Object? type = sdkOmittedValue}) =>
+      BetaJwksInline(
+        keys: identical(keys, sdkOmittedValue)
+            ? this.keys
+            : keys as List<Map<String, Object?>>,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaJwksInlineType,
+      );
 
-  factory BetaJwksInline.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaJwksInline(
-    keys: sdkRequired<List<Map<String, Object?>>>(
-      (json['keys'] as List?)?.map(
-        (e) => Map<String, dynamic>.from(e as Map).map((key, value) => MapEntry(key, value))
-      ).toList(),
-      'keys',
-    ),
-    type: sdkRequired<BetaJwksInlineType>(
-      json['type'] != null ? BetaJwksInlineType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaJwksInline.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaJwksInline(
+        keys: sdkRequired<List<Map<String, Object?>>>(
+          (json['keys'] as List?)
+              ?.map((e) => Map<String, dynamic>.from(e as Map)
+                  .map((key, value) => MapEntry(key, value)))
+              .toList(),
+          'keys',
+        ),
+        type: sdkRequired<BetaJwksInlineType>(
+          json['type'] != null
+              ? BetaJwksInlineType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'keys': keys,
-    'type': type.toJson(),
-  };
+        'keys': keys,
+        'type': type.toJson(),
+      };
 }

@@ -8,16 +8,20 @@ part of 'shared_beta_skill.dart';
 class BetaSkill implements SdkJsonModel {
   /// ISO 8601 timestamp of when the skill was created.
   final String createdAt;
+
   /// Human-readable, single-line label for the Skill. Maximum 255 characters.
   /// Always set: derived from the SKILL.md frontmatter `name` when omitted at
   /// creation. Not unique.
   final String displayName;
+
   /// Unique identifier for the skill.
   /// The format and length of IDs may change over time.
   final String id;
+
   /// ID of the newest Skill Version — what `latest` references resolve to. Always set: a Skill holds at least one
   /// version.
   final String latestVersionId;
+
   /// Where the Skill comes from.
   /// Possible values:
   /// * `"custom"`: authored by the platform user; private to their workspace
@@ -25,9 +29,11 @@ class BetaSkill implements SdkJsonModel {
   /// * `"anthropic_example"`: Anthropic-published sample Skill
   /// * `"plugin"`: resolved from an installed plugin
   final BetaSkillSource source;
+
   /// Object type.
   /// For Skills, this is always `"skill"`.
   final BetaSkillType type;
+
   /// ISO 8601 timestamp of when the skill was last updated.
   final String updatedAt;
 
@@ -59,82 +65,122 @@ class BetaSkill implements SdkJsonModel {
     Object? source = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => BetaSkill(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    displayName: identical(displayName, sdkOmittedValue) ? this.displayName : displayName as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    latestVersionId: identical(latestVersionId, sdkOmittedValue) ? this.latestVersionId : latestVersionId as String,
-    source: identical(source, sdkOmittedValue) ? this.source : source as BetaSkillSource,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaSkillType,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      BetaSkill(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        displayName: identical(displayName, sdkOmittedValue)
+            ? this.displayName
+            : displayName as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        latestVersionId: identical(latestVersionId, sdkOmittedValue)
+            ? this.latestVersionId
+            : latestVersionId as String,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as BetaSkillSource,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaSkillType,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory BetaSkill.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaSkill(
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    displayName: sdkRequired<String>(json['display_name'] as String?, 'display_name'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    latestVersionId: sdkRequired<String>(json['latest_version_id'] as String?, 'latest_version_id'),
-    source: sdkRequired<BetaSkillSource>(
-      json['source'] != null ? BetaSkillSource.fromJson(json['source'] as Map<String, dynamic>) : null,
-      'source',
-    ),
-    type: sdkRequired<BetaSkillType>(
-      json['type'] != null ? BetaSkillType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory BetaSkill.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaSkill(
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        displayName: sdkRequired<String>(
+            json['display_name'] as String?, 'display_name'),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        latestVersionId: sdkRequired<String>(
+            json['latest_version_id'] as String?, 'latest_version_id'),
+        source: sdkRequired<BetaSkillSource>(
+          json['source'] != null
+              ? BetaSkillSource.fromJson(json['source'] as Map<String, dynamic>)
+              : null,
+          'source',
+        ),
+        type: sdkRequired<BetaSkillType>(
+          json['type'] != null
+              ? BetaSkillType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'display_name': displayName,
-    'id': id,
-    'latest_version_id': latestVersionId,
-    'source': source.toJson(),
-    'type': type.toJson(),
-    'updated_at': updatedAt,
-  };
+        'created_at': createdAt,
+        'display_name': displayName,
+        'id': id,
+        'latest_version_id': latestVersionId,
+        'source': source.toJson(),
+        'type': type.toJson(),
+        'updated_at': updatedAt,
+      };
 }
 
 /// Specification for a skill to be loaded in a container (request model).
 class BetaSkillParams implements SdkJsonModel {
   /// Skill ID
   final String skillId;
+
   /// Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined)
   final BetaSkillParamsType type;
+
   /// Skill version or 'latest' for most recent version
   final String? version;
 
-  const BetaSkillParams({required this.skillId, required this.type, this.version});
+  const BetaSkillParams(
+      {required this.skillId, required this.type, this.version});
 
-  BetaSkillParams Function({String skillId, BetaSkillParamsType type, String? version}) get copyWith => _copyWith;
+  BetaSkillParams Function(
+      {String skillId,
+      BetaSkillParamsType type,
+      String? version}) get copyWith => _copyWith;
 
   BetaSkillParams _copyWith({
     Object? skillId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? version = sdkOmittedValue,
-  }) => BetaSkillParams(
-    skillId: identical(skillId, sdkOmittedValue) ? this.skillId : skillId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaSkillParamsType,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-  );
+  }) =>
+      BetaSkillParams(
+        skillId: identical(skillId, sdkOmittedValue)
+            ? this.skillId
+            : skillId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaSkillParamsType,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+      );
 
-  factory BetaSkillParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaSkillParams(
-    skillId: sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
-    type: sdkRequired<BetaSkillParamsType>(
-      json['type'] != null ? BetaSkillParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    version: json['version'] as String?,
-  ), json);
+  factory BetaSkillParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaSkillParams(
+        skillId: sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
+        type: sdkRequired<BetaSkillParamsType>(
+          json['type'] != null
+              ? BetaSkillParamsType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        version: json['version'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'skill_id': skillId,
-    'type': type.toJson(),
-    if (version case final value?) 'version': value,
-  };
+        'skill_id': skillId,
+        'type': type.toJson(),
+        if (version case final value?) 'version': value,
+      };
 }
 
 /// Typed representation of the `BetaSkillSource` API schema.
@@ -149,43 +195,56 @@ class BetaSkillSource implements SdkJsonModel {
 
   const BetaSkillSource({required this.type});
 
-  BetaSkillSource Function({BetaSkillSourceType type}) get copyWith => _copyWith;
+  BetaSkillSource Function({BetaSkillSourceType type}) get copyWith =>
+      _copyWith;
 
-  BetaSkillSource _copyWith({Object? type = sdkOmittedValue}) => BetaSkillSource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaSkillSourceType,
-  );
+  BetaSkillSource _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaSkillSource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaSkillSourceType,
+      );
 
-  factory BetaSkillSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaSkillSource(
-    type: sdkRequired<BetaSkillSourceType>(
-      json['type'] != null ? BetaSkillSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaSkillSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaSkillSource(
+        type: sdkRequired<BetaSkillSourceType>(
+          json['type'] != null
+              ? BetaSkillSourceType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `BetaSkillVersion` API schema.
 class BetaSkillVersion implements SdkJsonModel {
   /// ISO 8601 timestamp of when the skill was created.
   final String createdAt;
+
   /// Description of the skill version.
   /// This is extracted from the SKILL.md file in the skill upload.
   final String description;
+
   /// Unique identifier for this Skill Version. The id addresses the version in
   /// paths and pins it in references.
   final String id;
+
   /// The Skill's immutable kebab-case slug, set at creation from the first
   /// upload's SKILL.md frontmatter `name` (or its enclosing directory). Every
   /// later upload must resolve to the same value. Also the top-level directory
   /// of the Skill's mounted files and the base name of a downloaded archive.
   final String name;
+
   /// Unique identifier for the skill.
   /// The format and length of IDs may change over time.
   final String skillId;
+
   /// Object type.
   /// For Skill Versions, this is always `"skill_version"`.
   final BetaSkillVersionType type;
@@ -215,34 +274,51 @@ class BetaSkillVersion implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? skillId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaSkillVersion(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    skillId: identical(skillId, sdkOmittedValue) ? this.skillId : skillId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaSkillVersionType,
-  );
+  }) =>
+      BetaSkillVersion(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        skillId: identical(skillId, sdkOmittedValue)
+            ? this.skillId
+            : skillId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaSkillVersionType,
+      );
 
-  factory BetaSkillVersion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaSkillVersion(
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    skillId: sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
-    type: sdkRequired<BetaSkillVersionType>(
-      json['type'] != null ? BetaSkillVersionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaSkillVersion.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaSkillVersion(
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            skillId:
+                sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
+            type: sdkRequired<BetaSkillVersionType>(
+              json['type'] != null
+                  ? BetaSkillVersionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'description': description,
-    'id': id,
-    'name': name,
-    'skill_id': skillId,
-    'type': type.toJson(),
-  };
+        'created_at': createdAt,
+        'description': description,
+        'id': id,
+        'name': name,
+        'skill_id': skillId,
+        'type': type.toJson(),
+      };
 }

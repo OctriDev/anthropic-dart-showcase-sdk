@@ -8,8 +8,10 @@ part of 'messages.dart';
 class MessageDeltaEvent implements SdkJsonModel {
   /// Required object value serialized in the `delta` wire field.
   final MessageDelta delta;
+
   /// Required `string` value serialized in the `type` wire field.
   final MessageDeltaEventType type;
+
   /// Billing and rate-limit usage.
   /// Anthropic's API bills and rate-limits by token counts, as tokens represent the underlying cost to our systems.
   /// Under the hood, the API transforms requests into a format suitable for the model. The model's output then goes
@@ -20,7 +22,8 @@ class MessageDeltaEvent implements SdkJsonModel {
   /// `cache_read_input_tokens`.
   final MessageDeltaUsage usage;
 
-  const MessageDeltaEvent({required this.delta, required this.type, required this.usage});
+  const MessageDeltaEvent(
+      {required this.delta, required this.type, required this.usage});
 
   MessageDeltaEvent Function({
     MessageDelta delta,
@@ -32,31 +35,48 @@ class MessageDeltaEvent implements SdkJsonModel {
     Object? delta = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
-  }) => MessageDeltaEvent(
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as MessageDelta,
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessageDeltaEventType,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as MessageDeltaUsage,
-  );
+  }) =>
+      MessageDeltaEvent(
+        delta: identical(delta, sdkOmittedValue)
+            ? this.delta
+            : delta as MessageDelta,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessageDeltaEventType,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as MessageDeltaUsage,
+      );
 
-  factory MessageDeltaEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MessageDeltaEvent(
-    delta: sdkRequired<MessageDelta>(
-      json['delta'] != null ? MessageDelta.fromJson(json['delta'] as Map<String, dynamic>) : null,
-      'delta',
-    ),
-    type: sdkRequired<MessageDeltaEventType>(
-      json['type'] != null ? MessageDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    usage: sdkRequired<MessageDeltaUsage>(
-      json['usage'] != null ? MessageDeltaUsage.fromJson(json['usage'] as Map<String, dynamic>) : null,
-      'usage',
-    ),
-  ), json);
+  factory MessageDeltaEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageDeltaEvent(
+            delta: sdkRequired<MessageDelta>(
+              json['delta'] != null
+                  ? MessageDelta.fromJson(json['delta'] as Map<String, dynamic>)
+                  : null,
+              'delta',
+            ),
+            type: sdkRequired<MessageDeltaEventType>(
+              json['type'] != null
+                  ? MessageDeltaEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            usage: sdkRequired<MessageDeltaUsage>(
+              json['usage'] != null
+                  ? MessageDeltaUsage.fromJson(
+                      json['usage'] as Map<String, dynamic>)
+                  : null,
+              'usage',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'delta': delta.toJson(),
-    'type': type.toJson(),
-    'usage': usage.toJson(),
-  };
+        'delta': delta.toJson(),
+        'type': type.toJson(),
+        'usage': usage.toJson(),
+      };
 }

@@ -10,65 +10,81 @@ sealed class ResponseWebSearchToolResultBlockCaller extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = DirectCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponseWebSearchToolResultBlockCallerDirect(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponseWebSearchToolResultBlockCallerDirect(value);
+        }
       } catch (_) {}
       try {
         final value = ServerToolCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponseWebSearchToolResultBlockCallerServer(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponseWebSearchToolResultBlockCallerServer(value);
+        }
       } catch (_) {}
       try {
         final value = ServerToolCaller20260120.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponseWebSearchToolResultBlockCallerServerCaller20260120(value);
+          return ResponseWebSearchToolResultBlockCallerServerCaller20260120(
+              value);
         }
       } catch (_) {}
     }
     try {
-      return ResponseWebSearchToolResultBlockCallerDirect(DirectCaller.fromJson(json as Map<String, dynamic>));
+      return ResponseWebSearchToolResultBlockCallerDirect(
+          DirectCaller.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ResponseWebSearchToolResultBlockCallerServer(ServerToolCaller.fromJson(json as Map<String, dynamic>));
+      return ResponseWebSearchToolResultBlockCallerServer(
+          ServerToolCaller.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponseWebSearchToolResultBlockCallerServerCaller20260120(
-        ServerToolCaller20260120.fromJson(json as Map<String, dynamic>)
-      );
+          ServerToolCaller20260120.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "code_execution_20250825",
-        "code_execution_20260120",
-        "direct",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "code_execution_20250825",
+          "code_execution_20260120",
+          "direct",
+        }.contains(json["type"])) {
       return UnknownResponseWebSearchToolResultBlockCaller(json);
     }
-    throw FormatException("No variant matched for ResponseWebSearchToolResultBlockCaller");
+    throw FormatException(
+        "No variant matched for ResponseWebSearchToolResultBlockCaller");
   }
 }
 
-final class ResponseWebSearchToolResultBlockCallerDirect extends ResponseWebSearchToolResultBlockCaller {
+final class ResponseWebSearchToolResultBlockCallerDirect
+    extends ResponseWebSearchToolResultBlockCaller {
   final DirectCaller value;
   const ResponseWebSearchToolResultBlockCallerDirect(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseWebSearchToolResultBlockCallerServer extends ResponseWebSearchToolResultBlockCaller {
+final class ResponseWebSearchToolResultBlockCallerServer
+    extends ResponseWebSearchToolResultBlockCaller {
   final ServerToolCaller value;
   const ResponseWebSearchToolResultBlockCallerServer(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseWebSearchToolResultBlockCallerServerCaller20260120 extends ResponseWebSearchToolResultBlockCaller {
+final class ResponseWebSearchToolResultBlockCallerServerCaller20260120
+    extends ResponseWebSearchToolResultBlockCaller {
   final ServerToolCaller20260120 value;
   const ResponseWebSearchToolResultBlockCallerServerCaller20260120(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ResponseWebSearchToolResultBlockCaller] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownResponseWebSearchToolResultBlockCaller extends ResponseWebSearchToolResultBlockCaller {
+final class UnknownResponseWebSearchToolResultBlockCaller
+    extends ResponseWebSearchToolResultBlockCaller {
   final Map<String, dynamic> raw;
   const UnknownResponseWebSearchToolResultBlockCaller(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

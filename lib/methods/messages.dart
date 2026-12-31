@@ -200,29 +200,45 @@ Future<Message> createMessages(ClientConfig config,
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'createMessages',
-          fromJsonRaw: (value) => Message.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Message.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Send a structured list of input messages with text and/or image content, and the model will generate the next
 /// message in the conversation. The Messages API can be used for either single queries or stateless multi-turn
@@ -354,53 +370,51 @@ Future<Message> createMessages(ClientConfig config,
 ///   probability order and cut it off once it reaches a particular probability
 ///   specified by `top_p`. Recommended for advanced use cases only.
 Stream<MessageStreamEvent> createMessagesStream(
-  ClientConfig config,
-  {
-    required Model model,
-    required List<InputMessage> messages,
-    required int maxTokens,
-    String? anthropicUserProfileId,
-    String? anthropicWorkspaceId,
-    CacheControlEphemeral? cacheControl,
-    CreateMessageParamsContainer? container,
-    String? inferenceGeo,
-    Metadata? metadata,
-    OutputConfig? outputConfig,
-    CreateMessageParamsServiceTier? serviceTier,
-    List<String>? stopSequences,
-    CreateMessageParamsSystem? system,
-    double? temperature,
-    ThinkingConfigParam? thinking,
-    ToolChoice? toolChoice,
-    List<CreateMessageParamsToolsItem>? tools,
-    int? topK,
-    double? topP,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required Model model,
+  required List<InputMessage> messages,
+  required int maxTokens,
+  String? anthropicUserProfileId,
+  String? anthropicWorkspaceId,
+  CacheControlEphemeral? cacheControl,
+  CreateMessageParamsContainer? container,
+  String? inferenceGeo,
+  Metadata? metadata,
+  OutputConfig? outputConfig,
+  CreateMessageParamsServiceTier? serviceTier,
+  List<String>? stopSequences,
+  CreateMessageParamsSystem? system,
+  double? temperature,
+  ThinkingConfigParam? thinking,
+  ToolChoice? toolChoice,
+  List<CreateMessageParamsToolsItem>? tools,
+  int? topK,
+  double? topP,
+  RequestOptions? requestOptions,
+}) async* {
   await for (final event in sdkStream(
     'POST',
     '/v1/messages',
     config: config,
     body: {
-    'model': model,
-    'messages': messages,
-    'max_tokens': maxTokens,
-    'cache_control': SdkUtils.optional(cacheControl),
-    'container': SdkUtils.optional(container),
-    'inference_geo': SdkUtils.optional(inferenceGeo),
-    'metadata': SdkUtils.optional(metadata),
-    'output_config': SdkUtils.optional(outputConfig),
-    'service_tier': SdkUtils.optional(serviceTier),
-    'stop_sequences': SdkUtils.optional(stopSequences),
-    'system': SdkUtils.optional(system),
-    'temperature': SdkUtils.optional(temperature),
-    'thinking': SdkUtils.optional(thinking),
-    'tool_choice': SdkUtils.optional(toolChoice),
-    'tools': SdkUtils.optional(tools),
-    'top_k': SdkUtils.optional(topK),
-    'top_p': SdkUtils.optional(topP),
-  },
+      'model': model,
+      'messages': messages,
+      'max_tokens': maxTokens,
+      'cache_control': SdkUtils.optional(cacheControl),
+      'container': SdkUtils.optional(container),
+      'inference_geo': SdkUtils.optional(inferenceGeo),
+      'metadata': SdkUtils.optional(metadata),
+      'output_config': SdkUtils.optional(outputConfig),
+      'service_tier': SdkUtils.optional(serviceTier),
+      'stop_sequences': SdkUtils.optional(stopSequences),
+      'system': SdkUtils.optional(system),
+      'temperature': SdkUtils.optional(temperature),
+      'thinking': SdkUtils.optional(thinking),
+      'tool_choice': SdkUtils.optional(toolChoice),
+      'tools': SdkUtils.optional(tools),
+      'top_k': SdkUtils.optional(topK),
+      'top_p': SdkUtils.optional(topP),
+    },
     extraHeaders: SdkUtils.serializeHeaders({
       'anthropic-user-profile-id': anthropicUserProfileId,
       'anthropic-workspace-id': anthropicWorkspaceId,
@@ -430,9 +444,11 @@ Stream<MessageStreamEvent> createMessagesStream(
     },
   )) {
     if (event.data == '[DONE]') return;
-    yield sdkEventValue(event, () => sdkDecode(() => MessageStreamEvent.fromJson(event.data)));
+    yield sdkEventValue(
+        event, () => sdkDecode(() => MessageStreamEvent.fromJson(event.data)));
   }
 }
+
 /// Count the number of tokens in a Message. The Token Count API can be used to count the number of tokens in a Message,
 /// including tools, images, and documents, without creating it. Learn more about token counting in our [user
 /// guide](https://platform.claude.com/docs/en/build-with-claude/token-counting)
@@ -552,25 +568,42 @@ Future<CountMessageTokensResponse> countMessagesTokens(ClientConfig config,
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'countMessagesTokens',
-          fromJsonRaw: (value) => CountMessageTokensResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CountMessageTokensResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

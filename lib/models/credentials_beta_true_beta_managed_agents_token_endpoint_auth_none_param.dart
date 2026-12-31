@@ -11,26 +11,34 @@ class BetaManagedAgentsTokenEndpointAuthNoneParam implements SdkJsonModel {
 
   const BetaManagedAgentsTokenEndpointAuthNoneParam({required this.type});
 
-  BetaManagedAgentsTokenEndpointAuthNoneParam Function({
-    BetaManagedAgentsTokenEndpointAuthNoneParamType type
-  }) get copyWith => _copyWith;
+  BetaManagedAgentsTokenEndpointAuthNoneParam Function(
+          {BetaManagedAgentsTokenEndpointAuthNoneParamType type})
+      get copyWith => _copyWith;
 
   BetaManagedAgentsTokenEndpointAuthNoneParam _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaManagedAgentsTokenEndpointAuthNoneParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsTokenEndpointAuthNoneParamType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaManagedAgentsTokenEndpointAuthNoneParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsTokenEndpointAuthNoneParamType,
+      );
 
-  factory BetaManagedAgentsTokenEndpointAuthNoneParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsTokenEndpointAuthNoneParam(
-    type: sdkRequired<BetaManagedAgentsTokenEndpointAuthNoneParamType>(
-      json['type'] != null ? BetaManagedAgentsTokenEndpointAuthNoneParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaManagedAgentsTokenEndpointAuthNoneParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsTokenEndpointAuthNoneParam(
+            type: sdkRequired<BetaManagedAgentsTokenEndpointAuthNoneParamType>(
+              json['type'] != null
+                  ? BetaManagedAgentsTokenEndpointAuthNoneParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

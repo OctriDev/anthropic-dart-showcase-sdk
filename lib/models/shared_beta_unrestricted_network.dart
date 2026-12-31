@@ -11,21 +11,30 @@ class BetaUnrestrictedNetwork implements SdkJsonModel {
 
   const BetaUnrestrictedNetwork({required this.type});
 
-  BetaUnrestrictedNetwork Function({BetaUnrestrictedNetworkType type}) get copyWith => _copyWith;
+  BetaUnrestrictedNetwork Function({BetaUnrestrictedNetworkType type})
+      get copyWith => _copyWith;
 
-  BetaUnrestrictedNetwork _copyWith({Object? type = sdkOmittedValue}) => BetaUnrestrictedNetwork(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaUnrestrictedNetworkType,
-  );
+  BetaUnrestrictedNetwork _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaUnrestrictedNetwork(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaUnrestrictedNetworkType,
+      );
 
-  factory BetaUnrestrictedNetwork.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaUnrestrictedNetwork(
-    type: sdkRequired<BetaUnrestrictedNetworkType>(
-      json['type'] != null ? BetaUnrestrictedNetworkType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaUnrestrictedNetwork.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaUnrestrictedNetwork(
+            type: sdkRequired<BetaUnrestrictedNetworkType>(
+              json['type'] != null
+                  ? BetaUnrestrictedNetworkType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

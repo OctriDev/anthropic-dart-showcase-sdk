@@ -6,29 +6,38 @@ part of 'credentials.dart';
 // credentials domain models
 sealed class BetaManagedAgentsMcpOauthUpdateParamsAccessToken extends SdkUnion {
   const BetaManagedAgentsMcpOauthUpdateParamsAccessToken();
-  factory BetaManagedAgentsMcpOauthUpdateParamsAccessToken.fromJson(Object? json) {
-    if (json is String) { return BetaManagedAgentsMcpOauthUpdateParamsAccessTokenString(json); }
-    throw FormatException("No variant matched for BetaManagedAgentsMcpOauthUpdateParamsAccessToken");
+  factory BetaManagedAgentsMcpOauthUpdateParamsAccessToken.fromJson(
+      Object? json) {
+    if (json is String) {
+      return BetaManagedAgentsMcpOauthUpdateParamsAccessTokenString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsMcpOauthUpdateParamsAccessToken");
   }
 }
 
 final class BetaManagedAgentsMcpOauthUpdateParamsAccessTokenString
-  extends BetaManagedAgentsMcpOauthUpdateParamsAccessToken {
+    extends BetaManagedAgentsMcpOauthUpdateParamsAccessToken {
   final String value;
   const BetaManagedAgentsMcpOauthUpdateParamsAccessTokenString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Parameters for updating an MCP OAuth credential. The `mcp_server_url` is immutable.
 class BetaManagedAgentsMcpOauthUpdateParams implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMcpOauthUpdateParamsType type;
+
   /// Updated OAuth access token.
   final String? accessToken;
+
   /// Optional API value serialized in the `expires_at` wire field.
   final String? expiresAt;
+
   /// Updated refresh token configuration.
   final BetaManagedAgentsMcpOauthRefreshUpdateParams? refresh;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -52,36 +61,53 @@ class BetaManagedAgentsMcpOauthUpdateParams implements SdkJsonModel {
     Object? accessToken = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
     Object? refresh = sdkOmittedValue,
-  }) => BetaManagedAgentsMcpOauthUpdateParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsMcpOauthUpdateParamsType,
-    accessToken: identical(accessToken, sdkOmittedValue) ? this.accessToken : accessToken as String?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-    refresh: identical(
-      refresh,
-      sdkOmittedValue,
-    ) ? this.refresh : refresh as BetaManagedAgentsMcpOauthRefreshUpdateParams?,
-    clear: clear,
-  );
+  }) =>
+      BetaManagedAgentsMcpOauthUpdateParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsMcpOauthUpdateParamsType,
+        accessToken: identical(accessToken, sdkOmittedValue)
+            ? this.accessToken
+            : accessToken as String?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+        refresh: identical(
+          refresh,
+          sdkOmittedValue,
+        )
+            ? this.refresh
+            : refresh as BetaManagedAgentsMcpOauthRefreshUpdateParams?,
+        clear: clear,
+      );
 
-  factory BetaManagedAgentsMcpOauthUpdateParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsMcpOauthUpdateParams(
-    type: sdkRequired<BetaManagedAgentsMcpOauthUpdateParamsType>(
-      json['type'] != null ? BetaManagedAgentsMcpOauthUpdateParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    accessToken: json['access_token'] as String?,
-    expiresAt: json['expires_at'] as String?,
-    refresh: json['refresh'] != null
-      ? BetaManagedAgentsMcpOauthRefreshUpdateParams.fromJson(json['refresh'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory BetaManagedAgentsMcpOauthUpdateParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsMcpOauthUpdateParams(
+            type: sdkRequired<BetaManagedAgentsMcpOauthUpdateParamsType>(
+              json['type'] != null
+                  ? BetaManagedAgentsMcpOauthUpdateParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            accessToken: json['access_token'] as String?,
+            expiresAt: json['expires_at'] as String?,
+            refresh: json['refresh'] != null
+                ? BetaManagedAgentsMcpOauthRefreshUpdateParams.fromJson(
+                    json['refresh'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'access_token', 'expires_at', 'refresh'}),
-    'type': type.toJson(),
-    if (accessToken case final value?) 'access_token': value,
-    if (expiresAt case final value?) 'expires_at': value,
-    if (refresh case final value?) 'refresh': value.toJson(),
-  };
+        ...sdkClearedFields(
+            clear, const {'access_token', 'expires_at', 'refresh'}),
+        'type': type.toJson(),
+        if (accessToken case final value?) 'access_token': value,
+        if (expiresAt case final value?) 'expires_at': value,
+        if (refresh case final value?) 'refresh': value.toJson(),
+      };
 }

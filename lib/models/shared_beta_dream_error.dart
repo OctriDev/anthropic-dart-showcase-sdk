@@ -8,26 +8,35 @@ part of 'shared_beta_dream.dart';
 class BetaDreamError implements SdkJsonModel {
   /// Required `string` value serialized in the `type` wire field.
   final String type;
+
   /// Required `string` value serialized in the `message` wire field.
   final String message;
 
   const BetaDreamError({required this.type, required this.message});
 
-  BetaDreamError Function({String type, String message}) get copyWith => _copyWith;
+  BetaDreamError Function({String type, String message}) get copyWith =>
+      _copyWith;
 
-  BetaDreamError _copyWith({Object? type = sdkOmittedValue, Object? message = sdkOmittedValue}) => BetaDreamError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  BetaDreamError _copyWith(
+          {Object? type = sdkOmittedValue,
+          Object? message = sdkOmittedValue}) =>
+      BetaDreamError(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory BetaDreamError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaDreamError(
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory BetaDreamError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaDreamError(
+        type: sdkRequired<String>(json['type'] as String?, 'type'),
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type,
-    'message': message,
-  };
+        'type': type,
+        'message': message,
+      };
 }

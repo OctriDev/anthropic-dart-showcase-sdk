@@ -9,35 +9,49 @@ class BetaToolChoiceAuto implements SdkJsonModel {
   /// Whether to disable parallel tool use.
   /// Defaults to `false`. If set to `true`, the model will output at most one tool use.
   final bool? disableParallelToolUse;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaToolChoiceAutoType type;
 
   const BetaToolChoiceAuto({this.disableParallelToolUse, required this.type});
 
-  BetaToolChoiceAuto Function({bool? disableParallelToolUse, BetaToolChoiceAutoType type}) get copyWith => _copyWith;
+  BetaToolChoiceAuto Function(
+      {bool? disableParallelToolUse,
+      BetaToolChoiceAutoType type}) get copyWith => _copyWith;
 
   BetaToolChoiceAuto _copyWith({
     Object? disableParallelToolUse = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaToolChoiceAuto(
-    disableParallelToolUse: identical(
-      disableParallelToolUse,
-      sdkOmittedValue,
-    ) ? this.disableParallelToolUse : disableParallelToolUse as bool?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaToolChoiceAutoType,
-  );
+  }) =>
+      BetaToolChoiceAuto(
+        disableParallelToolUse: identical(
+          disableParallelToolUse,
+          sdkOmittedValue,
+        )
+            ? this.disableParallelToolUse
+            : disableParallelToolUse as bool?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaToolChoiceAutoType,
+      );
 
-  factory BetaToolChoiceAuto.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaToolChoiceAuto(
-    disableParallelToolUse: json['disable_parallel_tool_use'] as bool?,
-    type: sdkRequired<BetaToolChoiceAutoType>(
-      json['type'] != null ? BetaToolChoiceAutoType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaToolChoiceAuto.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaToolChoiceAuto(
+            disableParallelToolUse: json['disable_parallel_tool_use'] as bool?,
+            type: sdkRequired<BetaToolChoiceAutoType>(
+              json['type'] != null
+                  ? BetaToolChoiceAutoType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (disableParallelToolUse case final value?) 'disable_parallel_tool_use': value,
-    'type': type.toJson(),
-  };
+        if (disableParallelToolUse case final value?)
+          'disable_parallel_tool_use': value,
+        'type': type.toJson(),
+      };
 }

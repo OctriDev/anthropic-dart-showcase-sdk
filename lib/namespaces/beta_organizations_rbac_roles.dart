@@ -6,6 +6,7 @@ part of '../anthropic.dart';
 class BetaOrganizationsRbacRolesNamespace {
   final ClientConfig _config;
   BetaOrganizationsRbacRolesNamespace(ClientConfig config) : _config = config;
+
   /// List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise organizations only.
   Future<BetaRbacRoleList> list(
       {int? limit, String? page, RequestOptions? requestOptions}) async {
@@ -18,7 +19,8 @@ class BetaOrganizationsRbacRolesNamespace {
   }
 
   /// List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise organizations only.
-  Stream<BetaRbacRole> listPaginated({int? limit, String? page, RequestOptions? requestOptions}) async* {
+  Stream<BetaRbacRole> listPaginated(
+      {int? limit, String? page, RequestOptions? requestOptions}) async* {
     yield* rbac_roles_methods.listBetaOrganizationsRbacRolesPaginated(
       _config,
       limit: limit,
@@ -67,5 +69,4 @@ class BetaOrganizationsRbacRolesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

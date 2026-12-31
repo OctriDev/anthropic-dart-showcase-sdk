@@ -8,10 +8,12 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsStaticBearerAuthResponse implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsStaticBearerAuthResponseType type;
+
   /// URL of the MCP server this credential authenticates against.
   final String mcpServerUrl;
 
-  const BetaManagedAgentsStaticBearerAuthResponse({required this.type, required this.mcpServerUrl});
+  const BetaManagedAgentsStaticBearerAuthResponse(
+      {required this.type, required this.mcpServerUrl});
 
   BetaManagedAgentsStaticBearerAuthResponse Function({
     BetaManagedAgentsStaticBearerAuthResponseType type,
@@ -21,23 +23,35 @@ class BetaManagedAgentsStaticBearerAuthResponse implements SdkJsonModel {
   BetaManagedAgentsStaticBearerAuthResponse _copyWith({
     Object? type = sdkOmittedValue,
     Object? mcpServerUrl = sdkOmittedValue,
-  }) => BetaManagedAgentsStaticBearerAuthResponse(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsStaticBearerAuthResponseType,
-    mcpServerUrl: identical(mcpServerUrl, sdkOmittedValue) ? this.mcpServerUrl : mcpServerUrl as String,
-  );
+  }) =>
+      BetaManagedAgentsStaticBearerAuthResponse(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsStaticBearerAuthResponseType,
+        mcpServerUrl: identical(mcpServerUrl, sdkOmittedValue)
+            ? this.mcpServerUrl
+            : mcpServerUrl as String,
+      );
 
-  factory BetaManagedAgentsStaticBearerAuthResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsStaticBearerAuthResponse(
-    type: sdkRequired<BetaManagedAgentsStaticBearerAuthResponseType>(
-      json['type'] != null ? BetaManagedAgentsStaticBearerAuthResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    mcpServerUrl: sdkRequired<String>(json['mcp_server_url'] as String?, 'mcp_server_url'),
-  ), json);
+  factory BetaManagedAgentsStaticBearerAuthResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsStaticBearerAuthResponse(
+            type: sdkRequired<BetaManagedAgentsStaticBearerAuthResponseType>(
+              json['type'] != null
+                  ? BetaManagedAgentsStaticBearerAuthResponseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            mcpServerUrl: sdkRequired<String>(
+                json['mcp_server_url'] as String?, 'mcp_server_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'mcp_server_url': mcpServerUrl,
-  };
+        'type': type.toJson(),
+        'mcp_server_url': mcpServerUrl,
+      };
 }

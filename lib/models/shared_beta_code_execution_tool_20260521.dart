@@ -9,46 +9,59 @@ sealed class BetaCodeExecutionTool20260521CacheControl extends SdkUnion {
   factory BetaCodeExecutionTool20260521CacheControl.fromJson(Object? json) {
     try {
       return BetaCodeExecutionTool20260521CacheControlEphemeral(
-        BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownBetaCodeExecutionTool20260521CacheControl(json);
     }
-    throw FormatException("No variant matched for BetaCodeExecutionTool20260521CacheControl");
+    throw FormatException(
+        "No variant matched for BetaCodeExecutionTool20260521CacheControl");
   }
 }
 
-final class BetaCodeExecutionTool20260521CacheControlEphemeral extends BetaCodeExecutionTool20260521CacheControl {
+final class BetaCodeExecutionTool20260521CacheControlEphemeral
+    extends BetaCodeExecutionTool20260521CacheControl {
   final BetaCacheControlEphemeral value;
   const BetaCodeExecutionTool20260521CacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaCodeExecutionTool20260521CacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaCodeExecutionTool20260521CacheControl extends BetaCodeExecutionTool20260521CacheControl {
+final class UnknownBetaCodeExecutionTool20260521CacheControl
+    extends BetaCodeExecutionTool20260521CacheControl {
   final Map<String, dynamic> raw;
   const UnknownBetaCodeExecutionTool20260521CacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Code execution tool with REPL state persistence.
 class BetaCodeExecutionTool20260521 implements SdkJsonModel {
   /// Optional array value serialized in the `allowed_callers` wire field.
   final List<BetaAllowedCaller>? allowedCallers;
+
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
+
   /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
   /// tool search.
   final bool? deferLoading;
+
   /// Name of the tool.
   /// This is how the tool will be called by the model and in `tool_use` blocks.
   final BetaCodeExecutionTool20260521Name name;
+
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaCodeExecutionTool20260521Type type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -78,48 +91,72 @@ class BetaCodeExecutionTool20260521 implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? strict = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaCodeExecutionTool20260521(
-    allowedCallers: identical(
-      allowedCallers,
-      sdkOmittedValue,
-    ) ? this.allowedCallers : allowedCallers as List<BetaAllowedCaller>?,
-    cacheControl: identical(
-      cacheControl,
-      sdkOmittedValue,
-    ) ? this.cacheControl : cacheControl as BetaCacheControlEphemeral?,
-    deferLoading: identical(deferLoading, sdkOmittedValue) ? this.deferLoading : deferLoading as bool?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as BetaCodeExecutionTool20260521Name,
-    strict: identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaCodeExecutionTool20260521Type,
-    clear: clear,
-  );
+  }) =>
+      BetaCodeExecutionTool20260521(
+        allowedCallers: identical(
+          allowedCallers,
+          sdkOmittedValue,
+        )
+            ? this.allowedCallers
+            : allowedCallers as List<BetaAllowedCaller>?,
+        cacheControl: identical(
+          cacheControl,
+          sdkOmittedValue,
+        )
+            ? this.cacheControl
+            : cacheControl as BetaCacheControlEphemeral?,
+        deferLoading: identical(deferLoading, sdkOmittedValue)
+            ? this.deferLoading
+            : deferLoading as bool?,
+        name: identical(name, sdkOmittedValue)
+            ? this.name
+            : name as BetaCodeExecutionTool20260521Name,
+        strict:
+            identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaCodeExecutionTool20260521Type,
+        clear: clear,
+      );
 
   factory BetaCodeExecutionTool20260521.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaCodeExecutionTool20260521(
-    allowedCallers: (json['allowed_callers'] as List?)?.map((e) => BetaAllowedCaller.fromJson(e as String)).toList(),
-    cacheControl: json['cache_control'] != null ? BetaCacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    deferLoading: json['defer_loading'] as bool?,
-    name: sdkRequired<BetaCodeExecutionTool20260521Name>(
-      json['name'] != null ? BetaCodeExecutionTool20260521Name.fromJson(json['name'] as String) : null,
-      'name',
-    ),
-    strict: json['strict'] as bool?,
-    type: sdkRequired<BetaCodeExecutionTool20260521Type>(
-      json['type'] != null ? BetaCodeExecutionTool20260521Type.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaCodeExecutionTool20260521(
+            allowedCallers: (json['allowed_callers'] as List?)
+                ?.map((e) => BetaAllowedCaller.fromJson(e as String))
+                .toList(),
+            cacheControl: json['cache_control'] != null
+                ? BetaCacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            deferLoading: json['defer_loading'] as bool?,
+            name: sdkRequired<BetaCodeExecutionTool20260521Name>(
+              json['name'] != null
+                  ? BetaCodeExecutionTool20260521Name.fromJson(
+                      json['name'] as String)
+                  : null,
+              'name',
+            ),
+            strict: json['strict'] as bool?,
+            type: sdkRequired<BetaCodeExecutionTool20260521Type>(
+              json['type'] != null
+                  ? BetaCodeExecutionTool20260521Type.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control'}),
-    if (allowedCallers case final value?) 'allowed_callers': value.map((item) => item.toJson()).toList(),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (deferLoading case final value?) 'defer_loading': value,
-    'name': name.toJson(),
-    if (strict case final value?) 'strict': value,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control'}),
+        if (allowedCallers case final value?)
+          'allowed_callers': value.map((item) => item.toJson()).toList(),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (deferLoading case final value?) 'defer_loading': value,
+        'name': name.toJson(),
+        if (strict case final value?) 'strict': value,
+        'type': type.toJson(),
+      };
 }

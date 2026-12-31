@@ -5,19 +5,26 @@ part of 'shared_beta_request_text.dart';
 
 // shared_beta_request_text domain models
 /// Typed representation of the `BetaRequestTextEditorCodeExecutionStrReplaceResultBlock` API schema.
-class BetaRequestTextEditorCodeExecutionStrReplaceResultBlock implements SdkJsonModel {
+class BetaRequestTextEditorCodeExecutionStrReplaceResultBlock
+    implements SdkJsonModel {
   /// Optional array value serialized in the `lines` wire field.
   final List<String>? lines;
+
   /// Optional `integer` value serialized in the `new_lines` wire field.
   final int? newLines;
+
   /// Optional `integer` value serialized in the `new_start` wire field.
   final int? newStart;
+
   /// Optional `integer` value serialized in the `old_lines` wire field.
   final int? oldLines;
+
   /// Optional `integer` value serialized in the `old_start` wire field.
   final int? oldStart;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaRequestTextEditorCodeExecutionStrReplaceResultBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -47,42 +54,67 @@ class BetaRequestTextEditorCodeExecutionStrReplaceResultBlock implements SdkJson
     Object? oldLines = sdkOmittedValue,
     Object? oldStart = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestTextEditorCodeExecutionStrReplaceResultBlock(
-    lines: identical(lines, sdkOmittedValue) ? this.lines : lines as List<String>?,
-    newLines: identical(newLines, sdkOmittedValue) ? this.newLines : newLines as int?,
-    newStart: identical(newStart, sdkOmittedValue) ? this.newStart : newStart as int?,
-    oldLines: identical(oldLines, sdkOmittedValue) ? this.oldLines : oldLines as int?,
-    oldStart: identical(oldStart, sdkOmittedValue) ? this.oldStart : oldStart as int?,
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as BetaRequestTextEditorCodeExecutionStrReplaceResultBlockType,
-    clear: clear,
-  );
+  }) =>
+      BetaRequestTextEditorCodeExecutionStrReplaceResultBlock(
+        lines: identical(lines, sdkOmittedValue)
+            ? this.lines
+            : lines as List<String>?,
+        newLines: identical(newLines, sdkOmittedValue)
+            ? this.newLines
+            : newLines as int?,
+        newStart: identical(newStart, sdkOmittedValue)
+            ? this.newStart
+            : newStart as int?,
+        oldLines: identical(oldLines, sdkOmittedValue)
+            ? this.oldLines
+            : oldLines as int?,
+        oldStart: identical(oldStart, sdkOmittedValue)
+            ? this.oldStart
+            : oldStart as int?,
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as BetaRequestTextEditorCodeExecutionStrReplaceResultBlockType,
+        clear: clear,
+      );
 
-  factory BetaRequestTextEditorCodeExecutionStrReplaceResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaRequestTextEditorCodeExecutionStrReplaceResultBlock(
-    lines: (json['lines'] as List?)?.map((e) => e as String).toList(),
-    newLines: (json['new_lines'] as num?)?.toInt(),
-    newStart: (json['new_start'] as num?)?.toInt(),
-    oldLines: (json['old_lines'] as num?)?.toInt(),
-    oldStart: (json['old_start'] as num?)?.toInt(),
-    type: sdkRequired<BetaRequestTextEditorCodeExecutionStrReplaceResultBlockType>(
-      json['type'] != null
-        ? BetaRequestTextEditorCodeExecutionStrReplaceResultBlockType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRequestTextEditorCodeExecutionStrReplaceResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestTextEditorCodeExecutionStrReplaceResultBlock(
+            lines: (json['lines'] as List?)?.map((e) => e as String).toList(),
+            newLines: (json['new_lines'] as num?)?.toInt(),
+            newStart: (json['new_start'] as num?)?.toInt(),
+            oldLines: (json['old_lines'] as num?)?.toInt(),
+            oldStart: (json['old_start'] as num?)?.toInt(),
+            type: sdkRequired<
+                BetaRequestTextEditorCodeExecutionStrReplaceResultBlockType>(
+              json['type'] != null
+                  ? BetaRequestTextEditorCodeExecutionStrReplaceResultBlockType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'lines', 'new_lines', 'new_start', 'old_lines', 'old_start'}),
-    if (lines case final value?) 'lines': value,
-    if (newLines case final value?) 'new_lines': value,
-    if (newStart case final value?) 'new_start': value,
-    if (oldLines case final value?) 'old_lines': value,
-    if (oldStart case final value?) 'old_start': value,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {
+          'lines',
+          'new_lines',
+          'new_start',
+          'old_lines',
+          'old_start'
+        }),
+        if (lines case final value?) 'lines': value,
+        if (newLines case final value?) 'new_lines': value,
+        if (newStart case final value?) 'new_start': value,
+        if (oldLines case final value?) 'old_lines': value,
+        if (oldStart case final value?) 'old_start': value,
+        'type': type.toJson(),
+      };
 }

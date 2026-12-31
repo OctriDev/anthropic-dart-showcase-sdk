@@ -10,33 +10,42 @@ sealed class RequestToolUseBlockCaller extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = DirectCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestToolUseBlockCallerDirect(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RequestToolUseBlockCallerDirect(value);
+        }
       } catch (_) {}
       try {
         final value = ServerToolCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestToolUseBlockCallerServer(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RequestToolUseBlockCallerServer(value);
+        }
       } catch (_) {}
       try {
         final value = ServerToolCaller20260120.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestToolUseBlockCallerServerCaller20260120(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RequestToolUseBlockCallerServerCaller20260120(value);
+        }
       } catch (_) {}
     }
-    try { return RequestToolUseBlockCallerDirect(DirectCaller.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return RequestToolUseBlockCallerServer(ServerToolCaller.fromJson(json as Map<String, dynamic>));
+      return RequestToolUseBlockCallerDirect(
+          DirectCaller.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return RequestToolUseBlockCallerServer(
+          ServerToolCaller.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RequestToolUseBlockCallerServerCaller20260120(
-        ServerToolCaller20260120.fromJson(json as Map<String, dynamic>)
-      );
+          ServerToolCaller20260120.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "code_execution_20250825",
-        "code_execution_20260120",
-        "direct",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "code_execution_20250825",
+          "code_execution_20260120",
+          "direct",
+        }.contains(json["type"])) {
       return UnknownRequestToolUseBlockCaller(json);
     }
     throw FormatException("No variant matched for RequestToolUseBlockCaller");
@@ -46,25 +55,31 @@ sealed class RequestToolUseBlockCaller extends SdkUnion {
 final class RequestToolUseBlockCallerDirect extends RequestToolUseBlockCaller {
   final DirectCaller value;
   const RequestToolUseBlockCallerDirect(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RequestToolUseBlockCallerServer extends RequestToolUseBlockCaller {
   final ServerToolCaller value;
   const RequestToolUseBlockCallerServer(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RequestToolUseBlockCallerServerCaller20260120 extends RequestToolUseBlockCaller {
+final class RequestToolUseBlockCallerServerCaller20260120
+    extends RequestToolUseBlockCaller {
   final ServerToolCaller20260120 value;
   const RequestToolUseBlockCallerServerCaller20260120(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestToolUseBlockCaller] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownRequestToolUseBlockCaller extends RequestToolUseBlockCaller {
   final Map<String, dynamic> raw;
   const UnknownRequestToolUseBlockCaller(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

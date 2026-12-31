@@ -11,19 +11,25 @@ class BetaResponseSearchResultLocationCitation implements SdkJsonModel {
   /// minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not
   /// counted toward input tokens when sent back in subsequent turns.
   final String citedText;
+
   /// Exclusive 0-based end index of the cited block range in the source's `content` array.
   /// Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
   final int endBlockIndex;
+
   /// 0-based index of the cited search result among all `search_result` content blocks in the request, in the order
   /// they appear across messages and tool results.
   /// Counted separately from `document_index`; server-side web search results are not included in this count.
   final int searchResultIndex;
+
   /// Required `string` value serialized in the `source` wire field.
   final String source;
+
   /// 0-based index of the first cited block in the source's `content` array.
   final int startBlockIndex;
+
   /// Required `string` value serialized in the `title` wire field.
   final String? title;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaResponseSearchResultLocationCitationType type;
 
@@ -55,41 +61,66 @@ class BetaResponseSearchResultLocationCitation implements SdkJsonModel {
     Object? startBlockIndex = sdkOmittedValue,
     Object? title = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseSearchResultLocationCitation(
-    citedText: identical(citedText, sdkOmittedValue) ? this.citedText : citedText as String,
-    endBlockIndex: identical(endBlockIndex, sdkOmittedValue) ? this.endBlockIndex : endBlockIndex as int,
-    searchResultIndex: identical(
-      searchResultIndex,
-      sdkOmittedValue,
-    ) ? this.searchResultIndex : searchResultIndex as int,
-    source: identical(source, sdkOmittedValue) ? this.source : source as String,
-    startBlockIndex: identical(startBlockIndex, sdkOmittedValue) ? this.startBlockIndex : startBlockIndex as int,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseSearchResultLocationCitationType,
-  );
+  }) =>
+      BetaResponseSearchResultLocationCitation(
+        citedText: identical(citedText, sdkOmittedValue)
+            ? this.citedText
+            : citedText as String,
+        endBlockIndex: identical(endBlockIndex, sdkOmittedValue)
+            ? this.endBlockIndex
+            : endBlockIndex as int,
+        searchResultIndex: identical(
+          searchResultIndex,
+          sdkOmittedValue,
+        )
+            ? this.searchResultIndex
+            : searchResultIndex as int,
+        source:
+            identical(source, sdkOmittedValue) ? this.source : source as String,
+        startBlockIndex: identical(startBlockIndex, sdkOmittedValue)
+            ? this.startBlockIndex
+            : startBlockIndex as int,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseSearchResultLocationCitationType,
+      );
 
-  factory BetaResponseSearchResultLocationCitation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseSearchResultLocationCitation(
-    citedText: sdkRequired<String>(json['cited_text'] as String?, 'cited_text'),
-    endBlockIndex: sdkRequired<int>((json['end_block_index'] as num?)?.toInt(), 'end_block_index'),
-    searchResultIndex: sdkRequired<int>((json['search_result_index'] as num?)?.toInt(), 'search_result_index'),
-    source: sdkRequired<String>(json['source'] as String?, 'source'),
-    startBlockIndex: sdkRequired<int>((json['start_block_index'] as num?)?.toInt(), 'start_block_index'),
-    title: json['title'] as String?,
-    type: sdkRequired<BetaResponseSearchResultLocationCitationType>(
-      json['type'] != null ? BetaResponseSearchResultLocationCitationType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponseSearchResultLocationCitation.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseSearchResultLocationCitation(
+            citedText: sdkRequired<String>(
+                json['cited_text'] as String?, 'cited_text'),
+            endBlockIndex: sdkRequired<int>(
+                (json['end_block_index'] as num?)?.toInt(), 'end_block_index'),
+            searchResultIndex: sdkRequired<int>(
+                (json['search_result_index'] as num?)?.toInt(),
+                'search_result_index'),
+            source: sdkRequired<String>(json['source'] as String?, 'source'),
+            startBlockIndex: sdkRequired<int>(
+                (json['start_block_index'] as num?)?.toInt(),
+                'start_block_index'),
+            title: json['title'] as String?,
+            type: sdkRequired<BetaResponseSearchResultLocationCitationType>(
+              json['type'] != null
+                  ? BetaResponseSearchResultLocationCitationType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cited_text': citedText,
-    'end_block_index': endBlockIndex,
-    'search_result_index': searchResultIndex,
-    'source': source,
-    'start_block_index': startBlockIndex,
-    'title': title,
-    'type': type.toJson(),
-  };
+        'cited_text': citedText,
+        'end_block_index': endBlockIndex,
+        'search_result_index': searchResultIndex,
+        'source': source,
+        'start_block_index': startBlockIndex,
+        'title': title,
+        'type': type.toJson(),
+      };
 }

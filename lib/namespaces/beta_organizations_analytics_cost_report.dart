@@ -5,27 +5,28 @@ part of '../anthropic.dart';
 
 class BetaOrganizationsAnalyticsCostReportNamespace {
   final ClientConfig _config;
-  BetaOrganizationsAnalyticsCostReportNamespace(ClientConfig config) : _config = config;
+  BetaOrganizationsAnalyticsCostReportNamespace(ClientConfig config)
+      : _config = config;
+
   /// Get cost in USD over time across a date range. Returns cost bucketed by minute, hour, or day, optionally broken
   /// down by product, model, context window, inference region, speed, cost type, or token type. Available to
   /// organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
-  Future<BetaAnalyticsCostBucketedResponse>
-      retrieve(
-          {required String startingAt,
-          String? endingAt,
-          RetrieveBetaOrganizationsAnalyticsCostReportBucketWidth? bucketWidth,
-          List<BetaAnalyticsProductFilter>? products,
-          List<String>? models,
-          List<BetaMessagesUsageReportContextWindow>? contextWindows,
-          List<BetaInferenceGeoFilter>? inferenceGeos,
-          List<RetrieveBetaOrganizationsAnalyticsCostReportSpeeds>? speeds,
-          List<String>? slackChannelIds,
-          List<String>? rbacGroupIds,
-          List<String>? userIds,
-          int? limit,
-          String? page,
-          List<RetrieveBetaOrganizationsAnalyticsCostReportGroupBy>? groupBy,
-          RequestOptions? requestOptions}) async {
+  Future<BetaAnalyticsCostBucketedResponse> retrieve(
+      {required String startingAt,
+      String? endingAt,
+      RetrieveBetaOrganizationsAnalyticsCostReportBucketWidth? bucketWidth,
+      List<BetaAnalyticsProductFilter>? products,
+      List<String>? models,
+      List<BetaMessagesUsageReportContextWindow>? contextWindows,
+      List<BetaInferenceGeoFilter>? inferenceGeos,
+      List<RetrieveBetaOrganizationsAnalyticsCostReportSpeeds>? speeds,
+      List<String>? slackChannelIds,
+      List<String>? rbacGroupIds,
+      List<String>? userIds,
+      int? limit,
+      String? page,
+      List<RetrieveBetaOrganizationsAnalyticsCostReportGroupBy>? groupBy,
+      RequestOptions? requestOptions}) async {
     return cost_report_methods.retrieveBetaOrganizationsAnalyticsCostReport(
       _config,
       startingAt: startingAt,
@@ -66,7 +67,8 @@ class BetaOrganizationsAnalyticsCostReportNamespace {
     List<RetrieveBetaOrganizationsAnalyticsCostReportGroupBy>? groupBy,
     RequestOptions? requestOptions,
   }) async* {
-    yield* cost_report_methods.retrieveBetaOrganizationsAnalyticsCostReportPaginated(
+    yield* cost_report_methods
+        .retrieveBetaOrganizationsAnalyticsCostReportPaginated(
       _config,
       startingAt: startingAt,
       endingAt: endingAt,
@@ -85,5 +87,4 @@ class BetaOrganizationsAnalyticsCostReportNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

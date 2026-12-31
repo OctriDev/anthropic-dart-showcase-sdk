@@ -10,55 +10,75 @@ sealed class BetaMessageStreamEvent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaMessageStartEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMessageStreamEventStart(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaMessageStreamEventStart(value);
+        }
       } catch (_) {}
       try {
         final value = BetaMessageDeltaEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMessageStreamEventDelta(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaMessageStreamEventDelta(value);
+        }
       } catch (_) {}
       try {
         final value = BetaMessageStopEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMessageStreamEventStop(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaMessageStreamEventStop(value);
+        }
       } catch (_) {}
       try {
         final value = BetaContentBlockStartEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMessageStreamEventContentBlockStart(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaMessageStreamEventContentBlockStart(value);
+        }
       } catch (_) {}
       try {
         final value = BetaContentBlockDeltaEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMessageStreamEventContentBlockDelta(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaMessageStreamEventContentBlockDelta(value);
+        }
       } catch (_) {}
       try {
         final value = BetaContentBlockStopEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMessageStreamEventContentBlockStop(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaMessageStreamEventContentBlockStop(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaMessageStreamEventStart(BetaMessageStartEvent.fromJson(json as Map<String, dynamic>));
+      return BetaMessageStreamEventStart(
+          BetaMessageStartEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaMessageStreamEventDelta(BetaMessageDeltaEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return BetaMessageStreamEventStop(BetaMessageStopEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return BetaMessageStreamEventContentBlockStart(BetaContentBlockStartEvent.fromJson(json as Map<String, dynamic>));
+      return BetaMessageStreamEventDelta(
+          BetaMessageDeltaEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaMessageStreamEventContentBlockDelta(BetaContentBlockDeltaEvent.fromJson(json as Map<String, dynamic>));
+      return BetaMessageStreamEventStop(
+          BetaMessageStopEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaMessageStreamEventContentBlockStop(BetaContentBlockStopEvent.fromJson(json as Map<String, dynamic>));
+      return BetaMessageStreamEventContentBlockStart(
+          BetaContentBlockStartEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "content_block_delta",
-        "content_block_start",
-        "content_block_stop",
-        "message_delta",
-        "message_start",
-        "message_stop",
-      }.contains(json["type"])
-    ) {
+    try {
+      return BetaMessageStreamEventContentBlockDelta(
+          BetaContentBlockDeltaEvent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaMessageStreamEventContentBlockStop(
+          BetaContentBlockStopEvent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "content_block_delta",
+          "content_block_start",
+          "content_block_stop",
+          "message_delta",
+          "message_start",
+          "message_stop",
+        }.contains(json["type"])) {
       return UnknownBetaMessageStreamEvent(json);
     }
     throw FormatException("No variant matched for BetaMessageStreamEvent");
@@ -68,43 +88,54 @@ sealed class BetaMessageStreamEvent extends SdkUnion {
 final class BetaMessageStreamEventStart extends BetaMessageStreamEvent {
   final BetaMessageStartEvent value;
   const BetaMessageStreamEventStart(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaMessageStreamEventDelta extends BetaMessageStreamEvent {
   final BetaMessageDeltaEvent value;
   const BetaMessageStreamEventDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaMessageStreamEventStop extends BetaMessageStreamEvent {
   final BetaMessageStopEvent value;
   const BetaMessageStreamEventStop(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaMessageStreamEventContentBlockStart extends BetaMessageStreamEvent {
+final class BetaMessageStreamEventContentBlockStart
+    extends BetaMessageStreamEvent {
   final BetaContentBlockStartEvent value;
   const BetaMessageStreamEventContentBlockStart(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaMessageStreamEventContentBlockDelta extends BetaMessageStreamEvent {
+final class BetaMessageStreamEventContentBlockDelta
+    extends BetaMessageStreamEvent {
   final BetaContentBlockDeltaEvent value;
   const BetaMessageStreamEventContentBlockDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaMessageStreamEventContentBlockStop extends BetaMessageStreamEvent {
+final class BetaMessageStreamEventContentBlockStop
+    extends BetaMessageStreamEvent {
   final BetaContentBlockStopEvent value;
   const BetaMessageStreamEventContentBlockStop(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaMessageStreamEvent] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaMessageStreamEvent extends BetaMessageStreamEvent {
   final Map<String, dynamic> raw;
   const UnknownBetaMessageStreamEvent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

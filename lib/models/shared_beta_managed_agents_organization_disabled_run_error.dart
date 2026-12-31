@@ -8,10 +8,12 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsOrganizationDisabledRunError implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsOrganizationDisabledRunErrorType type;
+
   /// Human-readable error description.
   final String message;
 
-  const BetaManagedAgentsOrganizationDisabledRunError({required this.type, required this.message});
+  const BetaManagedAgentsOrganizationDisabledRunError(
+      {required this.type, required this.message});
 
   BetaManagedAgentsOrganizationDisabledRunError Function({
     BetaManagedAgentsOrganizationDisabledRunErrorType type,
@@ -21,23 +23,35 @@ class BetaManagedAgentsOrganizationDisabledRunError implements SdkJsonModel {
   BetaManagedAgentsOrganizationDisabledRunError _copyWith({
     Object? type = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => BetaManagedAgentsOrganizationDisabledRunError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsOrganizationDisabledRunErrorType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  }) =>
+      BetaManagedAgentsOrganizationDisabledRunError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsOrganizationDisabledRunErrorType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory BetaManagedAgentsOrganizationDisabledRunError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsOrganizationDisabledRunError(
-    type: sdkRequired<BetaManagedAgentsOrganizationDisabledRunErrorType>(
-      json['type'] != null ? BetaManagedAgentsOrganizationDisabledRunErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory BetaManagedAgentsOrganizationDisabledRunError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsOrganizationDisabledRunError(
+            type:
+                sdkRequired<BetaManagedAgentsOrganizationDisabledRunErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsOrganizationDisabledRunErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'message': message,
-  };
+        'type': type.toJson(),
+        'message': message,
+      };
 }

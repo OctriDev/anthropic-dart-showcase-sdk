@@ -8,35 +8,51 @@ part of 'beta_message.dart';
 class BetaMessageStartEvent implements SdkJsonModel {
   /// Required object value serialized in the `message` wire field.
   final BetaMessage message;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaMessageStartEventType type;
 
   const BetaMessageStartEvent({required this.message, required this.type});
 
-  BetaMessageStartEvent Function({BetaMessage message, BetaMessageStartEventType type}) get copyWith => _copyWith;
+  BetaMessageStartEvent Function(
+      {BetaMessage message,
+      BetaMessageStartEventType type}) get copyWith => _copyWith;
 
   BetaMessageStartEvent _copyWith({
     Object? message = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaMessageStartEvent(
-    message: identical(message, sdkOmittedValue) ? this.message : message as BetaMessage,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaMessageStartEventType,
-  );
+  }) =>
+      BetaMessageStartEvent(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as BetaMessage,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaMessageStartEventType,
+      );
 
-  factory BetaMessageStartEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaMessageStartEvent(
-    message: sdkRequired<BetaMessage>(
-      json['message'] != null ? BetaMessage.fromJson(json['message'] as Map<String, dynamic>) : null,
-      'message',
-    ),
-    type: sdkRequired<BetaMessageStartEventType>(
-      json['type'] != null ? BetaMessageStartEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaMessageStartEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMessageStartEvent(
+            message: sdkRequired<BetaMessage>(
+              json['message'] != null
+                  ? BetaMessage.fromJson(
+                      json['message'] as Map<String, dynamic>)
+                  : null,
+              'message',
+            ),
+            type: sdkRequired<BetaMessageStartEventType>(
+              json['type'] != null
+                  ? BetaMessageStartEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message.toJson(),
-    'type': type.toJson(),
-  };
+        'message': message.toJson(),
+        'type': type.toJson(),
+      };
 }

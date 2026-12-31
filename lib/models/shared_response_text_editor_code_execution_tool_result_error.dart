@@ -8,8 +8,10 @@ part of 'shared_response_text.dart';
 class ResponseTextEditorCodeExecutionToolResultError implements SdkJsonModel {
   /// Required enumerated value serialized in the `error_code` wire field.
   final TextEditorCodeExecutionToolResultErrorCode errorCode;
+
   /// Required `string` value serialized in the `error_message` wire field.
   final String? errorMessage;
+
   /// Required `string` value serialized in the `type` wire field.
   final ResponseTextEditorCodeExecutionToolResultErrorType type;
 
@@ -29,34 +31,49 @@ class ResponseTextEditorCodeExecutionToolResultError implements SdkJsonModel {
     Object? errorCode = sdkOmittedValue,
     Object? errorMessage = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseTextEditorCodeExecutionToolResultError(
-    errorCode: identical(
-      errorCode,
-      sdkOmittedValue,
-    ) ? this.errorCode : errorCode as TextEditorCodeExecutionToolResultErrorCode,
-    errorMessage: identical(errorMessage, sdkOmittedValue) ? this.errorMessage : errorMessage as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseTextEditorCodeExecutionToolResultErrorType,
-  );
+  }) =>
+      ResponseTextEditorCodeExecutionToolResultError(
+        errorCode: identical(
+          errorCode,
+          sdkOmittedValue,
+        )
+            ? this.errorCode
+            : errorCode as TextEditorCodeExecutionToolResultErrorCode,
+        errorMessage: identical(errorMessage, sdkOmittedValue)
+            ? this.errorMessage
+            : errorMessage as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseTextEditorCodeExecutionToolResultErrorType,
+      );
 
-  factory ResponseTextEditorCodeExecutionToolResultError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseTextEditorCodeExecutionToolResultError(
-    errorCode: sdkRequired<TextEditorCodeExecutionToolResultErrorCode>(
-      json['error_code'] != null
-        ? TextEditorCodeExecutionToolResultErrorCode.fromJson(json['error_code'] as String)
-        : null,
-      'error_code',
-    ),
-    errorMessage: json['error_message'] as String?,
-    type: sdkRequired<ResponseTextEditorCodeExecutionToolResultErrorType>(
-      json['type'] != null ? ResponseTextEditorCodeExecutionToolResultErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseTextEditorCodeExecutionToolResultError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseTextEditorCodeExecutionToolResultError(
+            errorCode: sdkRequired<TextEditorCodeExecutionToolResultErrorCode>(
+              json['error_code'] != null
+                  ? TextEditorCodeExecutionToolResultErrorCode.fromJson(
+                      json['error_code'] as String)
+                  : null,
+              'error_code',
+            ),
+            errorMessage: json['error_message'] as String?,
+            type:
+                sdkRequired<ResponseTextEditorCodeExecutionToolResultErrorType>(
+              json['type'] != null
+                  ? ResponseTextEditorCodeExecutionToolResultErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'error_code': errorCode.toJson(),
-    'error_message': errorMessage,
-    'type': type.toJson(),
-  };
+        'error_code': errorCode.toJson(),
+        'error_message': errorMessage,
+        'type': type.toJson(),
+      };
 }

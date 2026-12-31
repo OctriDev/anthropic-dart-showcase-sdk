@@ -5,37 +5,48 @@ part of 'shared_beta_managed_agents.dart';
 
 // shared_beta_managed_agents domain models
 /// The deployment's environment no longer exists.
-class BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError implements SdkJsonModel {
+class BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError
+    implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
-  final BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorType type;
+  final BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorType
+      type;
 
-  const BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError({required this.type});
+  const BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError(
+      {required this.type});
 
-  BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError Function({
-    BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorType type
-  }) get copyWith => _copyWith;
+  BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError Function(
+      {BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorType
+          type}) get copyWith => _copyWith;
 
   BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorType,
+      );
 
-  factory BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError(
-    type: sdkRequired<BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorType>(
-      json['type'] != null
-        ? BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-  ), json);
+  factory BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError(
+            type: sdkRequired<
+                BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

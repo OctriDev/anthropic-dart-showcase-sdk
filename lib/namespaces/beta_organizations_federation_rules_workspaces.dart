@@ -5,7 +5,9 @@ part of '../anthropic.dart';
 
 class BetaOrganizationsFederationRulesWorkspacesNamespace {
   final ClientConfig _config;
-  BetaOrganizationsFederationRulesWorkspacesNamespace(ClientConfig config) : _config = config;
+  BetaOrganizationsFederationRulesWorkspacesNamespace(ClientConfig config)
+      : _config = config;
+
   /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
   /// workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Enable a
   /// federation rule for a workspace. Idempotent; re-enabling returns the existing enablement. The rule and workspace
@@ -14,12 +16,11 @@ class BetaOrganizationsFederationRulesWorkspacesNamespace {
   /// implicitly a member of the default workspace). Archived rules are rejected with 400. OAuth callers may only manage
   /// rules whose `oauth_scope` is `workspace:developer` or `workspace:inference`; other scopes require a Console
   /// session.
-  Future<BetaFederationRuleWorkspace>
-      create(
-          {required String federationRuleId,
-          required String workspaceId,
-          List<String>? anthropicBeta,
-          RequestOptions? requestOptions}) async {
+  Future<BetaFederationRuleWorkspace> create(
+      {required String federationRuleId,
+      required String workspaceId,
+      List<String>? anthropicBeta,
+      RequestOptions? requestOptions}) async {
     return workspaces_methods.createBetaOrganizationsFederationRulesWorkspaces(
       _config,
       federationRuleId: federationRuleId,
@@ -35,13 +36,12 @@ class BetaOrganizationsFederationRulesWorkspacesNamespace {
   /// `limit` and `page` parameters are accepted but have no effect, and `next_page` is always `null`. Returns explicit
   /// per-workspace enablements only; for rules with `applies_to_all_workspaces` or a legacy single `workspace_id`,
   /// check those fields on the rule itself.
-  Future<BetaFederationRuleWorkspaceListResponse>
-      list(
-          {required String federationRuleId,
-          int? limit,
-          String? page,
-          List<String>? anthropicBeta,
-          RequestOptions? requestOptions}) async {
+  Future<BetaFederationRuleWorkspaceListResponse> list(
+      {required String federationRuleId,
+      int? limit,
+      String? page,
+      List<String>? anthropicBeta,
+      RequestOptions? requestOptions}) async {
     return workspaces_methods.listBetaOrganizationsFederationRulesWorkspaces(
       _config,
       federationRuleId: federationRuleId,
@@ -65,7 +65,8 @@ class BetaOrganizationsFederationRulesWorkspacesNamespace {
     List<String>? anthropicBeta,
     RequestOptions? requestOptions,
   }) async* {
-    yield* workspaces_methods.listBetaOrganizationsFederationRulesWorkspacesPaginated(
+    yield* workspaces_methods
+        .listBetaOrganizationsFederationRulesWorkspacesPaginated(
       _config,
       federationRuleId: federationRuleId,
       limit: limit,
@@ -80,12 +81,11 @@ class BetaOrganizationsFederationRulesWorkspacesNamespace {
   /// federation rule for a workspace. Idempotent; succeeds even if the enablement was already removed. OAuth callers
   /// may only manage rules whose `oauth_scope` is `workspace:developer` or `workspace:inference`; other scopes require
   /// a Console session.
-  Future<BetaRemoveFederationRuleWorkspaceResponse>
-      delete(
-          {required String federationRuleId,
-          required String workspaceId,
-          List<String>? anthropicBeta,
-          RequestOptions? requestOptions}) async {
+  Future<BetaRemoveFederationRuleWorkspaceResponse> delete(
+      {required String federationRuleId,
+      required String workspaceId,
+      List<String>? anthropicBeta,
+      RequestOptions? requestOptions}) async {
     return workspaces_methods.deleteBetaOrganizationsFederationRulesWorkspaces(
       _config,
       federationRuleId: federationRuleId,
@@ -94,5 +94,4 @@ class BetaOrganizationsFederationRulesWorkspacesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

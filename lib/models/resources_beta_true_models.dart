@@ -9,28 +9,35 @@ sealed class BetaManagedAgentsAddSessionResource extends SdkUnion {
   factory BetaManagedAgentsAddSessionResource.fromJson(Object? json) {
     try {
       return BetaManagedAgentsAddSessionResourceFile(
-        BetaManagedAgentsFileResource.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsFileResource.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"file"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"file"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsAddSessionResource(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsAddSessionResource");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsAddSessionResource");
   }
 }
 
-final class BetaManagedAgentsAddSessionResourceFile extends BetaManagedAgentsAddSessionResource {
+final class BetaManagedAgentsAddSessionResourceFile
+    extends BetaManagedAgentsAddSessionResource {
   final BetaManagedAgentsFileResource value;
   const BetaManagedAgentsAddSessionResourceFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsAddSessionResource] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsAddSessionResource extends BetaManagedAgentsAddSessionResource {
+final class UnknownBetaManagedAgentsAddSessionResource
+    extends BetaManagedAgentsAddSessionResource {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsAddSessionResource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 sealed class BetaManagedAgentsAddSessionResourceParams extends SdkUnion {
@@ -38,38 +45,48 @@ sealed class BetaManagedAgentsAddSessionResourceParams extends SdkUnion {
   factory BetaManagedAgentsAddSessionResourceParams.fromJson(Object? json) {
     try {
       return BetaManagedAgentsAddSessionResourceParamsFile(
-        BetaManagedAgentsFileResourceParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsFileResourceParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"file"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"file"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsAddSessionResourceParams(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsAddSessionResourceParams");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsAddSessionResourceParams");
   }
 }
 
-final class BetaManagedAgentsAddSessionResourceParamsFile extends BetaManagedAgentsAddSessionResourceParams {
+final class BetaManagedAgentsAddSessionResourceParamsFile
+    extends BetaManagedAgentsAddSessionResourceParams {
   final BetaManagedAgentsFileResourceParams value;
   const BetaManagedAgentsAddSessionResourceParamsFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsAddSessionResourceParams] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsAddSessionResourceParams extends BetaManagedAgentsAddSessionResourceParams {
+final class UnknownBetaManagedAgentsAddSessionResourceParams
+    extends BetaManagedAgentsAddSessionResourceParams {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsAddSessionResourceParams(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Paginated list of resources attached to a session.
 class BetaManagedAgentsListSessionResources implements SdkJsonModel {
   /// Resources for the session, ordered by `created_at`.
   final List<BetaManagedAgentsSessionResource> data;
+
   /// Opaque cursor for the next page. Null when no more results.
   final String? nextPage;
 
-  const BetaManagedAgentsListSessionResources({required this.data, this.nextPage});
+  const BetaManagedAgentsListSessionResources(
+      {required this.data, this.nextPage});
 
   BetaManagedAgentsListSessionResources Function({
     List<BetaManagedAgentsSessionResource> data,
@@ -79,23 +96,33 @@ class BetaManagedAgentsListSessionResources implements SdkJsonModel {
   BetaManagedAgentsListSessionResources _copyWith({
     Object? data = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaManagedAgentsListSessionResources(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaManagedAgentsSessionResource>,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaManagedAgentsListSessionResources(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaManagedAgentsSessionResource>,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaManagedAgentsListSessionResources.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsListSessionResources(
-    data: sdkRequired<List<BetaManagedAgentsSessionResource>>(
-      (json['data'] as List?)?.map((e) => BetaManagedAgentsSessionResource.fromJson(e)).toList(),
-      'data',
-    ),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaManagedAgentsListSessionResources.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsListSessionResources(
+            data: sdkRequired<List<BetaManagedAgentsSessionResource>>(
+              (json['data'] as List?)
+                  ?.map((e) => BetaManagedAgentsSessionResource.fromJson(e))
+                  .toList(),
+              'data',
+            ),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    if (nextPage case final value?) 'next_page': value,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        if (nextPage case final value?) 'next_page': value,
+      };
 }

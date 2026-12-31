@@ -5,11 +5,14 @@ part of 'shared_beta_response_text.dart';
 
 // shared_beta_response_text domain models
 /// Typed representation of the `BetaResponseTextEditorCodeExecutionToolResultBlock` API schema.
-class BetaResponseTextEditorCodeExecutionToolResultBlock implements SdkJsonModel {
+class BetaResponseTextEditorCodeExecutionToolResultBlock
+    implements SdkJsonModel {
   /// Required API value serialized in the `content` wire field.
   final BetaResponseTextEditorCodeExecutionToolResultBlockContent content;
+
   /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaResponseTextEditorCodeExecutionToolResultBlockType type;
 
@@ -29,36 +32,52 @@ class BetaResponseTextEditorCodeExecutionToolResultBlock implements SdkJsonModel
     Object? content = sdkOmittedValue,
     Object? toolUseId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseTextEditorCodeExecutionToolResultBlock(
-    content: identical(
-      content,
-      sdkOmittedValue,
-    ) ? this.content : content as BetaResponseTextEditorCodeExecutionToolResultBlockContent,
-    toolUseId: identical(toolUseId, sdkOmittedValue) ? this.toolUseId : toolUseId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseTextEditorCodeExecutionToolResultBlockType,
-  );
+  }) =>
+      BetaResponseTextEditorCodeExecutionToolResultBlock(
+        content: identical(
+          content,
+          sdkOmittedValue,
+        )
+            ? this.content
+            : content
+                as BetaResponseTextEditorCodeExecutionToolResultBlockContent,
+        toolUseId: identical(toolUseId, sdkOmittedValue)
+            ? this.toolUseId
+            : toolUseId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseTextEditorCodeExecutionToolResultBlockType,
+      );
 
-  factory BetaResponseTextEditorCodeExecutionToolResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseTextEditorCodeExecutionToolResultBlock(
-    content: sdkRequired<BetaResponseTextEditorCodeExecutionToolResultBlockContent>(
-      json['content'] != null
-        ? BetaResponseTextEditorCodeExecutionToolResultBlockContent.fromJson(json['content'])
-        : null,
-      'content',
-    ),
-    toolUseId: sdkRequired<String>(json['tool_use_id'] as String?, 'tool_use_id'),
-    type: sdkRequired<BetaResponseTextEditorCodeExecutionToolResultBlockType>(
-      json['type'] != null
-        ? BetaResponseTextEditorCodeExecutionToolResultBlockType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponseTextEditorCodeExecutionToolResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseTextEditorCodeExecutionToolResultBlock(
+            content: sdkRequired<
+                BetaResponseTextEditorCodeExecutionToolResultBlockContent>(
+              json['content'] != null
+                  ? BetaResponseTextEditorCodeExecutionToolResultBlockContent
+                      .fromJson(json['content'])
+                  : null,
+              'content',
+            ),
+            toolUseId: sdkRequired<String>(
+                json['tool_use_id'] as String?, 'tool_use_id'),
+            type: sdkRequired<
+                BetaResponseTextEditorCodeExecutionToolResultBlockType>(
+              json['type'] != null
+                  ? BetaResponseTextEditorCodeExecutionToolResultBlockType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content.toJson(),
-    'tool_use_id': toolUseId,
-    'type': type.toJson(),
-  };
+        'content': content.toJson(),
+        'tool_use_id': toolUseId,
+        'type': type.toJson(),
+      };
 }

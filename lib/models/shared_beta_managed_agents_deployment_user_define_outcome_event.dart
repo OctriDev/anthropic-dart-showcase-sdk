@@ -4,29 +4,41 @@
 part of 'shared_beta_managed_agents.dart';
 
 // shared_beta_managed_agents domain models
-sealed class BetaManagedAgentsDeploymentUserDefineOutcomeEventMaxIterations extends SdkUnion {
+sealed class BetaManagedAgentsDeploymentUserDefineOutcomeEventMaxIterations
+    extends SdkUnion {
   const BetaManagedAgentsDeploymentUserDefineOutcomeEventMaxIterations();
-  factory BetaManagedAgentsDeploymentUserDefineOutcomeEventMaxIterations.fromJson(Object? json) {
-    if (json is num) { return BetaManagedAgentsDeploymentUserDefineOutcomeEventMaxIterationsInt(json.toInt()); }
-    throw FormatException("No variant matched for BetaManagedAgentsDeploymentUserDefineOutcomeEventMaxIterations");
+  factory BetaManagedAgentsDeploymentUserDefineOutcomeEventMaxIterations.fromJson(
+      Object? json) {
+    if (json is num) {
+      return BetaManagedAgentsDeploymentUserDefineOutcomeEventMaxIterationsInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsDeploymentUserDefineOutcomeEventMaxIterations");
   }
 }
 
 final class BetaManagedAgentsDeploymentUserDefineOutcomeEventMaxIterationsInt
-  extends BetaManagedAgentsDeploymentUserDefineOutcomeEventMaxIterations {
+    extends BetaManagedAgentsDeploymentUserDefineOutcomeEventMaxIterations {
   final int value;
-  const BetaManagedAgentsDeploymentUserDefineOutcomeEventMaxIterationsInt(this.value);
-  @override Object? toJson() => value;
+  const BetaManagedAgentsDeploymentUserDefineOutcomeEventMaxIterationsInt(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 /// An outcome the agent should work toward. The agent begins work on receipt.
-class BetaManagedAgentsDeploymentUserDefineOutcomeEvent implements SdkJsonModel {
+class BetaManagedAgentsDeploymentUserDefineOutcomeEvent
+    implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsDeploymentUserDefineOutcomeEventType type;
+
   /// What the agent should produce. This is the task specification.
   final String description;
+
   /// How to grade the outcome. Text or file reference.
   final BetaManagedAgentsRubric rubric;
+
   /// Eval→revision cycles before giving up. Default 3, max 20.
   final int? maxIterations;
 
@@ -49,34 +61,51 @@ class BetaManagedAgentsDeploymentUserDefineOutcomeEvent implements SdkJsonModel 
     Object? description = sdkOmittedValue,
     Object? rubric = sdkOmittedValue,
     Object? maxIterations = sdkOmittedValue,
-  }) => BetaManagedAgentsDeploymentUserDefineOutcomeEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsDeploymentUserDefineOutcomeEventType,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    rubric: identical(rubric, sdkOmittedValue) ? this.rubric : rubric as BetaManagedAgentsRubric,
-    maxIterations: identical(maxIterations, sdkOmittedValue) ? this.maxIterations : maxIterations as int?,
-  );
+  }) =>
+      BetaManagedAgentsDeploymentUserDefineOutcomeEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsDeploymentUserDefineOutcomeEventType,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        rubric: identical(rubric, sdkOmittedValue)
+            ? this.rubric
+            : rubric as BetaManagedAgentsRubric,
+        maxIterations: identical(maxIterations, sdkOmittedValue)
+            ? this.maxIterations
+            : maxIterations as int?,
+      );
 
-  factory BetaManagedAgentsDeploymentUserDefineOutcomeEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsDeploymentUserDefineOutcomeEvent(
-    type: sdkRequired<BetaManagedAgentsDeploymentUserDefineOutcomeEventType>(
-      json['type'] != null
-        ? BetaManagedAgentsDeploymentUserDefineOutcomeEventType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    rubric: sdkRequired<BetaManagedAgentsRubric>(
-      json['rubric'] != null ? BetaManagedAgentsRubric.fromJson(json['rubric']) : null,
-      'rubric',
-    ),
-    maxIterations: (json['max_iterations'] as num?)?.toInt(),
-  ), json);
+  factory BetaManagedAgentsDeploymentUserDefineOutcomeEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsDeploymentUserDefineOutcomeEvent(
+            type: sdkRequired<
+                BetaManagedAgentsDeploymentUserDefineOutcomeEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsDeploymentUserDefineOutcomeEventType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            rubric: sdkRequired<BetaManagedAgentsRubric>(
+              json['rubric'] != null
+                  ? BetaManagedAgentsRubric.fromJson(json['rubric'])
+                  : null,
+              'rubric',
+            ),
+            maxIterations: (json['max_iterations'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'description': description,
-    'rubric': rubric.toJson(),
-    if (maxIterations case final value?) 'max_iterations': value,
-  };
+        'type': type.toJson(),
+        'description': description,
+        'rubric': rubric.toJson(),
+        if (maxIterations case final value?) 'max_iterations': value,
+      };
 }

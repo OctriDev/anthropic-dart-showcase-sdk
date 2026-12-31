@@ -8,29 +8,42 @@ part of 'shared_beta.dart';
 class BetaAPIError implements SdkJsonModel {
   /// Required `string` value serialized in the `message` wire field.
   final String message;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaAPIErrorType type;
 
   const BetaAPIError({required this.message, required this.type});
 
-  BetaAPIError Function({String message, BetaAPIErrorType type}) get copyWith => _copyWith;
+  BetaAPIError Function({String message, BetaAPIErrorType type}) get copyWith =>
+      _copyWith;
 
-  BetaAPIError _copyWith({Object? message = sdkOmittedValue, Object? type = sdkOmittedValue}) => BetaAPIError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaAPIErrorType,
-  );
+  BetaAPIError _copyWith(
+          {Object? message = sdkOmittedValue,
+          Object? type = sdkOmittedValue}) =>
+      BetaAPIError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaAPIErrorType,
+      );
 
-  factory BetaAPIError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaAPIError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    type: sdkRequired<BetaAPIErrorType>(
-      json['type'] != null ? BetaAPIErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaAPIError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaAPIError(
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+        type: sdkRequired<BetaAPIErrorType>(
+          json['type'] != null
+              ? BetaAPIErrorType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    'type': type.toJson(),
-  };
+        'message': message,
+        'type': type.toJson(),
+      };
 }

@@ -14,18 +14,24 @@ class DirectCaller implements SdkJsonModel {
   DirectCaller Function({DirectCallerType type}) get copyWith => _copyWith;
 
   DirectCaller _copyWith({Object? type = sdkOmittedValue}) => DirectCaller(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DirectCallerType,
-  );
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DirectCallerType,
+      );
 
-  factory DirectCaller.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DirectCaller(
-    type: sdkRequired<DirectCallerType>(
-      json['type'] != null ? DirectCallerType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory DirectCaller.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DirectCaller(
+        type: sdkRequired<DirectCallerType>(
+          json['type'] != null
+              ? DirectCallerType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

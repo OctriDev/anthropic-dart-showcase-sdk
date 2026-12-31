@@ -7,7 +7,9 @@ part of 'shared_beta_workspace.dart';
 sealed class BetaWorkspaceArchivedAt extends SdkUnion {
   const BetaWorkspaceArchivedAt();
   factory BetaWorkspaceArchivedAt.fromJson(Object? json) {
-    if (json is String) { return BetaWorkspaceArchivedAtString(json); }
+    if (json is String) {
+      return BetaWorkspaceArchivedAtString(json);
+    }
     throw FormatException("No variant matched for BetaWorkspaceArchivedAt");
   }
 }
@@ -15,13 +17,15 @@ sealed class BetaWorkspaceArchivedAt extends SdkUnion {
 final class BetaWorkspaceArchivedAtString extends BetaWorkspaceArchivedAt {
   final String value;
   const BetaWorkspaceArchivedAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `BetaWorkspace` API schema.
 class BetaWorkspace implements SdkJsonModel {
   /// RFC 3339 datetime string indicating when the Workspace was archived, or `null` if the Workspace is not archived.
   final String? archivedAt;
+
   /// Identifier for this Workspace's encryption compartment. When you configure a
   /// customer-managed encryption key (CMEK) on AWS, reference this value in your
   /// KMS key-policy condition so the key is scoped to this compartment. On GCP and
@@ -34,12 +38,16 @@ class BetaWorkspace implements SdkJsonModel {
   /// if your key policy uses the compartment condition, add this value to it before
   /// attaching the key.
   final String compartmentId;
+
   /// RFC 3339 datetime string indicating when the Workspace was created.
   final String createdAt;
+
   /// Data residency configuration.
   final BetaDataResidency dataResidency;
+
   /// Hex color code representing the Workspace in the Anthropic Console.
   final String displayColor;
+
   /// ID of the customer-managed encryption key (CMEK) configuration to use for this
   /// Workspace. Setting this field requires CMEK to be enabled for your
   /// organization. When set, data stored for this Workspace is encrypted with the
@@ -52,12 +60,16 @@ class BetaWorkspace implements SdkJsonModel {
   /// rotate key material, rotate the underlying key on your cloud KMS; the
   /// `external_key_id` stays the same.
   final String? externalKeyId;
+
   /// ID of the Workspace.
   final String id;
+
   /// Name of the Workspace.
   final String name;
+
   /// User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
   final Map<String, String> tags;
+
   /// Object type.
   /// For Workspaces, this is always `"workspace"`.
   final BetaWorkspaceType type;
@@ -99,58 +111,84 @@ class BetaWorkspace implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaWorkspace(
-    archivedAt: identical(archivedAt, sdkOmittedValue) ? this.archivedAt : archivedAt as String?,
-    compartmentId: identical(compartmentId, sdkOmittedValue) ? this.compartmentId : compartmentId as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    dataResidency: identical(dataResidency, sdkOmittedValue) ? this.dataResidency : dataResidency as BetaDataResidency,
-    displayColor: identical(displayColor, sdkOmittedValue) ? this.displayColor : displayColor as String,
-    externalKeyId: identical(externalKeyId, sdkOmittedValue) ? this.externalKeyId : externalKeyId as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as Map<String, String>,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWorkspaceType,
-  );
+  }) =>
+      BetaWorkspace(
+        archivedAt: identical(archivedAt, sdkOmittedValue)
+            ? this.archivedAt
+            : archivedAt as String?,
+        compartmentId: identical(compartmentId, sdkOmittedValue)
+            ? this.compartmentId
+            : compartmentId as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        dataResidency: identical(dataResidency, sdkOmittedValue)
+            ? this.dataResidency
+            : dataResidency as BetaDataResidency,
+        displayColor: identical(displayColor, sdkOmittedValue)
+            ? this.displayColor
+            : displayColor as String,
+        externalKeyId: identical(externalKeyId, sdkOmittedValue)
+            ? this.externalKeyId
+            : externalKeyId as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as Map<String, String>,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWorkspaceType,
+      );
 
-  factory BetaWorkspace.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaWorkspace(
-    archivedAt: json['archived_at'] as String?,
-    compartmentId: sdkRequired<String>(json['compartment_id'] as String?, 'compartment_id'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    dataResidency: sdkRequired<BetaDataResidency>(
-      json['data_residency'] != null ? BetaDataResidency.fromJson(
-        json['data_residency'] as Map<String, dynamic>
-      ) : null,
-      'data_residency',
-    ),
-    displayColor: sdkRequired<String>(json['display_color'] as String?, 'display_color'),
-    externalKeyId: json['external_key_id'] as String?,
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    tags: sdkRequired<Map<String, String>>(
-      json['tags'] == null ? null : Map<String, dynamic>.from(json['tags'] as Map).map(
-        (key, value) => MapEntry(key, value as String)
+  factory BetaWorkspace.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaWorkspace(
+        archivedAt: json['archived_at'] as String?,
+        compartmentId: sdkRequired<String>(
+            json['compartment_id'] as String?, 'compartment_id'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        dataResidency: sdkRequired<BetaDataResidency>(
+          json['data_residency'] != null
+              ? BetaDataResidency.fromJson(
+                  json['data_residency'] as Map<String, dynamic>)
+              : null,
+          'data_residency',
+        ),
+        displayColor: sdkRequired<String>(
+            json['display_color'] as String?, 'display_color'),
+        externalKeyId: json['external_key_id'] as String?,
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        tags: sdkRequired<Map<String, String>>(
+          json['tags'] == null
+              ? null
+              : Map<String, dynamic>.from(json['tags'] as Map)
+                  .map((key, value) => MapEntry(key, value as String)),
+          'tags',
+        ),
+        type: sdkRequired<BetaWorkspaceType>(
+          json['type'] != null
+              ? BetaWorkspaceType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
       ),
-      'tags',
-    ),
-    type: sdkRequired<BetaWorkspaceType>(
-      json['type'] != null ? BetaWorkspaceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'archived_at': archivedAt,
-    'compartment_id': compartmentId,
-    'created_at': createdAt,
-    'data_residency': dataResidency.toJson(),
-    'display_color': displayColor,
-    'external_key_id': externalKeyId,
-    'id': id,
-    'name': name,
-    'tags': tags,
-    'type': type.toJson(),
-  };
+        'archived_at': archivedAt,
+        'compartment_id': compartmentId,
+        'created_at': createdAt,
+        'data_residency': dataResidency.toJson(),
+        'display_color': displayColor,
+        'external_key_id': externalKeyId,
+        'id': id,
+        'name': name,
+        'tags': tags,
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `BetaWorkspaceMemberSchema` API schema.
@@ -158,10 +196,13 @@ class BetaWorkspaceMemberSchema implements SdkJsonModel {
   /// Object type.
   /// For Workspace Members, this is always `"workspace_member"`.
   final BetaWorkspaceMemberSchemaType type;
+
   /// ID of the User.
   final String userId;
+
   /// ID of the Workspace.
   final String workspaceId;
+
   /// Role of the Workspace Member.
   final BetaWorkspaceRoleSchema workspaceRole;
 
@@ -184,59 +225,83 @@ class BetaWorkspaceMemberSchema implements SdkJsonModel {
     Object? userId = sdkOmittedValue,
     Object? workspaceId = sdkOmittedValue,
     Object? workspaceRole = sdkOmittedValue,
-  }) => BetaWorkspaceMemberSchema(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWorkspaceMemberSchemaType,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String,
-    workspaceRole: identical(
-      workspaceRole,
-      sdkOmittedValue,
-    ) ? this.workspaceRole : workspaceRole as BetaWorkspaceRoleSchema,
-  );
+  }) =>
+      BetaWorkspaceMemberSchema(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWorkspaceMemberSchemaType,
+        userId:
+            identical(userId, sdkOmittedValue) ? this.userId : userId as String,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String,
+        workspaceRole: identical(
+          workspaceRole,
+          sdkOmittedValue,
+        )
+            ? this.workspaceRole
+            : workspaceRole as BetaWorkspaceRoleSchema,
+      );
 
-  factory BetaWorkspaceMemberSchema.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaWorkspaceMemberSchema(
-    type: sdkRequired<BetaWorkspaceMemberSchemaType>(
-      json['type'] != null ? BetaWorkspaceMemberSchemaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
-    workspaceId: sdkRequired<String>(json['workspace_id'] as String?, 'workspace_id'),
-    workspaceRole: sdkRequired<BetaWorkspaceRoleSchema>(
-      json['workspace_role'] != null ? BetaWorkspaceRoleSchema.fromJson(json['workspace_role'] as String) : null,
-      'workspace_role',
-    ),
-  ), json);
+  factory BetaWorkspaceMemberSchema.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWorkspaceMemberSchema(
+            type: sdkRequired<BetaWorkspaceMemberSchemaType>(
+              json['type'] != null
+                  ? BetaWorkspaceMemberSchemaType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
+            workspaceId: sdkRequired<String>(
+                json['workspace_id'] as String?, 'workspace_id'),
+            workspaceRole: sdkRequired<BetaWorkspaceRoleSchema>(
+              json['workspace_role'] != null
+                  ? BetaWorkspaceRoleSchema.fromJson(
+                      json['workspace_role'] as String)
+                  : null,
+              'workspace_role',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'user_id': userId,
-    'workspace_id': workspaceId,
-    'workspace_role': workspaceRole.toJson(),
-  };
+        'type': type.toJson(),
+        'user_id': userId,
+        'workspace_id': workspaceId,
+        'workspace_role': workspaceRole.toJson(),
+      };
 }
 
 /// Typed representation of the `BetaWorkspaceRoleSchema` API schema.
 final class BetaWorkspaceRoleSchema {
-
   final String value;
 
   const BetaWorkspaceRoleSchema._(this.value);
 
-  factory BetaWorkspaceRoleSchema.fromJson(String value) => BetaWorkspaceRoleSchema._(value);
+  factory BetaWorkspaceRoleSchema.fromJson(String value) =>
+      BetaWorkspaceRoleSchema._(value);
 
   static const workspaceAdmin = BetaWorkspaceRoleSchema._('workspace_admin');
-  static const workspaceBilling = BetaWorkspaceRoleSchema._('workspace_billing');
-  static const workspaceDeveloper = BetaWorkspaceRoleSchema._('workspace_developer');
-  static const workspaceRestrictedDeveloper = BetaWorkspaceRoleSchema._('workspace_restricted_developer');
+  static const workspaceBilling =
+      BetaWorkspaceRoleSchema._('workspace_billing');
+  static const workspaceDeveloper =
+      BetaWorkspaceRoleSchema._('workspace_developer');
+  static const workspaceRestrictedDeveloper =
+      BetaWorkspaceRoleSchema._('workspace_restricted_developer');
   static const workspaceUser = BetaWorkspaceRoleSchema._('workspace_user');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaWorkspaceRoleSchema && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaWorkspaceRoleSchema && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

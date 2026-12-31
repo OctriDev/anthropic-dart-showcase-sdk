@@ -8,12 +8,16 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsSearchResultBlock implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSearchResultBlockType type;
+
   /// The URL source of the search result.
   final String source;
+
   /// The title of the search result.
   final String title;
+
   /// Array of text content blocks from the search result.
   final List<BetaManagedAgentsSearchResultContent> content;
+
   /// Citation settings for this search result.
   final BetaManagedAgentsSearchResultCitations citations;
 
@@ -39,45 +43,61 @@ class BetaManagedAgentsSearchResultBlock implements SdkJsonModel {
     Object? title = sdkOmittedValue,
     Object? content = sdkOmittedValue,
     Object? citations = sdkOmittedValue,
-  }) => BetaManagedAgentsSearchResultBlock(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSearchResultBlockType,
-    source: identical(source, sdkOmittedValue) ? this.source : source as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<BetaManagedAgentsSearchResultContent>,
-    citations: identical(
-      citations,
-      sdkOmittedValue,
-    ) ? this.citations : citations as BetaManagedAgentsSearchResultCitations,
-  );
+  }) =>
+      BetaManagedAgentsSearchResultBlock(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSearchResultBlockType,
+        source:
+            identical(source, sdkOmittedValue) ? this.source : source as String,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<BetaManagedAgentsSearchResultContent>,
+        citations: identical(
+          citations,
+          sdkOmittedValue,
+        )
+            ? this.citations
+            : citations as BetaManagedAgentsSearchResultCitations,
+      );
 
-  factory BetaManagedAgentsSearchResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSearchResultBlock(
-    type: sdkRequired<BetaManagedAgentsSearchResultBlockType>(
-      json['type'] != null ? BetaManagedAgentsSearchResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    source: sdkRequired<String>(json['source'] as String?, 'source'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    content: sdkRequired<List<BetaManagedAgentsSearchResultContent>>(
-      (json['content'] as List?)?.map(
-        (e) => BetaManagedAgentsSearchResultContent.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'content',
-    ),
-    citations: sdkRequired<BetaManagedAgentsSearchResultCitations>(
-      json['citations'] != null ? BetaManagedAgentsSearchResultCitations.fromJson(
-        json['citations'] as Map<String, dynamic>
-      ) : null,
-      'citations',
-    ),
-  ), json);
+  factory BetaManagedAgentsSearchResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSearchResultBlock(
+            type: sdkRequired<BetaManagedAgentsSearchResultBlockType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSearchResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            source: sdkRequired<String>(json['source'] as String?, 'source'),
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            content: sdkRequired<List<BetaManagedAgentsSearchResultContent>>(
+              (json['content'] as List?)
+                  ?.map((e) => BetaManagedAgentsSearchResultContent.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'content',
+            ),
+            citations: sdkRequired<BetaManagedAgentsSearchResultCitations>(
+              json['citations'] != null
+                  ? BetaManagedAgentsSearchResultCitations.fromJson(
+                      json['citations'] as Map<String, dynamic>)
+                  : null,
+              'citations',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'source': source,
-    'title': title,
-    'content': content.map((item) => item.toJson()).toList(),
-    'citations': citations.toJson(),
-  };
+        'type': type.toJson(),
+        'source': source,
+        'title': title,
+        'content': content.map((item) => item.toJson()).toList(),
+        'citations': citations.toJson(),
+      };
 }

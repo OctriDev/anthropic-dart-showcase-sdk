@@ -10,49 +10,61 @@ sealed class BetaFallbackCreditUsageStatus extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaFallbackCreditRedeemed.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFallbackCreditUsageStatusRedeemed(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaFallbackCreditUsageStatusRedeemed(value);
+        }
       } catch (_) {}
       try {
         final value = BetaFallbackCreditNotApplied.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFallbackCreditUsageStatusNotApplied(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaFallbackCreditUsageStatusNotApplied(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaFallbackCreditUsageStatusRedeemed(BetaFallbackCreditRedeemed.fromJson(json as Map<String, dynamic>));
+      return BetaFallbackCreditUsageStatusRedeemed(
+          BetaFallbackCreditRedeemed.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaFallbackCreditUsageStatusNotApplied(
-        BetaFallbackCreditNotApplied.fromJson(json as Map<String, dynamic>)
-      );
+          BetaFallbackCreditNotApplied.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "not_applied",
-        "redeemed",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "not_applied",
+          "redeemed",
+        }.contains(json["type"])) {
       return UnknownBetaFallbackCreditUsageStatus(json);
     }
-    throw FormatException("No variant matched for BetaFallbackCreditUsageStatus");
+    throw FormatException(
+        "No variant matched for BetaFallbackCreditUsageStatus");
   }
 }
 
-final class BetaFallbackCreditUsageStatusRedeemed extends BetaFallbackCreditUsageStatus {
+final class BetaFallbackCreditUsageStatusRedeemed
+    extends BetaFallbackCreditUsageStatus {
   final BetaFallbackCreditRedeemed value;
   const BetaFallbackCreditUsageStatusRedeemed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaFallbackCreditUsageStatusNotApplied extends BetaFallbackCreditUsageStatus {
+final class BetaFallbackCreditUsageStatusNotApplied
+    extends BetaFallbackCreditUsageStatus {
   final BetaFallbackCreditNotApplied value;
   const BetaFallbackCreditUsageStatusNotApplied(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaFallbackCreditUsageStatus] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaFallbackCreditUsageStatus extends BetaFallbackCreditUsageStatus {
+final class UnknownBetaFallbackCreditUsageStatus
+    extends BetaFallbackCreditUsageStatus {
   final Map<String, dynamic> raw;
   const UnknownBetaFallbackCreditUsageStatus(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

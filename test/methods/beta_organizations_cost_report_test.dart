@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_organizations_cost_report.dart' as beta_organizations_cost_report_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_organizations_cost_report.dart'
+    as beta_organizations_cost_report_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +13,8 @@ void main() {
   groupMethodTests('beta_organizations_cost_report', (config) {
     test('retrieveBetaOrganizationsCostReport', () async {
       final example = MethodExample('retrieveBetaOrganizationsCostReport');
-      final actual = await beta_organizations_cost_report_methods.retrieveBetaOrganizationsCostReport(
+      final actual = await beta_organizations_cost_report_methods
+          .retrieveBetaOrganizationsCostReport(
         config,
         startingAt: '2024-10-30T23:58:27.427722Z',
         limit: 7,
@@ -24,11 +27,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaOrganizationsCostReport answers 400 with its declared error body', () async {
-      final example = MethodExample('retrieveBetaOrganizationsCostReport', '400');
+    test(
+        'retrieveBetaOrganizationsCostReport answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('retrieveBetaOrganizationsCostReport', '400');
       await example.expectError(
         400,
-        () => beta_organizations_cost_report_methods.retrieveBetaOrganizationsCostReport(
+        () => beta_organizations_cost_report_methods
+            .retrieveBetaOrganizationsCostReport(
           config,
           startingAt: '2024-10-30T23:58:27.427722Z',
           limit: 7,

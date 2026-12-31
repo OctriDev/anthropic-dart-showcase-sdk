@@ -7,56 +7,75 @@ part of 'agents_beta_true.dart';
 sealed class BetaManagedAgentsCreateAgentParamsDescription extends SdkUnion {
   const BetaManagedAgentsCreateAgentParamsDescription();
   factory BetaManagedAgentsCreateAgentParamsDescription.fromJson(Object? json) {
-    if (json is String) { return BetaManagedAgentsCreateAgentParamsDescriptionString(json); }
-    throw FormatException("No variant matched for BetaManagedAgentsCreateAgentParamsDescription");
+    if (json is String) {
+      return BetaManagedAgentsCreateAgentParamsDescriptionString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsCreateAgentParamsDescription");
   }
 }
 
-final class BetaManagedAgentsCreateAgentParamsDescriptionString extends BetaManagedAgentsCreateAgentParamsDescription {
+final class BetaManagedAgentsCreateAgentParamsDescriptionString
+    extends BetaManagedAgentsCreateAgentParamsDescription {
   final String value;
   const BetaManagedAgentsCreateAgentParamsDescriptionString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaManagedAgentsCreateAgentParamsSystem extends SdkUnion {
   const BetaManagedAgentsCreateAgentParamsSystem();
   factory BetaManagedAgentsCreateAgentParamsSystem.fromJson(Object? json) {
-    if (json is String) { return BetaManagedAgentsCreateAgentParamsSystemString(json); }
-    throw FormatException("No variant matched for BetaManagedAgentsCreateAgentParamsSystem");
+    if (json is String) {
+      return BetaManagedAgentsCreateAgentParamsSystemString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsCreateAgentParamsSystem");
   }
 }
 
-final class BetaManagedAgentsCreateAgentParamsSystemString extends BetaManagedAgentsCreateAgentParamsSystem {
+final class BetaManagedAgentsCreateAgentParamsSystemString
+    extends BetaManagedAgentsCreateAgentParamsSystem {
   final String value;
   const BetaManagedAgentsCreateAgentParamsSystemString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Request parameters for creating an `agent`.
 class BetaManagedAgentsCreateAgentParams implements SdkJsonModel {
   /// Human-readable name for the agent.
   final String name;
+
   /// Model identifier. Accepts the [model
   /// string](https://platform.claude.com/docs/en/about-claude/models/overview#latest-models-comparison), e.g.
   /// `claude-opus-5`, or a `model_config` object for additional configuration control
   final BetaManagedAgentsModelParams model;
+
   /// Description of what the agent does.
   final String? description;
+
   /// System prompt for the agent.
   final String? system;
+
   /// Tool configurations available to the agent. Maximum of 128 tools across all toolsets allowed.
   final List<BetaManagedAgentsAgentToolParams>? tools;
+
   /// MCP servers this agent connects to. Maximum 20. Names must be unique within the array. Every server must be
   /// referenced by an `mcp_toolset` in `tools`; unreferenced servers are rejected. See the [MCP connector
   /// guide](https://platform.claude.com/docs/en/managed-agents/mcp-connector).
   final List<BetaManagedAgentsMCPServerParams>? mcpServers;
+
   /// Skills available to the agent.
   final List<BetaManagedAgentsSkillParams>? skills;
+
   /// Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
   final Map<String, String>? metadata;
+
   /// Multiagent orchestration configuration. Currently supports the `coordinator` topology with a roster of 1-20
   /// agents.
   final BetaManagedAgentsMultiagentParams? multiagent;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -95,88 +114,137 @@ class BetaManagedAgentsCreateAgentParams implements SdkJsonModel {
     Object? skills = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
     Object? multiagent = sdkOmittedValue,
-  }) => BetaManagedAgentsCreateAgentParams(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    model: identical(model, sdkOmittedValue) ? this.model : model as BetaManagedAgentsModelParams,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    system: identical(system, sdkOmittedValue) ? this.system : system as String?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<BetaManagedAgentsAgentToolParams>?,
-    mcpServers: identical(
-      mcpServers,
-      sdkOmittedValue,
-    ) ? this.mcpServers : mcpServers as List<BetaManagedAgentsMCPServerParams>?,
-    skills: identical(skills, sdkOmittedValue) ? this.skills : skills as List<BetaManagedAgentsSkillParams>?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String>?,
-    multiagent: identical(
-      multiagent,
-      sdkOmittedValue,
-    ) ? this.multiagent : multiagent as BetaManagedAgentsMultiagentParams?,
-    clear: clear,
-  );
+  }) =>
+      BetaManagedAgentsCreateAgentParams(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        model: identical(model, sdkOmittedValue)
+            ? this.model
+            : model as BetaManagedAgentsModelParams,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        system: identical(system, sdkOmittedValue)
+            ? this.system
+            : system as String?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<BetaManagedAgentsAgentToolParams>?,
+        mcpServers: identical(
+          mcpServers,
+          sdkOmittedValue,
+        )
+            ? this.mcpServers
+            : mcpServers as List<BetaManagedAgentsMCPServerParams>?,
+        skills: identical(skills, sdkOmittedValue)
+            ? this.skills
+            : skills as List<BetaManagedAgentsSkillParams>?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String>?,
+        multiagent: identical(
+          multiagent,
+          sdkOmittedValue,
+        )
+            ? this.multiagent
+            : multiagent as BetaManagedAgentsMultiagentParams?,
+        clear: clear,
+      );
 
-  factory BetaManagedAgentsCreateAgentParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsCreateAgentParams(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    model: sdkRequired<BetaManagedAgentsModelParams>(
-      json['model'] != null ? BetaManagedAgentsModelParams.fromJson(json['model']) : null,
-      'model',
-    ),
-    description: json['description'] as String?,
-    system: json['system'] as String?,
-    tools: (json['tools'] as List?)?.map((e) => BetaManagedAgentsAgentToolParams.fromJson(e)).toList(),
-    mcpServers: (json['mcp_servers'] as List?)?.map((e) => BetaManagedAgentsMCPServerParams.fromJson(e)).toList(),
-    skills: (json['skills'] as List?)?.map((e) => BetaManagedAgentsSkillParams.fromJson(e)).toList(),
-    metadata: json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    multiagent: json['multiagent'] != null ? BetaManagedAgentsMultiagentParams.fromJson(json['multiagent']) : null,
-  ), json);
+  factory BetaManagedAgentsCreateAgentParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsCreateAgentParams(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            model: sdkRequired<BetaManagedAgentsModelParams>(
+              json['model'] != null
+                  ? BetaManagedAgentsModelParams.fromJson(json['model'])
+                  : null,
+              'model',
+            ),
+            description: json['description'] as String?,
+            system: json['system'] as String?,
+            tools: (json['tools'] as List?)
+                ?.map((e) => BetaManagedAgentsAgentToolParams.fromJson(e))
+                .toList(),
+            mcpServers: (json['mcp_servers'] as List?)
+                ?.map((e) => BetaManagedAgentsMCPServerParams.fromJson(e))
+                .toList(),
+            skills: (json['skills'] as List?)
+                ?.map((e) => BetaManagedAgentsSkillParams.fromJson(e))
+                .toList(),
+            metadata: json['metadata'] == null
+                ? null
+                : Map<String, dynamic>.from(json['metadata'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            multiagent: json['multiagent'] != null
+                ? BetaManagedAgentsMultiagentParams.fromJson(json['multiagent'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'description', 'system', 'multiagent'}),
-    'name': name,
-    'model': model.toJson(),
-    if (description case final value?) 'description': value,
-    if (system case final value?) 'system': value,
-    if (tools case final value?) 'tools': value.map((item) => item.toJson()).toList(),
-    if (mcpServers case final value?) 'mcp_servers': value.map((item) => item.toJson()).toList(),
-    if (skills case final value?) 'skills': value.map((item) => item.toJson()).toList(),
-    if (metadata case final value?) 'metadata': value,
-    if (multiagent case final value?) 'multiagent': value.toJson(),
-  };
+        ...sdkClearedFields(
+            clear, const {'description', 'system', 'multiagent'}),
+        'name': name,
+        'model': model.toJson(),
+        if (description case final value?) 'description': value,
+        if (system case final value?) 'system': value,
+        if (tools case final value?)
+          'tools': value.map((item) => item.toJson()).toList(),
+        if (mcpServers case final value?)
+          'mcp_servers': value.map((item) => item.toJson()).toList(),
+        if (skills case final value?)
+          'skills': value.map((item) => item.toJson()).toList(),
+        if (metadata case final value?) 'metadata': value,
+        if (multiagent case final value?) 'multiagent': value.toJson(),
+      };
 }
 
 /// Paginated list of agents.
 class BetaManagedAgentsListAgents implements SdkJsonModel {
   /// List of agents.
   final List<BetaManagedAgentsAgent> data;
+
   /// Opaque cursor for the next page. Null when no more results.
   final String? nextPage;
 
   const BetaManagedAgentsListAgents({required this.data, this.nextPage});
 
-  BetaManagedAgentsListAgents Function({List<BetaManagedAgentsAgent> data, String? nextPage}) get copyWith => _copyWith;
+  BetaManagedAgentsListAgents Function(
+      {List<BetaManagedAgentsAgent> data,
+      String? nextPage}) get copyWith => _copyWith;
 
   BetaManagedAgentsListAgents _copyWith({
     Object? data = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaManagedAgentsListAgents(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaManagedAgentsAgent>,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaManagedAgentsListAgents(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaManagedAgentsAgent>,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaManagedAgentsListAgents.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaManagedAgentsListAgents(
-    data: sdkRequired<List<BetaManagedAgentsAgent>>(
-      (json['data'] as List?)?.map((e) => BetaManagedAgentsAgent.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaManagedAgentsListAgents.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsListAgents(
+            data: sdkRequired<List<BetaManagedAgentsAgent>>(
+              (json['data'] as List?)
+                  ?.map((e) => BetaManagedAgentsAgent.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    if (nextPage case final value?) 'next_page': value,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        if (nextPage case final value?) 'next_page': value,
+      };
 }

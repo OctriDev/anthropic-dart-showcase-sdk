@@ -10,22 +10,29 @@ sealed class BetaManagedAgentsSkill extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaManagedAgentsAnthropicSkill.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsSkillAnthropic(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsSkillAnthropic(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsCustomSkill.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsSkillCustom(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsSkillCustom(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaManagedAgentsSkillAnthropic(BetaManagedAgentsAnthropicSkill.fromJson(json as Map<String, dynamic>));
+      return BetaManagedAgentsSkillAnthropic(
+          BetaManagedAgentsAnthropicSkill.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaManagedAgentsSkillCustom(BetaManagedAgentsCustomSkill.fromJson(json as Map<String, dynamic>));
+      return BetaManagedAgentsSkillCustom(
+          BetaManagedAgentsCustomSkill.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"anthropic", "custom"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"anthropic", "custom"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsSkill(json);
     }
     throw FormatException("No variant matched for BetaManagedAgentsSkill");
@@ -35,19 +42,23 @@ sealed class BetaManagedAgentsSkill extends SdkUnion {
 final class BetaManagedAgentsSkillAnthropic extends BetaManagedAgentsSkill {
   final BetaManagedAgentsAnthropicSkill value;
   const BetaManagedAgentsSkillAnthropic(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsSkillCustom extends BetaManagedAgentsSkill {
   final BetaManagedAgentsCustomSkill value;
   const BetaManagedAgentsSkillCustom(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsSkill] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaManagedAgentsSkill extends BetaManagedAgentsSkill {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsSkill(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

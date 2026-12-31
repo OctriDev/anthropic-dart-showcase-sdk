@@ -8,9 +8,12 @@ sealed class BetaManagedAgentsBudget extends SdkUnion {
   const BetaManagedAgentsBudget();
   factory BetaManagedAgentsBudget.fromJson(Object? json) {
     try {
-      return BetaManagedAgentsBudgetLimitModel(BetaManagedAgentsBudgetLimit.fromJson(json as Map<String, dynamic>));
+      return BetaManagedAgentsBudgetLimitModel(
+          BetaManagedAgentsBudgetLimit.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"limit"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"limit"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsBudget(json);
     }
     throw FormatException("No variant matched for BetaManagedAgentsBudget");
@@ -20,13 +23,16 @@ sealed class BetaManagedAgentsBudget extends SdkUnion {
 final class BetaManagedAgentsBudgetLimitModel extends BetaManagedAgentsBudget {
   final BetaManagedAgentsBudgetLimit value;
   const BetaManagedAgentsBudgetLimitModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsBudget] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaManagedAgentsBudget extends BetaManagedAgentsBudget {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsBudget(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

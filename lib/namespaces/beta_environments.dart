@@ -9,6 +9,7 @@ class BetaEnvironmentsNamespace {
   BetaEnvironmentsNamespace(ClientConfig config) : _config = config {
     work = BetaEnvironmentsWorkNamespace(config);
   }
+
   /// Create a new environment with the specified configuration.
   Future<BetaEnvironment> create(
       {required String name,
@@ -159,5 +160,4 @@ class BetaEnvironmentsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -8,22 +8,29 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsWebSearchToolConfigParams implements SdkJsonModel {
   /// Optional `string` value serialized in the `type` wire field.
   final BetaManagedAgentsWebSearchToolConfigParamsType? type;
+
   /// Must be "web_search".
   final BetaManagedAgentsWebSearchToolConfigParamsName name;
+
   /// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
   final bool? enabled;
+
   /// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
   final BetaManagedAgentsPermissionPolicy? permissionPolicy;
+
   /// Only return search results whose host is one of these domains or a subdomain of one. Each entry is a plain
   /// hostname like "docs.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an
   /// empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
   final List<String>? allowedDomains;
+
   /// Never return search results whose host is one of these domains or a subdomain of one. Each entry is a plain
   /// hostname like "ads.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an
   /// empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.
   final List<String>? blockedDomains;
+
   /// Approximate user location for search result localization.
   final BetaManagedAgentsUserLocation? userLocation;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -56,50 +63,82 @@ class BetaManagedAgentsWebSearchToolConfigParams implements SdkJsonModel {
     Object? allowedDomains = sdkOmittedValue,
     Object? blockedDomains = sdkOmittedValue,
     Object? userLocation = sdkOmittedValue,
-  }) => BetaManagedAgentsWebSearchToolConfigParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsWebSearchToolConfigParamsType?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as BetaManagedAgentsWebSearchToolConfigParamsName,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-    permissionPolicy: identical(
-      permissionPolicy,
-      sdkOmittedValue,
-    ) ? this.permissionPolicy : permissionPolicy as BetaManagedAgentsPermissionPolicy?,
-    allowedDomains: identical(allowedDomains, sdkOmittedValue) ? this.allowedDomains : allowedDomains as List<String>?,
-    blockedDomains: identical(blockedDomains, sdkOmittedValue) ? this.blockedDomains : blockedDomains as List<String>?,
-    userLocation: identical(
-      userLocation,
-      sdkOmittedValue,
-    ) ? this.userLocation : userLocation as BetaManagedAgentsUserLocation?,
-    clear: clear,
-  );
+  }) =>
+      BetaManagedAgentsWebSearchToolConfigParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsWebSearchToolConfigParamsType?,
+        name: identical(name, sdkOmittedValue)
+            ? this.name
+            : name as BetaManagedAgentsWebSearchToolConfigParamsName,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+        permissionPolicy: identical(
+          permissionPolicy,
+          sdkOmittedValue,
+        )
+            ? this.permissionPolicy
+            : permissionPolicy as BetaManagedAgentsPermissionPolicy?,
+        allowedDomains: identical(allowedDomains, sdkOmittedValue)
+            ? this.allowedDomains
+            : allowedDomains as List<String>?,
+        blockedDomains: identical(blockedDomains, sdkOmittedValue)
+            ? this.blockedDomains
+            : blockedDomains as List<String>?,
+        userLocation: identical(
+          userLocation,
+          sdkOmittedValue,
+        )
+            ? this.userLocation
+            : userLocation as BetaManagedAgentsUserLocation?,
+        clear: clear,
+      );
 
-  factory BetaManagedAgentsWebSearchToolConfigParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsWebSearchToolConfigParams(
-    type: json['type'] != null ? BetaManagedAgentsWebSearchToolConfigParamsType.fromJson(json['type'] as String) : null,
-    name: sdkRequired<BetaManagedAgentsWebSearchToolConfigParamsName>(
-      json['name'] != null ? BetaManagedAgentsWebSearchToolConfigParamsName.fromJson(json['name'] as String) : null,
-      'name',
-    ),
-    enabled: json['enabled'] as bool?,
-    permissionPolicy: json['permission_policy'] != null
-      ? BetaManagedAgentsPermissionPolicy.fromJson(json['permission_policy'])
-      : null,
-    allowedDomains: (json['allowed_domains'] as List?)?.map((e) => e as String).toList(),
-    blockedDomains: (json['blocked_domains'] as List?)?.map((e) => e as String).toList(),
-    userLocation: json['user_location'] != null ? BetaManagedAgentsUserLocation.fromJson(
-      json['user_location'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory BetaManagedAgentsWebSearchToolConfigParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsWebSearchToolConfigParams(
+            type: json['type'] != null
+                ? BetaManagedAgentsWebSearchToolConfigParamsType.fromJson(
+                    json['type'] as String)
+                : null,
+            name: sdkRequired<BetaManagedAgentsWebSearchToolConfigParamsName>(
+              json['name'] != null
+                  ? BetaManagedAgentsWebSearchToolConfigParamsName.fromJson(
+                      json['name'] as String)
+                  : null,
+              'name',
+            ),
+            enabled: json['enabled'] as bool?,
+            permissionPolicy: json['permission_policy'] != null
+                ? BetaManagedAgentsPermissionPolicy.fromJson(
+                    json['permission_policy'])
+                : null,
+            allowedDomains: (json['allowed_domains'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            blockedDomains: (json['blocked_domains'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            userLocation: json['user_location'] != null
+                ? BetaManagedAgentsUserLocation.fromJson(
+                    json['user_location'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'enabled', 'permission_policy', 'user_location'}),
-    if (type case final value?) 'type': value.toJson(),
-    'name': name.toJson(),
-    if (enabled case final value?) 'enabled': value,
-    if (permissionPolicy case final value?) 'permission_policy': value.toJson(),
-    if (allowedDomains case final value?) 'allowed_domains': value,
-    if (blockedDomains case final value?) 'blocked_domains': value,
-    if (userLocation case final value?) 'user_location': value.toJson(),
-  };
+        ...sdkClearedFields(
+            clear, const {'enabled', 'permission_policy', 'user_location'}),
+        if (type case final value?) 'type': value.toJson(),
+        'name': name.toJson(),
+        if (enabled case final value?) 'enabled': value,
+        if (permissionPolicy case final value?)
+          'permission_policy': value.toJson(),
+        if (allowedDomains case final value?) 'allowed_domains': value,
+        if (blockedDomains case final value?) 'blocked_domains': value,
+        if (userLocation case final value?) 'user_location': value.toJson(),
+      };
 }

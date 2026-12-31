@@ -6,6 +6,7 @@ part of '../anthropic.dart';
 class BetaVaultsCredentialsNamespace {
   final ClientConfig _config;
   BetaVaultsCredentialsNamespace(ClientConfig config) : _config = config;
+
   /// Creates a credential in a vault for use by agents during sessions. Provide the required `auth` configuration and
   /// optionally set a display name or metadata. The response includes the created credential record, but sensitive
   /// fields are not returned.
@@ -156,13 +157,12 @@ class BetaVaultsCredentialsNamespace {
   /// Verifies a credential by probing its configured MCP server and reports the validation result. Use the vault and
   /// credential identifiers to select the credential; inspect the response's status and probe details to understand the
   /// outcome.
-  Future<BetaManagedAgentsCredentialValidation>
-      validateMcpOauth(
-          {required String vaultId,
-          required String credentialId,
-          List<String>? anthropicBeta,
-          String? anthropicWorkspaceId,
-          RequestOptions? requestOptions}) async {
+  Future<BetaManagedAgentsCredentialValidation> validateMcpOauth(
+      {required String vaultId,
+      required String credentialId,
+      List<String>? anthropicBeta,
+      String? anthropicWorkspaceId,
+      RequestOptions? requestOptions}) async {
     return credentials_methods.validateBetaVaultsCredentialsMcpOauth(
       _config,
       vaultId: vaultId,
@@ -172,5 +172,4 @@ class BetaVaultsCredentialsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

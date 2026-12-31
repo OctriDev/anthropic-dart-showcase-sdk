@@ -9,85 +9,113 @@ sealed class BetaWebFetchTool20260209CacheControl extends SdkUnion {
   factory BetaWebFetchTool20260209CacheControl.fromJson(Object? json) {
     try {
       return BetaWebFetchTool20260209CacheControlEphemeral(
-        BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownBetaWebFetchTool20260209CacheControl(json);
     }
-    throw FormatException("No variant matched for BetaWebFetchTool20260209CacheControl");
+    throw FormatException(
+        "No variant matched for BetaWebFetchTool20260209CacheControl");
   }
 }
 
-final class BetaWebFetchTool20260209CacheControlEphemeral extends BetaWebFetchTool20260209CacheControl {
+final class BetaWebFetchTool20260209CacheControlEphemeral
+    extends BetaWebFetchTool20260209CacheControl {
   final BetaCacheControlEphemeral value;
   const BetaWebFetchTool20260209CacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaWebFetchTool20260209CacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaWebFetchTool20260209CacheControl extends BetaWebFetchTool20260209CacheControl {
+final class UnknownBetaWebFetchTool20260209CacheControl
+    extends BetaWebFetchTool20260209CacheControl {
   final Map<String, dynamic> raw;
   const UnknownBetaWebFetchTool20260209CacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 sealed class BetaWebFetchTool20260209MaxContentTokens extends SdkUnion {
   const BetaWebFetchTool20260209MaxContentTokens();
   factory BetaWebFetchTool20260209MaxContentTokens.fromJson(Object? json) {
-    if (json is num) { return BetaWebFetchTool20260209MaxContentTokensInt(json.toInt()); }
-    throw FormatException("No variant matched for BetaWebFetchTool20260209MaxContentTokens");
+    if (json is num) {
+      return BetaWebFetchTool20260209MaxContentTokensInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for BetaWebFetchTool20260209MaxContentTokens");
   }
 }
 
-final class BetaWebFetchTool20260209MaxContentTokensInt extends BetaWebFetchTool20260209MaxContentTokens {
+final class BetaWebFetchTool20260209MaxContentTokensInt
+    extends BetaWebFetchTool20260209MaxContentTokens {
   final int value;
   const BetaWebFetchTool20260209MaxContentTokensInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaWebFetchTool20260209MaxUses extends SdkUnion {
   const BetaWebFetchTool20260209MaxUses();
   factory BetaWebFetchTool20260209MaxUses.fromJson(Object? json) {
-    if (json is num) { return BetaWebFetchTool20260209MaxUsesInt(json.toInt()); }
-    throw FormatException("No variant matched for BetaWebFetchTool20260209MaxUses");
+    if (json is num) {
+      return BetaWebFetchTool20260209MaxUsesInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for BetaWebFetchTool20260209MaxUses");
   }
 }
 
-final class BetaWebFetchTool20260209MaxUsesInt extends BetaWebFetchTool20260209MaxUses {
+final class BetaWebFetchTool20260209MaxUsesInt
+    extends BetaWebFetchTool20260209MaxUses {
   final int value;
   const BetaWebFetchTool20260209MaxUsesInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `BetaWebFetchTool_20260209` API schema.
 class BetaWebFetchTool20260209 implements SdkJsonModel {
   /// Optional array value serialized in the `allowed_callers` wire field.
   final List<BetaAllowedCaller>? allowedCallers;
+
   /// List of domains to allow fetching from
   final List<String>? allowedDomains;
+
   /// List of domains to block fetching from
   final List<String>? blockedDomains;
+
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
+
   /// Citations configuration for fetched documents. Citations are disabled by default.
   final BetaRequestCitationsConfig? citations;
+
   /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
   /// tool search.
   final bool? deferLoading;
+
   /// Maximum number of tokens used by including web page text content in the context. The limit is approximate and does
   /// not apply to binary content such as PDFs.
   final int? maxContentTokens;
+
   /// Maximum number of times the tool can be used in the API request.
   final int? maxUses;
+
   /// Name of the tool.
   /// This is how the tool will be called by the model and in `tool_use` blocks.
   final BetaWebFetchTool20260209Name name;
+
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaWebFetchTool20260209Type type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -132,67 +160,114 @@ class BetaWebFetchTool20260209 implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? strict = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaWebFetchTool20260209(
-    allowedCallers: identical(
-      allowedCallers,
-      sdkOmittedValue,
-    ) ? this.allowedCallers : allowedCallers as List<BetaAllowedCaller>?,
-    allowedDomains: identical(allowedDomains, sdkOmittedValue) ? this.allowedDomains : allowedDomains as List<String>?,
-    blockedDomains: identical(blockedDomains, sdkOmittedValue) ? this.blockedDomains : blockedDomains as List<String>?,
-    cacheControl: identical(
-      cacheControl,
-      sdkOmittedValue,
-    ) ? this.cacheControl : cacheControl as BetaCacheControlEphemeral?,
-    citations: identical(citations, sdkOmittedValue) ? this.citations : citations as BetaRequestCitationsConfig?,
-    deferLoading: identical(deferLoading, sdkOmittedValue) ? this.deferLoading : deferLoading as bool?,
-    maxContentTokens: identical(maxContentTokens, sdkOmittedValue) ? this.maxContentTokens : maxContentTokens as int?,
-    maxUses: identical(maxUses, sdkOmittedValue) ? this.maxUses : maxUses as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as BetaWebFetchTool20260209Name,
-    strict: identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWebFetchTool20260209Type,
-    clear: clear,
-  );
+  }) =>
+      BetaWebFetchTool20260209(
+        allowedCallers: identical(
+          allowedCallers,
+          sdkOmittedValue,
+        )
+            ? this.allowedCallers
+            : allowedCallers as List<BetaAllowedCaller>?,
+        allowedDomains: identical(allowedDomains, sdkOmittedValue)
+            ? this.allowedDomains
+            : allowedDomains as List<String>?,
+        blockedDomains: identical(blockedDomains, sdkOmittedValue)
+            ? this.blockedDomains
+            : blockedDomains as List<String>?,
+        cacheControl: identical(
+          cacheControl,
+          sdkOmittedValue,
+        )
+            ? this.cacheControl
+            : cacheControl as BetaCacheControlEphemeral?,
+        citations: identical(citations, sdkOmittedValue)
+            ? this.citations
+            : citations as BetaRequestCitationsConfig?,
+        deferLoading: identical(deferLoading, sdkOmittedValue)
+            ? this.deferLoading
+            : deferLoading as bool?,
+        maxContentTokens: identical(maxContentTokens, sdkOmittedValue)
+            ? this.maxContentTokens
+            : maxContentTokens as int?,
+        maxUses: identical(maxUses, sdkOmittedValue)
+            ? this.maxUses
+            : maxUses as int?,
+        name: identical(name, sdkOmittedValue)
+            ? this.name
+            : name as BetaWebFetchTool20260209Name,
+        strict:
+            identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWebFetchTool20260209Type,
+        clear: clear,
+      );
 
-  factory BetaWebFetchTool20260209.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaWebFetchTool20260209(
-    allowedCallers: (json['allowed_callers'] as List?)?.map((e) => BetaAllowedCaller.fromJson(e as String)).toList(),
-    allowedDomains: (json['allowed_domains'] as List?)?.map((e) => e as String).toList(),
-    blockedDomains: (json['blocked_domains'] as List?)?.map((e) => e as String).toList(),
-    cacheControl: json['cache_control'] != null ? BetaCacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    citations: json['citations'] != null ? BetaRequestCitationsConfig.fromJson(
-      json['citations'] as Map<String, dynamic>
-    ) : null,
-    deferLoading: json['defer_loading'] as bool?,
-    maxContentTokens: (json['max_content_tokens'] as num?)?.toInt(),
-    maxUses: (json['max_uses'] as num?)?.toInt(),
-    name: sdkRequired<BetaWebFetchTool20260209Name>(
-      json['name'] != null ? BetaWebFetchTool20260209Name.fromJson(json['name'] as String) : null,
-      'name',
-    ),
-    strict: json['strict'] as bool?,
-    type: sdkRequired<BetaWebFetchTool20260209Type>(
-      json['type'] != null ? BetaWebFetchTool20260209Type.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaWebFetchTool20260209.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebFetchTool20260209(
+            allowedCallers: (json['allowed_callers'] as List?)
+                ?.map((e) => BetaAllowedCaller.fromJson(e as String))
+                .toList(),
+            allowedDomains: (json['allowed_domains'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            blockedDomains: (json['blocked_domains'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            cacheControl: json['cache_control'] != null
+                ? BetaCacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            citations: json['citations'] != null
+                ? BetaRequestCitationsConfig.fromJson(
+                    json['citations'] as Map<String, dynamic>)
+                : null,
+            deferLoading: json['defer_loading'] as bool?,
+            maxContentTokens: (json['max_content_tokens'] as num?)?.toInt(),
+            maxUses: (json['max_uses'] as num?)?.toInt(),
+            name: sdkRequired<BetaWebFetchTool20260209Name>(
+              json['name'] != null
+                  ? BetaWebFetchTool20260209Name.fromJson(
+                      json['name'] as String)
+                  : null,
+              'name',
+            ),
+            strict: json['strict'] as bool?,
+            type: sdkRequired<BetaWebFetchTool20260209Type>(
+              json['type'] != null
+                  ? BetaWebFetchTool20260209Type.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(
-      clear,
-      const {'allowed_domains', 'blocked_domains', 'cache_control', 'citations', 'max_content_tokens', 'max_uses'},
-    ),
-    if (allowedCallers case final value?) 'allowed_callers': value.map((item) => item.toJson()).toList(),
-    if (allowedDomains case final value?) 'allowed_domains': value,
-    if (blockedDomains case final value?) 'blocked_domains': value,
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (citations case final value?) 'citations': value.toJson(),
-    if (deferLoading case final value?) 'defer_loading': value,
-    if (maxContentTokens case final value?) 'max_content_tokens': value,
-    if (maxUses case final value?) 'max_uses': value,
-    'name': name.toJson(),
-    if (strict case final value?) 'strict': value,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(
+          clear,
+          const {
+            'allowed_domains',
+            'blocked_domains',
+            'cache_control',
+            'citations',
+            'max_content_tokens',
+            'max_uses'
+          },
+        ),
+        if (allowedCallers case final value?)
+          'allowed_callers': value.map((item) => item.toJson()).toList(),
+        if (allowedDomains case final value?) 'allowed_domains': value,
+        if (blockedDomains case final value?) 'blocked_domains': value,
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (citations case final value?) 'citations': value.toJson(),
+        if (deferLoading case final value?) 'defer_loading': value,
+        if (maxContentTokens case final value?) 'max_content_tokens': value,
+        if (maxUses case final value?) 'max_uses': value,
+        'name': name.toJson(),
+        if (strict case final value?) 'strict': value,
+        'type': type.toJson(),
+      };
 }

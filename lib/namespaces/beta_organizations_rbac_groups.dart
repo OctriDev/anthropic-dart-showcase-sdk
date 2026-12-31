@@ -9,11 +9,13 @@ class BetaOrganizationsRbacGroupsNamespace {
   BetaOrganizationsRbacGroupsNamespace(ClientConfig config) : _config = config {
     members = BetaOrganizationsRbacGroupsMembersNamespace(config);
   }
+
   /// Create an RBAC Group in the Claude Enterprise tenant. Groups created via the API have source type `"direct"`. The
   /// RBAC Groups API is available to Claude Enterprise organizations only.
   Future<BetaRbacGroup> create(
       {required String name, RequestOptions? requestOptions}) async {
-    return rbac_groups_methods.createBetaOrganizationsRbacGroups(_config, name: name, requestOptions: requestOptions);
+    return rbac_groups_methods.createBetaOrganizationsRbacGroups(_config,
+        name: name, requestOptions: requestOptions);
   }
 
   /// List RBAC Groups in the Claude Enterprise tenant. The RBAC Groups API is available to Claude Enterprise
@@ -30,7 +32,8 @@ class BetaOrganizationsRbacGroupsNamespace {
 
   /// List RBAC Groups in the Claude Enterprise tenant. The RBAC Groups API is available to Claude Enterprise
   /// organizations only.
-  Stream<BetaRbacGroup> listPaginated({int? limit, String? page, RequestOptions? requestOptions}) async* {
+  Stream<BetaRbacGroup> listPaginated(
+      {int? limit, String? page, RequestOptions? requestOptions}) async* {
     yield* rbac_groups_methods.listBetaOrganizationsRbacGroupsPaginated(
       _config,
       limit: limit,
@@ -75,5 +78,4 @@ class BetaOrganizationsRbacGroupsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

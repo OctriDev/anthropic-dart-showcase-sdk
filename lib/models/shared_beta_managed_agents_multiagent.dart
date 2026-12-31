@@ -9,26 +9,33 @@ sealed class BetaManagedAgentsMultiagent extends SdkUnion {
   factory BetaManagedAgentsMultiagent.fromJson(Object? json) {
     try {
       return BetaManagedAgentsMultiagentCoordinatorModel(
-        BetaManagedAgentsMultiagentCoordinator.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsMultiagentCoordinator.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"coordinator"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"coordinator"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsMultiagent(json);
     }
     throw FormatException("No variant matched for BetaManagedAgentsMultiagent");
   }
 }
 
-final class BetaManagedAgentsMultiagentCoordinatorModel extends BetaManagedAgentsMultiagent {
+final class BetaManagedAgentsMultiagentCoordinatorModel
+    extends BetaManagedAgentsMultiagent {
   final BetaManagedAgentsMultiagentCoordinator value;
   const BetaManagedAgentsMultiagentCoordinatorModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsMultiagent] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsMultiagent extends BetaManagedAgentsMultiagent {
+final class UnknownBetaManagedAgentsMultiagent
+    extends BetaManagedAgentsMultiagent {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsMultiagent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

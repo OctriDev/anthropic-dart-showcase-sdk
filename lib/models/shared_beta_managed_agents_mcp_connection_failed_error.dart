@@ -8,10 +8,13 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsMcpConnectionFailedError implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMcpConnectionFailedErrorType type;
+
   /// Human-readable error description.
   final String message;
+
   /// What the client should do next.
   final BetaManagedAgentsRetryStatus retryStatus;
+
   /// Name of the MCP server that failed to connect.
   final String mcpServerName;
 
@@ -34,35 +37,53 @@ class BetaManagedAgentsMcpConnectionFailedError implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? retryStatus = sdkOmittedValue,
     Object? mcpServerName = sdkOmittedValue,
-  }) => BetaManagedAgentsMcpConnectionFailedError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsMcpConnectionFailedErrorType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    retryStatus: identical(
-      retryStatus,
-      sdkOmittedValue,
-    ) ? this.retryStatus : retryStatus as BetaManagedAgentsRetryStatus,
-    mcpServerName: identical(mcpServerName, sdkOmittedValue) ? this.mcpServerName : mcpServerName as String,
-  );
+  }) =>
+      BetaManagedAgentsMcpConnectionFailedError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsMcpConnectionFailedErrorType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        retryStatus: identical(
+          retryStatus,
+          sdkOmittedValue,
+        )
+            ? this.retryStatus
+            : retryStatus as BetaManagedAgentsRetryStatus,
+        mcpServerName: identical(mcpServerName, sdkOmittedValue)
+            ? this.mcpServerName
+            : mcpServerName as String,
+      );
 
-  factory BetaManagedAgentsMcpConnectionFailedError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsMcpConnectionFailedError(
-    type: sdkRequired<BetaManagedAgentsMcpConnectionFailedErrorType>(
-      json['type'] != null ? BetaManagedAgentsMcpConnectionFailedErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    retryStatus: sdkRequired<BetaManagedAgentsRetryStatus>(
-      json['retry_status'] != null ? BetaManagedAgentsRetryStatus.fromJson(json['retry_status']) : null,
-      'retry_status',
-    ),
-    mcpServerName: sdkRequired<String>(json['mcp_server_name'] as String?, 'mcp_server_name'),
-  ), json);
+  factory BetaManagedAgentsMcpConnectionFailedError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsMcpConnectionFailedError(
+            type: sdkRequired<BetaManagedAgentsMcpConnectionFailedErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsMcpConnectionFailedErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            retryStatus: sdkRequired<BetaManagedAgentsRetryStatus>(
+              json['retry_status'] != null
+                  ? BetaManagedAgentsRetryStatus.fromJson(json['retry_status'])
+                  : null,
+              'retry_status',
+            ),
+            mcpServerName: sdkRequired<String>(
+                json['mcp_server_name'] as String?, 'mcp_server_name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'message': message,
-    'retry_status': retryStatus.toJson(),
-    'mcp_server_name': mcpServerName,
-  };
+        'type': type.toJson(),
+        'message': message,
+        'retry_status': retryStatus.toJson(),
+        'mcp_server_name': mcpServerName,
+      };
 }

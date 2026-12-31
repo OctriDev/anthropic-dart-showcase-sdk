@@ -9,72 +9,95 @@ sealed class BetaRequestDocumentBlockCacheControl extends SdkUnion {
   factory BetaRequestDocumentBlockCacheControl.fromJson(Object? json) {
     try {
       return BetaRequestDocumentBlockCacheControlEphemeral(
-        BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownBetaRequestDocumentBlockCacheControl(json);
     }
-    throw FormatException("No variant matched for BetaRequestDocumentBlockCacheControl");
+    throw FormatException(
+        "No variant matched for BetaRequestDocumentBlockCacheControl");
   }
 }
 
-final class BetaRequestDocumentBlockCacheControlEphemeral extends BetaRequestDocumentBlockCacheControl {
+final class BetaRequestDocumentBlockCacheControlEphemeral
+    extends BetaRequestDocumentBlockCacheControl {
   final BetaCacheControlEphemeral value;
   const BetaRequestDocumentBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRequestDocumentBlockCacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaRequestDocumentBlockCacheControl extends BetaRequestDocumentBlockCacheControl {
+final class UnknownBetaRequestDocumentBlockCacheControl
+    extends BetaRequestDocumentBlockCacheControl {
   final Map<String, dynamic> raw;
   const UnknownBetaRequestDocumentBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 sealed class BetaRequestDocumentBlockContext extends SdkUnion {
   const BetaRequestDocumentBlockContext();
   factory BetaRequestDocumentBlockContext.fromJson(Object? json) {
-    if (json is String) { return BetaRequestDocumentBlockContextString(json); }
-    throw FormatException("No variant matched for BetaRequestDocumentBlockContext");
+    if (json is String) {
+      return BetaRequestDocumentBlockContextString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaRequestDocumentBlockContext");
   }
 }
 
-final class BetaRequestDocumentBlockContextString extends BetaRequestDocumentBlockContext {
+final class BetaRequestDocumentBlockContextString
+    extends BetaRequestDocumentBlockContext {
   final String value;
   const BetaRequestDocumentBlockContextString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaRequestDocumentBlockTitle extends SdkUnion {
   const BetaRequestDocumentBlockTitle();
   factory BetaRequestDocumentBlockTitle.fromJson(Object? json) {
-    if (json is String) { return BetaRequestDocumentBlockTitleString(json); }
-    throw FormatException("No variant matched for BetaRequestDocumentBlockTitle");
+    if (json is String) {
+      return BetaRequestDocumentBlockTitleString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaRequestDocumentBlockTitle");
   }
 }
 
-final class BetaRequestDocumentBlockTitleString extends BetaRequestDocumentBlockTitle {
+final class BetaRequestDocumentBlockTitleString
+    extends BetaRequestDocumentBlockTitle {
   final String value;
   const BetaRequestDocumentBlockTitleString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `BetaRequestDocumentBlock` API schema.
 class BetaRequestDocumentBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
+
   /// Optional API value serialized in the `citations` wire field.
   final BetaRequestCitationsConfig? citations;
+
   /// Optional API value serialized in the `context` wire field.
   final String? context;
+
   /// Required API value serialized in the `source` wire field.
   final BetaRequestDocumentBlockSource source;
+
   /// Optional API value serialized in the `title` wire field.
   final String? title;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaRequestDocumentBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -104,48 +127,71 @@ class BetaRequestDocumentBlock implements SdkJsonModel {
     Object? source = sdkOmittedValue,
     Object? title = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestDocumentBlock(
-    cacheControl: identical(
-      cacheControl,
-      sdkOmittedValue,
-    ) ? this.cacheControl : cacheControl as BetaCacheControlEphemeral?,
-    citations: identical(citations, sdkOmittedValue) ? this.citations : citations as BetaRequestCitationsConfig?,
-    context: identical(context, sdkOmittedValue) ? this.context : context as String?,
-    source: identical(source, sdkOmittedValue) ? this.source : source as BetaRequestDocumentBlockSource,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestDocumentBlockType,
-    clear: clear,
-  );
+  }) =>
+      BetaRequestDocumentBlock(
+        cacheControl: identical(
+          cacheControl,
+          sdkOmittedValue,
+        )
+            ? this.cacheControl
+            : cacheControl as BetaCacheControlEphemeral?,
+        citations: identical(citations, sdkOmittedValue)
+            ? this.citations
+            : citations as BetaRequestCitationsConfig?,
+        context: identical(context, sdkOmittedValue)
+            ? this.context
+            : context as String?,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as BetaRequestDocumentBlockSource,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestDocumentBlockType,
+        clear: clear,
+      );
 
-  factory BetaRequestDocumentBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRequestDocumentBlock(
-    cacheControl: json['cache_control'] != null ? BetaCacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    citations: json['citations'] != null ? BetaRequestCitationsConfig.fromJson(
-      json['citations'] as Map<String, dynamic>
-    ) : null,
-    context: json['context'] as String?,
-    source: sdkRequired<BetaRequestDocumentBlockSource>(
-      json['source'] != null ? BetaRequestDocumentBlockSource.fromJson(json['source']) : null,
-      'source',
-    ),
-    title: json['title'] as String?,
-    type: sdkRequired<BetaRequestDocumentBlockType>(
-      json['type'] != null ? BetaRequestDocumentBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRequestDocumentBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestDocumentBlock(
+            cacheControl: json['cache_control'] != null
+                ? BetaCacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            citations: json['citations'] != null
+                ? BetaRequestCitationsConfig.fromJson(
+                    json['citations'] as Map<String, dynamic>)
+                : null,
+            context: json['context'] as String?,
+            source: sdkRequired<BetaRequestDocumentBlockSource>(
+              json['source'] != null
+                  ? BetaRequestDocumentBlockSource.fromJson(json['source'])
+                  : null,
+              'source',
+            ),
+            title: json['title'] as String?,
+            type: sdkRequired<BetaRequestDocumentBlockType>(
+              json['type'] != null
+                  ? BetaRequestDocumentBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control', 'citations', 'context', 'title'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (citations case final value?) 'citations': value.toJson(),
-    if (context case final value?) 'context': value,
-    'source': source.toJson(),
-    if (title case final value?) 'title': value,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(
+            clear, const {'cache_control', 'citations', 'context', 'title'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (citations case final value?) 'citations': value.toJson(),
+        if (context case final value?) 'context': value,
+        'source': source.toJson(),
+        if (title case final value?) 'title': value,
+        'type': type.toJson(),
+      };
 }
 
 sealed class BetaRequestDocumentBlockSource extends SdkUnion {
@@ -154,89 +200,118 @@ sealed class BetaRequestDocumentBlockSource extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaBase64PDFSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestDocumentBlockSourceBase64PDF(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaRequestDocumentBlockSourceBase64PDF(value);
+        }
       } catch (_) {}
       try {
         final value = BetaPlainTextSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestDocumentBlockSourcePlainText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaRequestDocumentBlockSourcePlainText(value);
+        }
       } catch (_) {}
       try {
         final value = BetaContentBlockSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestDocumentBlockSourceContent(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaRequestDocumentBlockSourceContent(value);
+        }
       } catch (_) {}
       try {
         final value = BetaURLPDFSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestDocumentBlockSourceURLPDF(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaRequestDocumentBlockSourceURLPDF(value);
+        }
       } catch (_) {}
       try {
         final value = BetaFileDocumentSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestDocumentBlockSourceFile(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaRequestDocumentBlockSourceFile(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaRequestDocumentBlockSourceBase64PDF(BetaBase64PDFSource.fromJson(json as Map<String, dynamic>));
+      return BetaRequestDocumentBlockSourceBase64PDF(
+          BetaBase64PDFSource.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaRequestDocumentBlockSourcePlainText(BetaPlainTextSource.fromJson(json as Map<String, dynamic>));
+      return BetaRequestDocumentBlockSourcePlainText(
+          BetaPlainTextSource.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaRequestDocumentBlockSourceContent(BetaContentBlockSource.fromJson(json as Map<String, dynamic>));
+      return BetaRequestDocumentBlockSourceContent(
+          BetaContentBlockSource.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaRequestDocumentBlockSourceURLPDF(BetaURLPDFSource.fromJson(json as Map<String, dynamic>));
+      return BetaRequestDocumentBlockSourceURLPDF(
+          BetaURLPDFSource.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaRequestDocumentBlockSourceFile(BetaFileDocumentSource.fromJson(json as Map<String, dynamic>));
+      return BetaRequestDocumentBlockSourceFile(
+          BetaFileDocumentSource.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "base64",
-        "content",
-        "file",
-        "text",
-        "url",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "base64",
+          "content",
+          "file",
+          "text",
+          "url",
+        }.contains(json["type"])) {
       return UnknownBetaRequestDocumentBlockSource(json);
     }
-    throw FormatException("No variant matched for BetaRequestDocumentBlockSource");
+    throw FormatException(
+        "No variant matched for BetaRequestDocumentBlockSource");
   }
 }
 
-final class BetaRequestDocumentBlockSourceBase64PDF extends BetaRequestDocumentBlockSource {
+final class BetaRequestDocumentBlockSourceBase64PDF
+    extends BetaRequestDocumentBlockSource {
   final BetaBase64PDFSource value;
   const BetaRequestDocumentBlockSourceBase64PDF(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRequestDocumentBlockSourcePlainText extends BetaRequestDocumentBlockSource {
+final class BetaRequestDocumentBlockSourcePlainText
+    extends BetaRequestDocumentBlockSource {
   final BetaPlainTextSource value;
   const BetaRequestDocumentBlockSourcePlainText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRequestDocumentBlockSourceContent extends BetaRequestDocumentBlockSource {
+final class BetaRequestDocumentBlockSourceContent
+    extends BetaRequestDocumentBlockSource {
   final BetaContentBlockSource value;
   const BetaRequestDocumentBlockSourceContent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRequestDocumentBlockSourceURLPDF extends BetaRequestDocumentBlockSource {
+final class BetaRequestDocumentBlockSourceURLPDF
+    extends BetaRequestDocumentBlockSource {
   final BetaURLPDFSource value;
   const BetaRequestDocumentBlockSourceURLPDF(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRequestDocumentBlockSourceFile extends BetaRequestDocumentBlockSource {
+final class BetaRequestDocumentBlockSourceFile
+    extends BetaRequestDocumentBlockSource {
   final BetaFileDocumentSource value;
   const BetaRequestDocumentBlockSourceFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRequestDocumentBlockSource] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaRequestDocumentBlockSource extends BetaRequestDocumentBlockSource {
+final class UnknownBetaRequestDocumentBlockSource
+    extends BetaRequestDocumentBlockSource {
   final Map<String, dynamic> raw;
   const UnknownBetaRequestDocumentBlockSource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

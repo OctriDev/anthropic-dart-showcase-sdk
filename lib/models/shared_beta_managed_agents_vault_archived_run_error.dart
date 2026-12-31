@@ -8,10 +8,12 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsVaultArchivedRunError implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsVaultArchivedRunErrorType type;
+
   /// Human-readable error description.
   final String message;
 
-  const BetaManagedAgentsVaultArchivedRunError({required this.type, required this.message});
+  const BetaManagedAgentsVaultArchivedRunError(
+      {required this.type, required this.message});
 
   BetaManagedAgentsVaultArchivedRunError Function({
     BetaManagedAgentsVaultArchivedRunErrorType type,
@@ -21,23 +23,34 @@ class BetaManagedAgentsVaultArchivedRunError implements SdkJsonModel {
   BetaManagedAgentsVaultArchivedRunError _copyWith({
     Object? type = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => BetaManagedAgentsVaultArchivedRunError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsVaultArchivedRunErrorType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  }) =>
+      BetaManagedAgentsVaultArchivedRunError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsVaultArchivedRunErrorType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory BetaManagedAgentsVaultArchivedRunError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsVaultArchivedRunError(
-    type: sdkRequired<BetaManagedAgentsVaultArchivedRunErrorType>(
-      json['type'] != null ? BetaManagedAgentsVaultArchivedRunErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory BetaManagedAgentsVaultArchivedRunError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsVaultArchivedRunError(
+            type: sdkRequired<BetaManagedAgentsVaultArchivedRunErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsVaultArchivedRunErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'message': message,
-  };
+        'type': type.toJson(),
+        'message': message,
+      };
 }

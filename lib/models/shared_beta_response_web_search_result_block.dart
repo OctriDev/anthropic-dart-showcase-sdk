@@ -8,12 +8,16 @@ part of 'shared_beta_response_web.dart';
 class BetaResponseWebSearchResultBlock implements SdkJsonModel {
   /// Required `string` value serialized in the `encrypted_content` wire field.
   final String encryptedContent;
+
   /// Required `string` value serialized in the `page_age` wire field.
   final String? pageAge;
+
   /// Required `string` value serialized in the `title` wire field.
   final String title;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaResponseWebSearchResultBlockType type;
+
   /// Required `string` value serialized in the `url` wire field.
   final String url;
 
@@ -39,32 +43,46 @@ class BetaResponseWebSearchResultBlock implements SdkJsonModel {
     Object? title = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => BetaResponseWebSearchResultBlock(
-    encryptedContent: identical(encryptedContent, sdkOmittedValue) ? this.encryptedContent : encryptedContent as String,
-    pageAge: identical(pageAge, sdkOmittedValue) ? this.pageAge : pageAge as String?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseWebSearchResultBlockType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      BetaResponseWebSearchResultBlock(
+        encryptedContent: identical(encryptedContent, sdkOmittedValue)
+            ? this.encryptedContent
+            : encryptedContent as String,
+        pageAge: identical(pageAge, sdkOmittedValue)
+            ? this.pageAge
+            : pageAge as String?,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseWebSearchResultBlockType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory BetaResponseWebSearchResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseWebSearchResultBlock(
-    encryptedContent: sdkRequired<String>(json['encrypted_content'] as String?, 'encrypted_content'),
-    pageAge: json['page_age'] as String?,
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    type: sdkRequired<BetaResponseWebSearchResultBlockType>(
-      json['type'] != null ? BetaResponseWebSearchResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory BetaResponseWebSearchResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseWebSearchResultBlock(
+            encryptedContent: sdkRequired<String>(
+                json['encrypted_content'] as String?, 'encrypted_content'),
+            pageAge: json['page_age'] as String?,
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            type: sdkRequired<BetaResponseWebSearchResultBlockType>(
+              json['type'] != null
+                  ? BetaResponseWebSearchResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'encrypted_content': encryptedContent,
-    'page_age': pageAge,
-    'title': title,
-    'type': type.toJson(),
-    'url': url,
-  };
+        'encrypted_content': encryptedContent,
+        'page_age': pageAge,
+        'title': title,
+        'type': type.toJson(),
+        'url': url,
+      };
 }

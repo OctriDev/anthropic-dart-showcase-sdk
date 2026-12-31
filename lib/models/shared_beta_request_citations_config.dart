@@ -11,18 +11,25 @@ class BetaRequestCitationsConfig implements SdkJsonModel {
 
   const BetaRequestCitationsConfig({this.enabled});
 
-  BetaRequestCitationsConfig Function({bool? enabled}) get copyWith => _copyWith;
+  BetaRequestCitationsConfig Function({bool? enabled}) get copyWith =>
+      _copyWith;
 
-  BetaRequestCitationsConfig _copyWith({Object? enabled = sdkOmittedValue}) => BetaRequestCitationsConfig(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  BetaRequestCitationsConfig _copyWith({Object? enabled = sdkOmittedValue}) =>
+      BetaRequestCitationsConfig(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
-  factory BetaRequestCitationsConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRequestCitationsConfig(
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory BetaRequestCitationsConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestCitationsConfig(
+            enabled: json['enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+      };
 }

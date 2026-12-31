@@ -7,46 +7,57 @@ part of 'service_accounts.dart';
 sealed class BetaServiceAccountUpdateParamsDescription extends SdkUnion {
   const BetaServiceAccountUpdateParamsDescription();
   factory BetaServiceAccountUpdateParamsDescription.fromJson(Object? json) {
-    if (json is String) { return BetaServiceAccountUpdateParamsDescriptionString(json); }
-    throw FormatException("No variant matched for BetaServiceAccountUpdateParamsDescription");
+    if (json is String) {
+      return BetaServiceAccountUpdateParamsDescriptionString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaServiceAccountUpdateParamsDescription");
   }
 }
 
-final class BetaServiceAccountUpdateParamsDescriptionString extends BetaServiceAccountUpdateParamsDescription {
+final class BetaServiceAccountUpdateParamsDescriptionString
+    extends BetaServiceAccountUpdateParamsDescription {
   final String value;
   const BetaServiceAccountUpdateParamsDescriptionString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaServiceAccountUpdateParamsOrganizationRole extends SdkUnion {
   const BetaServiceAccountUpdateParamsOrganizationRole();
-  factory BetaServiceAccountUpdateParamsOrganizationRole.fromJson(Object? json) {
+  factory BetaServiceAccountUpdateParamsOrganizationRole.fromJson(
+      Object? json) {
     try {
       return BetaServiceAccountUpdateParamsOrganizationRolePresetModel(
-        BetaServiceAccountUpdateParamsOrganizationRolePreset.fromJson(json as String)
-      );
+          BetaServiceAccountUpdateParamsOrganizationRolePreset.fromJson(
+              json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for BetaServiceAccountUpdateParamsOrganizationRole");
+    throw FormatException(
+        "No variant matched for BetaServiceAccountUpdateParamsOrganizationRole");
   }
 }
 
 final class BetaServiceAccountUpdateParamsOrganizationRolePresetModel
-  extends BetaServiceAccountUpdateParamsOrganizationRole {
+    extends BetaServiceAccountUpdateParamsOrganizationRole {
   final BetaServiceAccountUpdateParamsOrganizationRolePreset value;
   const BetaServiceAccountUpdateParamsOrganizationRolePresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// Partial update. `name` is immutable.
 class BetaServiceAccountUpdateParams implements SdkJsonModel {
   /// Replaces the description. Omit to leave unchanged; send `null` to clear (the field is stored as an empty string).
   final String? description;
+
   /// Replaces the org-level role. Omit or send `null` to leave unchanged.
   final BetaServiceAccountUpdateParamsOrganizationRolePreset? organizationRole;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaServiceAccountUpdateParams({this.description, this.organizationRole, this.clear = const {}});
+  const BetaServiceAccountUpdateParams(
+      {this.description, this.organizationRole, this.clear = const {}});
 
   BetaServiceAccountUpdateParams Function({
     String? description,
@@ -56,29 +67,39 @@ class BetaServiceAccountUpdateParams implements SdkJsonModel {
   BetaServiceAccountUpdateParams _copyWith({
     Object? description = sdkOmittedValue,
     Object? organizationRole = sdkOmittedValue,
-  }) => BetaServiceAccountUpdateParams(
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    organizationRole: identical(
-      organizationRole,
-      sdkOmittedValue,
-    ) ? this.organizationRole : organizationRole as BetaServiceAccountUpdateParamsOrganizationRolePreset?,
-    clear: clear,
-  );
+  }) =>
+      BetaServiceAccountUpdateParams(
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        organizationRole: identical(
+          organizationRole,
+          sdkOmittedValue,
+        )
+            ? this.organizationRole
+            : organizationRole
+                as BetaServiceAccountUpdateParamsOrganizationRolePreset?,
+        clear: clear,
+      );
 
   factory BetaServiceAccountUpdateParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaServiceAccountUpdateParams(
-    description: json['description'] as String?,
-    organizationRole: json['organization_role'] != null
-      ? BetaServiceAccountUpdateParamsOrganizationRolePreset.fromJson(json['organization_role'] as String)
-      : null,
-  ), json);
+      sdkKeepRawJson(
+          BetaServiceAccountUpdateParams(
+            description: json['description'] as String?,
+            organizationRole: json['organization_role'] != null
+                ? BetaServiceAccountUpdateParamsOrganizationRolePreset.fromJson(
+                    json['organization_role'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'description', 'organization_role'}),
-    if (description case final value?) 'description': value,
-    if (organizationRole case final value?) 'organization_role': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'description', 'organization_role'}),
+        if (description case final value?) 'description': value,
+        if (organizationRole case final value?)
+          'organization_role': value.toJson(),
+      };
 }
 
 /// Typed representation of the `BetaServiceAccountWorkspaceMemberUpdateParams` API schema.
@@ -86,33 +107,40 @@ class BetaServiceAccountWorkspaceMemberUpdateParams implements SdkJsonModel {
   /// New role for the service account in this workspace.
   final BetaNoBillingWorkspaceRoleSchema workspaceRole;
 
-  const BetaServiceAccountWorkspaceMemberUpdateParams({required this.workspaceRole});
+  const BetaServiceAccountWorkspaceMemberUpdateParams(
+      {required this.workspaceRole});
 
-  BetaServiceAccountWorkspaceMemberUpdateParams Function({
-    BetaNoBillingWorkspaceRoleSchema workspaceRole
-  }) get copyWith => _copyWith;
+  BetaServiceAccountWorkspaceMemberUpdateParams Function(
+          {BetaNoBillingWorkspaceRoleSchema workspaceRole})
+      get copyWith => _copyWith;
 
   BetaServiceAccountWorkspaceMemberUpdateParams _copyWith(
-    {Object? workspaceRole = sdkOmittedValue}
-  ) => BetaServiceAccountWorkspaceMemberUpdateParams(
-    workspaceRole: identical(
-      workspaceRole,
-      sdkOmittedValue,
-    ) ? this.workspaceRole : workspaceRole as BetaNoBillingWorkspaceRoleSchema,
-  );
+          {Object? workspaceRole = sdkOmittedValue}) =>
+      BetaServiceAccountWorkspaceMemberUpdateParams(
+        workspaceRole: identical(
+          workspaceRole,
+          sdkOmittedValue,
+        )
+            ? this.workspaceRole
+            : workspaceRole as BetaNoBillingWorkspaceRoleSchema,
+      );
 
-  factory BetaServiceAccountWorkspaceMemberUpdateParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaServiceAccountWorkspaceMemberUpdateParams(
-    workspaceRole: sdkRequired<BetaNoBillingWorkspaceRoleSchema>(
-      json['workspace_role'] != null
-        ? BetaNoBillingWorkspaceRoleSchema.fromJson(json['workspace_role'] as String)
-        : null,
-      'workspace_role',
-    ),
-  ), json);
+  factory BetaServiceAccountWorkspaceMemberUpdateParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaServiceAccountWorkspaceMemberUpdateParams(
+            workspaceRole: sdkRequired<BetaNoBillingWorkspaceRoleSchema>(
+              json['workspace_role'] != null
+                  ? BetaNoBillingWorkspaceRoleSchema.fromJson(
+                      json['workspace_role'] as String)
+                  : null,
+              'workspace_role',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'workspace_role': workspaceRole.toJson(),
-  };
+        'workspace_role': workspaceRole.toJson(),
+      };
 }

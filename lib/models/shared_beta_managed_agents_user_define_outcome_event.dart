@@ -4,19 +4,26 @@
 part of 'shared_beta_managed_agents.dart';
 
 // shared_beta_managed_agents domain models
-sealed class BetaManagedAgentsUserDefineOutcomeEventMaxIterations extends SdkUnion {
+sealed class BetaManagedAgentsUserDefineOutcomeEventMaxIterations
+    extends SdkUnion {
   const BetaManagedAgentsUserDefineOutcomeEventMaxIterations();
-  factory BetaManagedAgentsUserDefineOutcomeEventMaxIterations.fromJson(Object? json) {
-    if (json is num) { return BetaManagedAgentsUserDefineOutcomeEventMaxIterationsInt(json.toInt()); }
-    throw FormatException("No variant matched for BetaManagedAgentsUserDefineOutcomeEventMaxIterations");
+  factory BetaManagedAgentsUserDefineOutcomeEventMaxIterations.fromJson(
+      Object? json) {
+    if (json is num) {
+      return BetaManagedAgentsUserDefineOutcomeEventMaxIterationsInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsUserDefineOutcomeEventMaxIterations");
   }
 }
 
 final class BetaManagedAgentsUserDefineOutcomeEventMaxIterationsInt
-  extends BetaManagedAgentsUserDefineOutcomeEventMaxIterations {
+    extends BetaManagedAgentsUserDefineOutcomeEventMaxIterations {
   final int value;
   const BetaManagedAgentsUserDefineOutcomeEventMaxIterationsInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Echo of a `user.define_outcome` input event. Carries the server-generated `outcome_id` that subsequent
@@ -24,17 +31,23 @@ final class BetaManagedAgentsUserDefineOutcomeEventMaxIterationsInt
 class BetaManagedAgentsUserDefineOutcomeEvent implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsUserDefineOutcomeEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// Timestamp when the outcome was accepted.
   final String processedAt;
+
   /// Server-generated `outc_` ID for this outcome. Referenced by `span.outcome_evaluation_*` events and the session's
   /// `outcome_evaluations` list.
   final String outcomeId;
+
   /// What the agent should produce. Copied from the input event.
   final String description;
+
   /// Evaluate-then-revise cycles before giving up. Default 3, max 20.
   final int? maxIterations;
+
   /// How to grade the outcome. File rubrics are currently resolved to their text content; clients should handle both
   /// variants.
   final BetaManagedAgentsRubric rubric;
@@ -67,41 +80,65 @@ class BetaManagedAgentsUserDefineOutcomeEvent implements SdkJsonModel {
     Object? description = sdkOmittedValue,
     Object? maxIterations = sdkOmittedValue,
     Object? rubric = sdkOmittedValue,
-  }) => BetaManagedAgentsUserDefineOutcomeEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsUserDefineOutcomeEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String,
-    outcomeId: identical(outcomeId, sdkOmittedValue) ? this.outcomeId : outcomeId as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    maxIterations: identical(maxIterations, sdkOmittedValue) ? this.maxIterations : maxIterations as int?,
-    rubric: identical(rubric, sdkOmittedValue) ? this.rubric : rubric as BetaManagedAgentsRubric,
-  );
+  }) =>
+      BetaManagedAgentsUserDefineOutcomeEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsUserDefineOutcomeEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String,
+        outcomeId: identical(outcomeId, sdkOmittedValue)
+            ? this.outcomeId
+            : outcomeId as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        maxIterations: identical(maxIterations, sdkOmittedValue)
+            ? this.maxIterations
+            : maxIterations as int?,
+        rubric: identical(rubric, sdkOmittedValue)
+            ? this.rubric
+            : rubric as BetaManagedAgentsRubric,
+      );
 
-  factory BetaManagedAgentsUserDefineOutcomeEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsUserDefineOutcomeEvent(
-    type: sdkRequired<BetaManagedAgentsUserDefineOutcomeEventType>(
-      json['type'] != null ? BetaManagedAgentsUserDefineOutcomeEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    processedAt: sdkRequired<String>(json['processed_at'] as String?, 'processed_at'),
-    outcomeId: sdkRequired<String>(json['outcome_id'] as String?, 'outcome_id'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    maxIterations: (json['max_iterations'] as num?)?.toInt(),
-    rubric: sdkRequired<BetaManagedAgentsRubric>(
-      json['rubric'] != null ? BetaManagedAgentsRubric.fromJson(json['rubric']) : null,
-      'rubric',
-    ),
-  ), json);
+  factory BetaManagedAgentsUserDefineOutcomeEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsUserDefineOutcomeEvent(
+            type: sdkRequired<BetaManagedAgentsUserDefineOutcomeEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsUserDefineOutcomeEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            processedAt: sdkRequired<String>(
+                json['processed_at'] as String?, 'processed_at'),
+            outcomeId: sdkRequired<String>(
+                json['outcome_id'] as String?, 'outcome_id'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            maxIterations: (json['max_iterations'] as num?)?.toInt(),
+            rubric: sdkRequired<BetaManagedAgentsRubric>(
+              json['rubric'] != null
+                  ? BetaManagedAgentsRubric.fromJson(json['rubric'])
+                  : null,
+              'rubric',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'processed_at': processedAt,
-    'outcome_id': outcomeId,
-    'description': description,
-    'max_iterations': maxIterations,
-    'rubric': rubric.toJson(),
-  };
+        'type': type.toJson(),
+        'id': id,
+        'processed_at': processedAt,
+        'outcome_id': outcomeId,
+        'description': description,
+        'max_iterations': maxIterations,
+        'rubric': rubric.toJson(),
+      };
 }

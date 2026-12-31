@@ -8,107 +8,152 @@ part of 'shared_container.dart';
 class Container implements SdkJsonModel {
   /// The time at which the container will expire.
   final String expiresAt;
+
   /// Identifier for the container used in this request
   final String id;
+
   /// Skills loaded in the container
   final List<ContainerSkill>? skills;
 
-  const Container({required this.expiresAt, required this.id, required this.skills});
+  const Container(
+      {required this.expiresAt, required this.id, required this.skills});
 
-  Container Function({String expiresAt, String id, List<ContainerSkill>? skills}) get copyWith => _copyWith;
+  Container Function(
+      {String expiresAt,
+      String id,
+      List<ContainerSkill>? skills}) get copyWith => _copyWith;
 
   Container _copyWith({
     Object? expiresAt = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? skills = sdkOmittedValue,
-  }) => Container(
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    skills: identical(skills, sdkOmittedValue) ? this.skills : skills as List<ContainerSkill>?,
-  );
+  }) =>
+      Container(
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        skills: identical(skills, sdkOmittedValue)
+            ? this.skills
+            : skills as List<ContainerSkill>?,
+      );
 
-  factory Container.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Container(
-    expiresAt: sdkRequired<String>(json['expires_at'] as String?, 'expires_at'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    skills: (json['skills'] as List?)?.map((e) => ContainerSkill.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory Container.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Container(
+        expiresAt:
+            sdkRequired<String>(json['expires_at'] as String?, 'expires_at'),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        skills: (json['skills'] as List?)
+            ?.map((e) => ContainerSkill.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'expires_at': expiresAt,
-    'id': id,
-    'skills': skills?.map((item) => item.toJson()).toList(),
-  };
+        'expires_at': expiresAt,
+        'id': id,
+        'skills': skills?.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Container parameters with skills to be loaded.
 class ContainerParams implements SdkJsonModel {
   /// Container id
   final String? id;
+
   /// List of skills to load in the container
   final List<SkillParams>? skills;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
   const ContainerParams({this.id, this.skills, this.clear = const {}});
 
-  ContainerParams Function({String? id, List<SkillParams>? skills}) get copyWith => _copyWith;
+  ContainerParams Function({String? id, List<SkillParams>? skills})
+      get copyWith => _copyWith;
 
-  ContainerParams _copyWith({Object? id = sdkOmittedValue, Object? skills = sdkOmittedValue}) => ContainerParams(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    skills: identical(skills, sdkOmittedValue) ? this.skills : skills as List<SkillParams>?,
-    clear: clear,
-  );
+  ContainerParams _copyWith(
+          {Object? id = sdkOmittedValue, Object? skills = sdkOmittedValue}) =>
+      ContainerParams(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        skills: identical(skills, sdkOmittedValue)
+            ? this.skills
+            : skills as List<SkillParams>?,
+        clear: clear,
+      );
 
-  factory ContainerParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContainerParams(
-    id: json['id'] as String?,
-    skills: (json['skills'] as List?)?.map((e) => SkillParams.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ContainerParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ContainerParams(
+        id: json['id'] as String?,
+        skills: (json['skills'] as List?)
+            ?.map((e) => SkillParams.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'id', 'skills'}),
-    if (id case final value?) 'id': value,
-    if (skills case final value?) 'skills': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'id', 'skills'}),
+        if (id case final value?) 'id': value,
+        if (skills case final value?)
+          'skills': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// A skill that was loaded in a container (response model).
 class ContainerSkill implements SdkJsonModel {
   /// Skill ID
   final String skillId;
+
   /// Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined)
   final ContainerSkillType type;
+
   /// The resolved version: a skill version ID for custom skills.
   final String version;
 
-  const ContainerSkill({required this.skillId, required this.type, required this.version});
+  const ContainerSkill(
+      {required this.skillId, required this.type, required this.version});
 
-  ContainerSkill Function({String skillId, ContainerSkillType type, String version}) get copyWith => _copyWith;
+  ContainerSkill Function(
+      {String skillId,
+      ContainerSkillType type,
+      String version}) get copyWith => _copyWith;
 
   ContainerSkill _copyWith({
     Object? skillId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? version = sdkOmittedValue,
-  }) => ContainerSkill(
-    skillId: identical(skillId, sdkOmittedValue) ? this.skillId : skillId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContainerSkillType,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String,
-  );
+  }) =>
+      ContainerSkill(
+        skillId: identical(skillId, sdkOmittedValue)
+            ? this.skillId
+            : skillId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContainerSkillType,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String,
+      );
 
-  factory ContainerSkill.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContainerSkill(
-    skillId: sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
-    type: sdkRequired<ContainerSkillType>(
-      json['type'] != null ? ContainerSkillType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    version: sdkRequired<String>(json['version'] as String?, 'version'),
-  ), json);
+  factory ContainerSkill.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ContainerSkill(
+        skillId: sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
+        type: sdkRequired<ContainerSkillType>(
+          json['type'] != null
+              ? ContainerSkillType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        version: sdkRequired<String>(json['version'] as String?, 'version'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'skill_id': skillId,
-    'type': type.toJson(),
-    'version': version,
-  };
+        'skill_id': skillId,
+        'type': type.toJson(),
+        'version': version,
+      };
 }

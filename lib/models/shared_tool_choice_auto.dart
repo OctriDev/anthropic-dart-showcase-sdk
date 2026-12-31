@@ -9,35 +9,48 @@ class ToolChoiceAuto implements SdkJsonModel {
   /// Whether to disable parallel tool use.
   /// Defaults to `false`. If set to `true`, the model will output at most one tool use.
   final bool? disableParallelToolUse;
+
   /// Required `string` value serialized in the `type` wire field.
   final ToolChoiceAutoType type;
 
   const ToolChoiceAuto({this.disableParallelToolUse, required this.type});
 
-  ToolChoiceAuto Function({bool? disableParallelToolUse, ToolChoiceAutoType type}) get copyWith => _copyWith;
+  ToolChoiceAuto Function(
+      {bool? disableParallelToolUse,
+      ToolChoiceAutoType type}) get copyWith => _copyWith;
 
   ToolChoiceAuto _copyWith({
     Object? disableParallelToolUse = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ToolChoiceAuto(
-    disableParallelToolUse: identical(
-      disableParallelToolUse,
-      sdkOmittedValue,
-    ) ? this.disableParallelToolUse : disableParallelToolUse as bool?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ToolChoiceAutoType,
-  );
+  }) =>
+      ToolChoiceAuto(
+        disableParallelToolUse: identical(
+          disableParallelToolUse,
+          sdkOmittedValue,
+        )
+            ? this.disableParallelToolUse
+            : disableParallelToolUse as bool?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ToolChoiceAutoType,
+      );
 
-  factory ToolChoiceAuto.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToolChoiceAuto(
-    disableParallelToolUse: json['disable_parallel_tool_use'] as bool?,
-    type: sdkRequired<ToolChoiceAutoType>(
-      json['type'] != null ? ToolChoiceAutoType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ToolChoiceAuto.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ToolChoiceAuto(
+        disableParallelToolUse: json['disable_parallel_tool_use'] as bool?,
+        type: sdkRequired<ToolChoiceAutoType>(
+          json['type'] != null
+              ? ToolChoiceAutoType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (disableParallelToolUse case final value?) 'disable_parallel_tool_use': value,
-    'type': type.toJson(),
-  };
+        if (disableParallelToolUse case final value?)
+          'disable_parallel_tool_use': value,
+        'type': type.toJson(),
+      };
 }

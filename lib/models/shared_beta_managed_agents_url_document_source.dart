@@ -8,10 +8,12 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsURLDocumentSource implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsURLDocumentSourceType type;
+
   /// URL of the document to fetch.
   final String url;
 
-  const BetaManagedAgentsURLDocumentSource({required this.type, required this.url});
+  const BetaManagedAgentsURLDocumentSource(
+      {required this.type, required this.url});
 
   BetaManagedAgentsURLDocumentSource Function({
     BetaManagedAgentsURLDocumentSourceType type,
@@ -21,23 +23,32 @@ class BetaManagedAgentsURLDocumentSource implements SdkJsonModel {
   BetaManagedAgentsURLDocumentSource _copyWith({
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => BetaManagedAgentsURLDocumentSource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsURLDocumentSourceType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      BetaManagedAgentsURLDocumentSource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsURLDocumentSourceType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory BetaManagedAgentsURLDocumentSource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsURLDocumentSource(
-    type: sdkRequired<BetaManagedAgentsURLDocumentSourceType>(
-      json['type'] != null ? BetaManagedAgentsURLDocumentSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory BetaManagedAgentsURLDocumentSource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsURLDocumentSource(
+            type: sdkRequired<BetaManagedAgentsURLDocumentSourceType>(
+              json['type'] != null
+                  ? BetaManagedAgentsURLDocumentSourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'url': url,
-  };
+        'type': type.toJson(),
+        'url': url,
+      };
 }

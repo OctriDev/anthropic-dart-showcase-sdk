@@ -10,23 +10,31 @@ sealed class BetaDreamInput extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaDreamMemoryStoreInput.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDreamInputMemoryStore(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaDreamInputMemoryStore(value);
+        }
       } catch (_) {}
       try {
         final value = BetaDreamSessionsInput.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDreamInputSessions(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaDreamInputSessions(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaDreamInputMemoryStore(BetaDreamMemoryStoreInput.fromJson(json as Map<String, dynamic>));
+      return BetaDreamInputMemoryStore(
+          BetaDreamMemoryStoreInput.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return BetaDreamInputSessions(BetaDreamSessionsInput.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "memory_store",
-        "sessions",
-      }.contains(json["type"])
-    ) {
+    try {
+      return BetaDreamInputSessions(
+          BetaDreamSessionsInput.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "memory_store",
+          "sessions",
+        }.contains(json["type"])) {
       return UnknownBetaDreamInput(json);
     }
     throw FormatException("No variant matched for BetaDreamInput");
@@ -36,19 +44,23 @@ sealed class BetaDreamInput extends SdkUnion {
 final class BetaDreamInputMemoryStore extends BetaDreamInput {
   final BetaDreamMemoryStoreInput value;
   const BetaDreamInputMemoryStore(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaDreamInputSessions extends BetaDreamInput {
   final BetaDreamSessionsInput value;
   const BetaDreamInputSessions(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaDreamInput] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaDreamInput extends BetaDreamInput {
   final Map<String, dynamic> raw;
   const UnknownBetaDreamInput(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

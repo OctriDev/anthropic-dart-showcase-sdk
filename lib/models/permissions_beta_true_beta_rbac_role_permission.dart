@@ -22,15 +22,18 @@ class BetaRbacRolePermission implements SdkJsonModel {
   /// `all_connectors` grants carry a tool-access action, the scope action, or
   /// an authentication-method action (`interactive` or `managed`).
   final String action;
+
   /// What the permission applies to.
   /// A tagged union: `type` names the kind of resource and determines which
   /// identifier fields are present.
   final BetaRbacRolePermissionResource resource;
+
   /// Object type.
   /// For RBAC Role Permissions, this is always `"rbac_role_permission"`.
   final BetaRbacRolePermissionType type;
 
-  const BetaRbacRolePermission({required this.action, required this.resource, required this.type});
+  const BetaRbacRolePermission(
+      {required this.action, required this.resource, required this.type});
 
   BetaRbacRolePermission Function({
     String action,
@@ -42,28 +45,41 @@ class BetaRbacRolePermission implements SdkJsonModel {
     Object? action = sdkOmittedValue,
     Object? resource = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRbacRolePermission(
-    action: identical(action, sdkOmittedValue) ? this.action : action as String,
-    resource: identical(resource, sdkOmittedValue) ? this.resource : resource as BetaRbacRolePermissionResource,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRbacRolePermissionType,
-  );
+  }) =>
+      BetaRbacRolePermission(
+        action:
+            identical(action, sdkOmittedValue) ? this.action : action as String,
+        resource: identical(resource, sdkOmittedValue)
+            ? this.resource
+            : resource as BetaRbacRolePermissionResource,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRbacRolePermissionType,
+      );
 
-  factory BetaRbacRolePermission.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRbacRolePermission(
-    action: sdkRequired<String>(json['action'] as String?, 'action'),
-    resource: sdkRequired<BetaRbacRolePermissionResource>(
-      json['resource'] != null ? BetaRbacRolePermissionResource.fromJson(json['resource']) : null,
-      'resource',
-    ),
-    type: sdkRequired<BetaRbacRolePermissionType>(
-      json['type'] != null ? BetaRbacRolePermissionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRbacRolePermission.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRbacRolePermission(
+            action: sdkRequired<String>(json['action'] as String?, 'action'),
+            resource: sdkRequired<BetaRbacRolePermissionResource>(
+              json['resource'] != null
+                  ? BetaRbacRolePermissionResource.fromJson(json['resource'])
+                  : null,
+              'resource',
+            ),
+            type: sdkRequired<BetaRbacRolePermissionType>(
+              json['type'] != null
+                  ? BetaRbacRolePermissionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action,
-    'resource': resource.toJson(),
-    'type': type.toJson(),
-  };
+        'action': action,
+        'resource': resource.toJson(),
+        'type': type.toJson(),
+      };
 }

@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_messages_batches.dart' as beta_messages_batches_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_messages_batches.dart'
+    as beta_messages_batches_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +13,8 @@ void main() {
   groupMethodTests('beta_messages_batches', (config) {
     test('cancelBetaMessagesBatches', () async {
       final example = MethodExample('cancelBetaMessagesBatches');
-      final actual = await beta_messages_batches_methods.cancelBetaMessagesBatches(
+      final actual =
+          await beta_messages_batches_methods.cancelBetaMessagesBatches(
         config,
         messageBatchId: 'message_batch-1',
         anthropicBeta: ['anthropic-beta'],
@@ -20,7 +23,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('cancelBetaMessagesBatches answers 400 with its declared error body', () async {
+    test('cancelBetaMessagesBatches answers 400 with its declared error body',
+        () async {
       final example = MethodExample('cancelBetaMessagesBatches', '400');
       await example.expectError(
         400,
@@ -35,11 +39,13 @@ void main() {
 
     test('createBetaMessagesBatches', () async {
       final example = MethodExample('createBetaMessagesBatches');
-      final actual = await beta_messages_batches_methods.createBetaMessagesBatches(
+      final actual =
+          await beta_messages_batches_methods.createBetaMessagesBatches(
         config,
-        requests: (example.argument('requests') as List).map(
-          (element) => BetaMessageBatchIndividualRequestParams.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        requests: (example.argument('requests') as List)
+            .map((element) => BetaMessageBatchIndividualRequestParams.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         anthropicBeta: ['anthropic-beta'],
         anthropicUserProfileId: 'anthropic-user-profile-1',
         anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
@@ -47,15 +53,18 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createBetaMessagesBatches answers 400 with its declared error body', () async {
+    test('createBetaMessagesBatches answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createBetaMessagesBatches', '400');
       await example.expectError(
         400,
         () => beta_messages_batches_methods.createBetaMessagesBatches(
           config,
-          requests: (example.argument('requests') as List).map(
-            (element) => BetaMessageBatchIndividualRequestParams.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          requests: (example.argument('requests') as List)
+              .map((element) =>
+                  BetaMessageBatchIndividualRequestParams.fromJson(
+                      (element as Map).cast<String, dynamic>()))
+              .toList(),
           anthropicBeta: ['anthropic-beta'],
           anthropicUserProfileId: 'anthropic-user-profile-1',
           anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
@@ -65,7 +74,8 @@ void main() {
 
     test('deleteBetaMessagesBatches', () async {
       final example = MethodExample('deleteBetaMessagesBatches');
-      final actual = await beta_messages_batches_methods.deleteBetaMessagesBatches(
+      final actual =
+          await beta_messages_batches_methods.deleteBetaMessagesBatches(
         config,
         messageBatchId: 'message_batch-1',
         anthropicBeta: ['anthropic-beta'],
@@ -74,7 +84,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteBetaMessagesBatches answers 400 with its declared error body', () async {
+    test('deleteBetaMessagesBatches answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteBetaMessagesBatches', '400');
       await example.expectError(
         400,
@@ -89,7 +100,8 @@ void main() {
 
     test('listBetaMessagesBatches', () async {
       final example = MethodExample('listBetaMessagesBatches');
-      final actual = await beta_messages_batches_methods.listBetaMessagesBatches(
+      final actual =
+          await beta_messages_batches_methods.listBetaMessagesBatches(
         config,
         beforeId: 'before-1',
         afterId: 'after-1',
@@ -100,7 +112,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaMessagesBatches answers 400 with its declared error body', () async {
+    test('listBetaMessagesBatches answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listBetaMessagesBatches', '400');
       await example.expectError(
         400,
@@ -117,7 +130,8 @@ void main() {
 
     test('resultsBetaMessagesBatches', () async {
       final example = MethodExample('resultsBetaMessagesBatches');
-      final actual = await beta_messages_batches_methods.resultsBetaMessagesBatches(
+      final actual =
+          await beta_messages_batches_methods.resultsBetaMessagesBatches(
         config,
         messageBatchId: 'message_batch-1',
         anthropicBeta: ['anthropic-beta'],
@@ -126,7 +140,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('resultsBetaMessagesBatches answers 400 with its declared error body', () async {
+    test('resultsBetaMessagesBatches answers 400 with its declared error body',
+        () async {
       final example = MethodExample('resultsBetaMessagesBatches', '400');
       await example.expectError(
         400,
@@ -141,7 +156,8 @@ void main() {
 
     test('retrieveBetaMessagesBatches', () async {
       final example = MethodExample('retrieveBetaMessagesBatches');
-      final actual = await beta_messages_batches_methods.retrieveBetaMessagesBatches(
+      final actual =
+          await beta_messages_batches_methods.retrieveBetaMessagesBatches(
         config,
         messageBatchId: 'message_batch-1',
         anthropicBeta: ['anthropic-beta'],
@@ -150,7 +166,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaMessagesBatches answers 400 with its declared error body', () async {
+    test('retrieveBetaMessagesBatches answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveBetaMessagesBatches', '400');
       await example.expectError(
         400,

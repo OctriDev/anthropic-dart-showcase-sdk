@@ -8,12 +8,16 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsSessionUsageEvent implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionUsageEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// Timestamp when the snapshot was taken.
   final String processedAt;
+
   /// The session's cumulative usage at the snapshot time.
   final BetaManagedAgentsSessionUsageSnapshot usage;
+
   /// The session's configured budget at the snapshot time, or null when the session has no budget.
   final BetaManagedAgentsBudget? budget;
 
@@ -39,37 +43,56 @@ class BetaManagedAgentsSessionUsageEvent implements SdkJsonModel {
     Object? processedAt = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
     Object? budget = sdkOmittedValue,
-  }) => BetaManagedAgentsSessionUsageEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSessionUsageEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as BetaManagedAgentsSessionUsageSnapshot,
-    budget: identical(budget, sdkOmittedValue) ? this.budget : budget as BetaManagedAgentsBudget?,
-  );
+  }) =>
+      BetaManagedAgentsSessionUsageEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSessionUsageEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as BetaManagedAgentsSessionUsageSnapshot,
+        budget: identical(budget, sdkOmittedValue)
+            ? this.budget
+            : budget as BetaManagedAgentsBudget?,
+      );
 
-  factory BetaManagedAgentsSessionUsageEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSessionUsageEvent(
-    type: sdkRequired<BetaManagedAgentsSessionUsageEventType>(
-      json['type'] != null ? BetaManagedAgentsSessionUsageEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    processedAt: sdkRequired<String>(json['processed_at'] as String?, 'processed_at'),
-    usage: sdkRequired<BetaManagedAgentsSessionUsageSnapshot>(
-      json['usage'] != null
-        ? BetaManagedAgentsSessionUsageSnapshot.fromJson(json['usage'] as Map<String, dynamic>)
-        : null,
-      'usage',
-    ),
-    budget: json['budget'] != null ? BetaManagedAgentsBudget.fromJson(json['budget']) : null,
-  ), json);
+  factory BetaManagedAgentsSessionUsageEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSessionUsageEvent(
+            type: sdkRequired<BetaManagedAgentsSessionUsageEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSessionUsageEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            processedAt: sdkRequired<String>(
+                json['processed_at'] as String?, 'processed_at'),
+            usage: sdkRequired<BetaManagedAgentsSessionUsageSnapshot>(
+              json['usage'] != null
+                  ? BetaManagedAgentsSessionUsageSnapshot.fromJson(
+                      json['usage'] as Map<String, dynamic>)
+                  : null,
+              'usage',
+            ),
+            budget: json['budget'] != null
+                ? BetaManagedAgentsBudget.fromJson(json['budget'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'processed_at': processedAt,
-    'usage': usage.toJson(),
-    if (budget case final value?) 'budget': value.toJson(),
-  };
+        'type': type.toJson(),
+        'id': id,
+        'processed_at': processedAt,
+        'usage': usage.toJson(),
+        if (budget case final value?) 'budget': value.toJson(),
+      };
 }

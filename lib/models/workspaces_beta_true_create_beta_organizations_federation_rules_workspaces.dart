@@ -11,21 +11,28 @@ class BetaAddFederationRuleWorkspaceParams implements SdkJsonModel {
 
   const BetaAddFederationRuleWorkspaceParams({required this.workspaceId});
 
-  BetaAddFederationRuleWorkspaceParams Function({String workspaceId}) get copyWith => _copyWith;
+  BetaAddFederationRuleWorkspaceParams Function({String workspaceId})
+      get copyWith => _copyWith;
 
   BetaAddFederationRuleWorkspaceParams _copyWith(
-    {Object? workspaceId = sdkOmittedValue}
-  ) => BetaAddFederationRuleWorkspaceParams(
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String,
-  );
+          {Object? workspaceId = sdkOmittedValue}) =>
+      BetaAddFederationRuleWorkspaceParams(
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String,
+      );
 
-  factory BetaAddFederationRuleWorkspaceParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAddFederationRuleWorkspaceParams(
-    workspaceId: sdkRequired<String>(json['workspace_id'] as String?, 'workspace_id'),
-  ), json);
+  factory BetaAddFederationRuleWorkspaceParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAddFederationRuleWorkspaceParams(
+            workspaceId: sdkRequired<String>(
+                json['workspace_id'] as String?, 'workspace_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'workspace_id': workspaceId,
-  };
+        'workspace_id': workspaceId,
+      };
 }

@@ -6,6 +6,7 @@ part of '../anthropic.dart';
 class BetaEnvironmentsWorkNamespace {
   final ClientConfig _config;
   BetaEnvironmentsWorkNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves queue statistics for an environment's work queue. Use the metrics to inspect queued and pending work
   /// and, when workers send `Anthropic-Worker-ID` with poll requests, the number of workers polling recently.
   ///
@@ -225,5 +226,4 @@ class BetaEnvironmentsWorkNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

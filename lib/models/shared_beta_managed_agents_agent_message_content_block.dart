@@ -10,46 +10,59 @@ sealed class BetaManagedAgentsAgentMessageContentBlock extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaManagedAgentsTextBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentMessageContentBlockText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsAgentMessageContentBlockText(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsRedactedBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentMessageContentBlockRedacted(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsAgentMessageContentBlockRedacted(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaManagedAgentsAgentMessageContentBlockText(
-        BetaManagedAgentsTextBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsTextBlock.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsAgentMessageContentBlockRedacted(
-        BetaManagedAgentsRedactedBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsRedactedBlock.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"text", "redacted"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"text", "redacted"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsAgentMessageContentBlock(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsAgentMessageContentBlock");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsAgentMessageContentBlock");
   }
 }
 
-final class BetaManagedAgentsAgentMessageContentBlockText extends BetaManagedAgentsAgentMessageContentBlock {
+final class BetaManagedAgentsAgentMessageContentBlockText
+    extends BetaManagedAgentsAgentMessageContentBlock {
   final BetaManagedAgentsTextBlock value;
   const BetaManagedAgentsAgentMessageContentBlockText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsAgentMessageContentBlockRedacted extends BetaManagedAgentsAgentMessageContentBlock {
+final class BetaManagedAgentsAgentMessageContentBlockRedacted
+    extends BetaManagedAgentsAgentMessageContentBlock {
   final BetaManagedAgentsRedactedBlock value;
   const BetaManagedAgentsAgentMessageContentBlockRedacted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsAgentMessageContentBlock] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsAgentMessageContentBlock extends BetaManagedAgentsAgentMessageContentBlock {
+final class UnknownBetaManagedAgentsAgentMessageContentBlock
+    extends BetaManagedAgentsAgentMessageContentBlock {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsAgentMessageContentBlock(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

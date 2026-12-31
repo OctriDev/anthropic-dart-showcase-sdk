@@ -13,56 +13,79 @@ class BetaCreateRbacGroupParams implements SdkJsonModel {
 
   BetaCreateRbacGroupParams Function({String name}) get copyWith => _copyWith;
 
-  BetaCreateRbacGroupParams _copyWith({Object? name = sdkOmittedValue}) => BetaCreateRbacGroupParams(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  BetaCreateRbacGroupParams _copyWith({Object? name = sdkOmittedValue}) =>
+      BetaCreateRbacGroupParams(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory BetaCreateRbacGroupParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaCreateRbacGroupParams(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory BetaCreateRbacGroupParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaCreateRbacGroupParams(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-  };
+        'name': name,
+      };
 }
 
 /// Typed representation of the `BetaRbacGroupList` API schema.
 class BetaRbacGroupList implements SdkJsonModel {
   /// Required array value serialized in the `data` wire field.
   final List<BetaRbacGroup> data;
+
   /// Indicates if there are more results in the requested page direction.
   final bool hasMore;
+
   /// Token to provide in as `page` in the subsequent request to retrieve the next page of data.
   final String? nextPage;
 
-  const BetaRbacGroupList({required this.data, required this.hasMore, required this.nextPage});
+  const BetaRbacGroupList(
+      {required this.data, required this.hasMore, required this.nextPage});
 
-  BetaRbacGroupList Function({List<BetaRbacGroup> data, bool hasMore, String? nextPage}) get copyWith => _copyWith;
+  BetaRbacGroupList Function(
+      {List<BetaRbacGroup> data,
+      bool hasMore,
+      String? nextPage}) get copyWith => _copyWith;
 
   BetaRbacGroupList _copyWith({
     Object? data = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaRbacGroupList(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaRbacGroup>,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaRbacGroupList(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaRbacGroup>,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaRbacGroupList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRbacGroupList(
-    data: sdkRequired<List<BetaRbacGroup>>(
-      (json['data'] as List?)?.map((e) => BetaRbacGroup.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaRbacGroupList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRbacGroupList(
+            data: sdkRequired<List<BetaRbacGroup>>(
+              (json['data'] as List?)
+                  ?.map(
+                      (e) => BetaRbacGroup.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'has_more': hasMore,
-    'next_page': nextPage,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'has_more': hasMore,
+        'next_page': nextPage,
+      };
 }

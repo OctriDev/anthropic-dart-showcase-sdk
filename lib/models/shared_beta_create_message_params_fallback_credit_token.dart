@@ -7,24 +7,30 @@ part of 'shared_beta_create.dart';
 sealed class BetaCreateMessageParamsFallbackCreditToken extends SdkUnion {
   const BetaCreateMessageParamsFallbackCreditToken();
   factory BetaCreateMessageParamsFallbackCreditToken.fromJson(Object? json) {
-    if (json is String) { return BetaCreateMessageParamsFallbackCreditTokenString(json); }
+    if (json is String) {
+      return BetaCreateMessageParamsFallbackCreditTokenString(json);
+    }
     try {
       return BetaCreateMessageParamsFallbackCreditTokenParam(
-        BetaFallbackCreditTokenParam.fromJson(json as Map<String, dynamic>)
-      );
+          BetaFallbackCreditTokenParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for BetaCreateMessageParamsFallbackCreditToken");
+    throw FormatException(
+        "No variant matched for BetaCreateMessageParamsFallbackCreditToken");
   }
 }
 
-final class BetaCreateMessageParamsFallbackCreditTokenString extends BetaCreateMessageParamsFallbackCreditToken {
+final class BetaCreateMessageParamsFallbackCreditTokenString
+    extends BetaCreateMessageParamsFallbackCreditToken {
   final String value;
   const BetaCreateMessageParamsFallbackCreditTokenString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class BetaCreateMessageParamsFallbackCreditTokenParam extends BetaCreateMessageParamsFallbackCreditToken {
+final class BetaCreateMessageParamsFallbackCreditTokenParam
+    extends BetaCreateMessageParamsFallbackCreditToken {
   final BetaFallbackCreditTokenParam value;
   const BetaCreateMessageParamsFallbackCreditTokenParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

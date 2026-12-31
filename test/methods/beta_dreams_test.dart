@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_dreams.dart' as beta_dreams_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_dreams.dart'
+    as beta_dreams_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -20,7 +22,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('archiveBetaDreams answers 400 with its declared error body', () async {
+    test('archiveBetaDreams answers 400 with its declared error body',
+        () async {
       final example = MethodExample('archiveBetaDreams', '400');
       await example.expectError(
         400,
@@ -61,8 +64,12 @@ void main() {
       final example = MethodExample('createBetaDreams');
       final actual = await beta_dreams_methods.createBetaDreams(
         config,
-        inputs: [BetaDreamInput.fromJson({'type': 'memory_store', 'memory_store_id': 'memory_store-1'})],
-        model: BetaDreamModelParams.fromJson({'id': 'id-1', 'speed': 'standard'}),
+        inputs: [
+          BetaDreamInput.fromJson(
+              {'type': 'memory_store', 'memory_store_id': 'memory_store-1'})
+        ],
+        model:
+            BetaDreamModelParams.fromJson({'id': 'id-1', 'speed': 'standard'}),
         anthropicBeta: ['anthropic-beta'],
         anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
         instructions: 'x',
@@ -77,8 +84,12 @@ void main() {
         400,
         () => beta_dreams_methods.createBetaDreams(
           config,
-          inputs: [BetaDreamInput.fromJson({'type': 'memory_store', 'memory_store_id': 'memory_store-1'})],
-          model: BetaDreamModelParams.fromJson({'id': 'id-1', 'speed': 'standard'}),
+          inputs: [
+            BetaDreamInput.fromJson(
+                {'type': 'memory_store', 'memory_store_id': 'memory_store-1'})
+          ],
+          model: BetaDreamModelParams.fromJson(
+              {'id': 'id-1', 'speed': 'standard'}),
           anthropicBeta: ['anthropic-beta'],
           anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
           instructions: 'x',
@@ -132,7 +143,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaDreams answers 400 with its declared error body', () async {
+    test('retrieveBetaDreams answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveBetaDreams', '400');
       await example.expectError(
         400,

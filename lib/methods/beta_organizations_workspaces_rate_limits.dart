@@ -24,37 +24,53 @@ Future<BetaWorkspaceRateLimitListResponse>
         int? limit,
         String? page,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaWorkspaceRateLimitListResponse>('GET',
+  return (await sdkRequest<BetaWorkspaceRateLimitListResponse>(
+          'GET',
           '/v1/organizations/workspaces'
-'/${SdkUtils.pathSegment('workspace_id', workspaceId)}'
-'/rate_limits?beta=true',
+              '/${SdkUtils.pathSegment('workspace_id', workspaceId)}'
+              '/rate_limits?beta=true',
           config: config,
           query: {'group_type': groupType, 'limit': limit, 'page': page},
           operationId: 'listBetaOrganizationsWorkspacesRateLimits',
-          fromJsonRaw: (value) => BetaWorkspaceRateLimitListResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaWorkspaceRateLimitListResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// List rate-limit overrides configured for a workspace. Returns only the groups and limiter types that have a
 /// workspace-level override. Groups without overrides inherit the organization limits and are not listed; use `GET
@@ -67,29 +83,33 @@ Future<BetaWorkspaceRateLimitListResponse>
 ///   `1000`. When omitted, every remaining entry is returned in a single page and
 ///   `next_page` is `null`.
 /// [page] Opaque cursor from a previous response's `next_page`.
-Stream<BetaWorkspaceRateLimit> listBetaOrganizationsWorkspacesRateLimitsPaginated(
-  ClientConfig config,
-  {required String workspaceId, String? groupType, int? limit, String? page, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listBetaOrganizationsWorkspacesRateLimitsPages(
-      config,
-      workspaceId: workspaceId,
-      groupType: groupType,
-      limit: limit,
-      page: page,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<BetaWorkspaceRateLimit>
+    listBetaOrganizationsWorkspacesRateLimitsPaginated(ClientConfig config,
+        {required String workspaceId,
+        String? groupType,
+        int? limit,
+        String? page,
+        RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listBetaOrganizationsWorkspacesRateLimitsPages(
+    config,
+    workspaceId: workspaceId,
+    groupType: groupType,
+    limit: limit,
+    page: page,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listBetaOrganizationsWorkspacesRateLimitsPaginated], each with the answer it came in.
-Stream<SdkPage<BetaWorkspaceRateLimitListResponse, BetaWorkspaceRateLimit>> listBetaOrganizationsWorkspacesRateLimitsPages(
-  ClientConfig config,
-  {required String workspaceId, String? groupType, int? limit, String? page, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<BetaWorkspaceRateLimitListResponse, BetaWorkspaceRateLimit>>
+    listBetaOrganizationsWorkspacesRateLimitsPages(ClientConfig config,
+        {required String workspaceId,
+        String? groupType,
+        int? limit,
+        String? page,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await listBetaOrganizationsWorkspacesRateLimits(

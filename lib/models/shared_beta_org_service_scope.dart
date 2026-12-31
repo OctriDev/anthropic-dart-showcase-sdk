@@ -8,32 +8,44 @@ part of 'shared_beta.dart';
 class BetaOrgServiceScope implements SdkJsonModel {
   /// Required `string` value serialized in the `service` wire field.
   final String service;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaOrgServiceScopeType type;
 
   const BetaOrgServiceScope({required this.service, required this.type});
 
-  BetaOrgServiceScope Function({String service, BetaOrgServiceScopeType type}) get copyWith => _copyWith;
+  BetaOrgServiceScope Function({String service, BetaOrgServiceScopeType type})
+      get copyWith => _copyWith;
 
   BetaOrgServiceScope _copyWith({
     Object? service = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaOrgServiceScope(
-    service: identical(service, sdkOmittedValue) ? this.service : service as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaOrgServiceScopeType,
-  );
+  }) =>
+      BetaOrgServiceScope(
+        service: identical(service, sdkOmittedValue)
+            ? this.service
+            : service as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaOrgServiceScopeType,
+      );
 
-  factory BetaOrgServiceScope.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaOrgServiceScope(
-    service: sdkRequired<String>(json['service'] as String?, 'service'),
-    type: sdkRequired<BetaOrgServiceScopeType>(
-      json['type'] != null ? BetaOrgServiceScopeType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaOrgServiceScope.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaOrgServiceScope(
+            service: sdkRequired<String>(json['service'] as String?, 'service'),
+            type: sdkRequired<BetaOrgServiceScopeType>(
+              json['type'] != null
+                  ? BetaOrgServiceScopeType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'service': service,
-    'type': type.toJson(),
-  };
+        'service': service,
+        'type': type.toJson(),
+      };
 }

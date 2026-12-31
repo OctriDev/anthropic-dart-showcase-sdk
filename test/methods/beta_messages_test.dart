@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_messages.dart' as beta_messages_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_messages.dart'
+    as beta_messages_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -13,7 +15,9 @@ void main() {
       final example = MethodExample('countBetaMessagesTokens');
       final actual = await beta_messages_methods.countBetaMessagesTokens(
         config,
-        messages: [BetaInputMessage.fromJson({'content': 'Hello, world', 'role': 'user'})],
+        messages: [
+          BetaInputMessage.fromJson({'content': 'Hello, world', 'role': 'user'})
+        ],
         model: Model.fromJson('claude-opus-5'),
         anthropicBeta: ['anthropic-beta'],
         anthropicUserProfileId: 'anthropic-user-profile-1',
@@ -32,13 +36,17 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('countBetaMessagesTokens answers 400 with its declared error body', () async {
+    test('countBetaMessagesTokens answers 400 with its declared error body',
+        () async {
       final example = MethodExample('countBetaMessagesTokens', '400');
       await example.expectError(
         400,
         () => beta_messages_methods.countBetaMessagesTokens(
           config,
-          messages: [BetaInputMessage.fromJson({'content': 'Hello, world', 'role': 'user'})],
+          messages: [
+            BetaInputMessage.fromJson(
+                {'content': 'Hello, world', 'role': 'user'})
+          ],
           model: Model.fromJson('claude-opus-5'),
           anthropicBeta: ['anthropic-beta'],
           anthropicUserProfileId: 'anthropic-user-profile-1',
@@ -62,7 +70,9 @@ void main() {
       final actual = await beta_messages_methods.createBetaMessages(
         config,
         model: Model.fromJson('claude-opus-5'),
-        messages: [BetaInputMessage.fromJson({'content': 'Hello, world', 'role': 'user'})],
+        messages: [
+          BetaInputMessage.fromJson({'content': 'Hello, world', 'role': 'user'})
+        ],
         maxTokens: 1024,
         anthropicBeta: ['anthropic-beta'],
         anthropicUserProfileId: 'anthropic-user-profile-1',
@@ -93,14 +103,18 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createBetaMessages answers 400 with its declared error body', () async {
+    test('createBetaMessages answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createBetaMessages', '400');
       await example.expectError(
         400,
         () => beta_messages_methods.createBetaMessages(
           config,
           model: Model.fromJson('claude-opus-5'),
-          messages: [BetaInputMessage.fromJson({'content': 'Hello, world', 'role': 'user'})],
+          messages: [
+            BetaInputMessage.fromJson(
+                {'content': 'Hello, world', 'role': 'user'})
+          ],
           maxTokens: 1024,
           anthropicBeta: ['anthropic-beta'],
           anthropicUserProfileId: 'anthropic-user-profile-1',

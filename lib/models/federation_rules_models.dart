@@ -7,58 +7,80 @@ part of 'federation_rules.dart';
 sealed class BetaFederationRuleUpdateParamsDescription extends SdkUnion {
   const BetaFederationRuleUpdateParamsDescription();
   factory BetaFederationRuleUpdateParamsDescription.fromJson(Object? json) {
-    if (json is String) { return BetaFederationRuleUpdateParamsDescriptionString(json); }
-    throw FormatException("No variant matched for BetaFederationRuleUpdateParamsDescription");
+    if (json is String) {
+      return BetaFederationRuleUpdateParamsDescriptionString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaFederationRuleUpdateParamsDescription");
   }
 }
 
-final class BetaFederationRuleUpdateParamsDescriptionString extends BetaFederationRuleUpdateParamsDescription {
+final class BetaFederationRuleUpdateParamsDescriptionString
+    extends BetaFederationRuleUpdateParamsDescription {
   final String value;
   const BetaFederationRuleUpdateParamsDescriptionString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaFederationRuleUpdateParamsName extends SdkUnion {
   const BetaFederationRuleUpdateParamsName();
   factory BetaFederationRuleUpdateParamsName.fromJson(Object? json) {
-    if (json is String) { return BetaFederationRuleUpdateParamsNameString(json); }
-    throw FormatException("No variant matched for BetaFederationRuleUpdateParamsName");
+    if (json is String) {
+      return BetaFederationRuleUpdateParamsNameString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaFederationRuleUpdateParamsName");
   }
 }
 
-final class BetaFederationRuleUpdateParamsNameString extends BetaFederationRuleUpdateParamsName {
+final class BetaFederationRuleUpdateParamsNameString
+    extends BetaFederationRuleUpdateParamsName {
   final String value;
   const BetaFederationRuleUpdateParamsNameString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaFederationRuleUpdateParamsOauthScope extends SdkUnion {
   const BetaFederationRuleUpdateParamsOauthScope();
   factory BetaFederationRuleUpdateParamsOauthScope.fromJson(Object? json) {
-    if (json is String) { return BetaFederationRuleUpdateParamsOauthScopeString(json); }
-    throw FormatException("No variant matched for BetaFederationRuleUpdateParamsOauthScope");
+    if (json is String) {
+      return BetaFederationRuleUpdateParamsOauthScopeString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaFederationRuleUpdateParamsOauthScope");
   }
 }
 
-final class BetaFederationRuleUpdateParamsOauthScopeString extends BetaFederationRuleUpdateParamsOauthScope {
+final class BetaFederationRuleUpdateParamsOauthScopeString
+    extends BetaFederationRuleUpdateParamsOauthScope {
   final String value;
   const BetaFederationRuleUpdateParamsOauthScopeString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-sealed class BetaFederationRuleUpdateParamsTokenLifetimeSeconds extends SdkUnion {
+sealed class BetaFederationRuleUpdateParamsTokenLifetimeSeconds
+    extends SdkUnion {
   const BetaFederationRuleUpdateParamsTokenLifetimeSeconds();
-  factory BetaFederationRuleUpdateParamsTokenLifetimeSeconds.fromJson(Object? json) {
-    if (json is num) { return BetaFederationRuleUpdateParamsTokenLifetimeSecondsInt(json.toInt()); }
-    throw FormatException("No variant matched for BetaFederationRuleUpdateParamsTokenLifetimeSeconds");
+  factory BetaFederationRuleUpdateParamsTokenLifetimeSeconds.fromJson(
+      Object? json) {
+    if (json is num) {
+      return BetaFederationRuleUpdateParamsTokenLifetimeSecondsInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for BetaFederationRuleUpdateParamsTokenLifetimeSeconds");
   }
 }
 
 final class BetaFederationRuleUpdateParamsTokenLifetimeSecondsInt
-  extends BetaFederationRuleUpdateParamsTokenLifetimeSeconds {
+    extends BetaFederationRuleUpdateParamsTokenLifetimeSeconds {
   final int value;
   const BetaFederationRuleUpdateParamsTokenLifetimeSecondsInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Partial update. Set fields are applied; omitted fields are unchanged.
@@ -70,28 +92,37 @@ class BetaFederationRuleUpdateParams implements SdkJsonModel {
   /// is rejected with 400 if no workspace would remain enabled; a rule with only a legacy `workspace_id` binding
   /// continues to mint.
   final bool? appliesToAllWorkspaces;
+
   /// Replaces the CEL expressions `{name: expr}` extracting named values from claims. Send null to clear them. Not yet
   /// supported; any non-empty value is rejected with 400.
   final Map<String, String>? attributes;
+
   /// Replaces the description. Omit to leave unchanged; send `null` to clear (the field is stored as an empty string).
   final String? description;
+
   /// Replaces the entire match object. All populated matcher fields must pass.
   final BetaRuleMatch? match;
+
   /// Replaces the slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name
   /// returns 409.
   final String? name;
+
   /// Replaces the space-separated OAuth scopes granted on minted tokens. OAuth callers may only set
   /// `workspace:developer` or `workspace:inference`; other scopes (such as `org:admin`) require a Console session.
   final String? oauthScope;
+
   /// Replaces the entire target object. Currently always a `service_account` target.
   final BetaServiceAccountTarget? target;
+
   /// Replaces the lifetime in seconds for access tokens minted via this rule (60-86400). Minted tokens are capped at
   /// `max(60, min(this value, 2 × remaining assertion validity))` seconds.
   final int? tokenLifetimeSeconds;
+
   /// Replaces the existing single workspace enablement (the previous one is removed). Rejected with 400 if the rule is
   /// enabled for more than one workspace; use the `/federation_rules/{federation_rule_id}/workspaces` sub-resource
   /// instead.
   final String? workspaceId;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -130,64 +161,92 @@ class BetaFederationRuleUpdateParams implements SdkJsonModel {
     Object? target = sdkOmittedValue,
     Object? tokenLifetimeSeconds = sdkOmittedValue,
     Object? workspaceId = sdkOmittedValue,
-  }) => BetaFederationRuleUpdateParams(
-    appliesToAllWorkspaces: identical(
-      appliesToAllWorkspaces,
-      sdkOmittedValue,
-    ) ? this.appliesToAllWorkspaces : appliesToAllWorkspaces as bool?,
-    attributes: identical(attributes, sdkOmittedValue) ? this.attributes : attributes as Map<String, String>?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    match: identical(match, sdkOmittedValue) ? this.match : match as BetaRuleMatch?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    oauthScope: identical(oauthScope, sdkOmittedValue) ? this.oauthScope : oauthScope as String?,
-    target: identical(target, sdkOmittedValue) ? this.target : target as BetaServiceAccountTarget?,
-    tokenLifetimeSeconds: identical(
-      tokenLifetimeSeconds,
-      sdkOmittedValue,
-    ) ? this.tokenLifetimeSeconds : tokenLifetimeSeconds as int?,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String?,
-    clear: clear,
-  );
+  }) =>
+      BetaFederationRuleUpdateParams(
+        appliesToAllWorkspaces: identical(
+          appliesToAllWorkspaces,
+          sdkOmittedValue,
+        )
+            ? this.appliesToAllWorkspaces
+            : appliesToAllWorkspaces as bool?,
+        attributes: identical(attributes, sdkOmittedValue)
+            ? this.attributes
+            : attributes as Map<String, String>?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        match: identical(match, sdkOmittedValue)
+            ? this.match
+            : match as BetaRuleMatch?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        oauthScope: identical(oauthScope, sdkOmittedValue)
+            ? this.oauthScope
+            : oauthScope as String?,
+        target: identical(target, sdkOmittedValue)
+            ? this.target
+            : target as BetaServiceAccountTarget?,
+        tokenLifetimeSeconds: identical(
+          tokenLifetimeSeconds,
+          sdkOmittedValue,
+        )
+            ? this.tokenLifetimeSeconds
+            : tokenLifetimeSeconds as int?,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String?,
+        clear: clear,
+      );
 
   factory BetaFederationRuleUpdateParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaFederationRuleUpdateParams(
-    appliesToAllWorkspaces: json['applies_to_all_workspaces'] as bool?,
-    attributes: json['attributes'] == null ? null : Map<String, dynamic>.from(json['attributes'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    description: json['description'] as String?,
-    match: json['match'] != null ? BetaRuleMatch.fromJson(json['match'] as Map<String, dynamic>) : null,
-    name: json['name'] as String?,
-    oauthScope: json['oauth_scope'] as String?,
-    target: json['target'] != null ? BetaServiceAccountTarget.fromJson(json['target'] as Map<String, dynamic>) : null,
-    tokenLifetimeSeconds: (json['token_lifetime_seconds'] as num?)?.toInt(),
-    workspaceId: json['workspace_id'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          BetaFederationRuleUpdateParams(
+            appliesToAllWorkspaces: json['applies_to_all_workspaces'] as bool?,
+            attributes: json['attributes'] == null
+                ? null
+                : Map<String, dynamic>.from(json['attributes'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            description: json['description'] as String?,
+            match: json['match'] != null
+                ? BetaRuleMatch.fromJson(json['match'] as Map<String, dynamic>)
+                : null,
+            name: json['name'] as String?,
+            oauthScope: json['oauth_scope'] as String?,
+            target: json['target'] != null
+                ? BetaServiceAccountTarget.fromJson(
+                    json['target'] as Map<String, dynamic>)
+                : null,
+            tokenLifetimeSeconds:
+                (json['token_lifetime_seconds'] as num?)?.toInt(),
+            workspaceId: json['workspace_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(
-      clear,
-      const {
-        'applies_to_all_workspaces',
-        'attributes',
-        'description',
-        'match',
-        'name',
-        'oauth_scope',
-        'target',
-        'token_lifetime_seconds',
-        'workspace_id',
-      },
-    ),
-    if (appliesToAllWorkspaces case final value?) 'applies_to_all_workspaces': value,
-    if (attributes case final value?) 'attributes': value,
-    if (description case final value?) 'description': value,
-    if (match case final value?) 'match': value.toJson(),
-    if (name case final value?) 'name': value,
-    if (oauthScope case final value?) 'oauth_scope': value,
-    if (target case final value?) 'target': value.toJson(),
-    if (tokenLifetimeSeconds case final value?) 'token_lifetime_seconds': value,
-    if (workspaceId case final value?) 'workspace_id': value,
-  };
+        ...sdkClearedFields(
+          clear,
+          const {
+            'applies_to_all_workspaces',
+            'attributes',
+            'description',
+            'match',
+            'name',
+            'oauth_scope',
+            'target',
+            'token_lifetime_seconds',
+            'workspace_id',
+          },
+        ),
+        if (appliesToAllWorkspaces case final value?)
+          'applies_to_all_workspaces': value,
+        if (attributes case final value?) 'attributes': value,
+        if (description case final value?) 'description': value,
+        if (match case final value?) 'match': value.toJson(),
+        if (name case final value?) 'name': value,
+        if (oauthScope case final value?) 'oauth_scope': value,
+        if (target case final value?) 'target': value.toJson(),
+        if (tokenLifetimeSeconds case final value?)
+          'token_lifetime_seconds': value,
+        if (workspaceId case final value?) 'workspace_id': value,
+      };
 }

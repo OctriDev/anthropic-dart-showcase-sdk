@@ -8,10 +8,13 @@ part of 'shared_response_web.dart';
 class ResponseWebSearchToolResultBlock implements SdkJsonModel {
   /// Required API value serialized in the `caller` wire field.
   final ResponseWebSearchToolResultBlockCaller caller;
+
   /// Required API value serialized in the `content` wire field.
   final ResponseWebSearchToolResultBlockContent content;
+
   /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
+
   /// Required `string` value serialized in the `type` wire field.
   final ResponseWebSearchToolResultBlockType type;
 
@@ -34,35 +37,57 @@ class ResponseWebSearchToolResultBlock implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? toolUseId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseWebSearchToolResultBlock(
-    caller: identical(caller, sdkOmittedValue) ? this.caller : caller as ResponseWebSearchToolResultBlockCaller,
-    content: identical(content, sdkOmittedValue) ? this.content : content as ResponseWebSearchToolResultBlockContent,
-    toolUseId: identical(toolUseId, sdkOmittedValue) ? this.toolUseId : toolUseId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseWebSearchToolResultBlockType,
-  );
+  }) =>
+      ResponseWebSearchToolResultBlock(
+        caller: identical(caller, sdkOmittedValue)
+            ? this.caller
+            : caller as ResponseWebSearchToolResultBlockCaller,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as ResponseWebSearchToolResultBlockContent,
+        toolUseId: identical(toolUseId, sdkOmittedValue)
+            ? this.toolUseId
+            : toolUseId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseWebSearchToolResultBlockType,
+      );
 
-  factory ResponseWebSearchToolResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseWebSearchToolResultBlock(
-    caller: sdkRequired<ResponseWebSearchToolResultBlockCaller>(
-      json['caller'] != null ? ResponseWebSearchToolResultBlockCaller.fromJson(json['caller']) : null,
-      'caller',
-    ),
-    content: sdkRequired<ResponseWebSearchToolResultBlockContent>(
-      json['content'] != null ? ResponseWebSearchToolResultBlockContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    toolUseId: sdkRequired<String>(json['tool_use_id'] as String?, 'tool_use_id'),
-    type: sdkRequired<ResponseWebSearchToolResultBlockType>(
-      json['type'] != null ? ResponseWebSearchToolResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseWebSearchToolResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseWebSearchToolResultBlock(
+            caller: sdkRequired<ResponseWebSearchToolResultBlockCaller>(
+              json['caller'] != null
+                  ? ResponseWebSearchToolResultBlockCaller.fromJson(
+                      json['caller'])
+                  : null,
+              'caller',
+            ),
+            content: sdkRequired<ResponseWebSearchToolResultBlockContent>(
+              json['content'] != null
+                  ? ResponseWebSearchToolResultBlockContent.fromJson(
+                      json['content'])
+                  : null,
+              'content',
+            ),
+            toolUseId: sdkRequired<String>(
+                json['tool_use_id'] as String?, 'tool_use_id'),
+            type: sdkRequired<ResponseWebSearchToolResultBlockType>(
+              json['type'] != null
+                  ? ResponseWebSearchToolResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'caller': caller.toJson(),
-    'content': content.toJson(),
-    'tool_use_id': toolUseId,
-    'type': type.toJson(),
-  };
+        'caller': caller.toJson(),
+        'content': content.toJson(),
+        'tool_use_id': toolUseId,
+        'type': type.toJson(),
+      };
 }

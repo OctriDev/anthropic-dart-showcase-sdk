@@ -9,6 +9,7 @@ class SkillsNamespace {
   SkillsNamespace(ClientConfig config) : _config = config {
     versions = SkillsVersionsNamespace(config);
   }
+
   /// Creates a skill from uploaded files and creates its initial version. Provide the files in a single top-level
   /// directory with `SKILL.md` at that directory's root; optionally set `display_name` to a human-readable label. If
   /// omitted, the label is derived from the `SKILL.md` frontmatter name.
@@ -92,5 +93,4 @@ class SkillsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

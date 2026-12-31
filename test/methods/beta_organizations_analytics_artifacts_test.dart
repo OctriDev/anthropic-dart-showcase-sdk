@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_organizations_analytics_artifacts.dart' as beta_organizations_analytics_artifacts_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_organizations_analytics_artifacts.dart'
+    as beta_organizations_analytics_artifacts_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,27 +13,36 @@ void main() {
   groupMethodTests('beta_organizations_analytics_artifacts', (config) {
     test('listBetaOrganizationsAnalyticsArtifacts', () async {
       final example = MethodExample('listBetaOrganizationsAnalyticsArtifacts');
-      final actual = await beta_organizations_analytics_artifacts_methods.listBetaOrganizationsAnalyticsArtifacts(
+      final actual = await beta_organizations_analytics_artifacts_methods
+          .listBetaOrganizationsAnalyticsArtifacts(
         config,
         date: '2024-01-01',
         limit: 1,
         page: 'page',
-        groupBy: [ListBetaOrganizationsAnalyticsArtifactsGroupBy.fromJson('product')],
+        groupBy: [
+          ListBetaOrganizationsAnalyticsArtifactsGroupBy.fromJson('product')
+        ],
         filter: ['filter[]'],
       );
       example.expectAnswer(actual);
     });
 
-    test('listBetaOrganizationsAnalyticsArtifacts answers 400 with its declared error body', () async {
-      final example = MethodExample('listBetaOrganizationsAnalyticsArtifacts', '400');
+    test(
+        'listBetaOrganizationsAnalyticsArtifacts answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('listBetaOrganizationsAnalyticsArtifacts', '400');
       await example.expectError(
         400,
-        () => beta_organizations_analytics_artifacts_methods.listBetaOrganizationsAnalyticsArtifacts(
+        () => beta_organizations_analytics_artifacts_methods
+            .listBetaOrganizationsAnalyticsArtifacts(
           config,
           date: '2024-01-01',
           limit: 1,
           page: 'page',
-          groupBy: [ListBetaOrganizationsAnalyticsArtifactsGroupBy.fromJson('product')],
+          groupBy: [
+            ListBetaOrganizationsAnalyticsArtifactsGroupBy.fromJson('product')
+          ],
           filter: ['filter[]'],
         ),
       );

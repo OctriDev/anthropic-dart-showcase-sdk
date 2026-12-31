@@ -16,7 +16,8 @@ class BetaOrganizationsAnalyticsNamespace {
   late final BetaOrganizationsAnalyticsPluginsNamespace plugins;
   late final BetaOrganizationsAnalyticsArtifactsNamespace artifacts;
   BetaOrganizationsAnalyticsNamespace(ClientConfig config) {
-    userUsageReport = BetaOrganizationsAnalyticsUserUsageReportNamespace(config);
+    userUsageReport =
+        BetaOrganizationsAnalyticsUserUsageReportNamespace(config);
     userCostReport = BetaOrganizationsAnalyticsUserCostReportNamespace(config);
     usageReport = BetaOrganizationsAnalyticsUsageReportNamespace(config);
     costReport = BetaOrganizationsAnalyticsCostReportNamespace(config);

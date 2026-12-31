@@ -13,28 +13,38 @@ class CapabilitySupport implements SdkJsonModel {
 
   CapabilitySupport Function({bool supported}) get copyWith => _copyWith;
 
-  CapabilitySupport _copyWith({Object? supported = sdkOmittedValue}) => CapabilitySupport(
-    supported: identical(supported, sdkOmittedValue) ? this.supported : supported as bool,
-  );
+  CapabilitySupport _copyWith({Object? supported = sdkOmittedValue}) =>
+      CapabilitySupport(
+        supported: identical(supported, sdkOmittedValue)
+            ? this.supported
+            : supported as bool,
+      );
 
-  factory CapabilitySupport.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CapabilitySupport(
-    supported: sdkRequired<bool>(json['supported'] as bool?, 'supported'),
-  ), json);
+  factory CapabilitySupport.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CapabilitySupport(
+            supported:
+                sdkRequired<bool>(json['supported'] as bool?, 'supported'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'supported': supported,
-  };
+        'supported': supported,
+      };
 }
 
 /// Context management capability details.
 class ContextManagementCapability implements SdkJsonModel {
   /// Whether the clear_thinking_20251015 strategy is supported.
   final CapabilitySupport? clearThinking20251015;
+
   /// Whether the clear_tool_uses_20250919 strategy is supported.
   final CapabilitySupport? clearToolUses20250919;
+
   /// Whether the compact_20260112 strategy is supported.
   final CapabilitySupport? compact20260112;
+
   /// Whether this capability is supported by the model.
   final bool supported;
 
@@ -57,56 +67,77 @@ class ContextManagementCapability implements SdkJsonModel {
     Object? clearToolUses20250919 = sdkOmittedValue,
     Object? compact20260112 = sdkOmittedValue,
     Object? supported = sdkOmittedValue,
-  }) => ContextManagementCapability(
-    clearThinking20251015: identical(
-      clearThinking20251015,
-      sdkOmittedValue,
-    ) ? this.clearThinking20251015 : clearThinking20251015 as CapabilitySupport?,
-    clearToolUses20250919: identical(
-      clearToolUses20250919,
-      sdkOmittedValue,
-    ) ? this.clearToolUses20250919 : clearToolUses20250919 as CapabilitySupport?,
-    compact20260112: identical(
-      compact20260112,
-      sdkOmittedValue,
-    ) ? this.compact20260112 : compact20260112 as CapabilitySupport?,
-    supported: identical(supported, sdkOmittedValue) ? this.supported : supported as bool,
-  );
+  }) =>
+      ContextManagementCapability(
+        clearThinking20251015: identical(
+          clearThinking20251015,
+          sdkOmittedValue,
+        )
+            ? this.clearThinking20251015
+            : clearThinking20251015 as CapabilitySupport?,
+        clearToolUses20250919: identical(
+          clearToolUses20250919,
+          sdkOmittedValue,
+        )
+            ? this.clearToolUses20250919
+            : clearToolUses20250919 as CapabilitySupport?,
+        compact20260112: identical(
+          compact20260112,
+          sdkOmittedValue,
+        )
+            ? this.compact20260112
+            : compact20260112 as CapabilitySupport?,
+        supported: identical(supported, sdkOmittedValue)
+            ? this.supported
+            : supported as bool,
+      );
 
-  factory ContextManagementCapability.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContextManagementCapability(
-    clearThinking20251015: json['clear_thinking_20251015'] != null ? CapabilitySupport.fromJson(
-      json['clear_thinking_20251015'] as Map<String, dynamic>
-    ) : null,
-    clearToolUses20250919: json['clear_tool_uses_20250919'] != null ? CapabilitySupport.fromJson(
-      json['clear_tool_uses_20250919'] as Map<String, dynamic>
-    ) : null,
-    compact20260112: json['compact_20260112'] != null ? CapabilitySupport.fromJson(
-      json['compact_20260112'] as Map<String, dynamic>
-    ) : null,
-    supported: sdkRequired<bool>(json['supported'] as bool?, 'supported'),
-  ), json);
+  factory ContextManagementCapability.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContextManagementCapability(
+            clearThinking20251015: json['clear_thinking_20251015'] != null
+                ? CapabilitySupport.fromJson(
+                    json['clear_thinking_20251015'] as Map<String, dynamic>)
+                : null,
+            clearToolUses20250919: json['clear_tool_uses_20250919'] != null
+                ? CapabilitySupport.fromJson(
+                    json['clear_tool_uses_20250919'] as Map<String, dynamic>)
+                : null,
+            compact20260112: json['compact_20260112'] != null
+                ? CapabilitySupport.fromJson(
+                    json['compact_20260112'] as Map<String, dynamic>)
+                : null,
+            supported:
+                sdkRequired<bool>(json['supported'] as bool?, 'supported'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'clear_thinking_20251015': clearThinking20251015?.toJson(),
-    'clear_tool_uses_20250919': clearToolUses20250919?.toJson(),
-    'compact_20260112': compact20260112?.toJson(),
-    'supported': supported,
-  };
+        'clear_thinking_20251015': clearThinking20251015?.toJson(),
+        'clear_tool_uses_20250919': clearToolUses20250919?.toJson(),
+        'compact_20260112': compact20260112?.toJson(),
+        'supported': supported,
+      };
 }
 
 /// Effort (reasoning_effort) capability details.
 class EffortCapability implements SdkJsonModel {
   /// Whether the model supports high effort level.
   final CapabilitySupport high;
+
   /// Whether the model supports low effort level.
   final CapabilitySupport low;
+
   /// Whether the model supports max effort level.
   final CapabilitySupport max;
+
   /// Whether the model supports medium effort level.
   final CapabilitySupport medium;
+
   /// Whether this capability is supported by the model.
   final bool supported;
+
   /// Whether the model supports xhigh effort level.
   final CapabilitySupport? xhigh;
 
@@ -135,65 +166,105 @@ class EffortCapability implements SdkJsonModel {
     Object? medium = sdkOmittedValue,
     Object? supported = sdkOmittedValue,
     Object? xhigh = sdkOmittedValue,
-  }) => EffortCapability(
-    high: identical(high, sdkOmittedValue) ? this.high : high as CapabilitySupport,
-    low: identical(low, sdkOmittedValue) ? this.low : low as CapabilitySupport,
-    max: identical(max, sdkOmittedValue) ? this.max : max as CapabilitySupport,
-    medium: identical(medium, sdkOmittedValue) ? this.medium : medium as CapabilitySupport,
-    supported: identical(supported, sdkOmittedValue) ? this.supported : supported as bool,
-    xhigh: identical(xhigh, sdkOmittedValue) ? this.xhigh : xhigh as CapabilitySupport?,
-  );
+  }) =>
+      EffortCapability(
+        high: identical(high, sdkOmittedValue)
+            ? this.high
+            : high as CapabilitySupport,
+        low: identical(low, sdkOmittedValue)
+            ? this.low
+            : low as CapabilitySupport,
+        max: identical(max, sdkOmittedValue)
+            ? this.max
+            : max as CapabilitySupport,
+        medium: identical(medium, sdkOmittedValue)
+            ? this.medium
+            : medium as CapabilitySupport,
+        supported: identical(supported, sdkOmittedValue)
+            ? this.supported
+            : supported as bool,
+        xhigh: identical(xhigh, sdkOmittedValue)
+            ? this.xhigh
+            : xhigh as CapabilitySupport?,
+      );
 
-  factory EffortCapability.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EffortCapability(
-    high: sdkRequired<CapabilitySupport>(
-      json['high'] != null ? CapabilitySupport.fromJson(json['high'] as Map<String, dynamic>) : null,
-      'high',
-    ),
-    low: sdkRequired<CapabilitySupport>(
-      json['low'] != null ? CapabilitySupport.fromJson(json['low'] as Map<String, dynamic>) : null,
-      'low',
-    ),
-    max: sdkRequired<CapabilitySupport>(
-      json['max'] != null ? CapabilitySupport.fromJson(json['max'] as Map<String, dynamic>) : null,
-      'max',
-    ),
-    medium: sdkRequired<CapabilitySupport>(
-      json['medium'] != null ? CapabilitySupport.fromJson(json['medium'] as Map<String, dynamic>) : null,
-      'medium',
-    ),
-    supported: sdkRequired<bool>(json['supported'] as bool?, 'supported'),
-    xhigh: json['xhigh'] != null ? CapabilitySupport.fromJson(json['xhigh'] as Map<String, dynamic>) : null,
-  ), json);
+  factory EffortCapability.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EffortCapability(
+            high: sdkRequired<CapabilitySupport>(
+              json['high'] != null
+                  ? CapabilitySupport.fromJson(
+                      json['high'] as Map<String, dynamic>)
+                  : null,
+              'high',
+            ),
+            low: sdkRequired<CapabilitySupport>(
+              json['low'] != null
+                  ? CapabilitySupport.fromJson(
+                      json['low'] as Map<String, dynamic>)
+                  : null,
+              'low',
+            ),
+            max: sdkRequired<CapabilitySupport>(
+              json['max'] != null
+                  ? CapabilitySupport.fromJson(
+                      json['max'] as Map<String, dynamic>)
+                  : null,
+              'max',
+            ),
+            medium: sdkRequired<CapabilitySupport>(
+              json['medium'] != null
+                  ? CapabilitySupport.fromJson(
+                      json['medium'] as Map<String, dynamic>)
+                  : null,
+              'medium',
+            ),
+            supported:
+                sdkRequired<bool>(json['supported'] as bool?, 'supported'),
+            xhigh: json['xhigh'] != null
+                ? CapabilitySupport.fromJson(
+                    json['xhigh'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'high': high.toJson(),
-    'low': low.toJson(),
-    'max': max.toJson(),
-    'medium': medium.toJson(),
-    'supported': supported,
-    'xhigh': xhigh?.toJson(),
-  };
+        'high': high.toJson(),
+        'low': low.toJson(),
+        'max': max.toJson(),
+        'medium': medium.toJson(),
+        'supported': supported,
+        'xhigh': xhigh?.toJson(),
+      };
 }
 
 /// Model capability information.
 class ModelCapabilities implements SdkJsonModel {
   /// Whether the model supports the Batch API.
   final CapabilitySupport batch;
+
   /// Whether the model supports citation generation.
   final CapabilitySupport citations;
+
   /// Whether the model supports code execution tools.
   final CapabilitySupport codeExecution;
+
   /// Context management support and available strategies.
   final ContextManagementCapability contextManagement;
+
   /// Effort (reasoning_effort) support and available levels.
   final EffortCapability effort;
+
   /// Whether the model accepts image content blocks.
   final CapabilitySupport imageInput;
+
   /// Whether the model accepts PDF content blocks.
   final CapabilitySupport pdfInput;
+
   /// Whether the model supports structured output / JSON mode / strict tool schemas.
   final CapabilitySupport structuredOutputs;
+
   /// Thinking capability and supported type configurations.
   final ThinkingCapability thinking;
 
@@ -231,98 +302,147 @@ class ModelCapabilities implements SdkJsonModel {
     Object? pdfInput = sdkOmittedValue,
     Object? structuredOutputs = sdkOmittedValue,
     Object? thinking = sdkOmittedValue,
-  }) => ModelCapabilities(
-    batch: identical(batch, sdkOmittedValue) ? this.batch : batch as CapabilitySupport,
-    citations: identical(citations, sdkOmittedValue) ? this.citations : citations as CapabilitySupport,
-    codeExecution: identical(codeExecution, sdkOmittedValue) ? this.codeExecution : codeExecution as CapabilitySupport,
-    contextManagement: identical(
-      contextManagement,
-      sdkOmittedValue,
-    ) ? this.contextManagement : contextManagement as ContextManagementCapability,
-    effort: identical(effort, sdkOmittedValue) ? this.effort : effort as EffortCapability,
-    imageInput: identical(imageInput, sdkOmittedValue) ? this.imageInput : imageInput as CapabilitySupport,
-    pdfInput: identical(pdfInput, sdkOmittedValue) ? this.pdfInput : pdfInput as CapabilitySupport,
-    structuredOutputs: identical(
-      structuredOutputs,
-      sdkOmittedValue,
-    ) ? this.structuredOutputs : structuredOutputs as CapabilitySupport,
-    thinking: identical(thinking, sdkOmittedValue) ? this.thinking : thinking as ThinkingCapability,
-  );
+  }) =>
+      ModelCapabilities(
+        batch: identical(batch, sdkOmittedValue)
+            ? this.batch
+            : batch as CapabilitySupport,
+        citations: identical(citations, sdkOmittedValue)
+            ? this.citations
+            : citations as CapabilitySupport,
+        codeExecution: identical(codeExecution, sdkOmittedValue)
+            ? this.codeExecution
+            : codeExecution as CapabilitySupport,
+        contextManagement: identical(
+          contextManagement,
+          sdkOmittedValue,
+        )
+            ? this.contextManagement
+            : contextManagement as ContextManagementCapability,
+        effort: identical(effort, sdkOmittedValue)
+            ? this.effort
+            : effort as EffortCapability,
+        imageInput: identical(imageInput, sdkOmittedValue)
+            ? this.imageInput
+            : imageInput as CapabilitySupport,
+        pdfInput: identical(pdfInput, sdkOmittedValue)
+            ? this.pdfInput
+            : pdfInput as CapabilitySupport,
+        structuredOutputs: identical(
+          structuredOutputs,
+          sdkOmittedValue,
+        )
+            ? this.structuredOutputs
+            : structuredOutputs as CapabilitySupport,
+        thinking: identical(thinking, sdkOmittedValue)
+            ? this.thinking
+            : thinking as ThinkingCapability,
+      );
 
-  factory ModelCapabilities.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ModelCapabilities(
-    batch: sdkRequired<CapabilitySupport>(
-      json['batch'] != null ? CapabilitySupport.fromJson(json['batch'] as Map<String, dynamic>) : null,
-      'batch',
-    ),
-    citations: sdkRequired<CapabilitySupport>(
-      json['citations'] != null ? CapabilitySupport.fromJson(json['citations'] as Map<String, dynamic>) : null,
-      'citations',
-    ),
-    codeExecution: sdkRequired<CapabilitySupport>(
-      json['code_execution'] != null ? CapabilitySupport.fromJson(
-        json['code_execution'] as Map<String, dynamic>
-      ) : null,
-      'code_execution',
-    ),
-    contextManagement: sdkRequired<ContextManagementCapability>(
-      json['context_management'] != null ? ContextManagementCapability.fromJson(
-        json['context_management'] as Map<String, dynamic>
-      ) : null,
-      'context_management',
-    ),
-    effort: sdkRequired<EffortCapability>(
-      json['effort'] != null ? EffortCapability.fromJson(json['effort'] as Map<String, dynamic>) : null,
-      'effort',
-    ),
-    imageInput: sdkRequired<CapabilitySupport>(
-      json['image_input'] != null ? CapabilitySupport.fromJson(json['image_input'] as Map<String, dynamic>) : null,
-      'image_input',
-    ),
-    pdfInput: sdkRequired<CapabilitySupport>(
-      json['pdf_input'] != null ? CapabilitySupport.fromJson(json['pdf_input'] as Map<String, dynamic>) : null,
-      'pdf_input',
-    ),
-    structuredOutputs: sdkRequired<CapabilitySupport>(
-      json['structured_outputs'] != null ? CapabilitySupport.fromJson(
-        json['structured_outputs'] as Map<String, dynamic>
-      ) : null,
-      'structured_outputs',
-    ),
-    thinking: sdkRequired<ThinkingCapability>(
-      json['thinking'] != null ? ThinkingCapability.fromJson(json['thinking'] as Map<String, dynamic>) : null,
-      'thinking',
-    ),
-  ), json);
+  factory ModelCapabilities.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ModelCapabilities(
+            batch: sdkRequired<CapabilitySupport>(
+              json['batch'] != null
+                  ? CapabilitySupport.fromJson(
+                      json['batch'] as Map<String, dynamic>)
+                  : null,
+              'batch',
+            ),
+            citations: sdkRequired<CapabilitySupport>(
+              json['citations'] != null
+                  ? CapabilitySupport.fromJson(
+                      json['citations'] as Map<String, dynamic>)
+                  : null,
+              'citations',
+            ),
+            codeExecution: sdkRequired<CapabilitySupport>(
+              json['code_execution'] != null
+                  ? CapabilitySupport.fromJson(
+                      json['code_execution'] as Map<String, dynamic>)
+                  : null,
+              'code_execution',
+            ),
+            contextManagement: sdkRequired<ContextManagementCapability>(
+              json['context_management'] != null
+                  ? ContextManagementCapability.fromJson(
+                      json['context_management'] as Map<String, dynamic>)
+                  : null,
+              'context_management',
+            ),
+            effort: sdkRequired<EffortCapability>(
+              json['effort'] != null
+                  ? EffortCapability.fromJson(
+                      json['effort'] as Map<String, dynamic>)
+                  : null,
+              'effort',
+            ),
+            imageInput: sdkRequired<CapabilitySupport>(
+              json['image_input'] != null
+                  ? CapabilitySupport.fromJson(
+                      json['image_input'] as Map<String, dynamic>)
+                  : null,
+              'image_input',
+            ),
+            pdfInput: sdkRequired<CapabilitySupport>(
+              json['pdf_input'] != null
+                  ? CapabilitySupport.fromJson(
+                      json['pdf_input'] as Map<String, dynamic>)
+                  : null,
+              'pdf_input',
+            ),
+            structuredOutputs: sdkRequired<CapabilitySupport>(
+              json['structured_outputs'] != null
+                  ? CapabilitySupport.fromJson(
+                      json['structured_outputs'] as Map<String, dynamic>)
+                  : null,
+              'structured_outputs',
+            ),
+            thinking: sdkRequired<ThinkingCapability>(
+              json['thinking'] != null
+                  ? ThinkingCapability.fromJson(
+                      json['thinking'] as Map<String, dynamic>)
+                  : null,
+              'thinking',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'batch': batch.toJson(),
-    'citations': citations.toJson(),
-    'code_execution': codeExecution.toJson(),
-    'context_management': contextManagement.toJson(),
-    'effort': effort.toJson(),
-    'image_input': imageInput.toJson(),
-    'pdf_input': pdfInput.toJson(),
-    'structured_outputs': structuredOutputs.toJson(),
-    'thinking': thinking.toJson(),
-  };
+        'batch': batch.toJson(),
+        'citations': citations.toJson(),
+        'code_execution': codeExecution.toJson(),
+        'context_management': contextManagement.toJson(),
+        'effort': effort.toJson(),
+        'image_input': imageInput.toJson(),
+        'pdf_input': pdfInput.toJson(),
+        'structured_outputs': structuredOutputs.toJson(),
+        'thinking': thinking.toJson(),
+      };
 }
 
 /// Typed representation of the `ModelInfo` API schema.
 class ModelInfo implements SdkJsonModel {
   /// Object mapping capability names to their support details. Keys are always present for all known capabilities.
   final ModelCapabilities? capabilities;
+
   /// RFC 3339 datetime string representing the time at which the model was released. May be set to an epoch value if
   /// the release date is unknown.
   final String createdAt;
+
   /// A human-readable name for the model.
   final String displayName;
+
   /// Unique model identifier.
   final String id;
+
   /// Maximum input context window size in tokens for this model.
   final int? maxInputTokens;
+
   /// Maximum value for the `max_tokens` parameter when using this model.
   final int? maxTokens;
+
   /// Object type.
   /// For Models, this is always `"model"`.
   final ModelInfoType type;
@@ -355,107 +475,159 @@ class ModelInfo implements SdkJsonModel {
     Object? maxInputTokens = sdkOmittedValue,
     Object? maxTokens = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ModelInfo(
-    capabilities: identical(capabilities, sdkOmittedValue) ? this.capabilities : capabilities as ModelCapabilities?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    displayName: identical(displayName, sdkOmittedValue) ? this.displayName : displayName as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    maxInputTokens: identical(maxInputTokens, sdkOmittedValue) ? this.maxInputTokens : maxInputTokens as int?,
-    maxTokens: identical(maxTokens, sdkOmittedValue) ? this.maxTokens : maxTokens as int?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ModelInfoType,
-  );
+  }) =>
+      ModelInfo(
+        capabilities: identical(capabilities, sdkOmittedValue)
+            ? this.capabilities
+            : capabilities as ModelCapabilities?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        displayName: identical(displayName, sdkOmittedValue)
+            ? this.displayName
+            : displayName as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        maxInputTokens: identical(maxInputTokens, sdkOmittedValue)
+            ? this.maxInputTokens
+            : maxInputTokens as int?,
+        maxTokens: identical(maxTokens, sdkOmittedValue)
+            ? this.maxTokens
+            : maxTokens as int?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ModelInfoType,
+      );
 
-  factory ModelInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ModelInfo(
-    capabilities: json['capabilities'] != null ? ModelCapabilities.fromJson(
-      json['capabilities'] as Map<String, dynamic>
-    ) : null,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    displayName: sdkRequired<String>(json['display_name'] as String?, 'display_name'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    maxInputTokens: (json['max_input_tokens'] as num?)?.toInt(),
-    maxTokens: (json['max_tokens'] as num?)?.toInt(),
-    type: sdkRequired<ModelInfoType>(
-      json['type'] != null ? ModelInfoType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ModelInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ModelInfo(
+        capabilities: json['capabilities'] != null
+            ? ModelCapabilities.fromJson(
+                json['capabilities'] as Map<String, dynamic>)
+            : null,
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        displayName: sdkRequired<String>(
+            json['display_name'] as String?, 'display_name'),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        maxInputTokens: (json['max_input_tokens'] as num?)?.toInt(),
+        maxTokens: (json['max_tokens'] as num?)?.toInt(),
+        type: sdkRequired<ModelInfoType>(
+          json['type'] != null
+              ? ModelInfoType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'capabilities': capabilities?.toJson(),
-    'created_at': createdAt,
-    'display_name': displayName,
-    'id': id,
-    'max_input_tokens': maxInputTokens,
-    'max_tokens': maxTokens,
-    'type': type.toJson(),
-  };
+        'capabilities': capabilities?.toJson(),
+        'created_at': createdAt,
+        'display_name': displayName,
+        'id': id,
+        'max_input_tokens': maxInputTokens,
+        'max_tokens': maxTokens,
+        'type': type.toJson(),
+      };
 }
 
 /// Thinking capability details.
 class ThinkingCapability implements SdkJsonModel {
   /// Whether this capability is supported by the model.
   final bool supported;
+
   /// Supported thinking type configurations.
   final ThinkingTypes types;
 
   const ThinkingCapability({required this.supported, required this.types});
 
-  ThinkingCapability Function({bool supported, ThinkingTypes types}) get copyWith => _copyWith;
+  ThinkingCapability Function({bool supported, ThinkingTypes types})
+      get copyWith => _copyWith;
 
   ThinkingCapability _copyWith({
     Object? supported = sdkOmittedValue,
     Object? types = sdkOmittedValue,
-  }) => ThinkingCapability(
-    supported: identical(supported, sdkOmittedValue) ? this.supported : supported as bool,
-    types: identical(types, sdkOmittedValue) ? this.types : types as ThinkingTypes,
-  );
+  }) =>
+      ThinkingCapability(
+        supported: identical(supported, sdkOmittedValue)
+            ? this.supported
+            : supported as bool,
+        types: identical(types, sdkOmittedValue)
+            ? this.types
+            : types as ThinkingTypes,
+      );
 
-  factory ThinkingCapability.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ThinkingCapability(
-    supported: sdkRequired<bool>(json['supported'] as bool?, 'supported'),
-    types: sdkRequired<ThinkingTypes>(
-      json['types'] != null ? ThinkingTypes.fromJson(json['types'] as Map<String, dynamic>) : null,
-      'types',
-    ),
-  ), json);
+  factory ThinkingCapability.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ThinkingCapability(
+            supported:
+                sdkRequired<bool>(json['supported'] as bool?, 'supported'),
+            types: sdkRequired<ThinkingTypes>(
+              json['types'] != null
+                  ? ThinkingTypes.fromJson(
+                      json['types'] as Map<String, dynamic>)
+                  : null,
+              'types',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'supported': supported,
-    'types': types.toJson(),
-  };
+        'supported': supported,
+        'types': types.toJson(),
+      };
 }
 
 /// Supported thinking type configurations.
 class ThinkingTypes implements SdkJsonModel {
   /// Whether the model supports thinking with type 'adaptive' (auto).
   final CapabilitySupport adaptive;
+
   /// Whether the model supports thinking with type 'enabled'.
   final CapabilitySupport enabled;
 
   const ThinkingTypes({required this.adaptive, required this.enabled});
 
-  ThinkingTypes Function({CapabilitySupport adaptive, CapabilitySupport enabled}) get copyWith => _copyWith;
+  ThinkingTypes Function(
+      {CapabilitySupport adaptive,
+      CapabilitySupport enabled}) get copyWith => _copyWith;
 
-  ThinkingTypes _copyWith({Object? adaptive = sdkOmittedValue, Object? enabled = sdkOmittedValue}) => ThinkingTypes(
-    adaptive: identical(adaptive, sdkOmittedValue) ? this.adaptive : adaptive as CapabilitySupport,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as CapabilitySupport,
-  );
+  ThinkingTypes _copyWith(
+          {Object? adaptive = sdkOmittedValue,
+          Object? enabled = sdkOmittedValue}) =>
+      ThinkingTypes(
+        adaptive: identical(adaptive, sdkOmittedValue)
+            ? this.adaptive
+            : adaptive as CapabilitySupport,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as CapabilitySupport,
+      );
 
-  factory ThinkingTypes.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ThinkingTypes(
-    adaptive: sdkRequired<CapabilitySupport>(
-      json['adaptive'] != null ? CapabilitySupport.fromJson(json['adaptive'] as Map<String, dynamic>) : null,
-      'adaptive',
-    ),
-    enabled: sdkRequired<CapabilitySupport>(
-      json['enabled'] != null ? CapabilitySupport.fromJson(json['enabled'] as Map<String, dynamic>) : null,
-      'enabled',
-    ),
-  ), json);
+  factory ThinkingTypes.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ThinkingTypes(
+        adaptive: sdkRequired<CapabilitySupport>(
+          json['adaptive'] != null
+              ? CapabilitySupport.fromJson(
+                  json['adaptive'] as Map<String, dynamic>)
+              : null,
+          'adaptive',
+        ),
+        enabled: sdkRequired<CapabilitySupport>(
+          json['enabled'] != null
+              ? CapabilitySupport.fromJson(
+                  json['enabled'] as Map<String, dynamic>)
+              : null,
+          'enabled',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'adaptive': adaptive.toJson(),
-    'enabled': enabled.toJson(),
-  };
+        'adaptive': adaptive.toJson(),
+        'enabled': enabled.toJson(),
+      };
 }

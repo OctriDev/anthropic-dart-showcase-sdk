@@ -4,34 +4,45 @@
 part of 'events_beta_true.dart';
 
 // events_beta_true domain models
-final class BetaManagedAgentsSessionEventThreadStatusRescheduled extends BetaManagedAgentsSessionEvent {
+final class BetaManagedAgentsSessionEventThreadStatusRescheduled
+    extends BetaManagedAgentsSessionEvent {
   final BetaManagedAgentsSessionThreadStatusRescheduledEvent value;
   const BetaManagedAgentsSessionEventThreadStatusRescheduled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsSessionEventUpdated extends BetaManagedAgentsSessionEvent {
+final class BetaManagedAgentsSessionEventUpdated
+    extends BetaManagedAgentsSessionEvent {
   final BetaManagedAgentsSessionUpdatedEvent value;
   const BetaManagedAgentsSessionEventUpdated(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsSessionEventSystemMessage extends BetaManagedAgentsSessionEvent {
+final class BetaManagedAgentsSessionEventSystemMessage
+    extends BetaManagedAgentsSessionEvent {
   final BetaManagedAgentsSystemMessageEvent value;
   const BetaManagedAgentsSessionEventSystemMessage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsSessionEventUsage extends BetaManagedAgentsSessionEvent {
+final class BetaManagedAgentsSessionEventUsage
+    extends BetaManagedAgentsSessionEvent {
   final BetaManagedAgentsSessionUsageEvent value;
   const BetaManagedAgentsSessionEventUsage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsSessionEvent] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsSessionEvent extends BetaManagedAgentsSessionEvent {
+final class UnknownBetaManagedAgentsSessionEvent
+    extends BetaManagedAgentsSessionEvent {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsSessionEvent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

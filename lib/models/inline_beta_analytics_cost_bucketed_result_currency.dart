@@ -10,14 +10,18 @@ enum BetaAnalyticsCostBucketedResultCurrency {
 
   static BetaAnalyticsCostBucketedResultCurrency fromJson(String value) {
     switch (value) {
-      case 'USD': return BetaAnalyticsCostBucketedResultCurrency.usd;
-      default: throw ArgumentError('Unknown BetaAnalyticsCostBucketedResultCurrency: $value');
+      case 'USD':
+        return BetaAnalyticsCostBucketedResultCurrency.usd;
+      default:
+        throw ArgumentError(
+            'Unknown BetaAnalyticsCostBucketedResultCurrency: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaAnalyticsCostBucketedResultCurrency.usd: return 'USD';
+      case BetaAnalyticsCostBucketedResultCurrency.usd:
+        return 'USD';
     }
   }
 
@@ -27,26 +31,29 @@ enum BetaAnalyticsCostBucketedResultCurrency {
 
 /// Required enumerated value serialized in the `speed` wire field.
 final class BetaAnalyticsCostBucketedResultSpeedPreset {
-
   final String value;
 
   const BetaAnalyticsCostBucketedResultSpeedPreset._(this.value);
 
   factory BetaAnalyticsCostBucketedResultSpeedPreset.fromJson(String value) =>
-    BetaAnalyticsCostBucketedResultSpeedPreset._(value);
+      BetaAnalyticsCostBucketedResultSpeedPreset._(value);
 
   static const fast = BetaAnalyticsCostBucketedResultSpeedPreset._('fast');
-  static const standard = BetaAnalyticsCostBucketedResultSpeedPreset._('standard');
+  static const standard =
+      BetaAnalyticsCostBucketedResultSpeedPreset._('standard');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is BetaAnalyticsCostBucketedResultSpeedPreset && other.value == value;
+  bool operator ==(Object other) =>
+      other is BetaAnalyticsCostBucketedResultSpeedPreset &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Currency code for the cost amount. Currently always `"USD"`.
@@ -55,14 +62,18 @@ enum BetaAnalyticsCostUsersItemCurrency {
 
   static BetaAnalyticsCostUsersItemCurrency fromJson(String value) {
     switch (value) {
-      case 'USD': return BetaAnalyticsCostUsersItemCurrency.usd;
-      default: throw ArgumentError('Unknown BetaAnalyticsCostUsersItemCurrency: $value');
+      case 'USD':
+        return BetaAnalyticsCostUsersItemCurrency.usd;
+      default:
+        throw ArgumentError(
+            'Unknown BetaAnalyticsCostUsersItemCurrency: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaAnalyticsCostUsersItemCurrency.usd: return 'USD';
+      case BetaAnalyticsCostUsersItemCurrency.usd:
+        return 'USD';
     }
   }
 
@@ -72,25 +83,27 @@ enum BetaAnalyticsCostUsersItemCurrency {
 
 /// Required enumerated value serialized in the `speed` wire field.
 final class BetaAnalyticsCostUsersItemSpeedPreset {
-
   final String value;
 
   const BetaAnalyticsCostUsersItemSpeedPreset._(this.value);
 
   factory BetaAnalyticsCostUsersItemSpeedPreset.fromJson(String value) =>
-    BetaAnalyticsCostUsersItemSpeedPreset._(value);
+      BetaAnalyticsCostUsersItemSpeedPreset._(value);
 
   static const fast = BetaAnalyticsCostUsersItemSpeedPreset._('fast');
   static const standard = BetaAnalyticsCostUsersItemSpeedPreset._('standard');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaAnalyticsCostUsersItemSpeedPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaAnalyticsCostUsersItemSpeedPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional `string` value serialized in the `currency` wire field.
@@ -99,14 +112,18 @@ enum BetaAnalyticsSkillActivityCurrencyUsd {
 
   static BetaAnalyticsSkillActivityCurrencyUsd fromJson(String value) {
     switch (value) {
-      case 'USD': return BetaAnalyticsSkillActivityCurrencyUsd.usd;
-      default: throw ArgumentError('Unknown BetaAnalyticsSkillActivityCurrencyUsd: $value');
+      case 'USD':
+        return BetaAnalyticsSkillActivityCurrencyUsd.usd;
+      default:
+        throw ArgumentError(
+            'Unknown BetaAnalyticsSkillActivityCurrencyUsd: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaAnalyticsSkillActivityCurrencyUsd.usd: return 'USD';
+      case BetaAnalyticsSkillActivityCurrencyUsd.usd:
+        return 'USD';
     }
   }
 
@@ -116,74 +133,83 @@ enum BetaAnalyticsSkillActivityCurrencyUsd {
 
 /// Optional enumerated value serialized in the `share_status` wire field.
 final class BetaAnalyticsSkillActivityShareStatusPreset {
-
   final String value;
 
   const BetaAnalyticsSkillActivityShareStatusPreset._(this.value);
 
   factory BetaAnalyticsSkillActivityShareStatusPreset.fromJson(String value) =>
-    BetaAnalyticsSkillActivityShareStatusPreset._(value);
+      BetaAnalyticsSkillActivityShareStatusPreset._(value);
 
-  static const organization = BetaAnalyticsSkillActivityShareStatusPreset._('organization');
-  static const private = BetaAnalyticsSkillActivityShareStatusPreset._('private');
+  static const organization =
+      BetaAnalyticsSkillActivityShareStatusPreset._('organization');
+  static const private =
+      BetaAnalyticsSkillActivityShareStatusPreset._('private');
   static const public = BetaAnalyticsSkillActivityShareStatusPreset._('public');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is BetaAnalyticsSkillActivityShareStatusPreset && other.value == value;
+  bool operator ==(Object other) =>
+      other is BetaAnalyticsSkillActivityShareStatusPreset &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `speed` wire field.
 final class BetaAnalyticsUsageBucketedResultSpeedPreset {
-
   final String value;
 
   const BetaAnalyticsUsageBucketedResultSpeedPreset._(this.value);
 
   factory BetaAnalyticsUsageBucketedResultSpeedPreset.fromJson(String value) =>
-    BetaAnalyticsUsageBucketedResultSpeedPreset._(value);
+      BetaAnalyticsUsageBucketedResultSpeedPreset._(value);
 
   static const fast = BetaAnalyticsUsageBucketedResultSpeedPreset._('fast');
-  static const standard = BetaAnalyticsUsageBucketedResultSpeedPreset._('standard');
+  static const standard =
+      BetaAnalyticsUsageBucketedResultSpeedPreset._('standard');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is BetaAnalyticsUsageBucketedResultSpeedPreset && other.value == value;
+  bool operator ==(Object other) =>
+      other is BetaAnalyticsUsageBucketedResultSpeedPreset &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `speed` wire field.
 final class BetaAnalyticsUsageUsersItemSpeedPreset {
-
   final String value;
 
   const BetaAnalyticsUsageUsersItemSpeedPreset._(this.value);
 
   factory BetaAnalyticsUsageUsersItemSpeedPreset.fromJson(String value) =>
-    BetaAnalyticsUsageUsersItemSpeedPreset._(value);
+      BetaAnalyticsUsageUsersItemSpeedPreset._(value);
 
   static const fast = BetaAnalyticsUsageUsersItemSpeedPreset._('fast');
   static const standard = BetaAnalyticsUsageUsersItemSpeedPreset._('standard');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaAnalyticsUsageUsersItemSpeedPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaAnalyticsUsageUsersItemSpeedPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Object type. Always `user`.
@@ -192,14 +218,17 @@ enum BetaAnalyticsUserType {
 
   static BetaAnalyticsUserType fromJson(String value) {
     switch (value) {
-      case 'user': return BetaAnalyticsUserType.user;
-      default: throw ArgumentError('Unknown BetaAnalyticsUserType: $value');
+      case 'user':
+        return BetaAnalyticsUserType.user;
+      default:
+        throw ArgumentError('Unknown BetaAnalyticsUserType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaAnalyticsUserType.user: return 'user';
+      case BetaAnalyticsUserType.user:
+        return 'user';
     }
   }
 
@@ -213,14 +242,17 @@ enum BetaAnalyticsUserActorType {
 
   static BetaAnalyticsUserActorType fromJson(String value) {
     switch (value) {
-      case 'user_actor': return BetaAnalyticsUserActorType.userActor;
-      default: throw ArgumentError('Unknown BetaAnalyticsUserActorType: $value');
+      case 'user_actor':
+        return BetaAnalyticsUserActorType.userActor;
+      default:
+        throw ArgumentError('Unknown BetaAnalyticsUserActorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaAnalyticsUserActorType.userActor: return 'user_actor';
+      case BetaAnalyticsUserActorType.userActor:
+        return 'user_actor';
     }
   }
 
@@ -234,14 +266,17 @@ enum BetaAPIErrorType {
 
   static BetaAPIErrorType fromJson(String value) {
     switch (value) {
-      case 'api_error': return BetaAPIErrorType.apiError;
-      default: throw ArgumentError('Unknown BetaAPIErrorType: $value');
+      case 'api_error':
+        return BetaAPIErrorType.apiError;
+      default:
+        throw ArgumentError('Unknown BetaAPIErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaAPIErrorType.apiError: return 'api_error';
+      case BetaAPIErrorType.apiError:
+        return 'api_error';
     }
   }
 
@@ -251,7 +286,6 @@ enum BetaAPIErrorType {
 
 /// Status of the API key.
 final class BetaApiKeyStatus {
-
   final String value;
 
   const BetaApiKeyStatus._(this.value);
@@ -265,12 +299,15 @@ final class BetaApiKeyStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaApiKeyStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaApiKeyStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Object type.
@@ -280,14 +317,17 @@ enum BetaApiKeyType {
 
   static BetaApiKeyType fromJson(String value) {
     switch (value) {
-      case 'api_key': return BetaApiKeyType.apiKey;
-      default: throw ArgumentError('Unknown BetaApiKeyType: $value');
+      case 'api_key':
+        return BetaApiKeyType.apiKey;
+      default:
+        throw ArgumentError('Unknown BetaApiKeyType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaApiKeyType.apiKey: return 'api_key';
+      case BetaApiKeyType.apiKey:
+        return 'api_key';
     }
   }
 

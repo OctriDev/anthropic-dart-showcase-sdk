@@ -10,12 +10,15 @@ class ResponseTextBlock implements SdkJsonModel {
   /// The type of citation returned will depend on the type of document being cited. Citing a PDF results in
   /// `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
   final List<ResponseTextBlockCitationsItem>? citations;
+
   /// Required `string` value serialized in the `text` wire field.
   final String text;
+
   /// Required `string` value serialized in the `type` wire field.
   final ResponseTextBlockType type;
 
-  const ResponseTextBlock({required this.citations, required this.text, required this.type});
+  const ResponseTextBlock(
+      {required this.citations, required this.text, required this.type});
 
   ResponseTextBlock Function({
     List<ResponseTextBlockCitationsItem>? citations,
@@ -27,28 +30,40 @@ class ResponseTextBlock implements SdkJsonModel {
     Object? citations = sdkOmittedValue,
     Object? text = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseTextBlock(
-    citations: identical(
-      citations,
-      sdkOmittedValue,
-    ) ? this.citations : citations as List<ResponseTextBlockCitationsItem>?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseTextBlockType,
-  );
+  }) =>
+      ResponseTextBlock(
+        citations: identical(
+          citations,
+          sdkOmittedValue,
+        )
+            ? this.citations
+            : citations as List<ResponseTextBlockCitationsItem>?,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseTextBlockType,
+      );
 
-  factory ResponseTextBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseTextBlock(
-    citations: (json['citations'] as List?)?.map((e) => ResponseTextBlockCitationsItem.fromJson(e)).toList(),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    type: sdkRequired<ResponseTextBlockType>(
-      json['type'] != null ? ResponseTextBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseTextBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseTextBlock(
+            citations: (json['citations'] as List?)
+                ?.map((e) => ResponseTextBlockCitationsItem.fromJson(e))
+                .toList(),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            type: sdkRequired<ResponseTextBlockType>(
+              json['type'] != null
+                  ? ResponseTextBlockType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'citations': citations?.map((item) => item.toJson()).toList(),
-    'text': text,
-    'type': type.toJson(),
-  };
+        'citations': citations?.map((item) => item.toJson()).toList(),
+        'text': text,
+        'type': type.toJson(),
+      };
 }

@@ -9,11 +9,14 @@ class BetaDataResidencyCreateParams implements SdkJsonModel {
   /// Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string
   /// 'unrestricted' to allow all geos, or a list of specific geos.
   final List<BetaAllowedInferenceGeo>? allowedInferenceGeos;
+
   /// Default inference geo applied when requests omit the parameter. Defaults to 'global' if omitted. Must be a member
   /// of `allowed_inference_geos` unless `allowed_inference_geos` is `"unrestricted"`.
   final BetaInferenceGeo? defaultInferenceGeo;
+
   /// Geographic region for workspace data storage. Immutable after creation. Defaults to 'us' if omitted.
   final BetaWorkspaceGeo? workspaceGeo;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -34,51 +37,74 @@ class BetaDataResidencyCreateParams implements SdkJsonModel {
     Object? allowedInferenceGeos = sdkOmittedValue,
     Object? defaultInferenceGeo = sdkOmittedValue,
     Object? workspaceGeo = sdkOmittedValue,
-  }) => BetaDataResidencyCreateParams(
-    allowedInferenceGeos: identical(
-      allowedInferenceGeos,
-      sdkOmittedValue,
-    ) ? this.allowedInferenceGeos : allowedInferenceGeos as List<BetaAllowedInferenceGeo>?,
-    defaultInferenceGeo: identical(
-      defaultInferenceGeo,
-      sdkOmittedValue,
-    ) ? this.defaultInferenceGeo : defaultInferenceGeo as BetaInferenceGeo?,
-    workspaceGeo: identical(workspaceGeo, sdkOmittedValue) ? this.workspaceGeo : workspaceGeo as BetaWorkspaceGeo?,
-    clear: clear,
-  );
+  }) =>
+      BetaDataResidencyCreateParams(
+        allowedInferenceGeos: identical(
+          allowedInferenceGeos,
+          sdkOmittedValue,
+        )
+            ? this.allowedInferenceGeos
+            : allowedInferenceGeos as List<BetaAllowedInferenceGeo>?,
+        defaultInferenceGeo: identical(
+          defaultInferenceGeo,
+          sdkOmittedValue,
+        )
+            ? this.defaultInferenceGeo
+            : defaultInferenceGeo as BetaInferenceGeo?,
+        workspaceGeo: identical(workspaceGeo, sdkOmittedValue)
+            ? this.workspaceGeo
+            : workspaceGeo as BetaWorkspaceGeo?,
+        clear: clear,
+      );
 
   factory BetaDataResidencyCreateParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaDataResidencyCreateParams(
-    allowedInferenceGeos: (json['allowed_inference_geos'] as List?)?.map(
-      (e) => BetaAllowedInferenceGeo.fromJson(e as String)
-    ).toList(),
-    defaultInferenceGeo: json['default_inference_geo'] != null
-      ? BetaInferenceGeo.fromJson(json['default_inference_geo'] as String)
-      : null,
-    workspaceGeo: json['workspace_geo'] != null ? BetaWorkspaceGeo.fromJson(json['workspace_geo'] as String) : null,
-  ), json);
+      sdkKeepRawJson(
+          BetaDataResidencyCreateParams(
+            allowedInferenceGeos: (json['allowed_inference_geos'] as List?)
+                ?.map((e) => BetaAllowedInferenceGeo.fromJson(e as String))
+                .toList(),
+            defaultInferenceGeo: json['default_inference_geo'] != null
+                ? BetaInferenceGeo.fromJson(
+                    json['default_inference_geo'] as String)
+                : null,
+            workspaceGeo: json['workspace_geo'] != null
+                ? BetaWorkspaceGeo.fromJson(json['workspace_geo'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'allowed_inference_geos', 'default_inference_geo', 'workspace_geo'}),
-    if (allowedInferenceGeos case final value?) 'allowed_inference_geos': value.map((item) => item.toJson()).toList(),
-    if (defaultInferenceGeo case final value?) 'default_inference_geo': value.toJson(),
-    if (workspaceGeo case final value?) 'workspace_geo': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {
+          'allowed_inference_geos',
+          'default_inference_geo',
+          'workspace_geo'
+        }),
+        if (allowedInferenceGeos case final value?)
+          'allowed_inference_geos': value.map((item) => item.toJson()).toList(),
+        if (defaultInferenceGeo case final value?)
+          'default_inference_geo': value.toJson(),
+        if (workspaceGeo case final value?) 'workspace_geo': value.toJson(),
+      };
 }
 
 sealed class BetaWorkspaceCreateParamsDisplayColor extends SdkUnion {
   const BetaWorkspaceCreateParamsDisplayColor();
   factory BetaWorkspaceCreateParamsDisplayColor.fromJson(Object? json) {
-    if (json is String) { return BetaWorkspaceCreateParamsDisplayColorString(json); }
-    throw FormatException("No variant matched for BetaWorkspaceCreateParamsDisplayColor");
+    if (json is String) {
+      return BetaWorkspaceCreateParamsDisplayColorString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaWorkspaceCreateParamsDisplayColor");
   }
 }
 
-final class BetaWorkspaceCreateParamsDisplayColorString extends BetaWorkspaceCreateParamsDisplayColor {
+final class BetaWorkspaceCreateParamsDisplayColorString
+    extends BetaWorkspaceCreateParamsDisplayColor {
   final String value;
   const BetaWorkspaceCreateParamsDisplayColorString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `BetaWorkspaceCreateParams` API schema.
@@ -86,8 +112,10 @@ class BetaWorkspaceCreateParams implements SdkJsonModel {
   /// Data residency configuration for the workspace. If omitted, defaults to `workspace_geo: "us"`,
   /// `allowed_inference_geos: "unrestricted"`, and `default_inference_geo: "global"`.
   final BetaDataResidencyCreateParams? dataResidency;
+
   /// Hex color code representing the Workspace in the Anthropic Console.
   final String? displayColor;
+
   /// ID of the customer-managed encryption key (CMEK) configuration to use for this
   /// Workspace. Setting this field requires CMEK to be enabled for your
   /// organization. When set, data stored for this Workspace is encrypted with the
@@ -100,10 +128,13 @@ class BetaWorkspaceCreateParams implements SdkJsonModel {
   /// rotate key material, rotate the underlying key on your cloud KMS; the
   /// `external_key_id` stays the same.
   final String? externalKeyId;
+
   /// Name of the Workspace.
   final String name;
+
   /// User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
   final Map<String, String>? tags;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -130,44 +161,62 @@ class BetaWorkspaceCreateParams implements SdkJsonModel {
     Object? externalKeyId = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
-  }) => BetaWorkspaceCreateParams(
-    dataResidency: identical(
-      dataResidency,
-      sdkOmittedValue,
-    ) ? this.dataResidency : dataResidency as BetaDataResidencyCreateParams?,
-    displayColor: identical(displayColor, sdkOmittedValue) ? this.displayColor : displayColor as String?,
-    externalKeyId: identical(externalKeyId, sdkOmittedValue) ? this.externalKeyId : externalKeyId as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as Map<String, String>?,
-    clear: clear,
-  );
+  }) =>
+      BetaWorkspaceCreateParams(
+        dataResidency: identical(
+          dataResidency,
+          sdkOmittedValue,
+        )
+            ? this.dataResidency
+            : dataResidency as BetaDataResidencyCreateParams?,
+        displayColor: identical(displayColor, sdkOmittedValue)
+            ? this.displayColor
+            : displayColor as String?,
+        externalKeyId: identical(externalKeyId, sdkOmittedValue)
+            ? this.externalKeyId
+            : externalKeyId as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as Map<String, String>?,
+        clear: clear,
+      );
 
-  factory BetaWorkspaceCreateParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaWorkspaceCreateParams(
-    dataResidency: json['data_residency'] != null ? BetaDataResidencyCreateParams.fromJson(
-      json['data_residency'] as Map<String, dynamic>
-    ) : null,
-    displayColor: json['display_color'] as String?,
-    externalKeyId: json['external_key_id'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    tags: json['tags'] == null ? null : Map<String, dynamic>.from(json['tags'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory BetaWorkspaceCreateParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWorkspaceCreateParams(
+            dataResidency: json['data_residency'] != null
+                ? BetaDataResidencyCreateParams.fromJson(
+                    json['data_residency'] as Map<String, dynamic>)
+                : null,
+            displayColor: json['display_color'] as String?,
+            externalKeyId: json['external_key_id'] as String?,
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            tags: json['tags'] == null
+                ? null
+                : Map<String, dynamic>.from(json['tags'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'data_residency', 'display_color', 'external_key_id', 'tags'}),
-    if (dataResidency case final value?) 'data_residency': value.toJson(),
-    if (displayColor case final value?) 'display_color': value,
-    if (externalKeyId case final value?) 'external_key_id': value,
-    'name': name,
-    if (tags case final value?) 'tags': value,
-  };
+        ...sdkClearedFields(clear, const {
+          'data_residency',
+          'display_color',
+          'external_key_id',
+          'tags'
+        }),
+        if (dataResidency case final value?) 'data_residency': value.toJson(),
+        if (displayColor case final value?) 'display_color': value,
+        if (externalKeyId case final value?) 'external_key_id': value,
+        'name': name,
+        if (tags case final value?) 'tags': value,
+      };
 }
 
 /// Typed representation of the `BetaWorkspaceGeo` API schema.
 final class BetaWorkspaceGeo {
-
   final String value;
 
   const BetaWorkspaceGeo._(this.value);
@@ -178,10 +227,13 @@ final class BetaWorkspaceGeo {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaWorkspaceGeo && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaWorkspaceGeo && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

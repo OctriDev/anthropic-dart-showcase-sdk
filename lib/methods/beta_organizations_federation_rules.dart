@@ -44,24 +44,25 @@ import '../types.dart';
 ///   unless `applies_to_all_workspaces` is true. Additional workspaces can be
 ///   added via the `/federation_rules/{federation_rule_id}/workspaces`
 ///   sub-resource.
-Future<BetaFederationRule>
-    createBetaOrganizationsFederationRules(ClientConfig config,
-        {required String issuerId,
-        required BetaRuleMatch match,
-        required String name,
-        required String oauthScope,
-        required BetaServiceAccountTarget target,
-        List<String>? anthropicBeta,
-        bool? appliesToAllWorkspaces,
-        Map<String, String>? attributes,
-        String? description,
-        int? tokenLifetimeSeconds,
-        String? workspaceId,
-        RequestOptions? requestOptions}) async {
+Future<BetaFederationRule> createBetaOrganizationsFederationRules(
+    ClientConfig config,
+    {required String issuerId,
+    required BetaRuleMatch match,
+    required String name,
+    required String oauthScope,
+    required BetaServiceAccountTarget target,
+    List<String>? anthropicBeta,
+    bool? appliesToAllWorkspaces,
+    Map<String, String>? attributes,
+    String? description,
+    int? tokenLifetimeSeconds,
+    String? workspaceId,
+    RequestOptions? requestOptions}) async {
   validateLength('name', name, min: 1, max: 255);
   validateLength('oauth_scope', oauthScope, min: 1);
   if (tokenLifetimeSeconds != null) {
-    validateRange('token_lifetime_seconds', tokenLifetimeSeconds, min: 60, max: 86400);
+    validateRange('token_lifetime_seconds', tokenLifetimeSeconds,
+        min: 60, max: 86400);
   }
 
   return (await sdkRequest<BetaFederationRule>(
@@ -73,37 +74,55 @@ Future<BetaFederationRule>
             'name': name,
             'oauth_scope': oauthScope,
             'target': target,
-            'applies_to_all_workspaces': SdkUtils.optional(appliesToAllWorkspaces),
+            'applies_to_all_workspaces':
+                SdkUtils.optional(appliesToAllWorkspaces),
             'attributes': SdkUtils.optional(attributes),
             'description': SdkUtils.optional(description),
             'token_lifetime_seconds': SdkUtils.optional(tokenLifetimeSeconds),
             'workspace_id': SdkUtils.optional(workspaceId)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'createBetaOrganizationsFederationRules',
-          fromJsonRaw: (value) => BetaFederationRule.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaFederationRule.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List federation rules
@@ -117,14 +136,14 @@ Future<BetaFederationRule>
 /// [anthropicBeta] Optional header to specify the beta version(s) you want to
 ///   use. To use multiple betas, use a comma separated list like `beta1,beta2` or
 ///   specify the header multiple times for each beta.
-Future<BetaFederationRuleListResponse>
-    listBetaOrganizationsFederationRules(ClientConfig config,
-        {int? limit,
-        String? page,
-        String? issuerId,
-        bool? includeArchived,
-        List<String>? anthropicBeta,
-        RequestOptions? requestOptions}) async {
+Future<BetaFederationRuleListResponse> listBetaOrganizationsFederationRules(
+    ClientConfig config,
+    {int? limit,
+    String? page,
+    String? issuerId,
+    bool? includeArchived,
+    List<String>? anthropicBeta,
+    RequestOptions? requestOptions}) async {
   if (limit != null) {
     validateRange('limit', limit, min: 1, max: 100);
   }
@@ -138,32 +157,48 @@ Future<BetaFederationRuleListResponse>
             'issuer_id': issuerId,
             'include_archived': includeArchived
           },
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'listBetaOrganizationsFederationRules',
-          fromJsonRaw: (value) => BetaFederationRuleListResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaFederationRuleListResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List federation rules
@@ -178,43 +213,38 @@ Future<BetaFederationRuleListResponse>
 ///   use. To use multiple betas, use a comma separated list like `beta1,beta2` or
 ///   specify the header multiple times for each beta.
 Stream<BetaFederationRule> listBetaOrganizationsFederationRulesPaginated(
-  ClientConfig config,
-  {
-    int? limit,
-    String? page,
-    String? issuerId,
-    bool? includeArchived,
-    List<String>? anthropicBeta,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listBetaOrganizationsFederationRulesPages(
-      config,
-      limit: limit,
-      page: page,
-      issuerId: issuerId,
-      includeArchived: includeArchived,
-      anthropicBeta: anthropicBeta,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  int? limit,
+  String? page,
+  String? issuerId,
+  bool? includeArchived,
+  List<String>? anthropicBeta,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listBetaOrganizationsFederationRulesPages(
+    config,
+    limit: limit,
+    page: page,
+    issuerId: issuerId,
+    includeArchived: includeArchived,
+    anthropicBeta: anthropicBeta,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listBetaOrganizationsFederationRulesPaginated], each with the answer it came in.
-Stream<SdkPage<BetaFederationRuleListResponse, BetaFederationRule>> listBetaOrganizationsFederationRulesPages(
-  ClientConfig config,
-  {
-    int? limit,
-    String? page,
-    String? issuerId,
-    bool? includeArchived,
-    List<String>? anthropicBeta,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<BetaFederationRuleListResponse, BetaFederationRule>>
+    listBetaOrganizationsFederationRulesPages(
+  ClientConfig config, {
+  int? limit,
+  String? page,
+  String? issuerId,
+  bool? includeArchived,
+  List<String>? anthropicBeta,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await listBetaOrganizationsFederationRules(
@@ -236,7 +266,6 @@ Stream<SdkPage<BetaFederationRuleListResponse, BetaFederationRule>> listBetaOrga
   }
 }
 
-
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Retrieve a federation
 /// rule by its ID (`fdrl_...`).
@@ -245,40 +274,58 @@ Stream<SdkPage<BetaFederationRuleListResponse, BetaFederationRule>> listBetaOrga
 /// [anthropicBeta] Optional header to specify the beta version(s) you want to
 ///   use. To use multiple betas, use a comma separated list like `beta1,beta2` or
 ///   specify the header multiple times for each beta.
-Future<BetaFederationRule>
-    retrieveBetaOrganizationsFederationRules(ClientConfig config,
-        {required String federationRuleId,
-        List<String>? anthropicBeta,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaFederationRule>('GET',
+Future<BetaFederationRule> retrieveBetaOrganizationsFederationRules(
+    ClientConfig config,
+    {required String federationRuleId,
+    List<String>? anthropicBeta,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<BetaFederationRule>(
+          'GET',
           '/v1/organizations/federation_rules'
-'/${SdkUtils.pathSegment('federation_rule_id', federationRuleId)}?beta=true',
+              '/${SdkUtils.pathSegment('federation_rule_id', federationRuleId)}?beta=true',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'retrieveBetaOrganizationsFederationRules',
-          fromJsonRaw: (value) => BetaFederationRule.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaFederationRule.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '529': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Partially update a
@@ -322,26 +369,28 @@ Future<BetaFederationRule>
 ///   previous one is removed). Rejected with 400 if the rule is enabled for more
 ///   than one workspace; use the
 ///   `/federation_rules/{federation_rule_id}/workspaces` sub-resource instead.
-Future<BetaFederationRule>
-    updateBetaOrganizationsFederationRules(ClientConfig config,
-        {required String federationRuleId,
-        List<String>? anthropicBeta,
-        bool? appliesToAllWorkspaces,
-        Map<String, String>? attributes,
-        String? description,
-        BetaRuleMatch? match,
-        String? name,
-        String? oauthScope,
-        BetaServiceAccountTarget? target,
-        int? tokenLifetimeSeconds,
-        String? workspaceId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaFederationRule>('POST',
+Future<BetaFederationRule> updateBetaOrganizationsFederationRules(
+    ClientConfig config,
+    {required String federationRuleId,
+    List<String>? anthropicBeta,
+    bool? appliesToAllWorkspaces,
+    Map<String, String>? attributes,
+    String? description,
+    BetaRuleMatch? match,
+    String? name,
+    String? oauthScope,
+    BetaServiceAccountTarget? target,
+    int? tokenLifetimeSeconds,
+    String? workspaceId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<BetaFederationRule>(
+          'POST',
           '/v1/organizations/federation_rules'
-'/${SdkUtils.pathSegment('federation_rule_id', federationRuleId)}?beta=true',
+              '/${SdkUtils.pathSegment('federation_rule_id', federationRuleId)}?beta=true',
           config: config,
           body: {
-            'applies_to_all_workspaces': SdkUtils.optional(appliesToAllWorkspaces),
+            'applies_to_all_workspaces':
+                SdkUtils.optional(appliesToAllWorkspaces),
             'attributes': SdkUtils.optional(attributes),
             'description': SdkUtils.optional(description),
             'match': SdkUtils.optional(match),
@@ -351,31 +400,48 @@ Future<BetaFederationRule>
             'token_lifetime_seconds': SdkUtils.optional(tokenLifetimeSeconds),
             'workspace_id': SdkUtils.optional(workspaceId)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'updateBetaOrganizationsFederationRules',
-          fromJsonRaw: (value) => BetaFederationRule.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaFederationRule.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Archive a federation
@@ -388,37 +454,56 @@ Future<BetaFederationRule>
 /// [anthropicBeta] Optional header to specify the beta version(s) you want to
 ///   use. To use multiple betas, use a comma separated list like `beta1,beta2` or
 ///   specify the header multiple times for each beta.
-Future<BetaFederationRule>
-    archiveBetaOrganizationsFederationRules(ClientConfig config,
-        {required String federationRuleId,
-        List<String>? anthropicBeta,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaFederationRule>('POST',
+Future<BetaFederationRule> archiveBetaOrganizationsFederationRules(
+    ClientConfig config,
+    {required String federationRuleId,
+    List<String>? anthropicBeta,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<BetaFederationRule>(
+          'POST',
           '/v1/organizations/federation_rules'
-'/${SdkUtils.pathSegment('federation_rule_id', federationRuleId)}'
-'/archive?beta=true',
+              '/${SdkUtils.pathSegment('federation_rule_id', federationRuleId)}'
+              '/archive?beta=true',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'archiveBetaOrganizationsFederationRules',
-          fromJsonRaw: (value) => BetaFederationRule.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaFederationRule.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '529': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

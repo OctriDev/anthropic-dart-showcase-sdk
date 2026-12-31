@@ -10,79 +10,101 @@ sealed class BetaManagedAgentsUserContentBlock extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaManagedAgentsTextBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsUserContentBlockText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsUserContentBlockText(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsImageBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsUserContentBlockImage(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsUserContentBlockImage(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsDocumentBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsUserContentBlockDocument(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsUserContentBlockDocument(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsRedactedBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsUserContentBlockRedacted(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsUserContentBlockRedacted(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaManagedAgentsUserContentBlockText(BetaManagedAgentsTextBlock.fromJson(json as Map<String, dynamic>));
+      return BetaManagedAgentsUserContentBlockText(
+          BetaManagedAgentsTextBlock.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaManagedAgentsUserContentBlockImage(BetaManagedAgentsImageBlock.fromJson(json as Map<String, dynamic>));
+      return BetaManagedAgentsUserContentBlockImage(
+          BetaManagedAgentsImageBlock.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsUserContentBlockDocument(
-        BetaManagedAgentsDocumentBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsDocumentBlock.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsUserContentBlockRedacted(
-        BetaManagedAgentsRedactedBlock.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsRedactedBlock.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "text",
-        "image",
-        "document",
-        "redacted",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "text",
+          "image",
+          "document",
+          "redacted",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsUserContentBlock(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsUserContentBlock");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsUserContentBlock");
   }
 }
 
-final class BetaManagedAgentsUserContentBlockText extends BetaManagedAgentsUserContentBlock {
+final class BetaManagedAgentsUserContentBlockText
+    extends BetaManagedAgentsUserContentBlock {
   final BetaManagedAgentsTextBlock value;
   const BetaManagedAgentsUserContentBlockText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsUserContentBlockImage extends BetaManagedAgentsUserContentBlock {
+final class BetaManagedAgentsUserContentBlockImage
+    extends BetaManagedAgentsUserContentBlock {
   final BetaManagedAgentsImageBlock value;
   const BetaManagedAgentsUserContentBlockImage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsUserContentBlockDocument extends BetaManagedAgentsUserContentBlock {
+final class BetaManagedAgentsUserContentBlockDocument
+    extends BetaManagedAgentsUserContentBlock {
   final BetaManagedAgentsDocumentBlock value;
   const BetaManagedAgentsUserContentBlockDocument(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsUserContentBlockRedacted extends BetaManagedAgentsUserContentBlock {
+final class BetaManagedAgentsUserContentBlockRedacted
+    extends BetaManagedAgentsUserContentBlock {
   final BetaManagedAgentsRedactedBlock value;
   const BetaManagedAgentsUserContentBlockRedacted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsUserContentBlock] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsUserContentBlock extends BetaManagedAgentsUserContentBlock {
+final class UnknownBetaManagedAgentsUserContentBlock
+    extends BetaManagedAgentsUserContentBlock {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsUserContentBlock(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

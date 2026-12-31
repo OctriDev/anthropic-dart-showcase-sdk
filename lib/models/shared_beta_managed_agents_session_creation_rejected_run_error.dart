@@ -8,10 +8,12 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsSessionCreationRejectedRunError implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionCreationRejectedRunErrorType type;
+
   /// Human-readable error description.
   final String message;
 
-  const BetaManagedAgentsSessionCreationRejectedRunError({required this.type, required this.message});
+  const BetaManagedAgentsSessionCreationRejectedRunError(
+      {required this.type, required this.message});
 
   BetaManagedAgentsSessionCreationRejectedRunError Function({
     BetaManagedAgentsSessionCreationRejectedRunErrorType type,
@@ -21,25 +23,35 @@ class BetaManagedAgentsSessionCreationRejectedRunError implements SdkJsonModel {
   BetaManagedAgentsSessionCreationRejectedRunError _copyWith({
     Object? type = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => BetaManagedAgentsSessionCreationRejectedRunError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSessionCreationRejectedRunErrorType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  }) =>
+      BetaManagedAgentsSessionCreationRejectedRunError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSessionCreationRejectedRunErrorType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory BetaManagedAgentsSessionCreationRejectedRunError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSessionCreationRejectedRunError(
-    type: sdkRequired<BetaManagedAgentsSessionCreationRejectedRunErrorType>(
-      json['type'] != null
-        ? BetaManagedAgentsSessionCreationRejectedRunErrorType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory BetaManagedAgentsSessionCreationRejectedRunError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSessionCreationRejectedRunError(
+            type: sdkRequired<
+                BetaManagedAgentsSessionCreationRejectedRunErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSessionCreationRejectedRunErrorType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'message': message,
-  };
+        'type': type.toJson(),
+        'message': message,
+      };
 }

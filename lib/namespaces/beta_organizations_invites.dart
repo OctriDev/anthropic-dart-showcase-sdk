@@ -6,6 +6,7 @@ part of '../anthropic.dart';
 class BetaOrganizationsInvitesNamespace {
   final ClientConfig _config;
   BetaOrganizationsInvitesNamespace(ClientConfig config) : _config = config;
+
   /// Invite a user to join the organization by email. On plans that draw members from a finite pool of purchased seats,
   /// the invite automatically consumes a seat from the lowest tier with availability; there is no seat-tier parameter.
   /// When no seat is free the request fails with a 400 error rather than purchasing a seat.
@@ -68,7 +69,7 @@ class BetaOrganizationsInvitesNamespace {
   /// Delete a pending invite.
   Future<BetaDeleteInviteResponse> delete(
       {required String inviteId, RequestOptions? requestOptions}) async {
-    return invites_methods.deleteBetaOrganizationsInvites(_config, inviteId: inviteId, requestOptions: requestOptions);
+    return invites_methods.deleteBetaOrganizationsInvites(_config,
+        inviteId: inviteId, requestOptions: requestOptions);
   }
-
 }

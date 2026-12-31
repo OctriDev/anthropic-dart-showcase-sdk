@@ -21,63 +21,75 @@ sealed class BetaManagedAgentsCredentialUpdateAuth extends SdkUnion {
         }
       } catch (_) {}
       try {
-        final value = BetaManagedAgentsEnvironmentVariableUpdateParams.fromJson(json);
+        final value =
+            BetaManagedAgentsEnvironmentVariableUpdateParams.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsCredentialUpdateAuthEnvironmentVariableParams(value);
+          return BetaManagedAgentsCredentialUpdateAuthEnvironmentVariableParams(
+              value);
         }
       } catch (_) {}
     }
     try {
       return BetaManagedAgentsCredentialUpdateAuthMcpOauthParams(
-        BetaManagedAgentsMcpOauthUpdateParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsMcpOauthUpdateParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsCredentialUpdateAuthStaticBearerParams(
-        BetaManagedAgentsStaticBearerUpdateParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsStaticBearerUpdateParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsCredentialUpdateAuthEnvironmentVariableParams(
-        BetaManagedAgentsEnvironmentVariableUpdateParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsEnvironmentVariableUpdateParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "mcp_oauth",
-        "static_bearer",
-        "environment_variable",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "mcp_oauth",
+          "static_bearer",
+          "environment_variable",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsCredentialUpdateAuth(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsCredentialUpdateAuth");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsCredentialUpdateAuth");
   }
 }
 
-final class BetaManagedAgentsCredentialUpdateAuthMcpOauthParams extends BetaManagedAgentsCredentialUpdateAuth {
+final class BetaManagedAgentsCredentialUpdateAuthMcpOauthParams
+    extends BetaManagedAgentsCredentialUpdateAuth {
   final BetaManagedAgentsMcpOauthUpdateParams value;
   const BetaManagedAgentsCredentialUpdateAuthMcpOauthParams(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsCredentialUpdateAuthStaticBearerParams extends BetaManagedAgentsCredentialUpdateAuth {
+final class BetaManagedAgentsCredentialUpdateAuthStaticBearerParams
+    extends BetaManagedAgentsCredentialUpdateAuth {
   final BetaManagedAgentsStaticBearerUpdateParams value;
   const BetaManagedAgentsCredentialUpdateAuthStaticBearerParams(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsCredentialUpdateAuthEnvironmentVariableParams
-  extends BetaManagedAgentsCredentialUpdateAuth {
+    extends BetaManagedAgentsCredentialUpdateAuth {
   final BetaManagedAgentsEnvironmentVariableUpdateParams value;
-  const BetaManagedAgentsCredentialUpdateAuthEnvironmentVariableParams(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsCredentialUpdateAuthEnvironmentVariableParams(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsCredentialUpdateAuth] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsCredentialUpdateAuth extends BetaManagedAgentsCredentialUpdateAuth {
+final class UnknownBetaManagedAgentsCredentialUpdateAuth
+    extends BetaManagedAgentsCredentialUpdateAuth {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsCredentialUpdateAuth(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -8,33 +8,45 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsServerToolUsage implements SdkJsonModel {
   /// Number of server-executed web search requests.
   final int? webSearchRequests;
+
   /// Number of server-executed web fetch requests.
   final int? webFetchRequests;
 
-  const BetaManagedAgentsServerToolUsage({this.webSearchRequests, this.webFetchRequests});
+  const BetaManagedAgentsServerToolUsage(
+      {this.webSearchRequests, this.webFetchRequests});
 
-  BetaManagedAgentsServerToolUsage Function({int? webSearchRequests, int? webFetchRequests}) get copyWith => _copyWith;
+  BetaManagedAgentsServerToolUsage Function(
+      {int? webSearchRequests,
+      int? webFetchRequests}) get copyWith => _copyWith;
 
   BetaManagedAgentsServerToolUsage _copyWith({
     Object? webSearchRequests = sdkOmittedValue,
     Object? webFetchRequests = sdkOmittedValue,
-  }) => BetaManagedAgentsServerToolUsage(
-    webSearchRequests: identical(
-      webSearchRequests,
-      sdkOmittedValue,
-    ) ? this.webSearchRequests : webSearchRequests as int?,
-    webFetchRequests: identical(webFetchRequests, sdkOmittedValue) ? this.webFetchRequests : webFetchRequests as int?,
-  );
+  }) =>
+      BetaManagedAgentsServerToolUsage(
+        webSearchRequests: identical(
+          webSearchRequests,
+          sdkOmittedValue,
+        )
+            ? this.webSearchRequests
+            : webSearchRequests as int?,
+        webFetchRequests: identical(webFetchRequests, sdkOmittedValue)
+            ? this.webFetchRequests
+            : webFetchRequests as int?,
+      );
 
-  factory BetaManagedAgentsServerToolUsage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsServerToolUsage(
-    webSearchRequests: (json['web_search_requests'] as num?)?.toInt(),
-    webFetchRequests: (json['web_fetch_requests'] as num?)?.toInt(),
-  ), json);
+  factory BetaManagedAgentsServerToolUsage.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsServerToolUsage(
+            webSearchRequests: (json['web_search_requests'] as num?)?.toInt(),
+            webFetchRequests: (json['web_fetch_requests'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (webSearchRequests case final value?) 'web_search_requests': value,
-    if (webFetchRequests case final value?) 'web_fetch_requests': value,
-  };
+        if (webSearchRequests case final value?) 'web_search_requests': value,
+        if (webFetchRequests case final value?) 'web_fetch_requests': value,
+      };
 }

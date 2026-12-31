@@ -14,25 +14,31 @@ class BetaDiagnostics implements SdkJsonModel {
 
   const BetaDiagnostics({required this.cacheMissReason});
 
-  BetaDiagnostics Function({BetaDiagnosticsCacheMissReason? cacheMissReason}) get copyWith => _copyWith;
+  BetaDiagnostics Function({BetaDiagnosticsCacheMissReason? cacheMissReason})
+      get copyWith => _copyWith;
 
-  BetaDiagnostics _copyWith({Object? cacheMissReason = sdkOmittedValue}) => BetaDiagnostics(
-    cacheMissReason: identical(
-      cacheMissReason,
-      sdkOmittedValue,
-    ) ? this.cacheMissReason : cacheMissReason as BetaDiagnosticsCacheMissReason?,
-  );
+  BetaDiagnostics _copyWith({Object? cacheMissReason = sdkOmittedValue}) =>
+      BetaDiagnostics(
+        cacheMissReason: identical(
+          cacheMissReason,
+          sdkOmittedValue,
+        )
+            ? this.cacheMissReason
+            : cacheMissReason as BetaDiagnosticsCacheMissReason?,
+      );
 
-  factory BetaDiagnostics.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaDiagnostics(
-    cacheMissReason: json['cache_miss_reason'] != null
-      ? BetaDiagnosticsCacheMissReason.fromJson(json['cache_miss_reason'])
-      : null,
-  ), json);
+  factory BetaDiagnostics.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaDiagnostics(
+        cacheMissReason: json['cache_miss_reason'] != null
+            ? BetaDiagnosticsCacheMissReason.fromJson(json['cache_miss_reason'])
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cache_miss_reason': cacheMissReason?.toJson(),
-  };
+        'cache_miss_reason': cacheMissReason?.toJson(),
+      };
 }
 
 sealed class BetaDiagnosticsCacheMissReason extends SdkUnion {
@@ -41,19 +47,27 @@ sealed class BetaDiagnosticsCacheMissReason extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaCacheMissModelChanged.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDiagnosticsCacheMissReasonModelChanged(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaDiagnosticsCacheMissReasonModelChanged(value);
+        }
       } catch (_) {}
       try {
         final value = BetaCacheMissSystemChanged.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDiagnosticsCacheMissReasonSystemChanged(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaDiagnosticsCacheMissReasonSystemChanged(value);
+        }
       } catch (_) {}
       try {
         final value = BetaCacheMissToolsChanged.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDiagnosticsCacheMissReasonToolsChanged(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaDiagnosticsCacheMissReasonToolsChanged(value);
+        }
       } catch (_) {}
       try {
         final value = BetaCacheMissMessagesChanged.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDiagnosticsCacheMissReasonMessagesChanged(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaDiagnosticsCacheMissReasonMessagesChanged(value);
+        }
       } catch (_) {}
       try {
         final value = BetaCacheMissPreviousMessageNotFound.fromJson(json);
@@ -63,109 +77,129 @@ sealed class BetaDiagnosticsCacheMissReason extends SdkUnion {
       } catch (_) {}
       try {
         final value = BetaCacheMissUnavailable.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDiagnosticsCacheMissReasonUnavailable(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaDiagnosticsCacheMissReasonUnavailable(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaDiagnosticsCacheMissReasonModelChanged(
-        BetaCacheMissModelChanged.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheMissModelChanged.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaDiagnosticsCacheMissReasonSystemChanged(
-        BetaCacheMissSystemChanged.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheMissSystemChanged.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaDiagnosticsCacheMissReasonToolsChanged(
-        BetaCacheMissToolsChanged.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheMissToolsChanged.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaDiagnosticsCacheMissReasonMessagesChanged(
-        BetaCacheMissMessagesChanged.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheMissMessagesChanged.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaDiagnosticsCacheMissReasonPreviousMessageNotFound(
-        BetaCacheMissPreviousMessageNotFound.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheMissPreviousMessageNotFound.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaDiagnosticsCacheMissReasonUnavailable(BetaCacheMissUnavailable.fromJson(json as Map<String, dynamic>));
+      return BetaDiagnosticsCacheMissReasonUnavailable(
+          BetaCacheMissUnavailable.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "messages_changed",
-        "model_changed",
-        "previous_message_not_found",
-        "system_changed",
-        "tools_changed",
-        "unavailable",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "messages_changed",
+          "model_changed",
+          "previous_message_not_found",
+          "system_changed",
+          "tools_changed",
+          "unavailable",
+        }.contains(json["type"])) {
       return UnknownBetaDiagnosticsCacheMissReason(json);
     }
-    throw FormatException("No variant matched for BetaDiagnosticsCacheMissReason");
+    throw FormatException(
+        "No variant matched for BetaDiagnosticsCacheMissReason");
   }
 }
 
-final class BetaDiagnosticsCacheMissReasonModelChanged extends BetaDiagnosticsCacheMissReason {
+final class BetaDiagnosticsCacheMissReasonModelChanged
+    extends BetaDiagnosticsCacheMissReason {
   final BetaCacheMissModelChanged value;
   const BetaDiagnosticsCacheMissReasonModelChanged(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaDiagnosticsCacheMissReasonSystemChanged extends BetaDiagnosticsCacheMissReason {
+final class BetaDiagnosticsCacheMissReasonSystemChanged
+    extends BetaDiagnosticsCacheMissReason {
   final BetaCacheMissSystemChanged value;
   const BetaDiagnosticsCacheMissReasonSystemChanged(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaDiagnosticsCacheMissReasonToolsChanged extends BetaDiagnosticsCacheMissReason {
+final class BetaDiagnosticsCacheMissReasonToolsChanged
+    extends BetaDiagnosticsCacheMissReason {
   final BetaCacheMissToolsChanged value;
   const BetaDiagnosticsCacheMissReasonToolsChanged(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaDiagnosticsCacheMissReasonMessagesChanged extends BetaDiagnosticsCacheMissReason {
+final class BetaDiagnosticsCacheMissReasonMessagesChanged
+    extends BetaDiagnosticsCacheMissReason {
   final BetaCacheMissMessagesChanged value;
   const BetaDiagnosticsCacheMissReasonMessagesChanged(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaDiagnosticsCacheMissReasonPreviousMessageNotFound extends BetaDiagnosticsCacheMissReason {
+final class BetaDiagnosticsCacheMissReasonPreviousMessageNotFound
+    extends BetaDiagnosticsCacheMissReason {
   final BetaCacheMissPreviousMessageNotFound value;
   const BetaDiagnosticsCacheMissReasonPreviousMessageNotFound(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaDiagnosticsCacheMissReasonUnavailable extends BetaDiagnosticsCacheMissReason {
+final class BetaDiagnosticsCacheMissReasonUnavailable
+    extends BetaDiagnosticsCacheMissReason {
   final BetaCacheMissUnavailable value;
   const BetaDiagnosticsCacheMissReasonUnavailable(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaDiagnosticsCacheMissReason] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaDiagnosticsCacheMissReason extends BetaDiagnosticsCacheMissReason {
+final class UnknownBetaDiagnosticsCacheMissReason
+    extends BetaDiagnosticsCacheMissReason {
   final Map<String, dynamic> raw;
   const UnknownBetaDiagnosticsCacheMissReason(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 sealed class BetaDiagnosticsParamPreviousMessageId extends SdkUnion {
   const BetaDiagnosticsParamPreviousMessageId();
   factory BetaDiagnosticsParamPreviousMessageId.fromJson(Object? json) {
-    if (json is String) { return BetaDiagnosticsParamPreviousMessageIdString(json); }
-    throw FormatException("No variant matched for BetaDiagnosticsParamPreviousMessageId");
+    if (json is String) {
+      return BetaDiagnosticsParamPreviousMessageIdString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaDiagnosticsParamPreviousMessageId");
   }
 }
 
-final class BetaDiagnosticsParamPreviousMessageIdString extends BetaDiagnosticsParamPreviousMessageId {
+final class BetaDiagnosticsParamPreviousMessageIdString
+    extends BetaDiagnosticsParamPreviousMessageId {
   final String value;
   const BetaDiagnosticsParamPreviousMessageIdString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Request-level diagnostics. Currently carries the previous response
@@ -175,28 +209,37 @@ class BetaDiagnosticsParam implements SdkJsonModel {
   /// fingerprint against this one and returns `diagnostics.cache_miss_reason` when the prompt-cache prefix could not be
   /// reused. Pass `null` on the first turn to opt in without a prior message to compare.
   final String? previousMessageId;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
   const BetaDiagnosticsParam({this.previousMessageId, this.clear = const {}});
 
-  BetaDiagnosticsParam Function({String? previousMessageId}) get copyWith => _copyWith;
+  BetaDiagnosticsParam Function({String? previousMessageId}) get copyWith =>
+      _copyWith;
 
-  BetaDiagnosticsParam _copyWith({Object? previousMessageId = sdkOmittedValue}) => BetaDiagnosticsParam(
-    previousMessageId: identical(
-      previousMessageId,
-      sdkOmittedValue,
-    ) ? this.previousMessageId : previousMessageId as String?,
-    clear: clear,
-  );
+  BetaDiagnosticsParam _copyWith(
+          {Object? previousMessageId = sdkOmittedValue}) =>
+      BetaDiagnosticsParam(
+        previousMessageId: identical(
+          previousMessageId,
+          sdkOmittedValue,
+        )
+            ? this.previousMessageId
+            : previousMessageId as String?,
+        clear: clear,
+      );
 
-  factory BetaDiagnosticsParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaDiagnosticsParam(
-    previousMessageId: json['previous_message_id'] as String?,
-  ), json);
+  factory BetaDiagnosticsParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaDiagnosticsParam(
+            previousMessageId: json['previous_message_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'previous_message_id'}),
-    if (previousMessageId case final value?) 'previous_message_id': value,
-  };
+        ...sdkClearedFields(clear, const {'previous_message_id'}),
+        if (previousMessageId case final value?) 'previous_message_id': value,
+      };
 }

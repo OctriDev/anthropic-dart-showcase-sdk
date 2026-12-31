@@ -7,7 +7,9 @@ part of 'shared_tool.dart';
 sealed class ToolType extends SdkUnion {
   const ToolType();
   factory ToolType.fromJson(Object? json) {
-    try { return ToolTypeCustomModel(ToolTypeCustom.fromJson(json as String)); } catch (_) {}
+    try {
+      return ToolTypeCustomModel(ToolTypeCustom.fromJson(json as String));
+    } catch (_) {}
     throw FormatException("No variant matched for ToolType");
   }
 }
@@ -15,14 +17,20 @@ sealed class ToolType extends SdkUnion {
 final class ToolTypeCustomModel extends ToolType {
   final ToolTypeCustom value;
   const ToolTypeCustomModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 sealed class ToolCacheControl extends SdkUnion {
   const ToolCacheControl();
   factory ToolCacheControl.fromJson(Object? json) {
-    try { return ToolCacheControlEphemeral(CacheControlEphemeral.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    try {
+      return ToolCacheControlEphemeral(
+          CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownToolCacheControl(json);
     }
     throw FormatException("No variant matched for ToolCacheControl");
@@ -32,48 +40,61 @@ sealed class ToolCacheControl extends SdkUnion {
 final class ToolCacheControlEphemeral extends ToolCacheControl {
   final CacheControlEphemeral value;
   const ToolCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ToolCacheControl] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownToolCacheControl extends ToolCacheControl {
   final Map<String, dynamic> raw;
   const UnknownToolCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Typed representation of the `Tool` API schema.
 class Tool implements SdkJsonModel {
   /// Optional API value serialized in the `type` wire field.
   final ToolTypeCustom? type;
+
   /// Description of what this tool does.
   /// Tool descriptions should be as detailed as possible. The more information that the model has about what the tool
   /// is and how to use it, the better it will perform. You can use natural language descriptions to reinforce important
   /// aspects of the tool input JSON schema.
   final String? description;
+
   /// Name of the tool.
   /// This is how the tool will be called by the model and in `tool_use` blocks.
   final String name;
+
   /// [JSON schema](https://json-schema.org/draft/2020-12) for this tool's input.
   /// This defines the shape of the `input` that your tool accepts and that the model will produce.
   final InputSchema inputSchema;
+
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
+
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
+
   /// Enable eager input streaming for this tool. When true, tool input parameters will be streamed incrementally as
   /// they are generated, and types will be inferred on-the-fly rather than buffering the full JSON output. When false,
   /// streaming is disabled for this tool even if the fine-grained-tool-streaming beta is active. When null (default),
   /// uses the default behavior based on beta headers.
   final bool? eagerInputStreaming;
+
   /// Optional array value serialized in the `allowed_callers` wire field.
   final List<AllowedCaller>? allowedCallers;
+
   /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
   /// tool search.
   final bool? deferLoading;
+
   /// Optional array value serialized in the `input_examples` wire field.
   final List<Map<String, dynamic>>? inputExamples;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -115,59 +136,92 @@ class Tool implements SdkJsonModel {
     Object? allowedCallers = sdkOmittedValue,
     Object? deferLoading = sdkOmittedValue,
     Object? inputExamples = sdkOmittedValue,
-  }) => Tool(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ToolTypeCustom?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    inputSchema: identical(inputSchema, sdkOmittedValue) ? this.inputSchema : inputSchema as InputSchema,
-    cacheControl: identical(cacheControl, sdkOmittedValue) ? this.cacheControl : cacheControl as CacheControlEphemeral?,
-    strict: identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
-    eagerInputStreaming: identical(
-      eagerInputStreaming,
-      sdkOmittedValue,
-    ) ? this.eagerInputStreaming : eagerInputStreaming as bool?,
-    allowedCallers: identical(
-      allowedCallers,
-      sdkOmittedValue,
-    ) ? this.allowedCallers : allowedCallers as List<AllowedCaller>?,
-    deferLoading: identical(deferLoading, sdkOmittedValue) ? this.deferLoading : deferLoading as bool?,
-    inputExamples: identical(
-      inputExamples,
-      sdkOmittedValue,
-    ) ? this.inputExamples : inputExamples as List<Map<String, dynamic>>?,
-    clear: clear,
-  );
+  }) =>
+      Tool(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ToolTypeCustom?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        inputSchema: identical(inputSchema, sdkOmittedValue)
+            ? this.inputSchema
+            : inputSchema as InputSchema,
+        cacheControl: identical(cacheControl, sdkOmittedValue)
+            ? this.cacheControl
+            : cacheControl as CacheControlEphemeral?,
+        strict:
+            identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
+        eagerInputStreaming: identical(
+          eagerInputStreaming,
+          sdkOmittedValue,
+        )
+            ? this.eagerInputStreaming
+            : eagerInputStreaming as bool?,
+        allowedCallers: identical(
+          allowedCallers,
+          sdkOmittedValue,
+        )
+            ? this.allowedCallers
+            : allowedCallers as List<AllowedCaller>?,
+        deferLoading: identical(deferLoading, sdkOmittedValue)
+            ? this.deferLoading
+            : deferLoading as bool?,
+        inputExamples: identical(
+          inputExamples,
+          sdkOmittedValue,
+        )
+            ? this.inputExamples
+            : inputExamples as List<Map<String, dynamic>>?,
+        clear: clear,
+      );
 
-  factory Tool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Tool(
-    type: json['type'] != null ? ToolTypeCustom.fromJson(json['type'] as String) : null,
-    description: json['description'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    inputSchema: sdkRequired<InputSchema>(
-      json['input_schema'] != null ? InputSchema.fromJson(json['input_schema'] as Map<String, dynamic>) : null,
-      'input_schema',
-    ),
-    cacheControl: json['cache_control'] != null ? CacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    strict: json['strict'] as bool?,
-    eagerInputStreaming: json['eager_input_streaming'] as bool?,
-    allowedCallers: (json['allowed_callers'] as List?)?.map((e) => AllowedCaller.fromJson(e as String)).toList(),
-    deferLoading: json['defer_loading'] as bool?,
-    inputExamples: (json['input_examples'] as List?)?.map((e) => e as Map<String, dynamic>).toList(),
-  ), json);
+  factory Tool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Tool(
+        type: json['type'] != null
+            ? ToolTypeCustom.fromJson(json['type'] as String)
+            : null,
+        description: json['description'] as String?,
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        inputSchema: sdkRequired<InputSchema>(
+          json['input_schema'] != null
+              ? InputSchema.fromJson(
+                  json['input_schema'] as Map<String, dynamic>)
+              : null,
+          'input_schema',
+        ),
+        cacheControl: json['cache_control'] != null
+            ? CacheControlEphemeral.fromJson(
+                json['cache_control'] as Map<String, dynamic>)
+            : null,
+        strict: json['strict'] as bool?,
+        eagerInputStreaming: json['eager_input_streaming'] as bool?,
+        allowedCallers: (json['allowed_callers'] as List?)
+            ?.map((e) => AllowedCaller.fromJson(e as String))
+            .toList(),
+        deferLoading: json['defer_loading'] as bool?,
+        inputExamples: (json['input_examples'] as List?)
+            ?.map((e) => e as Map<String, dynamic>)
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'type', 'cache_control', 'eager_input_streaming'}),
-    if (type case final value?) 'type': value.toJson(),
-    if (description case final value?) 'description': value,
-    'name': name,
-    'input_schema': inputSchema.toJson(),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (strict case final value?) 'strict': value,
-    if (eagerInputStreaming case final value?) 'eager_input_streaming': value,
-    if (allowedCallers case final value?) 'allowed_callers': value.map((item) => item.toJson()).toList(),
-    if (deferLoading case final value?) 'defer_loading': value,
-    if (inputExamples case final value?) 'input_examples': value,
-  };
+        ...sdkClearedFields(
+            clear, const {'type', 'cache_control', 'eager_input_streaming'}),
+        if (type case final value?) 'type': value.toJson(),
+        if (description case final value?) 'description': value,
+        'name': name,
+        'input_schema': inputSchema.toJson(),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (strict case final value?) 'strict': value,
+        if (eagerInputStreaming case final value?)
+          'eager_input_streaming': value,
+        if (allowedCallers case final value?)
+          'allowed_callers': value.map((item) => item.toJson()).toList(),
+        if (deferLoading case final value?) 'defer_loading': value,
+        if (inputExamples case final value?) 'input_examples': value,
+      };
 }

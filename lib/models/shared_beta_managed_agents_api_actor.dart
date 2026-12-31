@@ -8,32 +8,47 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsApiActor implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsApiActorType type;
+
   /// ID of the API key that performed the write. This identifies the key, not the secret.
   final String apiKeyId;
 
   const BetaManagedAgentsApiActor({required this.type, required this.apiKeyId});
 
-  BetaManagedAgentsApiActor Function({BetaManagedAgentsApiActorType type, String apiKeyId}) get copyWith => _copyWith;
+  BetaManagedAgentsApiActor Function(
+      {BetaManagedAgentsApiActorType type,
+      String apiKeyId}) get copyWith => _copyWith;
 
   BetaManagedAgentsApiActor _copyWith({
     Object? type = sdkOmittedValue,
     Object? apiKeyId = sdkOmittedValue,
-  }) => BetaManagedAgentsApiActor(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsApiActorType,
-    apiKeyId: identical(apiKeyId, sdkOmittedValue) ? this.apiKeyId : apiKeyId as String,
-  );
+  }) =>
+      BetaManagedAgentsApiActor(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsApiActorType,
+        apiKeyId: identical(apiKeyId, sdkOmittedValue)
+            ? this.apiKeyId
+            : apiKeyId as String,
+      );
 
-  factory BetaManagedAgentsApiActor.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaManagedAgentsApiActor(
-    type: sdkRequired<BetaManagedAgentsApiActorType>(
-      json['type'] != null ? BetaManagedAgentsApiActorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    apiKeyId: sdkRequired<String>(json['api_key_id'] as String?, 'api_key_id'),
-  ), json);
+  factory BetaManagedAgentsApiActor.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsApiActor(
+            type: sdkRequired<BetaManagedAgentsApiActorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsApiActorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            apiKeyId: sdkRequired<String>(
+                json['api_key_id'] as String?, 'api_key_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'api_key_id': apiKeyId,
-  };
+        'type': type.toJson(),
+        'api_key_id': apiKeyId,
+      };
 }

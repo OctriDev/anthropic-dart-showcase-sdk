@@ -8,10 +8,13 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsSessionErrorEvent implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionErrorEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// Timestamp when the error occurred.
   final String processedAt;
+
   /// Required object value serialized in the `error` wire field.
   final BetaManagedAgentsSessionErrorEventError error;
 
@@ -34,32 +37,49 @@ class BetaManagedAgentsSessionErrorEvent implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? processedAt = sdkOmittedValue,
     Object? error = sdkOmittedValue,
-  }) => BetaManagedAgentsSessionErrorEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSessionErrorEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String,
-    error: identical(error, sdkOmittedValue) ? this.error : error as BetaManagedAgentsSessionErrorEventError,
-  );
+  }) =>
+      BetaManagedAgentsSessionErrorEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSessionErrorEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as BetaManagedAgentsSessionErrorEventError,
+      );
 
-  factory BetaManagedAgentsSessionErrorEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSessionErrorEvent(
-    type: sdkRequired<BetaManagedAgentsSessionErrorEventType>(
-      json['type'] != null ? BetaManagedAgentsSessionErrorEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    processedAt: sdkRequired<String>(json['processed_at'] as String?, 'processed_at'),
-    error: sdkRequired<BetaManagedAgentsSessionErrorEventError>(
-      json['error'] != null ? BetaManagedAgentsSessionErrorEventError.fromJson(json['error']) : null,
-      'error',
-    ),
-  ), json);
+  factory BetaManagedAgentsSessionErrorEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSessionErrorEvent(
+            type: sdkRequired<BetaManagedAgentsSessionErrorEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSessionErrorEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            processedAt: sdkRequired<String>(
+                json['processed_at'] as String?, 'processed_at'),
+            error: sdkRequired<BetaManagedAgentsSessionErrorEventError>(
+              json['error'] != null
+                  ? BetaManagedAgentsSessionErrorEventError.fromJson(
+                      json['error'])
+                  : null,
+              'error',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'processed_at': processedAt,
-    'error': error.toJson(),
-  };
+        'type': type.toJson(),
+        'id': id,
+        'processed_at': processedAt,
+        'error': error.toJson(),
+      };
 }

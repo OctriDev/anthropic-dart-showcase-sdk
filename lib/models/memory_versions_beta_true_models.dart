@@ -8,6 +8,7 @@ part of 'memory_versions_beta_true.dart';
 class BetaManagedAgentsListMemoryVersionsResult implements SdkJsonModel {
   /// One page of `memory_version` objects, ordered by `created_at` descending (newest first), with `id` as tiebreak.
   final List<BetaManagedAgentsMemoryVersion>? data;
+
   /// Opaque cursor for the next page (a `page_...` value), or `null` if there are no more results. Pass as `page` on
   /// the next request.
   final String? nextPage;
@@ -22,22 +23,32 @@ class BetaManagedAgentsListMemoryVersionsResult implements SdkJsonModel {
   BetaManagedAgentsListMemoryVersionsResult _copyWith({
     Object? data = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaManagedAgentsListMemoryVersionsResult(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaManagedAgentsMemoryVersion>?,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaManagedAgentsListMemoryVersionsResult(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaManagedAgentsMemoryVersion>?,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaManagedAgentsListMemoryVersionsResult.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsListMemoryVersionsResult(
-    data: (json['data'] as List?)?.map(
-      (e) => BetaManagedAgentsMemoryVersion.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaManagedAgentsListMemoryVersionsResult.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsListMemoryVersionsResult(
+            data: (json['data'] as List?)
+                ?.map((e) => BetaManagedAgentsMemoryVersion.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-    if (nextPage case final value?) 'next_page': value,
-  };
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+        if (nextPage case final value?) 'next_page': value,
+      };
 }

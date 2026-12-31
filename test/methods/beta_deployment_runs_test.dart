@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_deployment_runs.dart' as beta_deployment_runs_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_deployment_runs.dart'
+    as beta_deployment_runs_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -28,7 +30,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaDeploymentRuns answers 400 with its declared error body', () async {
+    test('listBetaDeploymentRuns answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listBetaDeploymentRuns', '400');
       await example.expectError(
         400,
@@ -51,7 +54,8 @@ void main() {
 
     test('retrieveBetaDeploymentRuns', () async {
       final example = MethodExample('retrieveBetaDeploymentRuns');
-      final actual = await beta_deployment_runs_methods.retrieveBetaDeploymentRuns(
+      final actual =
+          await beta_deployment_runs_methods.retrieveBetaDeploymentRuns(
         config,
         deploymentRunId: 'deployment_run-1',
         anthropicBeta: ['anthropic-beta'],
@@ -60,7 +64,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaDeploymentRuns answers 400 with its declared error body', () async {
+    test('retrieveBetaDeploymentRuns answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveBetaDeploymentRuns', '400');
       await example.expectError(
         400,

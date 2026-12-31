@@ -2,24 +2,34 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_organizations_analytics_user_usage_report.dart' as beta_organizations_analytics_user_usage_report_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_organizations_analytics_user_usage_report.dart'
+    as beta_organizations_analytics_user_usage_report_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
 void main() {
   groupMethodTests('beta_organizations_analytics_user_usage_report', (config) {
     test('retrieveBetaOrganizationsAnalyticsUserUsageReport', () async {
-      final example = MethodExample('retrieveBetaOrganizationsAnalyticsUserUsageReport');
-      final actual = await beta_organizations_analytics_user_usage_report_methods.retrieveBetaOrganizationsAnalyticsUserUsageReport(
+      final example =
+          MethodExample('retrieveBetaOrganizationsAnalyticsUserUsageReport');
+      final actual =
+          await beta_organizations_analytics_user_usage_report_methods
+              .retrieveBetaOrganizationsAnalyticsUserUsageReport(
         config,
         startingAt: '2024-01-01T00:00:00Z',
         endingAt: '2024-01-01T00:00:00Z',
         products: [BetaAnalyticsProductFilter.fromJson('chat')],
         models: ['models[]'],
-        contextWindows: [BetaMessagesUsageReportContextWindow.fromJson('0-200k')],
+        contextWindows: [
+          BetaMessagesUsageReportContextWindow.fromJson('0-200k')
+        ],
         inferenceGeos: [BetaInferenceGeoFilter.fromJson('global')],
-        speeds: [RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds.fromJson('fast')],
+        speeds: [
+          RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds.fromJson(
+              'fast')
+        ],
         slackChannelIds: ['C0123ABCDEF'],
         rbacGroupIds: ['rbac_group_012rppKaSVsmTo6NqRDXQXNF'],
         userIds: ['user_01AbCdEfGhIjKlMnOpQrSt'],
@@ -29,24 +39,36 @@ void main() {
         limit: 20,
         page: 'page',
         orderBy: BetaAnalyticsUsageUsersOrderBy.fromJson('total_tokens'),
-        groupBy: [RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy.fromJson('context_window')],
+        groupBy: [
+          RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy.fromJson(
+              'context_window')
+        ],
       );
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaOrganizationsAnalyticsUserUsageReport answers 400 with its declared error body', () async {
-      final example = MethodExample('retrieveBetaOrganizationsAnalyticsUserUsageReport', '400');
+    test(
+        'retrieveBetaOrganizationsAnalyticsUserUsageReport answers 400 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'retrieveBetaOrganizationsAnalyticsUserUsageReport', '400');
       await example.expectError(
         400,
-        () => beta_organizations_analytics_user_usage_report_methods.retrieveBetaOrganizationsAnalyticsUserUsageReport(
+        () => beta_organizations_analytics_user_usage_report_methods
+            .retrieveBetaOrganizationsAnalyticsUserUsageReport(
           config,
           startingAt: '2024-01-01T00:00:00Z',
           endingAt: '2024-01-01T00:00:00Z',
           products: [BetaAnalyticsProductFilter.fromJson('chat')],
           models: ['models[]'],
-          contextWindows: [BetaMessagesUsageReportContextWindow.fromJson('0-200k')],
+          contextWindows: [
+            BetaMessagesUsageReportContextWindow.fromJson('0-200k')
+          ],
           inferenceGeos: [BetaInferenceGeoFilter.fromJson('global')],
-          speeds: [RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds.fromJson('fast')],
+          speeds: [
+            RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds.fromJson(
+                'fast')
+          ],
           slackChannelIds: ['C0123ABCDEF'],
           rbacGroupIds: ['rbac_group_012rppKaSVsmTo6NqRDXQXNF'],
           userIds: ['user_01AbCdEfGhIjKlMnOpQrSt'],
@@ -56,7 +78,10 @@ void main() {
           limit: 20,
           page: 'page',
           orderBy: BetaAnalyticsUsageUsersOrderBy.fromJson('total_tokens'),
-          groupBy: [RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy.fromJson('context_window')],
+          groupBy: [
+            RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy.fromJson(
+                'context_window')
+          ],
         ),
       );
     });

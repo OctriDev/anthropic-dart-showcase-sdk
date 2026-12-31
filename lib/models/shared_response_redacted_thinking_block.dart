@@ -13,6 +13,7 @@ class ResponseRedactedThinkingBlock implements SdkJsonModel {
   /// thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#redacted-thinking-blocks) for
   /// details.
   final String data;
+
   /// Required `string` value serialized in the `type` wire field.
   final ResponseRedactedThinkingBlockType type;
 
@@ -26,23 +27,31 @@ class ResponseRedactedThinkingBlock implements SdkJsonModel {
   ResponseRedactedThinkingBlock _copyWith({
     Object? data = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseRedactedThinkingBlock(
-    data: identical(data, sdkOmittedValue) ? this.data : data as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseRedactedThinkingBlockType,
-  );
+  }) =>
+      ResponseRedactedThinkingBlock(
+        data: identical(data, sdkOmittedValue) ? this.data : data as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseRedactedThinkingBlockType,
+      );
 
   factory ResponseRedactedThinkingBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseRedactedThinkingBlock(
-    data: sdkRequired<String>(json['data'] as String?, 'data'),
-    type: sdkRequired<ResponseRedactedThinkingBlockType>(
-      json['type'] != null ? ResponseRedactedThinkingBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          ResponseRedactedThinkingBlock(
+            data: sdkRequired<String>(json['data'] as String?, 'data'),
+            type: sdkRequired<ResponseRedactedThinkingBlockType>(
+              json['type'] != null
+                  ? ResponseRedactedThinkingBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data,
-    'type': type.toJson(),
-  };
+        'data': data,
+        'type': type.toJson(),
+      };
 }

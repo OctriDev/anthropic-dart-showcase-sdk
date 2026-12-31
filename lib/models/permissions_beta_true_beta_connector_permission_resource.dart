@@ -8,10 +8,12 @@ part of 'permissions_beta_true.dart';
 class BetaConnectorPermissionResource implements SdkJsonModel {
   /// ID of the connector the permission applies to.
   final String connectorId;
+
   /// Kind of resource the permission applies to.
   final BetaConnectorPermissionResourceType type;
 
-  const BetaConnectorPermissionResource({required this.connectorId, required this.type});
+  const BetaConnectorPermissionResource(
+      {required this.connectorId, required this.type});
 
   BetaConnectorPermissionResource Function({
     String connectorId,
@@ -21,23 +23,34 @@ class BetaConnectorPermissionResource implements SdkJsonModel {
   BetaConnectorPermissionResource _copyWith({
     Object? connectorId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaConnectorPermissionResource(
-    connectorId: identical(connectorId, sdkOmittedValue) ? this.connectorId : connectorId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaConnectorPermissionResourceType,
-  );
+  }) =>
+      BetaConnectorPermissionResource(
+        connectorId: identical(connectorId, sdkOmittedValue)
+            ? this.connectorId
+            : connectorId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaConnectorPermissionResourceType,
+      );
 
   factory BetaConnectorPermissionResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaConnectorPermissionResource(
-    connectorId: sdkRequired<String>(json['connector_id'] as String?, 'connector_id'),
-    type: sdkRequired<BetaConnectorPermissionResourceType>(
-      json['type'] != null ? BetaConnectorPermissionResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaConnectorPermissionResource(
+            connectorId: sdkRequired<String>(
+                json['connector_id'] as String?, 'connector_id'),
+            type: sdkRequired<BetaConnectorPermissionResourceType>(
+              json['type'] != null
+                  ? BetaConnectorPermissionResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'connector_id': connectorId,
-    'type': type.toJson(),
-  };
+        'connector_id': connectorId,
+        'type': type.toJson(),
+      };
 }

@@ -10,61 +10,80 @@ sealed class BetaFallbackConfigV2Thinking extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaThinkingConfigEnabled.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFallbackConfigV2ThinkingEnabled(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaFallbackConfigV2ThinkingEnabled(value);
+        }
       } catch (_) {}
       try {
         final value = BetaThinkingConfigDisabled.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFallbackConfigV2ThinkingDisabled(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaFallbackConfigV2ThinkingDisabled(value);
+        }
       } catch (_) {}
       try {
         final value = BetaThinkingConfigAdaptive.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFallbackConfigV2ThinkingAdaptive(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaFallbackConfigV2ThinkingAdaptive(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaFallbackConfigV2ThinkingEnabled(BetaThinkingConfigEnabled.fromJson(json as Map<String, dynamic>));
+      return BetaFallbackConfigV2ThinkingEnabled(
+          BetaThinkingConfigEnabled.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaFallbackConfigV2ThinkingDisabled(BetaThinkingConfigDisabled.fromJson(json as Map<String, dynamic>));
+      return BetaFallbackConfigV2ThinkingDisabled(
+          BetaThinkingConfigDisabled.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaFallbackConfigV2ThinkingAdaptive(BetaThinkingConfigAdaptive.fromJson(json as Map<String, dynamic>));
+      return BetaFallbackConfigV2ThinkingAdaptive(
+          BetaThinkingConfigAdaptive.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "adaptive",
-        "disabled",
-        "enabled",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "adaptive",
+          "disabled",
+          "enabled",
+        }.contains(json["type"])) {
       return UnknownBetaFallbackConfigV2Thinking(json);
     }
-    throw FormatException("No variant matched for BetaFallbackConfigV2Thinking");
+    throw FormatException(
+        "No variant matched for BetaFallbackConfigV2Thinking");
   }
 }
 
-final class BetaFallbackConfigV2ThinkingEnabled extends BetaFallbackConfigV2Thinking {
+final class BetaFallbackConfigV2ThinkingEnabled
+    extends BetaFallbackConfigV2Thinking {
   final BetaThinkingConfigEnabled value;
   const BetaFallbackConfigV2ThinkingEnabled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaFallbackConfigV2ThinkingDisabled extends BetaFallbackConfigV2Thinking {
+final class BetaFallbackConfigV2ThinkingDisabled
+    extends BetaFallbackConfigV2Thinking {
   final BetaThinkingConfigDisabled value;
   const BetaFallbackConfigV2ThinkingDisabled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaFallbackConfigV2ThinkingAdaptive extends BetaFallbackConfigV2Thinking {
+final class BetaFallbackConfigV2ThinkingAdaptive
+    extends BetaFallbackConfigV2Thinking {
   final BetaThinkingConfigAdaptive value;
   const BetaFallbackConfigV2ThinkingAdaptive(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaFallbackConfigV2Thinking] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaFallbackConfigV2Thinking extends BetaFallbackConfigV2Thinking {
+final class UnknownBetaFallbackConfigV2Thinking
+    extends BetaFallbackConfigV2Thinking {
   final Map<String, dynamic> raw;
   const UnknownBetaFallbackConfigV2Thinking(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

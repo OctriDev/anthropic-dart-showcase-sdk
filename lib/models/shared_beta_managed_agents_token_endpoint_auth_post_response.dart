@@ -11,26 +11,35 @@ class BetaManagedAgentsTokenEndpointAuthPostResponse implements SdkJsonModel {
 
   const BetaManagedAgentsTokenEndpointAuthPostResponse({required this.type});
 
-  BetaManagedAgentsTokenEndpointAuthPostResponse Function({
-    BetaManagedAgentsTokenEndpointAuthPostResponseType type
-  }) get copyWith => _copyWith;
+  BetaManagedAgentsTokenEndpointAuthPostResponse Function(
+          {BetaManagedAgentsTokenEndpointAuthPostResponseType type})
+      get copyWith => _copyWith;
 
   BetaManagedAgentsTokenEndpointAuthPostResponse _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaManagedAgentsTokenEndpointAuthPostResponse(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsTokenEndpointAuthPostResponseType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaManagedAgentsTokenEndpointAuthPostResponse(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsTokenEndpointAuthPostResponseType,
+      );
 
-  factory BetaManagedAgentsTokenEndpointAuthPostResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsTokenEndpointAuthPostResponse(
-    type: sdkRequired<BetaManagedAgentsTokenEndpointAuthPostResponseType>(
-      json['type'] != null ? BetaManagedAgentsTokenEndpointAuthPostResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaManagedAgentsTokenEndpointAuthPostResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsTokenEndpointAuthPostResponse(
+            type:
+                sdkRequired<BetaManagedAgentsTokenEndpointAuthPostResponseType>(
+              json['type'] != null
+                  ? BetaManagedAgentsTokenEndpointAuthPostResponseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

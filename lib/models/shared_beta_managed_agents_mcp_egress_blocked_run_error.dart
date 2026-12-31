@@ -8,10 +8,12 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsMcpEgressBlockedRunError implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMcpEgressBlockedRunErrorType type;
+
   /// Human-readable error description.
   final String message;
 
-  const BetaManagedAgentsMcpEgressBlockedRunError({required this.type, required this.message});
+  const BetaManagedAgentsMcpEgressBlockedRunError(
+      {required this.type, required this.message});
 
   BetaManagedAgentsMcpEgressBlockedRunError Function({
     BetaManagedAgentsMcpEgressBlockedRunErrorType type,
@@ -21,23 +23,34 @@ class BetaManagedAgentsMcpEgressBlockedRunError implements SdkJsonModel {
   BetaManagedAgentsMcpEgressBlockedRunError _copyWith({
     Object? type = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => BetaManagedAgentsMcpEgressBlockedRunError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsMcpEgressBlockedRunErrorType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  }) =>
+      BetaManagedAgentsMcpEgressBlockedRunError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsMcpEgressBlockedRunErrorType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory BetaManagedAgentsMcpEgressBlockedRunError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsMcpEgressBlockedRunError(
-    type: sdkRequired<BetaManagedAgentsMcpEgressBlockedRunErrorType>(
-      json['type'] != null ? BetaManagedAgentsMcpEgressBlockedRunErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory BetaManagedAgentsMcpEgressBlockedRunError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsMcpEgressBlockedRunError(
+            type: sdkRequired<BetaManagedAgentsMcpEgressBlockedRunErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsMcpEgressBlockedRunErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'message': message,
-  };
+        'type': type.toJson(),
+        'message': message,
+      };
 }

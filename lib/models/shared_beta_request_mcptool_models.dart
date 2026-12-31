@@ -9,42 +9,54 @@ sealed class BetaRequestMCPToolResultBlockCacheControl extends SdkUnion {
   factory BetaRequestMCPToolResultBlockCacheControl.fromJson(Object? json) {
     try {
       return BetaRequestMCPToolResultBlockCacheControlEphemeral(
-        BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownBetaRequestMCPToolResultBlockCacheControl(json);
     }
-    throw FormatException("No variant matched for BetaRequestMCPToolResultBlockCacheControl");
+    throw FormatException(
+        "No variant matched for BetaRequestMCPToolResultBlockCacheControl");
   }
 }
 
-final class BetaRequestMCPToolResultBlockCacheControlEphemeral extends BetaRequestMCPToolResultBlockCacheControl {
+final class BetaRequestMCPToolResultBlockCacheControlEphemeral
+    extends BetaRequestMCPToolResultBlockCacheControl {
   final BetaCacheControlEphemeral value;
   const BetaRequestMCPToolResultBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRequestMCPToolResultBlockCacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaRequestMCPToolResultBlockCacheControl extends BetaRequestMCPToolResultBlockCacheControl {
+final class UnknownBetaRequestMCPToolResultBlockCacheControl
+    extends BetaRequestMCPToolResultBlockCacheControl {
   final Map<String, dynamic> raw;
   const UnknownBetaRequestMCPToolResultBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Typed representation of the `BetaRequestMCPToolResultBlock` API schema.
 class BetaRequestMCPToolResultBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
+
   /// Optional API value serialized in the `content` wire field.
   final BetaRequestMCPToolResultBlockContent? content;
+
   /// Optional `boolean` value serialized in the `is_error` wire field.
   final bool? isError;
+
   /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaRequestMCPToolResultBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -71,66 +83,94 @@ class BetaRequestMCPToolResultBlock implements SdkJsonModel {
     Object? isError = sdkOmittedValue,
     Object? toolUseId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestMCPToolResultBlock(
-    cacheControl: identical(
-      cacheControl,
-      sdkOmittedValue,
-    ) ? this.cacheControl : cacheControl as BetaCacheControlEphemeral?,
-    content: identical(content, sdkOmittedValue) ? this.content : content as BetaRequestMCPToolResultBlockContent?,
-    isError: identical(isError, sdkOmittedValue) ? this.isError : isError as bool?,
-    toolUseId: identical(toolUseId, sdkOmittedValue) ? this.toolUseId : toolUseId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestMCPToolResultBlockType,
-    clear: clear,
-  );
+  }) =>
+      BetaRequestMCPToolResultBlock(
+        cacheControl: identical(
+          cacheControl,
+          sdkOmittedValue,
+        )
+            ? this.cacheControl
+            : cacheControl as BetaCacheControlEphemeral?,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as BetaRequestMCPToolResultBlockContent?,
+        isError: identical(isError, sdkOmittedValue)
+            ? this.isError
+            : isError as bool?,
+        toolUseId: identical(toolUseId, sdkOmittedValue)
+            ? this.toolUseId
+            : toolUseId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestMCPToolResultBlockType,
+        clear: clear,
+      );
 
   factory BetaRequestMCPToolResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaRequestMCPToolResultBlock(
-    cacheControl: json['cache_control'] != null ? BetaCacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    content: json['content'] != null ? BetaRequestMCPToolResultBlockContent.fromJson(json['content']) : null,
-    isError: json['is_error'] as bool?,
-    toolUseId: sdkRequired<String>(json['tool_use_id'] as String?, 'tool_use_id'),
-    type: sdkRequired<BetaRequestMCPToolResultBlockType>(
-      json['type'] != null ? BetaRequestMCPToolResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaRequestMCPToolResultBlock(
+            cacheControl: json['cache_control'] != null
+                ? BetaCacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            content: json['content'] != null
+                ? BetaRequestMCPToolResultBlockContent.fromJson(json['content'])
+                : null,
+            isError: json['is_error'] as bool?,
+            toolUseId: sdkRequired<String>(
+                json['tool_use_id'] as String?, 'tool_use_id'),
+            type: sdkRequired<BetaRequestMCPToolResultBlockType>(
+              json['type'] != null
+                  ? BetaRequestMCPToolResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (content case final value?) 'content': value.toJson(),
-    if (isError case final value?) 'is_error': value,
-    'tool_use_id': toolUseId,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (content case final value?) 'content': value.toJson(),
+        if (isError case final value?) 'is_error': value,
+        'tool_use_id': toolUseId,
+        'type': type.toJson(),
+      };
 }
 
 sealed class BetaRequestMCPToolResultBlockContent extends SdkUnion {
   const BetaRequestMCPToolResultBlockContent();
   factory BetaRequestMCPToolResultBlockContent.fromJson(Object? json) {
-    if (json is String) { return BetaRequestMCPToolResultBlockContentString(json); }
-    if (json is List) {
-      return BetaRequestMCPToolResultBlockContentList(
-        json.map((item) => BetaRequestTextBlock.fromJson(item as Map<String, dynamic>)).toList()
-      );
+    if (json is String) {
+      return BetaRequestMCPToolResultBlockContentString(json);
     }
-    throw FormatException("No variant matched for BetaRequestMCPToolResultBlockContent");
+    if (json is List) {
+      return BetaRequestMCPToolResultBlockContentList(json
+          .map((item) =>
+              BetaRequestTextBlock.fromJson(item as Map<String, dynamic>))
+          .toList());
+    }
+    throw FormatException(
+        "No variant matched for BetaRequestMCPToolResultBlockContent");
   }
 }
 
-final class BetaRequestMCPToolResultBlockContentString extends BetaRequestMCPToolResultBlockContent {
+final class BetaRequestMCPToolResultBlockContentString
+    extends BetaRequestMCPToolResultBlockContent {
   final String value;
   const BetaRequestMCPToolResultBlockContentString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class BetaRequestMCPToolResultBlockContentList extends BetaRequestMCPToolResultBlockContent {
+final class BetaRequestMCPToolResultBlockContentList
+    extends BetaRequestMCPToolResultBlockContent {
   final List<BetaRequestTextBlock> value;
   const BetaRequestMCPToolResultBlockContentList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
 sealed class BetaRequestMCPToolUseBlockCacheControl extends SdkUnion {
@@ -138,44 +178,57 @@ sealed class BetaRequestMCPToolUseBlockCacheControl extends SdkUnion {
   factory BetaRequestMCPToolUseBlockCacheControl.fromJson(Object? json) {
     try {
       return BetaRequestMCPToolUseBlockCacheControlEphemeral(
-        BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownBetaRequestMCPToolUseBlockCacheControl(json);
     }
-    throw FormatException("No variant matched for BetaRequestMCPToolUseBlockCacheControl");
+    throw FormatException(
+        "No variant matched for BetaRequestMCPToolUseBlockCacheControl");
   }
 }
 
-final class BetaRequestMCPToolUseBlockCacheControlEphemeral extends BetaRequestMCPToolUseBlockCacheControl {
+final class BetaRequestMCPToolUseBlockCacheControlEphemeral
+    extends BetaRequestMCPToolUseBlockCacheControl {
   final BetaCacheControlEphemeral value;
   const BetaRequestMCPToolUseBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRequestMCPToolUseBlockCacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaRequestMCPToolUseBlockCacheControl extends BetaRequestMCPToolUseBlockCacheControl {
+final class UnknownBetaRequestMCPToolUseBlockCacheControl
+    extends BetaRequestMCPToolUseBlockCacheControl {
   final Map<String, dynamic> raw;
   const UnknownBetaRequestMCPToolUseBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Typed representation of the `BetaRequestMCPToolUseBlock` API schema.
 class BetaRequestMCPToolUseBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
+
   /// Required `string` value serialized in the `id` wire field.
   final String id;
+
   /// Required object value serialized in the `input` wire field.
   final Map<String, Object?> input;
+
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// The name of the MCP server
   final String serverName;
+
   /// Required `string` value serialized in the `type` wire field.
   final BetaRequestMCPToolUseBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -205,46 +258,64 @@ class BetaRequestMCPToolUseBlock implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? serverName = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestMCPToolUseBlock(
-    cacheControl: identical(
-      cacheControl,
-      sdkOmittedValue,
-    ) ? this.cacheControl : cacheControl as BetaCacheControlEphemeral?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    input: identical(input, sdkOmittedValue) ? this.input : input as Map<String, Object?>,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    serverName: identical(serverName, sdkOmittedValue) ? this.serverName : serverName as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestMCPToolUseBlockType,
-    clear: clear,
-  );
+  }) =>
+      BetaRequestMCPToolUseBlock(
+        cacheControl: identical(
+          cacheControl,
+          sdkOmittedValue,
+        )
+            ? this.cacheControl
+            : cacheControl as BetaCacheControlEphemeral?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as Map<String, Object?>,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        serverName: identical(serverName, sdkOmittedValue)
+            ? this.serverName
+            : serverName as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestMCPToolUseBlockType,
+        clear: clear,
+      );
 
-  factory BetaRequestMCPToolUseBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRequestMCPToolUseBlock(
-    cacheControl: json['cache_control'] != null ? BetaCacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    input: sdkRequired<Map<String, Object?>>(
-      json['input'] == null
-        ? null
-        : Map<String, dynamic>.from(json['input'] as Map).map((key, value) => MapEntry(key, value)),
-      'input',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    serverName: sdkRequired<String>(json['server_name'] as String?, 'server_name'),
-    type: sdkRequired<BetaRequestMCPToolUseBlockType>(
-      json['type'] != null ? BetaRequestMCPToolUseBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRequestMCPToolUseBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestMCPToolUseBlock(
+            cacheControl: json['cache_control'] != null
+                ? BetaCacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            input: sdkRequired<Map<String, Object?>>(
+              json['input'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['input'] as Map)
+                      .map((key, value) => MapEntry(key, value)),
+              'input',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            serverName: sdkRequired<String>(
+                json['server_name'] as String?, 'server_name'),
+            type: sdkRequired<BetaRequestMCPToolUseBlockType>(
+              json['type'] != null
+                  ? BetaRequestMCPToolUseBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    'id': id,
-    'input': input,
-    'name': name,
-    'server_name': serverName,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        'id': id,
+        'input': input,
+        'name': name,
+        'server_name': serverName,
+        'type': type.toJson(),
+      };
 }

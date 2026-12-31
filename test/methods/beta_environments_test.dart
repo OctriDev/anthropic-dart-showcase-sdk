@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_environments.dart' as beta_environments_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_environments.dart'
+    as beta_environments_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -20,7 +22,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('archiveBetaEnvironments answers 400 with its declared error body', () async {
+    test('archiveBetaEnvironments answers 400 with its declared error body',
+        () async {
       final example = MethodExample('archiveBetaEnvironments', '400');
       await example.expectError(
         400,
@@ -41,8 +44,7 @@ void main() {
         anthropicBeta: ['anthropic-beta'],
         anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
         config_: BetaPublicEnvironmentCreateRequestConfig.fromJson(
-          (example.argument('config') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('config') as Map).cast<String, dynamic>()),
         description: 'Python environment with data-analysis packages.',
         metadata: null,
         scope: null,
@@ -50,7 +52,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createBetaEnvironments answers 400 with its declared error body', () async {
+    test('createBetaEnvironments answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createBetaEnvironments', '400');
       await example.expectError(
         400,
@@ -60,8 +63,7 @@ void main() {
           anthropicBeta: ['anthropic-beta'],
           anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
           config_: BetaPublicEnvironmentCreateRequestConfig.fromJson(
-            (example.argument('config') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('config') as Map).cast<String, dynamic>()),
           description: 'Python environment with data-analysis packages.',
           metadata: null,
           scope: null,
@@ -80,7 +82,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteBetaEnvironments answers 400 with its declared error body', () async {
+    test('deleteBetaEnvironments answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteBetaEnvironments', '400');
       await example.expectError(
         400,
@@ -106,7 +109,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaEnvironments answers 400 with its declared error body', () async {
+    test('listBetaEnvironments answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listBetaEnvironments', '400');
       await example.expectError(
         400,
@@ -132,7 +136,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaEnvironments answers 400 with its declared error body', () async {
+    test('retrieveBetaEnvironments answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveBetaEnvironments', '400');
       await example.expectError(
         400,
@@ -161,7 +166,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateBetaEnvironments answers 400 with its declared error body', () async {
+    test('updateBetaEnvironments answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateBetaEnvironments', '400');
       await example.expectError(
         400,

@@ -8,16 +8,19 @@ part of 'permissions_beta_true.dart';
 class BetaConnectorToolPermissionResource implements SdkJsonModel {
   /// ID of the connector the permission applies to.
   final String connectorId;
+
   /// Published name of the connector tool the permission applies to.
   /// When the published name contains characters outside `[a-zA-Z0-9_-]` (or
   /// collides with a reserved form), it is server-encoded into a stable
   /// `{prefix}_{32-hex}` form — a shortened readable prefix of the name plus
   /// a hash — from which the published name is not recoverable.
   final String toolName;
+
   /// Kind of resource the permission applies to.
   final BetaConnectorToolPermissionResourceType type;
 
-  const BetaConnectorToolPermissionResource({required this.connectorId, required this.toolName, required this.type});
+  const BetaConnectorToolPermissionResource(
+      {required this.connectorId, required this.toolName, required this.type});
 
   BetaConnectorToolPermissionResource Function({
     String connectorId,
@@ -29,26 +32,41 @@ class BetaConnectorToolPermissionResource implements SdkJsonModel {
     Object? connectorId = sdkOmittedValue,
     Object? toolName = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaConnectorToolPermissionResource(
-    connectorId: identical(connectorId, sdkOmittedValue) ? this.connectorId : connectorId as String,
-    toolName: identical(toolName, sdkOmittedValue) ? this.toolName : toolName as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaConnectorToolPermissionResourceType,
-  );
+  }) =>
+      BetaConnectorToolPermissionResource(
+        connectorId: identical(connectorId, sdkOmittedValue)
+            ? this.connectorId
+            : connectorId as String,
+        toolName: identical(toolName, sdkOmittedValue)
+            ? this.toolName
+            : toolName as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaConnectorToolPermissionResourceType,
+      );
 
-  factory BetaConnectorToolPermissionResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaConnectorToolPermissionResource(
-    connectorId: sdkRequired<String>(json['connector_id'] as String?, 'connector_id'),
-    toolName: sdkRequired<String>(json['tool_name'] as String?, 'tool_name'),
-    type: sdkRequired<BetaConnectorToolPermissionResourceType>(
-      json['type'] != null ? BetaConnectorToolPermissionResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaConnectorToolPermissionResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaConnectorToolPermissionResource(
+            connectorId: sdkRequired<String>(
+                json['connector_id'] as String?, 'connector_id'),
+            toolName:
+                sdkRequired<String>(json['tool_name'] as String?, 'tool_name'),
+            type: sdkRequired<BetaConnectorToolPermissionResourceType>(
+              json['type'] != null
+                  ? BetaConnectorToolPermissionResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'connector_id': connectorId,
-    'tool_name': toolName,
-    'type': type.toJson(),
-  };
+        'connector_id': connectorId,
+        'tool_name': toolName,
+        'type': type.toJson(),
+      };
 }

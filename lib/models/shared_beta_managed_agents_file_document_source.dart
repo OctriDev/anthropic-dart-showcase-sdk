@@ -8,10 +8,12 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsFileDocumentSource implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsFileDocumentSourceType type;
+
   /// ID of a previously uploaded file.
   final String fileId;
 
-  const BetaManagedAgentsFileDocumentSource({required this.type, required this.fileId});
+  const BetaManagedAgentsFileDocumentSource(
+      {required this.type, required this.fileId});
 
   BetaManagedAgentsFileDocumentSource Function({
     BetaManagedAgentsFileDocumentSourceType type,
@@ -21,23 +23,33 @@ class BetaManagedAgentsFileDocumentSource implements SdkJsonModel {
   BetaManagedAgentsFileDocumentSource _copyWith({
     Object? type = sdkOmittedValue,
     Object? fileId = sdkOmittedValue,
-  }) => BetaManagedAgentsFileDocumentSource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsFileDocumentSourceType,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-  );
+  }) =>
+      BetaManagedAgentsFileDocumentSource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsFileDocumentSourceType,
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+      );
 
-  factory BetaManagedAgentsFileDocumentSource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsFileDocumentSource(
-    type: sdkRequired<BetaManagedAgentsFileDocumentSourceType>(
-      json['type'] != null ? BetaManagedAgentsFileDocumentSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-  ), json);
+  factory BetaManagedAgentsFileDocumentSource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsFileDocumentSource(
+            type: sdkRequired<BetaManagedAgentsFileDocumentSourceType>(
+              json['type'] != null
+                  ? BetaManagedAgentsFileDocumentSourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'file_id': fileId,
-  };
+        'type': type.toJson(),
+        'file_id': fileId,
+      };
 }

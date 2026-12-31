@@ -6,6 +6,7 @@ part of '../anthropic.dart';
 class SkillsVersionsNamespace {
   final ClientConfig _config;
   SkillsVersionsNamespace(ClientConfig config) : _config = config;
+
   /// Creates a new version of a skill by uploading its files. Put all files in the same top-level directory and include
   /// `SKILL.md` at that directory's root. The response contains the created skill version and its generated identifier.
   Future<SkillVersion> create(
@@ -91,5 +92,4 @@ class SkillsVersionsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -10,33 +10,49 @@ class OutputConfig implements SdkJsonModel {
   /// but take longer.
   /// Valid values are `low`, `medium`, `high`, `xhigh`, or `max`.
   final EffortLevel? effort;
+
   /// A schema to specify Claude's output format in responses. See [structured
   /// outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
   final JsonOutputFormat? format;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
   const OutputConfig({this.effort, this.format, this.clear = const {}});
 
-  OutputConfig Function({EffortLevel? effort, JsonOutputFormat? format}) get copyWith => _copyWith;
+  OutputConfig Function({EffortLevel? effort, JsonOutputFormat? format})
+      get copyWith => _copyWith;
 
-  OutputConfig _copyWith({Object? effort = sdkOmittedValue, Object? format = sdkOmittedValue}) => OutputConfig(
-    effort: identical(effort, sdkOmittedValue) ? this.effort : effort as EffortLevel?,
-    format: identical(format, sdkOmittedValue) ? this.format : format as JsonOutputFormat?,
-    clear: clear,
-  );
+  OutputConfig _copyWith(
+          {Object? effort = sdkOmittedValue,
+          Object? format = sdkOmittedValue}) =>
+      OutputConfig(
+        effort: identical(effort, sdkOmittedValue)
+            ? this.effort
+            : effort as EffortLevel?,
+        format: identical(format, sdkOmittedValue)
+            ? this.format
+            : format as JsonOutputFormat?,
+        clear: clear,
+      );
 
-  factory OutputConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OutputConfig(
-    effort: json['effort'] != null ? EffortLevel.fromJson(json['effort'] as String) : null,
-    format: json['format'] != null ? JsonOutputFormat.fromJson(json['format'] as Map<String, dynamic>) : null,
-  ), json);
+  factory OutputConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      OutputConfig(
+        effort: json['effort'] != null
+            ? EffortLevel.fromJson(json['effort'] as String)
+            : null,
+        format: json['format'] != null
+            ? JsonOutputFormat.fromJson(json['format'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'effort', 'format'}),
-    if (effort case final value?) 'effort': value.toJson(),
-    if (format case final value?) 'format': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'effort', 'format'}),
+        if (effort case final value?) 'effort': value.toJson(),
+        if (format case final value?) 'format': value.toJson(),
+      };
 }
 
 /// Typed representation of the `OutputTokensDetails` API schema.
@@ -54,16 +70,23 @@ class OutputTokensDetails implements SdkJsonModel {
 
   OutputTokensDetails Function({int thinkingTokens}) get copyWith => _copyWith;
 
-  OutputTokensDetails _copyWith({Object? thinkingTokens = sdkOmittedValue}) => OutputTokensDetails(
-    thinkingTokens: identical(thinkingTokens, sdkOmittedValue) ? this.thinkingTokens : thinkingTokens as int,
-  );
+  OutputTokensDetails _copyWith({Object? thinkingTokens = sdkOmittedValue}) =>
+      OutputTokensDetails(
+        thinkingTokens: identical(thinkingTokens, sdkOmittedValue)
+            ? this.thinkingTokens
+            : thinkingTokens as int,
+      );
 
-  factory OutputTokensDetails.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OutputTokensDetails(
-    thinkingTokens: sdkRequired<int>((json['thinking_tokens'] as num?)?.toInt(), 'thinking_tokens'),
-  ), json);
+  factory OutputTokensDetails.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OutputTokensDetails(
+            thinkingTokens: sdkRequired<int>(
+                (json['thinking_tokens'] as num?)?.toInt(), 'thinking_tokens'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'thinking_tokens': thinkingTokens,
-  };
+        'thinking_tokens': thinkingTokens,
+      };
 }

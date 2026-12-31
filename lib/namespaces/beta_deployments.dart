@@ -6,6 +6,7 @@ part of '../anthropic.dart';
 class BetaDeploymentsNamespace {
   final ClientConfig _config;
   BetaDeploymentsNamespace(ClientConfig config) : _config = config;
+
   /// Creates a deployment that binds an agent to an environment, initial events, and optional resources or a recurring
   /// schedule. Provide `name`, `agent`, `environment_id`, and at least one `initial_event`; the agent and environment
   /// must exist and the agent must not be archived.
@@ -13,7 +14,8 @@ class BetaDeploymentsNamespace {
       {required String name,
       required BetaManagedAgentsAgentUnionParams agent,
       required String environmentId,
-      required List<BetaManagedAgentsDeploymentInitialEventParams> initialEvents,
+      required List<BetaManagedAgentsDeploymentInitialEventParams>
+          initialEvents,
       List<String>? anthropicBeta,
       String? anthropicWorkspaceId,
       String? description,
@@ -219,5 +221,4 @@ class BetaDeploymentsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

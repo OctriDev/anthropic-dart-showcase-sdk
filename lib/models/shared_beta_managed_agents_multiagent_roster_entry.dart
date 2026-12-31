@@ -16,42 +16,53 @@ sealed class BetaManagedAgentsMultiagentRosterEntry extends SdkUnion {
       } catch (_) {}
       try {
         final value = BetaManagedAgentsAdvisor.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsMultiagentRosterEntryAdvisor(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsMultiagentRosterEntryAdvisor(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaManagedAgentsMultiagentRosterEntryAgentReference(
-        BetaManagedAgentsAgentReference.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsAgentReference.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsMultiagentRosterEntryAdvisor(
-        BetaManagedAgentsAdvisor.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsAdvisor.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"agent", "advisor"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"agent", "advisor"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsMultiagentRosterEntry(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsMultiagentRosterEntry");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsMultiagentRosterEntry");
   }
 }
 
-final class BetaManagedAgentsMultiagentRosterEntryAgentReference extends BetaManagedAgentsMultiagentRosterEntry {
+final class BetaManagedAgentsMultiagentRosterEntryAgentReference
+    extends BetaManagedAgentsMultiagentRosterEntry {
   final BetaManagedAgentsAgentReference value;
   const BetaManagedAgentsMultiagentRosterEntryAgentReference(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsMultiagentRosterEntryAdvisor extends BetaManagedAgentsMultiagentRosterEntry {
+final class BetaManagedAgentsMultiagentRosterEntryAdvisor
+    extends BetaManagedAgentsMultiagentRosterEntry {
   final BetaManagedAgentsAdvisor value;
   const BetaManagedAgentsMultiagentRosterEntryAdvisor(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsMultiagentRosterEntry] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsMultiagentRosterEntry extends BetaManagedAgentsMultiagentRosterEntry {
+final class UnknownBetaManagedAgentsMultiagentRosterEntry
+    extends BetaManagedAgentsMultiagentRosterEntry {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsMultiagentRosterEntry(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

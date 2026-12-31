@@ -10,27 +10,32 @@ sealed class BetaOutputBehavior extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaOutputBehaviorCreateNew.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaOutputBehaviorCreateNewModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaOutputBehaviorCreateNewModel(value);
+        }
       } catch (_) {}
       try {
         final value = BetaOutputBehaviorUpdateExisting.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaOutputBehaviorUpdateExistingModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaOutputBehaviorUpdateExistingModel(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaOutputBehaviorCreateNewModel(BetaOutputBehaviorCreateNew.fromJson(json as Map<String, dynamic>));
+      return BetaOutputBehaviorCreateNewModel(
+          BetaOutputBehaviorCreateNew.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaOutputBehaviorUpdateExistingModel(
-        BetaOutputBehaviorUpdateExisting.fromJson(json as Map<String, dynamic>)
-      );
+          BetaOutputBehaviorUpdateExisting.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "create_new",
-        "update_existing",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "create_new",
+          "update_existing",
+        }.contains(json["type"])) {
       return UnknownBetaOutputBehavior(json);
     }
     throw FormatException("No variant matched for BetaOutputBehavior");
@@ -40,21 +45,25 @@ sealed class BetaOutputBehavior extends SdkUnion {
 final class BetaOutputBehaviorCreateNewModel extends BetaOutputBehavior {
   final BetaOutputBehaviorCreateNew value;
   const BetaOutputBehaviorCreateNewModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaOutputBehaviorUpdateExistingModel extends BetaOutputBehavior {
   final BetaOutputBehaviorUpdateExisting value;
   const BetaOutputBehaviorUpdateExistingModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaOutputBehavior] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaOutputBehavior extends BetaOutputBehavior {
   final Map<String, dynamic> raw;
   const UnknownBetaOutputBehavior(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// The default destination: the job creates a new output memory store as a clone of the memory_store input and writes
@@ -65,23 +74,33 @@ class BetaOutputBehaviorCreateNew implements SdkJsonModel {
 
   const BetaOutputBehaviorCreateNew({required this.type});
 
-  BetaOutputBehaviorCreateNew Function({BetaOutputBehaviorCreateNewType type}) get copyWith => _copyWith;
+  BetaOutputBehaviorCreateNew Function({BetaOutputBehaviorCreateNewType type})
+      get copyWith => _copyWith;
 
-  BetaOutputBehaviorCreateNew _copyWith({Object? type = sdkOmittedValue}) => BetaOutputBehaviorCreateNew(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaOutputBehaviorCreateNewType,
-  );
+  BetaOutputBehaviorCreateNew _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaOutputBehaviorCreateNew(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaOutputBehaviorCreateNewType,
+      );
 
-  factory BetaOutputBehaviorCreateNew.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaOutputBehaviorCreateNew(
-    type: sdkRequired<BetaOutputBehaviorCreateNewType>(
-      json['type'] != null ? BetaOutputBehaviorCreateNewType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaOutputBehaviorCreateNew.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaOutputBehaviorCreateNew(
+            type: sdkRequired<BetaOutputBehaviorCreateNewType>(
+              json['type'] != null
+                  ? BetaOutputBehaviorCreateNewType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// The job writes the consolidated memories into this existing memory store instead of creating one. In EAP the store
@@ -89,10 +108,12 @@ class BetaOutputBehaviorCreateNew implements SdkJsonModel {
 class BetaOutputBehaviorUpdateExisting implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaOutputBehaviorUpdateExistingType type;
+
   /// Required `string` value serialized in the `memory_store_id` wire field.
   final String memoryStoreId;
 
-  const BetaOutputBehaviorUpdateExisting({required this.type, required this.memoryStoreId});
+  const BetaOutputBehaviorUpdateExisting(
+      {required this.type, required this.memoryStoreId});
 
   BetaOutputBehaviorUpdateExisting Function({
     BetaOutputBehaviorUpdateExistingType type,
@@ -102,25 +123,37 @@ class BetaOutputBehaviorUpdateExisting implements SdkJsonModel {
   BetaOutputBehaviorUpdateExisting _copyWith({
     Object? type = sdkOmittedValue,
     Object? memoryStoreId = sdkOmittedValue,
-  }) => BetaOutputBehaviorUpdateExisting(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaOutputBehaviorUpdateExistingType,
-    memoryStoreId: identical(memoryStoreId, sdkOmittedValue) ? this.memoryStoreId : memoryStoreId as String,
-  );
+  }) =>
+      BetaOutputBehaviorUpdateExisting(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaOutputBehaviorUpdateExistingType,
+        memoryStoreId: identical(memoryStoreId, sdkOmittedValue)
+            ? this.memoryStoreId
+            : memoryStoreId as String,
+      );
 
-  factory BetaOutputBehaviorUpdateExisting.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaOutputBehaviorUpdateExisting(
-    type: sdkRequired<BetaOutputBehaviorUpdateExistingType>(
-      json['type'] != null ? BetaOutputBehaviorUpdateExistingType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    memoryStoreId: sdkRequired<String>(json['memory_store_id'] as String?, 'memory_store_id'),
-  ), json);
+  factory BetaOutputBehaviorUpdateExisting.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaOutputBehaviorUpdateExisting(
+            type: sdkRequired<BetaOutputBehaviorUpdateExistingType>(
+              json['type'] != null
+                  ? BetaOutputBehaviorUpdateExistingType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            memoryStoreId: sdkRequired<String>(
+                json['memory_store_id'] as String?, 'memory_store_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'memory_store_id': memoryStoreId,
-  };
+        'type': type.toJson(),
+        'memory_store_id': memoryStoreId,
+      };
 }
 
 /// Typed representation of the `BetaOutputConfig` API schema.
@@ -129,15 +162,19 @@ class BetaOutputConfig implements SdkJsonModel {
   /// but take longer.
   /// Valid values are `low`, `medium`, `high`, `xhigh`, or `max`.
   final BetaEffortLevel? effort;
+
   /// A schema to specify Claude's output format in responses. See [structured
   /// outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
   final BetaJsonOutputFormat? format;
+
   /// Configuration for token budget tracking across contexts.
   final BetaTokenTaskBudget? taskBudget;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaOutputConfig({this.effort, this.format, this.taskBudget, this.clear = const {}});
+  const BetaOutputConfig(
+      {this.effort, this.format, this.taskBudget, this.clear = const {}});
 
   BetaOutputConfig Function({
     BetaEffortLevel? effort,
@@ -149,28 +186,44 @@ class BetaOutputConfig implements SdkJsonModel {
     Object? effort = sdkOmittedValue,
     Object? format = sdkOmittedValue,
     Object? taskBudget = sdkOmittedValue,
-  }) => BetaOutputConfig(
-    effort: identical(effort, sdkOmittedValue) ? this.effort : effort as BetaEffortLevel?,
-    format: identical(format, sdkOmittedValue) ? this.format : format as BetaJsonOutputFormat?,
-    taskBudget: identical(taskBudget, sdkOmittedValue) ? this.taskBudget : taskBudget as BetaTokenTaskBudget?,
-    clear: clear,
-  );
+  }) =>
+      BetaOutputConfig(
+        effort: identical(effort, sdkOmittedValue)
+            ? this.effort
+            : effort as BetaEffortLevel?,
+        format: identical(format, sdkOmittedValue)
+            ? this.format
+            : format as BetaJsonOutputFormat?,
+        taskBudget: identical(taskBudget, sdkOmittedValue)
+            ? this.taskBudget
+            : taskBudget as BetaTokenTaskBudget?,
+        clear: clear,
+      );
 
-  factory BetaOutputConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaOutputConfig(
-    effort: json['effort'] != null ? BetaEffortLevel.fromJson(json['effort'] as String) : null,
-    format: json['format'] != null ? BetaJsonOutputFormat.fromJson(json['format'] as Map<String, dynamic>) : null,
-    taskBudget: json['task_budget'] != null ? BetaTokenTaskBudget.fromJson(
-      json['task_budget'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory BetaOutputConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaOutputConfig(
+            effort: json['effort'] != null
+                ? BetaEffortLevel.fromJson(json['effort'] as String)
+                : null,
+            format: json['format'] != null
+                ? BetaJsonOutputFormat.fromJson(
+                    json['format'] as Map<String, dynamic>)
+                : null,
+            taskBudget: json['task_budget'] != null
+                ? BetaTokenTaskBudget.fromJson(
+                    json['task_budget'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'effort', 'format', 'task_budget'}),
-    if (effort case final value?) 'effort': value.toJson(),
-    if (format case final value?) 'format': value.toJson(),
-    if (taskBudget case final value?) 'task_budget': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'effort', 'format', 'task_budget'}),
+        if (effort case final value?) 'effort': value.toJson(),
+        if (format case final value?) 'format': value.toJson(),
+        if (taskBudget case final value?) 'task_budget': value.toJson(),
+      };
 }
 
 /// Typed representation of the `BetaOutputTokensDetails` API schema.
@@ -186,18 +239,27 @@ class BetaOutputTokensDetails implements SdkJsonModel {
 
   const BetaOutputTokensDetails({required this.thinkingTokens});
 
-  BetaOutputTokensDetails Function({int thinkingTokens}) get copyWith => _copyWith;
+  BetaOutputTokensDetails Function({int thinkingTokens}) get copyWith =>
+      _copyWith;
 
-  BetaOutputTokensDetails _copyWith({Object? thinkingTokens = sdkOmittedValue}) => BetaOutputTokensDetails(
-    thinkingTokens: identical(thinkingTokens, sdkOmittedValue) ? this.thinkingTokens : thinkingTokens as int,
-  );
+  BetaOutputTokensDetails _copyWith(
+          {Object? thinkingTokens = sdkOmittedValue}) =>
+      BetaOutputTokensDetails(
+        thinkingTokens: identical(thinkingTokens, sdkOmittedValue)
+            ? this.thinkingTokens
+            : thinkingTokens as int,
+      );
 
-  factory BetaOutputTokensDetails.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaOutputTokensDetails(
-    thinkingTokens: sdkRequired<int>((json['thinking_tokens'] as num?)?.toInt(), 'thinking_tokens'),
-  ), json);
+  factory BetaOutputTokensDetails.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaOutputTokensDetails(
+            thinkingTokens: sdkRequired<int>(
+                (json['thinking_tokens'] as num?)?.toInt(), 'thinking_tokens'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'thinking_tokens': thinkingTokens,
-  };
+        'thinking_tokens': thinkingTokens,
+      };
 }

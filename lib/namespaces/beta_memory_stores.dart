@@ -11,6 +11,7 @@ class BetaMemoryStoresNamespace {
     memories = BetaMemoryStoresMemoriesNamespace(config);
     memoryVersions = BetaMemoryStoresMemoryVersionsNamespace(config);
   }
+
   /// Creates a memory store, a named container for memories scoped to a Workspace. Supply a `name`; you can also add a
   /// description and metadata for your own bookkeeping. Attach the created store to a session through its resources to
   /// make it available to an agent.
@@ -153,5 +154,4 @@ class BetaMemoryStoresNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

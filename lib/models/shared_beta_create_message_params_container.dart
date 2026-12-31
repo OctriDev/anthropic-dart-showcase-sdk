@@ -7,24 +7,30 @@ part of 'shared_beta_create.dart';
 sealed class BetaCreateMessageParamsContainer extends SdkUnion {
   const BetaCreateMessageParamsContainer();
   factory BetaCreateMessageParamsContainer.fromJson(Object? json) {
-    if (json is String) { return BetaCreateMessageParamsContainerString(json); }
+    if (json is String) {
+      return BetaCreateMessageParamsContainerString(json);
+    }
     try {
       return BetaCreateMessageParamsContainerBetaContainerParams(
-        BetaContainerParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaContainerParams.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for BetaCreateMessageParamsContainer");
+    throw FormatException(
+        "No variant matched for BetaCreateMessageParamsContainer");
   }
 }
 
-final class BetaCreateMessageParamsContainerBetaContainerParams extends BetaCreateMessageParamsContainer {
+final class BetaCreateMessageParamsContainerBetaContainerParams
+    extends BetaCreateMessageParamsContainer {
   final BetaContainerParams value;
   const BetaCreateMessageParamsContainerBetaContainerParams(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsContainerString extends BetaCreateMessageParamsContainer {
+final class BetaCreateMessageParamsContainerString
+    extends BetaCreateMessageParamsContainer {
   final String value;
   const BetaCreateMessageParamsContainerString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

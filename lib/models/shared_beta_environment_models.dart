@@ -8,23 +8,32 @@ part of 'shared_beta_environment.dart';
 class BetaEnvironment implements SdkJsonModel {
   /// RFC 3339 timestamp when environment was archived, or null if not archived
   final String? archivedAt;
+
   /// Environment configuration (either Anthropic Cloud or self-hosted)
   final BetaEnvironmentConfig config;
+
   /// RFC 3339 timestamp when environment was created
   final String createdAt;
+
   /// User-provided description for the environment; null when unset
   final String? description;
+
   /// Environment identifier (e.g., 'env_...')
   final String id;
+
   /// User-provided metadata key-value pairs
   final Map<String, String> metadata;
+
   /// Human-readable name for the environment
   final String name;
+
   /// The visibility scope for this environment. 'organization' means visible to all accounts. 'account' means visible
   /// only to the owning account.
   final BetaEnvironmentScope? scope;
+
   /// The type of object (always 'environment')
   final BetaEnvironmentType type;
+
   /// RFC 3339 timestamp when environment was last updated
   final String updatedAt;
 
@@ -65,56 +74,84 @@ class BetaEnvironment implements SdkJsonModel {
     Object? scope = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => BetaEnvironment(
-    archivedAt: identical(archivedAt, sdkOmittedValue) ? this.archivedAt : archivedAt as String?,
-    config: identical(config, sdkOmittedValue) ? this.config : config as BetaEnvironmentConfig,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String>,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    scope: identical(scope, sdkOmittedValue) ? this.scope : scope as BetaEnvironmentScope?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaEnvironmentType,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      BetaEnvironment(
+        archivedAt: identical(archivedAt, sdkOmittedValue)
+            ? this.archivedAt
+            : archivedAt as String?,
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as BetaEnvironmentConfig,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String>,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        scope: identical(scope, sdkOmittedValue)
+            ? this.scope
+            : scope as BetaEnvironmentScope?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaEnvironmentType,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory BetaEnvironment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaEnvironment(
-    archivedAt: json['archived_at'] as String?,
-    config: sdkRequired<BetaEnvironmentConfig>(
-      json['config'] != null ? BetaEnvironmentConfig.fromJson(json['config']) : null,
-      'config',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    description: json['description'] as String?,
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    metadata: sdkRequired<Map<String, String>>(
-      json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-        (key, value) => MapEntry(key, value as String)
+  factory BetaEnvironment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaEnvironment(
+        archivedAt: json['archived_at'] as String?,
+        config: sdkRequired<BetaEnvironmentConfig>(
+          json['config'] != null
+              ? BetaEnvironmentConfig.fromJson(json['config'])
+              : null,
+          'config',
+        ),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        description: json['description'] as String?,
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        metadata: sdkRequired<Map<String, String>>(
+          json['metadata'] == null
+              ? null
+              : Map<String, dynamic>.from(json['metadata'] as Map)
+                  .map((key, value) => MapEntry(key, value as String)),
+          'metadata',
+        ),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        scope: json['scope'] != null
+            ? BetaEnvironmentScope.fromJson(json['scope'] as String)
+            : null,
+        type: sdkRequired<BetaEnvironmentType>(
+          json['type'] != null
+              ? BetaEnvironmentType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
       ),
-      'metadata',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    scope: json['scope'] != null ? BetaEnvironmentScope.fromJson(json['scope'] as String) : null,
-    type: sdkRequired<BetaEnvironmentType>(
-      json['type'] != null ? BetaEnvironmentType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'archived_at': archivedAt,
-    'config': config.toJson(),
-    'created_at': createdAt,
-    'description': description,
-    'id': id,
-    'metadata': metadata,
-    'name': name,
-    if (scope case final value?) 'scope': value.toJson(),
-    'type': type.toJson(),
-    'updated_at': updatedAt,
-  };
+        'archived_at': archivedAt,
+        'config': config.toJson(),
+        'created_at': createdAt,
+        'description': description,
+        'id': id,
+        'metadata': metadata,
+        'name': name,
+        if (scope case final value?) 'scope': value.toJson(),
+        'type': type.toJson(),
+        'updated_at': updatedAt,
+      };
 }
 
 sealed class BetaEnvironmentConfig extends SdkUnion {
@@ -123,20 +160,28 @@ sealed class BetaEnvironmentConfig extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaCloudConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaEnvironmentConfigCloud(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaEnvironmentConfigCloud(value);
+        }
       } catch (_) {}
       try {
         final value = BetaSelfHostedConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaEnvironmentConfigSelfHosted(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaEnvironmentConfigSelfHosted(value);
+        }
       } catch (_) {}
     }
-    try { return BetaEnvironmentConfigCloud(BetaCloudConfig.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return BetaEnvironmentConfigSelfHosted(BetaSelfHostedConfig.fromJson(json as Map<String, dynamic>));
+      return BetaEnvironmentConfigCloud(
+          BetaCloudConfig.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"cloud", "self_hosted"}.contains(json["type"])
-    ) {
+    try {
+      return BetaEnvironmentConfigSelfHosted(
+          BetaSelfHostedConfig.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"cloud", "self_hosted"}.contains(json["type"])) {
       return UnknownBetaEnvironmentConfig(json);
     }
     throw FormatException("No variant matched for BetaEnvironmentConfig");
@@ -146,19 +191,23 @@ sealed class BetaEnvironmentConfig extends SdkUnion {
 final class BetaEnvironmentConfigCloud extends BetaEnvironmentConfig {
   final BetaCloudConfig value;
   const BetaEnvironmentConfigCloud(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaEnvironmentConfigSelfHosted extends BetaEnvironmentConfig {
   final BetaSelfHostedConfig value;
   const BetaEnvironmentConfigSelfHosted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaEnvironmentConfig] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaEnvironmentConfig extends BetaEnvironmentConfig {
   final Map<String, dynamic> raw;
   const UnknownBetaEnvironmentConfig(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

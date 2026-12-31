@@ -8,10 +8,12 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsSearchResultContent implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSearchResultContentType type;
+
   /// The text content.
   final String text;
 
-  const BetaManagedAgentsSearchResultContent({required this.type, required this.text});
+  const BetaManagedAgentsSearchResultContent(
+      {required this.type, required this.text});
 
   BetaManagedAgentsSearchResultContent Function({
     BetaManagedAgentsSearchResultContentType type,
@@ -21,23 +23,32 @@ class BetaManagedAgentsSearchResultContent implements SdkJsonModel {
   BetaManagedAgentsSearchResultContent _copyWith({
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => BetaManagedAgentsSearchResultContent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSearchResultContentType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  }) =>
+      BetaManagedAgentsSearchResultContent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSearchResultContentType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
-  factory BetaManagedAgentsSearchResultContent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSearchResultContent(
-    type: sdkRequired<BetaManagedAgentsSearchResultContentType>(
-      json['type'] != null ? BetaManagedAgentsSearchResultContentType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+  factory BetaManagedAgentsSearchResultContent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSearchResultContent(
+            type: sdkRequired<BetaManagedAgentsSearchResultContentType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSearchResultContentType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-  };
+        'type': type.toJson(),
+        'text': text,
+      };
 }

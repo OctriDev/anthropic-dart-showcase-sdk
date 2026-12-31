@@ -4,8 +4,10 @@
 import 'dart:convert';
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_skills_versions.dart' as beta_skills_versions_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_skills_versions.dart'
+    as beta_skills_versions_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -13,28 +15,32 @@ void main() {
   groupMethodTests('beta_skills_versions', (config) {
     test('createBetaSkillsVersions', () async {
       final example = MethodExample('createBetaSkillsVersions');
-      final actual = await beta_skills_versions_methods.createBetaSkillsVersions(
+      final actual =
+          await beta_skills_versions_methods.createBetaSkillsVersions(
         config,
         skillId: 'skill-1',
-        files: (example.argument('files') as List).map(
-          (element) => SdkUploadFile(utf8.encode(element as String), filename: 'mock.bin')
-        ).toList(),
+        files: (example.argument('files') as List)
+            .map((element) => SdkUploadFile(utf8.encode(element as String),
+                filename: 'mock.bin'))
+            .toList(),
         anthropicBeta: ['anthropic-beta'],
         anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
       );
       example.expectAnswer(actual);
     });
 
-    test('createBetaSkillsVersions answers 400 with its declared error body', () async {
+    test('createBetaSkillsVersions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createBetaSkillsVersions', '400');
       await example.expectError(
         400,
         () => beta_skills_versions_methods.createBetaSkillsVersions(
           config,
           skillId: 'skill-1',
-          files: (example.argument('files') as List).map(
-            (element) => SdkUploadFile(utf8.encode(element as String), filename: 'mock.bin')
-          ).toList(),
+          files: (example.argument('files') as List)
+              .map((element) => SdkUploadFile(utf8.encode(element as String),
+                  filename: 'mock.bin'))
+              .toList(),
           anthropicBeta: ['anthropic-beta'],
           anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
         ),
@@ -43,7 +49,8 @@ void main() {
 
     test('deleteBetaSkillsVersions', () async {
       final example = MethodExample('deleteBetaSkillsVersions');
-      final actual = await beta_skills_versions_methods.deleteBetaSkillsVersions(
+      final actual =
+          await beta_skills_versions_methods.deleteBetaSkillsVersions(
         config,
         skillId: 'skill-1',
         version: 'version',
@@ -53,7 +60,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteBetaSkillsVersions answers 400 with its declared error body', () async {
+    test('deleteBetaSkillsVersions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteBetaSkillsVersions', '400');
       await example.expectError(
         400,
@@ -68,7 +76,8 @@ void main() {
     });
 
     test('downloadBetaSkillsVersions', () async {
-      final actual = await beta_skills_versions_methods.downloadBetaSkillsVersions(
+      final actual =
+          await beta_skills_versions_methods.downloadBetaSkillsVersions(
         config,
         skillId: 'skill-1',
         version: 'version',
@@ -91,7 +100,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaSkillsVersions answers 400 with its declared error body', () async {
+    test('listBetaSkillsVersions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listBetaSkillsVersions', '400');
       await example.expectError(
         400,
@@ -108,7 +118,8 @@ void main() {
 
     test('retrieveBetaSkillsVersions', () async {
       final example = MethodExample('retrieveBetaSkillsVersions');
-      final actual = await beta_skills_versions_methods.retrieveBetaSkillsVersions(
+      final actual =
+          await beta_skills_versions_methods.retrieveBetaSkillsVersions(
         config,
         skillId: 'skill-1',
         version: 'version',
@@ -118,7 +129,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaSkillsVersions answers 400 with its declared error body', () async {
+    test('retrieveBetaSkillsVersions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveBetaSkillsVersions', '400');
       await example.expectError(
         400,

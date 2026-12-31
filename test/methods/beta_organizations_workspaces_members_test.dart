@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_organizations_workspaces_members.dart' as beta_organizations_workspaces_members_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_organizations_workspaces_members.dart'
+    as beta_organizations_workspaces_members_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,31 +13,39 @@ void main() {
   groupMethodTests('beta_organizations_workspaces_members', (config) {
     test('createBetaOrganizationsWorkspacesMembers', () async {
       final example = MethodExample('createBetaOrganizationsWorkspacesMembers');
-      final actual = await beta_organizations_workspaces_members_methods.createBetaOrganizationsWorkspacesMembers(
+      final actual = await beta_organizations_workspaces_members_methods
+          .createBetaOrganizationsWorkspacesMembers(
         config,
         workspaceId: 'workspace-1',
         userId: 'user_01WCz1FkmYMm4gnmykNKUu3Q',
-        workspaceRole: BetaNoBillingWorkspaceRoleSchema.fromJson('workspace_admin'),
+        workspaceRole:
+            BetaNoBillingWorkspaceRoleSchema.fromJson('workspace_admin'),
       );
       example.expectAnswer(actual);
     });
 
-    test('createBetaOrganizationsWorkspacesMembers answers 400 with its declared error body', () async {
-      final example = MethodExample('createBetaOrganizationsWorkspacesMembers', '400');
+    test(
+        'createBetaOrganizationsWorkspacesMembers answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('createBetaOrganizationsWorkspacesMembers', '400');
       await example.expectError(
         400,
-        () => beta_organizations_workspaces_members_methods.createBetaOrganizationsWorkspacesMembers(
+        () => beta_organizations_workspaces_members_methods
+            .createBetaOrganizationsWorkspacesMembers(
           config,
           workspaceId: 'workspace-1',
           userId: 'user_01WCz1FkmYMm4gnmykNKUu3Q',
-          workspaceRole: BetaNoBillingWorkspaceRoleSchema.fromJson('workspace_admin'),
+          workspaceRole:
+              BetaNoBillingWorkspaceRoleSchema.fromJson('workspace_admin'),
         ),
       );
     });
 
     test('deleteBetaOrganizationsWorkspacesMembers', () async {
       final example = MethodExample('deleteBetaOrganizationsWorkspacesMembers');
-      final actual = await beta_organizations_workspaces_members_methods.deleteBetaOrganizationsWorkspacesMembers(
+      final actual = await beta_organizations_workspaces_members_methods
+          .deleteBetaOrganizationsWorkspacesMembers(
         config,
         userId: 'user-1',
         workspaceId: 'workspace-1',
@@ -43,11 +53,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteBetaOrganizationsWorkspacesMembers answers 400 with its declared error body', () async {
-      final example = MethodExample('deleteBetaOrganizationsWorkspacesMembers', '400');
+    test(
+        'deleteBetaOrganizationsWorkspacesMembers answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('deleteBetaOrganizationsWorkspacesMembers', '400');
       await example.expectError(
         400,
-        () => beta_organizations_workspaces_members_methods.deleteBetaOrganizationsWorkspacesMembers(
+        () => beta_organizations_workspaces_members_methods
+            .deleteBetaOrganizationsWorkspacesMembers(
           config,
           userId: 'user-1',
           workspaceId: 'workspace-1',
@@ -57,7 +71,8 @@ void main() {
 
     test('listBetaOrganizationsWorkspacesMembers', () async {
       final example = MethodExample('listBetaOrganizationsWorkspacesMembers');
-      final actual = await beta_organizations_workspaces_members_methods.listBetaOrganizationsWorkspacesMembers(
+      final actual = await beta_organizations_workspaces_members_methods
+          .listBetaOrganizationsWorkspacesMembers(
         config,
         workspaceId: 'workspace-1',
         beforeId: 'before-1',
@@ -67,11 +82,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaOrganizationsWorkspacesMembers answers 400 with its declared error body', () async {
-      final example = MethodExample('listBetaOrganizationsWorkspacesMembers', '400');
+    test(
+        'listBetaOrganizationsWorkspacesMembers answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('listBetaOrganizationsWorkspacesMembers', '400');
       await example.expectError(
         400,
-        () => beta_organizations_workspaces_members_methods.listBetaOrganizationsWorkspacesMembers(
+        () => beta_organizations_workspaces_members_methods
+            .listBetaOrganizationsWorkspacesMembers(
           config,
           workspaceId: 'workspace-1',
           beforeId: 'before-1',
@@ -82,8 +101,10 @@ void main() {
     });
 
     test('retrieveBetaOrganizationsWorkspacesMembers', () async {
-      final example = MethodExample('retrieveBetaOrganizationsWorkspacesMembers');
-      final actual = await beta_organizations_workspaces_members_methods.retrieveBetaOrganizationsWorkspacesMembers(
+      final example =
+          MethodExample('retrieveBetaOrganizationsWorkspacesMembers');
+      final actual = await beta_organizations_workspaces_members_methods
+          .retrieveBetaOrganizationsWorkspacesMembers(
         config,
         workspaceId: 'workspace-1',
         userId: 'user-1',
@@ -91,11 +112,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaOrganizationsWorkspacesMembers answers 400 with its declared error body', () async {
-      final example = MethodExample('retrieveBetaOrganizationsWorkspacesMembers', '400');
+    test(
+        'retrieveBetaOrganizationsWorkspacesMembers answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('retrieveBetaOrganizationsWorkspacesMembers', '400');
       await example.expectError(
         400,
-        () => beta_organizations_workspaces_members_methods.retrieveBetaOrganizationsWorkspacesMembers(
+        () => beta_organizations_workspaces_members_methods
+            .retrieveBetaOrganizationsWorkspacesMembers(
           config,
           workspaceId: 'workspace-1',
           userId: 'user-1',
@@ -105,7 +130,8 @@ void main() {
 
     test('updateBetaOrganizationsWorkspacesMembers', () async {
       final example = MethodExample('updateBetaOrganizationsWorkspacesMembers');
-      final actual = await beta_organizations_workspaces_members_methods.updateBetaOrganizationsWorkspacesMembers(
+      final actual = await beta_organizations_workspaces_members_methods
+          .updateBetaOrganizationsWorkspacesMembers(
         config,
         userId: 'user-1',
         workspaceId: 'workspace-1',
@@ -114,11 +140,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateBetaOrganizationsWorkspacesMembers answers 400 with its declared error body', () async {
-      final example = MethodExample('updateBetaOrganizationsWorkspacesMembers', '400');
+    test(
+        'updateBetaOrganizationsWorkspacesMembers answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('updateBetaOrganizationsWorkspacesMembers', '400');
       await example.expectError(
         400,
-        () => beta_organizations_workspaces_members_methods.updateBetaOrganizationsWorkspacesMembers(
+        () => beta_organizations_workspaces_members_methods
+            .updateBetaOrganizationsWorkspacesMembers(
           config,
           userId: 'user-1',
           workspaceId: 'workspace-1',

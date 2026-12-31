@@ -8,6 +8,7 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsConflictError implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsConflictErrorType type;
+
   /// Optional `string` value serialized in the `message` wire field.
   final String? message;
 
@@ -21,23 +22,33 @@ class BetaManagedAgentsConflictError implements SdkJsonModel {
   BetaManagedAgentsConflictError _copyWith({
     Object? type = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => BetaManagedAgentsConflictError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsConflictErrorType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-  );
+  }) =>
+      BetaManagedAgentsConflictError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsConflictErrorType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+      );
 
   factory BetaManagedAgentsConflictError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsConflictError(
-    type: sdkRequired<BetaManagedAgentsConflictErrorType>(
-      json['type'] != null ? BetaManagedAgentsConflictErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    message: json['message'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsConflictError(
+            type: sdkRequired<BetaManagedAgentsConflictErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsConflictErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: json['message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (message case final value?) 'message': value,
-  };
+        'type': type.toJson(),
+        if (message case final value?) 'message': value,
+      };
 }

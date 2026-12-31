@@ -7,7 +7,6 @@ part of 'shared.dart';
 /// The model that will complete your prompt.
 /// See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 final class Model {
-
   final String value;
 
   const Model._(this.value);
@@ -35,10 +34,12 @@ final class Model {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is Model && other.value == value;
+  @override
+  bool operator ==(Object other) => other is Model && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

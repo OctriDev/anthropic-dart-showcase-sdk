@@ -4,35 +4,48 @@
 part of 'shared_beta_managed_agents.dart';
 
 // shared_beta_managed_agents domain models
-sealed class BetaManagedAgentsWebFetchToolConfigMaxContentTokens extends SdkUnion {
+sealed class BetaManagedAgentsWebFetchToolConfigMaxContentTokens
+    extends SdkUnion {
   const BetaManagedAgentsWebFetchToolConfigMaxContentTokens();
-  factory BetaManagedAgentsWebFetchToolConfigMaxContentTokens.fromJson(Object? json) {
-    if (json is num) { return BetaManagedAgentsWebFetchToolConfigMaxContentTokensInt(json.toInt()); }
-    throw FormatException("No variant matched for BetaManagedAgentsWebFetchToolConfigMaxContentTokens");
+  factory BetaManagedAgentsWebFetchToolConfigMaxContentTokens.fromJson(
+      Object? json) {
+    if (json is num) {
+      return BetaManagedAgentsWebFetchToolConfigMaxContentTokensInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsWebFetchToolConfigMaxContentTokens");
   }
 }
 
 final class BetaManagedAgentsWebFetchToolConfigMaxContentTokensInt
-  extends BetaManagedAgentsWebFetchToolConfigMaxContentTokens {
+    extends BetaManagedAgentsWebFetchToolConfigMaxContentTokens {
   final int value;
   const BetaManagedAgentsWebFetchToolConfigMaxContentTokensInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Configuration for the web_fetch tool.
 class BetaManagedAgentsWebFetchToolConfig implements SdkJsonModel {
   /// Required `string` value serialized in the `type` wire field.
   final BetaManagedAgentsWebFetchToolConfigType type;
+
   /// Required `string` value serialized in the `name` wire field.
   final BetaManagedAgentsWebFetchToolConfigName name;
+
   /// Required `boolean` value serialized in the `enabled` wire field.
   final bool enabled;
+
   /// Permission policy for tool execution.
   final BetaManagedAgentsPermissionPolicy permissionPolicy;
+
   /// Optional array value serialized in the `allowed_domains` wire field.
   final List<String>? allowedDomains;
+
   /// Optional array value serialized in the `blocked_domains` wire field.
   final List<String>? blockedDomains;
+
   /// Optional API value serialized in the `max_content_tokens` wire field.
   final int? maxContentTokens;
 
@@ -64,47 +77,78 @@ class BetaManagedAgentsWebFetchToolConfig implements SdkJsonModel {
     Object? allowedDomains = sdkOmittedValue,
     Object? blockedDomains = sdkOmittedValue,
     Object? maxContentTokens = sdkOmittedValue,
-  }) => BetaManagedAgentsWebFetchToolConfig(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsWebFetchToolConfigType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as BetaManagedAgentsWebFetchToolConfigName,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-    permissionPolicy: identical(
-      permissionPolicy,
-      sdkOmittedValue,
-    ) ? this.permissionPolicy : permissionPolicy as BetaManagedAgentsPermissionPolicy,
-    allowedDomains: identical(allowedDomains, sdkOmittedValue) ? this.allowedDomains : allowedDomains as List<String>?,
-    blockedDomains: identical(blockedDomains, sdkOmittedValue) ? this.blockedDomains : blockedDomains as List<String>?,
-    maxContentTokens: identical(maxContentTokens, sdkOmittedValue) ? this.maxContentTokens : maxContentTokens as int?,
-  );
+  }) =>
+      BetaManagedAgentsWebFetchToolConfig(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsWebFetchToolConfigType,
+        name: identical(name, sdkOmittedValue)
+            ? this.name
+            : name as BetaManagedAgentsWebFetchToolConfigName,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+        permissionPolicy: identical(
+          permissionPolicy,
+          sdkOmittedValue,
+        )
+            ? this.permissionPolicy
+            : permissionPolicy as BetaManagedAgentsPermissionPolicy,
+        allowedDomains: identical(allowedDomains, sdkOmittedValue)
+            ? this.allowedDomains
+            : allowedDomains as List<String>?,
+        blockedDomains: identical(blockedDomains, sdkOmittedValue)
+            ? this.blockedDomains
+            : blockedDomains as List<String>?,
+        maxContentTokens: identical(maxContentTokens, sdkOmittedValue)
+            ? this.maxContentTokens
+            : maxContentTokens as int?,
+      );
 
-  factory BetaManagedAgentsWebFetchToolConfig.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsWebFetchToolConfig(
-    type: sdkRequired<BetaManagedAgentsWebFetchToolConfigType>(
-      json['type'] != null ? BetaManagedAgentsWebFetchToolConfigType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<BetaManagedAgentsWebFetchToolConfigName>(
-      json['name'] != null ? BetaManagedAgentsWebFetchToolConfigName.fromJson(json['name'] as String) : null,
-      'name',
-    ),
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-    permissionPolicy: sdkRequired<BetaManagedAgentsPermissionPolicy>(
-      json['permission_policy'] != null ? BetaManagedAgentsPermissionPolicy.fromJson(json['permission_policy']) : null,
-      'permission_policy',
-    ),
-    allowedDomains: (json['allowed_domains'] as List?)?.map((e) => e as String).toList(),
-    blockedDomains: (json['blocked_domains'] as List?)?.map((e) => e as String).toList(),
-    maxContentTokens: (json['max_content_tokens'] as num?)?.toInt(),
-  ), json);
+  factory BetaManagedAgentsWebFetchToolConfig.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsWebFetchToolConfig(
+            type: sdkRequired<BetaManagedAgentsWebFetchToolConfigType>(
+              json['type'] != null
+                  ? BetaManagedAgentsWebFetchToolConfigType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<BetaManagedAgentsWebFetchToolConfigName>(
+              json['name'] != null
+                  ? BetaManagedAgentsWebFetchToolConfigName.fromJson(
+                      json['name'] as String)
+                  : null,
+              'name',
+            ),
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+            permissionPolicy: sdkRequired<BetaManagedAgentsPermissionPolicy>(
+              json['permission_policy'] != null
+                  ? BetaManagedAgentsPermissionPolicy.fromJson(
+                      json['permission_policy'])
+                  : null,
+              'permission_policy',
+            ),
+            allowedDomains: (json['allowed_domains'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            blockedDomains: (json['blocked_domains'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            maxContentTokens: (json['max_content_tokens'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name.toJson(),
-    'enabled': enabled,
-    'permission_policy': permissionPolicy.toJson(),
-    if (allowedDomains case final value?) 'allowed_domains': value,
-    if (blockedDomains case final value?) 'blocked_domains': value,
-    if (maxContentTokens case final value?) 'max_content_tokens': value,
-  };
+        'type': type.toJson(),
+        'name': name.toJson(),
+        'enabled': enabled,
+        'permission_policy': permissionPolicy.toJson(),
+        if (allowedDomains case final value?) 'allowed_domains': value,
+        if (blockedDomains case final value?) 'blocked_domains': value,
+        if (maxContentTokens case final value?) 'max_content_tokens': value,
+      };
 }

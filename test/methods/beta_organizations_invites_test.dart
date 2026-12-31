@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_organizations_invites.dart' as beta_organizations_invites_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_organizations_invites.dart'
+    as beta_organizations_invites_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +13,8 @@ void main() {
   groupMethodTests('beta_organizations_invites', (config) {
     test('createBetaOrganizationsInvites', () async {
       final example = MethodExample('createBetaOrganizationsInvites');
-      final actual = await beta_organizations_invites_methods.createBetaOrganizationsInvites(
+      final actual = await beta_organizations_invites_methods
+          .createBetaOrganizationsInvites(
         config,
         email: 'user@emaildomain.com',
         role: BetaCreateInviteParamsRole.fromJson('user'),
@@ -20,7 +23,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createBetaOrganizationsInvites answers 400 with its declared error body', () async {
+    test(
+        'createBetaOrganizationsInvites answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createBetaOrganizationsInvites', '400');
       await example.expectError(
         400,
@@ -35,24 +40,29 @@ void main() {
 
     test('deleteBetaOrganizationsInvites', () async {
       final example = MethodExample('deleteBetaOrganizationsInvites');
-      final actual = await beta_organizations_invites_methods.deleteBetaOrganizationsInvites(
+      final actual = await beta_organizations_invites_methods
+          .deleteBetaOrganizationsInvites(
         config,
         inviteId: 'invite-1',
       );
       example.expectAnswer(actual);
     });
 
-    test('deleteBetaOrganizationsInvites answers 400 with its declared error body', () async {
+    test(
+        'deleteBetaOrganizationsInvites answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteBetaOrganizationsInvites', '400');
       await example.expectError(
         400,
-        () => beta_organizations_invites_methods.deleteBetaOrganizationsInvites(config, inviteId: 'invite-1'),
+        () => beta_organizations_invites_methods
+            .deleteBetaOrganizationsInvites(config, inviteId: 'invite-1'),
       );
     });
 
     test('listBetaOrganizationsInvites', () async {
       final example = MethodExample('listBetaOrganizationsInvites');
-      final actual = await beta_organizations_invites_methods.listBetaOrganizationsInvites(
+      final actual =
+          await beta_organizations_invites_methods.listBetaOrganizationsInvites(
         config,
         beforeId: 'before-1',
         afterId: 'after-1',
@@ -64,7 +74,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaOrganizationsInvites answers 400 with its declared error body', () async {
+    test(
+        'listBetaOrganizationsInvites answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listBetaOrganizationsInvites', '400');
       await example.expectError(
         400,
@@ -82,18 +94,22 @@ void main() {
 
     test('retrieveBetaOrganizationsInvites', () async {
       final example = MethodExample('retrieveBetaOrganizationsInvites');
-      final actual = await beta_organizations_invites_methods.retrieveBetaOrganizationsInvites(
+      final actual = await beta_organizations_invites_methods
+          .retrieveBetaOrganizationsInvites(
         config,
         inviteId: 'invite-1',
       );
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaOrganizationsInvites answers 400 with its declared error body', () async {
+    test(
+        'retrieveBetaOrganizationsInvites answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveBetaOrganizationsInvites', '400');
       await example.expectError(
         400,
-        () => beta_organizations_invites_methods.retrieveBetaOrganizationsInvites(config, inviteId: 'invite-1'),
+        () => beta_organizations_invites_methods
+            .retrieveBetaOrganizationsInvites(config, inviteId: 'invite-1'),
       );
     });
   });

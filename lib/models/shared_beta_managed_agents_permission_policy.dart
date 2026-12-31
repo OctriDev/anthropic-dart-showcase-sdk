@@ -10,51 +10,63 @@ sealed class BetaManagedAgentsPermissionPolicy extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaManagedAgentsAlwaysAllowPolicy.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsPermissionPolicyAlwaysAllow(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsPermissionPolicyAlwaysAllow(value);
+        }
       } catch (_) {}
       try {
         final value = BetaManagedAgentsAlwaysAskPolicy.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsPermissionPolicyAlwaysAsk(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaManagedAgentsPermissionPolicyAlwaysAsk(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaManagedAgentsPermissionPolicyAlwaysAllow(
-        BetaManagedAgentsAlwaysAllowPolicy.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsAlwaysAllowPolicy.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaManagedAgentsPermissionPolicyAlwaysAsk(
-        BetaManagedAgentsAlwaysAskPolicy.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsAlwaysAskPolicy.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "always_allow",
-        "always_ask",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "always_allow",
+          "always_ask",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsPermissionPolicy(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsPermissionPolicy");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsPermissionPolicy");
   }
 }
 
-final class BetaManagedAgentsPermissionPolicyAlwaysAllow extends BetaManagedAgentsPermissionPolicy {
+final class BetaManagedAgentsPermissionPolicyAlwaysAllow
+    extends BetaManagedAgentsPermissionPolicy {
   final BetaManagedAgentsAlwaysAllowPolicy value;
   const BetaManagedAgentsPermissionPolicyAlwaysAllow(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsPermissionPolicyAlwaysAsk extends BetaManagedAgentsPermissionPolicy {
+final class BetaManagedAgentsPermissionPolicyAlwaysAsk
+    extends BetaManagedAgentsPermissionPolicy {
   final BetaManagedAgentsAlwaysAskPolicy value;
   const BetaManagedAgentsPermissionPolicyAlwaysAsk(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsPermissionPolicy] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsPermissionPolicy extends BetaManagedAgentsPermissionPolicy {
+final class UnknownBetaManagedAgentsPermissionPolicy
+    extends BetaManagedAgentsPermissionPolicy {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsPermissionPolicy(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

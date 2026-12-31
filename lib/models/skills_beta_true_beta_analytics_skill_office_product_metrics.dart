@@ -14,26 +14,34 @@ class BetaAnalyticsSkillOfficeProductMetrics implements SdkJsonModel {
   /// be computed.
   final int? distinctSessionSkillUsedCount;
 
-  const BetaAnalyticsSkillOfficeProductMetrics({required this.distinctSessionSkillUsedCount});
+  const BetaAnalyticsSkillOfficeProductMetrics(
+      {required this.distinctSessionSkillUsedCount});
 
-  BetaAnalyticsSkillOfficeProductMetrics Function({int? distinctSessionSkillUsedCount}) get copyWith => _copyWith;
+  BetaAnalyticsSkillOfficeProductMetrics Function(
+      {int? distinctSessionSkillUsedCount}) get copyWith => _copyWith;
 
-  BetaAnalyticsSkillOfficeProductMetrics _copyWith({
-    Object? distinctSessionSkillUsedCount = sdkOmittedValue
-  }) => BetaAnalyticsSkillOfficeProductMetrics(
-    distinctSessionSkillUsedCount: identical(
-      distinctSessionSkillUsedCount,
-      sdkOmittedValue,
-    ) ? this.distinctSessionSkillUsedCount : distinctSessionSkillUsedCount as int?,
-  );
+  BetaAnalyticsSkillOfficeProductMetrics _copyWith(
+          {Object? distinctSessionSkillUsedCount = sdkOmittedValue}) =>
+      BetaAnalyticsSkillOfficeProductMetrics(
+        distinctSessionSkillUsedCount: identical(
+          distinctSessionSkillUsedCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctSessionSkillUsedCount
+            : distinctSessionSkillUsedCount as int?,
+      );
 
-  factory BetaAnalyticsSkillOfficeProductMetrics.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAnalyticsSkillOfficeProductMetrics(
-    distinctSessionSkillUsedCount: (json['distinct_session_skill_used_count'] as num?)?.toInt(),
-  ), json);
+  factory BetaAnalyticsSkillOfficeProductMetrics.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAnalyticsSkillOfficeProductMetrics(
+            distinctSessionSkillUsedCount:
+                (json['distinct_session_skill_used_count'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'distinct_session_skill_used_count': distinctSessionSkillUsedCount,
-  };
+        'distinct_session_skill_used_count': distinctSessionSkillUsedCount,
+      };
 }

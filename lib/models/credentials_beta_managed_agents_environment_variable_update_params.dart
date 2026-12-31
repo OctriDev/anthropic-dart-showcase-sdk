@@ -4,31 +4,43 @@
 part of 'credentials.dart';
 
 // credentials domain models
-sealed class BetaManagedAgentsEnvironmentVariableUpdateParamsSecretValue extends SdkUnion {
+sealed class BetaManagedAgentsEnvironmentVariableUpdateParamsSecretValue
+    extends SdkUnion {
   const BetaManagedAgentsEnvironmentVariableUpdateParamsSecretValue();
-  factory BetaManagedAgentsEnvironmentVariableUpdateParamsSecretValue.fromJson(Object? json) {
-    if (json is String) { return BetaManagedAgentsEnvironmentVariableUpdateParamsSecretValueString(json); }
-    throw FormatException("No variant matched for BetaManagedAgentsEnvironmentVariableUpdateParamsSecretValue");
+  factory BetaManagedAgentsEnvironmentVariableUpdateParamsSecretValue.fromJson(
+      Object? json) {
+    if (json is String) {
+      return BetaManagedAgentsEnvironmentVariableUpdateParamsSecretValueString(
+          json);
+    }
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsEnvironmentVariableUpdateParamsSecretValue");
   }
 }
 
 final class BetaManagedAgentsEnvironmentVariableUpdateParamsSecretValueString
-  extends BetaManagedAgentsEnvironmentVariableUpdateParamsSecretValue {
+    extends BetaManagedAgentsEnvironmentVariableUpdateParamsSecretValue {
   final String value;
-  const BetaManagedAgentsEnvironmentVariableUpdateParamsSecretValueString(this.value);
-  @override Object? toJson() => value;
+  const BetaManagedAgentsEnvironmentVariableUpdateParamsSecretValueString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 /// Parameters for updating an environment variable credential. `secret_name` is immutable.
 class BetaManagedAgentsEnvironmentVariableUpdateParams implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsEnvironmentVariableUpdateParamsType type;
+
   /// Updated secret value.
   final String? secretValue;
+
   /// Updated networking scope. Full replacement.
   final BetaManagedAgentsCredentialNetworkingParams? networking;
+
   /// Updated injection location.
   final BetaManagedAgentsInjectionLocationUpdateParams? injectionLocation;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -52,43 +64,61 @@ class BetaManagedAgentsEnvironmentVariableUpdateParams implements SdkJsonModel {
     Object? secretValue = sdkOmittedValue,
     Object? networking = sdkOmittedValue,
     Object? injectionLocation = sdkOmittedValue,
-  }) => BetaManagedAgentsEnvironmentVariableUpdateParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsEnvironmentVariableUpdateParamsType,
-    secretValue: identical(secretValue, sdkOmittedValue) ? this.secretValue : secretValue as String?,
-    networking: identical(
-      networking,
-      sdkOmittedValue,
-    ) ? this.networking : networking as BetaManagedAgentsCredentialNetworkingParams?,
-    injectionLocation: identical(
-      injectionLocation,
-      sdkOmittedValue,
-    ) ? this.injectionLocation : injectionLocation as BetaManagedAgentsInjectionLocationUpdateParams?,
-    clear: clear,
-  );
+  }) =>
+      BetaManagedAgentsEnvironmentVariableUpdateParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsEnvironmentVariableUpdateParamsType,
+        secretValue: identical(secretValue, sdkOmittedValue)
+            ? this.secretValue
+            : secretValue as String?,
+        networking: identical(
+          networking,
+          sdkOmittedValue,
+        )
+            ? this.networking
+            : networking as BetaManagedAgentsCredentialNetworkingParams?,
+        injectionLocation: identical(
+          injectionLocation,
+          sdkOmittedValue,
+        )
+            ? this.injectionLocation
+            : injectionLocation
+                as BetaManagedAgentsInjectionLocationUpdateParams?,
+        clear: clear,
+      );
 
-  factory BetaManagedAgentsEnvironmentVariableUpdateParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsEnvironmentVariableUpdateParams(
-    type: sdkRequired<BetaManagedAgentsEnvironmentVariableUpdateParamsType>(
-      json['type'] != null
-        ? BetaManagedAgentsEnvironmentVariableUpdateParamsType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    secretValue: json['secret_value'] as String?,
-    networking: json['networking'] != null
-      ? BetaManagedAgentsCredentialNetworkingParams.fromJson(json['networking'])
-      : null,
-    injectionLocation: json['injection_location'] != null ? BetaManagedAgentsInjectionLocationUpdateParams.fromJson(
-      json['injection_location'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory BetaManagedAgentsEnvironmentVariableUpdateParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsEnvironmentVariableUpdateParams(
+            type: sdkRequired<
+                BetaManagedAgentsEnvironmentVariableUpdateParamsType>(
+              json['type'] != null
+                  ? BetaManagedAgentsEnvironmentVariableUpdateParamsType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            secretValue: json['secret_value'] as String?,
+            networking: json['networking'] != null
+                ? BetaManagedAgentsCredentialNetworkingParams.fromJson(
+                    json['networking'])
+                : null,
+            injectionLocation: json['injection_location'] != null
+                ? BetaManagedAgentsInjectionLocationUpdateParams.fromJson(
+                    json['injection_location'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'secret_value', 'networking'}),
-    'type': type.toJson(),
-    if (secretValue case final value?) 'secret_value': value,
-    if (networking case final value?) 'networking': value.toJson(),
-    if (injectionLocation case final value?) 'injection_location': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'secret_value', 'networking'}),
+        'type': type.toJson(),
+        if (secretValue case final value?) 'secret_value': value,
+        if (networking case final value?) 'networking': value.toJson(),
+        if (injectionLocation case final value?)
+          'injection_location': value.toJson(),
+      };
 }

@@ -11,14 +11,17 @@ enum ToolSearchToolRegex20251119Name {
 
   static ToolSearchToolRegex20251119Name fromJson(String value) {
     switch (value) {
-      case 'tool_search_tool_regex': return ToolSearchToolRegex20251119Name.toolSearchToolRegex;
-      default: throw ArgumentError('Unknown ToolSearchToolRegex20251119Name: $value');
+      case 'tool_search_tool_regex':
+        return ToolSearchToolRegex20251119Name.toolSearchToolRegex;
+      default:
+        throw ArgumentError('Unknown ToolSearchToolRegex20251119Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ToolSearchToolRegex20251119Name.toolSearchToolRegex: return 'tool_search_tool_regex';
+      case ToolSearchToolRegex20251119Name.toolSearchToolRegex:
+        return 'tool_search_tool_regex';
     }
   }
 
@@ -28,24 +31,29 @@ enum ToolSearchToolRegex20251119Name {
 
 /// Required enumerated value serialized in the `type` wire field.
 final class ToolSearchToolRegex20251119Type {
-
   final String value;
 
   const ToolSearchToolRegex20251119Type._(this.value);
 
-  factory ToolSearchToolRegex20251119Type.fromJson(String value) => ToolSearchToolRegex20251119Type._(value);
+  factory ToolSearchToolRegex20251119Type.fromJson(String value) =>
+      ToolSearchToolRegex20251119Type._(value);
 
-  static const toolSearchToolRegex20251119 = ToolSearchToolRegex20251119Type._('tool_search_tool_regex_20251119');
-  static const toolSearchToolRegex = ToolSearchToolRegex20251119Type._('tool_search_tool_regex');
+  static const toolSearchToolRegex20251119 =
+      ToolSearchToolRegex20251119Type._('tool_search_tool_regex_20251119');
+  static const toolSearchToolRegex =
+      ToolSearchToolRegex20251119Type._('tool_search_tool_regex');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ToolSearchToolRegex20251119Type && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ToolSearchToolRegex20251119Type && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required `string` value serialized in the `type` wire field.
@@ -54,14 +62,17 @@ enum URLImageSourceType {
 
   static URLImageSourceType fromJson(String value) {
     switch (value) {
-      case 'url': return URLImageSourceType.url;
-      default: throw ArgumentError('Unknown URLImageSourceType: $value');
+      case 'url':
+        return URLImageSourceType.url;
+      default:
+        throw ArgumentError('Unknown URLImageSourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case URLImageSourceType.url: return 'url';
+      case URLImageSourceType.url:
+        return 'url';
     }
   }
 
@@ -75,14 +86,17 @@ enum URLPDFSourceType {
 
   static URLPDFSourceType fromJson(String value) {
     switch (value) {
-      case 'url': return URLPDFSourceType.url;
-      default: throw ArgumentError('Unknown URLPDFSourceType: $value');
+      case 'url':
+        return URLPDFSourceType.url;
+      default:
+        throw ArgumentError('Unknown URLPDFSourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case URLPDFSourceType.url: return 'url';
+      case URLPDFSourceType.url:
+        return 'url';
     }
   }
 
@@ -92,12 +106,12 @@ enum URLPDFSourceType {
 
 /// Required enumerated value serialized in the `service_tier` wire field.
 final class UsageServiceTierPreset {
-
   final String value;
 
   const UsageServiceTierPreset._(this.value);
 
-  factory UsageServiceTierPreset.fromJson(String value) => UsageServiceTierPreset._(value);
+  factory UsageServiceTierPreset.fromJson(String value) =>
+      UsageServiceTierPreset._(value);
 
   static const standard = UsageServiceTierPreset._('standard');
   static const priority = UsageServiceTierPreset._('priority');
@@ -105,12 +119,15 @@ final class UsageServiceTierPreset {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageServiceTierPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageServiceTierPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required `string` value serialized in the `type` wire field.
@@ -119,14 +136,17 @@ enum UserLocationType {
 
   static UserLocationType fromJson(String value) {
     switch (value) {
-      case 'approximate': return UserLocationType.approximate;
-      default: throw ArgumentError('Unknown UserLocationType: $value');
+      case 'approximate':
+        return UserLocationType.approximate;
+      default:
+        throw ArgumentError('Unknown UserLocationType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case UserLocationType.approximate: return 'approximate';
+      case UserLocationType.approximate:
+        return 'approximate';
     }
   }
 
@@ -141,14 +161,17 @@ enum WebFetchTool20250910Name {
 
   static WebFetchTool20250910Name fromJson(String value) {
     switch (value) {
-      case 'web_fetch': return WebFetchTool20250910Name.webFetch;
-      default: throw ArgumentError('Unknown WebFetchTool20250910Name: $value');
+      case 'web_fetch':
+        return WebFetchTool20250910Name.webFetch;
+      default:
+        throw ArgumentError('Unknown WebFetchTool20250910Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WebFetchTool20250910Name.webFetch: return 'web_fetch';
+      case WebFetchTool20250910Name.webFetch:
+        return 'web_fetch';
     }
   }
 
@@ -162,14 +185,17 @@ enum WebFetchTool20250910Type {
 
   static WebFetchTool20250910Type fromJson(String value) {
     switch (value) {
-      case 'web_fetch_20250910': return WebFetchTool20250910Type.webFetch20250910;
-      default: throw ArgumentError('Unknown WebFetchTool20250910Type: $value');
+      case 'web_fetch_20250910':
+        return WebFetchTool20250910Type.webFetch20250910;
+      default:
+        throw ArgumentError('Unknown WebFetchTool20250910Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WebFetchTool20250910Type.webFetch20250910: return 'web_fetch_20250910';
+      case WebFetchTool20250910Type.webFetch20250910:
+        return 'web_fetch_20250910';
     }
   }
 
@@ -184,14 +210,17 @@ enum WebFetchTool20260209Name {
 
   static WebFetchTool20260209Name fromJson(String value) {
     switch (value) {
-      case 'web_fetch': return WebFetchTool20260209Name.webFetch;
-      default: throw ArgumentError('Unknown WebFetchTool20260209Name: $value');
+      case 'web_fetch':
+        return WebFetchTool20260209Name.webFetch;
+      default:
+        throw ArgumentError('Unknown WebFetchTool20260209Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WebFetchTool20260209Name.webFetch: return 'web_fetch';
+      case WebFetchTool20260209Name.webFetch:
+        return 'web_fetch';
     }
   }
 
@@ -205,14 +234,17 @@ enum WebFetchTool20260209Type {
 
   static WebFetchTool20260209Type fromJson(String value) {
     switch (value) {
-      case 'web_fetch_20260209': return WebFetchTool20260209Type.webFetch20260209;
-      default: throw ArgumentError('Unknown WebFetchTool20260209Type: $value');
+      case 'web_fetch_20260209':
+        return WebFetchTool20260209Type.webFetch20260209;
+      default:
+        throw ArgumentError('Unknown WebFetchTool20260209Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WebFetchTool20260209Type.webFetch20260209: return 'web_fetch_20260209';
+      case WebFetchTool20260209Type.webFetch20260209:
+        return 'web_fetch_20260209';
     }
   }
 
@@ -227,14 +259,17 @@ enum WebFetchTool20260309Name {
 
   static WebFetchTool20260309Name fromJson(String value) {
     switch (value) {
-      case 'web_fetch': return WebFetchTool20260309Name.webFetch;
-      default: throw ArgumentError('Unknown WebFetchTool20260309Name: $value');
+      case 'web_fetch':
+        return WebFetchTool20260309Name.webFetch;
+      default:
+        throw ArgumentError('Unknown WebFetchTool20260309Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WebFetchTool20260309Name.webFetch: return 'web_fetch';
+      case WebFetchTool20260309Name.webFetch:
+        return 'web_fetch';
     }
   }
 
@@ -248,14 +283,17 @@ enum WebFetchTool20260309Type {
 
   static WebFetchTool20260309Type fromJson(String value) {
     switch (value) {
-      case 'web_fetch_20260309': return WebFetchTool20260309Type.webFetch20260309;
-      default: throw ArgumentError('Unknown WebFetchTool20260309Type: $value');
+      case 'web_fetch_20260309':
+        return WebFetchTool20260309Type.webFetch20260309;
+      default:
+        throw ArgumentError('Unknown WebFetchTool20260309Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WebFetchTool20260309Type.webFetch20260309: return 'web_fetch_20260309';
+      case WebFetchTool20260309Type.webFetch20260309:
+        return 'web_fetch_20260309';
     }
   }
 
@@ -270,14 +308,17 @@ enum WebFetchTool20260318Name {
 
   static WebFetchTool20260318Name fromJson(String value) {
     switch (value) {
-      case 'web_fetch': return WebFetchTool20260318Name.webFetch;
-      default: throw ArgumentError('Unknown WebFetchTool20260318Name: $value');
+      case 'web_fetch':
+        return WebFetchTool20260318Name.webFetch;
+      default:
+        throw ArgumentError('Unknown WebFetchTool20260318Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WebFetchTool20260318Name.webFetch: return 'web_fetch';
+      case WebFetchTool20260318Name.webFetch:
+        return 'web_fetch';
     }
   }
 

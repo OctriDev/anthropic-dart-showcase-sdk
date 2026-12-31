@@ -50,10 +50,11 @@ Future<BetaManagedAgentsListMemoryVersionsResult>
     sdkValidateDateTime('created_at[lte]', createdAtLte);
   }
 
-  return (await sdkRequest<BetaManagedAgentsListMemoryVersionsResult>('GET',
+  return (await sdkRequest<BetaManagedAgentsListMemoryVersionsResult>(
+          'GET',
           '/v1/memory_stores'
-'/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}'
-'/memory_versions?beta=true',
+              '/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}'
+              '/memory_versions?beta=true',
           config: config,
           query: {
             'memory_id': memoryId,
@@ -72,29 +73,44 @@ Future<BetaManagedAgentsListMemoryVersionsResult>
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'listBetaMemoryStoresMemoryVersions',
-          fromJsonRaw: (value) => BetaManagedAgentsListMemoryVersionsResult.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaManagedAgentsListMemoryVersionsResult.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '401': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '403': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '404': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '408': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '409': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '412': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '413': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '429': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '431': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '499': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '500': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '501': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '503': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '504': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists a memory store's version history, with optional filters for memory, actor, operation, and creation time.
 /// Results are ordered newest first; use `page` with the response's `next_page` cursor to continue through the history.
@@ -116,68 +132,66 @@ Future<BetaManagedAgentsListMemoryVersionsResult>
 ///   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
 ///   on more than one Workspace. A credential that belongs to a specific
 ///   Workspace may omit it; if sent, it must match that Workspace.
-Stream<BetaManagedAgentsMemoryVersion> listBetaMemoryStoresMemoryVersionsPaginated(
-  ClientConfig config,
-  {
-    required String memoryStoreId,
-    String? memoryId,
-    String? sessionId,
-    String? apiKeyId,
-    String? serviceAccountId,
-    BetaManagedAgentsMemoryVersionOperation? operation,
-    String? createdAtGte,
-    String? createdAtLte,
-    int? limit,
-    String? page,
-    BetaManagedAgentsMemoryView? view,
-    List<String>? anthropicBeta,
-    String? anthropicWorkspaceId,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listBetaMemoryStoresMemoryVersionsPages(
-      config,
-      memoryStoreId: memoryStoreId,
-      memoryId: memoryId,
-      sessionId: sessionId,
-      apiKeyId: apiKeyId,
-      serviceAccountId: serviceAccountId,
-      operation: operation,
-      createdAtGte: createdAtGte,
-      createdAtLte: createdAtLte,
-      limit: limit,
-      page: page,
-      view: view,
-      anthropicBeta: anthropicBeta,
-      anthropicWorkspaceId: anthropicWorkspaceId,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<BetaManagedAgentsMemoryVersion>
+    listBetaMemoryStoresMemoryVersionsPaginated(
+  ClientConfig config, {
+  required String memoryStoreId,
+  String? memoryId,
+  String? sessionId,
+  String? apiKeyId,
+  String? serviceAccountId,
+  BetaManagedAgentsMemoryVersionOperation? operation,
+  String? createdAtGte,
+  String? createdAtLte,
+  int? limit,
+  String? page,
+  BetaManagedAgentsMemoryView? view,
+  List<String>? anthropicBeta,
+  String? anthropicWorkspaceId,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listBetaMemoryStoresMemoryVersionsPages(
+    config,
+    memoryStoreId: memoryStoreId,
+    memoryId: memoryId,
+    sessionId: sessionId,
+    apiKeyId: apiKeyId,
+    serviceAccountId: serviceAccountId,
+    operation: operation,
+    createdAtGte: createdAtGte,
+    createdAtLte: createdAtLte,
+    limit: limit,
+    page: page,
+    view: view,
+    anthropicBeta: anthropicBeta,
+    anthropicWorkspaceId: anthropicWorkspaceId,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listBetaMemoryStoresMemoryVersionsPaginated], each with the answer it came in.
-Stream<SdkPage<BetaManagedAgentsListMemoryVersionsResult, BetaManagedAgentsMemoryVersion>> listBetaMemoryStoresMemoryVersionsPages(
-  ClientConfig config,
-  {
-    required String memoryStoreId,
-    String? memoryId,
-    String? sessionId,
-    String? apiKeyId,
-    String? serviceAccountId,
-    BetaManagedAgentsMemoryVersionOperation? operation,
-    String? createdAtGte,
-    String? createdAtLte,
-    int? limit,
-    String? page,
-    BetaManagedAgentsMemoryView? view,
-    List<String>? anthropicBeta,
-    String? anthropicWorkspaceId,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<
+        SdkPage<BetaManagedAgentsListMemoryVersionsResult,
+            BetaManagedAgentsMemoryVersion>>
+    listBetaMemoryStoresMemoryVersionsPages(
+  ClientConfig config, {
+  required String memoryStoreId,
+  String? memoryId,
+  String? sessionId,
+  String? apiKeyId,
+  String? serviceAccountId,
+  BetaManagedAgentsMemoryVersionOperation? operation,
+  String? createdAtGte,
+  String? createdAtLte,
+  int? limit,
+  String? page,
+  BetaManagedAgentsMemoryView? view,
+  List<String>? anthropicBeta,
+  String? anthropicWorkspaceId,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await listBetaMemoryStoresMemoryVersions(
@@ -207,7 +221,6 @@ Stream<SdkPage<BetaManagedAgentsListMemoryVersionsResult, BetaManagedAgentsMemor
   }
 }
 
-
 /// Retrieves a specific immutable memory-version record from a memory store. Use `view` to choose whether the response
 /// includes the version's content; deleted or redacted versions can have content and related fields set to null.
 ///
@@ -219,19 +232,20 @@ Stream<SdkPage<BetaManagedAgentsListMemoryVersionsResult, BetaManagedAgentsMemor
 ///   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
 ///   on more than one Workspace. A credential that belongs to a specific
 ///   Workspace may omit it; if sent, it must match that Workspace.
-Future<BetaManagedAgentsMemoryVersion>
-    retrieveBetaMemoryStoresMemoryVersions(ClientConfig config,
-        {required String memoryStoreId,
-        required String memoryVersionId,
-        BetaManagedAgentsMemoryView? view,
-        List<String>? anthropicBeta,
-        String? anthropicWorkspaceId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaManagedAgentsMemoryVersion>('GET',
+Future<BetaManagedAgentsMemoryVersion> retrieveBetaMemoryStoresMemoryVersions(
+    ClientConfig config,
+    {required String memoryStoreId,
+    required String memoryVersionId,
+    BetaManagedAgentsMemoryView? view,
+    List<String>? anthropicBeta,
+    String? anthropicWorkspaceId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<BetaManagedAgentsMemoryVersion>(
+          'GET',
           '/v1/memory_stores'
-'/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}'
-'/memory_versions'
-'/${SdkUtils.pathSegment('memory_version_id', memoryVersionId)}?beta=true',
+              '/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}'
+              '/memory_versions'
+              '/${SdkUtils.pathSegment('memory_version_id', memoryVersionId)}?beta=true',
           config: config,
           query: {'view': view},
           extraHeaders: SdkUtils.serializeHeaders({
@@ -239,28 +253,43 @@ Future<BetaManagedAgentsMemoryVersion>
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'retrieveBetaMemoryStoresMemoryVersions',
-          fromJsonRaw: (value) => BetaManagedAgentsMemoryVersion.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaManagedAgentsMemoryVersion.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '401': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '403': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '404': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '408': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '409': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '412': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '413': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '429': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '431': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '499': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '500': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '501': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '503': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '504': (value) => BetaManagedAgentsErrorResponse.fromJson(
+                value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Redacts a memory version in a memory store, removing its content and path-related data from the version record. Use
 /// this operation when you need to redact a specific historical version; the response returns the updated version
@@ -273,43 +302,60 @@ Future<BetaManagedAgentsMemoryVersion>
 ///   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
 ///   on more than one Workspace. A credential that belongs to a specific
 ///   Workspace may omit it; if sent, it must match that Workspace.
-Future<BetaManagedAgentsMemoryVersion>
-    redactBetaMemoryStoresMemoryVersions(ClientConfig config,
-        {required String memoryStoreId,
-        required String memoryVersionId,
-        List<String>? anthropicBeta,
-        String? anthropicWorkspaceId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaManagedAgentsMemoryVersion>('POST',
+Future<BetaManagedAgentsMemoryVersion> redactBetaMemoryStoresMemoryVersions(
+    ClientConfig config,
+    {required String memoryStoreId,
+    required String memoryVersionId,
+    List<String>? anthropicBeta,
+    String? anthropicWorkspaceId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<BetaManagedAgentsMemoryVersion>(
+          'POST',
           '/v1/memory_stores'
-'/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}'
-'/memory_versions'
-'/${SdkUtils.pathSegment('memory_version_id', memoryVersionId)}'
-'/redact?beta=true',
+              '/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}'
+              '/memory_versions'
+              '/${SdkUtils.pathSegment('memory_version_id', memoryVersionId)}'
+              '/redact?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'redactBetaMemoryStoresMemoryVersions',
-          fromJsonRaw: (value) => BetaManagedAgentsMemoryVersion.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaManagedAgentsMemoryVersion.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaManagedAgentsErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => BetaManagedAgentsErrorResponse.fromJson(
+            value as Map<String, dynamic>),
+        '401': (value) => BetaManagedAgentsErrorResponse.fromJson(
+            value as Map<String, dynamic>),
+        '403': (value) => BetaManagedAgentsErrorResponse.fromJson(
+            value as Map<String, dynamic>),
+        '404': (value) => BetaManagedAgentsErrorResponse.fromJson(
+            value as Map<String, dynamic>),
+        '408': (value) => BetaManagedAgentsErrorResponse.fromJson(
+            value as Map<String, dynamic>),
+        '409': (value) => BetaManagedAgentsErrorResponse.fromJson(
+            value as Map<String, dynamic>),
+        '412': (value) => BetaManagedAgentsErrorResponse.fromJson(
+            value as Map<String, dynamic>),
+        '413': (value) => BetaManagedAgentsErrorResponse.fromJson(
+            value as Map<String, dynamic>),
+        '429': (value) => BetaManagedAgentsErrorResponse.fromJson(
+            value as Map<String, dynamic>),
+        '431': (value) => BetaManagedAgentsErrorResponse.fromJson(
+            value as Map<String, dynamic>),
+        '499': (value) => BetaManagedAgentsErrorResponse.fromJson(
+            value as Map<String, dynamic>),
+        '500': (value) => BetaManagedAgentsErrorResponse.fromJson(
+            value as Map<String, dynamic>),
+        '501': (value) => BetaManagedAgentsErrorResponse.fromJson(
+            value as Map<String, dynamic>),
+        '503': (value) => BetaManagedAgentsErrorResponse.fromJson(
+            value as Map<String, dynamic>),
+        '504': (value) => BetaManagedAgentsErrorResponse.fromJson(
+            value as Map<String, dynamic>),
+      }))
       .data;
 }

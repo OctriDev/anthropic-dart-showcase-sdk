@@ -8,32 +8,44 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsTextBlock implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsTextBlockType type;
+
   /// The text content.
   final String text;
 
   const BetaManagedAgentsTextBlock({required this.type, required this.text});
 
-  BetaManagedAgentsTextBlock Function({BetaManagedAgentsTextBlockType type, String text}) get copyWith => _copyWith;
+  BetaManagedAgentsTextBlock Function(
+      {BetaManagedAgentsTextBlockType type,
+      String text}) get copyWith => _copyWith;
 
   BetaManagedAgentsTextBlock _copyWith({
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => BetaManagedAgentsTextBlock(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsTextBlockType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  }) =>
+      BetaManagedAgentsTextBlock(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsTextBlockType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
-  factory BetaManagedAgentsTextBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaManagedAgentsTextBlock(
-    type: sdkRequired<BetaManagedAgentsTextBlockType>(
-      json['type'] != null ? BetaManagedAgentsTextBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+  factory BetaManagedAgentsTextBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsTextBlock(
+            type: sdkRequired<BetaManagedAgentsTextBlockType>(
+              json['type'] != null
+                  ? BetaManagedAgentsTextBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-  };
+        'type': type.toJson(),
+        'text': text,
+      };
 }

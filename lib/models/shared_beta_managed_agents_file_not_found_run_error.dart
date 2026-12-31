@@ -8,10 +8,12 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsFileNotFoundRunError implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsFileNotFoundRunErrorType type;
+
   /// Human-readable error description.
   final String message;
 
-  const BetaManagedAgentsFileNotFoundRunError({required this.type, required this.message});
+  const BetaManagedAgentsFileNotFoundRunError(
+      {required this.type, required this.message});
 
   BetaManagedAgentsFileNotFoundRunError Function({
     BetaManagedAgentsFileNotFoundRunErrorType type,
@@ -21,23 +23,34 @@ class BetaManagedAgentsFileNotFoundRunError implements SdkJsonModel {
   BetaManagedAgentsFileNotFoundRunError _copyWith({
     Object? type = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => BetaManagedAgentsFileNotFoundRunError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsFileNotFoundRunErrorType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  }) =>
+      BetaManagedAgentsFileNotFoundRunError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsFileNotFoundRunErrorType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory BetaManagedAgentsFileNotFoundRunError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsFileNotFoundRunError(
-    type: sdkRequired<BetaManagedAgentsFileNotFoundRunErrorType>(
-      json['type'] != null ? BetaManagedAgentsFileNotFoundRunErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory BetaManagedAgentsFileNotFoundRunError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsFileNotFoundRunError(
+            type: sdkRequired<BetaManagedAgentsFileNotFoundRunErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsFileNotFoundRunErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'message': message,
-  };
+        'type': type.toJson(),
+        'message': message,
+      };
 }
