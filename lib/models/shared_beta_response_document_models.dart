@@ -7,6 +7,7 @@ class BetaResponseDocumentBlock implements SdkJsonModel {
   /// Citation configuration for the document
   final BetaResponseCitationsConfig? citations;
   final BetaResponseDocumentBlockSource source;
+
   /// The title of the document
   final String? title;
   final BetaResponseDocumentBlockType type;
@@ -30,35 +31,52 @@ class BetaResponseDocumentBlock implements SdkJsonModel {
     Object? source = sdkOmittedValue,
     Object? title = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseDocumentBlock(
-    citations: identical(citations, sdkOmittedValue) ? this.citations : citations as BetaResponseCitationsConfig?,
-    source: identical(source, sdkOmittedValue) ? this.source : source as BetaResponseDocumentBlockSource,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseDocumentBlockType,
-  );
+  }) =>
+      BetaResponseDocumentBlock(
+        citations: identical(citations, sdkOmittedValue)
+            ? this.citations
+            : citations as BetaResponseCitationsConfig?,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as BetaResponseDocumentBlockSource,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseDocumentBlockType,
+      );
 
-  factory BetaResponseDocumentBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaResponseDocumentBlock(
-    citations: json['citations'] != null ? BetaResponseCitationsConfig.fromJson(
-      json['citations'] as Map<String, dynamic>
-    ) : null,
-    source: sdkRequired<BetaResponseDocumentBlockSource>(
-      json['source'] != null ? BetaResponseDocumentBlockSource.fromJson(json['source']) : null,
-      'source',
-    ),
-    title: json['title'] as String?,
-    type: sdkRequired<BetaResponseDocumentBlockType>(
-      json['type'] != null ? BetaResponseDocumentBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponseDocumentBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseDocumentBlock(
+            citations: json['citations'] != null
+                ? BetaResponseCitationsConfig.fromJson(
+                    json['citations'] as Map<String, dynamic>)
+                : null,
+            source: sdkRequired<BetaResponseDocumentBlockSource>(
+              json['source'] != null
+                  ? BetaResponseDocumentBlockSource.fromJson(json['source'])
+                  : null,
+              'source',
+            ),
+            title: json['title'] as String?,
+            type: sdkRequired<BetaResponseDocumentBlockType>(
+              json['type'] != null
+                  ? BetaResponseDocumentBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'citations': citations?.toJson(),
-    'source': source.toJson(),
-    'title': title,
-    'type': type.toJson(),
-  };
+        'citations': citations?.toJson(),
+        'source': source.toJson(),
+        'title': title,
+        'type': type.toJson(),
+      };
 }
 
 sealed class BetaResponseDocumentBlockSource extends SdkUnion {
@@ -66,34 +84,48 @@ sealed class BetaResponseDocumentBlockSource extends SdkUnion {
   factory BetaResponseDocumentBlockSource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaResponseDocumentBlockSource>(json, [
-        () => BetaResponseDocumentBlockSourceBase64PDF(BetaBase64PDFSource.fromJson(json)),
-        () => BetaResponseDocumentBlockSourcePlainText(BetaPlainTextSource.fromJson(json)),
+        () => BetaResponseDocumentBlockSourceBase64PDF(
+            BetaBase64PDFSource.fromJson(json)),
+        () => BetaResponseDocumentBlockSourcePlainText(
+            BetaPlainTextSource.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"base64", "text"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"base64", "text"}.contains(json["type"])) {
       return UnknownBetaResponseDocumentBlockSource(json);
     }
-    throw FormatException("No variant matched for BetaResponseDocumentBlockSource");
+    throw FormatException(
+        "No variant matched for BetaResponseDocumentBlockSource");
   }
 }
 
-final class BetaResponseDocumentBlockSourceBase64PDF extends BetaResponseDocumentBlockSource {
+final class BetaResponseDocumentBlockSourceBase64PDF
+    extends BetaResponseDocumentBlockSource {
   final BetaBase64PDFSource value;
   const BetaResponseDocumentBlockSourceBase64PDF(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseDocumentBlockSourcePlainText extends BetaResponseDocumentBlockSource {
+final class BetaResponseDocumentBlockSourcePlainText
+    extends BetaResponseDocumentBlockSource {
   final BetaPlainTextSource value;
   const BetaResponseDocumentBlockSourcePlainText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaResponseDocumentBlockSource] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaResponseDocumentBlockSource extends BetaResponseDocumentBlockSource {
+final class UnknownBetaResponseDocumentBlockSource
+    extends BetaResponseDocumentBlockSource {
   final Map<String, dynamic> raw;
   const UnknownBetaResponseDocumentBlockSource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

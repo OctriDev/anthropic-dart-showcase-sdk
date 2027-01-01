@@ -6,6 +6,7 @@ part of '../anthropic.dart';
 class BetaMemoryStoresMemoriesNamespace {
   final ClientConfig _config;
   BetaMemoryStoresMemoriesNamespace(ClientConfig config) : _config = config;
+
   /// Creates a memory at a hierarchical path in a memory store. Supply `path` and `content`; the path must be
   /// unoccupied, and content can be an empty string. Use `view` to choose whether the response includes the memory
   /// content.
@@ -151,5 +152,4 @@ class BetaMemoryStoresMemoriesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

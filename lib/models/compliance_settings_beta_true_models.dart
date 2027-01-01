@@ -18,27 +18,39 @@ class BetaComplianceSettings implements SdkJsonModel {
   BetaComplianceSettings _copyWith({
     Object? state = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaComplianceSettings(
-    state: identical(state, sdkOmittedValue) ? this.state : state as BetaComplianceSettingsState,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaComplianceSettingsType,
-  );
+  }) =>
+      BetaComplianceSettings(
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as BetaComplianceSettingsState,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaComplianceSettingsType,
+      );
 
-  factory BetaComplianceSettings.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaComplianceSettings(
-    state: sdkRequired<BetaComplianceSettingsState>(
-      json['state'] != null ? BetaComplianceSettingsState.fromJson(json['state']) : null,
-      'state',
-    ),
-    type: sdkRequired<BetaComplianceSettingsType>(
-      json['type'] != null ? BetaComplianceSettingsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaComplianceSettings.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaComplianceSettings(
+            state: sdkRequired<BetaComplianceSettingsState>(
+              json['state'] != null
+                  ? BetaComplianceSettingsState.fromJson(json['state'])
+                  : null,
+              'state',
+            ),
+            type: sdkRequired<BetaComplianceSettingsType>(
+              json['type'] != null
+                  ? BetaComplianceSettingsType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'state': state.toJson(),
-    'type': type.toJson(),
-  };
+        'state': state.toJson(),
+        'type': type.toJson(),
+      };
 }
 
 sealed class BetaComplianceSettingsState extends SdkUnion {
@@ -46,38 +58,49 @@ sealed class BetaComplianceSettingsState extends SdkUnion {
   factory BetaComplianceSettingsState.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaComplianceSettingsState>(json, [
-        () => BetaComplianceSettingsStateEnabledModel(BetaComplianceSettingsStateEnabled.fromJson(json)),
-        () => BetaComplianceSettingsStateDisabledModel(BetaComplianceSettingsStateDisabled.fromJson(json)),
+        () => BetaComplianceSettingsStateEnabledModel(
+            BetaComplianceSettingsStateEnabled.fromJson(json)),
+        () => BetaComplianceSettingsStateDisabledModel(
+            BetaComplianceSettingsStateDisabled.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"disabled", "enabled"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"disabled", "enabled"}.contains(json["type"])) {
       return UnknownBetaComplianceSettingsState(json);
     }
     throw FormatException("No variant matched for BetaComplianceSettingsState");
   }
 }
 
-final class BetaComplianceSettingsStateEnabledModel extends BetaComplianceSettingsState {
+final class BetaComplianceSettingsStateEnabledModel
+    extends BetaComplianceSettingsState {
   final BetaComplianceSettingsStateEnabled value;
   const BetaComplianceSettingsStateEnabledModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaComplianceSettingsStateDisabledModel extends BetaComplianceSettingsState {
+final class BetaComplianceSettingsStateDisabledModel
+    extends BetaComplianceSettingsState {
   final BetaComplianceSettingsStateDisabled value;
   const BetaComplianceSettingsStateDisabledModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaComplianceSettingsState] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaComplianceSettingsState extends BetaComplianceSettingsState {
+final class UnknownBetaComplianceSettingsState
+    extends BetaComplianceSettingsState {
   final Map<String, dynamic> raw;
   const UnknownBetaComplianceSettingsState(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class BetaComplianceSettingsStateDisabled implements SdkJsonModel {
@@ -85,28 +108,35 @@ class BetaComplianceSettingsStateDisabled implements SdkJsonModel {
 
   const BetaComplianceSettingsStateDisabled({required this.type});
 
-  BetaComplianceSettingsStateDisabled Function({
-    BetaComplianceSettingsStateDisabledType type
-  }) get copyWith => _copyWith;
+  BetaComplianceSettingsStateDisabled Function(
+      {BetaComplianceSettingsStateDisabledType type}) get copyWith => _copyWith;
 
   BetaComplianceSettingsStateDisabled _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaComplianceSettingsStateDisabled(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaComplianceSettingsStateDisabledType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaComplianceSettingsStateDisabled(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaComplianceSettingsStateDisabledType,
+      );
 
-  factory BetaComplianceSettingsStateDisabled.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaComplianceSettingsStateDisabled(
-    type: sdkRequired<BetaComplianceSettingsStateDisabledType>(
-      json['type'] != null ? BetaComplianceSettingsStateDisabledType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaComplianceSettingsStateDisabled.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaComplianceSettingsStateDisabled(
+            type: sdkRequired<BetaComplianceSettingsStateDisabledType>(
+              json['type'] != null
+                  ? BetaComplianceSettingsStateDisabledType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 class BetaComplianceSettingsStateDisabledParams implements SdkJsonModel {
@@ -114,28 +144,36 @@ class BetaComplianceSettingsStateDisabledParams implements SdkJsonModel {
 
   const BetaComplianceSettingsStateDisabledParams({required this.type});
 
-  BetaComplianceSettingsStateDisabledParams Function({
-    BetaComplianceSettingsStateDisabledParamsType type
-  }) get copyWith => _copyWith;
+  BetaComplianceSettingsStateDisabledParams Function(
+          {BetaComplianceSettingsStateDisabledParamsType type})
+      get copyWith => _copyWith;
 
   BetaComplianceSettingsStateDisabledParams _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaComplianceSettingsStateDisabledParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaComplianceSettingsStateDisabledParamsType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaComplianceSettingsStateDisabledParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaComplianceSettingsStateDisabledParamsType,
+      );
 
-  factory BetaComplianceSettingsStateDisabledParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaComplianceSettingsStateDisabledParams(
-    type: sdkRequired<BetaComplianceSettingsStateDisabledParamsType>(
-      json['type'] != null ? BetaComplianceSettingsStateDisabledParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaComplianceSettingsStateDisabledParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaComplianceSettingsStateDisabledParams(
+            type: sdkRequired<BetaComplianceSettingsStateDisabledParamsType>(
+              json['type'] != null
+                  ? BetaComplianceSettingsStateDisabledParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 class BetaComplianceSettingsStateEnabled implements SdkJsonModel {
@@ -143,24 +181,35 @@ class BetaComplianceSettingsStateEnabled implements SdkJsonModel {
 
   const BetaComplianceSettingsStateEnabled({required this.type});
 
-  BetaComplianceSettingsStateEnabled Function({BetaComplianceSettingsStateEnabledType type}) get copyWith => _copyWith;
+  BetaComplianceSettingsStateEnabled Function(
+      {BetaComplianceSettingsStateEnabledType type}) get copyWith => _copyWith;
 
-  BetaComplianceSettingsStateEnabled _copyWith({Object? type = sdkOmittedValue}) => BetaComplianceSettingsStateEnabled(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaComplianceSettingsStateEnabledType,
-  );
+  BetaComplianceSettingsStateEnabled _copyWith(
+          {Object? type = sdkOmittedValue}) =>
+      BetaComplianceSettingsStateEnabled(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaComplianceSettingsStateEnabledType,
+      );
 
-  factory BetaComplianceSettingsStateEnabled.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaComplianceSettingsStateEnabled(
-    type: sdkRequired<BetaComplianceSettingsStateEnabledType>(
-      json['type'] != null ? BetaComplianceSettingsStateEnabledType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaComplianceSettingsStateEnabled.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaComplianceSettingsStateEnabled(
+            type: sdkRequired<BetaComplianceSettingsStateEnabledType>(
+              json['type'] != null
+                  ? BetaComplianceSettingsStateEnabledType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 class BetaComplianceSettingsStateEnabledParams implements SdkJsonModel {
@@ -168,28 +217,36 @@ class BetaComplianceSettingsStateEnabledParams implements SdkJsonModel {
 
   const BetaComplianceSettingsStateEnabledParams({required this.type});
 
-  BetaComplianceSettingsStateEnabledParams Function({
-    BetaComplianceSettingsStateEnabledParamsType type
-  }) get copyWith => _copyWith;
+  BetaComplianceSettingsStateEnabledParams Function(
+          {BetaComplianceSettingsStateEnabledParamsType type})
+      get copyWith => _copyWith;
 
   BetaComplianceSettingsStateEnabledParams _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaComplianceSettingsStateEnabledParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaComplianceSettingsStateEnabledParamsType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaComplianceSettingsStateEnabledParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaComplianceSettingsStateEnabledParamsType,
+      );
 
-  factory BetaComplianceSettingsStateEnabledParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaComplianceSettingsStateEnabledParams(
-    type: sdkRequired<BetaComplianceSettingsStateEnabledParamsType>(
-      json['type'] != null ? BetaComplianceSettingsStateEnabledParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaComplianceSettingsStateEnabledParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaComplianceSettingsStateEnabledParams(
+            type: sdkRequired<BetaComplianceSettingsStateEnabledParamsType>(
+              json['type'] != null
+                  ? BetaComplianceSettingsStateEnabledParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 class BetaComplianceSettingsUpdateParams implements SdkJsonModel {
@@ -199,63 +256,86 @@ class BetaComplianceSettingsUpdateParams implements SdkJsonModel {
 
   const BetaComplianceSettingsUpdateParams({required this.state});
 
-  BetaComplianceSettingsUpdateParams Function({
-    BetaComplianceSettingsUpdateParamsState state
-  }) get copyWith => _copyWith;
+  BetaComplianceSettingsUpdateParams Function(
+          {BetaComplianceSettingsUpdateParamsState state})
+      get copyWith => _copyWith;
 
-  BetaComplianceSettingsUpdateParams _copyWith({Object? state = sdkOmittedValue}) => BetaComplianceSettingsUpdateParams(
-    state: identical(state, sdkOmittedValue) ? this.state : state as BetaComplianceSettingsUpdateParamsState,
-  );
+  BetaComplianceSettingsUpdateParams _copyWith(
+          {Object? state = sdkOmittedValue}) =>
+      BetaComplianceSettingsUpdateParams(
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as BetaComplianceSettingsUpdateParamsState,
+      );
 
-  factory BetaComplianceSettingsUpdateParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaComplianceSettingsUpdateParams(
-    state: sdkRequired<BetaComplianceSettingsUpdateParamsState>(
-      json['state'] != null ? BetaComplianceSettingsUpdateParamsState.fromJson(json['state']) : null,
-      'state',
-    ),
-  ), json);
+  factory BetaComplianceSettingsUpdateParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaComplianceSettingsUpdateParams(
+            state: sdkRequired<BetaComplianceSettingsUpdateParamsState>(
+              json['state'] != null
+                  ? BetaComplianceSettingsUpdateParamsState.fromJson(
+                      json['state'])
+                  : null,
+              'state',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'state': state.toJson(),
-  };
+        'state': state.toJson(),
+      };
 }
 
 sealed class BetaComplianceSettingsUpdateParamsState extends SdkUnion {
   const BetaComplianceSettingsUpdateParamsState();
   factory BetaComplianceSettingsUpdateParamsState.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaComplianceSettingsUpdateParamsState>(json, [
-        () => BetaComplianceSettingsUpdateParamsStateEnabled(BetaComplianceSettingsStateEnabledParams.fromJson(json)),
-        () => BetaComplianceSettingsUpdateParamsStateDisabled(BetaComplianceSettingsStateDisabledParams.fromJson(json)),
+      final closest =
+          sdkClosestMember<BetaComplianceSettingsUpdateParamsState>(json, [
+        () => BetaComplianceSettingsUpdateParamsStateEnabled(
+            BetaComplianceSettingsStateEnabledParams.fromJson(json)),
+        () => BetaComplianceSettingsUpdateParamsStateDisabled(
+            BetaComplianceSettingsStateDisabledParams.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"disabled", "enabled"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"disabled", "enabled"}.contains(json["type"])) {
       return UnknownBetaComplianceSettingsUpdateParamsState(json);
     }
-    throw FormatException("No variant matched for BetaComplianceSettingsUpdateParamsState");
+    throw FormatException(
+        "No variant matched for BetaComplianceSettingsUpdateParamsState");
   }
 }
 
-final class BetaComplianceSettingsUpdateParamsStateEnabled extends BetaComplianceSettingsUpdateParamsState {
+final class BetaComplianceSettingsUpdateParamsStateEnabled
+    extends BetaComplianceSettingsUpdateParamsState {
   final BetaComplianceSettingsStateEnabledParams value;
   const BetaComplianceSettingsUpdateParamsStateEnabled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaComplianceSettingsUpdateParamsStateDisabled extends BetaComplianceSettingsUpdateParamsState {
+final class BetaComplianceSettingsUpdateParamsStateDisabled
+    extends BetaComplianceSettingsUpdateParamsState {
   final BetaComplianceSettingsStateDisabledParams value;
   const BetaComplianceSettingsUpdateParamsStateDisabled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaComplianceSettingsUpdateParamsState] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaComplianceSettingsUpdateParamsState extends BetaComplianceSettingsUpdateParamsState {
+final class UnknownBetaComplianceSettingsUpdateParamsState
+    extends BetaComplianceSettingsUpdateParamsState {
   final Map<String, dynamic> raw;
   const UnknownBetaComplianceSettingsUpdateParamsState(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

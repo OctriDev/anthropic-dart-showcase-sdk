@@ -9,14 +9,17 @@ enum ThinkingConfigAdaptiveType {
 
   static ThinkingConfigAdaptiveType fromJson(String value) {
     switch (value) {
-      case 'adaptive': return ThinkingConfigAdaptiveType.adaptive;
-      default: throw ArgumentError('Unknown ThinkingConfigAdaptiveType: $value');
+      case 'adaptive':
+        return ThinkingConfigAdaptiveType.adaptive;
+      default:
+        throw ArgumentError('Unknown ThinkingConfigAdaptiveType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ThinkingConfigAdaptiveType.adaptive: return 'adaptive';
+      case ThinkingConfigAdaptiveType.adaptive:
+        return 'adaptive';
     }
   }
 
@@ -29,14 +32,17 @@ enum ThinkingConfigDisabledType {
 
   static ThinkingConfigDisabledType fromJson(String value) {
     switch (value) {
-      case 'disabled': return ThinkingConfigDisabledType.disabled;
-      default: throw ArgumentError('Unknown ThinkingConfigDisabledType: $value');
+      case 'disabled':
+        return ThinkingConfigDisabledType.disabled;
+      default:
+        throw ArgumentError('Unknown ThinkingConfigDisabledType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ThinkingConfigDisabledType.disabled: return 'disabled';
+      case ThinkingConfigDisabledType.disabled:
+        return 'disabled';
     }
   }
 
@@ -49,14 +55,17 @@ enum ThinkingConfigEnabledType {
 
   static ThinkingConfigEnabledType fromJson(String value) {
     switch (value) {
-      case 'enabled': return ThinkingConfigEnabledType.enabled;
-      default: throw ArgumentError('Unknown ThinkingConfigEnabledType: $value');
+      case 'enabled':
+        return ThinkingConfigEnabledType.enabled;
+      default:
+        throw ArgumentError('Unknown ThinkingConfigEnabledType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ThinkingConfigEnabledType.enabled: return 'enabled';
+      case ThinkingConfigEnabledType.enabled:
+        return 'enabled';
     }
   }
 
@@ -69,14 +78,17 @@ enum ThinkingContentBlockDeltaType {
 
   static ThinkingContentBlockDeltaType fromJson(String value) {
     switch (value) {
-      case 'thinking_delta': return ThinkingContentBlockDeltaType.thinkingDelta;
-      default: throw ArgumentError('Unknown ThinkingContentBlockDeltaType: $value');
+      case 'thinking_delta':
+        return ThinkingContentBlockDeltaType.thinkingDelta;
+      default:
+        throw ArgumentError('Unknown ThinkingContentBlockDeltaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ThinkingContentBlockDeltaType.thinkingDelta: return 'thinking_delta';
+      case ThinkingContentBlockDeltaType.thinkingDelta:
+        return 'thinking_delta';
     }
   }
 
@@ -89,14 +101,17 @@ enum ToolTypeCustom {
 
   static ToolTypeCustom fromJson(String value) {
     switch (value) {
-      case 'custom': return ToolTypeCustom.custom;
-      default: throw ArgumentError('Unknown ToolTypeCustom: $value');
+      case 'custom':
+        return ToolTypeCustom.custom;
+      default:
+        throw ArgumentError('Unknown ToolTypeCustom: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ToolTypeCustom.custom: return 'custom';
+      case ToolTypeCustom.custom:
+        return 'custom';
     }
   }
 
@@ -109,14 +124,17 @@ enum ToolChoiceAnyType {
 
   static ToolChoiceAnyType fromJson(String value) {
     switch (value) {
-      case 'any': return ToolChoiceAnyType.any;
-      default: throw ArgumentError('Unknown ToolChoiceAnyType: $value');
+      case 'any':
+        return ToolChoiceAnyType.any;
+      default:
+        throw ArgumentError('Unknown ToolChoiceAnyType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ToolChoiceAnyType.any: return 'any';
+      case ToolChoiceAnyType.any:
+        return 'any';
     }
   }
 
@@ -129,14 +147,17 @@ enum ToolChoiceAutoType {
 
   static ToolChoiceAutoType fromJson(String value) {
     switch (value) {
-      case 'auto': return ToolChoiceAutoType.auto;
-      default: throw ArgumentError('Unknown ToolChoiceAutoType: $value');
+      case 'auto':
+        return ToolChoiceAutoType.auto;
+      default:
+        throw ArgumentError('Unknown ToolChoiceAutoType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ToolChoiceAutoType.auto: return 'auto';
+      case ToolChoiceAutoType.auto:
+        return 'auto';
     }
   }
 
@@ -149,14 +170,17 @@ enum ToolChoiceNoneType {
 
   static ToolChoiceNoneType fromJson(String value) {
     switch (value) {
-      case 'none': return ToolChoiceNoneType.none;
-      default: throw ArgumentError('Unknown ToolChoiceNoneType: $value');
+      case 'none':
+        return ToolChoiceNoneType.none;
+      default:
+        throw ArgumentError('Unknown ToolChoiceNoneType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ToolChoiceNoneType.none: return 'none';
+      case ToolChoiceNoneType.none:
+        return 'none';
     }
   }
 
@@ -169,14 +193,17 @@ enum ToolChoiceToolType {
 
   static ToolChoiceToolType fromJson(String value) {
     switch (value) {
-      case 'tool': return ToolChoiceToolType.tool;
-      default: throw ArgumentError('Unknown ToolChoiceToolType: $value');
+      case 'tool':
+        return ToolChoiceToolType.tool;
+      default:
+        throw ArgumentError('Unknown ToolChoiceToolType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ToolChoiceToolType.tool: return 'tool';
+      case ToolChoiceToolType.tool:
+        return 'tool';
     }
   }
 
@@ -191,14 +218,17 @@ enum ToolSearchToolBM2520251119Name {
 
   static ToolSearchToolBM2520251119Name fromJson(String value) {
     switch (value) {
-      case 'tool_search_tool_bm25': return ToolSearchToolBM2520251119Name.toolSearchToolBm25;
-      default: throw ArgumentError('Unknown ToolSearchToolBM2520251119Name: $value');
+      case 'tool_search_tool_bm25':
+        return ToolSearchToolBM2520251119Name.toolSearchToolBm25;
+      default:
+        throw ArgumentError('Unknown ToolSearchToolBM2520251119Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ToolSearchToolBM2520251119Name.toolSearchToolBm25: return 'tool_search_tool_bm25';
+      case ToolSearchToolBM2520251119Name.toolSearchToolBm25:
+        return 'tool_search_tool_bm25';
     }
   }
 
@@ -207,24 +237,29 @@ enum ToolSearchToolBM2520251119Name {
 }
 
 final class ToolSearchToolBM2520251119Type {
-
   final String value;
 
   const ToolSearchToolBM2520251119Type._(this.value);
 
-  factory ToolSearchToolBM2520251119Type.fromJson(String value) => ToolSearchToolBM2520251119Type._(value);
+  factory ToolSearchToolBM2520251119Type.fromJson(String value) =>
+      ToolSearchToolBM2520251119Type._(value);
 
-  static const toolSearchToolBm2520251119 = ToolSearchToolBM2520251119Type._('tool_search_tool_bm25_20251119');
-  static const toolSearchToolBm25 = ToolSearchToolBM2520251119Type._('tool_search_tool_bm25');
+  static const toolSearchToolBm2520251119 =
+      ToolSearchToolBM2520251119Type._('tool_search_tool_bm25_20251119');
+  static const toolSearchToolBm25 =
+      ToolSearchToolBM2520251119Type._('tool_search_tool_bm25');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ToolSearchToolBM2520251119Type && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ToolSearchToolBM2520251119Type && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Name of the tool.
@@ -234,14 +269,17 @@ enum ToolSearchToolRegex20251119Name {
 
   static ToolSearchToolRegex20251119Name fromJson(String value) {
     switch (value) {
-      case 'tool_search_tool_regex': return ToolSearchToolRegex20251119Name.toolSearchToolRegex;
-      default: throw ArgumentError('Unknown ToolSearchToolRegex20251119Name: $value');
+      case 'tool_search_tool_regex':
+        return ToolSearchToolRegex20251119Name.toolSearchToolRegex;
+      default:
+        throw ArgumentError('Unknown ToolSearchToolRegex20251119Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ToolSearchToolRegex20251119Name.toolSearchToolRegex: return 'tool_search_tool_regex';
+      case ToolSearchToolRegex20251119Name.toolSearchToolRegex:
+        return 'tool_search_tool_regex';
     }
   }
 
@@ -250,24 +288,29 @@ enum ToolSearchToolRegex20251119Name {
 }
 
 final class ToolSearchToolRegex20251119Type {
-
   final String value;
 
   const ToolSearchToolRegex20251119Type._(this.value);
 
-  factory ToolSearchToolRegex20251119Type.fromJson(String value) => ToolSearchToolRegex20251119Type._(value);
+  factory ToolSearchToolRegex20251119Type.fromJson(String value) =>
+      ToolSearchToolRegex20251119Type._(value);
 
-  static const toolSearchToolRegex20251119 = ToolSearchToolRegex20251119Type._('tool_search_tool_regex_20251119');
-  static const toolSearchToolRegex = ToolSearchToolRegex20251119Type._('tool_search_tool_regex');
+  static const toolSearchToolRegex20251119 =
+      ToolSearchToolRegex20251119Type._('tool_search_tool_regex_20251119');
+  static const toolSearchToolRegex =
+      ToolSearchToolRegex20251119Type._('tool_search_tool_regex');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ToolSearchToolRegex20251119Type && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ToolSearchToolRegex20251119Type && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum URLImageSourceType {
@@ -275,14 +318,17 @@ enum URLImageSourceType {
 
   static URLImageSourceType fromJson(String value) {
     switch (value) {
-      case 'url': return URLImageSourceType.url;
-      default: throw ArgumentError('Unknown URLImageSourceType: $value');
+      case 'url':
+        return URLImageSourceType.url;
+      default:
+        throw ArgumentError('Unknown URLImageSourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case URLImageSourceType.url: return 'url';
+      case URLImageSourceType.url:
+        return 'url';
     }
   }
 

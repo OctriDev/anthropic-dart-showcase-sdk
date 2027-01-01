@@ -7,72 +7,97 @@ sealed class BetaRequestToolResultBlockContentItem extends SdkUnion {
   const BetaRequestToolResultBlockContentItem();
   factory BetaRequestToolResultBlockContentItem.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaRequestToolResultBlockContentItem>(json, [
-        () => BetaRequestToolResultBlockContentItemText(BetaRequestTextBlock.fromJson(json)),
-        () => BetaRequestToolResultBlockContentItemImage(BetaRequestImageBlock.fromJson(json)),
-        () => BetaRequestToolResultBlockContentItemSearch(BetaRequestSearchResultBlock.fromJson(json)),
-        () => BetaRequestToolResultBlockContentItemDocument(BetaRequestDocumentBlock.fromJson(json)),
-        () => BetaRequestToolResultBlockContentItemReference(BetaRequestToolReferenceBlock.fromJson(json)),
-        () => BetaRequestToolResultBlockContentItemBrowserState(BetaRequestBrowserStateBlock.fromJson(json)),
+      final closest =
+          sdkClosestMember<BetaRequestToolResultBlockContentItem>(json, [
+        () => BetaRequestToolResultBlockContentItemText(
+            BetaRequestTextBlock.fromJson(json)),
+        () => BetaRequestToolResultBlockContentItemImage(
+            BetaRequestImageBlock.fromJson(json)),
+        () => BetaRequestToolResultBlockContentItemSearch(
+            BetaRequestSearchResultBlock.fromJson(json)),
+        () => BetaRequestToolResultBlockContentItemDocument(
+            BetaRequestDocumentBlock.fromJson(json)),
+        () => BetaRequestToolResultBlockContentItemReference(
+            BetaRequestToolReferenceBlock.fromJson(json)),
+        () => BetaRequestToolResultBlockContentItemBrowserState(
+            BetaRequestBrowserStateBlock.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "browser_state",
-        "document",
-        "image",
-        "search_result",
-        "text",
-        "tool_reference",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "browser_state",
+          "document",
+          "image",
+          "search_result",
+          "text",
+          "tool_reference",
+        }.contains(json["type"])) {
       return UnknownBetaRequestToolResultBlockContentItem(json);
     }
-    throw FormatException("No variant matched for BetaRequestToolResultBlockContentItem");
+    throw FormatException(
+        "No variant matched for BetaRequestToolResultBlockContentItem");
   }
 }
 
-final class BetaRequestToolResultBlockContentItemText extends BetaRequestToolResultBlockContentItem {
+final class BetaRequestToolResultBlockContentItemText
+    extends BetaRequestToolResultBlockContentItem {
   final BetaRequestTextBlock value;
   const BetaRequestToolResultBlockContentItemText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRequestToolResultBlockContentItemImage extends BetaRequestToolResultBlockContentItem {
+final class BetaRequestToolResultBlockContentItemImage
+    extends BetaRequestToolResultBlockContentItem {
   final BetaRequestImageBlock value;
   const BetaRequestToolResultBlockContentItemImage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRequestToolResultBlockContentItemSearch extends BetaRequestToolResultBlockContentItem {
+final class BetaRequestToolResultBlockContentItemSearch
+    extends BetaRequestToolResultBlockContentItem {
   final BetaRequestSearchResultBlock value;
   const BetaRequestToolResultBlockContentItemSearch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRequestToolResultBlockContentItemDocument extends BetaRequestToolResultBlockContentItem {
+final class BetaRequestToolResultBlockContentItemDocument
+    extends BetaRequestToolResultBlockContentItem {
   final BetaRequestDocumentBlock value;
   const BetaRequestToolResultBlockContentItemDocument(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRequestToolResultBlockContentItemReference extends BetaRequestToolResultBlockContentItem {
+final class BetaRequestToolResultBlockContentItemReference
+    extends BetaRequestToolResultBlockContentItem {
   final BetaRequestToolReferenceBlock value;
   const BetaRequestToolResultBlockContentItemReference(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRequestToolResultBlockContentItemBrowserState extends BetaRequestToolResultBlockContentItem {
+final class BetaRequestToolResultBlockContentItemBrowserState
+    extends BetaRequestToolResultBlockContentItem {
   final BetaRequestBrowserStateBlock value;
   const BetaRequestToolResultBlockContentItemBrowserState(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRequestToolResultBlockContentItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaRequestToolResultBlockContentItem extends BetaRequestToolResultBlockContentItem {
+final class UnknownBetaRequestToolResultBlockContentItem
+    extends BetaRequestToolResultBlockContentItem {
   final Map<String, dynamic> raw;
   const UnknownBetaRequestToolResultBlockContentItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -9,27 +9,38 @@ class BetaInputTokensClearAtLeast implements SdkJsonModel {
 
   const BetaInputTokensClearAtLeast({required this.type, required this.value});
 
-  BetaInputTokensClearAtLeast Function({BetaInputTokensClearAtLeastType type, int value}) get copyWith => _copyWith;
+  BetaInputTokensClearAtLeast Function(
+      {BetaInputTokensClearAtLeastType type,
+      int value}) get copyWith => _copyWith;
 
   BetaInputTokensClearAtLeast _copyWith({
     Object? type = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => BetaInputTokensClearAtLeast(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaInputTokensClearAtLeastType,
-    value: identical(value, sdkOmittedValue) ? this.value : value as int,
-  );
+  }) =>
+      BetaInputTokensClearAtLeast(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaInputTokensClearAtLeastType,
+        value: identical(value, sdkOmittedValue) ? this.value : value as int,
+      );
 
-  factory BetaInputTokensClearAtLeast.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaInputTokensClearAtLeast(
-    type: sdkRequired<BetaInputTokensClearAtLeastType>(
-      json['type'] != null ? BetaInputTokensClearAtLeastType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    value: sdkRequired<int>((json['value'] as num?)?.toInt(), 'value'),
-  ), json);
+  factory BetaInputTokensClearAtLeast.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaInputTokensClearAtLeast(
+            type: sdkRequired<BetaInputTokensClearAtLeastType>(
+              json['type'] != null
+                  ? BetaInputTokensClearAtLeastType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            value: sdkRequired<int>((json['value'] as num?)?.toInt(), 'value'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'value': value,
-  };
+        'type': type.toJson(),
+        'value': value,
+      };
 }

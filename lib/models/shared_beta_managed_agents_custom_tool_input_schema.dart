@@ -9,6 +9,7 @@ class BetaManagedAgentsCustomToolInputSchema implements SdkJsonModel {
   final List<String>? required_;
   final BetaManagedAgentsCustomToolInputSchemaType type;
   final Map<String, dynamic> additionalProperties;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -16,8 +17,7 @@ class BetaManagedAgentsCustomToolInputSchema implements SdkJsonModel {
     this.properties,
     this.required_,
     required this.type,
-    this.additionalProperties = const <String,
-    dynamic>{},
+    this.additionalProperties = const <String, dynamic>{},
     this.clear = const {},
   });
 
@@ -31,35 +31,53 @@ class BetaManagedAgentsCustomToolInputSchema implements SdkJsonModel {
     Object? properties = sdkOmittedValue,
     Object? required_ = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaManagedAgentsCustomToolInputSchema(
-    properties: identical(properties, sdkOmittedValue) ? this.properties : properties as Map<String, Object?>?,
-    required_: identical(required_, sdkOmittedValue) ? this.required_ : required_ as List<String>?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsCustomToolInputSchemaType,
-    additionalProperties: additionalProperties,
-    clear: clear,
-  );
+  }) =>
+      BetaManagedAgentsCustomToolInputSchema(
+        properties: identical(properties, sdkOmittedValue)
+            ? this.properties
+            : properties as Map<String, Object?>?,
+        required_: identical(required_, sdkOmittedValue)
+            ? this.required_
+            : required_ as List<String>?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsCustomToolInputSchemaType,
+        additionalProperties: additionalProperties,
+        clear: clear,
+      );
 
-  factory BetaManagedAgentsCustomToolInputSchema.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsCustomToolInputSchema(
-    properties: json['properties'] == null
-      ? null
-      : Map<String, dynamic>.from(json['properties'] as Map).map((key, value) => MapEntry(key, value)),
-    required_: (json['required'] as List?)?.map((e) => e as String).toList(),
-    type: sdkRequired<BetaManagedAgentsCustomToolInputSchemaType>(
-      json['type'] != null ? BetaManagedAgentsCustomToolInputSchemaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    additionalProperties: Map.of(json)..removeWhere(
-      (key, _) => const <String>{'properties', 'required', 'type'}.contains(key)
-    ),
-  ), json);
+  factory BetaManagedAgentsCustomToolInputSchema.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsCustomToolInputSchema(
+            properties: json['properties'] == null
+                ? null
+                : Map<String, dynamic>.from(json['properties'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+            required_:
+                (json['required'] as List?)?.map((e) => e as String).toList(),
+            type: sdkRequired<BetaManagedAgentsCustomToolInputSchemaType>(
+              json['type'] != null
+                  ? BetaManagedAgentsCustomToolInputSchemaType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            additionalProperties: Map.of(json)
+              ..removeWhere((key, _) => const <String>{
+                    'properties',
+                    'required',
+                    'type'
+                  }.contains(key)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...additionalProperties,
-    ...sdkClearedFields(clear, const {'properties', 'required'}),
-    if (properties case final value?) 'properties': value,
-    if (required_ case final value?) 'required': value,
-    'type': type.toJson(),
-  };
+        ...additionalProperties,
+        ...sdkClearedFields(clear, const {'properties', 'required'}),
+        if (properties case final value?) 'properties': value,
+        if (required_ case final value?) 'required': value,
+        'type': type.toJson(),
+      };
 }

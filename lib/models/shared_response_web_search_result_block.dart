@@ -32,32 +32,45 @@ class ResponseWebSearchResultBlock implements SdkJsonModel {
     Object? title = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => ResponseWebSearchResultBlock(
-    encryptedContent: identical(encryptedContent, sdkOmittedValue) ? this.encryptedContent : encryptedContent as String,
-    pageAge: identical(pageAge, sdkOmittedValue) ? this.pageAge : pageAge as String?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseWebSearchResultBlockType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      ResponseWebSearchResultBlock(
+        encryptedContent: identical(encryptedContent, sdkOmittedValue)
+            ? this.encryptedContent
+            : encryptedContent as String,
+        pageAge: identical(pageAge, sdkOmittedValue)
+            ? this.pageAge
+            : pageAge as String?,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseWebSearchResultBlockType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
   factory ResponseWebSearchResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseWebSearchResultBlock(
-    encryptedContent: sdkRequired<String>(json['encrypted_content'] as String?, 'encrypted_content'),
-    pageAge: json['page_age'] as String?,
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    type: sdkRequired<ResponseWebSearchResultBlockType>(
-      json['type'] != null ? ResponseWebSearchResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+      sdkKeepRawJson(
+          ResponseWebSearchResultBlock(
+            encryptedContent: sdkRequired<String>(
+                json['encrypted_content'] as String?, 'encrypted_content'),
+            pageAge: json['page_age'] as String?,
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            type: sdkRequired<ResponseWebSearchResultBlockType>(
+              json['type'] != null
+                  ? ResponseWebSearchResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'encrypted_content': encryptedContent,
-    'page_age': pageAge,
-    'title': title,
-    'type': type.toJson(),
-    'url': url,
-  };
+        'encrypted_content': encryptedContent,
+        'page_age': pageAge,
+        'title': title,
+        'type': type.toJson(),
+        'url': url,
+      };
 }

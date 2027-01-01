@@ -9,10 +9,12 @@ class BetaSetSpendLimitParams implements SdkJsonModel {
   /// each period resolves independently, so caps for other periods still apply.
   final String? amount;
   final BetaSetSpendLimitParamsPeriod? period;
+
   /// Scope selecting a single member of the organization.
   final BetaUserScope scope;
 
-  const BetaSetSpendLimitParams({required this.amount, this.period, required this.scope});
+  const BetaSetSpendLimitParams(
+      {required this.amount, this.period, required this.scope});
 
   BetaSetSpendLimitParams Function({
     String? amount,
@@ -24,25 +26,41 @@ class BetaSetSpendLimitParams implements SdkJsonModel {
     Object? amount = sdkOmittedValue,
     Object? period = sdkOmittedValue,
     Object? scope = sdkOmittedValue,
-  }) => BetaSetSpendLimitParams(
-    amount: identical(amount, sdkOmittedValue) ? this.amount : amount as String?,
-    period: identical(period, sdkOmittedValue) ? this.period : period as BetaSetSpendLimitParamsPeriod?,
-    scope: identical(scope, sdkOmittedValue) ? this.scope : scope as BetaUserScope,
-  );
+  }) =>
+      BetaSetSpendLimitParams(
+        amount: identical(amount, sdkOmittedValue)
+            ? this.amount
+            : amount as String?,
+        period: identical(period, sdkOmittedValue)
+            ? this.period
+            : period as BetaSetSpendLimitParamsPeriod?,
+        scope: identical(scope, sdkOmittedValue)
+            ? this.scope
+            : scope as BetaUserScope,
+      );
 
-  factory BetaSetSpendLimitParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaSetSpendLimitParams(
-    amount: json['amount'] as String?,
-    period: json['period'] != null ? BetaSetSpendLimitParamsPeriod.fromJson(json['period'] as String) : null,
-    scope: sdkRequired<BetaUserScope>(
-      json['scope'] != null ? BetaUserScope.fromJson(json['scope'] as Map<String, dynamic>) : null,
-      'scope',
-    ),
-  ), json);
+  factory BetaSetSpendLimitParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaSetSpendLimitParams(
+            amount: json['amount'] as String?,
+            period: json['period'] != null
+                ? BetaSetSpendLimitParamsPeriod.fromJson(
+                    json['period'] as String)
+                : null,
+            scope: sdkRequired<BetaUserScope>(
+              json['scope'] != null
+                  ? BetaUserScope.fromJson(
+                      json['scope'] as Map<String, dynamic>)
+                  : null,
+              'scope',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'amount': amount,
-    if (period case final value?) 'period': value.toJson(),
-    'scope': scope.toJson(),
-  };
+        'amount': amount,
+        if (period case final value?) 'period': value.toJson(),
+        'scope': scope.toJson(),
+      };
 }

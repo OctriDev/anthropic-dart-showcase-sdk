@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_memory_stores_memories.dart' as beta_memory_stores_memories_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_memory_stores_memories.dart'
+    as beta_memory_stores_memories_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +13,8 @@ void main() {
   groupMethodTests('beta_memory_stores_memories', (config) {
     test('createBetaMemoryStoresMemories', () async {
       final example = MethodExample('createBetaMemoryStoresMemories');
-      final actual = await beta_memory_stores_memories_methods.createBetaMemoryStoresMemories(
+      final actual = await beta_memory_stores_memories_methods
+          .createBetaMemoryStoresMemories(
         config,
         memoryStoreId: 'memory_store-1',
         path: 'xx',
@@ -23,11 +26,14 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createBetaMemoryStoresMemories answers 400 with its declared error body', () async {
+    test(
+        'createBetaMemoryStoresMemories answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createBetaMemoryStoresMemories', '400');
       await example.expectError(
         400,
-        () => beta_memory_stores_memories_methods.createBetaMemoryStoresMemories(
+        () =>
+            beta_memory_stores_memories_methods.createBetaMemoryStoresMemories(
           config,
           memoryStoreId: 'memory_store-1',
           path: 'xx',
@@ -41,7 +47,8 @@ void main() {
 
     test('deleteBetaMemoryStoresMemories', () async {
       final example = MethodExample('deleteBetaMemoryStoresMemories');
-      final actual = await beta_memory_stores_memories_methods.deleteBetaMemoryStoresMemories(
+      final actual = await beta_memory_stores_memories_methods
+          .deleteBetaMemoryStoresMemories(
         config,
         memoryStoreId: 'memory_store-1',
         memoryId: 'memory-1',
@@ -52,11 +59,14 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteBetaMemoryStoresMemories answers 400 with its declared error body', () async {
+    test(
+        'deleteBetaMemoryStoresMemories answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteBetaMemoryStoresMemories', '400');
       await example.expectError(
         400,
-        () => beta_memory_stores_memories_methods.deleteBetaMemoryStoresMemories(
+        () =>
+            beta_memory_stores_memories_methods.deleteBetaMemoryStoresMemories(
           config,
           memoryStoreId: 'memory_store-1',
           memoryId: 'memory-1',
@@ -69,7 +79,8 @@ void main() {
 
     test('listBetaMemoryStoresMemories', () async {
       final example = MethodExample('listBetaMemoryStoresMemories');
-      final actual = await beta_memory_stores_memories_methods.listBetaMemoryStoresMemories(
+      final actual = await beta_memory_stores_memories_methods
+          .listBetaMemoryStoresMemories(
         config,
         memoryStoreId: 'memory_store-1',
         pathPrefix: 'path_prefix',
@@ -83,7 +94,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaMemoryStoresMemories answers 400 with its declared error body', () async {
+    test(
+        'listBetaMemoryStoresMemories answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listBetaMemoryStoresMemories', '400');
       await example.expectError(
         400,
@@ -103,7 +116,8 @@ void main() {
 
     test('retrieveBetaMemoryStoresMemories', () async {
       final example = MethodExample('retrieveBetaMemoryStoresMemories');
-      final actual = await beta_memory_stores_memories_methods.retrieveBetaMemoryStoresMemories(
+      final actual = await beta_memory_stores_memories_methods
+          .retrieveBetaMemoryStoresMemories(
         config,
         memoryStoreId: 'memory_store-1',
         memoryId: 'memory-1',
@@ -114,11 +128,14 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaMemoryStoresMemories answers 400 with its declared error body', () async {
+    test(
+        'retrieveBetaMemoryStoresMemories answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveBetaMemoryStoresMemories', '400');
       await example.expectError(
         400,
-        () => beta_memory_stores_memories_methods.retrieveBetaMemoryStoresMemories(
+        () => beta_memory_stores_memories_methods
+            .retrieveBetaMemoryStoresMemories(
           config,
           memoryStoreId: 'memory_store-1',
           memoryId: 'memory-1',
@@ -131,7 +148,8 @@ void main() {
 
     test('updateBetaMemoryStoresMemories', () async {
       final example = MethodExample('updateBetaMemoryStoresMemories');
-      final actual = await beta_memory_stores_memories_methods.updateBetaMemoryStoresMemories(
+      final actual = await beta_memory_stores_memories_methods
+          .updateBetaMemoryStoresMemories(
         config,
         memoryStoreId: 'memory_store-1',
         memoryId: 'memory-1',
@@ -148,11 +166,14 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateBetaMemoryStoresMemories answers 400 with its declared error body', () async {
+    test(
+        'updateBetaMemoryStoresMemories answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateBetaMemoryStoresMemories', '400');
       await example.expectError(
         400,
-        () => beta_memory_stores_memories_methods.updateBetaMemoryStoresMemories(
+        () =>
+            beta_memory_stores_memories_methods.updateBetaMemoryStoresMemories(
           config,
           memoryStoreId: 'memory_store-1',
           memoryId: 'memory-1',

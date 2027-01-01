@@ -6,24 +6,31 @@ part of 'shared_request_tool.dart';
 sealed class RequestToolResultBlockContent extends SdkUnion {
   const RequestToolResultBlockContent();
   factory RequestToolResultBlockContent.fromJson(Object? json) {
-    if (json is String) { return RequestToolResultBlockContentString(json); }
-    if (json is List) {
-      return RequestToolResultBlockContentList(
-        json.map((item) => RequestToolResultBlockContentItem.fromJson(item)).toList()
-      );
+    if (json is String) {
+      return RequestToolResultBlockContentString(json);
     }
-    throw FormatException("No variant matched for RequestToolResultBlockContent");
+    if (json is List) {
+      return RequestToolResultBlockContentList(json
+          .map((item) => RequestToolResultBlockContentItem.fromJson(item))
+          .toList());
+    }
+    throw FormatException(
+        "No variant matched for RequestToolResultBlockContent");
   }
 }
 
-final class RequestToolResultBlockContentString extends RequestToolResultBlockContent {
+final class RequestToolResultBlockContentString
+    extends RequestToolResultBlockContent {
   final String value;
   const RequestToolResultBlockContentString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class RequestToolResultBlockContentList extends RequestToolResultBlockContent {
+final class RequestToolResultBlockContentList
+    extends RequestToolResultBlockContent {
   final List<RequestToolResultBlockContentItem> value;
   const RequestToolResultBlockContentList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

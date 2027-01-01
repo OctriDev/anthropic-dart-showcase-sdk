@@ -5,33 +5,35 @@ part of '../anthropic.dart';
 
 class BetaOrganizationsAnalyticsUserCostReportNamespace {
   final ClientConfig _config;
-  BetaOrganizationsAnalyticsUserCostReportNamespace(ClientConfig config) : _config = config;
+  BetaOrganizationsAnalyticsUserCostReportNamespace(ClientConfig config)
+      : _config = config;
+
   /// Get per-user cost in USD across a date range. Returns one row per user, ranked by spend. Use this to see which
   /// users account for the most cost. Only cost attributable to a seat user is included; for organization-wide totals
   /// including direct API-key and automation traffic, use the bucketed `/v1/organizations/analytics/cost_report`
   /// endpoint. Available to organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics`
   /// scope.
-  Future<BetaAnalyticsCostUsersResponse>
-      retrieve(
-          {required String startingAt,
-          String? endingAt,
-          List<BetaAnalyticsProductFilter>? products,
-          List<String>? models,
-          List<BetaMessagesUsageReportContextWindow>? contextWindows,
-          List<BetaInferenceGeoFilter>? inferenceGeos,
-          List<RetrieveBetaOrganizationsAnalyticsUserCostReportSpeeds>? speeds,
-          List<String>? slackChannelIds,
-          List<String>? rbacGroupIds,
-          List<String>? userIds,
-          String? bucketWidth,
-          BetaAnalyticsSortOrder? order,
-          bool? excludeDeletedUsers,
-          int? limit,
-          String? page,
-          BetaAnalyticsCostUsersOrderBy? orderBy,
-          List<RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy>? groupBy,
-          RequestOptions? requestOptions}) async {
-    return user_cost_report_methods.retrieveBetaOrganizationsAnalyticsUserCostReport(
+  Future<BetaAnalyticsCostUsersResponse> retrieve(
+      {required String startingAt,
+      String? endingAt,
+      List<BetaAnalyticsProductFilter>? products,
+      List<String>? models,
+      List<BetaMessagesUsageReportContextWindow>? contextWindows,
+      List<BetaInferenceGeoFilter>? inferenceGeos,
+      List<RetrieveBetaOrganizationsAnalyticsUserCostReportSpeeds>? speeds,
+      List<String>? slackChannelIds,
+      List<String>? rbacGroupIds,
+      List<String>? userIds,
+      String? bucketWidth,
+      BetaAnalyticsSortOrder? order,
+      bool? excludeDeletedUsers,
+      int? limit,
+      String? page,
+      BetaAnalyticsCostUsersOrderBy? orderBy,
+      List<RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy>? groupBy,
+      RequestOptions? requestOptions}) async {
+    return user_cost_report_methods
+        .retrieveBetaOrganizationsAnalyticsUserCostReport(
       _config,
       startingAt: startingAt,
       endingAt: endingAt,
@@ -79,7 +81,8 @@ class BetaOrganizationsAnalyticsUserCostReportNamespace {
     List<RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy>? groupBy,
     RequestOptions? requestOptions,
   }) async* {
-    yield* user_cost_report_methods.retrieveBetaOrganizationsAnalyticsUserCostReportPaginated(
+    yield* user_cost_report_methods
+        .retrieveBetaOrganizationsAnalyticsUserCostReportPaginated(
       _config,
       startingAt: startingAt,
       endingAt: endingAt,
@@ -101,5 +104,4 @@ class BetaOrganizationsAnalyticsUserCostReportNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

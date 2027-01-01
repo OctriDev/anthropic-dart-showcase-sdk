@@ -9,7 +9,8 @@ class BetaDreamMemoryStoreInput implements SdkJsonModel {
   final BetaDreamMemoryStoreInputType type;
   final String memoryStoreId;
 
-  const BetaDreamMemoryStoreInput({required this.type, required this.memoryStoreId});
+  const BetaDreamMemoryStoreInput(
+      {required this.type, required this.memoryStoreId});
 
   BetaDreamMemoryStoreInput Function({
     BetaDreamMemoryStoreInputType type,
@@ -19,22 +20,34 @@ class BetaDreamMemoryStoreInput implements SdkJsonModel {
   BetaDreamMemoryStoreInput _copyWith({
     Object? type = sdkOmittedValue,
     Object? memoryStoreId = sdkOmittedValue,
-  }) => BetaDreamMemoryStoreInput(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaDreamMemoryStoreInputType,
-    memoryStoreId: identical(memoryStoreId, sdkOmittedValue) ? this.memoryStoreId : memoryStoreId as String,
-  );
+  }) =>
+      BetaDreamMemoryStoreInput(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaDreamMemoryStoreInputType,
+        memoryStoreId: identical(memoryStoreId, sdkOmittedValue)
+            ? this.memoryStoreId
+            : memoryStoreId as String,
+      );
 
-  factory BetaDreamMemoryStoreInput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaDreamMemoryStoreInput(
-    type: sdkRequired<BetaDreamMemoryStoreInputType>(
-      json['type'] != null ? BetaDreamMemoryStoreInputType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    memoryStoreId: sdkRequired<String>(json['memory_store_id'] as String?, 'memory_store_id'),
-  ), json);
+  factory BetaDreamMemoryStoreInput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaDreamMemoryStoreInput(
+            type: sdkRequired<BetaDreamMemoryStoreInputType>(
+              json['type'] != null
+                  ? BetaDreamMemoryStoreInputType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            memoryStoreId: sdkRequired<String>(
+                json['memory_store_id'] as String?, 'memory_store_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'memory_store_id': memoryStoreId,
-  };
+        'type': type.toJson(),
+        'memory_store_id': memoryStoreId,
+      };
 }

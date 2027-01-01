@@ -8,43 +8,58 @@ sealed class BetaManagedAgentsImageSource extends SdkUnion {
   factory BetaManagedAgentsImageSource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaManagedAgentsImageSource>(json, [
-        () => BetaManagedAgentsImageSourceBase64(BetaManagedAgentsBase64ImageSource.fromJson(json)),
-        () => BetaManagedAgentsImageSourceURL(BetaManagedAgentsURLImageSource.fromJson(json)),
-        () => BetaManagedAgentsImageSourceFile(BetaManagedAgentsFileImageSource.fromJson(json)),
+        () => BetaManagedAgentsImageSourceBase64(
+            BetaManagedAgentsBase64ImageSource.fromJson(json)),
+        () => BetaManagedAgentsImageSourceURL(
+            BetaManagedAgentsURLImageSource.fromJson(json)),
+        () => BetaManagedAgentsImageSourceFile(
+            BetaManagedAgentsFileImageSource.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"base64", "url", "file"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"base64", "url", "file"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsImageSource(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsImageSource");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsImageSource");
   }
 }
 
-final class BetaManagedAgentsImageSourceBase64 extends BetaManagedAgentsImageSource {
+final class BetaManagedAgentsImageSourceBase64
+    extends BetaManagedAgentsImageSource {
   final BetaManagedAgentsBase64ImageSource value;
   const BetaManagedAgentsImageSourceBase64(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsImageSourceURL extends BetaManagedAgentsImageSource {
+final class BetaManagedAgentsImageSourceURL
+    extends BetaManagedAgentsImageSource {
   final BetaManagedAgentsURLImageSource value;
   const BetaManagedAgentsImageSourceURL(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsImageSourceFile extends BetaManagedAgentsImageSource {
+final class BetaManagedAgentsImageSourceFile
+    extends BetaManagedAgentsImageSource {
   final BetaManagedAgentsFileImageSource value;
   const BetaManagedAgentsImageSourceFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsImageSource] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsImageSource extends BetaManagedAgentsImageSource {
+final class UnknownBetaManagedAgentsImageSource
+    extends BetaManagedAgentsImageSource {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsImageSource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

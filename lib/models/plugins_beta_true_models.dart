@@ -12,23 +12,30 @@ part of 'plugins_beta_true.dart';
 class BetaAnalyticsPluginActivity implements SdkJsonModel {
   /// Claude Code activity metrics for a single plugin on a given day.
   final BetaAnalyticsPluginClaudeCodeMetrics claudeCodeMetrics;
+
   /// Cowork activity metrics for a single plugin on a given day.
   final BetaAnalyticsPluginCoworkMetrics coworkMetrics;
+
   /// Number of distinct users with recorded install or invocation activity for the plugin on the requested day
   /// (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct
   /// count over the window's per-member daily rows, never a sum of per-day values.
   final int distinctUserCount;
+
   /// Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested
   /// window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day
   /// values.
   final int? installCount;
+
   /// Number of plugin invocations on the requested day
   final int invocationCount;
+
   /// Stable plugin identifier when available (e.g. `serena@claude-plugins-official`). Null for third-party Claude Code
   /// plugins (redacted at the source) and Cowork slash commands that carry only a hashed id.
   final String? pluginId;
+
   /// Name of the plugin
   final String pluginName;
+
   /// Product that produced this row's activity: one of `chat`, `claude_code`, `cowork`, or `office_agent` (the
   /// canonical Cost & Usage product naming; an `office_agent` row's per-surface breakdown is in its `office_metrics`).
   /// On `/plugins` only `cowork` and `claude_code` occur (the only surfaces with plugin attribution); on `/artifacts`
@@ -36,12 +43,15 @@ class BetaAnalyticsPluginActivity implements SdkJsonModel {
   /// not support the product dimension (a `product` entry in `group_by[]` or `filter[]` there is rejected). Present
   /// only when the request grouped by `product`.
   final String? product;
+
   /// Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API spelling. Present only when the
   /// request grouped by `rbac_group_id`.
   final String? rbacGroupId;
+
   /// Resolved RBAC group display name, alongside `rbac_group_id` when name resolution is available. Null if the group
   /// has been deleted or its name could not be resolved; `rbac_group_id` remains the stable key.
   final String? rbacGroupName;
+
   /// Tagged user identifier (e.g. `user_...`). Present only when the request grouped by `user_id`.
   final String? userId;
 
@@ -85,67 +95,101 @@ class BetaAnalyticsPluginActivity implements SdkJsonModel {
     Object? rbacGroupId = sdkOmittedValue,
     Object? rbacGroupName = sdkOmittedValue,
     Object? userId = sdkOmittedValue,
-  }) => BetaAnalyticsPluginActivity(
-    claudeCodeMetrics: identical(
-      claudeCodeMetrics,
-      sdkOmittedValue,
-    ) ? this.claudeCodeMetrics : claudeCodeMetrics as BetaAnalyticsPluginClaudeCodeMetrics,
-    coworkMetrics: identical(
-      coworkMetrics,
-      sdkOmittedValue,
-    ) ? this.coworkMetrics : coworkMetrics as BetaAnalyticsPluginCoworkMetrics,
-    distinctUserCount: identical(
-      distinctUserCount,
-      sdkOmittedValue,
-    ) ? this.distinctUserCount : distinctUserCount as int,
-    installCount: identical(installCount, sdkOmittedValue) ? this.installCount : installCount as int?,
-    invocationCount: identical(invocationCount, sdkOmittedValue) ? this.invocationCount : invocationCount as int,
-    pluginId: identical(pluginId, sdkOmittedValue) ? this.pluginId : pluginId as String?,
-    pluginName: identical(pluginName, sdkOmittedValue) ? this.pluginName : pluginName as String,
-    product: identical(product, sdkOmittedValue) ? this.product : product as String?,
-    rbacGroupId: identical(rbacGroupId, sdkOmittedValue) ? this.rbacGroupId : rbacGroupId as String?,
-    rbacGroupName: identical(rbacGroupName, sdkOmittedValue) ? this.rbacGroupName : rbacGroupName as String?,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-  );
+  }) =>
+      BetaAnalyticsPluginActivity(
+        claudeCodeMetrics: identical(
+          claudeCodeMetrics,
+          sdkOmittedValue,
+        )
+            ? this.claudeCodeMetrics
+            : claudeCodeMetrics as BetaAnalyticsPluginClaudeCodeMetrics,
+        coworkMetrics: identical(
+          coworkMetrics,
+          sdkOmittedValue,
+        )
+            ? this.coworkMetrics
+            : coworkMetrics as BetaAnalyticsPluginCoworkMetrics,
+        distinctUserCount: identical(
+          distinctUserCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctUserCount
+            : distinctUserCount as int,
+        installCount: identical(installCount, sdkOmittedValue)
+            ? this.installCount
+            : installCount as int?,
+        invocationCount: identical(invocationCount, sdkOmittedValue)
+            ? this.invocationCount
+            : invocationCount as int,
+        pluginId: identical(pluginId, sdkOmittedValue)
+            ? this.pluginId
+            : pluginId as String?,
+        pluginName: identical(pluginName, sdkOmittedValue)
+            ? this.pluginName
+            : pluginName as String,
+        product: identical(product, sdkOmittedValue)
+            ? this.product
+            : product as String?,
+        rbacGroupId: identical(rbacGroupId, sdkOmittedValue)
+            ? this.rbacGroupId
+            : rbacGroupId as String?,
+        rbacGroupName: identical(rbacGroupName, sdkOmittedValue)
+            ? this.rbacGroupName
+            : rbacGroupName as String?,
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+      );
 
-  factory BetaAnalyticsPluginActivity.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaAnalyticsPluginActivity(
-    claudeCodeMetrics: sdkRequired<BetaAnalyticsPluginClaudeCodeMetrics>(
-      json['claude_code_metrics'] != null ? BetaAnalyticsPluginClaudeCodeMetrics.fromJson(
-        json['claude_code_metrics'] as Map<String, dynamic>
-      ) : null,
-      'claude_code_metrics',
-    ),
-    coworkMetrics: sdkRequired<BetaAnalyticsPluginCoworkMetrics>(
-      json['cowork_metrics'] != null ? BetaAnalyticsPluginCoworkMetrics.fromJson(
-        json['cowork_metrics'] as Map<String, dynamic>
-      ) : null,
-      'cowork_metrics',
-    ),
-    distinctUserCount: sdkRequired<int>((json['distinct_user_count'] as num?)?.toInt(), 'distinct_user_count'),
-    installCount: (json['install_count'] as num?)?.toInt(),
-    invocationCount: sdkRequired<int>((json['invocation_count'] as num?)?.toInt(), 'invocation_count'),
-    pluginId: json['plugin_id'] as String?,
-    pluginName: sdkRequired<String>(json['plugin_name'] as String?, 'plugin_name'),
-    product: json['product'] as String?,
-    rbacGroupId: json['rbac_group_id'] as String?,
-    rbacGroupName: json['rbac_group_name'] as String?,
-    userId: json['user_id'] as String?,
-  ), json);
+  factory BetaAnalyticsPluginActivity.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAnalyticsPluginActivity(
+            claudeCodeMetrics:
+                sdkRequired<BetaAnalyticsPluginClaudeCodeMetrics>(
+              json['claude_code_metrics'] != null
+                  ? BetaAnalyticsPluginClaudeCodeMetrics.fromJson(
+                      json['claude_code_metrics'] as Map<String, dynamic>)
+                  : null,
+              'claude_code_metrics',
+            ),
+            coworkMetrics: sdkRequired<BetaAnalyticsPluginCoworkMetrics>(
+              json['cowork_metrics'] != null
+                  ? BetaAnalyticsPluginCoworkMetrics.fromJson(
+                      json['cowork_metrics'] as Map<String, dynamic>)
+                  : null,
+              'cowork_metrics',
+            ),
+            distinctUserCount: sdkRequired<int>(
+                (json['distinct_user_count'] as num?)?.toInt(),
+                'distinct_user_count'),
+            installCount: (json['install_count'] as num?)?.toInt(),
+            invocationCount: sdkRequired<int>(
+                (json['invocation_count'] as num?)?.toInt(),
+                'invocation_count'),
+            pluginId: json['plugin_id'] as String?,
+            pluginName: sdkRequired<String>(
+                json['plugin_name'] as String?, 'plugin_name'),
+            product: json['product'] as String?,
+            rbacGroupId: json['rbac_group_id'] as String?,
+            rbacGroupName: json['rbac_group_name'] as String?,
+            userId: json['user_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'claude_code_metrics': claudeCodeMetrics.toJson(),
-    'cowork_metrics': coworkMetrics.toJson(),
-    'distinct_user_count': distinctUserCount,
-    'install_count': installCount,
-    'invocation_count': invocationCount,
-    if (pluginId case final value?) 'plugin_id': value,
-    'plugin_name': pluginName,
-    if (product case final value?) 'product': value,
-    if (rbacGroupId case final value?) 'rbac_group_id': value,
-    if (rbacGroupName case final value?) 'rbac_group_name': value,
-    if (userId case final value?) 'user_id': value,
-  };
+        'claude_code_metrics': claudeCodeMetrics.toJson(),
+        'cowork_metrics': coworkMetrics.toJson(),
+        'distinct_user_count': distinctUserCount,
+        'install_count': installCount,
+        'invocation_count': invocationCount,
+        if (pluginId case final value?) 'plugin_id': value,
+        'plugin_name': pluginName,
+        if (product case final value?) 'product': value,
+        if (rbacGroupId case final value?) 'rbac_group_id': value,
+        if (rbacGroupName case final value?) 'rbac_group_name': value,
+        if (userId case final value?) 'user_id': value,
+      };
 }
 
 /// Claude Code activity metrics for a single plugin on a given day.
@@ -154,28 +198,36 @@ class BetaAnalyticsPluginClaudeCodeMetrics implements SdkJsonModel {
   /// count cannot be computed.
   final int? distinctSessionPluginUsedCount;
 
-  const BetaAnalyticsPluginClaudeCodeMetrics({required this.distinctSessionPluginUsedCount});
+  const BetaAnalyticsPluginClaudeCodeMetrics(
+      {required this.distinctSessionPluginUsedCount});
 
-  BetaAnalyticsPluginClaudeCodeMetrics Function({int? distinctSessionPluginUsedCount}) get copyWith => _copyWith;
+  BetaAnalyticsPluginClaudeCodeMetrics Function(
+      {int? distinctSessionPluginUsedCount}) get copyWith => _copyWith;
 
-  BetaAnalyticsPluginClaudeCodeMetrics _copyWith({
-    Object? distinctSessionPluginUsedCount = sdkOmittedValue
-  }) => BetaAnalyticsPluginClaudeCodeMetrics(
-    distinctSessionPluginUsedCount: identical(
-      distinctSessionPluginUsedCount,
-      sdkOmittedValue,
-    ) ? this.distinctSessionPluginUsedCount : distinctSessionPluginUsedCount as int?,
-  );
+  BetaAnalyticsPluginClaudeCodeMetrics _copyWith(
+          {Object? distinctSessionPluginUsedCount = sdkOmittedValue}) =>
+      BetaAnalyticsPluginClaudeCodeMetrics(
+        distinctSessionPluginUsedCount: identical(
+          distinctSessionPluginUsedCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctSessionPluginUsedCount
+            : distinctSessionPluginUsedCount as int?,
+      );
 
-  factory BetaAnalyticsPluginClaudeCodeMetrics.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAnalyticsPluginClaudeCodeMetrics(
-    distinctSessionPluginUsedCount: (json['distinct_session_plugin_used_count'] as num?)?.toInt(),
-  ), json);
+  factory BetaAnalyticsPluginClaudeCodeMetrics.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAnalyticsPluginClaudeCodeMetrics(
+            distinctSessionPluginUsedCount:
+                (json['distinct_session_plugin_used_count'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'distinct_session_plugin_used_count': distinctSessionPluginUsedCount,
-  };
+        'distinct_session_plugin_used_count': distinctSessionPluginUsedCount,
+      };
 }
 
 /// Cowork activity metrics for a single plugin on a given day.
@@ -184,37 +236,47 @@ class BetaAnalyticsPluginCoworkMetrics implements SdkJsonModel {
   /// cannot be computed.
   final int? distinctSessionPluginUsedCount;
 
-  const BetaAnalyticsPluginCoworkMetrics({required this.distinctSessionPluginUsedCount});
+  const BetaAnalyticsPluginCoworkMetrics(
+      {required this.distinctSessionPluginUsedCount});
 
-  BetaAnalyticsPluginCoworkMetrics Function({int? distinctSessionPluginUsedCount}) get copyWith => _copyWith;
+  BetaAnalyticsPluginCoworkMetrics Function(
+      {int? distinctSessionPluginUsedCount}) get copyWith => _copyWith;
 
-  BetaAnalyticsPluginCoworkMetrics _copyWith({
-    Object? distinctSessionPluginUsedCount = sdkOmittedValue
-  }) => BetaAnalyticsPluginCoworkMetrics(
-    distinctSessionPluginUsedCount: identical(
-      distinctSessionPluginUsedCount,
-      sdkOmittedValue,
-    ) ? this.distinctSessionPluginUsedCount : distinctSessionPluginUsedCount as int?,
-  );
+  BetaAnalyticsPluginCoworkMetrics _copyWith(
+          {Object? distinctSessionPluginUsedCount = sdkOmittedValue}) =>
+      BetaAnalyticsPluginCoworkMetrics(
+        distinctSessionPluginUsedCount: identical(
+          distinctSessionPluginUsedCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctSessionPluginUsedCount
+            : distinctSessionPluginUsedCount as int?,
+      );
 
-  factory BetaAnalyticsPluginCoworkMetrics.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAnalyticsPluginCoworkMetrics(
-    distinctSessionPluginUsedCount: (json['distinct_session_plugin_used_count'] as num?)?.toInt(),
-  ), json);
+  factory BetaAnalyticsPluginCoworkMetrics.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAnalyticsPluginCoworkMetrics(
+            distinctSessionPluginUsedCount:
+                (json['distinct_session_plugin_used_count'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'distinct_session_plugin_used_count': distinctSessionPluginUsedCount,
-  };
+        'distinct_session_plugin_used_count': distinctSessionPluginUsedCount,
+      };
 }
 
 /// Response for GET /v1/organizations/analytics/plugins.
 class BetaAnalyticsPluginsResponse implements SdkJsonModel {
   final List<BetaAnalyticsPluginActivity> data;
+
   /// Opaque cursor for the next page, or null if no more results
   final String? nextPage;
 
-  const BetaAnalyticsPluginsResponse({required this.data, required this.nextPage});
+  const BetaAnalyticsPluginsResponse(
+      {required this.data, required this.nextPage});
 
   BetaAnalyticsPluginsResponse Function({
     List<BetaAnalyticsPluginActivity> data,
@@ -224,47 +286,62 @@ class BetaAnalyticsPluginsResponse implements SdkJsonModel {
   BetaAnalyticsPluginsResponse _copyWith({
     Object? data = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaAnalyticsPluginsResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaAnalyticsPluginActivity>,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaAnalyticsPluginsResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaAnalyticsPluginActivity>,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
   factory BetaAnalyticsPluginsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAnalyticsPluginsResponse(
-    data: sdkRequired<List<BetaAnalyticsPluginActivity>>(
-      (json['data'] as List?)?.map((e) => BetaAnalyticsPluginActivity.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    nextPage: json['next_page'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          BetaAnalyticsPluginsResponse(
+            data: sdkRequired<List<BetaAnalyticsPluginActivity>>(
+              (json['data'] as List?)
+                  ?.map((e) => BetaAnalyticsPluginActivity.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'next_page': nextPage,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'next_page': nextPage,
+      };
 }
 
 final class ListBetaOrganizationAnalyticsPluginsGroupBy {
-
   final String value;
 
   const ListBetaOrganizationAnalyticsPluginsGroupBy._(this.value);
 
   factory ListBetaOrganizationAnalyticsPluginsGroupBy.fromJson(String value) =>
-    ListBetaOrganizationAnalyticsPluginsGroupBy._(value);
+      ListBetaOrganizationAnalyticsPluginsGroupBy._(value);
 
-  static const product = ListBetaOrganizationAnalyticsPluginsGroupBy._('product');
-  static const rbacGroupId = ListBetaOrganizationAnalyticsPluginsGroupBy._('rbac_group_id');
-  static const userId = ListBetaOrganizationAnalyticsPluginsGroupBy._('user_id');
+  static const product =
+      ListBetaOrganizationAnalyticsPluginsGroupBy._('product');
+  static const rbacGroupId =
+      ListBetaOrganizationAnalyticsPluginsGroupBy._('rbac_group_id');
+  static const userId =
+      ListBetaOrganizationAnalyticsPluginsGroupBy._('user_id');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ListBetaOrganizationAnalyticsPluginsGroupBy && other.value == value;
+  bool operator ==(Object other) =>
+      other is ListBetaOrganizationAnalyticsPluginsGroupBy &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -7,7 +7,8 @@ class BetaManagedAgentsMemoryPreconditionFailedError implements SdkJsonModel {
   final BetaManagedAgentsMemoryPreconditionFailedErrorType type;
   final String? message;
 
-  const BetaManagedAgentsMemoryPreconditionFailedError({required this.type, this.message});
+  const BetaManagedAgentsMemoryPreconditionFailedError(
+      {required this.type, this.message});
 
   BetaManagedAgentsMemoryPreconditionFailedError Function({
     BetaManagedAgentsMemoryPreconditionFailedErrorType type,
@@ -17,23 +18,35 @@ class BetaManagedAgentsMemoryPreconditionFailedError implements SdkJsonModel {
   BetaManagedAgentsMemoryPreconditionFailedError _copyWith({
     Object? type = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => BetaManagedAgentsMemoryPreconditionFailedError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsMemoryPreconditionFailedErrorType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-  );
+  }) =>
+      BetaManagedAgentsMemoryPreconditionFailedError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsMemoryPreconditionFailedErrorType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+      );
 
-  factory BetaManagedAgentsMemoryPreconditionFailedError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsMemoryPreconditionFailedError(
-    type: sdkRequired<BetaManagedAgentsMemoryPreconditionFailedErrorType>(
-      json['type'] != null ? BetaManagedAgentsMemoryPreconditionFailedErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    message: json['message'] as String?,
-  ), json);
+  factory BetaManagedAgentsMemoryPreconditionFailedError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsMemoryPreconditionFailedError(
+            type:
+                sdkRequired<BetaManagedAgentsMemoryPreconditionFailedErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsMemoryPreconditionFailedErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: json['message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (message case final value?) 'message': value,
-  };
+        'type': type.toJson(),
+        if (message case final value?) 'message': value,
+      };
 }

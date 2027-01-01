@@ -9,11 +9,13 @@ class BetaRequestThinkingBlock implements SdkJsonModel {
   /// Thinking blocks must be passed back unmodified and in their original order; a modified block results in a 400
   /// `invalid_request_error`.
   final String signature;
+
   /// The `thinking` text of this block as returned by the API.
   final String thinking;
   final BetaRequestThinkingBlockType type;
 
-  const BetaRequestThinkingBlock({required this.signature, required this.thinking, required this.type});
+  const BetaRequestThinkingBlock(
+      {required this.signature, required this.thinking, required this.type});
 
   BetaRequestThinkingBlock Function({
     String signature,
@@ -25,25 +27,40 @@ class BetaRequestThinkingBlock implements SdkJsonModel {
     Object? signature = sdkOmittedValue,
     Object? thinking = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestThinkingBlock(
-    signature: identical(signature, sdkOmittedValue) ? this.signature : signature as String,
-    thinking: identical(thinking, sdkOmittedValue) ? this.thinking : thinking as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestThinkingBlockType,
-  );
+  }) =>
+      BetaRequestThinkingBlock(
+        signature: identical(signature, sdkOmittedValue)
+            ? this.signature
+            : signature as String,
+        thinking: identical(thinking, sdkOmittedValue)
+            ? this.thinking
+            : thinking as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestThinkingBlockType,
+      );
 
-  factory BetaRequestThinkingBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRequestThinkingBlock(
-    signature: sdkRequired<String>(json['signature'] as String?, 'signature'),
-    thinking: sdkRequired<String>(json['thinking'] as String?, 'thinking'),
-    type: sdkRequired<BetaRequestThinkingBlockType>(
-      json['type'] != null ? BetaRequestThinkingBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRequestThinkingBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestThinkingBlock(
+            signature:
+                sdkRequired<String>(json['signature'] as String?, 'signature'),
+            thinking:
+                sdkRequired<String>(json['thinking'] as String?, 'thinking'),
+            type: sdkRequired<BetaRequestThinkingBlockType>(
+              json['type'] != null
+                  ? BetaRequestThinkingBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'signature': signature,
-    'thinking': thinking,
-    'type': type.toJson(),
-  };
+        'signature': signature,
+        'thinking': thinking,
+        'type': type.toJson(),
+      };
 }

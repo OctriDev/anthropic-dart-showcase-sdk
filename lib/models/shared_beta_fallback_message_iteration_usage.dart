@@ -11,17 +11,23 @@ part of 'shared_beta_fallback.dart';
 class BetaFallbackMessageIterationUsage implements SdkJsonModel {
   /// Breakdown of cached tokens by TTL
   final BetaCacheCreation? cacheCreation;
+
   /// The number of input tokens used to create the cache entry.
   final int cacheCreationInputTokens;
+
   /// The number of input tokens read from the cache.
   final int cacheReadInputTokens;
+
   /// The number of input tokens which were used.
   final int inputTokens;
+
   /// The model that will complete your prompt.
   /// See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
   final Model model;
+
   /// The number of output tokens which were used.
   final int outputTokens;
+
   /// Usage for the fallback-model attempt that served the response
   final BetaFallbackMessageIterationUsageType type;
 
@@ -53,52 +59,78 @@ class BetaFallbackMessageIterationUsage implements SdkJsonModel {
     Object? model = sdkOmittedValue,
     Object? outputTokens = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaFallbackMessageIterationUsage(
-    cacheCreation: identical(cacheCreation, sdkOmittedValue) ? this.cacheCreation : cacheCreation as BetaCacheCreation?,
-    cacheCreationInputTokens: identical(
-      cacheCreationInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheCreationInputTokens : cacheCreationInputTokens as int,
-    cacheReadInputTokens: identical(
-      cacheReadInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheReadInputTokens : cacheReadInputTokens as int,
-    inputTokens: identical(inputTokens, sdkOmittedValue) ? this.inputTokens : inputTokens as int,
-    model: identical(model, sdkOmittedValue) ? this.model : model as Model,
-    outputTokens: identical(outputTokens, sdkOmittedValue) ? this.outputTokens : outputTokens as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaFallbackMessageIterationUsageType,
-  );
+  }) =>
+      BetaFallbackMessageIterationUsage(
+        cacheCreation: identical(cacheCreation, sdkOmittedValue)
+            ? this.cacheCreation
+            : cacheCreation as BetaCacheCreation?,
+        cacheCreationInputTokens: identical(
+          cacheCreationInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheCreationInputTokens
+            : cacheCreationInputTokens as int,
+        cacheReadInputTokens: identical(
+          cacheReadInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheReadInputTokens
+            : cacheReadInputTokens as int,
+        inputTokens: identical(inputTokens, sdkOmittedValue)
+            ? this.inputTokens
+            : inputTokens as int,
+        model: identical(model, sdkOmittedValue) ? this.model : model as Model,
+        outputTokens: identical(outputTokens, sdkOmittedValue)
+            ? this.outputTokens
+            : outputTokens as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaFallbackMessageIterationUsageType,
+      );
 
-  factory BetaFallbackMessageIterationUsage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaFallbackMessageIterationUsage(
-    cacheCreation: json['cache_creation'] != null ? BetaCacheCreation.fromJson(
-      json['cache_creation'] as Map<String, dynamic>
-    ) : null,
-    cacheCreationInputTokens: sdkRequired<int>(
-      (json['cache_creation_input_tokens'] as num?)?.toInt(),
-      'cache_creation_input_tokens',
-    ),
-    cacheReadInputTokens: sdkRequired<int>(
-      (json['cache_read_input_tokens'] as num?)?.toInt(),
-      'cache_read_input_tokens',
-    ),
-    inputTokens: sdkRequired<int>((json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
-    model: sdkRequired<Model>(json['model'] != null ? Model.fromJson(json['model'] as String) : null, 'model'),
-    outputTokens: sdkRequired<int>((json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
-    type: sdkRequired<BetaFallbackMessageIterationUsageType>(
-      json['type'] != null ? BetaFallbackMessageIterationUsageType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaFallbackMessageIterationUsage.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFallbackMessageIterationUsage(
+            cacheCreation: json['cache_creation'] != null
+                ? BetaCacheCreation.fromJson(
+                    json['cache_creation'] as Map<String, dynamic>)
+                : null,
+            cacheCreationInputTokens: sdkRequired<int>(
+              (json['cache_creation_input_tokens'] as num?)?.toInt(),
+              'cache_creation_input_tokens',
+            ),
+            cacheReadInputTokens: sdkRequired<int>(
+              (json['cache_read_input_tokens'] as num?)?.toInt(),
+              'cache_read_input_tokens',
+            ),
+            inputTokens: sdkRequired<int>(
+                (json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
+            model: sdkRequired<Model>(
+                json['model'] != null
+                    ? Model.fromJson(json['model'] as String)
+                    : null,
+                'model'),
+            outputTokens: sdkRequired<int>(
+                (json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
+            type: sdkRequired<BetaFallbackMessageIterationUsageType>(
+              json['type'] != null
+                  ? BetaFallbackMessageIterationUsageType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cache_creation': cacheCreation?.toJson(),
-    'cache_creation_input_tokens': cacheCreationInputTokens,
-    'cache_read_input_tokens': cacheReadInputTokens,
-    'input_tokens': inputTokens,
-    'model': model.toJson(),
-    'output_tokens': outputTokens,
-    'type': type.toJson(),
-  };
+        'cache_creation': cacheCreation?.toJson(),
+        'cache_creation_input_tokens': cacheCreationInputTokens,
+        'cache_read_input_tokens': cacheReadInputTokens,
+        'input_tokens': inputTokens,
+        'model': model.toJson(),
+        'output_tokens': outputTokens,
+        'type': type.toJson(),
+      };
 }

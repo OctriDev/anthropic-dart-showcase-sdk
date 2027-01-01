@@ -8,14 +8,18 @@ class BetaManagedAgentsModelConfigParams implements SdkJsonModel {
   /// The model that will power your agent.
   /// See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
   final BetaManagedAgentsModel id;
+
   /// Inference speed mode. Defaults to `standard`.
   final BetaManagedAgentsSpeed? speed;
+
   /// How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. On
   /// create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
   final BetaManagedAgentsEffortParams? effort;
+
   /// Geographic region for model inference. When unset, requests fall through to the workspace's default_inference_geo.
   /// On update, `model` is whole-object replacement — omitting inference_geo clears it.
   final String? inferenceGeo;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -39,31 +43,49 @@ class BetaManagedAgentsModelConfigParams implements SdkJsonModel {
     Object? speed = sdkOmittedValue,
     Object? effort = sdkOmittedValue,
     Object? inferenceGeo = sdkOmittedValue,
-  }) => BetaManagedAgentsModelConfigParams(
-    id: identical(id, sdkOmittedValue) ? this.id : id as BetaManagedAgentsModel,
-    speed: identical(speed, sdkOmittedValue) ? this.speed : speed as BetaManagedAgentsSpeed?,
-    effort: identical(effort, sdkOmittedValue) ? this.effort : effort as BetaManagedAgentsEffortParams?,
-    inferenceGeo: identical(inferenceGeo, sdkOmittedValue) ? this.inferenceGeo : inferenceGeo as String?,
-    clear: clear,
-  );
+  }) =>
+      BetaManagedAgentsModelConfigParams(
+        id: identical(id, sdkOmittedValue)
+            ? this.id
+            : id as BetaManagedAgentsModel,
+        speed: identical(speed, sdkOmittedValue)
+            ? this.speed
+            : speed as BetaManagedAgentsSpeed?,
+        effort: identical(effort, sdkOmittedValue)
+            ? this.effort
+            : effort as BetaManagedAgentsEffortParams?,
+        inferenceGeo: identical(inferenceGeo, sdkOmittedValue)
+            ? this.inferenceGeo
+            : inferenceGeo as String?,
+        clear: clear,
+      );
 
-  factory BetaManagedAgentsModelConfigParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsModelConfigParams(
-    id: sdkRequired<BetaManagedAgentsModel>(
-      json['id'] != null ? BetaManagedAgentsModel.fromJson(json['id'] as String) : null,
-      'id',
-    ),
-    speed: json['speed'] != null ? BetaManagedAgentsSpeed.fromJson(json['speed'] as String) : null,
-    effort: json['effort'] != null ? BetaManagedAgentsEffortParams.fromJson(json['effort']) : null,
-    inferenceGeo: json['inference_geo'] as String?,
-  ), json);
+  factory BetaManagedAgentsModelConfigParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsModelConfigParams(
+            id: sdkRequired<BetaManagedAgentsModel>(
+              json['id'] != null
+                  ? BetaManagedAgentsModel.fromJson(json['id'] as String)
+                  : null,
+              'id',
+            ),
+            speed: json['speed'] != null
+                ? BetaManagedAgentsSpeed.fromJson(json['speed'] as String)
+                : null,
+            effort: json['effort'] != null
+                ? BetaManagedAgentsEffortParams.fromJson(json['effort'])
+                : null,
+            inferenceGeo: json['inference_geo'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'speed', 'effort', 'inference_geo'}),
-    'id': id.toJson(),
-    if (speed case final value?) 'speed': value.toJson(),
-    if (effort case final value?) 'effort': value.toJson(),
-    if (inferenceGeo case final value?) 'inference_geo': value,
-  };
+        ...sdkClearedFields(clear, const {'speed', 'effort', 'inference_geo'}),
+        'id': id.toJson(),
+        if (speed case final value?) 'speed': value.toJson(),
+        if (effort case final value?) 'effort': value.toJson(),
+        if (inferenceGeo case final value?) 'inference_geo': value,
+      };
 }

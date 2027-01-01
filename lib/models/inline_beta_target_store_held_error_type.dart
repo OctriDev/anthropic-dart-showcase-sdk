@@ -9,14 +9,17 @@ enum BetaTargetStoreHeldErrorType {
 
   static BetaTargetStoreHeldErrorType fromJson(String value) {
     switch (value) {
-      case 'conflict_error': return BetaTargetStoreHeldErrorType.conflictError;
-      default: throw ArgumentError('Unknown BetaTargetStoreHeldErrorType: $value');
+      case 'conflict_error':
+        return BetaTargetStoreHeldErrorType.conflictError;
+      default:
+        throw ArgumentError('Unknown BetaTargetStoreHeldErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaTargetStoreHeldErrorType.conflictError: return 'conflict_error';
+      case BetaTargetStoreHeldErrorType.conflictError:
+        return 'conflict_error';
     }
   }
 
@@ -29,14 +32,17 @@ enum BetaTextContentBlockDeltaType {
 
   static BetaTextContentBlockDeltaType fromJson(String value) {
     switch (value) {
-      case 'text_delta': return BetaTextContentBlockDeltaType.textDelta;
-      default: throw ArgumentError('Unknown BetaTextContentBlockDeltaType: $value');
+      case 'text_delta':
+        return BetaTextContentBlockDeltaType.textDelta;
+      default:
+        throw ArgumentError('Unknown BetaTextContentBlockDeltaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaTextContentBlockDeltaType.textDelta: return 'text_delta';
+      case BetaTextContentBlockDeltaType.textDelta:
+        return 'text_delta';
     }
   }
 
@@ -51,14 +57,17 @@ enum BetaTextEditor20241022Name {
 
   static BetaTextEditor20241022Name fromJson(String value) {
     switch (value) {
-      case 'str_replace_editor': return BetaTextEditor20241022Name.strReplaceEditor;
-      default: throw ArgumentError('Unknown BetaTextEditor20241022Name: $value');
+      case 'str_replace_editor':
+        return BetaTextEditor20241022Name.strReplaceEditor;
+      default:
+        throw ArgumentError('Unknown BetaTextEditor20241022Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaTextEditor20241022Name.strReplaceEditor: return 'str_replace_editor';
+      case BetaTextEditor20241022Name.strReplaceEditor:
+        return 'str_replace_editor';
     }
   }
 
@@ -71,14 +80,17 @@ enum BetaTextEditor20241022Type {
 
   static BetaTextEditor20241022Type fromJson(String value) {
     switch (value) {
-      case 'text_editor_20241022': return BetaTextEditor20241022Type.textEditor20241022;
-      default: throw ArgumentError('Unknown BetaTextEditor20241022Type: $value');
+      case 'text_editor_20241022':
+        return BetaTextEditor20241022Type.textEditor20241022;
+      default:
+        throw ArgumentError('Unknown BetaTextEditor20241022Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaTextEditor20241022Type.textEditor20241022: return 'text_editor_20241022';
+      case BetaTextEditor20241022Type.textEditor20241022:
+        return 'text_editor_20241022';
     }
   }
 
@@ -93,14 +105,17 @@ enum BetaTextEditor20250124Name {
 
   static BetaTextEditor20250124Name fromJson(String value) {
     switch (value) {
-      case 'str_replace_editor': return BetaTextEditor20250124Name.strReplaceEditor;
-      default: throw ArgumentError('Unknown BetaTextEditor20250124Name: $value');
+      case 'str_replace_editor':
+        return BetaTextEditor20250124Name.strReplaceEditor;
+      default:
+        throw ArgumentError('Unknown BetaTextEditor20250124Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaTextEditor20250124Name.strReplaceEditor: return 'str_replace_editor';
+      case BetaTextEditor20250124Name.strReplaceEditor:
+        return 'str_replace_editor';
     }
   }
 
@@ -113,14 +128,17 @@ enum BetaTextEditor20250124Type {
 
   static BetaTextEditor20250124Type fromJson(String value) {
     switch (value) {
-      case 'text_editor_20250124': return BetaTextEditor20250124Type.textEditor20250124;
-      default: throw ArgumentError('Unknown BetaTextEditor20250124Type: $value');
+      case 'text_editor_20250124':
+        return BetaTextEditor20250124Type.textEditor20250124;
+      default:
+        throw ArgumentError('Unknown BetaTextEditor20250124Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaTextEditor20250124Type.textEditor20250124: return 'text_editor_20250124';
+      case BetaTextEditor20250124Type.textEditor20250124:
+        return 'text_editor_20250124';
     }
   }
 
@@ -135,14 +153,17 @@ enum BetaTextEditor20250429Name {
 
   static BetaTextEditor20250429Name fromJson(String value) {
     switch (value) {
-      case 'str_replace_based_edit_tool': return BetaTextEditor20250429Name.strReplaceBasedEditTool;
-      default: throw ArgumentError('Unknown BetaTextEditor20250429Name: $value');
+      case 'str_replace_based_edit_tool':
+        return BetaTextEditor20250429Name.strReplaceBasedEditTool;
+      default:
+        throw ArgumentError('Unknown BetaTextEditor20250429Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaTextEditor20250429Name.strReplaceBasedEditTool: return 'str_replace_based_edit_tool';
+      case BetaTextEditor20250429Name.strReplaceBasedEditTool:
+        return 'str_replace_based_edit_tool';
     }
   }
 
@@ -155,14 +176,17 @@ enum BetaTextEditor20250429Type {
 
   static BetaTextEditor20250429Type fromJson(String value) {
     switch (value) {
-      case 'text_editor_20250429': return BetaTextEditor20250429Type.textEditor20250429;
-      default: throw ArgumentError('Unknown BetaTextEditor20250429Type: $value');
+      case 'text_editor_20250429':
+        return BetaTextEditor20250429Type.textEditor20250429;
+      default:
+        throw ArgumentError('Unknown BetaTextEditor20250429Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaTextEditor20250429Type.textEditor20250429: return 'text_editor_20250429';
+      case BetaTextEditor20250429Type.textEditor20250429:
+        return 'text_editor_20250429';
     }
   }
 
@@ -177,14 +201,17 @@ enum BetaTextEditor20250728Name {
 
   static BetaTextEditor20250728Name fromJson(String value) {
     switch (value) {
-      case 'str_replace_based_edit_tool': return BetaTextEditor20250728Name.strReplaceBasedEditTool;
-      default: throw ArgumentError('Unknown BetaTextEditor20250728Name: $value');
+      case 'str_replace_based_edit_tool':
+        return BetaTextEditor20250728Name.strReplaceBasedEditTool;
+      default:
+        throw ArgumentError('Unknown BetaTextEditor20250728Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaTextEditor20250728Name.strReplaceBasedEditTool: return 'str_replace_based_edit_tool';
+      case BetaTextEditor20250728Name.strReplaceBasedEditTool:
+        return 'str_replace_based_edit_tool';
     }
   }
 
@@ -197,14 +224,17 @@ enum BetaTextEditor20250728Type {
 
   static BetaTextEditor20250728Type fromJson(String value) {
     switch (value) {
-      case 'text_editor_20250728': return BetaTextEditor20250728Type.textEditor20250728;
-      default: throw ArgumentError('Unknown BetaTextEditor20250728Type: $value');
+      case 'text_editor_20250728':
+        return BetaTextEditor20250728Type.textEditor20250728;
+      default:
+        throw ArgumentError('Unknown BetaTextEditor20250728Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaTextEditor20250728Type.textEditor20250728: return 'text_editor_20250728';
+      case BetaTextEditor20250728Type.textEditor20250728:
+        return 'text_editor_20250728';
     }
   }
 
@@ -217,14 +247,17 @@ enum BetaThinkingConfigAdaptiveType {
 
   static BetaThinkingConfigAdaptiveType fromJson(String value) {
     switch (value) {
-      case 'adaptive': return BetaThinkingConfigAdaptiveType.adaptive;
-      default: throw ArgumentError('Unknown BetaThinkingConfigAdaptiveType: $value');
+      case 'adaptive':
+        return BetaThinkingConfigAdaptiveType.adaptive;
+      default:
+        throw ArgumentError('Unknown BetaThinkingConfigAdaptiveType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaThinkingConfigAdaptiveType.adaptive: return 'adaptive';
+      case BetaThinkingConfigAdaptiveType.adaptive:
+        return 'adaptive';
     }
   }
 
@@ -237,14 +270,17 @@ enum BetaThinkingConfigDisabledType {
 
   static BetaThinkingConfigDisabledType fromJson(String value) {
     switch (value) {
-      case 'disabled': return BetaThinkingConfigDisabledType.disabled;
-      default: throw ArgumentError('Unknown BetaThinkingConfigDisabledType: $value');
+      case 'disabled':
+        return BetaThinkingConfigDisabledType.disabled;
+      default:
+        throw ArgumentError('Unknown BetaThinkingConfigDisabledType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaThinkingConfigDisabledType.disabled: return 'disabled';
+      case BetaThinkingConfigDisabledType.disabled:
+        return 'disabled';
     }
   }
 
@@ -257,14 +293,17 @@ enum BetaThinkingConfigEnabledType {
 
   static BetaThinkingConfigEnabledType fromJson(String value) {
     switch (value) {
-      case 'enabled': return BetaThinkingConfigEnabledType.enabled;
-      default: throw ArgumentError('Unknown BetaThinkingConfigEnabledType: $value');
+      case 'enabled':
+        return BetaThinkingConfigEnabledType.enabled;
+      default:
+        throw ArgumentError('Unknown BetaThinkingConfigEnabledType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaThinkingConfigEnabledType.enabled: return 'enabled';
+      case BetaThinkingConfigEnabledType.enabled:
+        return 'enabled';
     }
   }
 
@@ -277,14 +316,18 @@ enum BetaThinkingContentBlockDeltaType {
 
   static BetaThinkingContentBlockDeltaType fromJson(String value) {
     switch (value) {
-      case 'thinking_delta': return BetaThinkingContentBlockDeltaType.thinkingDelta;
-      default: throw ArgumentError('Unknown BetaThinkingContentBlockDeltaType: $value');
+      case 'thinking_delta':
+        return BetaThinkingContentBlockDeltaType.thinkingDelta;
+      default:
+        throw ArgumentError(
+            'Unknown BetaThinkingContentBlockDeltaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaThinkingContentBlockDeltaType.thinkingDelta: return 'thinking_delta';
+      case BetaThinkingContentBlockDeltaType.thinkingDelta:
+        return 'thinking_delta';
     }
   }
 

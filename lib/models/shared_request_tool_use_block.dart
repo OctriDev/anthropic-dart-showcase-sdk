@@ -7,41 +7,55 @@ sealed class RequestToolUseBlockCacheControl extends SdkUnion {
   const RequestToolUseBlockCacheControl();
   factory RequestToolUseBlockCacheControl.fromJson(Object? json) {
     try {
-      return RequestToolUseBlockCacheControlEphemeral(CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
+      return RequestToolUseBlockCacheControlEphemeral(
+          CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownRequestToolUseBlockCacheControl(json);
     }
-    throw FormatException("No variant matched for RequestToolUseBlockCacheControl");
+    throw FormatException(
+        "No variant matched for RequestToolUseBlockCacheControl");
   }
 }
 
-final class RequestToolUseBlockCacheControlEphemeral extends RequestToolUseBlockCacheControl {
+final class RequestToolUseBlockCacheControlEphemeral
+    extends RequestToolUseBlockCacheControl {
   final CacheControlEphemeral value;
   const RequestToolUseBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestToolUseBlockCacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRequestToolUseBlockCacheControl extends RequestToolUseBlockCacheControl {
+final class UnknownRequestToolUseBlockCacheControl
+    extends RequestToolUseBlockCacheControl {
   final Map<String, dynamic> raw;
   const UnknownRequestToolUseBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 sealed class RequestToolUseBlockToolsetName extends SdkUnion {
   const RequestToolUseBlockToolsetName();
   factory RequestToolUseBlockToolsetName.fromJson(Object? json) {
-    if (json is String) { return RequestToolUseBlockToolsetNameString(json); }
-    throw FormatException("No variant matched for RequestToolUseBlockToolsetName");
+    if (json is String) {
+      return RequestToolUseBlockToolsetNameString(json);
+    }
+    throw FormatException(
+        "No variant matched for RequestToolUseBlockToolsetName");
   }
 }
 
-final class RequestToolUseBlockToolsetNameString extends RequestToolUseBlockToolsetName {
+final class RequestToolUseBlockToolsetNameString
+    extends RequestToolUseBlockToolsetName {
   final String value;
   const RequestToolUseBlockToolsetNameString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class RequestToolUseBlock implements SdkJsonModel {
@@ -51,9 +65,11 @@ class RequestToolUseBlock implements SdkJsonModel {
   final String id;
   final Map<String, Object?> input;
   final String name;
+
   /// For a toolset member tool_use, the toolset family this member belongs to.
   final String? toolsetName;
   final RequestToolUseBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -86,46 +102,66 @@ class RequestToolUseBlock implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? toolsetName = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RequestToolUseBlock(
-    cacheControl: identical(cacheControl, sdkOmittedValue) ? this.cacheControl : cacheControl as CacheControlEphemeral?,
-    caller: identical(caller, sdkOmittedValue) ? this.caller : caller as RequestToolUseBlockCaller?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    input: identical(input, sdkOmittedValue) ? this.input : input as Map<String, Object?>,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    toolsetName: identical(toolsetName, sdkOmittedValue) ? this.toolsetName : toolsetName as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RequestToolUseBlockType,
-    clear: clear,
-  );
+  }) =>
+      RequestToolUseBlock(
+        cacheControl: identical(cacheControl, sdkOmittedValue)
+            ? this.cacheControl
+            : cacheControl as CacheControlEphemeral?,
+        caller: identical(caller, sdkOmittedValue)
+            ? this.caller
+            : caller as RequestToolUseBlockCaller?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as Map<String, Object?>,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        toolsetName: identical(toolsetName, sdkOmittedValue)
+            ? this.toolsetName
+            : toolsetName as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RequestToolUseBlockType,
+        clear: clear,
+      );
 
-  factory RequestToolUseBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RequestToolUseBlock(
-    cacheControl: json['cache_control'] != null ? CacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    caller: json['caller'] != null ? RequestToolUseBlockCaller.fromJson(json['caller']) : null,
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    input: sdkRequired<Map<String, Object?>>(
-      json['input'] == null
-        ? null
-        : Map<String, dynamic>.from(json['input'] as Map).map((key, value) => MapEntry(key, value)),
-      'input',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    toolsetName: json['toolset_name'] as String?,
-    type: sdkRequired<RequestToolUseBlockType>(
-      json['type'] != null ? RequestToolUseBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RequestToolUseBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RequestToolUseBlock(
+            cacheControl: json['cache_control'] != null
+                ? CacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            caller: json['caller'] != null
+                ? RequestToolUseBlockCaller.fromJson(json['caller'])
+                : null,
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            input: sdkRequired<Map<String, Object?>>(
+              json['input'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['input'] as Map)
+                      .map((key, value) => MapEntry(key, value)),
+              'input',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            toolsetName: json['toolset_name'] as String?,
+            type: sdkRequired<RequestToolUseBlockType>(
+              json['type'] != null
+                  ? RequestToolUseBlockType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control', 'toolset_name'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (caller case final value?) 'caller': value.toJson(),
-    'id': id,
-    'input': input,
-    'name': name,
-    if (toolsetName case final value?) 'toolset_name': value,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control', 'toolset_name'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (caller case final value?) 'caller': value.toJson(),
+        'id': id,
+        'input': input,
+        'name': name,
+        if (toolsetName case final value?) 'toolset_name': value,
+        'type': type.toJson(),
+      };
 }

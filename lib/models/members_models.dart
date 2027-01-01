@@ -6,12 +6,15 @@ part of 'members.dart';
 class BetaDeleteRbacGroupMemberResponse implements SdkJsonModel {
   /// ID of the RBAC Group.
   final String groupId;
+
   /// Deleted object type. For RBAC Group Members, this is always `"rbac_group_member_deleted"`.
   final BetaDeleteRbacGroupMemberResponseType type;
+
   /// ID of the User.
   final String userId;
 
-  const BetaDeleteRbacGroupMemberResponse({required this.groupId, required this.type, required this.userId});
+  const BetaDeleteRbacGroupMemberResponse(
+      {required this.groupId, required this.type, required this.userId});
 
   BetaDeleteRbacGroupMemberResponse Function({
     String groupId,
@@ -23,40 +26,56 @@ class BetaDeleteRbacGroupMemberResponse implements SdkJsonModel {
     Object? groupId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? userId = sdkOmittedValue,
-  }) => BetaDeleteRbacGroupMemberResponse(
-    groupId: identical(groupId, sdkOmittedValue) ? this.groupId : groupId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaDeleteRbacGroupMemberResponseType,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String,
-  );
+  }) =>
+      BetaDeleteRbacGroupMemberResponse(
+        groupId: identical(groupId, sdkOmittedValue)
+            ? this.groupId
+            : groupId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaDeleteRbacGroupMemberResponseType,
+        userId:
+            identical(userId, sdkOmittedValue) ? this.userId : userId as String,
+      );
 
-  factory BetaDeleteRbacGroupMemberResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaDeleteRbacGroupMemberResponse(
-    groupId: sdkRequired<String>(json['group_id'] as String?, 'group_id'),
-    type: sdkRequired<BetaDeleteRbacGroupMemberResponseType>(
-      json['type'] != null ? BetaDeleteRbacGroupMemberResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
-  ), json);
+  factory BetaDeleteRbacGroupMemberResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaDeleteRbacGroupMemberResponse(
+            groupId:
+                sdkRequired<String>(json['group_id'] as String?, 'group_id'),
+            type: sdkRequired<BetaDeleteRbacGroupMemberResponseType>(
+              json['type'] != null
+                  ? BetaDeleteRbacGroupMemberResponseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'group_id': groupId,
-    'type': type.toJson(),
-    'user_id': userId,
-  };
+        'group_id': groupId,
+        'type': type.toJson(),
+        'user_id': userId,
+      };
 }
 
 class BetaDeleteWorkspaceMemberResponse implements SdkJsonModel {
   /// Deleted object type.
   /// For Workspace Members, this is always `"workspace_member_deleted"`.
   final BetaDeleteWorkspaceMemberResponseType type;
+
   /// ID of the User.
   final String userId;
+
   /// ID of the Workspace.
   final String workspaceId;
 
-  const BetaDeleteWorkspaceMemberResponse({required this.type, required this.userId, required this.workspaceId});
+  const BetaDeleteWorkspaceMemberResponse(
+      {required this.type, required this.userId, required this.workspaceId});
 
   BetaDeleteWorkspaceMemberResponse Function({
     BetaDeleteWorkspaceMemberResponseType type,
@@ -68,28 +87,41 @@ class BetaDeleteWorkspaceMemberResponse implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? userId = sdkOmittedValue,
     Object? workspaceId = sdkOmittedValue,
-  }) => BetaDeleteWorkspaceMemberResponse(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaDeleteWorkspaceMemberResponseType,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String,
-  );
+  }) =>
+      BetaDeleteWorkspaceMemberResponse(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaDeleteWorkspaceMemberResponseType,
+        userId:
+            identical(userId, sdkOmittedValue) ? this.userId : userId as String,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String,
+      );
 
-  factory BetaDeleteWorkspaceMemberResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaDeleteWorkspaceMemberResponse(
-    type: sdkRequired<BetaDeleteWorkspaceMemberResponseType>(
-      json['type'] != null ? BetaDeleteWorkspaceMemberResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
-    workspaceId: sdkRequired<String>(json['workspace_id'] as String?, 'workspace_id'),
-  ), json);
+  factory BetaDeleteWorkspaceMemberResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaDeleteWorkspaceMemberResponse(
+            type: sdkRequired<BetaDeleteWorkspaceMemberResponseType>(
+              json['type'] != null
+                  ? BetaDeleteWorkspaceMemberResponseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
+            workspaceId: sdkRequired<String>(
+                json['workspace_id'] as String?, 'workspace_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'user_id': userId,
-    'workspace_id': workspaceId,
-  };
+        'type': type.toJson(),
+        'user_id': userId,
+        'workspace_id': workspaceId,
+      };
 }
 
 class BetaUpdateWorkspaceMemberParams implements SdkJsonModel {
@@ -98,27 +130,35 @@ class BetaUpdateWorkspaceMemberParams implements SdkJsonModel {
 
   const BetaUpdateWorkspaceMemberParams({required this.workspaceRole});
 
-  BetaUpdateWorkspaceMemberParams Function({BetaWorkspaceRoleSchema workspaceRole}) get copyWith => _copyWith;
+  BetaUpdateWorkspaceMemberParams Function(
+      {BetaWorkspaceRoleSchema workspaceRole}) get copyWith => _copyWith;
 
   BetaUpdateWorkspaceMemberParams _copyWith(
-    {Object? workspaceRole = sdkOmittedValue}
-  ) => BetaUpdateWorkspaceMemberParams(
-    workspaceRole: identical(
-      workspaceRole,
-      sdkOmittedValue,
-    ) ? this.workspaceRole : workspaceRole as BetaWorkspaceRoleSchema,
-  );
+          {Object? workspaceRole = sdkOmittedValue}) =>
+      BetaUpdateWorkspaceMemberParams(
+        workspaceRole: identical(
+          workspaceRole,
+          sdkOmittedValue,
+        )
+            ? this.workspaceRole
+            : workspaceRole as BetaWorkspaceRoleSchema,
+      );
 
   factory BetaUpdateWorkspaceMemberParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaUpdateWorkspaceMemberParams(
-    workspaceRole: sdkRequired<BetaWorkspaceRoleSchema>(
-      json['workspace_role'] != null ? BetaWorkspaceRoleSchema.fromJson(json['workspace_role'] as String) : null,
-      'workspace_role',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaUpdateWorkspaceMemberParams(
+            workspaceRole: sdkRequired<BetaWorkspaceRoleSchema>(
+              json['workspace_role'] != null
+                  ? BetaWorkspaceRoleSchema.fromJson(
+                      json['workspace_role'] as String)
+                  : null,
+              'workspace_role',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'workspace_role': workspaceRole.toJson(),
-  };
+        'workspace_role': workspaceRole.toJson(),
+      };
 }

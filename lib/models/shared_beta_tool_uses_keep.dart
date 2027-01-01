@@ -9,24 +9,34 @@ class BetaToolUsesKeep implements SdkJsonModel {
 
   const BetaToolUsesKeep({required this.type, required this.value});
 
-  BetaToolUsesKeep Function({BetaToolUsesKeepType type, int value}) get copyWith => _copyWith;
+  BetaToolUsesKeep Function({BetaToolUsesKeepType type, int value})
+      get copyWith => _copyWith;
 
-  BetaToolUsesKeep _copyWith({Object? type = sdkOmittedValue, Object? value = sdkOmittedValue}) => BetaToolUsesKeep(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaToolUsesKeepType,
-    value: identical(value, sdkOmittedValue) ? this.value : value as int,
-  );
+  BetaToolUsesKeep _copyWith(
+          {Object? type = sdkOmittedValue, Object? value = sdkOmittedValue}) =>
+      BetaToolUsesKeep(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaToolUsesKeepType,
+        value: identical(value, sdkOmittedValue) ? this.value : value as int,
+      );
 
-  factory BetaToolUsesKeep.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaToolUsesKeep(
-    type: sdkRequired<BetaToolUsesKeepType>(
-      json['type'] != null ? BetaToolUsesKeepType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    value: sdkRequired<int>((json['value'] as num?)?.toInt(), 'value'),
-  ), json);
+  factory BetaToolUsesKeep.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaToolUsesKeep(
+            type: sdkRequired<BetaToolUsesKeepType>(
+              json['type'] != null
+                  ? BetaToolUsesKeepType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            value: sdkRequired<int>((json['value'] as num?)?.toInt(), 'value'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'value': value,
-  };
+        'type': type.toJson(),
+        'value': value,
+      };
 }

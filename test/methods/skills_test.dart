@@ -5,7 +5,8 @@ import 'dart:convert';
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
 import 'package:octridev_anthropic/methods/skills.dart' as skills_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -15,9 +16,10 @@ void main() {
       final example = MethodExample('createSkills');
       final actual = await skills_methods.createSkills(
         config,
-        files: (example.argument('files') as List).map(
-          (element) => SdkUploadFile(utf8.encode(element as String), filename: 'mock.bin')
-        ).toList(),
+        files: (example.argument('files') as List)
+            .map((element) => SdkUploadFile(utf8.encode(element as String),
+                filename: 'mock.bin'))
+            .toList(),
         anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
         displayName: 'Example Name',
       );
@@ -30,9 +32,10 @@ void main() {
         400,
         () => skills_methods.createSkills(
           config,
-          files: (example.argument('files') as List).map(
-            (element) => SdkUploadFile(utf8.encode(element as String), filename: 'mock.bin')
-          ).toList(),
+          files: (example.argument('files') as List)
+              .map((element) => SdkUploadFile(utf8.encode(element as String),
+                  filename: 'mock.bin'))
+              .toList(),
           anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
           displayName: 'Example Name',
         ),

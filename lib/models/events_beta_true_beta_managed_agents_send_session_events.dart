@@ -10,19 +10,30 @@ class BetaManagedAgentsSendSessionEvents implements SdkJsonModel {
 
   const BetaManagedAgentsSendSessionEvents({this.data});
 
-  BetaManagedAgentsSendSessionEvents Function({List<BetaManagedAgentsInputEvent>? data}) get copyWith => _copyWith;
+  BetaManagedAgentsSendSessionEvents Function(
+      {List<BetaManagedAgentsInputEvent>? data}) get copyWith => _copyWith;
 
-  BetaManagedAgentsSendSessionEvents _copyWith({Object? data = sdkOmittedValue}) => BetaManagedAgentsSendSessionEvents(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaManagedAgentsInputEvent>?,
-  );
+  BetaManagedAgentsSendSessionEvents _copyWith(
+          {Object? data = sdkOmittedValue}) =>
+      BetaManagedAgentsSendSessionEvents(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaManagedAgentsInputEvent>?,
+      );
 
-  factory BetaManagedAgentsSendSessionEvents.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSendSessionEvents(
-    data: (json['data'] as List?)?.map((e) => BetaManagedAgentsInputEvent.fromJson(e)).toList(),
-  ), json);
+  factory BetaManagedAgentsSendSessionEvents.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSendSessionEvents(
+            data: (json['data'] as List?)
+                ?.map((e) => BetaManagedAgentsInputEvent.fromJson(e))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }

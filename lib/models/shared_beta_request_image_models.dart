@@ -8,39 +8,48 @@ sealed class BetaRequestImageBlockCacheControl extends SdkUnion {
   factory BetaRequestImageBlockCacheControl.fromJson(Object? json) {
     try {
       return BetaRequestImageBlockCacheControlEphemeral(
-        BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownBetaRequestImageBlockCacheControl(json);
     }
-    throw FormatException("No variant matched for BetaRequestImageBlockCacheControl");
+    throw FormatException(
+        "No variant matched for BetaRequestImageBlockCacheControl");
   }
 }
 
-final class BetaRequestImageBlockCacheControlEphemeral extends BetaRequestImageBlockCacheControl {
+final class BetaRequestImageBlockCacheControlEphemeral
+    extends BetaRequestImageBlockCacheControl {
   final BetaCacheControlEphemeral value;
   const BetaRequestImageBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRequestImageBlockCacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaRequestImageBlockCacheControl extends BetaRequestImageBlockCacheControl {
+final class UnknownBetaRequestImageBlockCacheControl
+    extends BetaRequestImageBlockCacheControl {
   final Map<String, dynamic> raw;
   const UnknownBetaRequestImageBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class BetaRequestImageBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
   final BetaRequestImageBlockSource source;
+
   /// Configures the transformations the server applies to this image before the model observes it. Each key names a
   /// condition the server transforms images for; its value selects the transformation applied. Omitted keys keep their
   /// default behavior, and an empty object is equivalent to omitting the field.
   final BetaRequestImageTransformations? transformations;
   final BetaRequestImageBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -64,45 +73,64 @@ class BetaRequestImageBlock implements SdkJsonModel {
     Object? source = sdkOmittedValue,
     Object? transformations = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestImageBlock(
-    cacheControl: identical(
-      cacheControl,
-      sdkOmittedValue,
-    ) ? this.cacheControl : cacheControl as BetaCacheControlEphemeral?,
-    source: identical(source, sdkOmittedValue) ? this.source : source as BetaRequestImageBlockSource,
-    transformations: identical(
-      transformations,
-      sdkOmittedValue,
-    ) ? this.transformations : transformations as BetaRequestImageTransformations?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestImageBlockType,
-    clear: clear,
-  );
+  }) =>
+      BetaRequestImageBlock(
+        cacheControl: identical(
+          cacheControl,
+          sdkOmittedValue,
+        )
+            ? this.cacheControl
+            : cacheControl as BetaCacheControlEphemeral?,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as BetaRequestImageBlockSource,
+        transformations: identical(
+          transformations,
+          sdkOmittedValue,
+        )
+            ? this.transformations
+            : transformations as BetaRequestImageTransformations?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestImageBlockType,
+        clear: clear,
+      );
 
-  factory BetaRequestImageBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRequestImageBlock(
-    cacheControl: json['cache_control'] != null ? BetaCacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    source: sdkRequired<BetaRequestImageBlockSource>(
-      json['source'] != null ? BetaRequestImageBlockSource.fromJson(json['source']) : null,
-      'source',
-    ),
-    transformations: json['transformations'] != null ? BetaRequestImageTransformations.fromJson(
-      json['transformations'] as Map<String, dynamic>
-    ) : null,
-    type: sdkRequired<BetaRequestImageBlockType>(
-      json['type'] != null ? BetaRequestImageBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRequestImageBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestImageBlock(
+            cacheControl: json['cache_control'] != null
+                ? BetaCacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            source: sdkRequired<BetaRequestImageBlockSource>(
+              json['source'] != null
+                  ? BetaRequestImageBlockSource.fromJson(json['source'])
+                  : null,
+              'source',
+            ),
+            transformations: json['transformations'] != null
+                ? BetaRequestImageTransformations.fromJson(
+                    json['transformations'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaRequestImageBlockType>(
+              json['type'] != null
+                  ? BetaRequestImageBlockType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control', 'transformations'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    'source': source.toJson(),
-    if (transformations case final value?) 'transformations': value.toJson(),
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control', 'transformations'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        'source': source.toJson(),
+        if (transformations case final value?)
+          'transformations': value.toJson(),
+        'type': type.toJson(),
+      };
 }
 
 sealed class BetaRequestImageBlockSource extends SdkUnion {
@@ -110,45 +138,57 @@ sealed class BetaRequestImageBlockSource extends SdkUnion {
   factory BetaRequestImageBlockSource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaRequestImageBlockSource>(json, [
-        () => BetaRequestImageBlockSourceBase64(BetaBase64ImageSource.fromJson(json)),
+        () => BetaRequestImageBlockSourceBase64(
+            BetaBase64ImageSource.fromJson(json)),
         () => BetaRequestImageBlockSourceURL(BetaURLImageSource.fromJson(json)),
-        () => BetaRequestImageBlockSourceFile(BetaFileImageSource.fromJson(json)),
+        () =>
+            BetaRequestImageBlockSourceFile(BetaFileImageSource.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"base64", "file", "url"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"base64", "file", "url"}.contains(json["type"])) {
       return UnknownBetaRequestImageBlockSource(json);
     }
     throw FormatException("No variant matched for BetaRequestImageBlockSource");
   }
 }
 
-final class BetaRequestImageBlockSourceBase64 extends BetaRequestImageBlockSource {
+final class BetaRequestImageBlockSourceBase64
+    extends BetaRequestImageBlockSource {
   final BetaBase64ImageSource value;
   const BetaRequestImageBlockSourceBase64(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaRequestImageBlockSourceURL extends BetaRequestImageBlockSource {
   final BetaURLImageSource value;
   const BetaRequestImageBlockSourceURL(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRequestImageBlockSourceFile extends BetaRequestImageBlockSource {
+final class BetaRequestImageBlockSourceFile
+    extends BetaRequestImageBlockSource {
   final BetaFileImageSource value;
   const BetaRequestImageBlockSourceFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRequestImageBlockSource] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaRequestImageBlockSource extends BetaRequestImageBlockSource {
+final class UnknownBetaRequestImageBlockSource
+    extends BetaRequestImageBlockSource {
   final Map<String, dynamic> raw;
   const UnknownBetaRequestImageBlockSource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Configures the transformations the server applies to this image before the model observes it. Each key names a
@@ -163,28 +203,33 @@ class BetaRequestImageTransformations implements SdkJsonModel {
 
   const BetaRequestImageTransformations({this.oversizedImage});
 
-  BetaRequestImageTransformations Function({
-    BetaRequestImageTransformationsOversizedImage? oversizedImage
-  }) get copyWith => _copyWith;
+  BetaRequestImageTransformations Function(
+          {BetaRequestImageTransformationsOversizedImage? oversizedImage})
+      get copyWith => _copyWith;
 
-  BetaRequestImageTransformations _copyWith({
-    Object? oversizedImage = sdkOmittedValue
-  }) => BetaRequestImageTransformations(
-    oversizedImage: identical(
-      oversizedImage,
-      sdkOmittedValue,
-    ) ? this.oversizedImage : oversizedImage as BetaRequestImageTransformationsOversizedImage?,
-  );
+  BetaRequestImageTransformations _copyWith(
+          {Object? oversizedImage = sdkOmittedValue}) =>
+      BetaRequestImageTransformations(
+        oversizedImage: identical(
+          oversizedImage,
+          sdkOmittedValue,
+        )
+            ? this.oversizedImage
+            : oversizedImage as BetaRequestImageTransformationsOversizedImage?,
+      );
 
   factory BetaRequestImageTransformations.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaRequestImageTransformations(
-    oversizedImage: json['oversized_image'] != null
-      ? BetaRequestImageTransformationsOversizedImage.fromJson(json['oversized_image'] as String)
-      : null,
-  ), json);
+      sdkKeepRawJson(
+          BetaRequestImageTransformations(
+            oversizedImage: json['oversized_image'] != null
+                ? BetaRequestImageTransformationsOversizedImage.fromJson(
+                    json['oversized_image'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (oversizedImage case final value?) 'oversized_image': value.toJson(),
-  };
+        if (oversizedImage case final value?) 'oversized_image': value.toJson(),
+      };
 }

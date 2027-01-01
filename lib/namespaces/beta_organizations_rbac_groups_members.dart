@@ -5,15 +5,16 @@ part of '../anthropic.dart';
 
 class BetaOrganizationsRbacGroupsMembersNamespace {
   final ClientConfig _config;
-  BetaOrganizationsRbacGroupsMembersNamespace(ClientConfig config) : _config = config;
+  BetaOrganizationsRbacGroupsMembersNamespace(ClientConfig config)
+      : _config = config;
+
   /// Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`)
   /// cannot be modified via the API while an organization in the tenant uses SCIM provisioning. The RBAC Groups API is
   /// available to Claude Enterprise organizations only.
-  Future<BetaDeleteRbacGroupMemberResponse>
-      delete(
-          {required String groupId,
-          required String userId,
-          RequestOptions? requestOptions}) async {
+  Future<BetaDeleteRbacGroupMemberResponse> delete(
+      {required String groupId,
+      required String userId,
+      RequestOptions? requestOptions}) async {
     return members_methods.deleteBetaOrganizationsRbacGroupsMembers(
       _config,
       groupId: groupId,
@@ -67,5 +68,4 @@ class BetaOrganizationsRbacGroupsMembersNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

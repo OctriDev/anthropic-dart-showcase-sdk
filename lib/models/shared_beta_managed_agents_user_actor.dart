@@ -6,32 +6,45 @@ part of 'shared_beta_managed_agents.dart';
 /// Attribution for a write made by a human user through the Anthropic Console.
 class BetaManagedAgentsUserActor implements SdkJsonModel {
   final BetaManagedAgentsUserActorType type;
+
   /// ID of the user who performed the write (a `user_...` value).
   final String userId;
 
   const BetaManagedAgentsUserActor({required this.type, required this.userId});
 
-  BetaManagedAgentsUserActor Function({BetaManagedAgentsUserActorType type, String userId}) get copyWith => _copyWith;
+  BetaManagedAgentsUserActor Function(
+      {BetaManagedAgentsUserActorType type,
+      String userId}) get copyWith => _copyWith;
 
   BetaManagedAgentsUserActor _copyWith({
     Object? type = sdkOmittedValue,
     Object? userId = sdkOmittedValue,
-  }) => BetaManagedAgentsUserActor(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsUserActorType,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String,
-  );
+  }) =>
+      BetaManagedAgentsUserActor(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsUserActorType,
+        userId:
+            identical(userId, sdkOmittedValue) ? this.userId : userId as String,
+      );
 
-  factory BetaManagedAgentsUserActor.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaManagedAgentsUserActor(
-    type: sdkRequired<BetaManagedAgentsUserActorType>(
-      json['type'] != null ? BetaManagedAgentsUserActorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
-  ), json);
+  factory BetaManagedAgentsUserActor.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsUserActor(
+            type: sdkRequired<BetaManagedAgentsUserActorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsUserActorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'user_id': userId,
-  };
+        'type': type.toJson(),
+        'user_id': userId,
+      };
 }

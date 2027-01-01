@@ -10,7 +10,8 @@ class SignatureContentBlockDelta implements SdkJsonModel {
   final String signature;
   final SignatureContentBlockDeltaType type;
 
-  const SignatureContentBlockDelta({required this.signature, required this.type});
+  const SignatureContentBlockDelta(
+      {required this.signature, required this.type});
 
   SignatureContentBlockDelta Function({
     String signature,
@@ -20,22 +21,34 @@ class SignatureContentBlockDelta implements SdkJsonModel {
   SignatureContentBlockDelta _copyWith({
     Object? signature = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => SignatureContentBlockDelta(
-    signature: identical(signature, sdkOmittedValue) ? this.signature : signature as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as SignatureContentBlockDeltaType,
-  );
+  }) =>
+      SignatureContentBlockDelta(
+        signature: identical(signature, sdkOmittedValue)
+            ? this.signature
+            : signature as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SignatureContentBlockDeltaType,
+      );
 
-  factory SignatureContentBlockDelta.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SignatureContentBlockDelta(
-    signature: sdkRequired<String>(json['signature'] as String?, 'signature'),
-    type: sdkRequired<SignatureContentBlockDeltaType>(
-      json['type'] != null ? SignatureContentBlockDeltaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory SignatureContentBlockDelta.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SignatureContentBlockDelta(
+            signature:
+                sdkRequired<String>(json['signature'] as String?, 'signature'),
+            type: sdkRequired<SignatureContentBlockDeltaType>(
+              json['type'] != null
+                  ? SignatureContentBlockDeltaType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'signature': signature,
-    'type': type.toJson(),
-  };
+        'signature': signature,
+        'type': type.toJson(),
+      };
 }

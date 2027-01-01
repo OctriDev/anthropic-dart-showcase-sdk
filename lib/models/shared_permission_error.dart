@@ -9,24 +9,36 @@ class PermissionError implements SdkJsonModel {
 
   const PermissionError({required this.message, required this.type});
 
-  PermissionError Function({String message, PermissionErrorType type}) get copyWith => _copyWith;
+  PermissionError Function({String message, PermissionErrorType type})
+      get copyWith => _copyWith;
 
-  PermissionError _copyWith({Object? message = sdkOmittedValue, Object? type = sdkOmittedValue}) => PermissionError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as PermissionErrorType,
-  );
+  PermissionError _copyWith(
+          {Object? message = sdkOmittedValue,
+          Object? type = sdkOmittedValue}) =>
+      PermissionError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as PermissionErrorType,
+      );
 
-  factory PermissionError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PermissionError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    type: sdkRequired<PermissionErrorType>(
-      json['type'] != null ? PermissionErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory PermissionError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      PermissionError(
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+        type: sdkRequired<PermissionErrorType>(
+          json['type'] != null
+              ? PermissionErrorType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    'type': type.toJson(),
-  };
+        'message': message,
+        'type': type.toJson(),
+      };
 }

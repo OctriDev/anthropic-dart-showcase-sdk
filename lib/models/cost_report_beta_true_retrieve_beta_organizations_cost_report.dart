@@ -4,47 +4,59 @@
 part of 'cost_report_beta_true.dart';
 
 final class BetaCostReportGroupBy {
-
   final String value;
 
   const BetaCostReportGroupBy._(this.value);
 
-  factory BetaCostReportGroupBy.fromJson(String value) => BetaCostReportGroupBy._(value);
+  factory BetaCostReportGroupBy.fromJson(String value) =>
+      BetaCostReportGroupBy._(value);
 
   static const description = BetaCostReportGroupBy._('description');
   static const workspaceId = BetaCostReportGroupBy._('workspace_id');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaCostReportGroupBy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaCostReportGroupBy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 class BetaCostReportItem implements SdkJsonModel {
   /// Currency code for the cost amount. Currently always `"USD"`.
   final String currency;
+
   /// Cost amount in lowest currency units (e.g. cents) as a decimal string. For example, `"123.45"` in `"USD"`
   /// represents `$1.23`.
   final String amount;
+
   /// ID of the Workspace this cost is associated with. `null` if not grouping by workspace or for the default
   /// workspace.
   final String? workspaceId;
+
   /// Description of the cost item. `null` if not grouping by description.
   final String? description;
+
   /// Type of cost. `null` if not grouping by description.
   final BetaCostType? costType;
+
   /// Input context window used. `null` if not grouping by description or for non-token costs.
   final BetaMessagesUsageReportContextWindow? contextWindow;
+
   /// Model name used. `null` if not grouping by description or for non-token costs.
   final String? model;
+
   /// Service tier used. `null` if not grouping by description or for non-token costs.
   final BetaCostReportServiceTier? serviceTier;
+
   /// Type of token. `null` if not grouping by description or for non-token costs.
   final BetaCostReportTokenType? tokenType;
+
   /// Inference geo used matching requests' `inference_geo` parameter if set, otherwise the workspace's
   /// `default_inference_geo`.
   /// For models that do not support specifying `inference_geo` the value is `"not_available"`. Always `null` if not
@@ -88,90 +100,128 @@ class BetaCostReportItem implements SdkJsonModel {
     Object? serviceTier = sdkOmittedValue,
     Object? tokenType = sdkOmittedValue,
     Object? inferenceGeo = sdkOmittedValue,
-  }) => BetaCostReportItem(
-    currency: identical(currency, sdkOmittedValue) ? this.currency : currency as String,
-    amount: identical(amount, sdkOmittedValue) ? this.amount : amount as String,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    costType: identical(costType, sdkOmittedValue) ? this.costType : costType as BetaCostType?,
-    contextWindow: identical(
-      contextWindow,
-      sdkOmittedValue,
-    ) ? this.contextWindow : contextWindow as BetaMessagesUsageReportContextWindow?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    serviceTier: identical(serviceTier, sdkOmittedValue) ? this.serviceTier : serviceTier as BetaCostReportServiceTier?,
-    tokenType: identical(tokenType, sdkOmittedValue) ? this.tokenType : tokenType as BetaCostReportTokenType?,
-    inferenceGeo: identical(
-      inferenceGeo,
-      sdkOmittedValue,
-    ) ? this.inferenceGeo : inferenceGeo as BetaInferenceGeoFilter?,
-  );
+  }) =>
+      BetaCostReportItem(
+        currency: identical(currency, sdkOmittedValue)
+            ? this.currency
+            : currency as String,
+        amount:
+            identical(amount, sdkOmittedValue) ? this.amount : amount as String,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        costType: identical(costType, sdkOmittedValue)
+            ? this.costType
+            : costType as BetaCostType?,
+        contextWindow: identical(
+          contextWindow,
+          sdkOmittedValue,
+        )
+            ? this.contextWindow
+            : contextWindow as BetaMessagesUsageReportContextWindow?,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        serviceTier: identical(serviceTier, sdkOmittedValue)
+            ? this.serviceTier
+            : serviceTier as BetaCostReportServiceTier?,
+        tokenType: identical(tokenType, sdkOmittedValue)
+            ? this.tokenType
+            : tokenType as BetaCostReportTokenType?,
+        inferenceGeo: identical(
+          inferenceGeo,
+          sdkOmittedValue,
+        )
+            ? this.inferenceGeo
+            : inferenceGeo as BetaInferenceGeoFilter?,
+      );
 
-  factory BetaCostReportItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaCostReportItem(
-    currency: sdkRequired<String>(json['currency'] as String?, 'currency'),
-    amount: sdkRequired<String>(json['amount'] as String?, 'amount'),
-    workspaceId: json['workspace_id'] as String?,
-    description: json['description'] as String?,
-    costType: json['cost_type'] != null ? BetaCostType.fromJson(json['cost_type'] as String) : null,
-    contextWindow: json['context_window'] != null
-      ? BetaMessagesUsageReportContextWindow.fromJson(json['context_window'] as String)
-      : null,
-    model: json['model'] as String?,
-    serviceTier: json['service_tier'] != null
-      ? BetaCostReportServiceTier.fromJson(json['service_tier'] as String)
-      : null,
-    tokenType: json['token_type'] != null ? BetaCostReportTokenType.fromJson(json['token_type'] as String) : null,
-    inferenceGeo: json['inference_geo'] != null
-      ? BetaInferenceGeoFilter.fromJson(json['inference_geo'] as String)
-      : null,
-  ), json);
+  factory BetaCostReportItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaCostReportItem(
+            currency:
+                sdkRequired<String>(json['currency'] as String?, 'currency'),
+            amount: sdkRequired<String>(json['amount'] as String?, 'amount'),
+            workspaceId: json['workspace_id'] as String?,
+            description: json['description'] as String?,
+            costType: json['cost_type'] != null
+                ? BetaCostType.fromJson(json['cost_type'] as String)
+                : null,
+            contextWindow: json['context_window'] != null
+                ? BetaMessagesUsageReportContextWindow.fromJson(
+                    json['context_window'] as String)
+                : null,
+            model: json['model'] as String?,
+            serviceTier: json['service_tier'] != null
+                ? BetaCostReportServiceTier.fromJson(
+                    json['service_tier'] as String)
+                : null,
+            tokenType: json['token_type'] != null
+                ? BetaCostReportTokenType.fromJson(json['token_type'] as String)
+                : null,
+            inferenceGeo: json['inference_geo'] != null
+                ? BetaInferenceGeoFilter.fromJson(
+                    json['inference_geo'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'currency': currency,
-    'amount': amount,
-    'workspace_id': workspaceId,
-    'description': description,
-    'cost_type': costType?.toJson(),
-    'context_window': contextWindow?.toJson(),
-    'model': model,
-    'service_tier': serviceTier?.toJson(),
-    'token_type': tokenType?.toJson(),
-    'inference_geo': inferenceGeo?.toJson(),
-  };
+        'currency': currency,
+        'amount': amount,
+        'workspace_id': workspaceId,
+        'description': description,
+        'cost_type': costType?.toJson(),
+        'context_window': contextWindow?.toJson(),
+        'model': model,
+        'service_tier': serviceTier?.toJson(),
+        'token_type': tokenType?.toJson(),
+        'inference_geo': inferenceGeo?.toJson(),
+      };
 }
 
 final class BetaCostReportServiceTier {
-
   final String value;
 
   const BetaCostReportServiceTier._(this.value);
 
-  factory BetaCostReportServiceTier.fromJson(String value) => BetaCostReportServiceTier._(value);
+  factory BetaCostReportServiceTier.fromJson(String value) =>
+      BetaCostReportServiceTier._(value);
 
   static const batch = BetaCostReportServiceTier._('batch');
   static const standard = BetaCostReportServiceTier._('standard');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaCostReportServiceTier && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaCostReportServiceTier && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 class BetaCostReportTimeBucket implements SdkJsonModel {
   /// Start of the time bucket (inclusive) in RFC 3339 format.
   final String startingAt;
+
   /// End of the time bucket (exclusive) in RFC 3339 format.
   final String endingAt;
+
   /// List of cost items for this time bucket. There may be multiple items if one or more `group_by[]` parameters are
   /// specified.
   final List<BetaCostReportItem> results;
 
-  const BetaCostReportTimeBucket({required this.startingAt, required this.endingAt, required this.results});
+  const BetaCostReportTimeBucket(
+      {required this.startingAt,
+      required this.endingAt,
+      required this.results});
 
   BetaCostReportTimeBucket Function({
     String startingAt,
@@ -183,51 +233,68 @@ class BetaCostReportTimeBucket implements SdkJsonModel {
     Object? startingAt = sdkOmittedValue,
     Object? endingAt = sdkOmittedValue,
     Object? results = sdkOmittedValue,
-  }) => BetaCostReportTimeBucket(
-    startingAt: identical(startingAt, sdkOmittedValue) ? this.startingAt : startingAt as String,
-    endingAt: identical(endingAt, sdkOmittedValue) ? this.endingAt : endingAt as String,
-    results: identical(results, sdkOmittedValue) ? this.results : results as List<BetaCostReportItem>,
-  );
+  }) =>
+      BetaCostReportTimeBucket(
+        startingAt: identical(startingAt, sdkOmittedValue)
+            ? this.startingAt
+            : startingAt as String,
+        endingAt: identical(endingAt, sdkOmittedValue)
+            ? this.endingAt
+            : endingAt as String,
+        results: identical(results, sdkOmittedValue)
+            ? this.results
+            : results as List<BetaCostReportItem>,
+      );
 
-  factory BetaCostReportTimeBucket.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaCostReportTimeBucket(
-    startingAt: sdkRequired<String>(json['starting_at'] as String?, 'starting_at'),
-    endingAt: sdkRequired<String>(json['ending_at'] as String?, 'ending_at'),
-    results: sdkRequired<List<BetaCostReportItem>>(
-      (json['results'] as List?)?.map((e) => BetaCostReportItem.fromJson(e as Map<String, dynamic>)).toList(),
-      'results',
-    ),
-  ), json);
+  factory BetaCostReportTimeBucket.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaCostReportTimeBucket(
+            startingAt: sdkRequired<String>(
+                json['starting_at'] as String?, 'starting_at'),
+            endingAt:
+                sdkRequired<String>(json['ending_at'] as String?, 'ending_at'),
+            results: sdkRequired<List<BetaCostReportItem>>(
+              (json['results'] as List?)
+                  ?.map((e) =>
+                      BetaCostReportItem.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'results',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'starting_at': startingAt,
-    'ending_at': endingAt,
-    'results': results.map((item) => item.toJson()).toList(),
-  };
+        'starting_at': startingAt,
+        'ending_at': endingAt,
+        'results': results.map((item) => item.toJson()).toList(),
+      };
 }
 
 final class BetaCostReportTimeBucketWidth {
-
   final String value;
 
   const BetaCostReportTimeBucketWidth._(this.value);
 
-  factory BetaCostReportTimeBucketWidth.fromJson(String value) => BetaCostReportTimeBucketWidth._(value);
+  factory BetaCostReportTimeBucketWidth.fromJson(String value) =>
+      BetaCostReportTimeBucketWidth._(value);
 
   static const v1d = BetaCostReportTimeBucketWidth._('1d');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaCostReportTimeBucketWidth && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaCostReportTimeBucketWidth && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class BetaCostType {
-
   final String value;
 
   const BetaCostType._(this.value);
@@ -241,25 +308,31 @@ final class BetaCostType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaCostType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaCostType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 class BetaGetCostReportResponse implements SdkJsonModel {
   /// List of time buckets for this page, oldest first: one per `bucket_width` interval, including intervals with no
   /// costs (their `results` list is empty). A page holds at most `limit` buckets.
   final List<BetaCostReportTimeBucket> data;
+
   /// Indicates if there are more results.
   final bool hasMore;
+
   /// Opaque cursor for the next page, or `null` when `has_more` is false. Pass it as the `page` parameter in the next
   /// request.
   final String? nextPage;
 
-  const BetaGetCostReportResponse({required this.data, required this.hasMore, required this.nextPage});
+  const BetaGetCostReportResponse(
+      {required this.data, required this.hasMore, required this.nextPage});
 
   BetaGetCostReportResponse Function({
     List<BetaCostReportTimeBucket> data,
@@ -271,25 +344,38 @@ class BetaGetCostReportResponse implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaGetCostReportResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaCostReportTimeBucket>,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaGetCostReportResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaCostReportTimeBucket>,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaGetCostReportResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaGetCostReportResponse(
-    data: sdkRequired<List<BetaCostReportTimeBucket>>(
-      (json['data'] as List?)?.map((e) => BetaCostReportTimeBucket.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaGetCostReportResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaGetCostReportResponse(
+            data: sdkRequired<List<BetaCostReportTimeBucket>>(
+              (json['data'] as List?)
+                  ?.map((e) => BetaCostReportTimeBucket.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'has_more': hasMore,
-    'next_page': nextPage,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'has_more': hasMore,
+        'next_page': nextPage,
+      };
 }

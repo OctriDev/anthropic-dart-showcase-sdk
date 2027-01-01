@@ -8,23 +8,32 @@ class BetaCanceledResult implements SdkJsonModel {
 
   const BetaCanceledResult({required this.type});
 
-  BetaCanceledResult Function({BetaCanceledResultType type}) get copyWith => _copyWith;
+  BetaCanceledResult Function({BetaCanceledResultType type}) get copyWith =>
+      _copyWith;
 
-  BetaCanceledResult _copyWith({Object? type = sdkOmittedValue}) => BetaCanceledResult(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaCanceledResultType,
-  );
+  BetaCanceledResult _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaCanceledResult(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaCanceledResultType,
+      );
 
-  factory BetaCanceledResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaCanceledResult(
-    type: sdkRequired<BetaCanceledResultType>(
-      json['type'] != null ? BetaCanceledResultType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaCanceledResult.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaCanceledResult(
+            type: sdkRequired<BetaCanceledResultType>(
+              json['type'] != null
+                  ? BetaCanceledResultType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 class BetaErroredResult implements SdkJsonModel {
@@ -33,29 +42,45 @@ class BetaErroredResult implements SdkJsonModel {
 
   const BetaErroredResult({required this.error, required this.type});
 
-  BetaErroredResult Function({BetaErrorResponse error, BetaErroredResultType type}) get copyWith => _copyWith;
+  BetaErroredResult Function(
+      {BetaErrorResponse error,
+      BetaErroredResultType type}) get copyWith => _copyWith;
 
-  BetaErroredResult _copyWith({Object? error = sdkOmittedValue, Object? type = sdkOmittedValue}) => BetaErroredResult(
-    error: identical(error, sdkOmittedValue) ? this.error : error as BetaErrorResponse,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaErroredResultType,
-  );
+  BetaErroredResult _copyWith(
+          {Object? error = sdkOmittedValue, Object? type = sdkOmittedValue}) =>
+      BetaErroredResult(
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as BetaErrorResponse,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaErroredResultType,
+      );
 
-  factory BetaErroredResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaErroredResult(
-    error: sdkRequired<BetaErrorResponse>(
-      json['error'] != null ? BetaErrorResponse.fromJson(json['error'] as Map<String, dynamic>) : null,
-      'error',
-    ),
-    type: sdkRequired<BetaErroredResultType>(
-      json['type'] != null ? BetaErroredResultType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaErroredResult.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaErroredResult(
+            error: sdkRequired<BetaErrorResponse>(
+              json['error'] != null
+                  ? BetaErrorResponse.fromJson(
+                      json['error'] as Map<String, dynamic>)
+                  : null,
+              'error',
+            ),
+            type: sdkRequired<BetaErroredResultType>(
+              json['type'] != null
+                  ? BetaErroredResultType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'error': error.toJson(),
-    'type': type.toJson(),
-  };
+        'error': error.toJson(),
+        'type': type.toJson(),
+      };
 }
 
 class BetaExpiredResult implements SdkJsonModel {
@@ -63,23 +88,32 @@ class BetaExpiredResult implements SdkJsonModel {
 
   const BetaExpiredResult({required this.type});
 
-  BetaExpiredResult Function({BetaExpiredResultType type}) get copyWith => _copyWith;
+  BetaExpiredResult Function({BetaExpiredResultType type}) get copyWith =>
+      _copyWith;
 
-  BetaExpiredResult _copyWith({Object? type = sdkOmittedValue}) => BetaExpiredResult(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaExpiredResultType,
-  );
+  BetaExpiredResult _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaExpiredResult(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaExpiredResultType,
+      );
 
-  factory BetaExpiredResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaExpiredResult(
-    type: sdkRequired<BetaExpiredResultType>(
-      json['type'] != null ? BetaExpiredResultType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaExpiredResult.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaExpiredResult(
+            type: sdkRequired<BetaExpiredResultType>(
+              json['type'] != null
+                  ? BetaExpiredResultType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// This is a single line in the response `.jsonl` file and does not represent the response as a whole.
@@ -88,12 +122,14 @@ class BetaMessageBatchIndividualResponse implements SdkJsonModel {
   /// results may be given out of request order.
   /// Must be unique for each request within the Message Batch.
   final String customId;
+
   /// Processing result for this request.
   /// Contains a Message output if processing was successful, an error response if processing failed, or the reason why
   /// processing was not attempted, such as cancellation or expiration.
   final BetaMessageBatchIndividualResponseResult result;
 
-  const BetaMessageBatchIndividualResponse({required this.customId, required this.result});
+  const BetaMessageBatchIndividualResponse(
+      {required this.customId, required this.result});
 
   BetaMessageBatchIndividualResponse Function({
     String customId,
@@ -103,83 +139,114 @@ class BetaMessageBatchIndividualResponse implements SdkJsonModel {
   BetaMessageBatchIndividualResponse _copyWith({
     Object? customId = sdkOmittedValue,
     Object? result = sdkOmittedValue,
-  }) => BetaMessageBatchIndividualResponse(
-    customId: identical(customId, sdkOmittedValue) ? this.customId : customId as String,
-    result: identical(result, sdkOmittedValue) ? this.result : result as BetaMessageBatchIndividualResponseResult,
-  );
+  }) =>
+      BetaMessageBatchIndividualResponse(
+        customId: identical(customId, sdkOmittedValue)
+            ? this.customId
+            : customId as String,
+        result: identical(result, sdkOmittedValue)
+            ? this.result
+            : result as BetaMessageBatchIndividualResponseResult,
+      );
 
-  factory BetaMessageBatchIndividualResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaMessageBatchIndividualResponse(
-    customId: sdkRequired<String>(json['custom_id'] as String?, 'custom_id'),
-    result: sdkRequired<BetaMessageBatchIndividualResponseResult>(
-      json['result'] != null ? BetaMessageBatchIndividualResponseResult.fromJson(json['result']) : null,
-      'result',
-    ),
-  ), json);
+  factory BetaMessageBatchIndividualResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMessageBatchIndividualResponse(
+            customId:
+                sdkRequired<String>(json['custom_id'] as String?, 'custom_id'),
+            result: sdkRequired<BetaMessageBatchIndividualResponseResult>(
+              json['result'] != null
+                  ? BetaMessageBatchIndividualResponseResult.fromJson(
+                      json['result'])
+                  : null,
+              'result',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'custom_id': customId,
-    'result': result.toJson(),
-  };
+        'custom_id': customId,
+        'result': result.toJson(),
+      };
 }
 
 sealed class BetaMessageBatchIndividualResponseResult extends SdkUnion {
   const BetaMessageBatchIndividualResponseResult();
   factory BetaMessageBatchIndividualResponseResult.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaMessageBatchIndividualResponseResult>(json, [
-        () => BetaMessageBatchIndividualResponseResultSucceeded(BetaSucceededResult.fromJson(json)),
-        () => BetaMessageBatchIndividualResponseResultErrored(BetaErroredResult.fromJson(json)),
-        () => BetaMessageBatchIndividualResponseResultCanceled(BetaCanceledResult.fromJson(json)),
-        () => BetaMessageBatchIndividualResponseResultExpired(BetaExpiredResult.fromJson(json)),
+      final closest =
+          sdkClosestMember<BetaMessageBatchIndividualResponseResult>(json, [
+        () => BetaMessageBatchIndividualResponseResultSucceeded(
+            BetaSucceededResult.fromJson(json)),
+        () => BetaMessageBatchIndividualResponseResultErrored(
+            BetaErroredResult.fromJson(json)),
+        () => BetaMessageBatchIndividualResponseResultCanceled(
+            BetaCanceledResult.fromJson(json)),
+        () => BetaMessageBatchIndividualResponseResultExpired(
+            BetaExpiredResult.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "canceled",
-        "errored",
-        "expired",
-        "succeeded",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "canceled",
+          "errored",
+          "expired",
+          "succeeded",
+        }.contains(json["type"])) {
       return UnknownBetaMessageBatchIndividualResponseResult(json);
     }
-    throw FormatException("No variant matched for BetaMessageBatchIndividualResponseResult");
+    throw FormatException(
+        "No variant matched for BetaMessageBatchIndividualResponseResult");
   }
 }
 
-final class BetaMessageBatchIndividualResponseResultSucceeded extends BetaMessageBatchIndividualResponseResult {
+final class BetaMessageBatchIndividualResponseResultSucceeded
+    extends BetaMessageBatchIndividualResponseResult {
   final BetaSucceededResult value;
   const BetaMessageBatchIndividualResponseResultSucceeded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaMessageBatchIndividualResponseResultErrored extends BetaMessageBatchIndividualResponseResult {
+final class BetaMessageBatchIndividualResponseResultErrored
+    extends BetaMessageBatchIndividualResponseResult {
   final BetaErroredResult value;
   const BetaMessageBatchIndividualResponseResultErrored(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaMessageBatchIndividualResponseResultCanceled extends BetaMessageBatchIndividualResponseResult {
+final class BetaMessageBatchIndividualResponseResultCanceled
+    extends BetaMessageBatchIndividualResponseResult {
   final BetaCanceledResult value;
   const BetaMessageBatchIndividualResponseResultCanceled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaMessageBatchIndividualResponseResultExpired extends BetaMessageBatchIndividualResponseResult {
+final class BetaMessageBatchIndividualResponseResultExpired
+    extends BetaMessageBatchIndividualResponseResult {
   final BetaExpiredResult value;
   const BetaMessageBatchIndividualResponseResultExpired(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaMessageBatchIndividualResponseResult] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaMessageBatchIndividualResponseResult extends BetaMessageBatchIndividualResponseResult {
+final class UnknownBetaMessageBatchIndividualResponseResult
+    extends BetaMessageBatchIndividualResponseResult {
   final Map<String, dynamic> raw;
   const UnknownBetaMessageBatchIndividualResponseResult(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class BetaSucceededResult implements SdkJsonModel {
@@ -188,30 +255,45 @@ class BetaSucceededResult implements SdkJsonModel {
 
   const BetaSucceededResult({required this.message, required this.type});
 
-  BetaSucceededResult Function({BetaMessage message, BetaSucceededResultType type}) get copyWith => _copyWith;
+  BetaSucceededResult Function(
+      {BetaMessage message,
+      BetaSucceededResultType type}) get copyWith => _copyWith;
 
   BetaSucceededResult _copyWith({
     Object? message = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaSucceededResult(
-    message: identical(message, sdkOmittedValue) ? this.message : message as BetaMessage,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaSucceededResultType,
-  );
+  }) =>
+      BetaSucceededResult(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as BetaMessage,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaSucceededResultType,
+      );
 
-  factory BetaSucceededResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaSucceededResult(
-    message: sdkRequired<BetaMessage>(
-      json['message'] != null ? BetaMessage.fromJson(json['message'] as Map<String, dynamic>) : null,
-      'message',
-    ),
-    type: sdkRequired<BetaSucceededResultType>(
-      json['type'] != null ? BetaSucceededResultType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaSucceededResult.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaSucceededResult(
+            message: sdkRequired<BetaMessage>(
+              json['message'] != null
+                  ? BetaMessage.fromJson(
+                      json['message'] as Map<String, dynamic>)
+                  : null,
+              'message',
+            ),
+            type: sdkRequired<BetaSucceededResultType>(
+              json['type'] != null
+                  ? BetaSucceededResultType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message.toJson(),
-    'type': type.toJson(),
-  };
+        'message': message.toJson(),
+        'type': type.toJson(),
+      };
 }

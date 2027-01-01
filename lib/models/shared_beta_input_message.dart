@@ -7,7 +7,8 @@ sealed class BetaInputMessageClearAt extends SdkUnion {
   const BetaInputMessageClearAt();
   factory BetaInputMessageClearAt.fromJson(Object? json) {
     try {
-      return BetaInputMessageClearAtPresetModel(BetaInputMessageClearAtPreset.fromJson(json as String));
+      return BetaInputMessageClearAtPresetModel(
+          BetaInputMessageClearAtPreset.fromJson(json as String));
     } catch (_) {}
     throw FormatException("No variant matched for BetaInputMessageClearAt");
   }
@@ -16,7 +17,8 @@ sealed class BetaInputMessageClearAt extends SdkUnion {
 final class BetaInputMessageClearAtPresetModel extends BetaInputMessageClearAt {
   final BetaInputMessageClearAtPreset value;
   const BetaInputMessageClearAtPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 class BetaInputMessage implements SdkJsonModel {
@@ -28,6 +30,7 @@ class BetaInputMessage implements SdkJsonModel {
   final BetaInputMessageContent content;
   final BetaSystemMessageOutputConfig? outputConfig;
   final BetaInputMessageRole role;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -51,38 +54,58 @@ class BetaInputMessage implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? outputConfig = sdkOmittedValue,
     Object? role = sdkOmittedValue,
-  }) => BetaInputMessage(
-    clearAt: identical(clearAt, sdkOmittedValue) ? this.clearAt : clearAt as BetaInputMessageClearAtPreset?,
-    content: identical(content, sdkOmittedValue) ? this.content : content as BetaInputMessageContent,
-    outputConfig: identical(
-      outputConfig,
-      sdkOmittedValue,
-    ) ? this.outputConfig : outputConfig as BetaSystemMessageOutputConfig?,
-    role: identical(role, sdkOmittedValue) ? this.role : role as BetaInputMessageRole,
-    clear: clear,
-  );
+  }) =>
+      BetaInputMessage(
+        clearAt: identical(clearAt, sdkOmittedValue)
+            ? this.clearAt
+            : clearAt as BetaInputMessageClearAtPreset?,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as BetaInputMessageContent,
+        outputConfig: identical(
+          outputConfig,
+          sdkOmittedValue,
+        )
+            ? this.outputConfig
+            : outputConfig as BetaSystemMessageOutputConfig?,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as BetaInputMessageRole,
+        clear: clear,
+      );
 
-  factory BetaInputMessage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaInputMessage(
-    clearAt: json['clear_at'] != null ? BetaInputMessageClearAtPreset.fromJson(json['clear_at'] as String) : null,
-    content: sdkRequired<BetaInputMessageContent>(
-      json['content'] != null ? BetaInputMessageContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    outputConfig: json['output_config'] != null ? BetaSystemMessageOutputConfig.fromJson(
-      json['output_config'] as Map<String, dynamic>
-    ) : null,
-    role: sdkRequired<BetaInputMessageRole>(
-      json['role'] != null ? BetaInputMessageRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-  ), json);
+  factory BetaInputMessage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaInputMessage(
+            clearAt: json['clear_at'] != null
+                ? BetaInputMessageClearAtPreset.fromJson(
+                    json['clear_at'] as String)
+                : null,
+            content: sdkRequired<BetaInputMessageContent>(
+              json['content'] != null
+                  ? BetaInputMessageContent.fromJson(json['content'])
+                  : null,
+              'content',
+            ),
+            outputConfig: json['output_config'] != null
+                ? BetaSystemMessageOutputConfig.fromJson(
+                    json['output_config'] as Map<String, dynamic>)
+                : null,
+            role: sdkRequired<BetaInputMessageRole>(
+              json['role'] != null
+                  ? BetaInputMessageRole.fromJson(json['role'] as String)
+                  : null,
+              'role',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'clear_at', 'output_config'}),
-    if (clearAt case final value?) 'clear_at': value.toJson(),
-    'content': content.toJson(),
-    if (outputConfig case final value?) 'output_config': value.toJson(),
-    'role': role.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'clear_at', 'output_config'}),
+        if (clearAt case final value?) 'clear_at': value.toJson(),
+        'content': content.toJson(),
+        if (outputConfig case final value?) 'output_config': value.toJson(),
+        'role': role.toJson(),
+      };
 }

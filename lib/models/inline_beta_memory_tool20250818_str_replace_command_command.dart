@@ -10,14 +10,18 @@ enum BetaMemoryTool20250818StrReplaceCommandCommand {
 
   static BetaMemoryTool20250818StrReplaceCommandCommand fromJson(String value) {
     switch (value) {
-      case 'str_replace': return BetaMemoryTool20250818StrReplaceCommandCommand.strReplace;
-      default: throw ArgumentError('Unknown BetaMemoryTool20250818StrReplaceCommandCommand: $value');
+      case 'str_replace':
+        return BetaMemoryTool20250818StrReplaceCommandCommand.strReplace;
+      default:
+        throw ArgumentError(
+            'Unknown BetaMemoryTool20250818StrReplaceCommandCommand: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaMemoryTool20250818StrReplaceCommandCommand.strReplace: return 'str_replace';
+      case BetaMemoryTool20250818StrReplaceCommandCommand.strReplace:
+        return 'str_replace';
     }
   }
 
@@ -31,14 +35,18 @@ enum BetaMemoryTool20250818ViewCommandCommand {
 
   static BetaMemoryTool20250818ViewCommandCommand fromJson(String value) {
     switch (value) {
-      case 'view': return BetaMemoryTool20250818ViewCommandCommand.view;
-      default: throw ArgumentError('Unknown BetaMemoryTool20250818ViewCommandCommand: $value');
+      case 'view':
+        return BetaMemoryTool20250818ViewCommandCommand.view;
+      default:
+        throw ArgumentError(
+            'Unknown BetaMemoryTool20250818ViewCommandCommand: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaMemoryTool20250818ViewCommandCommand.view: return 'view';
+      case BetaMemoryTool20250818ViewCommandCommand.view:
+        return 'view';
     }
   }
 
@@ -53,14 +61,17 @@ enum BetaMemoryTool20250818Name {
 
   static BetaMemoryTool20250818Name fromJson(String value) {
     switch (value) {
-      case 'memory': return BetaMemoryTool20250818Name.memory;
-      default: throw ArgumentError('Unknown BetaMemoryTool20250818Name: $value');
+      case 'memory':
+        return BetaMemoryTool20250818Name.memory;
+      default:
+        throw ArgumentError('Unknown BetaMemoryTool20250818Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaMemoryTool20250818Name.memory: return 'memory';
+      case BetaMemoryTool20250818Name.memory:
+        return 'memory';
     }
   }
 
@@ -73,14 +84,17 @@ enum BetaMemoryTool20250818Type {
 
   static BetaMemoryTool20250818Type fromJson(String value) {
     switch (value) {
-      case 'memory_20250818': return BetaMemoryTool20250818Type.memory20250818;
-      default: throw ArgumentError('Unknown BetaMemoryTool20250818Type: $value');
+      case 'memory_20250818':
+        return BetaMemoryTool20250818Type.memory20250818;
+      default:
+        throw ArgumentError('Unknown BetaMemoryTool20250818Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaMemoryTool20250818Type.memory20250818: return 'memory_20250818';
+      case BetaMemoryTool20250818Type.memory20250818:
+        return 'memory_20250818';
     }
   }
 
@@ -95,14 +109,17 @@ enum BetaMessageRole {
 
   static BetaMessageRole fromJson(String value) {
     switch (value) {
-      case 'assistant': return BetaMessageRole.assistant;
-      default: throw ArgumentError('Unknown BetaMessageRole: $value');
+      case 'assistant':
+        return BetaMessageRole.assistant;
+      default:
+        throw ArgumentError('Unknown BetaMessageRole: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaMessageRole.assistant: return 'assistant';
+      case BetaMessageRole.assistant:
+        return 'assistant';
     }
   }
 
@@ -117,14 +134,17 @@ enum BetaMessageType {
 
   static BetaMessageType fromJson(String value) {
     switch (value) {
-      case 'message': return BetaMessageType.message;
-      default: throw ArgumentError('Unknown BetaMessageType: $value');
+      case 'message':
+        return BetaMessageType.message;
+      default:
+        throw ArgumentError('Unknown BetaMessageType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaMessageType.message: return 'message';
+      case BetaMessageType.message:
+        return 'message';
     }
   }
 
@@ -134,12 +154,12 @@ enum BetaMessageType {
 
 /// Processing status of the Message Batch.
 final class BetaMessageBatchProcessingStatus {
-
   final String value;
 
   const BetaMessageBatchProcessingStatus._(this.value);
 
-  factory BetaMessageBatchProcessingStatus.fromJson(String value) => BetaMessageBatchProcessingStatus._(value);
+  factory BetaMessageBatchProcessingStatus.fromJson(String value) =>
+      BetaMessageBatchProcessingStatus._(value);
 
   static const inProgress = BetaMessageBatchProcessingStatus._('in_progress');
   static const canceling = BetaMessageBatchProcessingStatus._('canceling');
@@ -147,12 +167,15 @@ final class BetaMessageBatchProcessingStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaMessageBatchProcessingStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaMessageBatchProcessingStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Object type.
@@ -162,14 +185,17 @@ enum BetaMessageBatchType {
 
   static BetaMessageBatchType fromJson(String value) {
     switch (value) {
-      case 'message_batch': return BetaMessageBatchType.messageBatch;
-      default: throw ArgumentError('Unknown BetaMessageBatchType: $value');
+      case 'message_batch':
+        return BetaMessageBatchType.messageBatch;
+      default:
+        throw ArgumentError('Unknown BetaMessageBatchType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaMessageBatchType.messageBatch: return 'message_batch';
+      case BetaMessageBatchType.messageBatch:
+        return 'message_batch';
     }
   }
 
@@ -182,14 +208,17 @@ enum BetaMessageDeltaEventType {
 
   static BetaMessageDeltaEventType fromJson(String value) {
     switch (value) {
-      case 'message_delta': return BetaMessageDeltaEventType.messageDelta;
-      default: throw ArgumentError('Unknown BetaMessageDeltaEventType: $value');
+      case 'message_delta':
+        return BetaMessageDeltaEventType.messageDelta;
+      default:
+        throw ArgumentError('Unknown BetaMessageDeltaEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaMessageDeltaEventType.messageDelta: return 'message_delta';
+      case BetaMessageDeltaEventType.messageDelta:
+        return 'message_delta';
     }
   }
 
@@ -203,14 +232,17 @@ enum BetaMessageIterationUsageType {
 
   static BetaMessageIterationUsageType fromJson(String value) {
     switch (value) {
-      case 'message': return BetaMessageIterationUsageType.message;
-      default: throw ArgumentError('Unknown BetaMessageIterationUsageType: $value');
+      case 'message':
+        return BetaMessageIterationUsageType.message;
+      default:
+        throw ArgumentError('Unknown BetaMessageIterationUsageType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaMessageIterationUsageType.message: return 'message';
+      case BetaMessageIterationUsageType.message:
+        return 'message';
     }
   }
 
@@ -223,14 +255,17 @@ enum BetaMessageStartEventType {
 
   static BetaMessageStartEventType fromJson(String value) {
     switch (value) {
-      case 'message_start': return BetaMessageStartEventType.messageStart;
-      default: throw ArgumentError('Unknown BetaMessageStartEventType: $value');
+      case 'message_start':
+        return BetaMessageStartEventType.messageStart;
+      default:
+        throw ArgumentError('Unknown BetaMessageStartEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaMessageStartEventType.messageStart: return 'message_start';
+      case BetaMessageStartEventType.messageStart:
+        return 'message_start';
     }
   }
 
@@ -243,14 +278,17 @@ enum BetaMessageStopEventType {
 
   static BetaMessageStopEventType fromJson(String value) {
     switch (value) {
-      case 'message_stop': return BetaMessageStopEventType.messageStop;
-      default: throw ArgumentError('Unknown BetaMessageStopEventType: $value');
+      case 'message_stop':
+        return BetaMessageStopEventType.messageStop;
+      default:
+        throw ArgumentError('Unknown BetaMessageStopEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaMessageStopEventType.messageStop: return 'message_stop';
+      case BetaMessageStopEventType.messageStop:
+        return 'message_stop';
     }
   }
 
@@ -265,14 +303,17 @@ enum BetaModelInfoType {
 
   static BetaModelInfoType fromJson(String value) {
     switch (value) {
-      case 'model': return BetaModelInfoType.model;
-      default: throw ArgumentError('Unknown BetaModelInfoType: $value');
+      case 'model':
+        return BetaModelInfoType.model;
+      default:
+        throw ArgumentError('Unknown BetaModelInfoType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaModelInfoType.model: return 'model';
+      case BetaModelInfoType.model:
+        return 'model';
     }
   }
 

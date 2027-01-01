@@ -28,35 +28,56 @@ class ResponseWebFetchToolResultBlock implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? toolUseId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseWebFetchToolResultBlock(
-    caller: identical(caller, sdkOmittedValue) ? this.caller : caller as ResponseWebFetchToolResultBlockCaller,
-    content: identical(content, sdkOmittedValue) ? this.content : content as ResponseWebFetchToolResultBlockContent,
-    toolUseId: identical(toolUseId, sdkOmittedValue) ? this.toolUseId : toolUseId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseWebFetchToolResultBlockType,
-  );
+  }) =>
+      ResponseWebFetchToolResultBlock(
+        caller: identical(caller, sdkOmittedValue)
+            ? this.caller
+            : caller as ResponseWebFetchToolResultBlockCaller,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as ResponseWebFetchToolResultBlockContent,
+        toolUseId: identical(toolUseId, sdkOmittedValue)
+            ? this.toolUseId
+            : toolUseId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseWebFetchToolResultBlockType,
+      );
 
   factory ResponseWebFetchToolResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseWebFetchToolResultBlock(
-    caller: sdkRequired<ResponseWebFetchToolResultBlockCaller>(
-      json['caller'] != null ? ResponseWebFetchToolResultBlockCaller.fromJson(json['caller']) : null,
-      'caller',
-    ),
-    content: sdkRequired<ResponseWebFetchToolResultBlockContent>(
-      json['content'] != null ? ResponseWebFetchToolResultBlockContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    toolUseId: sdkRequired<String>(json['tool_use_id'] as String?, 'tool_use_id'),
-    type: sdkRequired<ResponseWebFetchToolResultBlockType>(
-      json['type'] != null ? ResponseWebFetchToolResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          ResponseWebFetchToolResultBlock(
+            caller: sdkRequired<ResponseWebFetchToolResultBlockCaller>(
+              json['caller'] != null
+                  ? ResponseWebFetchToolResultBlockCaller.fromJson(
+                      json['caller'])
+                  : null,
+              'caller',
+            ),
+            content: sdkRequired<ResponseWebFetchToolResultBlockContent>(
+              json['content'] != null
+                  ? ResponseWebFetchToolResultBlockContent.fromJson(
+                      json['content'])
+                  : null,
+              'content',
+            ),
+            toolUseId: sdkRequired<String>(
+                json['tool_use_id'] as String?, 'tool_use_id'),
+            type: sdkRequired<ResponseWebFetchToolResultBlockType>(
+              json['type'] != null
+                  ? ResponseWebFetchToolResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'caller': caller.toJson(),
-    'content': content.toJson(),
-    'tool_use_id': toolUseId,
-    'type': type.toJson(),
-  };
+        'caller': caller.toJson(),
+        'content': content.toJson(),
+        'tool_use_id': toolUseId,
+        'type': type.toJson(),
+      };
 }

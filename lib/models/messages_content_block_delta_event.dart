@@ -8,7 +8,8 @@ class ContentBlockDeltaEvent implements SdkJsonModel {
   final int index;
   final ContentBlockDeltaEventType type;
 
-  const ContentBlockDeltaEvent({required this.delta, required this.index, required this.type});
+  const ContentBlockDeltaEvent(
+      {required this.delta, required this.index, required this.type});
 
   ContentBlockDeltaEvent Function({
     ContentBlockDeltaEventDelta delta,
@@ -20,28 +21,40 @@ class ContentBlockDeltaEvent implements SdkJsonModel {
     Object? delta = sdkOmittedValue,
     Object? index = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ContentBlockDeltaEvent(
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as ContentBlockDeltaEventDelta,
-    index: identical(index, sdkOmittedValue) ? this.index : index as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContentBlockDeltaEventType,
-  );
+  }) =>
+      ContentBlockDeltaEvent(
+        delta: identical(delta, sdkOmittedValue)
+            ? this.delta
+            : delta as ContentBlockDeltaEventDelta,
+        index: identical(index, sdkOmittedValue) ? this.index : index as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContentBlockDeltaEventType,
+      );
 
-  factory ContentBlockDeltaEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContentBlockDeltaEvent(
-    delta: sdkRequired<ContentBlockDeltaEventDelta>(
-      json['delta'] != null ? ContentBlockDeltaEventDelta.fromJson(json['delta']) : null,
-      'delta',
-    ),
-    index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
-    type: sdkRequired<ContentBlockDeltaEventType>(
-      json['type'] != null ? ContentBlockDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ContentBlockDeltaEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContentBlockDeltaEvent(
+            delta: sdkRequired<ContentBlockDeltaEventDelta>(
+              json['delta'] != null
+                  ? ContentBlockDeltaEventDelta.fromJson(json['delta'])
+                  : null,
+              'delta',
+            ),
+            index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
+            type: sdkRequired<ContentBlockDeltaEventType>(
+              json['type'] != null
+                  ? ContentBlockDeltaEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'delta': delta.toJson(),
-    'index': index,
-    'type': type.toJson(),
-  };
+        'delta': delta.toJson(),
+        'index': index,
+        'type': type.toJson(),
+      };
 }

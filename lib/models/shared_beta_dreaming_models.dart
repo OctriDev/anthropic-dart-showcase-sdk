@@ -8,33 +8,39 @@ sealed class BetaDreamingError extends SdkUnion {
   factory BetaDreamingError.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaDreamingError>(json, [
-        () => BetaDreamingErrorInvalidRequest(BetaInvalidRequestError.fromJson(json)),
-        () => BetaDreamingErrorAuthentication(BetaAuthenticationError.fromJson(json)),
+        () => BetaDreamingErrorInvalidRequest(
+            BetaInvalidRequestError.fromJson(json)),
+        () => BetaDreamingErrorAuthentication(
+            BetaAuthenticationError.fromJson(json)),
         () => BetaDreamingErrorBilling(BetaBillingError.fromJson(json)),
         () => BetaDreamingErrorPermission(BetaPermissionError.fromJson(json)),
         () => BetaDreamingErrorNotFound(BetaNotFoundError.fromJson(json)),
         () => BetaDreamingErrorRateLimit(BetaRateLimitError.fromJson(json)),
-        () => BetaDreamingErrorGatewayTimeout(BetaGatewayTimeoutError.fromJson(json)),
+        () => BetaDreamingErrorGatewayTimeout(
+            BetaGatewayTimeoutError.fromJson(json)),
         () => BetaDreamingErrorAPI(BetaAPIError.fromJson(json)),
         () => BetaDreamingErrorOverloaded(BetaOverloadedError.fromJson(json)),
-        () => BetaDreamingErrorTargetStoreHeld(BetaTargetStoreHeldError.fromJson(json)),
+        () => BetaDreamingErrorTargetStoreHeld(
+            BetaTargetStoreHeldError.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "invalid_request_error",
-        "authentication_error",
-        "billing_error",
-        "permission_error",
-        "not_found_error",
-        "rate_limit_error",
-        "timeout_error",
-        "api_error",
-        "overloaded_error",
-        "conflict_error",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "invalid_request_error",
+          "authentication_error",
+          "billing_error",
+          "permission_error",
+          "not_found_error",
+          "rate_limit_error",
+          "timeout_error",
+          "api_error",
+          "overloaded_error",
+          "conflict_error",
+        }.contains(json["type"])) {
       return UnknownBetaDreamingError(json);
     }
     throw FormatException("No variant matched for BetaDreamingError");
@@ -44,69 +50,81 @@ sealed class BetaDreamingError extends SdkUnion {
 final class BetaDreamingErrorInvalidRequest extends BetaDreamingError {
   final BetaInvalidRequestError value;
   const BetaDreamingErrorInvalidRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaDreamingErrorAuthentication extends BetaDreamingError {
   final BetaAuthenticationError value;
   const BetaDreamingErrorAuthentication(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaDreamingErrorBilling extends BetaDreamingError {
   final BetaBillingError value;
   const BetaDreamingErrorBilling(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaDreamingErrorPermission extends BetaDreamingError {
   final BetaPermissionError value;
   const BetaDreamingErrorPermission(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaDreamingErrorNotFound extends BetaDreamingError {
   final BetaNotFoundError value;
   const BetaDreamingErrorNotFound(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaDreamingErrorRateLimit extends BetaDreamingError {
   final BetaRateLimitError value;
   const BetaDreamingErrorRateLimit(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaDreamingErrorGatewayTimeout extends BetaDreamingError {
   final BetaGatewayTimeoutError value;
   const BetaDreamingErrorGatewayTimeout(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaDreamingErrorAPI extends BetaDreamingError {
   final BetaAPIError value;
   const BetaDreamingErrorAPI(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaDreamingErrorOverloaded extends BetaDreamingError {
   final BetaOverloadedError value;
   const BetaDreamingErrorOverloaded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaDreamingErrorTargetStoreHeld extends BetaDreamingError {
   final BetaTargetStoreHeldError value;
   const BetaDreamingErrorTargetStoreHeld(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaDreamingError] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaDreamingError extends BetaDreamingError {
   final Map<String, dynamic> raw;
   const UnknownBetaDreamingError(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class BetaDreamingErrorResponse implements SdkJsonModel {
@@ -124,25 +142,38 @@ class BetaDreamingErrorResponse implements SdkJsonModel {
   BetaDreamingErrorResponse _copyWith({
     Object? type = sdkOmittedValue,
     Object? error = sdkOmittedValue,
-  }) => BetaDreamingErrorResponse(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaDreamingErrorResponseType,
-    error: identical(error, sdkOmittedValue) ? this.error : error as BetaDreamingError,
-  );
+  }) =>
+      BetaDreamingErrorResponse(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaDreamingErrorResponseType,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as BetaDreamingError,
+      );
 
-  factory BetaDreamingErrorResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaDreamingErrorResponse(
-    type: sdkRequired<BetaDreamingErrorResponseType>(
-      json['type'] != null ? BetaDreamingErrorResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    error: sdkRequired<BetaDreamingError>(
-      json['error'] != null ? BetaDreamingError.fromJson(json['error']) : null,
-      'error',
-    ),
-  ), json);
+  factory BetaDreamingErrorResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaDreamingErrorResponse(
+            type: sdkRequired<BetaDreamingErrorResponseType>(
+              json['type'] != null
+                  ? BetaDreamingErrorResponseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            error: sdkRequired<BetaDreamingError>(
+              json['error'] != null
+                  ? BetaDreamingError.fromJson(json['error'])
+                  : null,
+              'error',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'error': error.toJson(),
-  };
+        'type': type.toJson(),
+        'error': error.toJson(),
+      };
 }

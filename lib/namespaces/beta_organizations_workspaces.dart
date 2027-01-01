@@ -7,12 +7,15 @@ class BetaOrganizationsWorkspacesNamespace {
   final ClientConfig _config;
   late final BetaOrganizationsWorkspacesMembersNamespace members;
   late final BetaOrganizationsWorkspacesRateLimitsNamespace rateLimits;
-  late final BetaOrganizationsWorkspacesServiceAccountsNamespace serviceAccounts;
+  late final BetaOrganizationsWorkspacesServiceAccountsNamespace
+      serviceAccounts;
   BetaOrganizationsWorkspacesNamespace(ClientConfig config) : _config = config {
     members = BetaOrganizationsWorkspacesMembersNamespace(config);
     rateLimits = BetaOrganizationsWorkspacesRateLimitsNamespace(config);
-    serviceAccounts = BetaOrganizationsWorkspacesServiceAccountsNamespace(config);
+    serviceAccounts =
+        BetaOrganizationsWorkspacesServiceAccountsNamespace(config);
   }
+
   /// Retrieves a workspace by its identifier. Use `workspace_id` to select the workspace whose configuration and
   /// metadata you need. The response includes the workspace's data residency settings, tags, and archive state.
   Future<BetaWorkspace> retrieve(
@@ -98,5 +101,4 @@ class BetaOrganizationsWorkspacesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

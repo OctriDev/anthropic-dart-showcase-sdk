@@ -6,12 +6,15 @@ part of 'claude_code_beta_true.dart';
 class BetaModelBreakdown implements SdkJsonModel {
   /// Estimated cost for using this model
   final BetaEstimatedCost estimatedCost;
+
   /// Name of the AI model used for Claude Code interactions.
   final String model;
+
   /// Token usage breakdown for this model
   final BetaTokenUsage tokens;
 
-  const BetaModelBreakdown({required this.estimatedCost, required this.model, required this.tokens});
+  const BetaModelBreakdown(
+      {required this.estimatedCost, required this.model, required this.tokens});
 
   BetaModelBreakdown Function({
     BetaEstimatedCost estimatedCost,
@@ -23,30 +26,42 @@ class BetaModelBreakdown implements SdkJsonModel {
     Object? estimatedCost = sdkOmittedValue,
     Object? model = sdkOmittedValue,
     Object? tokens = sdkOmittedValue,
-  }) => BetaModelBreakdown(
-    estimatedCost: identical(estimatedCost, sdkOmittedValue) ? this.estimatedCost : estimatedCost as BetaEstimatedCost,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    tokens: identical(tokens, sdkOmittedValue) ? this.tokens : tokens as BetaTokenUsage,
-  );
+  }) =>
+      BetaModelBreakdown(
+        estimatedCost: identical(estimatedCost, sdkOmittedValue)
+            ? this.estimatedCost
+            : estimatedCost as BetaEstimatedCost,
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        tokens: identical(tokens, sdkOmittedValue)
+            ? this.tokens
+            : tokens as BetaTokenUsage,
+      );
 
-  factory BetaModelBreakdown.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaModelBreakdown(
-    estimatedCost: sdkRequired<BetaEstimatedCost>(
-      json['estimated_cost'] != null ? BetaEstimatedCost.fromJson(
-        json['estimated_cost'] as Map<String, dynamic>
-      ) : null,
-      'estimated_cost',
-    ),
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    tokens: sdkRequired<BetaTokenUsage>(
-      json['tokens'] != null ? BetaTokenUsage.fromJson(json['tokens'] as Map<String, dynamic>) : null,
-      'tokens',
-    ),
-  ), json);
+  factory BetaModelBreakdown.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaModelBreakdown(
+            estimatedCost: sdkRequired<BetaEstimatedCost>(
+              json['estimated_cost'] != null
+                  ? BetaEstimatedCost.fromJson(
+                      json['estimated_cost'] as Map<String, dynamic>)
+                  : null,
+              'estimated_cost',
+            ),
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+            tokens: sdkRequired<BetaTokenUsage>(
+              json['tokens'] != null
+                  ? BetaTokenUsage.fromJson(
+                      json['tokens'] as Map<String, dynamic>)
+                  : null,
+              'tokens',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'estimated_cost': estimatedCost.toJson(),
-    'model': model,
-    'tokens': tokens.toJson(),
-  };
+        'estimated_cost': estimatedCost.toJson(),
+        'model': model,
+        'tokens': tokens.toJson(),
+      };
 }

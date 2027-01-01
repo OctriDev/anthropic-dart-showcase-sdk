@@ -7,101 +7,133 @@ class BetaDeletedSkillVersion implements SdkJsonModel {
   /// Unique identifier for this Skill Version. The id addresses the version in
   /// paths and pins it in references.
   final String id;
+
   /// Deleted object type.
   /// For Skill Versions, this is always `"skill_version_deleted"`.
   final BetaDeletedSkillVersionType type;
 
   const BetaDeletedSkillVersion({required this.id, required this.type});
 
-  BetaDeletedSkillVersion Function({String id, BetaDeletedSkillVersionType type}) get copyWith => _copyWith;
+  BetaDeletedSkillVersion Function(
+      {String id, BetaDeletedSkillVersionType type}) get copyWith => _copyWith;
 
   BetaDeletedSkillVersion _copyWith({
     Object? id = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaDeletedSkillVersion(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaDeletedSkillVersionType,
-  );
+  }) =>
+      BetaDeletedSkillVersion(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaDeletedSkillVersionType,
+      );
 
-  factory BetaDeletedSkillVersion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaDeletedSkillVersion(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<BetaDeletedSkillVersionType>(
-      json['type'] != null ? BetaDeletedSkillVersionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaDeletedSkillVersion.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaDeletedSkillVersion(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            type: sdkRequired<BetaDeletedSkillVersionType>(
+              json['type'] != null
+                  ? BetaDeletedSkillVersionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'type': type.toJson(),
-  };
+        'id': id,
+        'type': type.toJson(),
+      };
 }
 
-class BodyCreateSkillVersionV1SkillsSkillIdVersionsPost implements SdkJsonModel {
+class BodyCreateSkillVersionV1SkillsSkillIdVersionsPost
+    implements SdkJsonModel {
   /// Files to upload for the skill.
   /// All files must be in the same top-level directory and must include a SKILL.md file at the root of that directory.
   final List<List<int>> files;
 
-  const BodyCreateSkillVersionV1SkillsSkillIdVersionsPost({required this.files});
+  const BodyCreateSkillVersionV1SkillsSkillIdVersionsPost(
+      {required this.files});
 
-  BodyCreateSkillVersionV1SkillsSkillIdVersionsPost Function({List<List<int>> files}) get copyWith => _copyWith;
+  BodyCreateSkillVersionV1SkillsSkillIdVersionsPost Function(
+      {List<List<int>> files}) get copyWith => _copyWith;
 
   BodyCreateSkillVersionV1SkillsSkillIdVersionsPost _copyWith(
-    {Object? files = sdkOmittedValue}
-  ) => BodyCreateSkillVersionV1SkillsSkillIdVersionsPost(
-    files: identical(files, sdkOmittedValue) ? this.files : files as List<List<int>>,
-  );
+          {Object? files = sdkOmittedValue}) =>
+      BodyCreateSkillVersionV1SkillsSkillIdVersionsPost(
+        files: identical(files, sdkOmittedValue)
+            ? this.files
+            : files as List<List<int>>,
+      );
 
-  factory BodyCreateSkillVersionV1SkillsSkillIdVersionsPost.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BodyCreateSkillVersionV1SkillsSkillIdVersionsPost(
-    files: sdkRequired<List<List<int>>>(
-      (json['files'] as List?)?.map((e) => base64Decode(e as String)).toList(),
-      'files',
-    ),
-  ), json);
+  factory BodyCreateSkillVersionV1SkillsSkillIdVersionsPost.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BodyCreateSkillVersionV1SkillsSkillIdVersionsPost(
+            files: sdkRequired<List<List<int>>>(
+              (json['files'] as List?)
+                  ?.map((e) => base64Decode(e as String))
+                  .toList(),
+              'files',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'files': files.map(base64Encode).toList(),
-  };
+        'files': files.map(base64Encode).toList(),
+      };
 }
 
 class DeletedSkillVersion implements SdkJsonModel {
   /// Unique identifier for this Skill Version. The id addresses the version in
   /// paths and pins it in references.
   final String id;
+
   /// Deleted object type.
   /// For Skill Versions, this is always `"skill_version_deleted"`.
   final DeletedSkillVersionType type;
 
   const DeletedSkillVersion({required this.id, required this.type});
 
-  DeletedSkillVersion Function({String id, DeletedSkillVersionType type}) get copyWith => _copyWith;
+  DeletedSkillVersion Function({String id, DeletedSkillVersionType type})
+      get copyWith => _copyWith;
 
-  DeletedSkillVersion _copyWith({Object? id = sdkOmittedValue, Object? type = sdkOmittedValue}) => DeletedSkillVersion(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as DeletedSkillVersionType,
-  );
+  DeletedSkillVersion _copyWith(
+          {Object? id = sdkOmittedValue, Object? type = sdkOmittedValue}) =>
+      DeletedSkillVersion(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DeletedSkillVersionType,
+      );
 
-  factory DeletedSkillVersion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeletedSkillVersion(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<DeletedSkillVersionType>(
-      json['type'] != null ? DeletedSkillVersionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory DeletedSkillVersion.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeletedSkillVersion(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            type: sdkRequired<DeletedSkillVersionType>(
+              json['type'] != null
+                  ? DeletedSkillVersionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'type': type.toJson(),
-  };
+        'id': id,
+        'type': type.toJson(),
+      };
 }
 
 class ListSkillVersionsResponse implements SdkJsonModel {
   /// List of skills.
   final List<SkillVersion> data;
+
   /// Token for fetching the next page of results.
   /// If `null`, there are no more results available. Pass this value to the `page` parameter in the next request to get
   /// the next page.
@@ -109,48 +141,64 @@ class ListSkillVersionsResponse implements SdkJsonModel {
 
   const ListSkillVersionsResponse({required this.data, required this.nextPage});
 
-  ListSkillVersionsResponse Function({List<SkillVersion> data, String? nextPage}) get copyWith => _copyWith;
+  ListSkillVersionsResponse Function(
+      {List<SkillVersion> data, String? nextPage}) get copyWith => _copyWith;
 
   ListSkillVersionsResponse _copyWith({
     Object? data = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => ListSkillVersionsResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<SkillVersion>,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      ListSkillVersionsResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<SkillVersion>,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory ListSkillVersionsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListSkillVersionsResponse(
-    data: sdkRequired<List<SkillVersion>>(
-      (json['data'] as List?)?.map((e) => SkillVersion.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory ListSkillVersionsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListSkillVersionsResponse(
+            data: sdkRequired<List<SkillVersion>>(
+              (json['data'] as List?)
+                  ?.map((e) => SkillVersion.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'next_page': nextPage,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'next_page': nextPage,
+      };
 }
 
 class SkillVersion implements SdkJsonModel {
   /// ISO 8601 timestamp of when the skill was created.
   final String createdAt;
+
   /// Description of the skill version.
   /// This is extracted from the SKILL.md file in the skill upload.
   final String description;
+
   /// Unique identifier for this Skill Version. The id addresses the version in
   /// paths and pins it in references.
   final String id;
+
   /// The Skill's immutable kebab-case slug, set at creation from the first
   /// upload's SKILL.md frontmatter `name` (or its enclosing directory). Every
   /// later upload must resolve to the same value. Also the top-level directory
   /// of the Skill's mounted files and the base name of a downloaded archive.
   final String name;
+
   /// Unique identifier for the skill.
   /// The format and length of IDs may change over time.
   final String skillId;
+
   /// Object type.
   /// For Skill Versions, this is always `"skill_version"`.
   final SkillVersionType type;
@@ -180,34 +228,49 @@ class SkillVersion implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? skillId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => SkillVersion(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    skillId: identical(skillId, sdkOmittedValue) ? this.skillId : skillId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as SkillVersionType,
-  );
+  }) =>
+      SkillVersion(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        skillId: identical(skillId, sdkOmittedValue)
+            ? this.skillId
+            : skillId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SkillVersionType,
+      );
 
-  factory SkillVersion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SkillVersion(
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    skillId: sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
-    type: sdkRequired<SkillVersionType>(
-      json['type'] != null ? SkillVersionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory SkillVersion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SkillVersion(
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        description:
+            sdkRequired<String>(json['description'] as String?, 'description'),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        skillId: sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
+        type: sdkRequired<SkillVersionType>(
+          json['type'] != null
+              ? SkillVersionType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'description': description,
-    'id': id,
-    'name': name,
-    'skill_id': skillId,
-    'type': type.toJson(),
-  };
+        'created_at': createdAt,
+        'description': description,
+        'id': id,
+        'name': name,
+        'skill_id': skillId,
+        'type': type.toJson(),
+      };
 }

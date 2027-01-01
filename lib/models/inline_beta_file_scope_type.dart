@@ -10,14 +10,17 @@ enum BetaFileScopeType {
 
   static BetaFileScopeType fromJson(String value) {
     switch (value) {
-      case 'session': return BetaFileScopeType.session;
-      default: throw ArgumentError('Unknown BetaFileScopeType: $value');
+      case 'session':
+        return BetaFileScopeType.session;
+      default:
+        throw ArgumentError('Unknown BetaFileScopeType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaFileScopeType.session: return 'session';
+      case BetaFileScopeType.session:
+        return 'session';
     }
   }
 
@@ -30,14 +33,17 @@ enum BetaGatewayTimeoutErrorType {
 
   static BetaGatewayTimeoutErrorType fromJson(String value) {
     switch (value) {
-      case 'timeout_error': return BetaGatewayTimeoutErrorType.timeoutError;
-      default: throw ArgumentError('Unknown BetaGatewayTimeoutErrorType: $value');
+      case 'timeout_error':
+        return BetaGatewayTimeoutErrorType.timeoutError;
+      default:
+        throw ArgumentError('Unknown BetaGatewayTimeoutErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaGatewayTimeoutErrorType.timeoutError: return 'timeout_error';
+      case BetaGatewayTimeoutErrorType.timeoutError:
+        return 'timeout_error';
     }
   }
 
@@ -50,14 +56,17 @@ enum BetaGcpExternalKeyConfigType {
 
   static BetaGcpExternalKeyConfigType fromJson(String value) {
     switch (value) {
-      case 'gcp': return BetaGcpExternalKeyConfigType.gcp;
-      default: throw ArgumentError('Unknown BetaGcpExternalKeyConfigType: $value');
+      case 'gcp':
+        return BetaGcpExternalKeyConfigType.gcp;
+      default:
+        throw ArgumentError('Unknown BetaGcpExternalKeyConfigType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaGcpExternalKeyConfigType.gcp: return 'gcp';
+      case BetaGcpExternalKeyConfigType.gcp:
+        return 'gcp';
     }
   }
 
@@ -70,14 +79,18 @@ enum BetaInputJsonContentBlockDeltaType {
 
   static BetaInputJsonContentBlockDeltaType fromJson(String value) {
     switch (value) {
-      case 'input_json_delta': return BetaInputJsonContentBlockDeltaType.inputJsonDelta;
-      default: throw ArgumentError('Unknown BetaInputJsonContentBlockDeltaType: $value');
+      case 'input_json_delta':
+        return BetaInputJsonContentBlockDeltaType.inputJsonDelta;
+      default:
+        throw ArgumentError(
+            'Unknown BetaInputJsonContentBlockDeltaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaInputJsonContentBlockDeltaType.inputJsonDelta: return 'input_json_delta';
+      case BetaInputJsonContentBlockDeltaType.inputJsonDelta:
+        return 'input_json_delta';
     }
   }
 
@@ -86,33 +99,37 @@ enum BetaInputJsonContentBlockDeltaType {
 }
 
 final class BetaInputMessageClearAtPreset {
-
   final String value;
 
   const BetaInputMessageClearAtPreset._(this.value);
 
-  factory BetaInputMessageClearAtPreset.fromJson(String value) => BetaInputMessageClearAtPreset._(value);
+  factory BetaInputMessageClearAtPreset.fromJson(String value) =>
+      BetaInputMessageClearAtPreset._(value);
 
-  static const nextUserMessage = BetaInputMessageClearAtPreset._('next_user_message');
+  static const nextUserMessage =
+      BetaInputMessageClearAtPreset._('next_user_message');
   static const never = BetaInputMessageClearAtPreset._('never');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaInputMessageClearAtPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaInputMessageClearAtPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class BetaInputMessageRole {
-
   final String value;
 
   const BetaInputMessageRole._(this.value);
 
-  factory BetaInputMessageRole.fromJson(String value) => BetaInputMessageRole._(value);
+  factory BetaInputMessageRole.fromJson(String value) =>
+      BetaInputMessageRole._(value);
 
   static const user = BetaInputMessageRole._('user');
   static const assistant = BetaInputMessageRole._('assistant');
@@ -120,12 +137,15 @@ final class BetaInputMessageRole {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaInputMessageRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaInputMessageRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum BetaInputSchemaType {
@@ -133,14 +153,17 @@ enum BetaInputSchemaType {
 
   static BetaInputSchemaType fromJson(String value) {
     switch (value) {
-      case 'object': return BetaInputSchemaType.object;
-      default: throw ArgumentError('Unknown BetaInputSchemaType: $value');
+      case 'object':
+        return BetaInputSchemaType.object;
+      default:
+        throw ArgumentError('Unknown BetaInputSchemaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaInputSchemaType.object: return 'object';
+      case BetaInputSchemaType.object:
+        return 'object';
     }
   }
 
@@ -153,14 +176,17 @@ enum BetaInputTokensClearAtLeastType {
 
   static BetaInputTokensClearAtLeastType fromJson(String value) {
     switch (value) {
-      case 'input_tokens': return BetaInputTokensClearAtLeastType.inputTokens;
-      default: throw ArgumentError('Unknown BetaInputTokensClearAtLeastType: $value');
+      case 'input_tokens':
+        return BetaInputTokensClearAtLeastType.inputTokens;
+      default:
+        throw ArgumentError('Unknown BetaInputTokensClearAtLeastType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaInputTokensClearAtLeastType.inputTokens: return 'input_tokens';
+      case BetaInputTokensClearAtLeastType.inputTokens:
+        return 'input_tokens';
     }
   }
 
@@ -173,14 +199,17 @@ enum BetaInputTokensTriggerType {
 
   static BetaInputTokensTriggerType fromJson(String value) {
     switch (value) {
-      case 'input_tokens': return BetaInputTokensTriggerType.inputTokens;
-      default: throw ArgumentError('Unknown BetaInputTokensTriggerType: $value');
+      case 'input_tokens':
+        return BetaInputTokensTriggerType.inputTokens;
+      default:
+        throw ArgumentError('Unknown BetaInputTokensTriggerType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaInputTokensTriggerType.inputTokens: return 'input_tokens';
+      case BetaInputTokensTriggerType.inputTokens:
+        return 'input_tokens';
     }
   }
 
@@ -193,14 +222,17 @@ enum BetaInvalidRequestErrorType {
 
   static BetaInvalidRequestErrorType fromJson(String value) {
     switch (value) {
-      case 'invalid_request_error': return BetaInvalidRequestErrorType.invalidRequestError;
-      default: throw ArgumentError('Unknown BetaInvalidRequestErrorType: $value');
+      case 'invalid_request_error':
+        return BetaInvalidRequestErrorType.invalidRequestError;
+      default:
+        throw ArgumentError('Unknown BetaInvalidRequestErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaInvalidRequestErrorType.invalidRequestError: return 'invalid_request_error';
+      case BetaInvalidRequestErrorType.invalidRequestError:
+        return 'invalid_request_error';
     }
   }
 
@@ -215,14 +247,17 @@ enum BetaInviteSchemaType {
 
   static BetaInviteSchemaType fromJson(String value) {
     switch (value) {
-      case 'invite': return BetaInviteSchemaType.invite;
-      default: throw ArgumentError('Unknown BetaInviteSchemaType: $value');
+      case 'invite':
+        return BetaInviteSchemaType.invite;
+      default:
+        throw ArgumentError('Unknown BetaInviteSchemaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaInviteSchemaType.invite: return 'invite';
+      case BetaInviteSchemaType.invite:
+        return 'invite';
     }
   }
 
@@ -235,14 +270,17 @@ enum BetaJsonOutputFormatType {
 
   static BetaJsonOutputFormatType fromJson(String value) {
     switch (value) {
-      case 'json_schema': return BetaJsonOutputFormatType.jsonSchema;
-      default: throw ArgumentError('Unknown BetaJsonOutputFormatType: $value');
+      case 'json_schema':
+        return BetaJsonOutputFormatType.jsonSchema;
+      default:
+        throw ArgumentError('Unknown BetaJsonOutputFormatType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaJsonOutputFormatType.jsonSchema: return 'json_schema';
+      case BetaJsonOutputFormatType.jsonSchema:
+        return 'json_schema';
     }
   }
 
@@ -255,14 +293,17 @@ enum BetaJwksDiscoveryType {
 
   static BetaJwksDiscoveryType fromJson(String value) {
     switch (value) {
-      case 'discovery': return BetaJwksDiscoveryType.discovery;
-      default: throw ArgumentError('Unknown BetaJwksDiscoveryType: $value');
+      case 'discovery':
+        return BetaJwksDiscoveryType.discovery;
+      default:
+        throw ArgumentError('Unknown BetaJwksDiscoveryType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaJwksDiscoveryType.discovery: return 'discovery';
+      case BetaJwksDiscoveryType.discovery:
+        return 'discovery';
     }
   }
 
@@ -275,14 +316,17 @@ enum BetaJwksExplicitUrlType {
 
   static BetaJwksExplicitUrlType fromJson(String value) {
     switch (value) {
-      case 'explicit_url': return BetaJwksExplicitUrlType.explicitUrl;
-      default: throw ArgumentError('Unknown BetaJwksExplicitUrlType: $value');
+      case 'explicit_url':
+        return BetaJwksExplicitUrlType.explicitUrl;
+      default:
+        throw ArgumentError('Unknown BetaJwksExplicitUrlType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaJwksExplicitUrlType.explicitUrl: return 'explicit_url';
+      case BetaJwksExplicitUrlType.explicitUrl:
+        return 'explicit_url';
     }
   }
 

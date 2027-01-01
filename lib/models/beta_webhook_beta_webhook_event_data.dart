@@ -8,105 +8,147 @@ sealed class BetaWebhookEventData extends SdkUnion {
   factory BetaWebhookEventData.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaWebhookEventData>(json, [
-        () => BetaWebhookEventDataSessionCreated(BetaWebhookSessionCreatedEventData.fromJson(json)),
-        () => BetaWebhookEventDataSessionPending(BetaWebhookSessionPendingEventData.fromJson(json)),
-        () => BetaWebhookEventDataSessionRunning(BetaWebhookSessionRunningEventData.fromJson(json)),
-        () => BetaWebhookEventDataSessionIdled(BetaWebhookSessionIdledEventData.fromJson(json)),
-        () => BetaWebhookEventDataSessionRequiresAction(BetaWebhookSessionRequiresActionEventData.fromJson(json)),
-        () => BetaWebhookEventDataSessionArchived(BetaWebhookSessionArchivedEventData.fromJson(json)),
-        () => BetaWebhookEventDataSessionDeleted(BetaWebhookSessionDeletedEventData.fromJson(json)),
-        () => BetaWebhookEventDataSessionStatusRescheduled(BetaWebhookSessionStatusRescheduledEventData.fromJson(json)),
-        () => BetaWebhookEventDataSessionStatusRunStarted(BetaWebhookSessionStatusRunStartedEventData.fromJson(json)),
-        () => BetaWebhookEventDataSessionStatusIdled(BetaWebhookSessionStatusIdledEventData.fromJson(json)),
-        () => BetaWebhookEventDataSessionStatusTerminated(BetaWebhookSessionStatusTerminatedEventData.fromJson(json)),
-        () => BetaWebhookEventDataSessionThreadCreated(BetaWebhookSessionThreadCreatedEventData.fromJson(json)),
-        () => BetaWebhookEventDataSessionThreadIdled(BetaWebhookSessionThreadIdledEventData.fromJson(json)),
-        () => BetaWebhookEventDataSessionThreadTerminated(BetaWebhookSessionThreadTerminatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionCreated(
+            BetaWebhookSessionCreatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionPending(
+            BetaWebhookSessionPendingEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionRunning(
+            BetaWebhookSessionRunningEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionIdled(
+            BetaWebhookSessionIdledEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionRequiresAction(
+            BetaWebhookSessionRequiresActionEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionArchived(
+            BetaWebhookSessionArchivedEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionDeleted(
+            BetaWebhookSessionDeletedEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionStatusRescheduled(
+            BetaWebhookSessionStatusRescheduledEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionStatusRunStarted(
+            BetaWebhookSessionStatusRunStartedEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionStatusIdled(
+            BetaWebhookSessionStatusIdledEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionStatusTerminated(
+            BetaWebhookSessionStatusTerminatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionThreadCreated(
+            BetaWebhookSessionThreadCreatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionThreadIdled(
+            BetaWebhookSessionThreadIdledEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionThreadTerminated(
+            BetaWebhookSessionThreadTerminatedEventData.fromJson(json)),
         () => BetaWebhookEventDataSessionOutcomeEvaluationEnded(
-          BetaWebhookSessionOutcomeEvaluationEndedEventData.fromJson(json)
-        ),
-        () => BetaWebhookEventDataVaultCreated(BetaWebhookVaultCreatedEventData.fromJson(json)),
-        () => BetaWebhookEventDataVaultArchived(BetaWebhookVaultArchivedEventData.fromJson(json)),
-        () => BetaWebhookEventDataVaultDeleted(BetaWebhookVaultDeletedEventData.fromJson(json)),
-        () => BetaWebhookEventDataVaultCredentialCreated(BetaWebhookVaultCredentialCreatedEventData.fromJson(json)),
-        () => BetaWebhookEventDataVaultCredentialArchived(BetaWebhookVaultCredentialArchivedEventData.fromJson(json)),
-        () => BetaWebhookEventDataVaultCredentialDeleted(BetaWebhookVaultCredentialDeletedEventData.fromJson(json)),
+            BetaWebhookSessionOutcomeEvaluationEndedEventData.fromJson(json)),
+        () => BetaWebhookEventDataVaultCreated(
+            BetaWebhookVaultCreatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataVaultArchived(
+            BetaWebhookVaultArchivedEventData.fromJson(json)),
+        () => BetaWebhookEventDataVaultDeleted(
+            BetaWebhookVaultDeletedEventData.fromJson(json)),
+        () => BetaWebhookEventDataVaultCredentialCreated(
+            BetaWebhookVaultCredentialCreatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataVaultCredentialArchived(
+            BetaWebhookVaultCredentialArchivedEventData.fromJson(json)),
+        () => BetaWebhookEventDataVaultCredentialDeleted(
+            BetaWebhookVaultCredentialDeletedEventData.fromJson(json)),
         () => BetaWebhookEventDataVaultCredentialRefreshFailed(
-          BetaWebhookVaultCredentialRefreshFailedEventData.fromJson(json)
-        ),
-        () => BetaWebhookEventDataSessionUpdated(BetaWebhookSessionUpdatedEventData.fromJson(json)),
-        () => BetaWebhookEventDataAgentCreated(BetaWebhookAgentCreatedEventData.fromJson(json)),
-        () => BetaWebhookEventDataAgentArchived(BetaWebhookAgentArchivedEventData.fromJson(json)),
-        () => BetaWebhookEventDataAgentDeleted(BetaWebhookAgentDeletedEventData.fromJson(json)),
-        () => BetaWebhookEventDataDeploymentPaused(BetaWebhookDeploymentPausedEventData.fromJson(json)),
-        () => BetaWebhookEventDataDeploymentRunFailed(BetaWebhookDeploymentRunFailedEventData.fromJson(json)),
-        () => BetaWebhookEventDataDeploymentCreated(BetaWebhookDeploymentCreatedEventData.fromJson(json)),
-        () => BetaWebhookEventDataDeploymentUpdated(BetaWebhookDeploymentUpdatedEventData.fromJson(json)),
-        () => BetaWebhookEventDataDeploymentUnpaused(BetaWebhookDeploymentUnpausedEventData.fromJson(json)),
-        () => BetaWebhookEventDataAgentUpdated(BetaWebhookAgentUpdatedEventData.fromJson(json)),
-        () => BetaWebhookEventDataDeploymentArchived(BetaWebhookDeploymentArchivedEventData.fromJson(json)),
-        () => BetaWebhookEventDataDeploymentRunStarted(BetaWebhookDeploymentRunStartedEventData.fromJson(json)),
-        () => BetaWebhookEventDataDeploymentDeleted(BetaWebhookDeploymentDeletedEventData.fromJson(json)),
-        () => BetaWebhookEventDataDeploymentRunSucceeded(BetaWebhookDeploymentRunSucceededEventData.fromJson(json)),
-        () => BetaWebhookEventDataEnvironmentCreated(BetaWebhookEnvironmentCreatedEventData.fromJson(json)),
-        () => BetaWebhookEventDataEnvironmentUpdated(BetaWebhookEnvironmentUpdatedEventData.fromJson(json)),
-        () => BetaWebhookEventDataEnvironmentArchived(BetaWebhookEnvironmentArchivedEventData.fromJson(json)),
-        () => BetaWebhookEventDataEnvironmentDeleted(BetaWebhookEnvironmentDeletedEventData.fromJson(json)),
-        () => BetaWebhookEventDataMemoryStoreCreated(BetaWebhookMemoryStoreCreatedEventData.fromJson(json)),
-        () => BetaWebhookEventDataMemoryStoreArchived(BetaWebhookMemoryStoreArchivedEventData.fromJson(json)),
-        () => BetaWebhookEventDataMemoryStoreDeleted(BetaWebhookMemoryStoreDeletedEventData.fromJson(json)),
-        () => BetaWebhookEventDataSessionBudgetReached(BetaWebhookSessionBudgetReachedEventData.fromJson(json)),
+            BetaWebhookVaultCredentialRefreshFailedEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionUpdated(
+            BetaWebhookSessionUpdatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataAgentCreated(
+            BetaWebhookAgentCreatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataAgentArchived(
+            BetaWebhookAgentArchivedEventData.fromJson(json)),
+        () => BetaWebhookEventDataAgentDeleted(
+            BetaWebhookAgentDeletedEventData.fromJson(json)),
+        () => BetaWebhookEventDataDeploymentPaused(
+            BetaWebhookDeploymentPausedEventData.fromJson(json)),
+        () => BetaWebhookEventDataDeploymentRunFailed(
+            BetaWebhookDeploymentRunFailedEventData.fromJson(json)),
+        () => BetaWebhookEventDataDeploymentCreated(
+            BetaWebhookDeploymentCreatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataDeploymentUpdated(
+            BetaWebhookDeploymentUpdatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataDeploymentUnpaused(
+            BetaWebhookDeploymentUnpausedEventData.fromJson(json)),
+        () => BetaWebhookEventDataAgentUpdated(
+            BetaWebhookAgentUpdatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataDeploymentArchived(
+            BetaWebhookDeploymentArchivedEventData.fromJson(json)),
+        () => BetaWebhookEventDataDeploymentRunStarted(
+            BetaWebhookDeploymentRunStartedEventData.fromJson(json)),
+        () => BetaWebhookEventDataDeploymentDeleted(
+            BetaWebhookDeploymentDeletedEventData.fromJson(json)),
+        () => BetaWebhookEventDataDeploymentRunSucceeded(
+            BetaWebhookDeploymentRunSucceededEventData.fromJson(json)),
+        () => BetaWebhookEventDataEnvironmentCreated(
+            BetaWebhookEnvironmentCreatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataEnvironmentUpdated(
+            BetaWebhookEnvironmentUpdatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataEnvironmentArchived(
+            BetaWebhookEnvironmentArchivedEventData.fromJson(json)),
+        () => BetaWebhookEventDataEnvironmentDeleted(
+            BetaWebhookEnvironmentDeletedEventData.fromJson(json)),
+        () => BetaWebhookEventDataMemoryStoreCreated(
+            BetaWebhookMemoryStoreCreatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataMemoryStoreArchived(
+            BetaWebhookMemoryStoreArchivedEventData.fromJson(json)),
+        () => BetaWebhookEventDataMemoryStoreDeleted(
+            BetaWebhookMemoryStoreDeletedEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionBudgetReached(
+            BetaWebhookSessionBudgetReachedEventData.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "session.created",
-        "session.pending",
-        "session.running",
-        "session.idled",
-        "session.requires_action",
-        "session.archived",
-        "session.deleted",
-        "session.status_rescheduled",
-        "session.status_run_started",
-        "session.status_idled",
-        "session.status_terminated",
-        "session.thread_created",
-        "session.thread_idled",
-        "session.thread_terminated",
-        "session.outcome_evaluation_ended",
-        "vault.created",
-        "vault.archived",
-        "vault.deleted",
-        "vault_credential.created",
-        "vault_credential.archived",
-        "vault_credential.deleted",
-        "vault_credential.refresh_failed",
-        "session.updated",
-        "agent.created",
-        "agent.archived",
-        "agent.deleted",
-        "deployment.paused",
-        "deployment_run.failed",
-        "deployment.created",
-        "deployment.updated",
-        "deployment.unpaused",
-        "agent.updated",
-        "deployment.archived",
-        "deployment_run.started",
-        "deployment.deleted",
-        "deployment_run.succeeded",
-        "environment.created",
-        "environment.updated",
-        "environment.archived",
-        "environment.deleted",
-        "memory_store.created",
-        "memory_store.archived",
-        "memory_store.deleted",
-        "session.budget_reached",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "session.created",
+          "session.pending",
+          "session.running",
+          "session.idled",
+          "session.requires_action",
+          "session.archived",
+          "session.deleted",
+          "session.status_rescheduled",
+          "session.status_run_started",
+          "session.status_idled",
+          "session.status_terminated",
+          "session.thread_created",
+          "session.thread_idled",
+          "session.thread_terminated",
+          "session.outcome_evaluation_ended",
+          "vault.created",
+          "vault.archived",
+          "vault.deleted",
+          "vault_credential.created",
+          "vault_credential.archived",
+          "vault_credential.deleted",
+          "vault_credential.refresh_failed",
+          "session.updated",
+          "agent.created",
+          "agent.archived",
+          "agent.deleted",
+          "deployment.paused",
+          "deployment_run.failed",
+          "deployment.created",
+          "deployment.updated",
+          "deployment.unpaused",
+          "agent.updated",
+          "deployment.archived",
+          "deployment_run.started",
+          "deployment.deleted",
+          "deployment_run.succeeded",
+          "environment.created",
+          "environment.updated",
+          "environment.archived",
+          "environment.deleted",
+          "memory_store.created",
+          "memory_store.archived",
+          "memory_store.deleted",
+          "session.budget_reached",
+        }.contains(json["type"])) {
       return UnknownBetaWebhookEventData(json);
     }
     throw FormatException("No variant matched for BetaWebhookEventData");
@@ -116,203 +158,254 @@ sealed class BetaWebhookEventData extends SdkUnion {
 final class BetaWebhookEventDataSessionCreated extends BetaWebhookEventData {
   final BetaWebhookSessionCreatedEventData value;
   const BetaWebhookEventDataSessionCreated(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaWebhookEventDataSessionPending extends BetaWebhookEventData {
   final BetaWebhookSessionPendingEventData value;
   const BetaWebhookEventDataSessionPending(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaWebhookEventDataSessionRunning extends BetaWebhookEventData {
   final BetaWebhookSessionRunningEventData value;
   const BetaWebhookEventDataSessionRunning(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaWebhookEventDataSessionIdled extends BetaWebhookEventData {
   final BetaWebhookSessionIdledEventData value;
   const BetaWebhookEventDataSessionIdled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaWebhookEventDataSessionRequiresAction extends BetaWebhookEventData {
+final class BetaWebhookEventDataSessionRequiresAction
+    extends BetaWebhookEventData {
   final BetaWebhookSessionRequiresActionEventData value;
   const BetaWebhookEventDataSessionRequiresAction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaWebhookEventDataSessionArchived extends BetaWebhookEventData {
   final BetaWebhookSessionArchivedEventData value;
   const BetaWebhookEventDataSessionArchived(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaWebhookEventDataSessionDeleted extends BetaWebhookEventData {
   final BetaWebhookSessionDeletedEventData value;
   const BetaWebhookEventDataSessionDeleted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaWebhookEventDataSessionStatusRescheduled extends BetaWebhookEventData {
+final class BetaWebhookEventDataSessionStatusRescheduled
+    extends BetaWebhookEventData {
   final BetaWebhookSessionStatusRescheduledEventData value;
   const BetaWebhookEventDataSessionStatusRescheduled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaWebhookEventDataSessionStatusRunStarted extends BetaWebhookEventData {
+final class BetaWebhookEventDataSessionStatusRunStarted
+    extends BetaWebhookEventData {
   final BetaWebhookSessionStatusRunStartedEventData value;
   const BetaWebhookEventDataSessionStatusRunStarted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaWebhookEventDataSessionStatusIdled extends BetaWebhookEventData {
+final class BetaWebhookEventDataSessionStatusIdled
+    extends BetaWebhookEventData {
   final BetaWebhookSessionStatusIdledEventData value;
   const BetaWebhookEventDataSessionStatusIdled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaWebhookEventDataSessionStatusTerminated extends BetaWebhookEventData {
+final class BetaWebhookEventDataSessionStatusTerminated
+    extends BetaWebhookEventData {
   final BetaWebhookSessionStatusTerminatedEventData value;
   const BetaWebhookEventDataSessionStatusTerminated(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaWebhookEventDataSessionThreadCreated extends BetaWebhookEventData {
+final class BetaWebhookEventDataSessionThreadCreated
+    extends BetaWebhookEventData {
   final BetaWebhookSessionThreadCreatedEventData value;
   const BetaWebhookEventDataSessionThreadCreated(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaWebhookEventDataSessionThreadIdled extends BetaWebhookEventData {
+final class BetaWebhookEventDataSessionThreadIdled
+    extends BetaWebhookEventData {
   final BetaWebhookSessionThreadIdledEventData value;
   const BetaWebhookEventDataSessionThreadIdled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaWebhookEventDataSessionThreadTerminated extends BetaWebhookEventData {
+final class BetaWebhookEventDataSessionThreadTerminated
+    extends BetaWebhookEventData {
   final BetaWebhookSessionThreadTerminatedEventData value;
   const BetaWebhookEventDataSessionThreadTerminated(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaWebhookEventDataSessionOutcomeEvaluationEnded extends BetaWebhookEventData {
+final class BetaWebhookEventDataSessionOutcomeEvaluationEnded
+    extends BetaWebhookEventData {
   final BetaWebhookSessionOutcomeEvaluationEndedEventData value;
   const BetaWebhookEventDataSessionOutcomeEvaluationEnded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaWebhookEventDataVaultCreated extends BetaWebhookEventData {
   final BetaWebhookVaultCreatedEventData value;
   const BetaWebhookEventDataVaultCreated(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaWebhookEventDataVaultArchived extends BetaWebhookEventData {
   final BetaWebhookVaultArchivedEventData value;
   const BetaWebhookEventDataVaultArchived(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaWebhookEventDataVaultDeleted extends BetaWebhookEventData {
   final BetaWebhookVaultDeletedEventData value;
   const BetaWebhookEventDataVaultDeleted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaWebhookEventDataVaultCredentialCreated extends BetaWebhookEventData {
+final class BetaWebhookEventDataVaultCredentialCreated
+    extends BetaWebhookEventData {
   final BetaWebhookVaultCredentialCreatedEventData value;
   const BetaWebhookEventDataVaultCredentialCreated(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaWebhookEventDataVaultCredentialArchived extends BetaWebhookEventData {
+final class BetaWebhookEventDataVaultCredentialArchived
+    extends BetaWebhookEventData {
   final BetaWebhookVaultCredentialArchivedEventData value;
   const BetaWebhookEventDataVaultCredentialArchived(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaWebhookEventDataVaultCredentialDeleted extends BetaWebhookEventData {
+final class BetaWebhookEventDataVaultCredentialDeleted
+    extends BetaWebhookEventData {
   final BetaWebhookVaultCredentialDeletedEventData value;
   const BetaWebhookEventDataVaultCredentialDeleted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaWebhookEventDataVaultCredentialRefreshFailed extends BetaWebhookEventData {
+final class BetaWebhookEventDataVaultCredentialRefreshFailed
+    extends BetaWebhookEventData {
   final BetaWebhookVaultCredentialRefreshFailedEventData value;
   const BetaWebhookEventDataVaultCredentialRefreshFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaWebhookEventDataSessionUpdated extends BetaWebhookEventData {
   final BetaWebhookSessionUpdatedEventData value;
   const BetaWebhookEventDataSessionUpdated(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaWebhookEventDataAgentCreated extends BetaWebhookEventData {
   final BetaWebhookAgentCreatedEventData value;
   const BetaWebhookEventDataAgentCreated(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaWebhookEventDataAgentArchived extends BetaWebhookEventData {
   final BetaWebhookAgentArchivedEventData value;
   const BetaWebhookEventDataAgentArchived(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaWebhookEventDataAgentDeleted extends BetaWebhookEventData {
   final BetaWebhookAgentDeletedEventData value;
   const BetaWebhookEventDataAgentDeleted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaWebhookEventDataDeploymentPaused extends BetaWebhookEventData {
   final BetaWebhookDeploymentPausedEventData value;
   const BetaWebhookEventDataDeploymentPaused(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaWebhookEventDataDeploymentRunFailed extends BetaWebhookEventData {
+final class BetaWebhookEventDataDeploymentRunFailed
+    extends BetaWebhookEventData {
   final BetaWebhookDeploymentRunFailedEventData value;
   const BetaWebhookEventDataDeploymentRunFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaWebhookEventDataDeploymentCreated extends BetaWebhookEventData {
   final BetaWebhookDeploymentCreatedEventData value;
   const BetaWebhookEventDataDeploymentCreated(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaWebhookEventDataDeploymentUpdated extends BetaWebhookEventData {
   final BetaWebhookDeploymentUpdatedEventData value;
   const BetaWebhookEventDataDeploymentUpdated(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaWebhookEventDataDeploymentUnpaused extends BetaWebhookEventData {
+final class BetaWebhookEventDataDeploymentUnpaused
+    extends BetaWebhookEventData {
   final BetaWebhookDeploymentUnpausedEventData value;
   const BetaWebhookEventDataDeploymentUnpaused(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaWebhookEventDataAgentUpdated extends BetaWebhookEventData {
   final BetaWebhookAgentUpdatedEventData value;
   const BetaWebhookEventDataAgentUpdated(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaWebhookEventDataDeploymentArchived extends BetaWebhookEventData {
+final class BetaWebhookEventDataDeploymentArchived
+    extends BetaWebhookEventData {
   final BetaWebhookDeploymentArchivedEventData value;
   const BetaWebhookEventDataDeploymentArchived(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaWebhookEventDataDeploymentRunStarted extends BetaWebhookEventData {
+final class BetaWebhookEventDataDeploymentRunStarted
+    extends BetaWebhookEventData {
   final BetaWebhookDeploymentRunStartedEventData value;
   const BetaWebhookEventDataDeploymentRunStarted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

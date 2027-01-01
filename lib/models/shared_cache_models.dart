@@ -23,64 +23,88 @@ class CacheControlEphemeral implements SdkJsonModel {
   CacheControlEphemeral _copyWith({
     Object? ttl = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => CacheControlEphemeral(
-    ttl: identical(ttl, sdkOmittedValue) ? this.ttl : ttl as CacheControlEphemeralTtl?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as CacheControlEphemeralType,
-  );
+  }) =>
+      CacheControlEphemeral(
+        ttl: identical(ttl, sdkOmittedValue)
+            ? this.ttl
+            : ttl as CacheControlEphemeralTtl?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CacheControlEphemeralType,
+      );
 
-  factory CacheControlEphemeral.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CacheControlEphemeral(
-    ttl: json['ttl'] != null ? CacheControlEphemeralTtl.fromJson(json['ttl'] as String) : null,
-    type: sdkRequired<CacheControlEphemeralType>(
-      json['type'] != null ? CacheControlEphemeralType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory CacheControlEphemeral.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CacheControlEphemeral(
+            ttl: json['ttl'] != null
+                ? CacheControlEphemeralTtl.fromJson(json['ttl'] as String)
+                : null,
+            type: sdkRequired<CacheControlEphemeralType>(
+              json['type'] != null
+                  ? CacheControlEphemeralType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ttl case final value?) 'ttl': value.toJson(),
-    'type': type.toJson(),
-  };
+        if (ttl case final value?) 'ttl': value.toJson(),
+        'type': type.toJson(),
+      };
 }
 
 class CacheCreation implements SdkJsonModel {
   /// The number of input tokens used to create the 1 hour cache entry.
   final int ephemeral1hInputTokens;
+
   /// The number of input tokens used to create the 5 minute cache entry.
   final int ephemeral5mInputTokens;
 
-  const CacheCreation({required this.ephemeral1hInputTokens, required this.ephemeral5mInputTokens});
+  const CacheCreation(
+      {required this.ephemeral1hInputTokens,
+      required this.ephemeral5mInputTokens});
 
-  CacheCreation Function({int ephemeral1hInputTokens, int ephemeral5mInputTokens}) get copyWith => _copyWith;
+  CacheCreation Function(
+      {int ephemeral1hInputTokens,
+      int ephemeral5mInputTokens}) get copyWith => _copyWith;
 
   CacheCreation _copyWith({
     Object? ephemeral1hInputTokens = sdkOmittedValue,
     Object? ephemeral5mInputTokens = sdkOmittedValue,
-  }) => CacheCreation(
-    ephemeral1hInputTokens: identical(
-      ephemeral1hInputTokens,
-      sdkOmittedValue,
-    ) ? this.ephemeral1hInputTokens : ephemeral1hInputTokens as int,
-    ephemeral5mInputTokens: identical(
-      ephemeral5mInputTokens,
-      sdkOmittedValue,
-    ) ? this.ephemeral5mInputTokens : ephemeral5mInputTokens as int,
-  );
+  }) =>
+      CacheCreation(
+        ephemeral1hInputTokens: identical(
+          ephemeral1hInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.ephemeral1hInputTokens
+            : ephemeral1hInputTokens as int,
+        ephemeral5mInputTokens: identical(
+          ephemeral5mInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.ephemeral5mInputTokens
+            : ephemeral5mInputTokens as int,
+      );
 
-  factory CacheCreation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CacheCreation(
-    ephemeral1hInputTokens: sdkRequired<int>(
-      (json['ephemeral_1h_input_tokens'] as num?)?.toInt(),
-      'ephemeral_1h_input_tokens',
-    ),
-    ephemeral5mInputTokens: sdkRequired<int>(
-      (json['ephemeral_5m_input_tokens'] as num?)?.toInt(),
-      'ephemeral_5m_input_tokens',
-    ),
-  ), json);
+  factory CacheCreation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CacheCreation(
+        ephemeral1hInputTokens: sdkRequired<int>(
+          (json['ephemeral_1h_input_tokens'] as num?)?.toInt(),
+          'ephemeral_1h_input_tokens',
+        ),
+        ephemeral5mInputTokens: sdkRequired<int>(
+          (json['ephemeral_5m_input_tokens'] as num?)?.toInt(),
+          'ephemeral_5m_input_tokens',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ephemeral_1h_input_tokens': ephemeral1hInputTokens,
-    'ephemeral_5m_input_tokens': ephemeral5mInputTokens,
-  };
+        'ephemeral_1h_input_tokens': ephemeral1hInputTokens,
+        'ephemeral_5m_input_tokens': ephemeral5mInputTokens,
+      };
 }

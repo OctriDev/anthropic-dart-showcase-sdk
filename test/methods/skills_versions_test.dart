@@ -4,8 +4,10 @@
 import 'dart:convert';
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/skills_versions.dart' as skills_versions_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/skills_versions.dart'
+    as skills_versions_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -16,24 +18,27 @@ void main() {
       final actual = await skills_versions_methods.createSkillsVersions(
         config,
         skillId: 'skill-1',
-        files: (example.argument('files') as List).map(
-          (element) => SdkUploadFile(utf8.encode(element as String), filename: 'mock.bin')
-        ).toList(),
+        files: (example.argument('files') as List)
+            .map((element) => SdkUploadFile(utf8.encode(element as String),
+                filename: 'mock.bin'))
+            .toList(),
         anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
       );
       example.expectAnswer(actual);
     });
 
-    test('createSkillsVersions answers 400 with its declared error body', () async {
+    test('createSkillsVersions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createSkillsVersions', '400');
       await example.expectError(
         400,
         () => skills_versions_methods.createSkillsVersions(
           config,
           skillId: 'skill-1',
-          files: (example.argument('files') as List).map(
-            (element) => SdkUploadFile(utf8.encode(element as String), filename: 'mock.bin')
-          ).toList(),
+          files: (example.argument('files') as List)
+              .map((element) => SdkUploadFile(utf8.encode(element as String),
+                  filename: 'mock.bin'))
+              .toList(),
           anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
         ),
       );
@@ -50,7 +55,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteSkillsVersions answers 400 with its declared error body', () async {
+    test('deleteSkillsVersions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteSkillsVersions', '400');
       await example.expectError(
         400,
@@ -75,7 +81,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listSkillsVersions answers 400 with its declared error body', () async {
+    test('listSkillsVersions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listSkillsVersions', '400');
       await example.expectError(
         400,
@@ -100,7 +107,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveSkillsVersions answers 400 with its declared error body', () async {
+    test('retrieveSkillsVersions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveSkillsVersions', '400');
       await example.expectError(
         400,

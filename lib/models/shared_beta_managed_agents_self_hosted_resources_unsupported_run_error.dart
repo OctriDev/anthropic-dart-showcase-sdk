@@ -4,12 +4,15 @@
 part of 'shared_beta_managed_agents.dart';
 
 /// The deployment configures resources, but its environment is self-hosted and cannot mount them.
-class BetaManagedAgentsSelfHostedResourcesUnsupportedRunError implements SdkJsonModel {
+class BetaManagedAgentsSelfHostedResourcesUnsupportedRunError
+    implements SdkJsonModel {
   final BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorType type;
+
   /// Human-readable error description.
   final String message;
 
-  const BetaManagedAgentsSelfHostedResourcesUnsupportedRunError({required this.type, required this.message});
+  const BetaManagedAgentsSelfHostedResourcesUnsupportedRunError(
+      {required this.type, required this.message});
 
   BetaManagedAgentsSelfHostedResourcesUnsupportedRunError Function({
     BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorType type,
@@ -19,28 +22,39 @@ class BetaManagedAgentsSelfHostedResourcesUnsupportedRunError implements SdkJson
   BetaManagedAgentsSelfHostedResourcesUnsupportedRunError _copyWith({
     Object? type = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => BetaManagedAgentsSelfHostedResourcesUnsupportedRunError(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  }) =>
+      BetaManagedAgentsSelfHostedResourcesUnsupportedRunError(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory BetaManagedAgentsSelfHostedResourcesUnsupportedRunError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSelfHostedResourcesUnsupportedRunError(
-    type: sdkRequired<BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorType>(
-      json['type'] != null
-        ? BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory BetaManagedAgentsSelfHostedResourcesUnsupportedRunError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSelfHostedResourcesUnsupportedRunError(
+            type: sdkRequired<
+                BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'message': message,
-  };
+        'type': type.toJson(),
+        'message': message,
+      };
 }

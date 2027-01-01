@@ -6,60 +6,80 @@ part of 'messages.dart';
 sealed class MessageDeltaUsageCacheCreationInputTokens extends SdkUnion {
   const MessageDeltaUsageCacheCreationInputTokens();
   factory MessageDeltaUsageCacheCreationInputTokens.fromJson(Object? json) {
-    if (json is num) { return MessageDeltaUsageCacheCreationInputTokensInt(json.toInt()); }
-    throw FormatException("No variant matched for MessageDeltaUsageCacheCreationInputTokens");
+    if (json is num) {
+      return MessageDeltaUsageCacheCreationInputTokensInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for MessageDeltaUsageCacheCreationInputTokens");
   }
 }
 
-final class MessageDeltaUsageCacheCreationInputTokensInt extends MessageDeltaUsageCacheCreationInputTokens {
+final class MessageDeltaUsageCacheCreationInputTokensInt
+    extends MessageDeltaUsageCacheCreationInputTokens {
   final int value;
   const MessageDeltaUsageCacheCreationInputTokensInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class MessageDeltaUsageCacheReadInputTokens extends SdkUnion {
   const MessageDeltaUsageCacheReadInputTokens();
   factory MessageDeltaUsageCacheReadInputTokens.fromJson(Object? json) {
-    if (json is num) { return MessageDeltaUsageCacheReadInputTokensInt(json.toInt()); }
-    throw FormatException("No variant matched for MessageDeltaUsageCacheReadInputTokens");
+    if (json is num) {
+      return MessageDeltaUsageCacheReadInputTokensInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for MessageDeltaUsageCacheReadInputTokens");
   }
 }
 
-final class MessageDeltaUsageCacheReadInputTokensInt extends MessageDeltaUsageCacheReadInputTokens {
+final class MessageDeltaUsageCacheReadInputTokensInt
+    extends MessageDeltaUsageCacheReadInputTokens {
   final int value;
   const MessageDeltaUsageCacheReadInputTokensInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class MessageDeltaUsageInputTokens extends SdkUnion {
   const MessageDeltaUsageInputTokens();
   factory MessageDeltaUsageInputTokens.fromJson(Object? json) {
-    if (json is num) { return MessageDeltaUsageInputTokensInt(json.toInt()); }
-    throw FormatException("No variant matched for MessageDeltaUsageInputTokens");
+    if (json is num) {
+      return MessageDeltaUsageInputTokensInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for MessageDeltaUsageInputTokens");
   }
 }
 
-final class MessageDeltaUsageInputTokensInt extends MessageDeltaUsageInputTokens {
+final class MessageDeltaUsageInputTokensInt
+    extends MessageDeltaUsageInputTokens {
   final int value;
   const MessageDeltaUsageInputTokensInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class MessageDeltaUsage implements SdkJsonModel {
   /// The cumulative number of input tokens used to create the cache entry.
   final int? cacheCreationInputTokens;
+
   /// The cumulative number of input tokens read from the cache.
   final int? cacheReadInputTokens;
+
   /// The cumulative number of input tokens which were used.
   final int? inputTokens;
+
   /// The cumulative number of output tokens which were used.
   final int outputTokens;
+
   /// Breakdown of output tokens by category.
   /// `output_tokens` remains the inclusive, authoritative total used for billing.
   /// This object provides a read-only decomposition for observability — for example,
   /// how many of the billed output tokens were spent on internal reasoning that may
   /// have been summarized before being returned to you.
   final OutputTokensDetails? outputTokensDetails;
+
   /// The number of server tool requests.
   final ServerToolUsage? serverToolUse;
 
@@ -88,44 +108,65 @@ class MessageDeltaUsage implements SdkJsonModel {
     Object? outputTokens = sdkOmittedValue,
     Object? outputTokensDetails = sdkOmittedValue,
     Object? serverToolUse = sdkOmittedValue,
-  }) => MessageDeltaUsage(
-    cacheCreationInputTokens: identical(
-      cacheCreationInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheCreationInputTokens : cacheCreationInputTokens as int?,
-    cacheReadInputTokens: identical(
-      cacheReadInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheReadInputTokens : cacheReadInputTokens as int?,
-    inputTokens: identical(inputTokens, sdkOmittedValue) ? this.inputTokens : inputTokens as int?,
-    outputTokens: identical(outputTokens, sdkOmittedValue) ? this.outputTokens : outputTokens as int,
-    outputTokensDetails: identical(
-      outputTokensDetails,
-      sdkOmittedValue,
-    ) ? this.outputTokensDetails : outputTokensDetails as OutputTokensDetails?,
-    serverToolUse: identical(serverToolUse, sdkOmittedValue) ? this.serverToolUse : serverToolUse as ServerToolUsage?,
-  );
+  }) =>
+      MessageDeltaUsage(
+        cacheCreationInputTokens: identical(
+          cacheCreationInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheCreationInputTokens
+            : cacheCreationInputTokens as int?,
+        cacheReadInputTokens: identical(
+          cacheReadInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheReadInputTokens
+            : cacheReadInputTokens as int?,
+        inputTokens: identical(inputTokens, sdkOmittedValue)
+            ? this.inputTokens
+            : inputTokens as int?,
+        outputTokens: identical(outputTokens, sdkOmittedValue)
+            ? this.outputTokens
+            : outputTokens as int,
+        outputTokensDetails: identical(
+          outputTokensDetails,
+          sdkOmittedValue,
+        )
+            ? this.outputTokensDetails
+            : outputTokensDetails as OutputTokensDetails?,
+        serverToolUse: identical(serverToolUse, sdkOmittedValue)
+            ? this.serverToolUse
+            : serverToolUse as ServerToolUsage?,
+      );
 
-  factory MessageDeltaUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MessageDeltaUsage(
-    cacheCreationInputTokens: (json['cache_creation_input_tokens'] as num?)?.toInt(),
-    cacheReadInputTokens: (json['cache_read_input_tokens'] as num?)?.toInt(),
-    inputTokens: (json['input_tokens'] as num?)?.toInt(),
-    outputTokens: sdkRequired<int>((json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
-    outputTokensDetails: json['output_tokens_details'] != null ? OutputTokensDetails.fromJson(
-      json['output_tokens_details'] as Map<String, dynamic>
-    ) : null,
-    serverToolUse: json['server_tool_use'] != null ? ServerToolUsage.fromJson(
-      json['server_tool_use'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory MessageDeltaUsage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageDeltaUsage(
+            cacheCreationInputTokens:
+                (json['cache_creation_input_tokens'] as num?)?.toInt(),
+            cacheReadInputTokens:
+                (json['cache_read_input_tokens'] as num?)?.toInt(),
+            inputTokens: (json['input_tokens'] as num?)?.toInt(),
+            outputTokens: sdkRequired<int>(
+                (json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
+            outputTokensDetails: json['output_tokens_details'] != null
+                ? OutputTokensDetails.fromJson(
+                    json['output_tokens_details'] as Map<String, dynamic>)
+                : null,
+            serverToolUse: json['server_tool_use'] != null
+                ? ServerToolUsage.fromJson(
+                    json['server_tool_use'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cache_creation_input_tokens': cacheCreationInputTokens,
-    'cache_read_input_tokens': cacheReadInputTokens,
-    'input_tokens': inputTokens,
-    'output_tokens': outputTokens,
-    'output_tokens_details': outputTokensDetails?.toJson(),
-    'server_tool_use': serverToolUse?.toJson(),
-  };
+        'cache_creation_input_tokens': cacheCreationInputTokens,
+        'cache_read_input_tokens': cacheReadInputTokens,
+        'input_tokens': inputTokens,
+        'output_tokens': outputTokens,
+        'output_tokens_details': outputTokensDetails?.toJson(),
+        'server_tool_use': serverToolUse?.toJson(),
+      };
 }

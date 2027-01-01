@@ -7,7 +7,8 @@ class RequestToolSearchToolSearchResultBlock implements SdkJsonModel {
   final List<RequestToolReferenceBlock> toolReferences;
   final RequestToolSearchToolSearchResultBlockType type;
 
-  const RequestToolSearchToolSearchResultBlock({required this.toolReferences, required this.type});
+  const RequestToolSearchToolSearchResultBlock(
+      {required this.toolReferences, required this.type});
 
   RequestToolSearchToolSearchResultBlock Function({
     List<RequestToolReferenceBlock> toolReferences,
@@ -17,31 +18,43 @@ class RequestToolSearchToolSearchResultBlock implements SdkJsonModel {
   RequestToolSearchToolSearchResultBlock _copyWith({
     Object? toolReferences = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RequestToolSearchToolSearchResultBlock(
-    toolReferences: identical(
-      toolReferences,
-      sdkOmittedValue,
-    ) ? this.toolReferences : toolReferences as List<RequestToolReferenceBlock>,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RequestToolSearchToolSearchResultBlockType,
-  );
+  }) =>
+      RequestToolSearchToolSearchResultBlock(
+        toolReferences: identical(
+          toolReferences,
+          sdkOmittedValue,
+        )
+            ? this.toolReferences
+            : toolReferences as List<RequestToolReferenceBlock>,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RequestToolSearchToolSearchResultBlockType,
+      );
 
-  factory RequestToolSearchToolSearchResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RequestToolSearchToolSearchResultBlock(
-    toolReferences: sdkRequired<List<RequestToolReferenceBlock>>(
-      (json['tool_references'] as List?)?.map(
-        (e) => RequestToolReferenceBlock.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'tool_references',
-    ),
-    type: sdkRequired<RequestToolSearchToolSearchResultBlockType>(
-      json['type'] != null ? RequestToolSearchToolSearchResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RequestToolSearchToolSearchResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RequestToolSearchToolSearchResultBlock(
+            toolReferences: sdkRequired<List<RequestToolReferenceBlock>>(
+              (json['tool_references'] as List?)
+                  ?.map((e) => RequestToolReferenceBlock.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'tool_references',
+            ),
+            type: sdkRequired<RequestToolSearchToolSearchResultBlockType>(
+              json['type'] != null
+                  ? RequestToolSearchToolSearchResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'tool_references': toolReferences.map((item) => item.toJson()).toList(),
-    'type': type.toJson(),
-  };
+        'tool_references': toolReferences.map((item) => item.toJson()).toList(),
+        'type': type.toJson(),
+      };
 }

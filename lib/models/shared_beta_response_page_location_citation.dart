@@ -40,38 +40,64 @@ class BetaResponsePageLocationCitation implements SdkJsonModel {
     Object? fileId = sdkOmittedValue,
     Object? startPageNumber = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponsePageLocationCitation(
-    citedText: identical(citedText, sdkOmittedValue) ? this.citedText : citedText as String,
-    documentIndex: identical(documentIndex, sdkOmittedValue) ? this.documentIndex : documentIndex as int,
-    documentTitle: identical(documentTitle, sdkOmittedValue) ? this.documentTitle : documentTitle as String?,
-    endPageNumber: identical(endPageNumber, sdkOmittedValue) ? this.endPageNumber : endPageNumber as int,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String?,
-    startPageNumber: identical(startPageNumber, sdkOmittedValue) ? this.startPageNumber : startPageNumber as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponsePageLocationCitationType,
-  );
+  }) =>
+      BetaResponsePageLocationCitation(
+        citedText: identical(citedText, sdkOmittedValue)
+            ? this.citedText
+            : citedText as String,
+        documentIndex: identical(documentIndex, sdkOmittedValue)
+            ? this.documentIndex
+            : documentIndex as int,
+        documentTitle: identical(documentTitle, sdkOmittedValue)
+            ? this.documentTitle
+            : documentTitle as String?,
+        endPageNumber: identical(endPageNumber, sdkOmittedValue)
+            ? this.endPageNumber
+            : endPageNumber as int,
+        fileId: identical(fileId, sdkOmittedValue)
+            ? this.fileId
+            : fileId as String?,
+        startPageNumber: identical(startPageNumber, sdkOmittedValue)
+            ? this.startPageNumber
+            : startPageNumber as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponsePageLocationCitationType,
+      );
 
-  factory BetaResponsePageLocationCitation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponsePageLocationCitation(
-    citedText: sdkRequired<String>(json['cited_text'] as String?, 'cited_text'),
-    documentIndex: sdkRequired<int>((json['document_index'] as num?)?.toInt(), 'document_index'),
-    documentTitle: json['document_title'] as String?,
-    endPageNumber: sdkRequired<int>((json['end_page_number'] as num?)?.toInt(), 'end_page_number'),
-    fileId: json['file_id'] as String?,
-    startPageNumber: sdkRequired<int>((json['start_page_number'] as num?)?.toInt(), 'start_page_number'),
-    type: sdkRequired<BetaResponsePageLocationCitationType>(
-      json['type'] != null ? BetaResponsePageLocationCitationType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponsePageLocationCitation.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponsePageLocationCitation(
+            citedText: sdkRequired<String>(
+                json['cited_text'] as String?, 'cited_text'),
+            documentIndex: sdkRequired<int>(
+                (json['document_index'] as num?)?.toInt(), 'document_index'),
+            documentTitle: json['document_title'] as String?,
+            endPageNumber: sdkRequired<int>(
+                (json['end_page_number'] as num?)?.toInt(), 'end_page_number'),
+            fileId: json['file_id'] as String?,
+            startPageNumber: sdkRequired<int>(
+                (json['start_page_number'] as num?)?.toInt(),
+                'start_page_number'),
+            type: sdkRequired<BetaResponsePageLocationCitationType>(
+              json['type'] != null
+                  ? BetaResponsePageLocationCitationType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cited_text': citedText,
-    'document_index': documentIndex,
-    'document_title': documentTitle,
-    'end_page_number': endPageNumber,
-    'file_id': fileId,
-    'start_page_number': startPageNumber,
-    'type': type.toJson(),
-  };
+        'cited_text': citedText,
+        'document_index': documentIndex,
+        'document_title': documentTitle,
+        'end_page_number': endPageNumber,
+        'file_id': fileId,
+        'start_page_number': startPageNumber,
+        'type': type.toJson(),
+      };
 }

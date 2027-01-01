@@ -6,33 +6,44 @@ part of 'invites.dart';
 class BetaDeleteInviteResponse implements SdkJsonModel {
   /// ID of the Invite.
   final String id;
+
   /// Deleted object type.
   /// For Invites, this is always `"invite_deleted"`.
   final BetaDeleteInviteResponseType type;
 
   const BetaDeleteInviteResponse({required this.id, required this.type});
 
-  BetaDeleteInviteResponse Function({String id, BetaDeleteInviteResponseType type}) get copyWith => _copyWith;
+  BetaDeleteInviteResponse Function(
+      {String id, BetaDeleteInviteResponseType type}) get copyWith => _copyWith;
 
   BetaDeleteInviteResponse _copyWith({
     Object? id = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaDeleteInviteResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaDeleteInviteResponseType,
-  );
+  }) =>
+      BetaDeleteInviteResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaDeleteInviteResponseType,
+      );
 
-  factory BetaDeleteInviteResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaDeleteInviteResponse(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<BetaDeleteInviteResponseType>(
-      json['type'] != null ? BetaDeleteInviteResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaDeleteInviteResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaDeleteInviteResponse(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            type: sdkRequired<BetaDeleteInviteResponseType>(
+              json['type'] != null
+                  ? BetaDeleteInviteResponseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'type': type.toJson(),
-  };
+        'id': id,
+        'type': type.toJson(),
+      };
 }

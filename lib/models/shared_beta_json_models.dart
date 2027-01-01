@@ -10,34 +10,47 @@ class BetaJsonOutputFormat implements SdkJsonModel {
 
   const BetaJsonOutputFormat({required this.schema, required this.type});
 
-  BetaJsonOutputFormat Function({Map<String, Object?> schema, BetaJsonOutputFormatType type}) get copyWith => _copyWith;
+  BetaJsonOutputFormat Function(
+      {Map<String, Object?> schema,
+      BetaJsonOutputFormatType type}) get copyWith => _copyWith;
 
   BetaJsonOutputFormat _copyWith({
     Object? schema = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaJsonOutputFormat(
-    schema: identical(schema, sdkOmittedValue) ? this.schema : schema as Map<String, Object?>,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaJsonOutputFormatType,
-  );
+  }) =>
+      BetaJsonOutputFormat(
+        schema: identical(schema, sdkOmittedValue)
+            ? this.schema
+            : schema as Map<String, Object?>,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaJsonOutputFormatType,
+      );
 
-  factory BetaJsonOutputFormat.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaJsonOutputFormat(
-    schema: sdkRequired<Map<String, Object?>>(
-      json['schema'] == null
-        ? null
-        : Map<String, dynamic>.from(json['schema'] as Map).map((key, value) => MapEntry(key, value)),
-      'schema',
-    ),
-    type: sdkRequired<BetaJsonOutputFormatType>(
-      json['type'] != null ? BetaJsonOutputFormatType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaJsonOutputFormat.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaJsonOutputFormat(
+            schema: sdkRequired<Map<String, Object?>>(
+              json['schema'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['schema'] as Map)
+                      .map((key, value) => MapEntry(key, value)),
+              'schema',
+            ),
+            type: sdkRequired<BetaJsonOutputFormatType>(
+              json['type'] != null
+                  ? BetaJsonOutputFormatType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'schema': schema,
-    'type': type.toJson(),
-  };
+        'schema': schema,
+        'type': type.toJson(),
+      };
 }
 
 // BetaJsonValue = dynamic

@@ -6,61 +6,81 @@ part of 'vaults.dart';
 /// Confirmation of a deleted vault.
 class BetaManagedAgentsDeletedVault implements SdkJsonModel {
   final BetaManagedAgentsDeletedVaultType type;
+
   /// Unique identifier of the deleted vault.
   final String id;
 
   const BetaManagedAgentsDeletedVault({required this.type, required this.id});
 
-  BetaManagedAgentsDeletedVault Function({BetaManagedAgentsDeletedVaultType type, String id}) get copyWith => _copyWith;
+  BetaManagedAgentsDeletedVault Function(
+      {BetaManagedAgentsDeletedVaultType type,
+      String id}) get copyWith => _copyWith;
 
   BetaManagedAgentsDeletedVault _copyWith({
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => BetaManagedAgentsDeletedVault(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsDeletedVaultType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  }) =>
+      BetaManagedAgentsDeletedVault(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsDeletedVaultType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
   factory BetaManagedAgentsDeletedVault.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsDeletedVault(
-    type: sdkRequired<BetaManagedAgentsDeletedVaultType>(
-      json['type'] != null ? BetaManagedAgentsDeletedVaultType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsDeletedVault(
+            type: sdkRequired<BetaManagedAgentsDeletedVaultType>(
+              json['type'] != null
+                  ? BetaManagedAgentsDeletedVaultType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-  };
+        'type': type.toJson(),
+        'id': id,
+      };
 }
 
-sealed class BetaManagedAgentsUpdateVaultRequestBodyDisplayName extends SdkUnion {
+sealed class BetaManagedAgentsUpdateVaultRequestBodyDisplayName
+    extends SdkUnion {
   const BetaManagedAgentsUpdateVaultRequestBodyDisplayName();
-  factory BetaManagedAgentsUpdateVaultRequestBodyDisplayName.fromJson(Object? json) {
-    if (json is String) { return BetaManagedAgentsUpdateVaultRequestBodyDisplayNameString(json); }
-    throw FormatException("No variant matched for BetaManagedAgentsUpdateVaultRequestBodyDisplayName");
+  factory BetaManagedAgentsUpdateVaultRequestBodyDisplayName.fromJson(
+      Object? json) {
+    if (json is String) {
+      return BetaManagedAgentsUpdateVaultRequestBodyDisplayNameString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsUpdateVaultRequestBodyDisplayName");
   }
 }
 
 final class BetaManagedAgentsUpdateVaultRequestBodyDisplayNameString
-  extends BetaManagedAgentsUpdateVaultRequestBodyDisplayName {
+    extends BetaManagedAgentsUpdateVaultRequestBodyDisplayName {
   final String value;
   const BetaManagedAgentsUpdateVaultRequestBodyDisplayNameString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class BetaManagedAgentsUpdateVaultRequestBody implements SdkJsonModel {
   /// Updated human-readable name for the vault. 1-255 characters.
   final String? displayName;
+
   /// Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omitted keys are preserved.
   final Map<String, String?>? metadata;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaManagedAgentsUpdateVaultRequestBody({this.displayName, this.metadata, this.clear = const {}});
+  const BetaManagedAgentsUpdateVaultRequestBody(
+      {this.displayName, this.metadata, this.clear = const {}});
 
   BetaManagedAgentsUpdateVaultRequestBody Function({
     String? displayName,
@@ -70,24 +90,34 @@ class BetaManagedAgentsUpdateVaultRequestBody implements SdkJsonModel {
   BetaManagedAgentsUpdateVaultRequestBody _copyWith({
     Object? displayName = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => BetaManagedAgentsUpdateVaultRequestBody(
-    displayName: identical(displayName, sdkOmittedValue) ? this.displayName : displayName as String?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String?>?,
-    clear: clear,
-  );
+  }) =>
+      BetaManagedAgentsUpdateVaultRequestBody(
+        displayName: identical(displayName, sdkOmittedValue)
+            ? this.displayName
+            : displayName as String?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String?>?,
+        clear: clear,
+      );
 
-  factory BetaManagedAgentsUpdateVaultRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsUpdateVaultRequestBody(
-    displayName: json['display_name'] as String?,
-    metadata: json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-      (key, value) => MapEntry(key, value == null ? null : value as String)
-    ),
-  ), json);
+  factory BetaManagedAgentsUpdateVaultRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsUpdateVaultRequestBody(
+            displayName: json['display_name'] as String?,
+            metadata: json['metadata'] == null
+                ? null
+                : Map<String, dynamic>.from(json['metadata'] as Map).map(
+                    (key, value) =>
+                        MapEntry(key, value == null ? null : value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'display_name', 'metadata'}),
-    if (displayName case final value?) 'display_name': value,
-    if (metadata case final value?) 'metadata': value,
-  };
+        ...sdkClearedFields(clear, const {'display_name', 'metadata'}),
+        if (displayName case final value?) 'display_name': value,
+        if (metadata case final value?) 'metadata': value,
+      };
 }

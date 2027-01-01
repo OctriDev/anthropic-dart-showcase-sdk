@@ -6,8 +6,10 @@ part of 'shared_beta_managed_agents.dart';
 /// Indicates the session is recovering from an error state and is rescheduled for execution.
 class BetaManagedAgentsSessionStatusRescheduledEvent implements SdkJsonModel {
   final BetaManagedAgentsSessionStatusRescheduledEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// Timestamp of status change.
   final String processedAt;
 
@@ -27,26 +29,39 @@ class BetaManagedAgentsSessionStatusRescheduledEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? processedAt = sdkOmittedValue,
-  }) => BetaManagedAgentsSessionStatusRescheduledEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSessionStatusRescheduledEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String,
-  );
+  }) =>
+      BetaManagedAgentsSessionStatusRescheduledEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSessionStatusRescheduledEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String,
+      );
 
-  factory BetaManagedAgentsSessionStatusRescheduledEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSessionStatusRescheduledEvent(
-    type: sdkRequired<BetaManagedAgentsSessionStatusRescheduledEventType>(
-      json['type'] != null ? BetaManagedAgentsSessionStatusRescheduledEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    processedAt: sdkRequired<String>(json['processed_at'] as String?, 'processed_at'),
-  ), json);
+  factory BetaManagedAgentsSessionStatusRescheduledEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSessionStatusRescheduledEvent(
+            type:
+                sdkRequired<BetaManagedAgentsSessionStatusRescheduledEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSessionStatusRescheduledEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            processedAt: sdkRequired<String>(
+                json['processed_at'] as String?, 'processed_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'processed_at': processedAt,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'processed_at': processedAt,
+      };
 }

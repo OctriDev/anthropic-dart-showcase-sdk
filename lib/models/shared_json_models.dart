@@ -10,31 +10,45 @@ class JsonOutputFormat implements SdkJsonModel {
 
   const JsonOutputFormat({required this.schema, required this.type});
 
-  JsonOutputFormat Function({Map<String, Object?> schema, JsonOutputFormatType type}) get copyWith => _copyWith;
+  JsonOutputFormat Function(
+      {Map<String, Object?> schema,
+      JsonOutputFormatType type}) get copyWith => _copyWith;
 
-  JsonOutputFormat _copyWith({Object? schema = sdkOmittedValue, Object? type = sdkOmittedValue}) => JsonOutputFormat(
-    schema: identical(schema, sdkOmittedValue) ? this.schema : schema as Map<String, Object?>,
-    type: identical(type, sdkOmittedValue) ? this.type : type as JsonOutputFormatType,
-  );
+  JsonOutputFormat _copyWith(
+          {Object? schema = sdkOmittedValue, Object? type = sdkOmittedValue}) =>
+      JsonOutputFormat(
+        schema: identical(schema, sdkOmittedValue)
+            ? this.schema
+            : schema as Map<String, Object?>,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as JsonOutputFormatType,
+      );
 
-  factory JsonOutputFormat.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(JsonOutputFormat(
-    schema: sdkRequired<Map<String, Object?>>(
-      json['schema'] == null
-        ? null
-        : Map<String, dynamic>.from(json['schema'] as Map).map((key, value) => MapEntry(key, value)),
-      'schema',
-    ),
-    type: sdkRequired<JsonOutputFormatType>(
-      json['type'] != null ? JsonOutputFormatType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory JsonOutputFormat.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          JsonOutputFormat(
+            schema: sdkRequired<Map<String, Object?>>(
+              json['schema'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['schema'] as Map)
+                      .map((key, value) => MapEntry(key, value)),
+              'schema',
+            ),
+            type: sdkRequired<JsonOutputFormatType>(
+              json['type'] != null
+                  ? JsonOutputFormatType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'schema': schema,
-    'type': type.toJson(),
-  };
+        'schema': schema,
+        'type': type.toJson(),
+      };
 }
 
 // JsonValue = dynamic

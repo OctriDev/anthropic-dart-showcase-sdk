@@ -7,12 +7,16 @@ part of 'shared_beta_managed_agents.dart';
 /// child threads.
 class BetaManagedAgentsSessionThreadStatusRunningEvent implements SdkJsonModel {
   final BetaManagedAgentsSessionThreadStatusRunningEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// Public sthr_ ID of the thread that started running.
   final String sessionThreadId;
+
   /// Timestamp of the status transition.
   final String processedAt;
+
   /// Name of the agent the thread runs.
   final String agentName;
 
@@ -38,34 +42,51 @@ class BetaManagedAgentsSessionThreadStatusRunningEvent implements SdkJsonModel {
     Object? sessionThreadId = sdkOmittedValue,
     Object? processedAt = sdkOmittedValue,
     Object? agentName = sdkOmittedValue,
-  }) => BetaManagedAgentsSessionThreadStatusRunningEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSessionThreadStatusRunningEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    sessionThreadId: identical(sessionThreadId, sdkOmittedValue) ? this.sessionThreadId : sessionThreadId as String,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String,
-    agentName: identical(agentName, sdkOmittedValue) ? this.agentName : agentName as String,
-  );
+  }) =>
+      BetaManagedAgentsSessionThreadStatusRunningEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSessionThreadStatusRunningEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        sessionThreadId: identical(sessionThreadId, sdkOmittedValue)
+            ? this.sessionThreadId
+            : sessionThreadId as String,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String,
+        agentName: identical(agentName, sdkOmittedValue)
+            ? this.agentName
+            : agentName as String,
+      );
 
-  factory BetaManagedAgentsSessionThreadStatusRunningEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSessionThreadStatusRunningEvent(
-    type: sdkRequired<BetaManagedAgentsSessionThreadStatusRunningEventType>(
-      json['type'] != null
-        ? BetaManagedAgentsSessionThreadStatusRunningEventType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    sessionThreadId: sdkRequired<String>(json['session_thread_id'] as String?, 'session_thread_id'),
-    processedAt: sdkRequired<String>(json['processed_at'] as String?, 'processed_at'),
-    agentName: sdkRequired<String>(json['agent_name'] as String?, 'agent_name'),
-  ), json);
+  factory BetaManagedAgentsSessionThreadStatusRunningEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSessionThreadStatusRunningEvent(
+            type: sdkRequired<
+                BetaManagedAgentsSessionThreadStatusRunningEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSessionThreadStatusRunningEventType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            sessionThreadId: sdkRequired<String>(
+                json['session_thread_id'] as String?, 'session_thread_id'),
+            processedAt: sdkRequired<String>(
+                json['processed_at'] as String?, 'processed_at'),
+            agentName: sdkRequired<String>(
+                json['agent_name'] as String?, 'agent_name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'session_thread_id': sessionThreadId,
-    'processed_at': processedAt,
-    'agent_name': agentName,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'session_thread_id': sessionThreadId,
+        'processed_at': processedAt,
+        'agent_name': agentName,
+      };
 }

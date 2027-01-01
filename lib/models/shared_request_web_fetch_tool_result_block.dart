@@ -8,28 +8,35 @@ sealed class RequestWebFetchToolResultBlockCacheControl extends SdkUnion {
   factory RequestWebFetchToolResultBlockCacheControl.fromJson(Object? json) {
     try {
       return RequestWebFetchToolResultBlockCacheControlEphemeral(
-        CacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownRequestWebFetchToolResultBlockCacheControl(json);
     }
-    throw FormatException("No variant matched for RequestWebFetchToolResultBlockCacheControl");
+    throw FormatException(
+        "No variant matched for RequestWebFetchToolResultBlockCacheControl");
   }
 }
 
-final class RequestWebFetchToolResultBlockCacheControlEphemeral extends RequestWebFetchToolResultBlockCacheControl {
+final class RequestWebFetchToolResultBlockCacheControlEphemeral
+    extends RequestWebFetchToolResultBlockCacheControl {
   final CacheControlEphemeral value;
   const RequestWebFetchToolResultBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestWebFetchToolResultBlockCacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRequestWebFetchToolResultBlockCacheControl extends RequestWebFetchToolResultBlockCacheControl {
+final class UnknownRequestWebFetchToolResultBlockCacheControl
+    extends RequestWebFetchToolResultBlockCacheControl {
   final Map<String, dynamic> raw;
   const UnknownRequestWebFetchToolResultBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class RequestWebFetchToolResultBlock implements SdkJsonModel {
@@ -39,6 +46,7 @@ class RequestWebFetchToolResultBlock implements SdkJsonModel {
   final RequestWebFetchToolResultBlockContent content;
   final String toolUseId;
   final RequestWebFetchToolResultBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -65,39 +73,62 @@ class RequestWebFetchToolResultBlock implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? toolUseId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RequestWebFetchToolResultBlock(
-    cacheControl: identical(cacheControl, sdkOmittedValue) ? this.cacheControl : cacheControl as CacheControlEphemeral?,
-    caller: identical(caller, sdkOmittedValue) ? this.caller : caller as RequestWebFetchToolResultBlockCaller?,
-    content: identical(content, sdkOmittedValue) ? this.content : content as RequestWebFetchToolResultBlockContent,
-    toolUseId: identical(toolUseId, sdkOmittedValue) ? this.toolUseId : toolUseId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RequestWebFetchToolResultBlockType,
-    clear: clear,
-  );
+  }) =>
+      RequestWebFetchToolResultBlock(
+        cacheControl: identical(cacheControl, sdkOmittedValue)
+            ? this.cacheControl
+            : cacheControl as CacheControlEphemeral?,
+        caller: identical(caller, sdkOmittedValue)
+            ? this.caller
+            : caller as RequestWebFetchToolResultBlockCaller?,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as RequestWebFetchToolResultBlockContent,
+        toolUseId: identical(toolUseId, sdkOmittedValue)
+            ? this.toolUseId
+            : toolUseId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RequestWebFetchToolResultBlockType,
+        clear: clear,
+      );
 
   factory RequestWebFetchToolResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RequestWebFetchToolResultBlock(
-    cacheControl: json['cache_control'] != null ? CacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    caller: json['caller'] != null ? RequestWebFetchToolResultBlockCaller.fromJson(json['caller']) : null,
-    content: sdkRequired<RequestWebFetchToolResultBlockContent>(
-      json['content'] != null ? RequestWebFetchToolResultBlockContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    toolUseId: sdkRequired<String>(json['tool_use_id'] as String?, 'tool_use_id'),
-    type: sdkRequired<RequestWebFetchToolResultBlockType>(
-      json['type'] != null ? RequestWebFetchToolResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          RequestWebFetchToolResultBlock(
+            cacheControl: json['cache_control'] != null
+                ? CacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            caller: json['caller'] != null
+                ? RequestWebFetchToolResultBlockCaller.fromJson(json['caller'])
+                : null,
+            content: sdkRequired<RequestWebFetchToolResultBlockContent>(
+              json['content'] != null
+                  ? RequestWebFetchToolResultBlockContent.fromJson(
+                      json['content'])
+                  : null,
+              'content',
+            ),
+            toolUseId: sdkRequired<String>(
+                json['tool_use_id'] as String?, 'tool_use_id'),
+            type: sdkRequired<RequestWebFetchToolResultBlockType>(
+              json['type'] != null
+                  ? RequestWebFetchToolResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (caller case final value?) 'caller': value.toJson(),
-    'content': content.toJson(),
-    'tool_use_id': toolUseId,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (caller case final value?) 'caller': value.toJson(),
+        'content': content.toJson(),
+        'tool_use_id': toolUseId,
+        'type': type.toJson(),
+      };
 }

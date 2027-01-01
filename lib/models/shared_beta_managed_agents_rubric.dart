@@ -8,12 +8,18 @@ sealed class BetaManagedAgentsRubric extends SdkUnion {
   factory BetaManagedAgentsRubric.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaManagedAgentsRubric>(json, [
-        () => BetaManagedAgentsRubricFile(BetaManagedAgentsFileRubric.fromJson(json)),
-        () => BetaManagedAgentsRubricText(BetaManagedAgentsTextRubric.fromJson(json)),
+        () => BetaManagedAgentsRubricFile(
+            BetaManagedAgentsFileRubric.fromJson(json)),
+        () => BetaManagedAgentsRubricText(
+            BetaManagedAgentsTextRubric.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"file", "text"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"file", "text"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsRubric(json);
     }
     throw FormatException("No variant matched for BetaManagedAgentsRubric");
@@ -23,19 +29,23 @@ sealed class BetaManagedAgentsRubric extends SdkUnion {
 final class BetaManagedAgentsRubricFile extends BetaManagedAgentsRubric {
   final BetaManagedAgentsFileRubric value;
   const BetaManagedAgentsRubricFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsRubricText extends BetaManagedAgentsRubric {
   final BetaManagedAgentsTextRubric value;
   const BetaManagedAgentsRubricText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsRubric] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaManagedAgentsRubric extends BetaManagedAgentsRubric {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsRubric(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

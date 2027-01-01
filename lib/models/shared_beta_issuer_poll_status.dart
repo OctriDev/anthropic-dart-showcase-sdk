@@ -6,29 +6,39 @@ part of 'shared_beta.dart';
 sealed class BetaIssuerPollStatusLastFetchedAt extends SdkUnion {
   const BetaIssuerPollStatusLastFetchedAt();
   factory BetaIssuerPollStatusLastFetchedAt.fromJson(Object? json) {
-    if (json is String) { return BetaIssuerPollStatusLastFetchedAtString(json); }
-    throw FormatException("No variant matched for BetaIssuerPollStatusLastFetchedAt");
+    if (json is String) {
+      return BetaIssuerPollStatusLastFetchedAtString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaIssuerPollStatusLastFetchedAt");
   }
 }
 
-final class BetaIssuerPollStatusLastFetchedAtString extends BetaIssuerPollStatusLastFetchedAt {
+final class BetaIssuerPollStatusLastFetchedAtString
+    extends BetaIssuerPollStatusLastFetchedAt {
   final String value;
   const BetaIssuerPollStatusLastFetchedAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaIssuerPollStatusNextPollAt extends SdkUnion {
   const BetaIssuerPollStatusNextPollAt();
   factory BetaIssuerPollStatusNextPollAt.fromJson(Object? json) {
-    if (json is String) { return BetaIssuerPollStatusNextPollAtString(json); }
-    throw FormatException("No variant matched for BetaIssuerPollStatusNextPollAt");
+    if (json is String) {
+      return BetaIssuerPollStatusNextPollAtString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaIssuerPollStatusNextPollAt");
   }
 }
 
-final class BetaIssuerPollStatusNextPollAtString extends BetaIssuerPollStatusNextPollAt {
+final class BetaIssuerPollStatusNextPollAtString
+    extends BetaIssuerPollStatusNextPollAt {
   final String value;
   const BetaIssuerPollStatusNextPollAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Status of automatic JWKS polling for a federation issuer.
@@ -38,8 +48,10 @@ final class BetaIssuerPollStatusNextPollAtString extends BetaIssuerPollStatusNex
 class BetaIssuerPollStatus implements SdkJsonModel {
   /// Consecutive fetch failures since the last success.
   final int consecutiveFailures;
+
   /// When the last successful fetch completed.
   final String? lastFetchedAt;
+
   /// When the next fetch is scheduled. Null if paused.
   final String? nextPollAt;
 
@@ -59,25 +71,37 @@ class BetaIssuerPollStatus implements SdkJsonModel {
     Object? consecutiveFailures = sdkOmittedValue,
     Object? lastFetchedAt = sdkOmittedValue,
     Object? nextPollAt = sdkOmittedValue,
-  }) => BetaIssuerPollStatus(
-    consecutiveFailures: identical(
-      consecutiveFailures,
-      sdkOmittedValue,
-    ) ? this.consecutiveFailures : consecutiveFailures as int,
-    lastFetchedAt: identical(lastFetchedAt, sdkOmittedValue) ? this.lastFetchedAt : lastFetchedAt as String?,
-    nextPollAt: identical(nextPollAt, sdkOmittedValue) ? this.nextPollAt : nextPollAt as String?,
-  );
+  }) =>
+      BetaIssuerPollStatus(
+        consecutiveFailures: identical(
+          consecutiveFailures,
+          sdkOmittedValue,
+        )
+            ? this.consecutiveFailures
+            : consecutiveFailures as int,
+        lastFetchedAt: identical(lastFetchedAt, sdkOmittedValue)
+            ? this.lastFetchedAt
+            : lastFetchedAt as String?,
+        nextPollAt: identical(nextPollAt, sdkOmittedValue)
+            ? this.nextPollAt
+            : nextPollAt as String?,
+      );
 
-  factory BetaIssuerPollStatus.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaIssuerPollStatus(
-    consecutiveFailures: sdkRequired<int>((json['consecutive_failures'] as num?)?.toInt(), 'consecutive_failures'),
-    lastFetchedAt: json['last_fetched_at'] as String?,
-    nextPollAt: json['next_poll_at'] as String?,
-  ), json);
+  factory BetaIssuerPollStatus.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaIssuerPollStatus(
+            consecutiveFailures: sdkRequired<int>(
+                (json['consecutive_failures'] as num?)?.toInt(),
+                'consecutive_failures'),
+            lastFetchedAt: json['last_fetched_at'] as String?,
+            nextPollAt: json['next_poll_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'consecutive_failures': consecutiveFailures,
-    'last_fetched_at': lastFetchedAt,
-    'next_poll_at': nextPollAt,
-  };
+        'consecutive_failures': consecutiveFailures,
+        'last_fetched_at': lastFetchedAt,
+        'next_poll_at': nextPollAt,
+      };
 }

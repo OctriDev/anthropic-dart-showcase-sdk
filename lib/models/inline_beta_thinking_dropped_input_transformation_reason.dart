@@ -18,29 +18,36 @@ part of 'inline.dart';
 /// `organization_binding_mismatch`, `end_user_binding_mismatch`,
 /// `model_binding_mismatch`, `prefix_binding_mismatch`.
 final class BetaThinkingDroppedInputTransformationReason {
-
   final String value;
 
   const BetaThinkingDroppedInputTransformationReason._(this.value);
 
   factory BetaThinkingDroppedInputTransformationReason.fromJson(String value) =>
-    BetaThinkingDroppedInputTransformationReason._(value);
+      BetaThinkingDroppedInputTransformationReason._(value);
 
-  static const modelBindingMismatch = BetaThinkingDroppedInputTransformationReason._('model_binding_mismatch');
-  static const prefixBindingMismatch = BetaThinkingDroppedInputTransformationReason._('prefix_binding_mismatch');
+  static const modelBindingMismatch =
+      BetaThinkingDroppedInputTransformationReason._('model_binding_mismatch');
+  static const prefixBindingMismatch =
+      BetaThinkingDroppedInputTransformationReason._('prefix_binding_mismatch');
   static const organizationBindingMismatch =
-    BetaThinkingDroppedInputTransformationReason._('organization_binding_mismatch');
-  static const endUserBindingMismatch = BetaThinkingDroppedInputTransformationReason._('end_user_binding_mismatch');
+      BetaThinkingDroppedInputTransformationReason._(
+          'organization_binding_mismatch');
+  static const endUserBindingMismatch =
+      BetaThinkingDroppedInputTransformationReason._(
+          'end_user_binding_mismatch');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is BetaThinkingDroppedInputTransformationReason && other.value == value;
+  bool operator ==(Object other) =>
+      other is BetaThinkingDroppedInputTransformationReason &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always `thinking_dropped` for this entry type.
@@ -49,14 +56,18 @@ enum BetaThinkingDroppedInputTransformationType {
 
   static BetaThinkingDroppedInputTransformationType fromJson(String value) {
     switch (value) {
-      case 'thinking_dropped': return BetaThinkingDroppedInputTransformationType.thinkingDropped;
-      default: throw ArgumentError('Unknown BetaThinkingDroppedInputTransformationType: $value');
+      case 'thinking_dropped':
+        return BetaThinkingDroppedInputTransformationType.thinkingDropped;
+      default:
+        throw ArgumentError(
+            'Unknown BetaThinkingDroppedInputTransformationType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaThinkingDroppedInputTransformationType.thinkingDropped: return 'thinking_dropped';
+      case BetaThinkingDroppedInputTransformationType.thinkingDropped:
+        return 'thinking_dropped';
     }
   }
 
@@ -69,14 +80,17 @@ enum BetaThinkingTurnsType {
 
   static BetaThinkingTurnsType fromJson(String value) {
     switch (value) {
-      case 'thinking_turns': return BetaThinkingTurnsType.thinkingTurns;
-      default: throw ArgumentError('Unknown BetaThinkingTurnsType: $value');
+      case 'thinking_turns':
+        return BetaThinkingTurnsType.thinkingTurns;
+      default:
+        throw ArgumentError('Unknown BetaThinkingTurnsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaThinkingTurnsType.thinkingTurns: return 'thinking_turns';
+      case BetaThinkingTurnsType.thinkingTurns:
+        return 'thinking_turns';
     }
   }
 
@@ -90,14 +104,17 @@ enum BetaTokenTaskBudgetType {
 
   static BetaTokenTaskBudgetType fromJson(String value) {
     switch (value) {
-      case 'tokens': return BetaTokenTaskBudgetType.tokens;
-      default: throw ArgumentError('Unknown BetaTokenTaskBudgetType: $value');
+      case 'tokens':
+        return BetaTokenTaskBudgetType.tokens;
+      default:
+        throw ArgumentError('Unknown BetaTokenTaskBudgetType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaTokenTaskBudgetType.tokens: return 'tokens';
+      case BetaTokenTaskBudgetType.tokens:
+        return 'tokens';
     }
   }
 
@@ -110,14 +127,17 @@ enum BetaToolTypeCustom {
 
   static BetaToolTypeCustom fromJson(String value) {
     switch (value) {
-      case 'custom': return BetaToolTypeCustom.custom;
-      default: throw ArgumentError('Unknown BetaToolTypeCustom: $value');
+      case 'custom':
+        return BetaToolTypeCustom.custom;
+      default:
+        throw ArgumentError('Unknown BetaToolTypeCustom: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaToolTypeCustom.custom: return 'custom';
+      case BetaToolTypeCustom.custom:
+        return 'custom';
     }
   }
 
@@ -130,14 +150,18 @@ enum BetaToolChangeMCPToolReferenceType {
 
   static BetaToolChangeMCPToolReferenceType fromJson(String value) {
     switch (value) {
-      case 'mcp_tool_reference': return BetaToolChangeMCPToolReferenceType.mcpToolReference;
-      default: throw ArgumentError('Unknown BetaToolChangeMCPToolReferenceType: $value');
+      case 'mcp_tool_reference':
+        return BetaToolChangeMCPToolReferenceType.mcpToolReference;
+      default:
+        throw ArgumentError(
+            'Unknown BetaToolChangeMCPToolReferenceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaToolChangeMCPToolReferenceType.mcpToolReference: return 'mcp_tool_reference';
+      case BetaToolChangeMCPToolReferenceType.mcpToolReference:
+        return 'mcp_tool_reference';
     }
   }
 
@@ -150,14 +174,18 @@ enum BetaToolChangeMCPToolsetReferenceType {
 
   static BetaToolChangeMCPToolsetReferenceType fromJson(String value) {
     switch (value) {
-      case 'mcp_toolset_reference': return BetaToolChangeMCPToolsetReferenceType.mcpToolsetReference;
-      default: throw ArgumentError('Unknown BetaToolChangeMCPToolsetReferenceType: $value');
+      case 'mcp_toolset_reference':
+        return BetaToolChangeMCPToolsetReferenceType.mcpToolsetReference;
+      default:
+        throw ArgumentError(
+            'Unknown BetaToolChangeMCPToolsetReferenceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaToolChangeMCPToolsetReferenceType.mcpToolsetReference: return 'mcp_toolset_reference';
+      case BetaToolChangeMCPToolsetReferenceType.mcpToolsetReference:
+        return 'mcp_toolset_reference';
     }
   }
 
@@ -170,14 +198,17 @@ enum BetaToolChangeToolReferenceType {
 
   static BetaToolChangeToolReferenceType fromJson(String value) {
     switch (value) {
-      case 'tool_reference': return BetaToolChangeToolReferenceType.toolReference;
-      default: throw ArgumentError('Unknown BetaToolChangeToolReferenceType: $value');
+      case 'tool_reference':
+        return BetaToolChangeToolReferenceType.toolReference;
+      default:
+        throw ArgumentError('Unknown BetaToolChangeToolReferenceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaToolChangeToolReferenceType.toolReference: return 'tool_reference';
+      case BetaToolChangeToolReferenceType.toolReference:
+        return 'tool_reference';
     }
   }
 
@@ -190,14 +221,17 @@ enum BetaToolChoiceAnyType {
 
   static BetaToolChoiceAnyType fromJson(String value) {
     switch (value) {
-      case 'any': return BetaToolChoiceAnyType.any;
-      default: throw ArgumentError('Unknown BetaToolChoiceAnyType: $value');
+      case 'any':
+        return BetaToolChoiceAnyType.any;
+      default:
+        throw ArgumentError('Unknown BetaToolChoiceAnyType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaToolChoiceAnyType.any: return 'any';
+      case BetaToolChoiceAnyType.any:
+        return 'any';
     }
   }
 
@@ -210,14 +244,17 @@ enum BetaToolChoiceAutoType {
 
   static BetaToolChoiceAutoType fromJson(String value) {
     switch (value) {
-      case 'auto': return BetaToolChoiceAutoType.auto;
-      default: throw ArgumentError('Unknown BetaToolChoiceAutoType: $value');
+      case 'auto':
+        return BetaToolChoiceAutoType.auto;
+      default:
+        throw ArgumentError('Unknown BetaToolChoiceAutoType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaToolChoiceAutoType.auto: return 'auto';
+      case BetaToolChoiceAutoType.auto:
+        return 'auto';
     }
   }
 
@@ -230,14 +267,17 @@ enum BetaToolChoiceNoneType {
 
   static BetaToolChoiceNoneType fromJson(String value) {
     switch (value) {
-      case 'none': return BetaToolChoiceNoneType.none;
-      default: throw ArgumentError('Unknown BetaToolChoiceNoneType: $value');
+      case 'none':
+        return BetaToolChoiceNoneType.none;
+      default:
+        throw ArgumentError('Unknown BetaToolChoiceNoneType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaToolChoiceNoneType.none: return 'none';
+      case BetaToolChoiceNoneType.none:
+        return 'none';
     }
   }
 
@@ -250,14 +290,17 @@ enum BetaToolChoiceToolType {
 
   static BetaToolChoiceToolType fromJson(String value) {
     switch (value) {
-      case 'tool': return BetaToolChoiceToolType.tool;
-      default: throw ArgumentError('Unknown BetaToolChoiceToolType: $value');
+      case 'tool':
+        return BetaToolChoiceToolType.tool;
+      default:
+        throw ArgumentError('Unknown BetaToolChoiceToolType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaToolChoiceToolType.tool: return 'tool';
+      case BetaToolChoiceToolType.tool:
+        return 'tool';
     }
   }
 
@@ -272,14 +315,18 @@ enum BetaToolSearchToolBM2520251119Name {
 
   static BetaToolSearchToolBM2520251119Name fromJson(String value) {
     switch (value) {
-      case 'tool_search_tool_bm25': return BetaToolSearchToolBM2520251119Name.toolSearchToolBm25;
-      default: throw ArgumentError('Unknown BetaToolSearchToolBM2520251119Name: $value');
+      case 'tool_search_tool_bm25':
+        return BetaToolSearchToolBM2520251119Name.toolSearchToolBm25;
+      default:
+        throw ArgumentError(
+            'Unknown BetaToolSearchToolBM2520251119Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaToolSearchToolBM2520251119Name.toolSearchToolBm25: return 'tool_search_tool_bm25';
+      case BetaToolSearchToolBM2520251119Name.toolSearchToolBm25:
+        return 'tool_search_tool_bm25';
     }
   }
 

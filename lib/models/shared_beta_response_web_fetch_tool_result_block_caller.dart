@@ -7,51 +7,65 @@ sealed class BetaResponseWebFetchToolResultBlockCaller extends SdkUnion {
   const BetaResponseWebFetchToolResultBlockCaller();
   factory BetaResponseWebFetchToolResultBlockCaller.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaResponseWebFetchToolResultBlockCaller>(json, [
-        () => BetaResponseWebFetchToolResultBlockCallerDirect(BetaDirectCaller.fromJson(json)),
-        () => BetaResponseWebFetchToolResultBlockCallerServer(BetaServerToolCaller.fromJson(json)),
+      final closest =
+          sdkClosestMember<BetaResponseWebFetchToolResultBlockCaller>(json, [
+        () => BetaResponseWebFetchToolResultBlockCallerDirect(
+            BetaDirectCaller.fromJson(json)),
+        () => BetaResponseWebFetchToolResultBlockCallerServer(
+            BetaServerToolCaller.fromJson(json)),
         () => BetaResponseWebFetchToolResultBlockCallerServerCaller20260120(
-          BetaServerToolCaller20260120.fromJson(json)
-        ),
+            BetaServerToolCaller20260120.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "code_execution_20250825",
-        "code_execution_20260120",
-        "direct",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "code_execution_20250825",
+          "code_execution_20260120",
+          "direct",
+        }.contains(json["type"])) {
       return UnknownBetaResponseWebFetchToolResultBlockCaller(json);
     }
-    throw FormatException("No variant matched for BetaResponseWebFetchToolResultBlockCaller");
+    throw FormatException(
+        "No variant matched for BetaResponseWebFetchToolResultBlockCaller");
   }
 }
 
-final class BetaResponseWebFetchToolResultBlockCallerDirect extends BetaResponseWebFetchToolResultBlockCaller {
+final class BetaResponseWebFetchToolResultBlockCallerDirect
+    extends BetaResponseWebFetchToolResultBlockCaller {
   final BetaDirectCaller value;
   const BetaResponseWebFetchToolResultBlockCallerDirect(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseWebFetchToolResultBlockCallerServer extends BetaResponseWebFetchToolResultBlockCaller {
+final class BetaResponseWebFetchToolResultBlockCallerServer
+    extends BetaResponseWebFetchToolResultBlockCaller {
   final BetaServerToolCaller value;
   const BetaResponseWebFetchToolResultBlockCallerServer(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponseWebFetchToolResultBlockCallerServerCaller20260120
-  extends BetaResponseWebFetchToolResultBlockCaller {
+    extends BetaResponseWebFetchToolResultBlockCaller {
   final BetaServerToolCaller20260120 value;
-  const BetaResponseWebFetchToolResultBlockCallerServerCaller20260120(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponseWebFetchToolResultBlockCallerServerCaller20260120(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaResponseWebFetchToolResultBlockCaller] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaResponseWebFetchToolResultBlockCaller extends BetaResponseWebFetchToolResultBlockCaller {
+final class UnknownBetaResponseWebFetchToolResultBlockCaller
+    extends BetaResponseWebFetchToolResultBlockCaller {
   final Map<String, dynamic> raw;
   const UnknownBetaResponseWebFetchToolResultBlockCaller(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

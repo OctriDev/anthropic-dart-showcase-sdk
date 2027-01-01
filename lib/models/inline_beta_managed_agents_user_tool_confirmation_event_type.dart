@@ -9,14 +9,19 @@ enum BetaManagedAgentsUserToolConfirmationEventType {
 
   static BetaManagedAgentsUserToolConfirmationEventType fromJson(String value) {
     switch (value) {
-      case 'user.tool_confirmation': return BetaManagedAgentsUserToolConfirmationEventType.userToolConfirmation;
-      default: throw ArgumentError('Unknown BetaManagedAgentsUserToolConfirmationEventType: $value');
+      case 'user.tool_confirmation':
+        return BetaManagedAgentsUserToolConfirmationEventType
+            .userToolConfirmation;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsUserToolConfirmationEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsUserToolConfirmationEventType.userToolConfirmation: return 'user.tool_confirmation';
+      case BetaManagedAgentsUserToolConfirmationEventType.userToolConfirmation:
+        return 'user.tool_confirmation';
     }
   }
 
@@ -27,16 +32,23 @@ enum BetaManagedAgentsUserToolConfirmationEventType {
 enum BetaManagedAgentsUserToolConfirmationEventParamsType {
   userToolConfirmation;
 
-  static BetaManagedAgentsUserToolConfirmationEventParamsType fromJson(String value) {
+  static BetaManagedAgentsUserToolConfirmationEventParamsType fromJson(
+      String value) {
     switch (value) {
-      case 'user.tool_confirmation': return BetaManagedAgentsUserToolConfirmationEventParamsType.userToolConfirmation;
-      default: throw ArgumentError('Unknown BetaManagedAgentsUserToolConfirmationEventParamsType: $value');
+      case 'user.tool_confirmation':
+        return BetaManagedAgentsUserToolConfirmationEventParamsType
+            .userToolConfirmation;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsUserToolConfirmationEventParamsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsUserToolConfirmationEventParamsType.userToolConfirmation: return 'user.tool_confirmation';
+      case BetaManagedAgentsUserToolConfirmationEventParamsType
+            .userToolConfirmation:
+        return 'user.tool_confirmation';
     }
   }
 
@@ -49,14 +61,18 @@ enum BetaManagedAgentsUserToolResultEventType {
 
   static BetaManagedAgentsUserToolResultEventType fromJson(String value) {
     switch (value) {
-      case 'user.tool_result': return BetaManagedAgentsUserToolResultEventType.userToolResult;
-      default: throw ArgumentError('Unknown BetaManagedAgentsUserToolResultEventType: $value');
+      case 'user.tool_result':
+        return BetaManagedAgentsUserToolResultEventType.userToolResult;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsUserToolResultEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsUserToolResultEventType.userToolResult: return 'user.tool_result';
+      case BetaManagedAgentsUserToolResultEventType.userToolResult:
+        return 'user.tool_result';
     }
   }
 
@@ -69,14 +85,18 @@ enum BetaManagedAgentsUserToolResultEventParamsType {
 
   static BetaManagedAgentsUserToolResultEventParamsType fromJson(String value) {
     switch (value) {
-      case 'user.tool_result': return BetaManagedAgentsUserToolResultEventParamsType.userToolResult;
-      default: throw ArgumentError('Unknown BetaManagedAgentsUserToolResultEventParamsType: $value');
+      case 'user.tool_result':
+        return BetaManagedAgentsUserToolResultEventParamsType.userToolResult;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsUserToolResultEventParamsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsUserToolResultEventParamsType.userToolResult: return 'user.tool_result';
+      case BetaManagedAgentsUserToolResultEventParamsType.userToolResult:
+        return 'user.tool_result';
     }
   }
 
@@ -85,38 +105,48 @@ enum BetaManagedAgentsUserToolResultEventParamsType {
 }
 
 final class BetaManagedAgentsVaultType {
-
   final String value;
 
   const BetaManagedAgentsVaultType._(this.value);
 
-  factory BetaManagedAgentsVaultType.fromJson(String value) => BetaManagedAgentsVaultType._(value);
+  factory BetaManagedAgentsVaultType.fromJson(String value) =>
+      BetaManagedAgentsVaultType._(value);
 
   static const vault = BetaManagedAgentsVaultType._('vault');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaManagedAgentsVaultType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaManagedAgentsVaultType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum BetaManagedAgentsVaultArchivedDeploymentPausedReasonErrorType {
   vaultArchivedError;
 
-  static BetaManagedAgentsVaultArchivedDeploymentPausedReasonErrorType fromJson(String value) {
+  static BetaManagedAgentsVaultArchivedDeploymentPausedReasonErrorType fromJson(
+      String value) {
     switch (value) {
-      case 'vault_archived_error': return BetaManagedAgentsVaultArchivedDeploymentPausedReasonErrorType.vaultArchivedError;
-      default: throw ArgumentError('Unknown BetaManagedAgentsVaultArchivedDeploymentPausedReasonErrorType: $value');
+      case 'vault_archived_error':
+        return BetaManagedAgentsVaultArchivedDeploymentPausedReasonErrorType
+            .vaultArchivedError;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsVaultArchivedDeploymentPausedReasonErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsVaultArchivedDeploymentPausedReasonErrorType.vaultArchivedError: return 'vault_archived_error';
+      case BetaManagedAgentsVaultArchivedDeploymentPausedReasonErrorType
+            .vaultArchivedError:
+        return 'vault_archived_error';
     }
   }
 
@@ -129,14 +159,18 @@ enum BetaManagedAgentsVaultArchivedRunErrorType {
 
   static BetaManagedAgentsVaultArchivedRunErrorType fromJson(String value) {
     switch (value) {
-      case 'vault_archived_error': return BetaManagedAgentsVaultArchivedRunErrorType.vaultArchivedError;
-      default: throw ArgumentError('Unknown BetaManagedAgentsVaultArchivedRunErrorType: $value');
+      case 'vault_archived_error':
+        return BetaManagedAgentsVaultArchivedRunErrorType.vaultArchivedError;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsVaultArchivedRunErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsVaultArchivedRunErrorType.vaultArchivedError: return 'vault_archived_error';
+      case BetaManagedAgentsVaultArchivedRunErrorType.vaultArchivedError:
+        return 'vault_archived_error';
     }
   }
 
@@ -147,16 +181,23 @@ enum BetaManagedAgentsVaultArchivedRunErrorType {
 enum BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorType {
   vaultNotFoundError;
 
-  static BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorType fromJson(String value) {
+  static BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorType fromJson(
+      String value) {
     switch (value) {
-      case 'vault_not_found_error': return BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorType.vaultNotFoundError;
-      default: throw ArgumentError('Unknown BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorType: $value');
+      case 'vault_not_found_error':
+        return BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorType
+            .vaultNotFoundError;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorType.vaultNotFoundError: return 'vault_not_found_error';
+      case BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorType
+            .vaultNotFoundError:
+        return 'vault_not_found_error';
     }
   }
 
@@ -169,14 +210,18 @@ enum BetaManagedAgentsVaultNotFoundRunErrorType {
 
   static BetaManagedAgentsVaultNotFoundRunErrorType fromJson(String value) {
     switch (value) {
-      case 'vault_not_found_error': return BetaManagedAgentsVaultNotFoundRunErrorType.vaultNotFoundError;
-      default: throw ArgumentError('Unknown BetaManagedAgentsVaultNotFoundRunErrorType: $value');
+      case 'vault_not_found_error':
+        return BetaManagedAgentsVaultNotFoundRunErrorType.vaultNotFoundError;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsVaultNotFoundRunErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsVaultNotFoundRunErrorType.vaultNotFoundError: return 'vault_not_found_error';
+      case BetaManagedAgentsVaultNotFoundRunErrorType.vaultNotFoundError:
+        return 'vault_not_found_error';
     }
   }
 
@@ -189,14 +234,18 @@ enum BetaManagedAgentsWebFetchToolConfigName {
 
   static BetaManagedAgentsWebFetchToolConfigName fromJson(String value) {
     switch (value) {
-      case 'web_fetch': return BetaManagedAgentsWebFetchToolConfigName.webFetch;
-      default: throw ArgumentError('Unknown BetaManagedAgentsWebFetchToolConfigName: $value');
+      case 'web_fetch':
+        return BetaManagedAgentsWebFetchToolConfigName.webFetch;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsWebFetchToolConfigName: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsWebFetchToolConfigName.webFetch: return 'web_fetch';
+      case BetaManagedAgentsWebFetchToolConfigName.webFetch:
+        return 'web_fetch';
     }
   }
 
@@ -209,14 +258,18 @@ enum BetaManagedAgentsWebFetchToolConfigType {
 
   static BetaManagedAgentsWebFetchToolConfigType fromJson(String value) {
     switch (value) {
-      case 'web_fetch': return BetaManagedAgentsWebFetchToolConfigType.webFetch;
-      default: throw ArgumentError('Unknown BetaManagedAgentsWebFetchToolConfigType: $value');
+      case 'web_fetch':
+        return BetaManagedAgentsWebFetchToolConfigType.webFetch;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsWebFetchToolConfigType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsWebFetchToolConfigType.webFetch: return 'web_fetch';
+      case BetaManagedAgentsWebFetchToolConfigType.webFetch:
+        return 'web_fetch';
     }
   }
 
@@ -230,14 +283,18 @@ enum BetaManagedAgentsWebFetchToolConfigParamsName {
 
   static BetaManagedAgentsWebFetchToolConfigParamsName fromJson(String value) {
     switch (value) {
-      case 'web_fetch': return BetaManagedAgentsWebFetchToolConfigParamsName.webFetch;
-      default: throw ArgumentError('Unknown BetaManagedAgentsWebFetchToolConfigParamsName: $value');
+      case 'web_fetch':
+        return BetaManagedAgentsWebFetchToolConfigParamsName.webFetch;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsWebFetchToolConfigParamsName: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsWebFetchToolConfigParamsName.webFetch: return 'web_fetch';
+      case BetaManagedAgentsWebFetchToolConfigParamsName.webFetch:
+        return 'web_fetch';
     }
   }
 
@@ -250,14 +307,18 @@ enum BetaManagedAgentsWebFetchToolConfigParamsType {
 
   static BetaManagedAgentsWebFetchToolConfigParamsType fromJson(String value) {
     switch (value) {
-      case 'web_fetch': return BetaManagedAgentsWebFetchToolConfigParamsType.webFetch;
-      default: throw ArgumentError('Unknown BetaManagedAgentsWebFetchToolConfigParamsType: $value');
+      case 'web_fetch':
+        return BetaManagedAgentsWebFetchToolConfigParamsType.webFetch;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsWebFetchToolConfigParamsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsWebFetchToolConfigParamsType.webFetch: return 'web_fetch';
+      case BetaManagedAgentsWebFetchToolConfigParamsType.webFetch:
+        return 'web_fetch';
     }
   }
 
@@ -270,14 +331,18 @@ enum BetaManagedAgentsWebSearchToolConfigName {
 
   static BetaManagedAgentsWebSearchToolConfigName fromJson(String value) {
     switch (value) {
-      case 'web_search': return BetaManagedAgentsWebSearchToolConfigName.webSearch;
-      default: throw ArgumentError('Unknown BetaManagedAgentsWebSearchToolConfigName: $value');
+      case 'web_search':
+        return BetaManagedAgentsWebSearchToolConfigName.webSearch;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsWebSearchToolConfigName: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsWebSearchToolConfigName.webSearch: return 'web_search';
+      case BetaManagedAgentsWebSearchToolConfigName.webSearch:
+        return 'web_search';
     }
   }
 

@@ -134,25 +134,42 @@ Future<BetaAnalyticsCostUsersResponse>
             'group_by[]': groupBy
           },
           operationId: 'retrieveBetaOrganizationsAnalyticsUserCostReport',
-          fromJsonRaw: (value) => BetaAnalyticsCostUsersResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaAnalyticsCostUsersResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -210,80 +227,77 @@ Future<BetaAnalyticsCostUsersResponse>
 ///   rows plus the web-search and code-execution rows. A page can therefore
 ///   contain more rows than `limit` when `cost_type` or `token_type` is
 ///   requested.
-Stream<BetaAnalyticsCostUsersItem> retrieveBetaOrganizationsAnalyticsUserCostReportPaginated(
-  ClientConfig config,
-  {
-    required String startingAt,
-    String? endingAt,
-    List<BetaAnalyticsProductFilter>? products,
-    List<String>? models,
-    List<BetaMessagesUsageReportContextWindow>? contextWindows,
-    List<BetaInferenceGeoFilter>? inferenceGeos,
-    List<RetrieveBetaOrganizationsAnalyticsUserCostReportSpeeds>? speeds,
-    List<String>? slackChannelIds,
-    List<String>? rbacGroupIds,
-    List<String>? userIds,
-    String? bucketWidth,
-    BetaAnalyticsSortOrder? order,
-    bool? excludeDeletedUsers,
-    int? limit,
-    String? page,
-    BetaAnalyticsCostUsersOrderBy? orderBy,
-    List<RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy>? groupBy,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in retrieveBetaOrganizationsAnalyticsUserCostReportPages(
-      config,
-      startingAt: startingAt,
-      endingAt: endingAt,
-      products: products,
-      models: models,
-      contextWindows: contextWindows,
-      inferenceGeos: inferenceGeos,
-      speeds: speeds,
-      slackChannelIds: slackChannelIds,
-      rbacGroupIds: rbacGroupIds,
-      userIds: userIds,
-      bucketWidth: bucketWidth,
-      order: order,
-      excludeDeletedUsers: excludeDeletedUsers,
-      limit: limit,
-      page: page,
-      orderBy: orderBy,
-      groupBy: groupBy,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<BetaAnalyticsCostUsersItem>
+    retrieveBetaOrganizationsAnalyticsUserCostReportPaginated(
+  ClientConfig config, {
+  required String startingAt,
+  String? endingAt,
+  List<BetaAnalyticsProductFilter>? products,
+  List<String>? models,
+  List<BetaMessagesUsageReportContextWindow>? contextWindows,
+  List<BetaInferenceGeoFilter>? inferenceGeos,
+  List<RetrieveBetaOrganizationsAnalyticsUserCostReportSpeeds>? speeds,
+  List<String>? slackChannelIds,
+  List<String>? rbacGroupIds,
+  List<String>? userIds,
+  String? bucketWidth,
+  BetaAnalyticsSortOrder? order,
+  bool? excludeDeletedUsers,
+  int? limit,
+  String? page,
+  BetaAnalyticsCostUsersOrderBy? orderBy,
+  List<RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy>? groupBy,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage
+      in retrieveBetaOrganizationsAnalyticsUserCostReportPages(
+    config,
+    startingAt: startingAt,
+    endingAt: endingAt,
+    products: products,
+    models: models,
+    contextWindows: contextWindows,
+    inferenceGeos: inferenceGeos,
+    speeds: speeds,
+    slackChannelIds: slackChannelIds,
+    rbacGroupIds: rbacGroupIds,
+    userIds: userIds,
+    bucketWidth: bucketWidth,
+    order: order,
+    excludeDeletedUsers: excludeDeletedUsers,
+    limit: limit,
+    page: page,
+    orderBy: orderBy,
+    groupBy: groupBy,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [retrieveBetaOrganizationsAnalyticsUserCostReportPaginated], each with the answer it came in.
-Stream<SdkPage<BetaAnalyticsCostUsersResponse, BetaAnalyticsCostUsersItem>> retrieveBetaOrganizationsAnalyticsUserCostReportPages(
-  ClientConfig config,
-  {
-    required String startingAt,
-    String? endingAt,
-    List<BetaAnalyticsProductFilter>? products,
-    List<String>? models,
-    List<BetaMessagesUsageReportContextWindow>? contextWindows,
-    List<BetaInferenceGeoFilter>? inferenceGeos,
-    List<RetrieveBetaOrganizationsAnalyticsUserCostReportSpeeds>? speeds,
-    List<String>? slackChannelIds,
-    List<String>? rbacGroupIds,
-    List<String>? userIds,
-    String? bucketWidth,
-    BetaAnalyticsSortOrder? order,
-    bool? excludeDeletedUsers,
-    int? limit,
-    String? page,
-    BetaAnalyticsCostUsersOrderBy? orderBy,
-    List<RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy>? groupBy,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<BetaAnalyticsCostUsersResponse, BetaAnalyticsCostUsersItem>>
+    retrieveBetaOrganizationsAnalyticsUserCostReportPages(
+  ClientConfig config, {
+  required String startingAt,
+  String? endingAt,
+  List<BetaAnalyticsProductFilter>? products,
+  List<String>? models,
+  List<BetaMessagesUsageReportContextWindow>? contextWindows,
+  List<BetaInferenceGeoFilter>? inferenceGeos,
+  List<RetrieveBetaOrganizationsAnalyticsUserCostReportSpeeds>? speeds,
+  List<String>? slackChannelIds,
+  List<String>? rbacGroupIds,
+  List<String>? userIds,
+  String? bucketWidth,
+  BetaAnalyticsSortOrder? order,
+  bool? excludeDeletedUsers,
+  int? limit,
+  String? page,
+  BetaAnalyticsCostUsersOrderBy? orderBy,
+  List<RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy>? groupBy,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await retrieveBetaOrganizationsAnalyticsUserCostReport(

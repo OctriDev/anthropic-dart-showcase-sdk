@@ -6,15 +6,20 @@ part of 'shared_beta_federation.dart';
 sealed class BetaFederationRuleArchivedAt extends SdkUnion {
   const BetaFederationRuleArchivedAt();
   factory BetaFederationRuleArchivedAt.fromJson(Object? json) {
-    if (json is String) { return BetaFederationRuleArchivedAtString(json); }
-    throw FormatException("No variant matched for BetaFederationRuleArchivedAt");
+    if (json is String) {
+      return BetaFederationRuleArchivedAtString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaFederationRuleArchivedAt");
   }
 }
 
-final class BetaFederationRuleArchivedAtString extends BetaFederationRuleArchivedAt {
+final class BetaFederationRuleArchivedAtString
+    extends BetaFederationRuleArchivedAt {
   final String value;
   const BetaFederationRuleArchivedAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Authorization rule binding an external OIDC identity to Anthropic.
@@ -30,43 +35,61 @@ class BetaFederationRule implements SdkJsonModel {
   /// When true, this rule is enabled for every workspace in the org (including ones created after the rule).
   /// `workspace_ids` is ignored at exchange time.
   final bool appliesToAllWorkspaces;
+
   /// If set, this rule is archived and rejects token exchange.
   final String? archivedAt;
+
   /// Tagged ID (`user_`/`svac_`) of the actor that archived this rule.
   final String? archivedByActorId;
+
   /// CEL expressions extracting named values from claims. Not yet supported; always null.
   final Map<String, String>? attributes;
+
   /// When this rule was created.
   final String createdAt;
+
   /// Tagged ID (`user_`/`svac_`) of the actor that created this rule.
   final String? createdByActorId;
+
   /// Optional free-text description.
   final String? description;
+
   /// Tagged ID of the federation rule.
   final String id;
+
   /// Tagged ID of the issuer whose tokens this rule accepts.
   final String issuerId;
+
   /// Issuer's display name at read time.
   final String? issuerName;
+
   /// Conditions the verified JWT must satisfy for this rule to apply. All populated matcher fields must pass.
   final BetaRuleMatch match;
+
   /// Admin-chosen slug identifier.
   final String name;
+
   /// Space-separated OAuth scopes granted on the minted token.
   final String oauthScope;
+
   /// Identity that tokens minted via this rule act as. Currently always a `service_account` target.
   final BetaServiceAccountTarget target;
+
   /// Lifetime in seconds of access tokens minted via this rule. Minted tokens are capped at `max(60, min(this value, 2
   /// × remaining assertion validity))` seconds.
   final int tokenLifetimeSeconds;
   final BetaFederationRuleType type;
+
   /// When this rule was last updated.
   final String updatedAt;
+
   /// Tagged ID (`user_`/`svac_`) of the actor that last updated this rule.
   final String? updatedByActorId;
+
   /// Legacy single-workspace binding. Prefer `workspace_ids` and the
   /// `/federation_rules/{federation_rule_id}/workspaces` sub-resource for managing workspace enablement.
   final String? workspaceId;
+
   /// Tagged IDs of the workspaces this rule is enabled for. May be empty for older rules that only carry the legacy
   /// `workspace_id` binding. Ignored at exchange time when `applies_to_all_workspaces` is true (the list may still be
   /// non-empty).
@@ -139,102 +162,161 @@ class BetaFederationRule implements SdkJsonModel {
     Object? updatedByActorId = sdkOmittedValue,
     Object? workspaceId = sdkOmittedValue,
     Object? workspaceIds = sdkOmittedValue,
-  }) => BetaFederationRule(
-    appliesToAllWorkspaces: identical(
-      appliesToAllWorkspaces,
-      sdkOmittedValue,
-    ) ? this.appliesToAllWorkspaces : appliesToAllWorkspaces as bool,
-    archivedAt: identical(archivedAt, sdkOmittedValue) ? this.archivedAt : archivedAt as String?,
-    archivedByActorId: identical(
-      archivedByActorId,
-      sdkOmittedValue,
-    ) ? this.archivedByActorId : archivedByActorId as String?,
-    attributes: identical(attributes, sdkOmittedValue) ? this.attributes : attributes as Map<String, String>?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    createdByActorId: identical(
-      createdByActorId,
-      sdkOmittedValue,
-    ) ? this.createdByActorId : createdByActorId as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    issuerId: identical(issuerId, sdkOmittedValue) ? this.issuerId : issuerId as String,
-    issuerName: identical(issuerName, sdkOmittedValue) ? this.issuerName : issuerName as String?,
-    match: identical(match, sdkOmittedValue) ? this.match : match as BetaRuleMatch,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    oauthScope: identical(oauthScope, sdkOmittedValue) ? this.oauthScope : oauthScope as String,
-    target: identical(target, sdkOmittedValue) ? this.target : target as BetaServiceAccountTarget,
-    tokenLifetimeSeconds: identical(
-      tokenLifetimeSeconds,
-      sdkOmittedValue,
-    ) ? this.tokenLifetimeSeconds : tokenLifetimeSeconds as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaFederationRuleType,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    updatedByActorId: identical(
-      updatedByActorId,
-      sdkOmittedValue,
-    ) ? this.updatedByActorId : updatedByActorId as String?,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String?,
-    workspaceIds: identical(workspaceIds, sdkOmittedValue) ? this.workspaceIds : workspaceIds as List<String>,
-  );
+  }) =>
+      BetaFederationRule(
+        appliesToAllWorkspaces: identical(
+          appliesToAllWorkspaces,
+          sdkOmittedValue,
+        )
+            ? this.appliesToAllWorkspaces
+            : appliesToAllWorkspaces as bool,
+        archivedAt: identical(archivedAt, sdkOmittedValue)
+            ? this.archivedAt
+            : archivedAt as String?,
+        archivedByActorId: identical(
+          archivedByActorId,
+          sdkOmittedValue,
+        )
+            ? this.archivedByActorId
+            : archivedByActorId as String?,
+        attributes: identical(attributes, sdkOmittedValue)
+            ? this.attributes
+            : attributes as Map<String, String>?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        createdByActorId: identical(
+          createdByActorId,
+          sdkOmittedValue,
+        )
+            ? this.createdByActorId
+            : createdByActorId as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        issuerId: identical(issuerId, sdkOmittedValue)
+            ? this.issuerId
+            : issuerId as String,
+        issuerName: identical(issuerName, sdkOmittedValue)
+            ? this.issuerName
+            : issuerName as String?,
+        match: identical(match, sdkOmittedValue)
+            ? this.match
+            : match as BetaRuleMatch,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        oauthScope: identical(oauthScope, sdkOmittedValue)
+            ? this.oauthScope
+            : oauthScope as String,
+        target: identical(target, sdkOmittedValue)
+            ? this.target
+            : target as BetaServiceAccountTarget,
+        tokenLifetimeSeconds: identical(
+          tokenLifetimeSeconds,
+          sdkOmittedValue,
+        )
+            ? this.tokenLifetimeSeconds
+            : tokenLifetimeSeconds as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaFederationRuleType,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        updatedByActorId: identical(
+          updatedByActorId,
+          sdkOmittedValue,
+        )
+            ? this.updatedByActorId
+            : updatedByActorId as String?,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String?,
+        workspaceIds: identical(workspaceIds, sdkOmittedValue)
+            ? this.workspaceIds
+            : workspaceIds as List<String>,
+      );
 
-  factory BetaFederationRule.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaFederationRule(
-    appliesToAllWorkspaces: sdkRequired<bool>(json['applies_to_all_workspaces'] as bool?, 'applies_to_all_workspaces'),
-    archivedAt: json['archived_at'] as String?,
-    archivedByActorId: json['archived_by_actor_id'] as String?,
-    attributes: json['attributes'] == null ? null : Map<String, dynamic>.from(json['attributes'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    createdByActorId: json['created_by_actor_id'] as String?,
-    description: json['description'] as String?,
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    issuerId: sdkRequired<String>(json['issuer_id'] as String?, 'issuer_id'),
-    issuerName: json['issuer_name'] as String?,
-    match: sdkRequired<BetaRuleMatch>(
-      json['match'] != null ? BetaRuleMatch.fromJson(json['match'] as Map<String, dynamic>) : null,
-      'match',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    oauthScope: sdkRequired<String>(json['oauth_scope'] as String?, 'oauth_scope'),
-    target: sdkRequired<BetaServiceAccountTarget>(
-      json['target'] != null ? BetaServiceAccountTarget.fromJson(json['target'] as Map<String, dynamic>) : null,
-      'target',
-    ),
-    tokenLifetimeSeconds: sdkRequired<int>((json['token_lifetime_seconds'] as num?)?.toInt(), 'token_lifetime_seconds'),
-    type: sdkRequired<BetaFederationRuleType>(
-      json['type'] != null ? BetaFederationRuleType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    updatedByActorId: json['updated_by_actor_id'] as String?,
-    workspaceId: json['workspace_id'] as String?,
-    workspaceIds: sdkRequired<List<String>>(
-      (json['workspace_ids'] as List?)?.map((e) => e as String).toList(),
-      'workspace_ids',
-    ),
-  ), json);
+  factory BetaFederationRule.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFederationRule(
+            appliesToAllWorkspaces: sdkRequired<bool>(
+                json['applies_to_all_workspaces'] as bool?,
+                'applies_to_all_workspaces'),
+            archivedAt: json['archived_at'] as String?,
+            archivedByActorId: json['archived_by_actor_id'] as String?,
+            attributes: json['attributes'] == null
+                ? null
+                : Map<String, dynamic>.from(json['attributes'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            createdByActorId: json['created_by_actor_id'] as String?,
+            description: json['description'] as String?,
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            issuerId:
+                sdkRequired<String>(json['issuer_id'] as String?, 'issuer_id'),
+            issuerName: json['issuer_name'] as String?,
+            match: sdkRequired<BetaRuleMatch>(
+              json['match'] != null
+                  ? BetaRuleMatch.fromJson(
+                      json['match'] as Map<String, dynamic>)
+                  : null,
+              'match',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            oauthScope: sdkRequired<String>(
+                json['oauth_scope'] as String?, 'oauth_scope'),
+            target: sdkRequired<BetaServiceAccountTarget>(
+              json['target'] != null
+                  ? BetaServiceAccountTarget.fromJson(
+                      json['target'] as Map<String, dynamic>)
+                  : null,
+              'target',
+            ),
+            tokenLifetimeSeconds: sdkRequired<int>(
+                (json['token_lifetime_seconds'] as num?)?.toInt(),
+                'token_lifetime_seconds'),
+            type: sdkRequired<BetaFederationRuleType>(
+              json['type'] != null
+                  ? BetaFederationRuleType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            updatedByActorId: json['updated_by_actor_id'] as String?,
+            workspaceId: json['workspace_id'] as String?,
+            workspaceIds: sdkRequired<List<String>>(
+              (json['workspace_ids'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'workspace_ids',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'applies_to_all_workspaces': appliesToAllWorkspaces,
-    'archived_at': archivedAt,
-    'archived_by_actor_id': archivedByActorId,
-    'attributes': attributes,
-    'created_at': createdAt,
-    'created_by_actor_id': createdByActorId,
-    'description': description,
-    'id': id,
-    'issuer_id': issuerId,
-    'issuer_name': issuerName,
-    'match': match.toJson(),
-    'name': name,
-    'oauth_scope': oauthScope,
-    'target': target.toJson(),
-    'token_lifetime_seconds': tokenLifetimeSeconds,
-    'type': type.toJson(),
-    'updated_at': updatedAt,
-    'updated_by_actor_id': updatedByActorId,
-    'workspace_id': workspaceId,
-    'workspace_ids': workspaceIds,
-  };
+        'applies_to_all_workspaces': appliesToAllWorkspaces,
+        'archived_at': archivedAt,
+        'archived_by_actor_id': archivedByActorId,
+        'attributes': attributes,
+        'created_at': createdAt,
+        'created_by_actor_id': createdByActorId,
+        'description': description,
+        'id': id,
+        'issuer_id': issuerId,
+        'issuer_name': issuerName,
+        'match': match.toJson(),
+        'name': name,
+        'oauth_scope': oauthScope,
+        'target': target.toJson(),
+        'token_lifetime_seconds': tokenLifetimeSeconds,
+        'type': type.toJson(),
+        'updated_at': updatedAt,
+        'updated_by_actor_id': updatedByActorId,
+        'workspace_id': workspaceId,
+        'workspace_ids': workspaceIds,
+      };
 }

@@ -5,25 +5,29 @@ part of 'inline.dart';
 
 // Inline operation models
 final class BetaManagedAgentsCredentialValidationType {
-
   final String value;
 
   const BetaManagedAgentsCredentialValidationType._(this.value);
 
   factory BetaManagedAgentsCredentialValidationType.fromJson(String value) =>
-    BetaManagedAgentsCredentialValidationType._(value);
+      BetaManagedAgentsCredentialValidationType._(value);
 
-  static const vaultCredentialValidation = BetaManagedAgentsCredentialValidationType._('vault_credential_validation');
+  static const vaultCredentialValidation =
+      BetaManagedAgentsCredentialValidationType._(
+          'vault_credential_validation');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is BetaManagedAgentsCredentialValidationType && other.value == value;
+  bool operator ==(Object other) =>
+      other is BetaManagedAgentsCredentialValidationType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum BetaManagedAgentsCronScheduleType {
@@ -31,14 +35,18 @@ enum BetaManagedAgentsCronScheduleType {
 
   static BetaManagedAgentsCronScheduleType fromJson(String value) {
     switch (value) {
-      case 'cron': return BetaManagedAgentsCronScheduleType.cron;
-      default: throw ArgumentError('Unknown BetaManagedAgentsCronScheduleType: $value');
+      case 'cron':
+        return BetaManagedAgentsCronScheduleType.cron;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsCronScheduleType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsCronScheduleType.cron: return 'cron';
+      case BetaManagedAgentsCronScheduleType.cron:
+        return 'cron';
     }
   }
 
@@ -51,14 +59,18 @@ enum BetaManagedAgentsCronScheduleParamsType {
 
   static BetaManagedAgentsCronScheduleParamsType fromJson(String value) {
     switch (value) {
-      case 'cron': return BetaManagedAgentsCronScheduleParamsType.cron;
-      default: throw ArgumentError('Unknown BetaManagedAgentsCronScheduleParamsType: $value');
+      case 'cron':
+        return BetaManagedAgentsCronScheduleParamsType.cron;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsCronScheduleParamsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsCronScheduleParamsType.cron: return 'cron';
+      case BetaManagedAgentsCronScheduleParamsType.cron:
+        return 'cron';
     }
   }
 
@@ -71,14 +83,17 @@ enum BetaManagedAgentsCustomSkillType {
 
   static BetaManagedAgentsCustomSkillType fromJson(String value) {
     switch (value) {
-      case 'custom': return BetaManagedAgentsCustomSkillType.custom;
-      default: throw ArgumentError('Unknown BetaManagedAgentsCustomSkillType: $value');
+      case 'custom':
+        return BetaManagedAgentsCustomSkillType.custom;
+      default:
+        throw ArgumentError('Unknown BetaManagedAgentsCustomSkillType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsCustomSkillType.custom: return 'custom';
+      case BetaManagedAgentsCustomSkillType.custom:
+        return 'custom';
     }
   }
 
@@ -91,14 +106,18 @@ enum BetaManagedAgentsCustomSkillParamsType {
 
   static BetaManagedAgentsCustomSkillParamsType fromJson(String value) {
     switch (value) {
-      case 'custom': return BetaManagedAgentsCustomSkillParamsType.custom;
-      default: throw ArgumentError('Unknown BetaManagedAgentsCustomSkillParamsType: $value');
+      case 'custom':
+        return BetaManagedAgentsCustomSkillParamsType.custom;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsCustomSkillParamsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsCustomSkillParamsType.custom: return 'custom';
+      case BetaManagedAgentsCustomSkillParamsType.custom:
+        return 'custom';
     }
   }
 
@@ -111,14 +130,17 @@ enum BetaManagedAgentsCustomToolType {
 
   static BetaManagedAgentsCustomToolType fromJson(String value) {
     switch (value) {
-      case 'custom': return BetaManagedAgentsCustomToolType.custom;
-      default: throw ArgumentError('Unknown BetaManagedAgentsCustomToolType: $value');
+      case 'custom':
+        return BetaManagedAgentsCustomToolType.custom;
+      default:
+        throw ArgumentError('Unknown BetaManagedAgentsCustomToolType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsCustomToolType.custom: return 'custom';
+      case BetaManagedAgentsCustomToolType.custom:
+        return 'custom';
     }
   }
 
@@ -131,14 +153,18 @@ enum BetaManagedAgentsCustomToolInputSchemaType {
 
   static BetaManagedAgentsCustomToolInputSchemaType fromJson(String value) {
     switch (value) {
-      case 'object': return BetaManagedAgentsCustomToolInputSchemaType.object;
-      default: throw ArgumentError('Unknown BetaManagedAgentsCustomToolInputSchemaType: $value');
+      case 'object':
+        return BetaManagedAgentsCustomToolInputSchemaType.object;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsCustomToolInputSchemaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsCustomToolInputSchemaType.object: return 'object';
+      case BetaManagedAgentsCustomToolInputSchemaType.object:
+        return 'object';
     }
   }
 
@@ -151,14 +177,18 @@ enum BetaManagedAgentsCustomToolParamsType {
 
   static BetaManagedAgentsCustomToolParamsType fromJson(String value) {
     switch (value) {
-      case 'custom': return BetaManagedAgentsCustomToolParamsType.custom;
-      default: throw ArgumentError('Unknown BetaManagedAgentsCustomToolParamsType: $value');
+      case 'custom':
+        return BetaManagedAgentsCustomToolParamsType.custom;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsCustomToolParamsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsCustomToolParamsType.custom: return 'custom';
+      case BetaManagedAgentsCustomToolParamsType.custom:
+        return 'custom';
     }
   }
 
@@ -167,44 +197,51 @@ enum BetaManagedAgentsCustomToolParamsType {
 }
 
 final class BetaManagedAgentsDeletedCredentialType {
-
   final String value;
 
   const BetaManagedAgentsDeletedCredentialType._(this.value);
 
   factory BetaManagedAgentsDeletedCredentialType.fromJson(String value) =>
-    BetaManagedAgentsDeletedCredentialType._(value);
+      BetaManagedAgentsDeletedCredentialType._(value);
 
-  static const vaultCredentialDeleted = BetaManagedAgentsDeletedCredentialType._('vault_credential_deleted');
+  static const vaultCredentialDeleted =
+      BetaManagedAgentsDeletedCredentialType._('vault_credential_deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaManagedAgentsDeletedCredentialType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaManagedAgentsDeletedCredentialType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class BetaManagedAgentsDeletedMemoryType {
-
   final String value;
 
   const BetaManagedAgentsDeletedMemoryType._(this.value);
 
-  factory BetaManagedAgentsDeletedMemoryType.fromJson(String value) => BetaManagedAgentsDeletedMemoryType._(value);
+  factory BetaManagedAgentsDeletedMemoryType.fromJson(String value) =>
+      BetaManagedAgentsDeletedMemoryType._(value);
 
-  static const memoryDeleted = BetaManagedAgentsDeletedMemoryType._('memory_deleted');
+  static const memoryDeleted =
+      BetaManagedAgentsDeletedMemoryType._('memory_deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaManagedAgentsDeletedMemoryType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaManagedAgentsDeletedMemoryType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum BetaManagedAgentsDeletedMemoryStoreType {
@@ -212,14 +249,18 @@ enum BetaManagedAgentsDeletedMemoryStoreType {
 
   static BetaManagedAgentsDeletedMemoryStoreType fromJson(String value) {
     switch (value) {
-      case 'memory_store_deleted': return BetaManagedAgentsDeletedMemoryStoreType.memoryStoreDeleted;
-      default: throw ArgumentError('Unknown BetaManagedAgentsDeletedMemoryStoreType: $value');
+      case 'memory_store_deleted':
+        return BetaManagedAgentsDeletedMemoryStoreType.memoryStoreDeleted;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsDeletedMemoryStoreType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsDeletedMemoryStoreType.memoryStoreDeleted: return 'memory_store_deleted';
+      case BetaManagedAgentsDeletedMemoryStoreType.memoryStoreDeleted:
+        return 'memory_store_deleted';
     }
   }
 
@@ -228,63 +269,74 @@ enum BetaManagedAgentsDeletedMemoryStoreType {
 }
 
 final class BetaManagedAgentsDeletedSessionType {
-
   final String value;
 
   const BetaManagedAgentsDeletedSessionType._(this.value);
 
-  factory BetaManagedAgentsDeletedSessionType.fromJson(String value) => BetaManagedAgentsDeletedSessionType._(value);
+  factory BetaManagedAgentsDeletedSessionType.fromJson(String value) =>
+      BetaManagedAgentsDeletedSessionType._(value);
 
-  static const sessionDeleted = BetaManagedAgentsDeletedSessionType._('session_deleted');
+  static const sessionDeleted =
+      BetaManagedAgentsDeletedSessionType._('session_deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaManagedAgentsDeletedSessionType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaManagedAgentsDeletedSessionType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class BetaManagedAgentsDeletedVaultType {
-
   final String value;
 
   const BetaManagedAgentsDeletedVaultType._(this.value);
 
-  factory BetaManagedAgentsDeletedVaultType.fromJson(String value) => BetaManagedAgentsDeletedVaultType._(value);
+  factory BetaManagedAgentsDeletedVaultType.fromJson(String value) =>
+      BetaManagedAgentsDeletedVaultType._(value);
 
-  static const vaultDeleted = BetaManagedAgentsDeletedVaultType._('vault_deleted');
+  static const vaultDeleted =
+      BetaManagedAgentsDeletedVaultType._('vault_deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaManagedAgentsDeletedVaultType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaManagedAgentsDeletedVaultType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class BetaManagedAgentsDeleteSessionResourceType {
-
   final String value;
 
   const BetaManagedAgentsDeleteSessionResourceType._(this.value);
 
   factory BetaManagedAgentsDeleteSessionResourceType.fromJson(String value) =>
-    BetaManagedAgentsDeleteSessionResourceType._(value);
+      BetaManagedAgentsDeleteSessionResourceType._(value);
 
-  static const sessionResourceDeleted = BetaManagedAgentsDeleteSessionResourceType._('session_resource_deleted');
+  static const sessionResourceDeleted =
+      BetaManagedAgentsDeleteSessionResourceType._('session_resource_deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is BetaManagedAgentsDeleteSessionResourceType && other.value == value;
+  bool operator ==(Object other) =>
+      other is BetaManagedAgentsDeleteSessionResourceType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

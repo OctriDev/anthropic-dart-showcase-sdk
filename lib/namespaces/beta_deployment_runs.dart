@@ -6,6 +6,7 @@ part of '../anthropic.dart';
 class BetaDeploymentRunsNamespace {
   final ClientConfig _config;
   BetaDeploymentRunsNamespace(ClientConfig config) : _config = config;
+
   /// Lists deployment runs in the selected Workspace, sorted with the most recent runs first. Filter by deployment,
   /// trigger type, error state, or creation time, and use `page` to continue through the results. The response includes
   /// a `next_page` cursor when another page is available.
@@ -89,5 +90,4 @@ class BetaDeploymentRunsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -9,18 +9,27 @@ class CountMessageTokensResponse implements SdkJsonModel {
 
   const CountMessageTokensResponse({required this.inputTokens});
 
-  CountMessageTokensResponse Function({int inputTokens}) get copyWith => _copyWith;
+  CountMessageTokensResponse Function({int inputTokens}) get copyWith =>
+      _copyWith;
 
-  CountMessageTokensResponse _copyWith({Object? inputTokens = sdkOmittedValue}) => CountMessageTokensResponse(
-    inputTokens: identical(inputTokens, sdkOmittedValue) ? this.inputTokens : inputTokens as int,
-  );
+  CountMessageTokensResponse _copyWith(
+          {Object? inputTokens = sdkOmittedValue}) =>
+      CountMessageTokensResponse(
+        inputTokens: identical(inputTokens, sdkOmittedValue)
+            ? this.inputTokens
+            : inputTokens as int,
+      );
 
-  factory CountMessageTokensResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CountMessageTokensResponse(
-    inputTokens: sdkRequired<int>((json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
-  ), json);
+  factory CountMessageTokensResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CountMessageTokensResponse(
+            inputTokens: sdkRequired<int>(
+                (json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'input_tokens': inputTokens,
-  };
+        'input_tokens': inputTokens,
+      };
 }

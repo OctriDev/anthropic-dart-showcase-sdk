@@ -7,31 +7,46 @@ class ResponseToolReferenceBlock implements SdkJsonModel {
   final String toolName;
   final ResponseToolReferenceBlockType type;
 
-  const ResponseToolReferenceBlock({required this.toolName, required this.type});
+  const ResponseToolReferenceBlock(
+      {required this.toolName, required this.type});
 
-  ResponseToolReferenceBlock Function({String toolName, ResponseToolReferenceBlockType type}) get copyWith => _copyWith;
+  ResponseToolReferenceBlock Function(
+      {String toolName,
+      ResponseToolReferenceBlockType type}) get copyWith => _copyWith;
 
   ResponseToolReferenceBlock _copyWith({
     Object? toolName = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseToolReferenceBlock(
-    toolName: identical(toolName, sdkOmittedValue) ? this.toolName : toolName as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseToolReferenceBlockType,
-  );
+  }) =>
+      ResponseToolReferenceBlock(
+        toolName: identical(toolName, sdkOmittedValue)
+            ? this.toolName
+            : toolName as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseToolReferenceBlockType,
+      );
 
-  factory ResponseToolReferenceBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseToolReferenceBlock(
-    toolName: sdkRequired<String>(json['tool_name'] as String?, 'tool_name'),
-    type: sdkRequired<ResponseToolReferenceBlockType>(
-      json['type'] != null ? ResponseToolReferenceBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseToolReferenceBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseToolReferenceBlock(
+            toolName:
+                sdkRequired<String>(json['tool_name'] as String?, 'tool_name'),
+            type: sdkRequired<ResponseToolReferenceBlockType>(
+              json['type'] != null
+                  ? ResponseToolReferenceBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'tool_name': toolName,
-    'type': type.toJson(),
-  };
+        'tool_name': toolName,
+        'type': type.toJson(),
+      };
 }
 
 class ResponseToolSearchToolResultBlock implements SdkJsonModel {
@@ -39,7 +54,8 @@ class ResponseToolSearchToolResultBlock implements SdkJsonModel {
   final String toolUseId;
   final ResponseToolSearchToolResultBlockType type;
 
-  const ResponseToolSearchToolResultBlock({required this.content, required this.toolUseId, required this.type});
+  const ResponseToolSearchToolResultBlock(
+      {required this.content, required this.toolUseId, required this.type});
 
   ResponseToolSearchToolResultBlock Function({
     ResponseToolSearchToolResultBlockContent content,
@@ -51,76 +67,105 @@ class ResponseToolSearchToolResultBlock implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? toolUseId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseToolSearchToolResultBlock(
-    content: identical(content, sdkOmittedValue) ? this.content : content as ResponseToolSearchToolResultBlockContent,
-    toolUseId: identical(toolUseId, sdkOmittedValue) ? this.toolUseId : toolUseId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseToolSearchToolResultBlockType,
-  );
+  }) =>
+      ResponseToolSearchToolResultBlock(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as ResponseToolSearchToolResultBlockContent,
+        toolUseId: identical(toolUseId, sdkOmittedValue)
+            ? this.toolUseId
+            : toolUseId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseToolSearchToolResultBlockType,
+      );
 
-  factory ResponseToolSearchToolResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseToolSearchToolResultBlock(
-    content: sdkRequired<ResponseToolSearchToolResultBlockContent>(
-      json['content'] != null ? ResponseToolSearchToolResultBlockContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    toolUseId: sdkRequired<String>(json['tool_use_id'] as String?, 'tool_use_id'),
-    type: sdkRequired<ResponseToolSearchToolResultBlockType>(
-      json['type'] != null ? ResponseToolSearchToolResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseToolSearchToolResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseToolSearchToolResultBlock(
+            content: sdkRequired<ResponseToolSearchToolResultBlockContent>(
+              json['content'] != null
+                  ? ResponseToolSearchToolResultBlockContent.fromJson(
+                      json['content'])
+                  : null,
+              'content',
+            ),
+            toolUseId: sdkRequired<String>(
+                json['tool_use_id'] as String?, 'tool_use_id'),
+            type: sdkRequired<ResponseToolSearchToolResultBlockType>(
+              json['type'] != null
+                  ? ResponseToolSearchToolResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content.toJson(),
-    'tool_use_id': toolUseId,
-    'type': type.toJson(),
-  };
+        'content': content.toJson(),
+        'tool_use_id': toolUseId,
+        'type': type.toJson(),
+      };
 }
 
 sealed class ResponseToolSearchToolResultBlockContent extends SdkUnion {
   const ResponseToolSearchToolResultBlockContent();
   factory ResponseToolSearchToolResultBlockContent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<ResponseToolSearchToolResultBlockContent>(json, [
-        () => ResponseToolSearchToolResultBlockContentError(ResponseToolSearchToolResultError.fromJson(json)),
-        () => ResponseToolSearchToolResultBlockContentResponseToolSearchToolSearchResultBlock(
-          ResponseToolSearchToolSearchResultBlock.fromJson(json)
-        ),
+      final closest =
+          sdkClosestMember<ResponseToolSearchToolResultBlockContent>(json, [
+        () => ResponseToolSearchToolResultBlockContentError(
+            ResponseToolSearchToolResultError.fromJson(json)),
+        () =>
+            ResponseToolSearchToolResultBlockContentResponseToolSearchToolSearchResultBlock(
+                ResponseToolSearchToolSearchResultBlock.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "tool_search_tool_result_error",
-        "tool_search_tool_search_result",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "tool_search_tool_result_error",
+          "tool_search_tool_search_result",
+        }.contains(json["type"])) {
       return UnknownResponseToolSearchToolResultBlockContent(json);
     }
-    throw FormatException("No variant matched for ResponseToolSearchToolResultBlockContent");
+    throw FormatException(
+        "No variant matched for ResponseToolSearchToolResultBlockContent");
   }
 }
 
-final class ResponseToolSearchToolResultBlockContentError extends ResponseToolSearchToolResultBlockContent {
+final class ResponseToolSearchToolResultBlockContentError
+    extends ResponseToolSearchToolResultBlockContent {
   final ResponseToolSearchToolResultError value;
   const ResponseToolSearchToolResultBlockContentError(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponseToolSearchToolResultBlockContentResponseToolSearchToolSearchResultBlock
-  extends ResponseToolSearchToolResultBlockContent {
+    extends ResponseToolSearchToolResultBlockContent {
   final ResponseToolSearchToolSearchResultBlock value;
-  const ResponseToolSearchToolResultBlockContentResponseToolSearchToolSearchResultBlock(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponseToolSearchToolResultBlockContentResponseToolSearchToolSearchResultBlock(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ResponseToolSearchToolResultBlockContent] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownResponseToolSearchToolResultBlockContent extends ResponseToolSearchToolResultBlockContent {
+final class UnknownResponseToolSearchToolResultBlockContent
+    extends ResponseToolSearchToolResultBlockContent {
   final Map<String, dynamic> raw;
   const UnknownResponseToolSearchToolResultBlockContent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class ResponseToolSearchToolResultError implements SdkJsonModel {
@@ -128,7 +173,10 @@ class ResponseToolSearchToolResultError implements SdkJsonModel {
   final String? errorMessage;
   final ResponseToolSearchToolResultErrorType type;
 
-  const ResponseToolSearchToolResultError({required this.errorCode, required this.errorMessage, required this.type});
+  const ResponseToolSearchToolResultError(
+      {required this.errorCode,
+      required this.errorMessage,
+      required this.type});
 
   ResponseToolSearchToolResultError Function({
     ToolSearchToolResultErrorCode errorCode,
@@ -140,38 +188,55 @@ class ResponseToolSearchToolResultError implements SdkJsonModel {
     Object? errorCode = sdkOmittedValue,
     Object? errorMessage = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseToolSearchToolResultError(
-    errorCode: identical(errorCode, sdkOmittedValue) ? this.errorCode : errorCode as ToolSearchToolResultErrorCode,
-    errorMessage: identical(errorMessage, sdkOmittedValue) ? this.errorMessage : errorMessage as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseToolSearchToolResultErrorType,
-  );
+  }) =>
+      ResponseToolSearchToolResultError(
+        errorCode: identical(errorCode, sdkOmittedValue)
+            ? this.errorCode
+            : errorCode as ToolSearchToolResultErrorCode,
+        errorMessage: identical(errorMessage, sdkOmittedValue)
+            ? this.errorMessage
+            : errorMessage as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseToolSearchToolResultErrorType,
+      );
 
-  factory ResponseToolSearchToolResultError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseToolSearchToolResultError(
-    errorCode: sdkRequired<ToolSearchToolResultErrorCode>(
-      json['error_code'] != null ? ToolSearchToolResultErrorCode.fromJson(json['error_code'] as String) : null,
-      'error_code',
-    ),
-    errorMessage: json['error_message'] as String?,
-    type: sdkRequired<ResponseToolSearchToolResultErrorType>(
-      json['type'] != null ? ResponseToolSearchToolResultErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseToolSearchToolResultError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseToolSearchToolResultError(
+            errorCode: sdkRequired<ToolSearchToolResultErrorCode>(
+              json['error_code'] != null
+                  ? ToolSearchToolResultErrorCode.fromJson(
+                      json['error_code'] as String)
+                  : null,
+              'error_code',
+            ),
+            errorMessage: json['error_message'] as String?,
+            type: sdkRequired<ResponseToolSearchToolResultErrorType>(
+              json['type'] != null
+                  ? ResponseToolSearchToolResultErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'error_code': errorCode.toJson(),
-    'error_message': errorMessage,
-    'type': type.toJson(),
-  };
+        'error_code': errorCode.toJson(),
+        'error_message': errorMessage,
+        'type': type.toJson(),
+      };
 }
 
 class ResponseToolSearchToolSearchResultBlock implements SdkJsonModel {
   final List<ResponseToolReferenceBlock> toolReferences;
   final ResponseToolSearchToolSearchResultBlockType type;
 
-  const ResponseToolSearchToolSearchResultBlock({required this.toolReferences, required this.type});
+  const ResponseToolSearchToolSearchResultBlock(
+      {required this.toolReferences, required this.type});
 
   ResponseToolSearchToolSearchResultBlock Function({
     List<ResponseToolReferenceBlock> toolReferences,
@@ -181,47 +246,64 @@ class ResponseToolSearchToolSearchResultBlock implements SdkJsonModel {
   ResponseToolSearchToolSearchResultBlock _copyWith({
     Object? toolReferences = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseToolSearchToolSearchResultBlock(
-    toolReferences: identical(
-      toolReferences,
-      sdkOmittedValue,
-    ) ? this.toolReferences : toolReferences as List<ResponseToolReferenceBlock>,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseToolSearchToolSearchResultBlockType,
-  );
+  }) =>
+      ResponseToolSearchToolSearchResultBlock(
+        toolReferences: identical(
+          toolReferences,
+          sdkOmittedValue,
+        )
+            ? this.toolReferences
+            : toolReferences as List<ResponseToolReferenceBlock>,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseToolSearchToolSearchResultBlockType,
+      );
 
-  factory ResponseToolSearchToolSearchResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseToolSearchToolSearchResultBlock(
-    toolReferences: sdkRequired<List<ResponseToolReferenceBlock>>(
-      (json['tool_references'] as List?)?.map(
-        (e) => ResponseToolReferenceBlock.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'tool_references',
-    ),
-    type: sdkRequired<ResponseToolSearchToolSearchResultBlockType>(
-      json['type'] != null ? ResponseToolSearchToolSearchResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseToolSearchToolSearchResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseToolSearchToolSearchResultBlock(
+            toolReferences: sdkRequired<List<ResponseToolReferenceBlock>>(
+              (json['tool_references'] as List?)
+                  ?.map((e) => ResponseToolReferenceBlock.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'tool_references',
+            ),
+            type: sdkRequired<ResponseToolSearchToolSearchResultBlockType>(
+              json['type'] != null
+                  ? ResponseToolSearchToolSearchResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'tool_references': toolReferences.map((item) => item.toJson()).toList(),
-    'type': type.toJson(),
-  };
+        'tool_references': toolReferences.map((item) => item.toJson()).toList(),
+        'type': type.toJson(),
+      };
 }
 
 sealed class ResponseToolUseBlockToolsetName extends SdkUnion {
   const ResponseToolUseBlockToolsetName();
   factory ResponseToolUseBlockToolsetName.fromJson(Object? json) {
-    if (json is String) { return ResponseToolUseBlockToolsetNameString(json); }
-    throw FormatException("No variant matched for ResponseToolUseBlockToolsetName");
+    if (json is String) {
+      return ResponseToolUseBlockToolsetNameString(json);
+    }
+    throw FormatException(
+        "No variant matched for ResponseToolUseBlockToolsetName");
   }
 }
 
-final class ResponseToolUseBlockToolsetNameString extends ResponseToolUseBlockToolsetName {
+final class ResponseToolUseBlockToolsetNameString
+    extends ResponseToolUseBlockToolsetName {
   final String value;
   const ResponseToolUseBlockToolsetNameString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class ResponseToolUseBlock implements SdkJsonModel {
@@ -229,6 +311,7 @@ class ResponseToolUseBlock implements SdkJsonModel {
   final String id;
   final Map<String, Object?> input;
   final String name;
+
   /// For a toolset member tool_use, the toolset family.
   final String? toolsetName;
   final ResponseToolUseBlockType type;
@@ -258,44 +341,61 @@ class ResponseToolUseBlock implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? toolsetName = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseToolUseBlock(
-    caller: identical(caller, sdkOmittedValue) ? this.caller : caller as ResponseToolUseBlockCaller,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    input: identical(input, sdkOmittedValue) ? this.input : input as Map<String, Object?>,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    toolsetName: identical(toolsetName, sdkOmittedValue) ? this.toolsetName : toolsetName as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseToolUseBlockType,
-  );
+  }) =>
+      ResponseToolUseBlock(
+        caller: identical(caller, sdkOmittedValue)
+            ? this.caller
+            : caller as ResponseToolUseBlockCaller,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as Map<String, Object?>,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        toolsetName: identical(toolsetName, sdkOmittedValue)
+            ? this.toolsetName
+            : toolsetName as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseToolUseBlockType,
+      );
 
-  factory ResponseToolUseBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseToolUseBlock(
-    caller: sdkRequired<ResponseToolUseBlockCaller>(
-      json['caller'] != null ? ResponseToolUseBlockCaller.fromJson(json['caller']) : null,
-      'caller',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    input: sdkRequired<Map<String, Object?>>(
-      json['input'] == null
-        ? null
-        : Map<String, dynamic>.from(json['input'] as Map).map((key, value) => MapEntry(key, value)),
-      'input',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    toolsetName: json['toolset_name'] as String?,
-    type: sdkRequired<ResponseToolUseBlockType>(
-      json['type'] != null ? ResponseToolUseBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseToolUseBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseToolUseBlock(
+            caller: sdkRequired<ResponseToolUseBlockCaller>(
+              json['caller'] != null
+                  ? ResponseToolUseBlockCaller.fromJson(json['caller'])
+                  : null,
+              'caller',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            input: sdkRequired<Map<String, Object?>>(
+              json['input'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['input'] as Map)
+                      .map((key, value) => MapEntry(key, value)),
+              'input',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            toolsetName: json['toolset_name'] as String?,
+            type: sdkRequired<ResponseToolUseBlockType>(
+              json['type'] != null
+                  ? ResponseToolUseBlockType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'caller': caller.toJson(),
-    'id': id,
-    'input': input,
-    'name': name,
-    if (toolsetName case final value?) 'toolset_name': value,
-    'type': type.toJson(),
-  };
+        'caller': caller.toJson(),
+        'id': id,
+        'input': input,
+        'name': name,
+        if (toolsetName case final value?) 'toolset_name': value,
+        'type': type.toJson(),
+      };
 }
 
 sealed class ResponseToolUseBlockCaller extends SdkUnion {
@@ -305,45 +405,57 @@ sealed class ResponseToolUseBlockCaller extends SdkUnion {
       final closest = sdkClosestMember<ResponseToolUseBlockCaller>(json, [
         () => ResponseToolUseBlockCallerDirect(DirectCaller.fromJson(json)),
         () => ResponseToolUseBlockCallerServer(ServerToolCaller.fromJson(json)),
-        () => ResponseToolUseBlockCallerServerCaller20260120(ServerToolCaller20260120.fromJson(json)),
+        () => ResponseToolUseBlockCallerServerCaller20260120(
+            ServerToolCaller20260120.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "code_execution_20250825",
-        "code_execution_20260120",
-        "direct",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "code_execution_20250825",
+          "code_execution_20260120",
+          "direct",
+        }.contains(json["type"])) {
       return UnknownResponseToolUseBlockCaller(json);
     }
     throw FormatException("No variant matched for ResponseToolUseBlockCaller");
   }
 }
 
-final class ResponseToolUseBlockCallerDirect extends ResponseToolUseBlockCaller {
+final class ResponseToolUseBlockCallerDirect
+    extends ResponseToolUseBlockCaller {
   final DirectCaller value;
   const ResponseToolUseBlockCallerDirect(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseToolUseBlockCallerServer extends ResponseToolUseBlockCaller {
+final class ResponseToolUseBlockCallerServer
+    extends ResponseToolUseBlockCaller {
   final ServerToolCaller value;
   const ResponseToolUseBlockCallerServer(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseToolUseBlockCallerServerCaller20260120 extends ResponseToolUseBlockCaller {
+final class ResponseToolUseBlockCallerServerCaller20260120
+    extends ResponseToolUseBlockCaller {
   final ServerToolCaller20260120 value;
   const ResponseToolUseBlockCallerServerCaller20260120(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ResponseToolUseBlockCaller] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownResponseToolUseBlockCaller extends ResponseToolUseBlockCaller {
+final class UnknownResponseToolUseBlockCaller
+    extends ResponseToolUseBlockCaller {
   final Map<String, dynamic> raw;
   const UnknownResponseToolUseBlockCaller(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

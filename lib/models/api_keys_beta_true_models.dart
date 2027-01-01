@@ -5,10 +5,13 @@ part of 'api_keys_beta_true.dart';
 
 class BetaListResponseApiKey implements SdkJsonModel {
   final List<BetaApiKey> data;
+
   /// First ID in the `data` list. Can be used as the `before_id` for the previous page.
   final String? firstId;
+
   /// Indicates if there are more results in the requested page direction.
   final bool hasMore;
+
   /// Last ID in the `data` list. Can be used as the `after_id` for the next page.
   final String? lastId;
 
@@ -31,28 +34,42 @@ class BetaListResponseApiKey implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
-  }) => BetaListResponseApiKey(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaApiKey>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-  );
+  }) =>
+      BetaListResponseApiKey(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaApiKey>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+      );
 
-  factory BetaListResponseApiKey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaListResponseApiKey(
-    data: sdkRequired<List<BetaApiKey>>(
-      (json['data'] as List?)?.map((e) => BetaApiKey.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: json['first_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-    lastId: json['last_id'] as String?,
-  ), json);
+  factory BetaListResponseApiKey.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaListResponseApiKey(
+            data: sdkRequired<List<BetaApiKey>>(
+              (json['data'] as List?)
+                  ?.map((e) => BetaApiKey.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId: json['first_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+            lastId: json['last_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'has_more': hasMore,
-    'last_id': lastId,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'has_more': hasMore,
+        'last_id': lastId,
+      };
 }

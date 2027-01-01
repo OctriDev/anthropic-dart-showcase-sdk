@@ -7,11 +7,13 @@ part of 'shared_beta_managed_agents.dart';
 /// the entry occupies the roster name `anthropic.advisor`.
 class BetaManagedAgentsAdvisorParams implements SdkJsonModel {
   final BetaManagedAgentsAdvisorParamsType type;
+
   /// A Claude model id. The model must be permitted as an advisor for this agent's model — see the
   /// sessions/threads/advisor spec.
   final String model;
 
-  const BetaManagedAgentsAdvisorParams({required this.type, required this.model});
+  const BetaManagedAgentsAdvisorParams(
+      {required this.type, required this.model});
 
   BetaManagedAgentsAdvisorParams Function({
     BetaManagedAgentsAdvisorParamsType type,
@@ -21,23 +23,31 @@ class BetaManagedAgentsAdvisorParams implements SdkJsonModel {
   BetaManagedAgentsAdvisorParams _copyWith({
     Object? type = sdkOmittedValue,
     Object? model = sdkOmittedValue,
-  }) => BetaManagedAgentsAdvisorParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsAdvisorParamsType,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-  );
+  }) =>
+      BetaManagedAgentsAdvisorParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsAdvisorParamsType,
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+      );
 
   factory BetaManagedAgentsAdvisorParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsAdvisorParams(
-    type: sdkRequired<BetaManagedAgentsAdvisorParamsType>(
-      json['type'] != null ? BetaManagedAgentsAdvisorParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsAdvisorParams(
+            type: sdkRequired<BetaManagedAgentsAdvisorParamsType>(
+              json['type'] != null
+                  ? BetaManagedAgentsAdvisorParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'model': model,
-  };
+        'type': type.toJson(),
+        'model': model,
+      };
 }

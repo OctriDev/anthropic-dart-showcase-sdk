@@ -5,12 +5,12 @@ part of 'beta_managed_agents.dart';
 
 /// Built-in agent tool identifier.
 final class BetaManagedAgentsAgentToolName {
-
   final String value;
 
   const BetaManagedAgentsAgentToolName._(this.value);
 
-  factory BetaManagedAgentsAgentToolName.fromJson(String value) => BetaManagedAgentsAgentToolName._(value);
+  factory BetaManagedAgentsAgentToolName.fromJson(String value) =>
+      BetaManagedAgentsAgentToolName._(value);
 
   static const bash = BetaManagedAgentsAgentToolName._('bash');
   static const edit = BetaManagedAgentsAgentToolName._('edit');
@@ -23,12 +23,15 @@ final class BetaManagedAgentsAgentToolName {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaManagedAgentsAgentToolName && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaManagedAgentsAgentToolName && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Input payload for the `bash` tool of the
@@ -38,15 +41,18 @@ final class BetaManagedAgentsAgentToolName {
 class BetaManagedAgentsAgentToolset20260401BashInput implements SdkJsonModel {
   /// Shell command to execute. Omit only when `restart` is true.
   final String? command;
+
   /// When true, restart the persistent bash session instead of
   /// running a command. Subsequent calls without `restart` will
   /// run against the fresh session.
   final bool? restart;
+
   /// Per-call timeout in milliseconds. Defaults to the
   /// runner-wide tool timeout when omitted or zero.
   final int? timeoutMs;
 
-  const BetaManagedAgentsAgentToolset20260401BashInput({this.command, this.restart, this.timeoutMs});
+  const BetaManagedAgentsAgentToolset20260401BashInput(
+      {this.command, this.restart, this.timeoutMs});
 
   BetaManagedAgentsAgentToolset20260401BashInput Function({
     String? command,
@@ -58,25 +64,35 @@ class BetaManagedAgentsAgentToolset20260401BashInput implements SdkJsonModel {
     Object? command = sdkOmittedValue,
     Object? restart = sdkOmittedValue,
     Object? timeoutMs = sdkOmittedValue,
-  }) => BetaManagedAgentsAgentToolset20260401BashInput(
-    command: identical(command, sdkOmittedValue) ? this.command : command as String?,
-    restart: identical(restart, sdkOmittedValue) ? this.restart : restart as bool?,
-    timeoutMs: identical(timeoutMs, sdkOmittedValue) ? this.timeoutMs : timeoutMs as int?,
-  );
+  }) =>
+      BetaManagedAgentsAgentToolset20260401BashInput(
+        command: identical(command, sdkOmittedValue)
+            ? this.command
+            : command as String?,
+        restart: identical(restart, sdkOmittedValue)
+            ? this.restart
+            : restart as bool?,
+        timeoutMs: identical(timeoutMs, sdkOmittedValue)
+            ? this.timeoutMs
+            : timeoutMs as int?,
+      );
 
-  factory BetaManagedAgentsAgentToolset20260401BashInput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsAgentToolset20260401BashInput(
-    command: json['command'] as String?,
-    restart: json['restart'] as bool?,
-    timeoutMs: (json['timeout_ms'] as num?)?.toInt(),
-  ), json);
+  factory BetaManagedAgentsAgentToolset20260401BashInput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsAgentToolset20260401BashInput(
+            command: json['command'] as String?,
+            restart: json['restart'] as bool?,
+            timeoutMs: (json['timeout_ms'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (command case final value?) 'command': value,
-    if (restart case final value?) 'restart': value,
-    if (timeoutMs case final value?) 'timeout_ms': value,
-  };
+        if (command case final value?) 'command': value,
+        if (restart case final value?) 'restart': value,
+        if (timeoutMs case final value?) 'timeout_ms': value,
+      };
 }
 
 /// Input payload for the `edit` tool. Performs a string
@@ -85,10 +101,13 @@ class BetaManagedAgentsAgentToolset20260401BashInput implements SdkJsonModel {
 class BetaManagedAgentsAgentToolset20260401EditInput implements SdkJsonModel {
   /// Path of the file to edit.
   final String filePath;
+
   /// Substring to find and replace.
   final String oldString;
+
   /// Replacement text.
   final String newString;
+
   /// When true, replace every occurrence of `old_string`
   /// instead of requiring a unique match.
   final bool? replaceAll;
@@ -112,28 +131,43 @@ class BetaManagedAgentsAgentToolset20260401EditInput implements SdkJsonModel {
     Object? oldString = sdkOmittedValue,
     Object? newString = sdkOmittedValue,
     Object? replaceAll = sdkOmittedValue,
-  }) => BetaManagedAgentsAgentToolset20260401EditInput(
-    filePath: identical(filePath, sdkOmittedValue) ? this.filePath : filePath as String,
-    oldString: identical(oldString, sdkOmittedValue) ? this.oldString : oldString as String,
-    newString: identical(newString, sdkOmittedValue) ? this.newString : newString as String,
-    replaceAll: identical(replaceAll, sdkOmittedValue) ? this.replaceAll : replaceAll as bool?,
-  );
+  }) =>
+      BetaManagedAgentsAgentToolset20260401EditInput(
+        filePath: identical(filePath, sdkOmittedValue)
+            ? this.filePath
+            : filePath as String,
+        oldString: identical(oldString, sdkOmittedValue)
+            ? this.oldString
+            : oldString as String,
+        newString: identical(newString, sdkOmittedValue)
+            ? this.newString
+            : newString as String,
+        replaceAll: identical(replaceAll, sdkOmittedValue)
+            ? this.replaceAll
+            : replaceAll as bool?,
+      );
 
-  factory BetaManagedAgentsAgentToolset20260401EditInput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsAgentToolset20260401EditInput(
-    filePath: sdkRequired<String>(json['file_path'] as String?, 'file_path'),
-    oldString: sdkRequired<String>(json['old_string'] as String?, 'old_string'),
-    newString: sdkRequired<String>(json['new_string'] as String?, 'new_string'),
-    replaceAll: json['replace_all'] as bool?,
-  ), json);
+  factory BetaManagedAgentsAgentToolset20260401EditInput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsAgentToolset20260401EditInput(
+            filePath:
+                sdkRequired<String>(json['file_path'] as String?, 'file_path'),
+            oldString: sdkRequired<String>(
+                json['old_string'] as String?, 'old_string'),
+            newString: sdkRequired<String>(
+                json['new_string'] as String?, 'new_string'),
+            replaceAll: json['replace_all'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'file_path': filePath,
-    'old_string': oldString,
-    'new_string': newString,
-    if (replaceAll case final value?) 'replace_all': value,
-  };
+        'file_path': filePath,
+        'old_string': oldString,
+        'new_string': newString,
+        if (replaceAll case final value?) 'replace_all': value,
+      };
 }
 
 /// Input payload for the `glob` tool. Returns paths matching a
@@ -143,33 +177,42 @@ class BetaManagedAgentsAgentToolset20260401GlobInput implements SdkJsonModel {
   /// are only permitted when the runner is configured to allow
   /// them.
   final String pattern;
+
   /// Optional directory root to search under. Defaults to the
   /// runner's working directory.
   final String? path;
 
-  const BetaManagedAgentsAgentToolset20260401GlobInput({required this.pattern, this.path});
+  const BetaManagedAgentsAgentToolset20260401GlobInput(
+      {required this.pattern, this.path});
 
-  BetaManagedAgentsAgentToolset20260401GlobInput Function({String pattern, String? path}) get copyWith => _copyWith;
+  BetaManagedAgentsAgentToolset20260401GlobInput Function(
+      {String pattern, String? path}) get copyWith => _copyWith;
 
   BetaManagedAgentsAgentToolset20260401GlobInput _copyWith({
     Object? pattern = sdkOmittedValue,
     Object? path = sdkOmittedValue,
-  }) => BetaManagedAgentsAgentToolset20260401GlobInput(
-    pattern: identical(pattern, sdkOmittedValue) ? this.pattern : pattern as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String?,
-  );
+  }) =>
+      BetaManagedAgentsAgentToolset20260401GlobInput(
+        pattern: identical(pattern, sdkOmittedValue)
+            ? this.pattern
+            : pattern as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String?,
+      );
 
-  factory BetaManagedAgentsAgentToolset20260401GlobInput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsAgentToolset20260401GlobInput(
-    pattern: sdkRequired<String>(json['pattern'] as String?, 'pattern'),
-    path: json['path'] as String?,
-  ), json);
+  factory BetaManagedAgentsAgentToolset20260401GlobInput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsAgentToolset20260401GlobInput(
+            pattern: sdkRequired<String>(json['pattern'] as String?, 'pattern'),
+            path: json['path'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'pattern': pattern,
-    if (path case final value?) 'path': value,
-  };
+        'pattern': pattern,
+        if (path case final value?) 'path': value,
+      };
 }
 
 /// Input payload for the `grep` tool. Searches file contents for
@@ -177,33 +220,42 @@ class BetaManagedAgentsAgentToolset20260401GlobInput implements SdkJsonModel {
 class BetaManagedAgentsAgentToolset20260401GrepInput implements SdkJsonModel {
   /// Regular expression to search for.
   final String pattern;
+
   /// Optional directory root to search under. Defaults to the
   /// runner's working directory.
   final String? path;
 
-  const BetaManagedAgentsAgentToolset20260401GrepInput({required this.pattern, this.path});
+  const BetaManagedAgentsAgentToolset20260401GrepInput(
+      {required this.pattern, this.path});
 
-  BetaManagedAgentsAgentToolset20260401GrepInput Function({String pattern, String? path}) get copyWith => _copyWith;
+  BetaManagedAgentsAgentToolset20260401GrepInput Function(
+      {String pattern, String? path}) get copyWith => _copyWith;
 
   BetaManagedAgentsAgentToolset20260401GrepInput _copyWith({
     Object? pattern = sdkOmittedValue,
     Object? path = sdkOmittedValue,
-  }) => BetaManagedAgentsAgentToolset20260401GrepInput(
-    pattern: identical(pattern, sdkOmittedValue) ? this.pattern : pattern as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String?,
-  );
+  }) =>
+      BetaManagedAgentsAgentToolset20260401GrepInput(
+        pattern: identical(pattern, sdkOmittedValue)
+            ? this.pattern
+            : pattern as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String?,
+      );
 
-  factory BetaManagedAgentsAgentToolset20260401GrepInput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsAgentToolset20260401GrepInput(
-    pattern: sdkRequired<String>(json['pattern'] as String?, 'pattern'),
-    path: json['path'] as String?,
-  ), json);
+  factory BetaManagedAgentsAgentToolset20260401GrepInput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsAgentToolset20260401GrepInput(
+            pattern: sdkRequired<String>(json['pattern'] as String?, 'pattern'),
+            path: json['path'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'pattern': pattern,
-    if (path case final value?) 'path': value,
-  };
+        'pattern': pattern,
+        if (path case final value?) 'path': value,
+      };
 }
 
 /// Input payload for the `read` tool. Reads file contents
@@ -212,12 +264,14 @@ class BetaManagedAgentsAgentToolset20260401GrepInput implements SdkJsonModel {
 class BetaManagedAgentsAgentToolset20260401ReadInput implements SdkJsonModel {
   /// Path of the file to read.
   final String filePath;
+
   /// Optional `[start_line, end_line]` 1-indexed inclusive
   /// range. When omitted the entire file is returned.
   /// `end_line` of 0 or negative means "to end of file".
   final List<int>? viewRange;
 
-  const BetaManagedAgentsAgentToolset20260401ReadInput({required this.filePath, this.viewRange});
+  const BetaManagedAgentsAgentToolset20260401ReadInput(
+      {required this.filePath, this.viewRange});
 
   BetaManagedAgentsAgentToolset20260401ReadInput Function({
     String filePath,
@@ -227,22 +281,33 @@ class BetaManagedAgentsAgentToolset20260401ReadInput implements SdkJsonModel {
   BetaManagedAgentsAgentToolset20260401ReadInput _copyWith({
     Object? filePath = sdkOmittedValue,
     Object? viewRange = sdkOmittedValue,
-  }) => BetaManagedAgentsAgentToolset20260401ReadInput(
-    filePath: identical(filePath, sdkOmittedValue) ? this.filePath : filePath as String,
-    viewRange: identical(viewRange, sdkOmittedValue) ? this.viewRange : viewRange as List<int>?,
-  );
+  }) =>
+      BetaManagedAgentsAgentToolset20260401ReadInput(
+        filePath: identical(filePath, sdkOmittedValue)
+            ? this.filePath
+            : filePath as String,
+        viewRange: identical(viewRange, sdkOmittedValue)
+            ? this.viewRange
+            : viewRange as List<int>?,
+      );
 
-  factory BetaManagedAgentsAgentToolset20260401ReadInput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsAgentToolset20260401ReadInput(
-    filePath: sdkRequired<String>(json['file_path'] as String?, 'file_path'),
-    viewRange: (json['view_range'] as List?)?.map((e) => (e as num).toInt()).toList(),
-  ), json);
+  factory BetaManagedAgentsAgentToolset20260401ReadInput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsAgentToolset20260401ReadInput(
+            filePath:
+                sdkRequired<String>(json['file_path'] as String?, 'file_path'),
+            viewRange: (json['view_range'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'file_path': filePath,
-    if (viewRange case final value?) 'view_range': value,
-  };
+        'file_path': filePath,
+        if (viewRange case final value?) 'view_range': value,
+      };
 }
 
 /// Input payload for the `write` tool. Writes (overwriting) the
@@ -250,30 +315,42 @@ class BetaManagedAgentsAgentToolset20260401ReadInput implements SdkJsonModel {
 class BetaManagedAgentsAgentToolset20260401WriteInput implements SdkJsonModel {
   /// Path of the file to write.
   final String filePath;
+
   /// Full file contents to write.
   final String content;
 
-  const BetaManagedAgentsAgentToolset20260401WriteInput({required this.filePath, required this.content});
+  const BetaManagedAgentsAgentToolset20260401WriteInput(
+      {required this.filePath, required this.content});
 
-  BetaManagedAgentsAgentToolset20260401WriteInput Function({String filePath, String content}) get copyWith => _copyWith;
+  BetaManagedAgentsAgentToolset20260401WriteInput Function(
+      {String filePath, String content}) get copyWith => _copyWith;
 
   BetaManagedAgentsAgentToolset20260401WriteInput _copyWith({
     Object? filePath = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => BetaManagedAgentsAgentToolset20260401WriteInput(
-    filePath: identical(filePath, sdkOmittedValue) ? this.filePath : filePath as String,
-    content: identical(content, sdkOmittedValue) ? this.content : content as String,
-  );
+  }) =>
+      BetaManagedAgentsAgentToolset20260401WriteInput(
+        filePath: identical(filePath, sdkOmittedValue)
+            ? this.filePath
+            : filePath as String,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String,
+      );
 
-  factory BetaManagedAgentsAgentToolset20260401WriteInput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsAgentToolset20260401WriteInput(
-    filePath: sdkRequired<String>(json['file_path'] as String?, 'file_path'),
-    content: sdkRequired<String>(json['content'] as String?, 'content'),
-  ), json);
+  factory BetaManagedAgentsAgentToolset20260401WriteInput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsAgentToolset20260401WriteInput(
+            filePath:
+                sdkRequired<String>(json['file_path'] as String?, 'file_path'),
+            content: sdkRequired<String>(json['content'] as String?, 'content'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'file_path': filePath,
-    'content': content,
-  };
+        'file_path': filePath,
+        'content': content,
+      };
 }

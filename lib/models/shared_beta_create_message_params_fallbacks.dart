@@ -7,23 +7,32 @@ sealed class BetaCreateMessageParamsFallbacks extends SdkUnion {
   const BetaCreateMessageParamsFallbacks();
   factory BetaCreateMessageParamsFallbacks.fromJson(Object? json) {
     if (json is List) {
-      return BetaCreateMessageParamsFallbacksList(
-        json.map((item) => BetaFallbackConfigV2.fromJson(item as Map<String, dynamic>)).toList()
-      );
+      return BetaCreateMessageParamsFallbacksList(json
+          .map((item) =>
+              BetaFallbackConfigV2.fromJson(item as Map<String, dynamic>))
+          .toList());
     }
-    try { return BetaCreateMessageParamsFallbacksDefault(Default.fromJson(json as String)); } catch (_) {}
-    throw FormatException("No variant matched for BetaCreateMessageParamsFallbacks");
+    try {
+      return BetaCreateMessageParamsFallbacksDefault(
+          Default.fromJson(json as String));
+    } catch (_) {}
+    throw FormatException(
+        "No variant matched for BetaCreateMessageParamsFallbacks");
   }
 }
 
-final class BetaCreateMessageParamsFallbacksList extends BetaCreateMessageParamsFallbacks {
+final class BetaCreateMessageParamsFallbacksList
+    extends BetaCreateMessageParamsFallbacks {
   final List<BetaFallbackConfigV2> value;
   const BetaCreateMessageParamsFallbacksList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
-final class BetaCreateMessageParamsFallbacksDefault extends BetaCreateMessageParamsFallbacks {
+final class BetaCreateMessageParamsFallbacksDefault
+    extends BetaCreateMessageParamsFallbacks {
   final Default value;
   const BetaCreateMessageParamsFallbacksDefault(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

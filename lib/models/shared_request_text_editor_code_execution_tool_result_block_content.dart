@@ -3,74 +3,83 @@
 
 part of 'shared_request_text.dart';
 
-sealed class RequestTextEditorCodeExecutionToolResultBlockContent extends SdkUnion {
+sealed class RequestTextEditorCodeExecutionToolResultBlockContent
+    extends SdkUnion {
   const RequestTextEditorCodeExecutionToolResultBlockContent();
-  factory RequestTextEditorCodeExecutionToolResultBlockContent.fromJson(Object? json) {
+  factory RequestTextEditorCodeExecutionToolResultBlockContent.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<RequestTextEditorCodeExecutionToolResultBlockContent>(json, [
+      final closest = sdkClosestMember<
+          RequestTextEditorCodeExecutionToolResultBlockContent>(json, [
         () => RequestTextEditorCodeExecutionToolResultBlockContentError(
-          RequestTextEditorCodeExecutionToolResultError.fromJson(json)
-        ),
+            RequestTextEditorCodeExecutionToolResultError.fromJson(json)),
         () => RequestTextEditorCodeExecutionToolResultBlockContentView(
-          RequestTextEditorCodeExecutionViewResultBlock.fromJson(json)
-        ),
+            RequestTextEditorCodeExecutionViewResultBlock.fromJson(json)),
         () => RequestTextEditorCodeExecutionToolResultBlockContentCreate(
-          RequestTextEditorCodeExecutionCreateResultBlock.fromJson(json)
-        ),
+            RequestTextEditorCodeExecutionCreateResultBlock.fromJson(json)),
         () => RequestTextEditorCodeExecutionToolResultBlockContentStrReplace(
-          RequestTextEditorCodeExecutionStrReplaceResultBlock.fromJson(json)
-        ),
+            RequestTextEditorCodeExecutionStrReplaceResultBlock.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "text_editor_code_execution_tool_result_error",
-        "text_editor_code_execution_view_result",
-        "text_editor_code_execution_create_result",
-        "text_editor_code_execution_str_replace_result",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "text_editor_code_execution_tool_result_error",
+          "text_editor_code_execution_view_result",
+          "text_editor_code_execution_create_result",
+          "text_editor_code_execution_str_replace_result",
+        }.contains(json["type"])) {
       return UnknownRequestTextEditorCodeExecutionToolResultBlockContent(json);
     }
-    throw FormatException("No variant matched for RequestTextEditorCodeExecutionToolResultBlockContent");
+    throw FormatException(
+        "No variant matched for RequestTextEditorCodeExecutionToolResultBlockContent");
   }
 }
 
 final class RequestTextEditorCodeExecutionToolResultBlockContentError
-  extends RequestTextEditorCodeExecutionToolResultBlockContent {
+    extends RequestTextEditorCodeExecutionToolResultBlockContent {
   final RequestTextEditorCodeExecutionToolResultError value;
   const RequestTextEditorCodeExecutionToolResultBlockContentError(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RequestTextEditorCodeExecutionToolResultBlockContentView
-  extends RequestTextEditorCodeExecutionToolResultBlockContent {
+    extends RequestTextEditorCodeExecutionToolResultBlockContent {
   final RequestTextEditorCodeExecutionViewResultBlock value;
   const RequestTextEditorCodeExecutionToolResultBlockContentView(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RequestTextEditorCodeExecutionToolResultBlockContentCreate
-  extends RequestTextEditorCodeExecutionToolResultBlockContent {
+    extends RequestTextEditorCodeExecutionToolResultBlockContent {
   final RequestTextEditorCodeExecutionCreateResultBlock value;
   const RequestTextEditorCodeExecutionToolResultBlockContentCreate(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RequestTextEditorCodeExecutionToolResultBlockContentStrReplace
-  extends RequestTextEditorCodeExecutionToolResultBlockContent {
+    extends RequestTextEditorCodeExecutionToolResultBlockContent {
   final RequestTextEditorCodeExecutionStrReplaceResultBlock value;
-  const RequestTextEditorCodeExecutionToolResultBlockContentStrReplace(this.value);
-  @override Object? toJson() => value.toJson();
+  const RequestTextEditorCodeExecutionToolResultBlockContentStrReplace(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestTextEditorCodeExecutionToolResultBlockContent] whose `type` names no branch this SDK knows, kept as
 /// received.
 final class UnknownRequestTextEditorCodeExecutionToolResultBlockContent
-  extends RequestTextEditorCodeExecutionToolResultBlockContent {
+    extends RequestTextEditorCodeExecutionToolResultBlockContent {
   final Map<String, dynamic> raw;
   const UnknownRequestTextEditorCodeExecutionToolResultBlockContent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

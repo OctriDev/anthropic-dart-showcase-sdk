@@ -30,15 +30,15 @@ import '../types.dart';
 /// [maxJwtLifetimeSeconds] Maximum allowed iat→exp spread for assertions from
 ///   this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h).
 ///   Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
-Future<BetaFederationIssuer>
-    createBetaOrganizationsFederationIssuers(ClientConfig config,
-        {required String issuerUrl,
-        required String name,
-        List<String>? anthropicBeta,
-        bool? checkJti,
-        BetaFederationIssuerCreateParamsJwks? jwks,
-        int? maxJwtLifetimeSeconds,
-        RequestOptions? requestOptions}) async {
+Future<BetaFederationIssuer> createBetaOrganizationsFederationIssuers(
+    ClientConfig config,
+    {required String issuerUrl,
+    required String name,
+    List<String>? anthropicBeta,
+    bool? checkJti,
+    BetaFederationIssuerCreateParamsJwks? jwks,
+    int? maxJwtLifetimeSeconds,
+    RequestOptions? requestOptions}) async {
   validateLength('issuer_url', issuerUrl, min: 1);
   validateLength('name', name, min: 1, max: 255);
 
@@ -52,27 +52,45 @@ Future<BetaFederationIssuer>
             'jwks': SdkUtils.optional(jwks),
             'max_jwt_lifetime_seconds': SdkUtils.optional(maxJwtLifetimeSeconds)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'createBetaOrganizationsFederationIssuers',
-          fromJsonRaw: (value) => BetaFederationIssuer.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaFederationIssuer.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -87,13 +105,13 @@ Future<BetaFederationIssuer>
 /// [anthropicBeta] Optional header to specify the beta version(s) you want to
 ///   use. To use multiple betas, use a comma separated list like `beta1,beta2` or
 ///   specify the header multiple times for each beta.
-Future<BetaFederationIssuerListResponse>
-    listBetaOrganizationsFederationIssuers(ClientConfig config,
-        {int? limit,
-        String? page,
-        bool? includeArchived,
-        List<String>? anthropicBeta,
-        RequestOptions? requestOptions}) async {
+Future<BetaFederationIssuerListResponse> listBetaOrganizationsFederationIssuers(
+    ClientConfig config,
+    {int? limit,
+    String? page,
+    bool? includeArchived,
+    List<String>? anthropicBeta,
+    RequestOptions? requestOptions}) async {
   if (limit != null) {
     validateRange('limit', limit, min: 1, max: 100);
   }
@@ -106,27 +124,45 @@ Future<BetaFederationIssuerListResponse>
             'page': page,
             'include_archived': includeArchived
           },
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'listBetaOrganizationsFederationIssuers',
-          fromJsonRaw: (value) => BetaFederationIssuerListResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaFederationIssuerListResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -142,28 +178,32 @@ Future<BetaFederationIssuerListResponse>
 ///   use. To use multiple betas, use a comma separated list like `beta1,beta2` or
 ///   specify the header multiple times for each beta.
 Stream<BetaFederationIssuer> listBetaOrganizationsFederationIssuersPaginated(
-  ClientConfig config,
-  {int? limit, String? page, bool? includeArchived, List<String>? anthropicBeta, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listBetaOrganizationsFederationIssuersPages(
-      config,
-      limit: limit,
-      page: page,
-      includeArchived: includeArchived,
-      anthropicBeta: anthropicBeta,
-      requestOptions: requestOptions,
-    )
-  ) {
+    ClientConfig config,
+    {int? limit,
+    String? page,
+    bool? includeArchived,
+    List<String>? anthropicBeta,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listBetaOrganizationsFederationIssuersPages(
+    config,
+    limit: limit,
+    page: page,
+    includeArchived: includeArchived,
+    anthropicBeta: anthropicBeta,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listBetaOrganizationsFederationIssuersPaginated], each with the answer it came in.
-Stream<SdkPage<BetaFederationIssuerListResponse, BetaFederationIssuer>> listBetaOrganizationsFederationIssuersPages(
-  ClientConfig config,
-  {int? limit, String? page, bool? includeArchived, List<String>? anthropicBeta, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<BetaFederationIssuerListResponse, BetaFederationIssuer>>
+    listBetaOrganizationsFederationIssuersPages(ClientConfig config,
+        {int? limit,
+        String? page,
+        bool? includeArchived,
+        List<String>? anthropicBeta,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await listBetaOrganizationsFederationIssuers(
@@ -192,37 +232,56 @@ Stream<SdkPage<BetaFederationIssuerListResponse, BetaFederationIssuer>> listBeta
 /// [anthropicBeta] Optional header to specify the beta version(s) you want to
 ///   use. To use multiple betas, use a comma separated list like `beta1,beta2` or
 ///   specify the header multiple times for each beta.
-Future<BetaFederationIssuer>
-    retrieveBetaOrganizationsFederationIssuers(ClientConfig config,
-        {required String federationIssuerId,
-        List<String>? anthropicBeta,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaFederationIssuer>('GET',
+Future<BetaFederationIssuer> retrieveBetaOrganizationsFederationIssuers(
+    ClientConfig config,
+    {required String federationIssuerId,
+    List<String>? anthropicBeta,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<BetaFederationIssuer>(
+          'GET',
           '/v1/organizations/federation_issuers'
               '/${SdkUtils.pathSegment('federation_issuer_id', federationIssuerId)}?beta=true',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'retrieveBetaOrganizationsFederationIssuers',
-          fromJsonRaw: (value) => BetaFederationIssuer.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaFederationIssuer.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '529': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -255,18 +314,19 @@ Future<BetaFederationIssuer>
 ///   `iat` and `exp`; a missing `iat` is rejected.
 /// [name] Replaces the slug identifier (lowercase, digits, hyphens). Unique
 ///   within the organization; a duplicate name returns 409.
-Future<BetaFederationIssuer>
-    updateBetaOrganizationsFederationIssuers(ClientConfig config,
-        {required String federationIssuerId,
-        List<String>? anthropicBeta,
-        bool? checkJti,
-        String? issuerUrl,
-        BetaFederationIssuerUpdateParamsJwks? jwks,
-        bool? jwksPollingDisabled,
-        int? maxJwtLifetimeSeconds,
-        String? name,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaFederationIssuer>('POST',
+Future<BetaFederationIssuer> updateBetaOrganizationsFederationIssuers(
+    ClientConfig config,
+    {required String federationIssuerId,
+    List<String>? anthropicBeta,
+    bool? checkJti,
+    String? issuerUrl,
+    BetaFederationIssuerUpdateParamsJwks? jwks,
+    bool? jwksPollingDisabled,
+    int? maxJwtLifetimeSeconds,
+    String? name,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<BetaFederationIssuer>(
+          'POST',
           '/v1/organizations/federation_issuers'
               '/${SdkUtils.pathSegment('federation_issuer_id', federationIssuerId)}?beta=true',
           config: config,
@@ -275,30 +335,49 @@ Future<BetaFederationIssuer>
             'issuer_url': SdkUtils.optional(issuerUrl),
             'jwks': SdkUtils.optional(jwks),
             'jwks_polling_disabled': SdkUtils.optional(jwksPollingDisabled),
-            'max_jwt_lifetime_seconds': SdkUtils.optional(maxJwtLifetimeSeconds),
+            'max_jwt_lifetime_seconds':
+                SdkUtils.optional(maxJwtLifetimeSeconds),
             'name': SdkUtils.optional(name)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'updateBetaOrganizationsFederationIssuers',
-          fromJsonRaw: (value) => BetaFederationIssuer.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaFederationIssuer.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -313,37 +392,56 @@ Future<BetaFederationIssuer>
 /// [anthropicBeta] Optional header to specify the beta version(s) you want to
 ///   use. To use multiple betas, use a comma separated list like `beta1,beta2` or
 ///   specify the header multiple times for each beta.
-Future<BetaFederationIssuer>
-    archiveBetaOrganizationsFederationIssuers(ClientConfig config,
-        {required String federationIssuerId,
-        List<String>? anthropicBeta,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaFederationIssuer>('POST',
+Future<BetaFederationIssuer> archiveBetaOrganizationsFederationIssuers(
+    ClientConfig config,
+    {required String federationIssuerId,
+    List<String>? anthropicBeta,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<BetaFederationIssuer>(
+          'POST',
           '/v1/organizations/federation_issuers'
               '/${SdkUtils.pathSegment('federation_issuer_id', federationIssuerId)}'
               '/archive?beta=true',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'archiveBetaOrganizationsFederationIssuers',
-          fromJsonRaw: (value) => BetaFederationIssuer.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaFederationIssuer.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '529': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

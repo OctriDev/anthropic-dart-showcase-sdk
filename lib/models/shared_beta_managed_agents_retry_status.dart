@@ -8,47 +8,62 @@ sealed class BetaManagedAgentsRetryStatus extends SdkUnion {
   factory BetaManagedAgentsRetryStatus.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaManagedAgentsRetryStatus>(json, [
-        () => BetaManagedAgentsRetryStatusRetryingModel(BetaManagedAgentsRetryStatusRetrying.fromJson(json)),
-        () => BetaManagedAgentsRetryStatusExhaustedModel(BetaManagedAgentsRetryStatusExhausted.fromJson(json)),
-        () => BetaManagedAgentsRetryStatusTerminalModel(BetaManagedAgentsRetryStatusTerminal.fromJson(json)),
+        () => BetaManagedAgentsRetryStatusRetryingModel(
+            BetaManagedAgentsRetryStatusRetrying.fromJson(json)),
+        () => BetaManagedAgentsRetryStatusExhaustedModel(
+            BetaManagedAgentsRetryStatusExhausted.fromJson(json)),
+        () => BetaManagedAgentsRetryStatusTerminalModel(
+            BetaManagedAgentsRetryStatusTerminal.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "retrying",
-        "exhausted",
-        "terminal",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "retrying",
+          "exhausted",
+          "terminal",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsRetryStatus(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsRetryStatus");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsRetryStatus");
   }
 }
 
-final class BetaManagedAgentsRetryStatusRetryingModel extends BetaManagedAgentsRetryStatus {
+final class BetaManagedAgentsRetryStatusRetryingModel
+    extends BetaManagedAgentsRetryStatus {
   final BetaManagedAgentsRetryStatusRetrying value;
   const BetaManagedAgentsRetryStatusRetryingModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsRetryStatusExhaustedModel extends BetaManagedAgentsRetryStatus {
+final class BetaManagedAgentsRetryStatusExhaustedModel
+    extends BetaManagedAgentsRetryStatus {
   final BetaManagedAgentsRetryStatusExhausted value;
   const BetaManagedAgentsRetryStatusExhaustedModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsRetryStatusTerminalModel extends BetaManagedAgentsRetryStatus {
+final class BetaManagedAgentsRetryStatusTerminalModel
+    extends BetaManagedAgentsRetryStatus {
   final BetaManagedAgentsRetryStatusTerminal value;
   const BetaManagedAgentsRetryStatusTerminalModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsRetryStatus] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsRetryStatus extends BetaManagedAgentsRetryStatus {
+final class UnknownBetaManagedAgentsRetryStatus
+    extends BetaManagedAgentsRetryStatus {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsRetryStatus(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

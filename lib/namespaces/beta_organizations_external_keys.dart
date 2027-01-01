@@ -5,7 +5,9 @@ part of '../anthropic.dart';
 
 class BetaOrganizationsExternalKeysNamespace {
   final ClientConfig _config;
-  BetaOrganizationsExternalKeysNamespace(ClientConfig config) : _config = config;
+  BetaOrganizationsExternalKeysNamespace(ClientConfig config)
+      : _config = config;
+
   /// Create an external key config owned by the caller's organization.
   Future<BetaExternalKey> create(
       {required BetaExternalKeyCreateParamsProviderConfig providerConfig,
@@ -35,7 +37,8 @@ class BetaOrganizationsExternalKeysNamespace {
 
   /// List external key configs in the caller's organization. Results are ordered by creation time (newest first). Use
   /// the `next_page` cursor from the response to fetch subsequent pages.
-  Stream<BetaExternalKey> listPaginated({int? limit, String? page, RequestOptions? requestOptions}) async* {
+  Stream<BetaExternalKey> listPaginated(
+      {int? limit, String? page, RequestOptions? requestOptions}) async* {
     yield* external_keys_methods.listBetaOrganizationsExternalKeysPaginated(
       _config,
       limit: limit,
@@ -94,5 +97,4 @@ class BetaOrganizationsExternalKeysNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

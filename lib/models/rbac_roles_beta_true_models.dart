@@ -5,39 +5,57 @@ part of 'rbac_roles_beta_true.dart';
 
 class BetaRbacRoleList implements SdkJsonModel {
   final List<BetaRbacRole> data;
+
   /// Indicates whether there are more results beyond this page.
   final bool hasMore;
+
   /// Opaque cursor for the next page. Pass as the `page` parameter on the next
   /// request.
   final String? nextPage;
 
-  const BetaRbacRoleList({required this.data, required this.hasMore, required this.nextPage});
+  const BetaRbacRoleList(
+      {required this.data, required this.hasMore, required this.nextPage});
 
-  BetaRbacRoleList Function({List<BetaRbacRole> data, bool hasMore, String? nextPage}) get copyWith => _copyWith;
+  BetaRbacRoleList Function(
+      {List<BetaRbacRole> data,
+      bool hasMore,
+      String? nextPage}) get copyWith => _copyWith;
 
   BetaRbacRoleList _copyWith({
     Object? data = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaRbacRoleList(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaRbacRole>,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaRbacRoleList(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaRbacRole>,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaRbacRoleList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRbacRoleList(
-    data: sdkRequired<List<BetaRbacRole>>(
-      (json['data'] as List?)?.map((e) => BetaRbacRole.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaRbacRoleList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRbacRoleList(
+            data: sdkRequired<List<BetaRbacRole>>(
+              (json['data'] as List?)
+                  ?.map((e) => BetaRbacRole.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'has_more': hasMore,
-    'next_page': nextPage,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'has_more': hasMore,
+        'next_page': nextPage,
+      };
 }

@@ -8,49 +8,62 @@ sealed class BetaRequestToolRemovalBlockTool extends SdkUnion {
   factory BetaRequestToolRemovalBlockTool.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaRequestToolRemovalBlockTool>(json, [
-        () => BetaRequestToolRemovalBlockToolChangeReference(BetaToolChangeToolReference.fromJson(json)),
-        () => BetaRequestToolRemovalBlockToolChangeMCPReference(BetaToolChangeMCPToolReference.fromJson(json)),
+        () => BetaRequestToolRemovalBlockToolChangeReference(
+            BetaToolChangeToolReference.fromJson(json)),
+        () => BetaRequestToolRemovalBlockToolChangeMCPReference(
+            BetaToolChangeMCPToolReference.fromJson(json)),
         () => BetaRequestToolRemovalBlockToolChangeMCPToolsetReference(
-          BetaToolChangeMCPToolsetReference.fromJson(json)
-        ),
+            BetaToolChangeMCPToolsetReference.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "mcp_tool_reference",
-        "mcp_toolset_reference",
-        "tool_reference",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "mcp_tool_reference",
+          "mcp_toolset_reference",
+          "tool_reference",
+        }.contains(json["type"])) {
       return UnknownBetaRequestToolRemovalBlockTool(json);
     }
-    throw FormatException("No variant matched for BetaRequestToolRemovalBlockTool");
+    throw FormatException(
+        "No variant matched for BetaRequestToolRemovalBlockTool");
   }
 }
 
-final class BetaRequestToolRemovalBlockToolChangeReference extends BetaRequestToolRemovalBlockTool {
+final class BetaRequestToolRemovalBlockToolChangeReference
+    extends BetaRequestToolRemovalBlockTool {
   final BetaToolChangeToolReference value;
   const BetaRequestToolRemovalBlockToolChangeReference(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRequestToolRemovalBlockToolChangeMCPReference extends BetaRequestToolRemovalBlockTool {
+final class BetaRequestToolRemovalBlockToolChangeMCPReference
+    extends BetaRequestToolRemovalBlockTool {
   final BetaToolChangeMCPToolReference value;
   const BetaRequestToolRemovalBlockToolChangeMCPReference(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRequestToolRemovalBlockToolChangeMCPToolsetReference extends BetaRequestToolRemovalBlockTool {
+final class BetaRequestToolRemovalBlockToolChangeMCPToolsetReference
+    extends BetaRequestToolRemovalBlockTool {
   final BetaToolChangeMCPToolsetReference value;
   const BetaRequestToolRemovalBlockToolChangeMCPToolsetReference(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRequestToolRemovalBlockTool] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaRequestToolRemovalBlockTool extends BetaRequestToolRemovalBlockTool {
+final class UnknownBetaRequestToolRemovalBlockTool
+    extends BetaRequestToolRemovalBlockTool {
   final Map<String, dynamic> raw;
   const UnknownBetaRequestToolRemovalBlockTool(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

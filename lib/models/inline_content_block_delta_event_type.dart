@@ -9,14 +9,17 @@ enum ContentBlockDeltaEventType {
 
   static ContentBlockDeltaEventType fromJson(String value) {
     switch (value) {
-      case 'content_block_delta': return ContentBlockDeltaEventType.contentBlockDelta;
-      default: throw ArgumentError('Unknown ContentBlockDeltaEventType: $value');
+      case 'content_block_delta':
+        return ContentBlockDeltaEventType.contentBlockDelta;
+      default:
+        throw ArgumentError('Unknown ContentBlockDeltaEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ContentBlockDeltaEventType.contentBlockDelta: return 'content_block_delta';
+      case ContentBlockDeltaEventType.contentBlockDelta:
+        return 'content_block_delta';
     }
   }
 
@@ -29,14 +32,17 @@ enum ContentBlockSourceType {
 
   static ContentBlockSourceType fromJson(String value) {
     switch (value) {
-      case 'content': return ContentBlockSourceType.content;
-      default: throw ArgumentError('Unknown ContentBlockSourceType: $value');
+      case 'content':
+        return ContentBlockSourceType.content;
+      default:
+        throw ArgumentError('Unknown ContentBlockSourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ContentBlockSourceType.content: return 'content';
+      case ContentBlockSourceType.content:
+        return 'content';
     }
   }
 
@@ -49,14 +55,17 @@ enum ContentBlockStartEventType {
 
   static ContentBlockStartEventType fromJson(String value) {
     switch (value) {
-      case 'content_block_start': return ContentBlockStartEventType.contentBlockStart;
-      default: throw ArgumentError('Unknown ContentBlockStartEventType: $value');
+      case 'content_block_start':
+        return ContentBlockStartEventType.contentBlockStart;
+      default:
+        throw ArgumentError('Unknown ContentBlockStartEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ContentBlockStartEventType.contentBlockStart: return 'content_block_start';
+      case ContentBlockStartEventType.contentBlockStart:
+        return 'content_block_start';
     }
   }
 
@@ -69,14 +78,17 @@ enum ContentBlockStopEventType {
 
   static ContentBlockStopEventType fromJson(String value) {
     switch (value) {
-      case 'content_block_stop': return ContentBlockStopEventType.contentBlockStop;
-      default: throw ArgumentError('Unknown ContentBlockStopEventType: $value');
+      case 'content_block_stop':
+        return ContentBlockStopEventType.contentBlockStop;
+      default:
+        throw ArgumentError('Unknown ContentBlockStopEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ContentBlockStopEventType.contentBlockStop: return 'content_block_stop';
+      case ContentBlockStopEventType.contentBlockStop:
+        return 'content_block_stop';
     }
   }
 
@@ -88,50 +100,56 @@ enum ContentBlockStopEventType {
 /// Anthropic offers different levels of service for your API requests. See
 /// [service-tiers](https://platform.claude.com/docs/en/api/service-tiers) for details.
 final class CreateMessageParamsServiceTier {
-
   final String value;
 
   const CreateMessageParamsServiceTier._(this.value);
 
-  factory CreateMessageParamsServiceTier.fromJson(String value) => CreateMessageParamsServiceTier._(value);
+  factory CreateMessageParamsServiceTier.fromJson(String value) =>
+      CreateMessageParamsServiceTier._(value);
 
   static const auto = CreateMessageParamsServiceTier._('auto');
   static const standardOnly = CreateMessageParamsServiceTier._('standard_only');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateMessageParamsServiceTier && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateMessageParamsServiceTier && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Determines whether to use priority capacity (if available) or standard capacity for this request.
 /// Anthropic offers different levels of service for your API requests. See
 /// [service-tiers](https://platform.claude.com/docs/en/api/service-tiers) for details.
 final class CreateMessageParamsWithoutStreamServiceTier {
-
   final String value;
 
   const CreateMessageParamsWithoutStreamServiceTier._(this.value);
 
   factory CreateMessageParamsWithoutStreamServiceTier.fromJson(String value) =>
-    CreateMessageParamsWithoutStreamServiceTier._(value);
+      CreateMessageParamsWithoutStreamServiceTier._(value);
 
   static const auto = CreateMessageParamsWithoutStreamServiceTier._('auto');
-  static const standardOnly = CreateMessageParamsWithoutStreamServiceTier._('standard_only');
+  static const standardOnly =
+      CreateMessageParamsWithoutStreamServiceTier._('standard_only');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is CreateMessageParamsWithoutStreamServiceTier && other.value == value;
+  bool operator ==(Object other) =>
+      other is CreateMessageParamsWithoutStreamServiceTier &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Deleted object type.
@@ -141,14 +159,17 @@ enum DeletedSkillType {
 
   static DeletedSkillType fromJson(String value) {
     switch (value) {
-      case 'skill_deleted': return DeletedSkillType.skillDeleted;
-      default: throw ArgumentError('Unknown DeletedSkillType: $value');
+      case 'skill_deleted':
+        return DeletedSkillType.skillDeleted;
+      default:
+        throw ArgumentError('Unknown DeletedSkillType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case DeletedSkillType.skillDeleted: return 'skill_deleted';
+      case DeletedSkillType.skillDeleted:
+        return 'skill_deleted';
     }
   }
 
@@ -163,14 +184,17 @@ enum DeletedSkillVersionType {
 
   static DeletedSkillVersionType fromJson(String value) {
     switch (value) {
-      case 'skill_version_deleted': return DeletedSkillVersionType.skillVersionDeleted;
-      default: throw ArgumentError('Unknown DeletedSkillVersionType: $value');
+      case 'skill_version_deleted':
+        return DeletedSkillVersionType.skillVersionDeleted;
+      default:
+        throw ArgumentError('Unknown DeletedSkillVersionType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case DeletedSkillVersionType.skillVersionDeleted: return 'skill_version_deleted';
+      case DeletedSkillVersionType.skillVersionDeleted:
+        return 'skill_version_deleted';
     }
   }
 
@@ -185,14 +209,17 @@ enum DeleteMessageBatchResponseType {
 
   static DeleteMessageBatchResponseType fromJson(String value) {
     switch (value) {
-      case 'message_batch_deleted': return DeleteMessageBatchResponseType.messageBatchDeleted;
-      default: throw ArgumentError('Unknown DeleteMessageBatchResponseType: $value');
+      case 'message_batch_deleted':
+        return DeleteMessageBatchResponseType.messageBatchDeleted;
+      default:
+        throw ArgumentError('Unknown DeleteMessageBatchResponseType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case DeleteMessageBatchResponseType.messageBatchDeleted: return 'message_batch_deleted';
+      case DeleteMessageBatchResponseType.messageBatchDeleted:
+        return 'message_batch_deleted';
     }
   }
 
@@ -205,14 +232,17 @@ enum DirectCallerType {
 
   static DirectCallerType fromJson(String value) {
     switch (value) {
-      case 'direct': return DirectCallerType.direct;
-      default: throw ArgumentError('Unknown DirectCallerType: $value');
+      case 'direct':
+        return DirectCallerType.direct;
+      default:
+        throw ArgumentError('Unknown DirectCallerType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case DirectCallerType.direct: return 'direct';
+      case DirectCallerType.direct:
+        return 'direct';
     }
   }
 
@@ -225,14 +255,17 @@ enum ErroredResultType {
 
   static ErroredResultType fromJson(String value) {
     switch (value) {
-      case 'errored': return ErroredResultType.errored;
-      default: throw ArgumentError('Unknown ErroredResultType: $value');
+      case 'errored':
+        return ErroredResultType.errored;
+      default:
+        throw ArgumentError('Unknown ErroredResultType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ErroredResultType.errored: return 'errored';
+      case ErroredResultType.errored:
+        return 'errored';
     }
   }
 
@@ -245,14 +278,17 @@ enum ErrorResponseType {
 
   static ErrorResponseType fromJson(String value) {
     switch (value) {
-      case 'error': return ErrorResponseType.error;
-      default: throw ArgumentError('Unknown ErrorResponseType: $value');
+      case 'error':
+        return ErrorResponseType.error;
+      default:
+        throw ArgumentError('Unknown ErrorResponseType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ErrorResponseType.error: return 'error';
+      case ErrorResponseType.error:
+        return 'error';
     }
   }
 
@@ -265,14 +301,17 @@ enum ExpiredResultType {
 
   static ExpiredResultType fromJson(String value) {
     switch (value) {
-      case 'expired': return ExpiredResultType.expired;
-      default: throw ArgumentError('Unknown ExpiredResultType: $value');
+      case 'expired':
+        return ExpiredResultType.expired;
+      default:
+        throw ArgumentError('Unknown ExpiredResultType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ExpiredResultType.expired: return 'expired';
+      case ExpiredResultType.expired:
+        return 'expired';
     }
   }
 

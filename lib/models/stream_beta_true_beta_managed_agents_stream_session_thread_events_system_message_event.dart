@@ -4,22 +4,29 @@
 part of 'stream_beta_true.dart';
 
 final class BetaManagedAgentsStreamSessionThreadEventsSystemMessageEvent
-  extends BetaManagedAgentsStreamSessionThreadEvents {
+    extends BetaManagedAgentsStreamSessionThreadEvents {
   final BetaManagedAgentsSystemMessageEvent value;
-  const BetaManagedAgentsStreamSessionThreadEventsSystemMessageEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsStreamSessionThreadEventsSystemMessageEvent(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsStreamSessionThreadEventsUsageEvent extends BetaManagedAgentsStreamSessionThreadEvents {
+final class BetaManagedAgentsStreamSessionThreadEventsUsageEvent
+    extends BetaManagedAgentsStreamSessionThreadEvents {
   final BetaManagedAgentsSessionUsageEvent value;
   const BetaManagedAgentsStreamSessionThreadEventsUsageEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsStreamSessionThreadEvents] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsStreamSessionThreadEvents extends BetaManagedAgentsStreamSessionThreadEvents {
+final class UnknownBetaManagedAgentsStreamSessionThreadEvents
+    extends BetaManagedAgentsStreamSessionThreadEvents {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsStreamSessionThreadEvents(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

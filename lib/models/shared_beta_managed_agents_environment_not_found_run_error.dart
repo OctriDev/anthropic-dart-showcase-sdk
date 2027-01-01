@@ -6,10 +6,12 @@ part of 'shared_beta_managed_agents.dart';
 /// The deployment's environment no longer exists.
 class BetaManagedAgentsEnvironmentNotFoundRunError implements SdkJsonModel {
   final BetaManagedAgentsEnvironmentNotFoundRunErrorType type;
+
   /// Human-readable error description.
   final String message;
 
-  const BetaManagedAgentsEnvironmentNotFoundRunError({required this.type, required this.message});
+  const BetaManagedAgentsEnvironmentNotFoundRunError(
+      {required this.type, required this.message});
 
   BetaManagedAgentsEnvironmentNotFoundRunError Function({
     BetaManagedAgentsEnvironmentNotFoundRunErrorType type,
@@ -19,23 +21,34 @@ class BetaManagedAgentsEnvironmentNotFoundRunError implements SdkJsonModel {
   BetaManagedAgentsEnvironmentNotFoundRunError _copyWith({
     Object? type = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => BetaManagedAgentsEnvironmentNotFoundRunError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsEnvironmentNotFoundRunErrorType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  }) =>
+      BetaManagedAgentsEnvironmentNotFoundRunError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsEnvironmentNotFoundRunErrorType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory BetaManagedAgentsEnvironmentNotFoundRunError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsEnvironmentNotFoundRunError(
-    type: sdkRequired<BetaManagedAgentsEnvironmentNotFoundRunErrorType>(
-      json['type'] != null ? BetaManagedAgentsEnvironmentNotFoundRunErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory BetaManagedAgentsEnvironmentNotFoundRunError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsEnvironmentNotFoundRunError(
+            type: sdkRequired<BetaManagedAgentsEnvironmentNotFoundRunErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsEnvironmentNotFoundRunErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'message': message,
-  };
+        'type': type.toJson(),
+        'message': message,
+      };
 }

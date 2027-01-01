@@ -9,33 +9,39 @@ class BetaAnalyticsActivitySummaryResponse implements SdkJsonModel {
 
   const BetaAnalyticsActivitySummaryResponse({required this.summaries});
 
-  BetaAnalyticsActivitySummaryResponse Function({
-    List<BetaAnalyticsSingleDayActivitySummary> summaries
-  }) get copyWith => _copyWith;
+  BetaAnalyticsActivitySummaryResponse Function(
+          {List<BetaAnalyticsSingleDayActivitySummary> summaries})
+      get copyWith => _copyWith;
 
   BetaAnalyticsActivitySummaryResponse _copyWith(
-    {Object? summaries = sdkOmittedValue}
-  ) => BetaAnalyticsActivitySummaryResponse(
-    summaries: identical(
-      summaries,
-      sdkOmittedValue,
-    ) ? this.summaries : summaries as List<BetaAnalyticsSingleDayActivitySummary>,
-  );
+          {Object? summaries = sdkOmittedValue}) =>
+      BetaAnalyticsActivitySummaryResponse(
+        summaries: identical(
+          summaries,
+          sdkOmittedValue,
+        )
+            ? this.summaries
+            : summaries as List<BetaAnalyticsSingleDayActivitySummary>,
+      );
 
-  factory BetaAnalyticsActivitySummaryResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAnalyticsActivitySummaryResponse(
-    summaries: sdkRequired<List<BetaAnalyticsSingleDayActivitySummary>>(
-      (json['summaries'] as List?)?.map(
-        (e) => BetaAnalyticsSingleDayActivitySummary.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'summaries',
-    ),
-  ), json);
+  factory BetaAnalyticsActivitySummaryResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAnalyticsActivitySummaryResponse(
+            summaries: sdkRequired<List<BetaAnalyticsSingleDayActivitySummary>>(
+              (json['summaries'] as List?)
+                  ?.map((e) => BetaAnalyticsSingleDayActivitySummary.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'summaries',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'summaries': summaries.map((item) => item.toJson()).toList(),
-  };
+        'summaries': summaries.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Per-day entry in the /summaries response.
@@ -43,80 +49,108 @@ class BetaAnalyticsSingleDayActivitySummary implements SdkJsonModel {
   /// Number of seats currently assigned to members. Null when the response is scoped to an RBAC group — seat assignment
   /// is org-wide and has no per-group analogue.
   final int? assignedSeatCount;
+
   /// Number of users with claude.ai (chat) activity on the requested day. Omitted from the response while the
   /// per-product breakdown is not enabled for this organization.
   final int? chatDailyActiveUserCount;
+
   /// Number of users with claude.ai (chat) activity in the 30-day rolling window. Omitted from the response while the
   /// per-product breakdown is not enabled for this organization.
   final int? chatMonthlyActiveUserCount;
+
   /// Number of users with claude.ai (chat) activity in the 7-day rolling window. Omitted from the response while the
   /// per-product breakdown is not enabled for this organization.
   final int? chatWeeklyActiveUserCount;
+
   /// Number of users with Claude Code activity on the requested day. Omitted from the response while the per-product
   /// breakdown is not enabled for this organization.
   final int? claudeCodeDailyActiveUserCount;
+
   /// Number of users with Claude Code activity in the 30-day rolling window. Omitted from the response while the
   /// per-product breakdown is not enabled for this organization.
   final int? claudeCodeMonthlyActiveUserCount;
+
   /// Number of users with Claude Code activity in the 7-day rolling window. Omitted from the response while the
   /// per-product breakdown is not enabled for this organization.
   final int? claudeCodeWeeklyActiveUserCount;
+
   /// Number of users with Claude Design activity on the requested day. Omitted from the response while the per-product
   /// breakdown is not enabled for this organization.
   final int? claudeDesignDailyActiveUserCount;
+
   /// Number of users with Claude Design activity in the 30-day rolling window. Omitted from the response while the
   /// per-product breakdown is not enabled for this organization.
   final int? claudeDesignMonthlyActiveUserCount;
+
   /// Number of users with Claude Design activity in the 7-day rolling window. Omitted from the response while the
   /// per-product breakdown is not enabled for this organization.
   final int? claudeDesignWeeklyActiveUserCount;
+
   /// Number of users with Cowork activity on the requested day
   final int coworkDailyActiveUserCount;
+
   /// Number of users with Cowork activity in the 30-day rolling window
   final int coworkMonthlyActiveUserCount;
+
   /// Number of users with Cowork activity in the 7-day rolling window
   final int coworkWeeklyActiveUserCount;
+
   /// Number of users with token consumption on the requested day
   final int dailyActiveUserCount;
+
   /// Percentage of assigned seats with activity on the requested day (`DAU / assigned_seat_count * 100`). Null when the
   /// response is scoped to an RBAC group.
   final double? dailyAdoptionRate;
+
   /// End of the aggregation period (exclusive), UTC midnight in RFC 3339 format (e.g. `2026-01-16T00:00:00Z`).
   final String endingAt;
+
   /// Number of users with token consumption in the 30-day rolling window
   final int monthlyActiveUserCount;
+
   /// Percentage of assigned seats with activity in the 30-day rolling window (`MAU / assigned_seat_count * 100`). Null
   /// when the response is scoped to an RBAC group.
   final double? monthlyAdoptionRate;
+
   /// Number of users with Claude in Office activity on the requested day. Omitted from the response while the
   /// per-product breakdown is not enabled for this organization.
   final int? officeAgentDailyActiveUserCount;
+
   /// Number of users with Claude in Office activity in the 30-day rolling window. Omitted from the response while the
   /// per-product breakdown is not enabled for this organization.
   final int? officeAgentMonthlyActiveUserCount;
+
   /// Number of users with Claude in Office activity in the 7-day rolling window. Omitted from the response while the
   /// per-product breakdown is not enabled for this organization.
   final int? officeAgentWeeklyActiveUserCount;
+
   /// Number of pending invitations to join the organization. Null when the response is scoped to an RBAC group.
   final int? pendingInviteCount;
+
   /// Number of users with Claude Science activity on the requested day. Omitted from the response while the per-product
   /// breakdown is not enabled for this organization.
   final int? scienceDailyActiveUserCount;
+
   /// Number of users with a Claude Science seat entitlement (per-seat RBAC) at the time of the daily snapshot. The
   /// funnel top; independent of the org-level Claude Science toggle. Null when the response is scoped to an RBAC group
   /// — entitlement is org-wide and has no per-group analogue. Omitted from the response while the per-product breakdown
   /// is not enabled for this organization.
   final int? scienceEntitledUserCount;
+
   /// Number of users with Claude Science activity in the 30-day rolling window. Omitted from the response while the
   /// per-product breakdown is not enabled for this organization.
   final int? scienceMonthlyActiveUserCount;
+
   /// Number of users with Claude Science activity in the 7-day rolling window. Omitted from the response while the
   /// per-product breakdown is not enabled for this organization.
   final int? scienceWeeklyActiveUserCount;
+
   /// Start of the aggregation period (inclusive), UTC midnight in RFC 3339 format (e.g. `2026-01-15T00:00:00Z`).
   final String startingAt;
+
   /// Number of users with token consumption in the 7-day rolling window
   final int weeklyActiveUserCount;
+
   /// Percentage of assigned seats with activity in the 7-day rolling window (`WAU / assigned_seat_count * 100`). Null
   /// when the response is scoped to an RBAC group.
   final double? weeklyAdoptionRate;
@@ -215,200 +249,305 @@ class BetaAnalyticsSingleDayActivitySummary implements SdkJsonModel {
     Object? startingAt = sdkOmittedValue,
     Object? weeklyActiveUserCount = sdkOmittedValue,
     Object? weeklyAdoptionRate = sdkOmittedValue,
-  }) => BetaAnalyticsSingleDayActivitySummary(
-    assignedSeatCount: identical(
-      assignedSeatCount,
-      sdkOmittedValue,
-    ) ? this.assignedSeatCount : assignedSeatCount as int?,
-    chatDailyActiveUserCount: identical(
-      chatDailyActiveUserCount,
-      sdkOmittedValue,
-    ) ? this.chatDailyActiveUserCount : chatDailyActiveUserCount as int?,
-    chatMonthlyActiveUserCount: identical(
-      chatMonthlyActiveUserCount,
-      sdkOmittedValue,
-    ) ? this.chatMonthlyActiveUserCount : chatMonthlyActiveUserCount as int?,
-    chatWeeklyActiveUserCount: identical(
-      chatWeeklyActiveUserCount,
-      sdkOmittedValue,
-    ) ? this.chatWeeklyActiveUserCount : chatWeeklyActiveUserCount as int?,
-    claudeCodeDailyActiveUserCount: identical(
-      claudeCodeDailyActiveUserCount,
-      sdkOmittedValue,
-    ) ? this.claudeCodeDailyActiveUserCount : claudeCodeDailyActiveUserCount as int?,
-    claudeCodeMonthlyActiveUserCount: identical(
-      claudeCodeMonthlyActiveUserCount,
-      sdkOmittedValue,
-    ) ? this.claudeCodeMonthlyActiveUserCount : claudeCodeMonthlyActiveUserCount as int?,
-    claudeCodeWeeklyActiveUserCount: identical(
-      claudeCodeWeeklyActiveUserCount,
-      sdkOmittedValue,
-    ) ? this.claudeCodeWeeklyActiveUserCount : claudeCodeWeeklyActiveUserCount as int?,
-    claudeDesignDailyActiveUserCount: identical(
-      claudeDesignDailyActiveUserCount,
-      sdkOmittedValue,
-    ) ? this.claudeDesignDailyActiveUserCount : claudeDesignDailyActiveUserCount as int?,
-    claudeDesignMonthlyActiveUserCount: identical(
-      claudeDesignMonthlyActiveUserCount,
-      sdkOmittedValue,
-    ) ? this.claudeDesignMonthlyActiveUserCount : claudeDesignMonthlyActiveUserCount as int?,
-    claudeDesignWeeklyActiveUserCount: identical(
-      claudeDesignWeeklyActiveUserCount,
-      sdkOmittedValue,
-    ) ? this.claudeDesignWeeklyActiveUserCount : claudeDesignWeeklyActiveUserCount as int?,
-    coworkDailyActiveUserCount: identical(
-      coworkDailyActiveUserCount,
-      sdkOmittedValue,
-    ) ? this.coworkDailyActiveUserCount : coworkDailyActiveUserCount as int,
-    coworkMonthlyActiveUserCount: identical(
-      coworkMonthlyActiveUserCount,
-      sdkOmittedValue,
-    ) ? this.coworkMonthlyActiveUserCount : coworkMonthlyActiveUserCount as int,
-    coworkWeeklyActiveUserCount: identical(
-      coworkWeeklyActiveUserCount,
-      sdkOmittedValue,
-    ) ? this.coworkWeeklyActiveUserCount : coworkWeeklyActiveUserCount as int,
-    dailyActiveUserCount: identical(
-      dailyActiveUserCount,
-      sdkOmittedValue,
-    ) ? this.dailyActiveUserCount : dailyActiveUserCount as int,
-    dailyAdoptionRate: identical(
-      dailyAdoptionRate,
-      sdkOmittedValue,
-    ) ? this.dailyAdoptionRate : dailyAdoptionRate as double?,
-    endingAt: identical(endingAt, sdkOmittedValue) ? this.endingAt : endingAt as String,
-    monthlyActiveUserCount: identical(
-      monthlyActiveUserCount,
-      sdkOmittedValue,
-    ) ? this.monthlyActiveUserCount : monthlyActiveUserCount as int,
-    monthlyAdoptionRate: identical(
-      monthlyAdoptionRate,
-      sdkOmittedValue,
-    ) ? this.monthlyAdoptionRate : monthlyAdoptionRate as double?,
-    officeAgentDailyActiveUserCount: identical(
-      officeAgentDailyActiveUserCount,
-      sdkOmittedValue,
-    ) ? this.officeAgentDailyActiveUserCount : officeAgentDailyActiveUserCount as int?,
-    officeAgentMonthlyActiveUserCount: identical(
-      officeAgentMonthlyActiveUserCount,
-      sdkOmittedValue,
-    ) ? this.officeAgentMonthlyActiveUserCount : officeAgentMonthlyActiveUserCount as int?,
-    officeAgentWeeklyActiveUserCount: identical(
-      officeAgentWeeklyActiveUserCount,
-      sdkOmittedValue,
-    ) ? this.officeAgentWeeklyActiveUserCount : officeAgentWeeklyActiveUserCount as int?,
-    pendingInviteCount: identical(
-      pendingInviteCount,
-      sdkOmittedValue,
-    ) ? this.pendingInviteCount : pendingInviteCount as int?,
-    scienceDailyActiveUserCount: identical(
-      scienceDailyActiveUserCount,
-      sdkOmittedValue,
-    ) ? this.scienceDailyActiveUserCount : scienceDailyActiveUserCount as int?,
-    scienceEntitledUserCount: identical(
-      scienceEntitledUserCount,
-      sdkOmittedValue,
-    ) ? this.scienceEntitledUserCount : scienceEntitledUserCount as int?,
-    scienceMonthlyActiveUserCount: identical(
-      scienceMonthlyActiveUserCount,
-      sdkOmittedValue,
-    ) ? this.scienceMonthlyActiveUserCount : scienceMonthlyActiveUserCount as int?,
-    scienceWeeklyActiveUserCount: identical(
-      scienceWeeklyActiveUserCount,
-      sdkOmittedValue,
-    ) ? this.scienceWeeklyActiveUserCount : scienceWeeklyActiveUserCount as int?,
-    startingAt: identical(startingAt, sdkOmittedValue) ? this.startingAt : startingAt as String,
-    weeklyActiveUserCount: identical(
-      weeklyActiveUserCount,
-      sdkOmittedValue,
-    ) ? this.weeklyActiveUserCount : weeklyActiveUserCount as int,
-    weeklyAdoptionRate: identical(
-      weeklyAdoptionRate,
-      sdkOmittedValue,
-    ) ? this.weeklyAdoptionRate : weeklyAdoptionRate as double?,
-  );
+  }) =>
+      BetaAnalyticsSingleDayActivitySummary(
+        assignedSeatCount: identical(
+          assignedSeatCount,
+          sdkOmittedValue,
+        )
+            ? this.assignedSeatCount
+            : assignedSeatCount as int?,
+        chatDailyActiveUserCount: identical(
+          chatDailyActiveUserCount,
+          sdkOmittedValue,
+        )
+            ? this.chatDailyActiveUserCount
+            : chatDailyActiveUserCount as int?,
+        chatMonthlyActiveUserCount: identical(
+          chatMonthlyActiveUserCount,
+          sdkOmittedValue,
+        )
+            ? this.chatMonthlyActiveUserCount
+            : chatMonthlyActiveUserCount as int?,
+        chatWeeklyActiveUserCount: identical(
+          chatWeeklyActiveUserCount,
+          sdkOmittedValue,
+        )
+            ? this.chatWeeklyActiveUserCount
+            : chatWeeklyActiveUserCount as int?,
+        claudeCodeDailyActiveUserCount: identical(
+          claudeCodeDailyActiveUserCount,
+          sdkOmittedValue,
+        )
+            ? this.claudeCodeDailyActiveUserCount
+            : claudeCodeDailyActiveUserCount as int?,
+        claudeCodeMonthlyActiveUserCount: identical(
+          claudeCodeMonthlyActiveUserCount,
+          sdkOmittedValue,
+        )
+            ? this.claudeCodeMonthlyActiveUserCount
+            : claudeCodeMonthlyActiveUserCount as int?,
+        claudeCodeWeeklyActiveUserCount: identical(
+          claudeCodeWeeklyActiveUserCount,
+          sdkOmittedValue,
+        )
+            ? this.claudeCodeWeeklyActiveUserCount
+            : claudeCodeWeeklyActiveUserCount as int?,
+        claudeDesignDailyActiveUserCount: identical(
+          claudeDesignDailyActiveUserCount,
+          sdkOmittedValue,
+        )
+            ? this.claudeDesignDailyActiveUserCount
+            : claudeDesignDailyActiveUserCount as int?,
+        claudeDesignMonthlyActiveUserCount: identical(
+          claudeDesignMonthlyActiveUserCount,
+          sdkOmittedValue,
+        )
+            ? this.claudeDesignMonthlyActiveUserCount
+            : claudeDesignMonthlyActiveUserCount as int?,
+        claudeDesignWeeklyActiveUserCount: identical(
+          claudeDesignWeeklyActiveUserCount,
+          sdkOmittedValue,
+        )
+            ? this.claudeDesignWeeklyActiveUserCount
+            : claudeDesignWeeklyActiveUserCount as int?,
+        coworkDailyActiveUserCount: identical(
+          coworkDailyActiveUserCount,
+          sdkOmittedValue,
+        )
+            ? this.coworkDailyActiveUserCount
+            : coworkDailyActiveUserCount as int,
+        coworkMonthlyActiveUserCount: identical(
+          coworkMonthlyActiveUserCount,
+          sdkOmittedValue,
+        )
+            ? this.coworkMonthlyActiveUserCount
+            : coworkMonthlyActiveUserCount as int,
+        coworkWeeklyActiveUserCount: identical(
+          coworkWeeklyActiveUserCount,
+          sdkOmittedValue,
+        )
+            ? this.coworkWeeklyActiveUserCount
+            : coworkWeeklyActiveUserCount as int,
+        dailyActiveUserCount: identical(
+          dailyActiveUserCount,
+          sdkOmittedValue,
+        )
+            ? this.dailyActiveUserCount
+            : dailyActiveUserCount as int,
+        dailyAdoptionRate: identical(
+          dailyAdoptionRate,
+          sdkOmittedValue,
+        )
+            ? this.dailyAdoptionRate
+            : dailyAdoptionRate as double?,
+        endingAt: identical(endingAt, sdkOmittedValue)
+            ? this.endingAt
+            : endingAt as String,
+        monthlyActiveUserCount: identical(
+          monthlyActiveUserCount,
+          sdkOmittedValue,
+        )
+            ? this.monthlyActiveUserCount
+            : monthlyActiveUserCount as int,
+        monthlyAdoptionRate: identical(
+          monthlyAdoptionRate,
+          sdkOmittedValue,
+        )
+            ? this.monthlyAdoptionRate
+            : monthlyAdoptionRate as double?,
+        officeAgentDailyActiveUserCount: identical(
+          officeAgentDailyActiveUserCount,
+          sdkOmittedValue,
+        )
+            ? this.officeAgentDailyActiveUserCount
+            : officeAgentDailyActiveUserCount as int?,
+        officeAgentMonthlyActiveUserCount: identical(
+          officeAgentMonthlyActiveUserCount,
+          sdkOmittedValue,
+        )
+            ? this.officeAgentMonthlyActiveUserCount
+            : officeAgentMonthlyActiveUserCount as int?,
+        officeAgentWeeklyActiveUserCount: identical(
+          officeAgentWeeklyActiveUserCount,
+          sdkOmittedValue,
+        )
+            ? this.officeAgentWeeklyActiveUserCount
+            : officeAgentWeeklyActiveUserCount as int?,
+        pendingInviteCount: identical(
+          pendingInviteCount,
+          sdkOmittedValue,
+        )
+            ? this.pendingInviteCount
+            : pendingInviteCount as int?,
+        scienceDailyActiveUserCount: identical(
+          scienceDailyActiveUserCount,
+          sdkOmittedValue,
+        )
+            ? this.scienceDailyActiveUserCount
+            : scienceDailyActiveUserCount as int?,
+        scienceEntitledUserCount: identical(
+          scienceEntitledUserCount,
+          sdkOmittedValue,
+        )
+            ? this.scienceEntitledUserCount
+            : scienceEntitledUserCount as int?,
+        scienceMonthlyActiveUserCount: identical(
+          scienceMonthlyActiveUserCount,
+          sdkOmittedValue,
+        )
+            ? this.scienceMonthlyActiveUserCount
+            : scienceMonthlyActiveUserCount as int?,
+        scienceWeeklyActiveUserCount: identical(
+          scienceWeeklyActiveUserCount,
+          sdkOmittedValue,
+        )
+            ? this.scienceWeeklyActiveUserCount
+            : scienceWeeklyActiveUserCount as int?,
+        startingAt: identical(startingAt, sdkOmittedValue)
+            ? this.startingAt
+            : startingAt as String,
+        weeklyActiveUserCount: identical(
+          weeklyActiveUserCount,
+          sdkOmittedValue,
+        )
+            ? this.weeklyActiveUserCount
+            : weeklyActiveUserCount as int,
+        weeklyAdoptionRate: identical(
+          weeklyAdoptionRate,
+          sdkOmittedValue,
+        )
+            ? this.weeklyAdoptionRate
+            : weeklyAdoptionRate as double?,
+      );
 
-  factory BetaAnalyticsSingleDayActivitySummary.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAnalyticsSingleDayActivitySummary(
-    assignedSeatCount: (json['assigned_seat_count'] as num?)?.toInt(),
-    chatDailyActiveUserCount: (json['chat_daily_active_user_count'] as num?)?.toInt(),
-    chatMonthlyActiveUserCount: (json['chat_monthly_active_user_count'] as num?)?.toInt(),
-    chatWeeklyActiveUserCount: (json['chat_weekly_active_user_count'] as num?)?.toInt(),
-    claudeCodeDailyActiveUserCount: (json['claude_code_daily_active_user_count'] as num?)?.toInt(),
-    claudeCodeMonthlyActiveUserCount: (json['claude_code_monthly_active_user_count'] as num?)?.toInt(),
-    claudeCodeWeeklyActiveUserCount: (json['claude_code_weekly_active_user_count'] as num?)?.toInt(),
-    claudeDesignDailyActiveUserCount: (json['claude_design_daily_active_user_count'] as num?)?.toInt(),
-    claudeDesignMonthlyActiveUserCount: (json['claude_design_monthly_active_user_count'] as num?)?.toInt(),
-    claudeDesignWeeklyActiveUserCount: (json['claude_design_weekly_active_user_count'] as num?)?.toInt(),
-    coworkDailyActiveUserCount: sdkRequired<int>(
-      (json['cowork_daily_active_user_count'] as num?)?.toInt(),
-      'cowork_daily_active_user_count',
-    ),
-    coworkMonthlyActiveUserCount: sdkRequired<int>(
-      (json['cowork_monthly_active_user_count'] as num?)?.toInt(),
-      'cowork_monthly_active_user_count',
-    ),
-    coworkWeeklyActiveUserCount: sdkRequired<int>(
-      (json['cowork_weekly_active_user_count'] as num?)?.toInt(),
-      'cowork_weekly_active_user_count',
-    ),
-    dailyActiveUserCount: sdkRequired<int>(
-      (json['daily_active_user_count'] as num?)?.toInt(),
-      'daily_active_user_count',
-    ),
-    dailyAdoptionRate: (json['daily_adoption_rate'] as num?)?.toDouble(),
-    endingAt: sdkRequired<String>(json['ending_at'] as String?, 'ending_at'),
-    monthlyActiveUserCount: sdkRequired<int>(
-      (json['monthly_active_user_count'] as num?)?.toInt(),
-      'monthly_active_user_count',
-    ),
-    monthlyAdoptionRate: (json['monthly_adoption_rate'] as num?)?.toDouble(),
-    officeAgentDailyActiveUserCount: (json['office_agent_daily_active_user_count'] as num?)?.toInt(),
-    officeAgentMonthlyActiveUserCount: (json['office_agent_monthly_active_user_count'] as num?)?.toInt(),
-    officeAgentWeeklyActiveUserCount: (json['office_agent_weekly_active_user_count'] as num?)?.toInt(),
-    pendingInviteCount: (json['pending_invite_count'] as num?)?.toInt(),
-    scienceDailyActiveUserCount: (json['science_daily_active_user_count'] as num?)?.toInt(),
-    scienceEntitledUserCount: (json['science_entitled_user_count'] as num?)?.toInt(),
-    scienceMonthlyActiveUserCount: (json['science_monthly_active_user_count'] as num?)?.toInt(),
-    scienceWeeklyActiveUserCount: (json['science_weekly_active_user_count'] as num?)?.toInt(),
-    startingAt: sdkRequired<String>(json['starting_at'] as String?, 'starting_at'),
-    weeklyActiveUserCount: sdkRequired<int>(
-      (json['weekly_active_user_count'] as num?)?.toInt(),
-      'weekly_active_user_count',
-    ),
-    weeklyAdoptionRate: (json['weekly_adoption_rate'] as num?)?.toDouble(),
-  ), json);
+  factory BetaAnalyticsSingleDayActivitySummary.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAnalyticsSingleDayActivitySummary(
+            assignedSeatCount: (json['assigned_seat_count'] as num?)?.toInt(),
+            chatDailyActiveUserCount:
+                (json['chat_daily_active_user_count'] as num?)?.toInt(),
+            chatMonthlyActiveUserCount:
+                (json['chat_monthly_active_user_count'] as num?)?.toInt(),
+            chatWeeklyActiveUserCount:
+                (json['chat_weekly_active_user_count'] as num?)?.toInt(),
+            claudeCodeDailyActiveUserCount:
+                (json['claude_code_daily_active_user_count'] as num?)?.toInt(),
+            claudeCodeMonthlyActiveUserCount:
+                (json['claude_code_monthly_active_user_count'] as num?)
+                    ?.toInt(),
+            claudeCodeWeeklyActiveUserCount:
+                (json['claude_code_weekly_active_user_count'] as num?)?.toInt(),
+            claudeDesignDailyActiveUserCount:
+                (json['claude_design_daily_active_user_count'] as num?)
+                    ?.toInt(),
+            claudeDesignMonthlyActiveUserCount:
+                (json['claude_design_monthly_active_user_count'] as num?)
+                    ?.toInt(),
+            claudeDesignWeeklyActiveUserCount:
+                (json['claude_design_weekly_active_user_count'] as num?)
+                    ?.toInt(),
+            coworkDailyActiveUserCount: sdkRequired<int>(
+              (json['cowork_daily_active_user_count'] as num?)?.toInt(),
+              'cowork_daily_active_user_count',
+            ),
+            coworkMonthlyActiveUserCount: sdkRequired<int>(
+              (json['cowork_monthly_active_user_count'] as num?)?.toInt(),
+              'cowork_monthly_active_user_count',
+            ),
+            coworkWeeklyActiveUserCount: sdkRequired<int>(
+              (json['cowork_weekly_active_user_count'] as num?)?.toInt(),
+              'cowork_weekly_active_user_count',
+            ),
+            dailyActiveUserCount: sdkRequired<int>(
+              (json['daily_active_user_count'] as num?)?.toInt(),
+              'daily_active_user_count',
+            ),
+            dailyAdoptionRate:
+                (json['daily_adoption_rate'] as num?)?.toDouble(),
+            endingAt:
+                sdkRequired<String>(json['ending_at'] as String?, 'ending_at'),
+            monthlyActiveUserCount: sdkRequired<int>(
+              (json['monthly_active_user_count'] as num?)?.toInt(),
+              'monthly_active_user_count',
+            ),
+            monthlyAdoptionRate:
+                (json['monthly_adoption_rate'] as num?)?.toDouble(),
+            officeAgentDailyActiveUserCount:
+                (json['office_agent_daily_active_user_count'] as num?)?.toInt(),
+            officeAgentMonthlyActiveUserCount:
+                (json['office_agent_monthly_active_user_count'] as num?)
+                    ?.toInt(),
+            officeAgentWeeklyActiveUserCount:
+                (json['office_agent_weekly_active_user_count'] as num?)
+                    ?.toInt(),
+            pendingInviteCount: (json['pending_invite_count'] as num?)?.toInt(),
+            scienceDailyActiveUserCount:
+                (json['science_daily_active_user_count'] as num?)?.toInt(),
+            scienceEntitledUserCount:
+                (json['science_entitled_user_count'] as num?)?.toInt(),
+            scienceMonthlyActiveUserCount:
+                (json['science_monthly_active_user_count'] as num?)?.toInt(),
+            scienceWeeklyActiveUserCount:
+                (json['science_weekly_active_user_count'] as num?)?.toInt(),
+            startingAt: sdkRequired<String>(
+                json['starting_at'] as String?, 'starting_at'),
+            weeklyActiveUserCount: sdkRequired<int>(
+              (json['weekly_active_user_count'] as num?)?.toInt(),
+              'weekly_active_user_count',
+            ),
+            weeklyAdoptionRate:
+                (json['weekly_adoption_rate'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'assigned_seat_count': assignedSeatCount,
-    if (chatDailyActiveUserCount case final value?) 'chat_daily_active_user_count': value,
-    if (chatMonthlyActiveUserCount case final value?) 'chat_monthly_active_user_count': value,
-    if (chatWeeklyActiveUserCount case final value?) 'chat_weekly_active_user_count': value,
-    if (claudeCodeDailyActiveUserCount case final value?) 'claude_code_daily_active_user_count': value,
-    if (claudeCodeMonthlyActiveUserCount case final value?) 'claude_code_monthly_active_user_count': value,
-    if (claudeCodeWeeklyActiveUserCount case final value?) 'claude_code_weekly_active_user_count': value,
-    if (claudeDesignDailyActiveUserCount case final value?) 'claude_design_daily_active_user_count': value,
-    if (claudeDesignMonthlyActiveUserCount case final value?) 'claude_design_monthly_active_user_count': value,
-    if (claudeDesignWeeklyActiveUserCount case final value?) 'claude_design_weekly_active_user_count': value,
-    'cowork_daily_active_user_count': coworkDailyActiveUserCount,
-    'cowork_monthly_active_user_count': coworkMonthlyActiveUserCount,
-    'cowork_weekly_active_user_count': coworkWeeklyActiveUserCount,
-    'daily_active_user_count': dailyActiveUserCount,
-    'daily_adoption_rate': dailyAdoptionRate,
-    'ending_at': endingAt,
-    'monthly_active_user_count': monthlyActiveUserCount,
-    'monthly_adoption_rate': monthlyAdoptionRate,
-    if (officeAgentDailyActiveUserCount case final value?) 'office_agent_daily_active_user_count': value,
-    if (officeAgentMonthlyActiveUserCount case final value?) 'office_agent_monthly_active_user_count': value,
-    if (officeAgentWeeklyActiveUserCount case final value?) 'office_agent_weekly_active_user_count': value,
-    'pending_invite_count': pendingInviteCount,
-    if (scienceDailyActiveUserCount case final value?) 'science_daily_active_user_count': value,
-    if (scienceEntitledUserCount case final value?) 'science_entitled_user_count': value,
-    if (scienceMonthlyActiveUserCount case final value?) 'science_monthly_active_user_count': value,
-    if (scienceWeeklyActiveUserCount case final value?) 'science_weekly_active_user_count': value,
-    'starting_at': startingAt,
-    'weekly_active_user_count': weeklyActiveUserCount,
-    'weekly_adoption_rate': weeklyAdoptionRate,
-  };
+        'assigned_seat_count': assignedSeatCount,
+        if (chatDailyActiveUserCount case final value?)
+          'chat_daily_active_user_count': value,
+        if (chatMonthlyActiveUserCount case final value?)
+          'chat_monthly_active_user_count': value,
+        if (chatWeeklyActiveUserCount case final value?)
+          'chat_weekly_active_user_count': value,
+        if (claudeCodeDailyActiveUserCount case final value?)
+          'claude_code_daily_active_user_count': value,
+        if (claudeCodeMonthlyActiveUserCount case final value?)
+          'claude_code_monthly_active_user_count': value,
+        if (claudeCodeWeeklyActiveUserCount case final value?)
+          'claude_code_weekly_active_user_count': value,
+        if (claudeDesignDailyActiveUserCount case final value?)
+          'claude_design_daily_active_user_count': value,
+        if (claudeDesignMonthlyActiveUserCount case final value?)
+          'claude_design_monthly_active_user_count': value,
+        if (claudeDesignWeeklyActiveUserCount case final value?)
+          'claude_design_weekly_active_user_count': value,
+        'cowork_daily_active_user_count': coworkDailyActiveUserCount,
+        'cowork_monthly_active_user_count': coworkMonthlyActiveUserCount,
+        'cowork_weekly_active_user_count': coworkWeeklyActiveUserCount,
+        'daily_active_user_count': dailyActiveUserCount,
+        'daily_adoption_rate': dailyAdoptionRate,
+        'ending_at': endingAt,
+        'monthly_active_user_count': monthlyActiveUserCount,
+        'monthly_adoption_rate': monthlyAdoptionRate,
+        if (officeAgentDailyActiveUserCount case final value?)
+          'office_agent_daily_active_user_count': value,
+        if (officeAgentMonthlyActiveUserCount case final value?)
+          'office_agent_monthly_active_user_count': value,
+        if (officeAgentWeeklyActiveUserCount case final value?)
+          'office_agent_weekly_active_user_count': value,
+        'pending_invite_count': pendingInviteCount,
+        if (scienceDailyActiveUserCount case final value?)
+          'science_daily_active_user_count': value,
+        if (scienceEntitledUserCount case final value?)
+          'science_entitled_user_count': value,
+        if (scienceMonthlyActiveUserCount case final value?)
+          'science_monthly_active_user_count': value,
+        if (scienceWeeklyActiveUserCount case final value?)
+          'science_weekly_active_user_count': value,
+        'starting_at': startingAt,
+        'weekly_active_user_count': weeklyActiveUserCount,
+        'weekly_adoption_rate': weeklyAdoptionRate,
+      };
 }

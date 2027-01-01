@@ -7,27 +7,36 @@ sealed class RequestTextBlockCacheControl extends SdkUnion {
   const RequestTextBlockCacheControl();
   factory RequestTextBlockCacheControl.fromJson(Object? json) {
     try {
-      return RequestTextBlockCacheControlEphemeral(CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
+      return RequestTextBlockCacheControlEphemeral(
+          CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownRequestTextBlockCacheControl(json);
     }
-    throw FormatException("No variant matched for RequestTextBlockCacheControl");
+    throw FormatException(
+        "No variant matched for RequestTextBlockCacheControl");
   }
 }
 
-final class RequestTextBlockCacheControlEphemeral extends RequestTextBlockCacheControl {
+final class RequestTextBlockCacheControlEphemeral
+    extends RequestTextBlockCacheControl {
   final CacheControlEphemeral value;
   const RequestTextBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestTextBlockCacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRequestTextBlockCacheControl extends RequestTextBlockCacheControl {
+final class UnknownRequestTextBlockCacheControl
+    extends RequestTextBlockCacheControl {
   final Map<String, dynamic> raw;
   const UnknownRequestTextBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class RequestTextBlock implements SdkJsonModel {
@@ -36,6 +45,7 @@ class RequestTextBlock implements SdkJsonModel {
   final List<RequestTextBlockCitationsItem>? citations;
   final String text;
   final RequestTextBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -59,35 +69,51 @@ class RequestTextBlock implements SdkJsonModel {
     Object? citations = sdkOmittedValue,
     Object? text = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RequestTextBlock(
-    cacheControl: identical(cacheControl, sdkOmittedValue) ? this.cacheControl : cacheControl as CacheControlEphemeral?,
-    citations: identical(
-      citations,
-      sdkOmittedValue,
-    ) ? this.citations : citations as List<RequestTextBlockCitationsItem>?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RequestTextBlockType,
-    clear: clear,
-  );
+  }) =>
+      RequestTextBlock(
+        cacheControl: identical(cacheControl, sdkOmittedValue)
+            ? this.cacheControl
+            : cacheControl as CacheControlEphemeral?,
+        citations: identical(
+          citations,
+          sdkOmittedValue,
+        )
+            ? this.citations
+            : citations as List<RequestTextBlockCitationsItem>?,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RequestTextBlockType,
+        clear: clear,
+      );
 
-  factory RequestTextBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RequestTextBlock(
-    cacheControl: json['cache_control'] != null ? CacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    citations: (json['citations'] as List?)?.map((e) => RequestTextBlockCitationsItem.fromJson(e)).toList(),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    type: sdkRequired<RequestTextBlockType>(
-      json['type'] != null ? RequestTextBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RequestTextBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RequestTextBlock(
+            cacheControl: json['cache_control'] != null
+                ? CacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            citations: (json['citations'] as List?)
+                ?.map((e) => RequestTextBlockCitationsItem.fromJson(e))
+                .toList(),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            type: sdkRequired<RequestTextBlockType>(
+              json['type'] != null
+                  ? RequestTextBlockType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control', 'citations'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (citations case final value?) 'citations': value.map((item) => item.toJson()).toList(),
-    'text': text,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control', 'citations'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (citations case final value?)
+          'citations': value.map((item) => item.toJson()).toList(),
+        'text': text,
+        'type': type.toJson(),
+      };
 }

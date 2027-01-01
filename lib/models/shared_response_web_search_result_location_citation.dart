@@ -6,15 +6,20 @@ part of 'shared_response_web.dart';
 sealed class ResponseWebSearchResultLocationCitationTitle extends SdkUnion {
   const ResponseWebSearchResultLocationCitationTitle();
   factory ResponseWebSearchResultLocationCitationTitle.fromJson(Object? json) {
-    if (json is String) { return ResponseWebSearchResultLocationCitationTitleString(json); }
-    throw FormatException("No variant matched for ResponseWebSearchResultLocationCitationTitle");
+    if (json is String) {
+      return ResponseWebSearchResultLocationCitationTitleString(json);
+    }
+    throw FormatException(
+        "No variant matched for ResponseWebSearchResultLocationCitationTitle");
   }
 }
 
-final class ResponseWebSearchResultLocationCitationTitleString extends ResponseWebSearchResultLocationCitationTitle {
+final class ResponseWebSearchResultLocationCitationTitleString
+    extends ResponseWebSearchResultLocationCitationTitle {
   final String value;
   const ResponseWebSearchResultLocationCitationTitleString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class ResponseWebSearchResultLocationCitation implements SdkJsonModel {
@@ -46,32 +51,48 @@ class ResponseWebSearchResultLocationCitation implements SdkJsonModel {
     Object? title = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => ResponseWebSearchResultLocationCitation(
-    citedText: identical(citedText, sdkOmittedValue) ? this.citedText : citedText as String,
-    encryptedIndex: identical(encryptedIndex, sdkOmittedValue) ? this.encryptedIndex : encryptedIndex as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseWebSearchResultLocationCitationType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      ResponseWebSearchResultLocationCitation(
+        citedText: identical(citedText, sdkOmittedValue)
+            ? this.citedText
+            : citedText as String,
+        encryptedIndex: identical(encryptedIndex, sdkOmittedValue)
+            ? this.encryptedIndex
+            : encryptedIndex as String,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseWebSearchResultLocationCitationType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory ResponseWebSearchResultLocationCitation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseWebSearchResultLocationCitation(
-    citedText: sdkRequired<String>(json['cited_text'] as String?, 'cited_text'),
-    encryptedIndex: sdkRequired<String>(json['encrypted_index'] as String?, 'encrypted_index'),
-    title: json['title'] as String?,
-    type: sdkRequired<ResponseWebSearchResultLocationCitationType>(
-      json['type'] != null ? ResponseWebSearchResultLocationCitationType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory ResponseWebSearchResultLocationCitation.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseWebSearchResultLocationCitation(
+            citedText: sdkRequired<String>(
+                json['cited_text'] as String?, 'cited_text'),
+            encryptedIndex: sdkRequired<String>(
+                json['encrypted_index'] as String?, 'encrypted_index'),
+            title: json['title'] as String?,
+            type: sdkRequired<ResponseWebSearchResultLocationCitationType>(
+              json['type'] != null
+                  ? ResponseWebSearchResultLocationCitationType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cited_text': citedText,
-    'encrypted_index': encryptedIndex,
-    'title': title,
-    'type': type.toJson(),
-    'url': url,
-  };
+        'cited_text': citedText,
+        'encrypted_index': encryptedIndex,
+        'title': title,
+        'type': type.toJson(),
+        'url': url,
+      };
 }

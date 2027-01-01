@@ -7,12 +7,15 @@ part of 'shared_beta_managed_agents.dart';
 /// this session.
 class BetaManagedAgentsSessionDeletedEvent implements SdkJsonModel {
   final BetaManagedAgentsSessionDeletedEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// Timestamp when the session was deleted.
   final String processedAt;
 
-  const BetaManagedAgentsSessionDeletedEvent({required this.type, required this.id, required this.processedAt});
+  const BetaManagedAgentsSessionDeletedEvent(
+      {required this.type, required this.id, required this.processedAt});
 
   BetaManagedAgentsSessionDeletedEvent Function({
     BetaManagedAgentsSessionDeletedEventType type,
@@ -24,26 +27,38 @@ class BetaManagedAgentsSessionDeletedEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? processedAt = sdkOmittedValue,
-  }) => BetaManagedAgentsSessionDeletedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSessionDeletedEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String,
-  );
+  }) =>
+      BetaManagedAgentsSessionDeletedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSessionDeletedEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String,
+      );
 
-  factory BetaManagedAgentsSessionDeletedEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSessionDeletedEvent(
-    type: sdkRequired<BetaManagedAgentsSessionDeletedEventType>(
-      json['type'] != null ? BetaManagedAgentsSessionDeletedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    processedAt: sdkRequired<String>(json['processed_at'] as String?, 'processed_at'),
-  ), json);
+  factory BetaManagedAgentsSessionDeletedEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSessionDeletedEvent(
+            type: sdkRequired<BetaManagedAgentsSessionDeletedEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSessionDeletedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            processedAt: sdkRequired<String>(
+                json['processed_at'] as String?, 'processed_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'processed_at': processedAt,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'processed_at': processedAt,
+      };
 }

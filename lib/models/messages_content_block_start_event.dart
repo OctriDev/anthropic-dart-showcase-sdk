@@ -8,7 +8,8 @@ class ContentBlockStartEvent implements SdkJsonModel {
   final int index;
   final ContentBlockStartEventType type;
 
-  const ContentBlockStartEvent({required this.contentBlock, required this.index, required this.type});
+  const ContentBlockStartEvent(
+      {required this.contentBlock, required this.index, required this.type});
 
   ContentBlockStartEvent Function({
     ContentBlockStartEventContentBlock contentBlock,
@@ -20,31 +21,44 @@ class ContentBlockStartEvent implements SdkJsonModel {
     Object? contentBlock = sdkOmittedValue,
     Object? index = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ContentBlockStartEvent(
-    contentBlock: identical(
-      contentBlock,
-      sdkOmittedValue,
-    ) ? this.contentBlock : contentBlock as ContentBlockStartEventContentBlock,
-    index: identical(index, sdkOmittedValue) ? this.index : index as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContentBlockStartEventType,
-  );
+  }) =>
+      ContentBlockStartEvent(
+        contentBlock: identical(
+          contentBlock,
+          sdkOmittedValue,
+        )
+            ? this.contentBlock
+            : contentBlock as ContentBlockStartEventContentBlock,
+        index: identical(index, sdkOmittedValue) ? this.index : index as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContentBlockStartEventType,
+      );
 
-  factory ContentBlockStartEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContentBlockStartEvent(
-    contentBlock: sdkRequired<ContentBlockStartEventContentBlock>(
-      json['content_block'] != null ? ContentBlockStartEventContentBlock.fromJson(json['content_block']) : null,
-      'content_block',
-    ),
-    index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
-    type: sdkRequired<ContentBlockStartEventType>(
-      json['type'] != null ? ContentBlockStartEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ContentBlockStartEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContentBlockStartEvent(
+            contentBlock: sdkRequired<ContentBlockStartEventContentBlock>(
+              json['content_block'] != null
+                  ? ContentBlockStartEventContentBlock.fromJson(
+                      json['content_block'])
+                  : null,
+              'content_block',
+            ),
+            index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
+            type: sdkRequired<ContentBlockStartEventType>(
+              json['type'] != null
+                  ? ContentBlockStartEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content_block': contentBlock.toJson(),
-    'index': index,
-    'type': type.toJson(),
-  };
+        'content_block': contentBlock.toJson(),
+        'index': index,
+        'type': type.toJson(),
+      };
 }

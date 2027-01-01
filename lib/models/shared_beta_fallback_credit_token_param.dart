@@ -16,6 +16,7 @@ class BetaFallbackCreditTokenParam implements SdkJsonModel {
   /// `usage.fallback_credit`. Two failures stay hard in both modes: a malformed token, and combining
   /// `fallback_credit_token` with `fallbacks`.
   final BetaFallbackCreditTokenParamMode? mode;
+
   /// The opaque `fallback_credit_token` from a prior refusal's `stop_details` — the same string the bare-string form
   /// carries.
   final String token;
@@ -30,20 +31,28 @@ class BetaFallbackCreditTokenParam implements SdkJsonModel {
   BetaFallbackCreditTokenParam _copyWith({
     Object? mode = sdkOmittedValue,
     Object? token = sdkOmittedValue,
-  }) => BetaFallbackCreditTokenParam(
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as BetaFallbackCreditTokenParamMode?,
-    token: identical(token, sdkOmittedValue) ? this.token : token as String,
-  );
+  }) =>
+      BetaFallbackCreditTokenParam(
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as BetaFallbackCreditTokenParamMode?,
+        token: identical(token, sdkOmittedValue) ? this.token : token as String,
+      );
 
   factory BetaFallbackCreditTokenParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaFallbackCreditTokenParam(
-    mode: json['mode'] != null ? BetaFallbackCreditTokenParamMode.fromJson(json['mode'] as String) : null,
-    token: sdkRequired<String>(json['token'] as String?, 'token'),
-  ), json);
+      sdkKeepRawJson(
+          BetaFallbackCreditTokenParam(
+            mode: json['mode'] != null
+                ? BetaFallbackCreditTokenParamMode.fromJson(
+                    json['mode'] as String)
+                : null,
+            token: sdkRequired<String>(json['token'] as String?, 'token'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (mode case final value?) 'mode': value.toJson(),
-    'token': token,
-  };
+        if (mode case final value?) 'mode': value.toJson(),
+        'token': token,
+      };
 }

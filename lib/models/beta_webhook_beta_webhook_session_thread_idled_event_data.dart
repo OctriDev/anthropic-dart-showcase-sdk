@@ -5,10 +5,12 @@ part of 'beta_webhook_beta_webhook_session.dart';
 
 class BetaWebhookSessionThreadIdledEventData implements SdkJsonModel {
   final BetaWebhookSessionThreadIdledEventDataType type;
+
   /// ID of the session that triggered the event.
   final String id;
   final String organizationId;
   final String workspaceId;
+
   /// ID of the session thread this event refers to.
   final String sessionThreadId;
 
@@ -34,32 +36,50 @@ class BetaWebhookSessionThreadIdledEventData implements SdkJsonModel {
     Object? organizationId = sdkOmittedValue,
     Object? workspaceId = sdkOmittedValue,
     Object? sessionThreadId = sdkOmittedValue,
-  }) => BetaWebhookSessionThreadIdledEventData(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWebhookSessionThreadIdledEventDataType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    organizationId: identical(organizationId, sdkOmittedValue) ? this.organizationId : organizationId as String,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String,
-    sessionThreadId: identical(sessionThreadId, sdkOmittedValue) ? this.sessionThreadId : sessionThreadId as String,
-  );
+  }) =>
+      BetaWebhookSessionThreadIdledEventData(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWebhookSessionThreadIdledEventDataType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        organizationId: identical(organizationId, sdkOmittedValue)
+            ? this.organizationId
+            : organizationId as String,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String,
+        sessionThreadId: identical(sessionThreadId, sdkOmittedValue)
+            ? this.sessionThreadId
+            : sessionThreadId as String,
+      );
 
-  factory BetaWebhookSessionThreadIdledEventData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaWebhookSessionThreadIdledEventData(
-    type: sdkRequired<BetaWebhookSessionThreadIdledEventDataType>(
-      json['type'] != null ? BetaWebhookSessionThreadIdledEventDataType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    organizationId: sdkRequired<String>(json['organization_id'] as String?, 'organization_id'),
-    workspaceId: sdkRequired<String>(json['workspace_id'] as String?, 'workspace_id'),
-    sessionThreadId: sdkRequired<String>(json['session_thread_id'] as String?, 'session_thread_id'),
-  ), json);
+  factory BetaWebhookSessionThreadIdledEventData.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebhookSessionThreadIdledEventData(
+            type: sdkRequired<BetaWebhookSessionThreadIdledEventDataType>(
+              json['type'] != null
+                  ? BetaWebhookSessionThreadIdledEventDataType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            organizationId: sdkRequired<String>(
+                json['organization_id'] as String?, 'organization_id'),
+            workspaceId: sdkRequired<String>(
+                json['workspace_id'] as String?, 'workspace_id'),
+            sessionThreadId: sdkRequired<String>(
+                json['session_thread_id'] as String?, 'session_thread_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'organization_id': organizationId,
-    'workspace_id': workspaceId,
-    'session_thread_id': sessionThreadId,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'organization_id': organizationId,
+        'workspace_id': workspaceId,
+        'session_thread_id': sessionThreadId,
+      };
 }

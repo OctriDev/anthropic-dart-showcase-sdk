@@ -6,39 +6,53 @@ part of 'me_beta_true.dart';
 class BetaOrganizationSchema implements SdkJsonModel {
   /// ID of the Organization.
   final String id;
+
   /// Name of the Organization.
   final String name;
+
   /// Object type.
   /// For Organizations, this is always `"organization"`.
   final BetaOrganizationSchemaType type;
 
-  const BetaOrganizationSchema({required this.id, required this.name, required this.type});
+  const BetaOrganizationSchema(
+      {required this.id, required this.name, required this.type});
 
-  BetaOrganizationSchema Function({String id, String name, BetaOrganizationSchemaType type}) get copyWith => _copyWith;
+  BetaOrganizationSchema Function(
+      {String id,
+      String name,
+      BetaOrganizationSchemaType type}) get copyWith => _copyWith;
 
   BetaOrganizationSchema _copyWith({
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaOrganizationSchema(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaOrganizationSchemaType,
-  );
+  }) =>
+      BetaOrganizationSchema(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaOrganizationSchemaType,
+      );
 
-  factory BetaOrganizationSchema.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaOrganizationSchema(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    type: sdkRequired<BetaOrganizationSchemaType>(
-      json['type'] != null ? BetaOrganizationSchemaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaOrganizationSchema.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaOrganizationSchema(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            type: sdkRequired<BetaOrganizationSchemaType>(
+              json['type'] != null
+                  ? BetaOrganizationSchemaType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'type': type.toJson(),
-  };
+        'id': id,
+        'name': name,
+        'type': type.toJson(),
+      };
 }

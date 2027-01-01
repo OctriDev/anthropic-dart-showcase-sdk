@@ -6,7 +6,10 @@ part of 'shared_beta_tool.dart';
 sealed class BetaToolType extends SdkUnion {
   const BetaToolType();
   factory BetaToolType.fromJson(Object? json) {
-    try { return BetaToolTypeCustomModel(BetaToolTypeCustom.fromJson(json as String)); } catch (_) {}
+    try {
+      return BetaToolTypeCustomModel(
+          BetaToolTypeCustom.fromJson(json as String));
+    } catch (_) {}
     throw FormatException("No variant matched for BetaToolType");
   }
 }
@@ -14,16 +17,20 @@ sealed class BetaToolType extends SdkUnion {
 final class BetaToolTypeCustomModel extends BetaToolType {
   final BetaToolTypeCustom value;
   const BetaToolTypeCustomModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 sealed class BetaToolCacheControl extends SdkUnion {
   const BetaToolCacheControl();
   factory BetaToolCacheControl.fromJson(Object? json) {
     try {
-      return BetaToolCacheControlEphemeral(BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>));
+      return BetaToolCacheControlEphemeral(
+          BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownBetaToolCacheControl(json);
     }
     throw FormatException("No variant matched for BetaToolCacheControl");
@@ -33,44 +40,55 @@ sealed class BetaToolCacheControl extends SdkUnion {
 final class BetaToolCacheControlEphemeral extends BetaToolCacheControl {
   final BetaCacheControlEphemeral value;
   const BetaToolCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaToolCacheControl] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaToolCacheControl extends BetaToolCacheControl {
   final Map<String, dynamic> raw;
   const UnknownBetaToolCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class BetaTool implements SdkJsonModel {
   final BetaToolTypeCustom? type;
+
   /// Description of what this tool does.
   /// Tool descriptions should be as detailed as possible. The more information that the model has about what the tool
   /// is and how to use it, the better it will perform. You can use natural language descriptions to reinforce important
   /// aspects of the tool input JSON schema.
   final String? description;
+
   /// Name of the tool.
   /// This is how the tool will be called by the model and in `tool_use` blocks.
   final String name;
+
   /// [JSON schema](https://json-schema.org/draft/2020-12) for this tool's input.
   /// This defines the shape of the `input` that your tool accepts and that the model will produce.
   final BetaInputSchema inputSchema;
+
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
+
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
+
   /// Enable eager input streaming for this tool. When true, tool input parameters will be streamed incrementally as
   /// they are generated, and types will be inferred on-the-fly rather than buffering the full JSON output. When false,
   /// streaming is disabled for this tool even if the fine-grained-tool-streaming beta is active. When null (default),
   /// uses the default behavior based on beta headers.
   final bool? eagerInputStreaming;
   final List<BetaAllowedCaller>? allowedCallers;
+
   /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
   /// tool search.
   final bool? deferLoading;
   final List<Map<String, dynamic>>? inputExamples;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -112,62 +130,95 @@ class BetaTool implements SdkJsonModel {
     Object? allowedCallers = sdkOmittedValue,
     Object? deferLoading = sdkOmittedValue,
     Object? inputExamples = sdkOmittedValue,
-  }) => BetaTool(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaToolTypeCustom?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    inputSchema: identical(inputSchema, sdkOmittedValue) ? this.inputSchema : inputSchema as BetaInputSchema,
-    cacheControl: identical(
-      cacheControl,
-      sdkOmittedValue,
-    ) ? this.cacheControl : cacheControl as BetaCacheControlEphemeral?,
-    strict: identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
-    eagerInputStreaming: identical(
-      eagerInputStreaming,
-      sdkOmittedValue,
-    ) ? this.eagerInputStreaming : eagerInputStreaming as bool?,
-    allowedCallers: identical(
-      allowedCallers,
-      sdkOmittedValue,
-    ) ? this.allowedCallers : allowedCallers as List<BetaAllowedCaller>?,
-    deferLoading: identical(deferLoading, sdkOmittedValue) ? this.deferLoading : deferLoading as bool?,
-    inputExamples: identical(
-      inputExamples,
-      sdkOmittedValue,
-    ) ? this.inputExamples : inputExamples as List<Map<String, dynamic>>?,
-    clear: clear,
-  );
+  }) =>
+      BetaTool(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaToolTypeCustom?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        inputSchema: identical(inputSchema, sdkOmittedValue)
+            ? this.inputSchema
+            : inputSchema as BetaInputSchema,
+        cacheControl: identical(
+          cacheControl,
+          sdkOmittedValue,
+        )
+            ? this.cacheControl
+            : cacheControl as BetaCacheControlEphemeral?,
+        strict:
+            identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
+        eagerInputStreaming: identical(
+          eagerInputStreaming,
+          sdkOmittedValue,
+        )
+            ? this.eagerInputStreaming
+            : eagerInputStreaming as bool?,
+        allowedCallers: identical(
+          allowedCallers,
+          sdkOmittedValue,
+        )
+            ? this.allowedCallers
+            : allowedCallers as List<BetaAllowedCaller>?,
+        deferLoading: identical(deferLoading, sdkOmittedValue)
+            ? this.deferLoading
+            : deferLoading as bool?,
+        inputExamples: identical(
+          inputExamples,
+          sdkOmittedValue,
+        )
+            ? this.inputExamples
+            : inputExamples as List<Map<String, dynamic>>?,
+        clear: clear,
+      );
 
-  factory BetaTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaTool(
-    type: json['type'] != null ? BetaToolTypeCustom.fromJson(json['type'] as String) : null,
-    description: json['description'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    inputSchema: sdkRequired<BetaInputSchema>(
-      json['input_schema'] != null ? BetaInputSchema.fromJson(json['input_schema'] as Map<String, dynamic>) : null,
-      'input_schema',
-    ),
-    cacheControl: json['cache_control'] != null ? BetaCacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    strict: json['strict'] as bool?,
-    eagerInputStreaming: json['eager_input_streaming'] as bool?,
-    allowedCallers: (json['allowed_callers'] as List?)?.map((e) => BetaAllowedCaller.fromJson(e as String)).toList(),
-    deferLoading: json['defer_loading'] as bool?,
-    inputExamples: (json['input_examples'] as List?)?.map((e) => e as Map<String, dynamic>).toList(),
-  ), json);
+  factory BetaTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaTool(
+        type: json['type'] != null
+            ? BetaToolTypeCustom.fromJson(json['type'] as String)
+            : null,
+        description: json['description'] as String?,
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        inputSchema: sdkRequired<BetaInputSchema>(
+          json['input_schema'] != null
+              ? BetaInputSchema.fromJson(
+                  json['input_schema'] as Map<String, dynamic>)
+              : null,
+          'input_schema',
+        ),
+        cacheControl: json['cache_control'] != null
+            ? BetaCacheControlEphemeral.fromJson(
+                json['cache_control'] as Map<String, dynamic>)
+            : null,
+        strict: json['strict'] as bool?,
+        eagerInputStreaming: json['eager_input_streaming'] as bool?,
+        allowedCallers: (json['allowed_callers'] as List?)
+            ?.map((e) => BetaAllowedCaller.fromJson(e as String))
+            .toList(),
+        deferLoading: json['defer_loading'] as bool?,
+        inputExamples: (json['input_examples'] as List?)
+            ?.map((e) => e as Map<String, dynamic>)
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'type', 'cache_control', 'eager_input_streaming'}),
-    if (type case final value?) 'type': value.toJson(),
-    if (description case final value?) 'description': value,
-    'name': name,
-    'input_schema': inputSchema.toJson(),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (strict case final value?) 'strict': value,
-    if (eagerInputStreaming case final value?) 'eager_input_streaming': value,
-    if (allowedCallers case final value?) 'allowed_callers': value.map((item) => item.toJson()).toList(),
-    if (deferLoading case final value?) 'defer_loading': value,
-    if (inputExamples case final value?) 'input_examples': value,
-  };
+        ...sdkClearedFields(
+            clear, const {'type', 'cache_control', 'eager_input_streaming'}),
+        if (type case final value?) 'type': value.toJson(),
+        if (description case final value?) 'description': value,
+        'name': name,
+        'input_schema': inputSchema.toJson(),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (strict case final value?) 'strict': value,
+        if (eagerInputStreaming case final value?)
+          'eager_input_streaming': value,
+        if (allowedCallers case final value?)
+          'allowed_callers': value.map((item) => item.toJson()).toList(),
+        if (deferLoading case final value?) 'defer_loading': value,
+        if (inputExamples case final value?) 'input_examples': value,
+      };
 }

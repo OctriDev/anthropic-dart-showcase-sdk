@@ -3,8 +3,10 @@
 
 part of 'beta_webhook_beta_webhook_session.dart';
 
-class BetaWebhookSessionOutcomeEvaluationEndedEventData implements SdkJsonModel {
+class BetaWebhookSessionOutcomeEvaluationEndedEventData
+    implements SdkJsonModel {
   final BetaWebhookSessionOutcomeEvaluationEndedEventDataType type;
+
   /// ID of the session that triggered the event.
   final String id;
   final String organizationId;
@@ -29,31 +31,45 @@ class BetaWebhookSessionOutcomeEvaluationEndedEventData implements SdkJsonModel 
     Object? id = sdkOmittedValue,
     Object? organizationId = sdkOmittedValue,
     Object? workspaceId = sdkOmittedValue,
-  }) => BetaWebhookSessionOutcomeEvaluationEndedEventData(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWebhookSessionOutcomeEvaluationEndedEventDataType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    organizationId: identical(organizationId, sdkOmittedValue) ? this.organizationId : organizationId as String,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String,
-  );
+  }) =>
+      BetaWebhookSessionOutcomeEvaluationEndedEventData(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWebhookSessionOutcomeEvaluationEndedEventDataType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        organizationId: identical(organizationId, sdkOmittedValue)
+            ? this.organizationId
+            : organizationId as String,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String,
+      );
 
-  factory BetaWebhookSessionOutcomeEvaluationEndedEventData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaWebhookSessionOutcomeEvaluationEndedEventData(
-    type: sdkRequired<BetaWebhookSessionOutcomeEvaluationEndedEventDataType>(
-      json['type'] != null
-        ? BetaWebhookSessionOutcomeEvaluationEndedEventDataType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    organizationId: sdkRequired<String>(json['organization_id'] as String?, 'organization_id'),
-    workspaceId: sdkRequired<String>(json['workspace_id'] as String?, 'workspace_id'),
-  ), json);
+  factory BetaWebhookSessionOutcomeEvaluationEndedEventData.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebhookSessionOutcomeEvaluationEndedEventData(
+            type: sdkRequired<
+                BetaWebhookSessionOutcomeEvaluationEndedEventDataType>(
+              json['type'] != null
+                  ? BetaWebhookSessionOutcomeEvaluationEndedEventDataType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            organizationId: sdkRequired<String>(
+                json['organization_id'] as String?, 'organization_id'),
+            workspaceId: sdkRequired<String>(
+                json['workspace_id'] as String?, 'workspace_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'organization_id': organizationId,
-    'workspace_id': workspaceId,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'organization_id': organizationId,
+        'workspace_id': workspaceId,
+      };
 }

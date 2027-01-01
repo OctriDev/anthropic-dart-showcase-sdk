@@ -9,7 +9,8 @@ class BetaManagedAgentsAgentReference implements SdkJsonModel {
   final String id;
   final int version;
 
-  const BetaManagedAgentsAgentReference({required this.type, required this.id, required this.version});
+  const BetaManagedAgentsAgentReference(
+      {required this.type, required this.id, required this.version});
 
   BetaManagedAgentsAgentReference Function({
     BetaManagedAgentsAgentReferenceType type,
@@ -21,26 +22,36 @@ class BetaManagedAgentsAgentReference implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? version = sdkOmittedValue,
-  }) => BetaManagedAgentsAgentReference(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsAgentReferenceType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as int,
-  );
+  }) =>
+      BetaManagedAgentsAgentReference(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsAgentReferenceType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        version:
+            identical(version, sdkOmittedValue) ? this.version : version as int,
+      );
 
   factory BetaManagedAgentsAgentReference.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsAgentReference(
-    type: sdkRequired<BetaManagedAgentsAgentReferenceType>(
-      json['type'] != null ? BetaManagedAgentsAgentReferenceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    version: sdkRequired<int>((json['version'] as num?)?.toInt(), 'version'),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsAgentReference(
+            type: sdkRequired<BetaManagedAgentsAgentReferenceType>(
+              json['type'] != null
+                  ? BetaManagedAgentsAgentReferenceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            version:
+                sdkRequired<int>((json['version'] as num?)?.toInt(), 'version'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'version': version,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'version': version,
+      };
 }

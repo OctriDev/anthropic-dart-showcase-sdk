@@ -10,23 +10,32 @@ class BetaSelfHostedConfig implements SdkJsonModel {
 
   const BetaSelfHostedConfig({required this.type});
 
-  BetaSelfHostedConfig Function({BetaSelfHostedConfigType type}) get copyWith => _copyWith;
+  BetaSelfHostedConfig Function({BetaSelfHostedConfigType type}) get copyWith =>
+      _copyWith;
 
-  BetaSelfHostedConfig _copyWith({Object? type = sdkOmittedValue}) => BetaSelfHostedConfig(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaSelfHostedConfigType,
-  );
+  BetaSelfHostedConfig _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaSelfHostedConfig(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaSelfHostedConfigType,
+      );
 
-  factory BetaSelfHostedConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaSelfHostedConfig(
-    type: sdkRequired<BetaSelfHostedConfigType>(
-      json['type'] != null ? BetaSelfHostedConfigType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaSelfHostedConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaSelfHostedConfig(
+            type: sdkRequired<BetaSelfHostedConfigType>(
+              json['type'] != null
+                  ? BetaSelfHostedConfigType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Request params for `self_hosted` environment configuration.
@@ -36,23 +45,33 @@ class BetaSelfHostedConfigParams implements SdkJsonModel {
 
   const BetaSelfHostedConfigParams({required this.type});
 
-  BetaSelfHostedConfigParams Function({BetaSelfHostedConfigParamsType type}) get copyWith => _copyWith;
+  BetaSelfHostedConfigParams Function({BetaSelfHostedConfigParamsType type})
+      get copyWith => _copyWith;
 
-  BetaSelfHostedConfigParams _copyWith({Object? type = sdkOmittedValue}) => BetaSelfHostedConfigParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaSelfHostedConfigParamsType,
-  );
+  BetaSelfHostedConfigParams _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaSelfHostedConfigParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaSelfHostedConfigParamsType,
+      );
 
-  factory BetaSelfHostedConfigParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaSelfHostedConfigParams(
-    type: sdkRequired<BetaSelfHostedConfigParamsType>(
-      json['type'] != null ? BetaSelfHostedConfigParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaSelfHostedConfigParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaSelfHostedConfigParams(
+            type: sdkRequired<BetaSelfHostedConfigParamsType>(
+              json['type'] != null
+                  ? BetaSelfHostedConfigParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Work resource representing a unit of work in a self-hosted environment.
@@ -62,29 +81,41 @@ class BetaSelfHostedConfigParams implements SdkJsonModel {
 class BetaSelfHostedWork implements SdkJsonModel {
   /// RFC 3339 timestamp when the work item was acknowledged and assigned to a self-hosted sandbox
   final String? acknowledgedAt;
+
   /// RFC 3339 timestamp when work was created
   final String createdAt;
+
   /// The actual work to be performed
   final BetaSessionWorkData data;
+
   /// Environment identifier this work belongs to (e.g., `env_...`)
   final String environmentId;
+
   /// Work identifier (e.g., 'work_...')
   final String id;
+
   /// RFC 3339 timestamp of the most recent heartbeat
   final String? latestHeartbeatAt;
+
   /// User-provided metadata key-value pairs associated with this work item
   final Map<String, String> metadata;
+
   /// Credential payload used by the environment worker to execute this work item. May be populated when polling for
   /// work; null on all other retrieval paths.
   final String? secret;
+
   /// RFC 3339 timestamp when work execution started
   final String? startedAt;
+
   /// Current state of the work item
   final BetaSelfHostedWorkState state;
+
   /// RFC 3339 timestamp when stop was requested
   final String? stopRequestedAt;
+
   /// RFC 3339 timestamp when work execution stopped
   final String? stoppedAt;
+
   /// The type of object (always 'work')
   final BetaSelfHostedWorkType type;
 
@@ -134,69 +165,107 @@ class BetaSelfHostedWork implements SdkJsonModel {
     Object? stopRequestedAt = sdkOmittedValue,
     Object? stoppedAt = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaSelfHostedWork(
-    acknowledgedAt: identical(acknowledgedAt, sdkOmittedValue) ? this.acknowledgedAt : acknowledgedAt as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as BetaSessionWorkData,
-    environmentId: identical(environmentId, sdkOmittedValue) ? this.environmentId : environmentId as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    latestHeartbeatAt: identical(
-      latestHeartbeatAt,
-      sdkOmittedValue,
-    ) ? this.latestHeartbeatAt : latestHeartbeatAt as String?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String>,
-    secret: identical(secret, sdkOmittedValue) ? this.secret : secret as String?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as BetaSelfHostedWorkState,
-    stopRequestedAt: identical(stopRequestedAt, sdkOmittedValue) ? this.stopRequestedAt : stopRequestedAt as String?,
-    stoppedAt: identical(stoppedAt, sdkOmittedValue) ? this.stoppedAt : stoppedAt as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaSelfHostedWorkType,
-  );
+  }) =>
+      BetaSelfHostedWork(
+        acknowledgedAt: identical(acknowledgedAt, sdkOmittedValue)
+            ? this.acknowledgedAt
+            : acknowledgedAt as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as BetaSessionWorkData,
+        environmentId: identical(environmentId, sdkOmittedValue)
+            ? this.environmentId
+            : environmentId as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        latestHeartbeatAt: identical(
+          latestHeartbeatAt,
+          sdkOmittedValue,
+        )
+            ? this.latestHeartbeatAt
+            : latestHeartbeatAt as String?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String>,
+        secret: identical(secret, sdkOmittedValue)
+            ? this.secret
+            : secret as String?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as BetaSelfHostedWorkState,
+        stopRequestedAt: identical(stopRequestedAt, sdkOmittedValue)
+            ? this.stopRequestedAt
+            : stopRequestedAt as String?,
+        stoppedAt: identical(stoppedAt, sdkOmittedValue)
+            ? this.stoppedAt
+            : stoppedAt as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaSelfHostedWorkType,
+      );
 
-  factory BetaSelfHostedWork.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaSelfHostedWork(
-    acknowledgedAt: json['acknowledged_at'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    data: sdkRequired<BetaSessionWorkData>(
-      json['data'] != null ? BetaSessionWorkData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-    environmentId: sdkRequired<String>(json['environment_id'] as String?, 'environment_id'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    latestHeartbeatAt: json['latest_heartbeat_at'] as String?,
-    metadata: sdkRequired<Map<String, String>>(
-      json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-        (key, value) => MapEntry(key, value as String)
-      ),
-      'metadata',
-    ),
-    secret: json['secret'] as String?,
-    startedAt: json['started_at'] as String?,
-    state: sdkRequired<BetaSelfHostedWorkState>(
-      json['state'] != null ? BetaSelfHostedWorkState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    stopRequestedAt: json['stop_requested_at'] as String?,
-    stoppedAt: json['stopped_at'] as String?,
-    type: sdkRequired<BetaSelfHostedWorkType>(
-      json['type'] != null ? BetaSelfHostedWorkType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaSelfHostedWork.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaSelfHostedWork(
+            acknowledgedAt: json['acknowledged_at'] as String?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            data: sdkRequired<BetaSessionWorkData>(
+              json['data'] != null
+                  ? BetaSessionWorkData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+            environmentId: sdkRequired<String>(
+                json['environment_id'] as String?, 'environment_id'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            latestHeartbeatAt: json['latest_heartbeat_at'] as String?,
+            metadata: sdkRequired<Map<String, String>>(
+              json['metadata'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['metadata'] as Map)
+                      .map((key, value) => MapEntry(key, value as String)),
+              'metadata',
+            ),
+            secret: json['secret'] as String?,
+            startedAt: json['started_at'] as String?,
+            state: sdkRequired<BetaSelfHostedWorkState>(
+              json['state'] != null
+                  ? BetaSelfHostedWorkState.fromJson(json['state'] as String)
+                  : null,
+              'state',
+            ),
+            stopRequestedAt: json['stop_requested_at'] as String?,
+            stoppedAt: json['stopped_at'] as String?,
+            type: sdkRequired<BetaSelfHostedWorkType>(
+              json['type'] != null
+                  ? BetaSelfHostedWorkType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'acknowledged_at': acknowledgedAt,
-    'created_at': createdAt,
-    'data': data.toJson(),
-    'environment_id': environmentId,
-    'id': id,
-    'latest_heartbeat_at': latestHeartbeatAt,
-    'metadata': metadata,
-    'secret': secret,
-    'started_at': startedAt,
-    'state': state.toJson(),
-    'stop_requested_at': stopRequestedAt,
-    'stopped_at': stoppedAt,
-    'type': type.toJson(),
-  };
+        'acknowledged_at': acknowledgedAt,
+        'created_at': createdAt,
+        'data': data.toJson(),
+        'environment_id': environmentId,
+        'id': id,
+        'latest_heartbeat_at': latestHeartbeatAt,
+        'metadata': metadata,
+        'secret': secret,
+        'started_at': startedAt,
+        'state': state.toJson(),
+        'stop_requested_at': stopRequestedAt,
+        'stopped_at': stoppedAt,
+        'type': type.toJson(),
+      };
 }

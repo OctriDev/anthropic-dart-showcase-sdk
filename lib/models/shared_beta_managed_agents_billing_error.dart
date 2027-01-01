@@ -7,12 +7,15 @@ part of 'shared_beta_managed_agents.dart';
 /// with the same credentials will not succeed; the caller must resolve the billing state.
 class BetaManagedAgentsBillingError implements SdkJsonModel {
   final BetaManagedAgentsBillingErrorType type;
+
   /// Human-readable error description.
   final String message;
+
   /// What the client should do next.
   final BetaManagedAgentsRetryStatus retryStatus;
 
-  const BetaManagedAgentsBillingError({required this.type, required this.message, required this.retryStatus});
+  const BetaManagedAgentsBillingError(
+      {required this.type, required this.message, required this.retryStatus});
 
   BetaManagedAgentsBillingError Function({
     BetaManagedAgentsBillingErrorType type,
@@ -24,32 +27,46 @@ class BetaManagedAgentsBillingError implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? message = sdkOmittedValue,
     Object? retryStatus = sdkOmittedValue,
-  }) => BetaManagedAgentsBillingError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsBillingErrorType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    retryStatus: identical(
-      retryStatus,
-      sdkOmittedValue,
-    ) ? this.retryStatus : retryStatus as BetaManagedAgentsRetryStatus,
-  );
+  }) =>
+      BetaManagedAgentsBillingError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsBillingErrorType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        retryStatus: identical(
+          retryStatus,
+          sdkOmittedValue,
+        )
+            ? this.retryStatus
+            : retryStatus as BetaManagedAgentsRetryStatus,
+      );
 
   factory BetaManagedAgentsBillingError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsBillingError(
-    type: sdkRequired<BetaManagedAgentsBillingErrorType>(
-      json['type'] != null ? BetaManagedAgentsBillingErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    retryStatus: sdkRequired<BetaManagedAgentsRetryStatus>(
-      json['retry_status'] != null ? BetaManagedAgentsRetryStatus.fromJson(json['retry_status']) : null,
-      'retry_status',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsBillingError(
+            type: sdkRequired<BetaManagedAgentsBillingErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsBillingErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            retryStatus: sdkRequired<BetaManagedAgentsRetryStatus>(
+              json['retry_status'] != null
+                  ? BetaManagedAgentsRetryStatus.fromJson(json['retry_status'])
+                  : null,
+              'retry_status',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'message': message,
-    'retry_status': retryStatus.toJson(),
-  };
+        'type': type.toJson(),
+        'message': message,
+        'retry_status': retryStatus.toJson(),
+      };
 }

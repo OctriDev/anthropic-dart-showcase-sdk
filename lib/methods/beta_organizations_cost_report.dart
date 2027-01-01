@@ -23,16 +23,16 @@ import '../types.dart';
 /// [anthropicBeta] Optional header to specify the beta version(s) you want to
 ///   use. To use multiple betas, use a comma separated list like `beta1,beta2` or
 ///   specify the header multiple times for each beta.
-Future<BetaGetCostReportResponse>
-    retrieveBetaOrganizationsCostReport(ClientConfig config,
-        {required String startingAt,
-        int? limit,
-        String? page,
-        String? endingAt,
-        List<BetaCostReportGroupBy>? groupBy,
-        BetaCostReportTimeBucketWidth? bucketWidth,
-        List<String>? anthropicBeta,
-        RequestOptions? requestOptions}) async {
+Future<BetaGetCostReportResponse> retrieveBetaOrganizationsCostReport(
+    ClientConfig config,
+    {required String startingAt,
+    int? limit,
+    String? page,
+    String? endingAt,
+    List<BetaCostReportGroupBy>? groupBy,
+    BetaCostReportTimeBucketWidth? bucketWidth,
+    List<String>? anthropicBeta,
+    RequestOptions? requestOptions}) async {
   sdkValidateDateTime('starting_at', startingAt);
   if (limit != null) {
     validateRange('limit', limit, min: 1, max: 31);
@@ -49,27 +49,45 @@ Future<BetaGetCostReportResponse>
             'group_by[]': groupBy,
             'bucket_width': bucketWidth
           },
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'retrieveBetaOrganizationsCostReport',
-          fromJsonRaw: (value) => BetaGetCostReportResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaGetCostReportResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -91,49 +109,44 @@ Future<BetaGetCostReportResponse>
 ///   use. To use multiple betas, use a comma separated list like `beta1,beta2` or
 ///   specify the header multiple times for each beta.
 Stream<BetaCostReportTimeBucket> retrieveBetaOrganizationsCostReportPaginated(
-  ClientConfig config,
-  {
-    required String startingAt,
-    int? limit,
-    String? page,
-    String? endingAt,
-    List<BetaCostReportGroupBy>? groupBy,
-    BetaCostReportTimeBucketWidth? bucketWidth,
-    List<String>? anthropicBeta,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in retrieveBetaOrganizationsCostReportPages(
-      config,
-      startingAt: startingAt,
-      limit: limit,
-      page: page,
-      endingAt: endingAt,
-      groupBy: groupBy,
-      bucketWidth: bucketWidth,
-      anthropicBeta: anthropicBeta,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String startingAt,
+  int? limit,
+  String? page,
+  String? endingAt,
+  List<BetaCostReportGroupBy>? groupBy,
+  BetaCostReportTimeBucketWidth? bucketWidth,
+  List<String>? anthropicBeta,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in retrieveBetaOrganizationsCostReportPages(
+    config,
+    startingAt: startingAt,
+    limit: limit,
+    page: page,
+    endingAt: endingAt,
+    groupBy: groupBy,
+    bucketWidth: bucketWidth,
+    anthropicBeta: anthropicBeta,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [retrieveBetaOrganizationsCostReportPaginated], each with the answer it came in.
-Stream<SdkPage<BetaGetCostReportResponse, BetaCostReportTimeBucket>> retrieveBetaOrganizationsCostReportPages(
-  ClientConfig config,
-  {
-    required String startingAt,
-    int? limit,
-    String? page,
-    String? endingAt,
-    List<BetaCostReportGroupBy>? groupBy,
-    BetaCostReportTimeBucketWidth? bucketWidth,
-    List<String>? anthropicBeta,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<BetaGetCostReportResponse, BetaCostReportTimeBucket>>
+    retrieveBetaOrganizationsCostReportPages(
+  ClientConfig config, {
+  required String startingAt,
+  int? limit,
+  String? page,
+  String? endingAt,
+  List<BetaCostReportGroupBy>? groupBy,
+  BetaCostReportTimeBucketWidth? bucketWidth,
+  List<String>? anthropicBeta,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await retrieveBetaOrganizationsCostReport(

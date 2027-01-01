@@ -43,29 +43,47 @@ Future<BetaUserProfile> createBetaUserProfiles(ClientConfig config,
             'external_id': SdkUtils.optional(externalId),
             'name': SdkUtils.optional(name),
             'access_type': SdkUtils.optional(accessType),
-            'external_user_onboarded_at': SdkUtils.optional(externalUserOnboardedAt),
+            'external_user_onboarded_at':
+                SdkUtils.optional(externalUserOnboardedAt),
             'metadata': SdkUtils.optional(metadata)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'createBetaUserProfiles',
-          fromJsonRaw: (value) => BetaUserProfile.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaUserProfile.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -93,26 +111,43 @@ Future<BetaListUserProfilesResponse> listBetaUserProfiles(ClientConfig config,
             'order': order,
             'order_by': orderBy
           },
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'listBetaUserProfiles',
-          fromJsonRaw: (value) => BetaListUserProfilesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaListUserProfilesResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -125,43 +160,38 @@ Future<BetaListUserProfilesResponse> listBetaUserProfiles(ClientConfig config,
 /// [order] Query parameter for order
 /// [orderBy] Query parameter for order_by
 Stream<BetaUserProfile> listBetaUserProfilesPaginated(
-  ClientConfig config,
-  {
-    int? limit,
-    String? page,
-    BetaUserProfileListOrder? order,
-    BetaUserProfileListOrderBy? orderBy,
-    List<String>? anthropicBeta,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listBetaUserProfilesPages(
-      config,
-      limit: limit,
-      page: page,
-      order: order,
-      orderBy: orderBy,
-      anthropicBeta: anthropicBeta,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  int? limit,
+  String? page,
+  BetaUserProfileListOrder? order,
+  BetaUserProfileListOrderBy? orderBy,
+  List<String>? anthropicBeta,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listBetaUserProfilesPages(
+    config,
+    limit: limit,
+    page: page,
+    order: order,
+    orderBy: orderBy,
+    anthropicBeta: anthropicBeta,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listBetaUserProfilesPaginated], each with the answer it came in.
-Stream<SdkPage<BetaListUserProfilesResponse, BetaUserProfile>> listBetaUserProfilesPages(
-  ClientConfig config,
-  {
-    int? limit,
-    String? page,
-    BetaUserProfileListOrder? order,
-    BetaUserProfileListOrderBy? orderBy,
-    List<String>? anthropicBeta,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<BetaListUserProfilesResponse, BetaUserProfile>>
+    listBetaUserProfilesPages(
+  ClientConfig config, {
+  int? limit,
+  String? page,
+  BetaUserProfileListOrder? order,
+  BetaUserProfileListOrderBy? orderBy,
+  List<String>? anthropicBeta,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await listBetaUserProfiles(
@@ -191,31 +221,49 @@ Future<BetaUserProfile> retrieveBetaUserProfiles(ClientConfig config,
     {required String userProfileId,
     List<String>? anthropicBeta,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaUserProfile>('GET',
+  return (await sdkRequest<BetaUserProfile>(
+          'GET',
           '/v1/user_profiles'
               '/${SdkUtils.pathSegment('user_profile_id', userProfileId)}?beta=true',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'retrieveBetaUserProfiles',
-          fromJsonRaw: (value) => BetaUserProfile.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaUserProfile.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -247,7 +295,8 @@ Future<BetaUserProfile> updateBetaUserProfiles(ClientConfig config,
     BetaUserProfileAccessType? accessType,
     String? externalUserOnboardedAt,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaUserProfile>('POST',
+  return (await sdkRequest<BetaUserProfile>(
+          'POST',
           '/v1/user_profiles'
               '/${SdkUtils.pathSegment('user_profile_id', userProfileId)}?beta=true',
           config: config,
@@ -256,28 +305,46 @@ Future<BetaUserProfile> updateBetaUserProfiles(ClientConfig config,
             'metadata': SdkUtils.optional(metadata),
             'name': SdkUtils.optional(name),
             'access_type': SdkUtils.optional(accessType),
-            'external_user_onboarded_at': SdkUtils.optional(externalUserOnboardedAt)
+            'external_user_onboarded_at':
+                SdkUtils.optional(externalUserOnboardedAt)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'updateBetaUserProfiles',
-          fromJsonRaw: (value) => BetaUserProfile.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaUserProfile.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -286,36 +353,54 @@ Future<BetaUserProfile> updateBetaUserProfiles(ClientConfig config,
 /// to choose the profile, and provide the returned URL before its `expires_at` time.
 ///
 /// [userProfileId] Path parameter user_profile_id
-Future<BetaEnrollmentUrl>
-    createBetaUserProfilesEnrollmentUrl(ClientConfig config,
-        {required String userProfileId,
-        List<String>? anthropicBeta,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaEnrollmentUrl>('POST',
+Future<BetaEnrollmentUrl> createBetaUserProfilesEnrollmentUrl(
+    ClientConfig config,
+    {required String userProfileId,
+    List<String>? anthropicBeta,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<BetaEnrollmentUrl>(
+          'POST',
           '/v1/user_profiles'
               '/${SdkUtils.pathSegment('user_profile_id', userProfileId)}'
               '/enrollment_url?beta=true',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'createBetaUserProfilesEnrollmentUrl',
-          fromJsonRaw: (value) => BetaEnrollmentUrl.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaEnrollmentUrl.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/messages_batches.dart' as messages_batches_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/messages_batches.dart'
+    as messages_batches_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -19,7 +21,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('cancelMessagesBatches answers 400 with its declared error body', () async {
+    test('cancelMessagesBatches answers 400 with its declared error body',
+        () async {
       final example = MethodExample('cancelMessagesBatches', '400');
       await example.expectError(
         400,
@@ -35,24 +38,27 @@ void main() {
       final example = MethodExample('createMessagesBatches');
       final actual = await messages_batches_methods.createMessagesBatches(
         config,
-        requests: (example.argument('requests') as List).map(
-          (element) => MessageBatchIndividualRequestParams.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        requests: (example.argument('requests') as List)
+            .map((element) => MessageBatchIndividualRequestParams.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         anthropicUserProfileId: 'anthropic-user-profile-1',
         anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
       );
       example.expectAnswer(actual);
     });
 
-    test('createMessagesBatches answers 400 with its declared error body', () async {
+    test('createMessagesBatches answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createMessagesBatches', '400');
       await example.expectError(
         400,
         () => messages_batches_methods.createMessagesBatches(
           config,
-          requests: (example.argument('requests') as List).map(
-            (element) => MessageBatchIndividualRequestParams.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          requests: (example.argument('requests') as List)
+              .map((element) => MessageBatchIndividualRequestParams.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           anthropicUserProfileId: 'anthropic-user-profile-1',
           anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
         ),
@@ -69,7 +75,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteMessagesBatches answers 400 with its declared error body', () async {
+    test('deleteMessagesBatches answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteMessagesBatches', '400');
       await example.expectError(
         400,
@@ -93,7 +100,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listMessagesBatches answers 400 with its declared error body', () async {
+    test('listMessagesBatches answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listMessagesBatches', '400');
       await example.expectError(
         400,
@@ -117,7 +125,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('resultsMessagesBatches answers 400 with its declared error body', () async {
+    test('resultsMessagesBatches answers 400 with its declared error body',
+        () async {
       final example = MethodExample('resultsMessagesBatches', '400');
       await example.expectError(
         400,
@@ -139,7 +148,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveMessagesBatches answers 400 with its declared error body', () async {
+    test('retrieveMessagesBatches answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveMessagesBatches', '400');
       await example.expectError(
         400,

@@ -5,18 +5,19 @@ part of '../anthropic.dart';
 
 class BetaOrganizationsWorkspacesRateLimitsNamespace {
   final ClientConfig _config;
-  BetaOrganizationsWorkspacesRateLimitsNamespace(ClientConfig config) : _config = config;
+  BetaOrganizationsWorkspacesRateLimitsNamespace(ClientConfig config)
+      : _config = config;
+
   /// List rate-limit overrides configured for a workspace. Returns only the groups and limiter types that have a
   /// workspace-level override. Groups without overrides inherit the organization limits and are not listed; use `GET
   /// /v1/organizations/rate_limits` to see those. When `limit` is omitted, every matching entry is returned in a single
   /// page; when `limit` truncates the result, follow `next_page` to fetch the remaining entries.
-  Future<BetaWorkspaceRateLimitListResponse>
-      list(
-          {required String workspaceId,
-          String? groupType,
-          int? limit,
-          String? page,
-          RequestOptions? requestOptions}) async {
+  Future<BetaWorkspaceRateLimitListResponse> list(
+      {required String workspaceId,
+      String? groupType,
+      int? limit,
+      String? page,
+      RequestOptions? requestOptions}) async {
     return rate_limits_methods_import.listBetaOrganizationsWorkspacesRateLimits(
       _config,
       workspaceId: workspaceId,
@@ -38,7 +39,8 @@ class BetaOrganizationsWorkspacesRateLimitsNamespace {
     String? page,
     RequestOptions? requestOptions,
   }) async* {
-    yield* rate_limits_methods_import.listBetaOrganizationsWorkspacesRateLimitsPaginated(
+    yield* rate_limits_methods_import
+        .listBetaOrganizationsWorkspacesRateLimitsPaginated(
       _config,
       workspaceId: workspaceId,
       groupType: groupType,
@@ -47,5 +49,4 @@ class BetaOrganizationsWorkspacesRateLimitsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -8,7 +8,8 @@ class BetaScopedApiKeyActorSchema implements SdkJsonModel {
   final String scopedApiKeyId;
   final BetaScopedApiKeyActorSchemaType type;
 
-  const BetaScopedApiKeyActorSchema({required this.scopedApiKeyId, required this.type});
+  const BetaScopedApiKeyActorSchema(
+      {required this.scopedApiKeyId, required this.type});
 
   BetaScopedApiKeyActorSchema Function({
     String scopedApiKeyId,
@@ -18,22 +19,34 @@ class BetaScopedApiKeyActorSchema implements SdkJsonModel {
   BetaScopedApiKeyActorSchema _copyWith({
     Object? scopedApiKeyId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaScopedApiKeyActorSchema(
-    scopedApiKeyId: identical(scopedApiKeyId, sdkOmittedValue) ? this.scopedApiKeyId : scopedApiKeyId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaScopedApiKeyActorSchemaType,
-  );
+  }) =>
+      BetaScopedApiKeyActorSchema(
+        scopedApiKeyId: identical(scopedApiKeyId, sdkOmittedValue)
+            ? this.scopedApiKeyId
+            : scopedApiKeyId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaScopedApiKeyActorSchemaType,
+      );
 
-  factory BetaScopedApiKeyActorSchema.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaScopedApiKeyActorSchema(
-    scopedApiKeyId: sdkRequired<String>(json['scoped_api_key_id'] as String?, 'scoped_api_key_id'),
-    type: sdkRequired<BetaScopedApiKeyActorSchemaType>(
-      json['type'] != null ? BetaScopedApiKeyActorSchemaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaScopedApiKeyActorSchema.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaScopedApiKeyActorSchema(
+            scopedApiKeyId: sdkRequired<String>(
+                json['scoped_api_key_id'] as String?, 'scoped_api_key_id'),
+            type: sdkRequired<BetaScopedApiKeyActorSchemaType>(
+              json['type'] != null
+                  ? BetaScopedApiKeyActorSchemaType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'scoped_api_key_id': scopedApiKeyId,
-    'type': type.toJson(),
-  };
+        'scoped_api_key_id': scopedApiKeyId,
+        'type': type.toJson(),
+      };
 }

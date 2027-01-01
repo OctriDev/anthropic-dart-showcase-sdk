@@ -8,7 +8,8 @@ class ResponseContainerUploadBlock implements SdkJsonModel {
   final String fileId;
   final ResponseContainerUploadBlockType type;
 
-  const ResponseContainerUploadBlock({required this.fileId, required this.type});
+  const ResponseContainerUploadBlock(
+      {required this.fileId, required this.type});
 
   ResponseContainerUploadBlock Function({
     String fileId,
@@ -18,23 +19,32 @@ class ResponseContainerUploadBlock implements SdkJsonModel {
   ResponseContainerUploadBlock _copyWith({
     Object? fileId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseContainerUploadBlock(
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseContainerUploadBlockType,
-  );
+  }) =>
+      ResponseContainerUploadBlock(
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseContainerUploadBlockType,
+      );
 
   factory ResponseContainerUploadBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseContainerUploadBlock(
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-    type: sdkRequired<ResponseContainerUploadBlockType>(
-      json['type'] != null ? ResponseContainerUploadBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          ResponseContainerUploadBlock(
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+            type: sdkRequired<ResponseContainerUploadBlockType>(
+              json['type'] != null
+                  ? ResponseContainerUploadBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'file_id': fileId,
-    'type': type.toJson(),
-  };
+        'file_id': fileId,
+        'type': type.toJson(),
+      };
 }

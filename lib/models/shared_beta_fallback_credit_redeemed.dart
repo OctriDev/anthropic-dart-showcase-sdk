@@ -10,21 +10,31 @@ class BetaFallbackCreditRedeemed implements SdkJsonModel {
 
   const BetaFallbackCreditRedeemed({required this.type});
 
-  BetaFallbackCreditRedeemed Function({BetaFallbackCreditRedeemedType type}) get copyWith => _copyWith;
+  BetaFallbackCreditRedeemed Function({BetaFallbackCreditRedeemedType type})
+      get copyWith => _copyWith;
 
-  BetaFallbackCreditRedeemed _copyWith({Object? type = sdkOmittedValue}) => BetaFallbackCreditRedeemed(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaFallbackCreditRedeemedType,
-  );
+  BetaFallbackCreditRedeemed _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaFallbackCreditRedeemed(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaFallbackCreditRedeemedType,
+      );
 
-  factory BetaFallbackCreditRedeemed.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaFallbackCreditRedeemed(
-    type: sdkRequired<BetaFallbackCreditRedeemedType>(
-      json['type'] != null ? BetaFallbackCreditRedeemedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaFallbackCreditRedeemed.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFallbackCreditRedeemed(
+            type: sdkRequired<BetaFallbackCreditRedeemedType>(
+              json['type'] != null
+                  ? BetaFallbackCreditRedeemedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

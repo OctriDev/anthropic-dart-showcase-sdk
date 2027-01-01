@@ -8,21 +8,30 @@ class BetaMessageStopEvent implements SdkJsonModel {
 
   const BetaMessageStopEvent({required this.type});
 
-  BetaMessageStopEvent Function({BetaMessageStopEventType type}) get copyWith => _copyWith;
+  BetaMessageStopEvent Function({BetaMessageStopEventType type}) get copyWith =>
+      _copyWith;
 
-  BetaMessageStopEvent _copyWith({Object? type = sdkOmittedValue}) => BetaMessageStopEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaMessageStopEventType,
-  );
+  BetaMessageStopEvent _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaMessageStopEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaMessageStopEventType,
+      );
 
-  factory BetaMessageStopEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaMessageStopEvent(
-    type: sdkRequired<BetaMessageStopEventType>(
-      json['type'] != null ? BetaMessageStopEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaMessageStopEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMessageStopEvent(
+            type: sdkRequired<BetaMessageStopEventType>(
+              json['type'] != null
+                  ? BetaMessageStopEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

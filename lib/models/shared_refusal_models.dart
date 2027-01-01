@@ -5,7 +5,6 @@ part of 'shared_refusal.dart';
 
 /// The policy category that triggered a refusal.
 final class RefusalCategory {
-
   final String value;
 
   const RefusalCategory._(this.value);
@@ -20,12 +19,15 @@ final class RefusalCategory {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RefusalCategory && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RefusalCategory && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Structured information about a refusal.
@@ -33,12 +35,14 @@ class RefusalStopDetails implements SdkJsonModel {
   /// The policy category that triggered the refusal.
   /// `null` when the refusal doesn't map to a named category.
   final RefusalCategory? category;
+
   /// Human-readable explanation of the refusal.
   /// This text is not guaranteed to be stable. `null` when no explanation is available for the category.
   final String? explanation;
   final RefusalStopDetailsType type;
 
-  const RefusalStopDetails({required this.category, required this.explanation, required this.type});
+  const RefusalStopDetails(
+      {required this.category, required this.explanation, required this.type});
 
   RefusalStopDetails Function({
     RefusalCategory? category,
@@ -50,25 +54,39 @@ class RefusalStopDetails implements SdkJsonModel {
     Object? category = sdkOmittedValue,
     Object? explanation = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RefusalStopDetails(
-    category: identical(category, sdkOmittedValue) ? this.category : category as RefusalCategory?,
-    explanation: identical(explanation, sdkOmittedValue) ? this.explanation : explanation as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RefusalStopDetailsType,
-  );
+  }) =>
+      RefusalStopDetails(
+        category: identical(category, sdkOmittedValue)
+            ? this.category
+            : category as RefusalCategory?,
+        explanation: identical(explanation, sdkOmittedValue)
+            ? this.explanation
+            : explanation as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RefusalStopDetailsType,
+      );
 
-  factory RefusalStopDetails.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RefusalStopDetails(
-    category: json['category'] != null ? RefusalCategory.fromJson(json['category'] as String) : null,
-    explanation: json['explanation'] as String?,
-    type: sdkRequired<RefusalStopDetailsType>(
-      json['type'] != null ? RefusalStopDetailsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RefusalStopDetails.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RefusalStopDetails(
+            category: json['category'] != null
+                ? RefusalCategory.fromJson(json['category'] as String)
+                : null,
+            explanation: json['explanation'] as String?,
+            type: sdkRequired<RefusalStopDetailsType>(
+              json['type'] != null
+                  ? RefusalStopDetailsType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'category': category?.toJson(),
-    'explanation': explanation,
-    'type': type.toJson(),
-  };
+        'category': category?.toJson(),
+        'explanation': explanation,
+        'type': type.toJson(),
+      };
 }

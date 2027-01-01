@@ -40,38 +40,64 @@ class BetaResponseCharLocationCitation implements SdkJsonModel {
     Object? fileId = sdkOmittedValue,
     Object? startCharIndex = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseCharLocationCitation(
-    citedText: identical(citedText, sdkOmittedValue) ? this.citedText : citedText as String,
-    documentIndex: identical(documentIndex, sdkOmittedValue) ? this.documentIndex : documentIndex as int,
-    documentTitle: identical(documentTitle, sdkOmittedValue) ? this.documentTitle : documentTitle as String?,
-    endCharIndex: identical(endCharIndex, sdkOmittedValue) ? this.endCharIndex : endCharIndex as int,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String?,
-    startCharIndex: identical(startCharIndex, sdkOmittedValue) ? this.startCharIndex : startCharIndex as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseCharLocationCitationType,
-  );
+  }) =>
+      BetaResponseCharLocationCitation(
+        citedText: identical(citedText, sdkOmittedValue)
+            ? this.citedText
+            : citedText as String,
+        documentIndex: identical(documentIndex, sdkOmittedValue)
+            ? this.documentIndex
+            : documentIndex as int,
+        documentTitle: identical(documentTitle, sdkOmittedValue)
+            ? this.documentTitle
+            : documentTitle as String?,
+        endCharIndex: identical(endCharIndex, sdkOmittedValue)
+            ? this.endCharIndex
+            : endCharIndex as int,
+        fileId: identical(fileId, sdkOmittedValue)
+            ? this.fileId
+            : fileId as String?,
+        startCharIndex: identical(startCharIndex, sdkOmittedValue)
+            ? this.startCharIndex
+            : startCharIndex as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseCharLocationCitationType,
+      );
 
-  factory BetaResponseCharLocationCitation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseCharLocationCitation(
-    citedText: sdkRequired<String>(json['cited_text'] as String?, 'cited_text'),
-    documentIndex: sdkRequired<int>((json['document_index'] as num?)?.toInt(), 'document_index'),
-    documentTitle: json['document_title'] as String?,
-    endCharIndex: sdkRequired<int>((json['end_char_index'] as num?)?.toInt(), 'end_char_index'),
-    fileId: json['file_id'] as String?,
-    startCharIndex: sdkRequired<int>((json['start_char_index'] as num?)?.toInt(), 'start_char_index'),
-    type: sdkRequired<BetaResponseCharLocationCitationType>(
-      json['type'] != null ? BetaResponseCharLocationCitationType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponseCharLocationCitation.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseCharLocationCitation(
+            citedText: sdkRequired<String>(
+                json['cited_text'] as String?, 'cited_text'),
+            documentIndex: sdkRequired<int>(
+                (json['document_index'] as num?)?.toInt(), 'document_index'),
+            documentTitle: json['document_title'] as String?,
+            endCharIndex: sdkRequired<int>(
+                (json['end_char_index'] as num?)?.toInt(), 'end_char_index'),
+            fileId: json['file_id'] as String?,
+            startCharIndex: sdkRequired<int>(
+                (json['start_char_index'] as num?)?.toInt(),
+                'start_char_index'),
+            type: sdkRequired<BetaResponseCharLocationCitationType>(
+              json['type'] != null
+                  ? BetaResponseCharLocationCitationType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cited_text': citedText,
-    'document_index': documentIndex,
-    'document_title': documentTitle,
-    'end_char_index': endCharIndex,
-    'file_id': fileId,
-    'start_char_index': startCharIndex,
-    'type': type.toJson(),
-  };
+        'cited_text': citedText,
+        'document_index': documentIndex,
+        'document_title': documentTitle,
+        'end_char_index': endCharIndex,
+        'file_id': fileId,
+        'start_char_index': startCharIndex,
+        'type': type.toJson(),
+      };
 }

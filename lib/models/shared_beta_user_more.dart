@@ -6,14 +6,19 @@ part of 'shared_beta_user.dart';
 class BetaUser implements SdkJsonModel {
   /// RFC 3339 datetime string indicating when the User joined the Organization.
   final String addedAt;
+
   /// Email of the User.
   final String email;
+
   /// ID of the User.
   final String id;
+
   /// Name of the User.
   final String name;
+
   /// Organization role of the User.
   final BetaOrganizationRoleSchema role;
+
   /// Object type.
   /// For Users, this is always `"user"`.
   final BetaUserType type;
@@ -43,37 +48,49 @@ class BetaUser implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? role = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaUser(
-    addedAt: identical(addedAt, sdkOmittedValue) ? this.addedAt : addedAt as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    role: identical(role, sdkOmittedValue) ? this.role : role as BetaOrganizationRoleSchema,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaUserType,
-  );
+  }) =>
+      BetaUser(
+        addedAt: identical(addedAt, sdkOmittedValue)
+            ? this.addedAt
+            : addedAt as String,
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as BetaOrganizationRoleSchema,
+        type:
+            identical(type, sdkOmittedValue) ? this.type : type as BetaUserType,
+      );
 
-  factory BetaUser.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaUser(
-    addedAt: sdkRequired<String>(json['added_at'] as String?, 'added_at'),
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    role: sdkRequired<BetaOrganizationRoleSchema>(
-      json['role'] != null ? BetaOrganizationRoleSchema.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    type: sdkRequired<BetaUserType>(
-      json['type'] != null ? BetaUserType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaUser.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaUser(
+        addedAt: sdkRequired<String>(json['added_at'] as String?, 'added_at'),
+        email: sdkRequired<String>(json['email'] as String?, 'email'),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        role: sdkRequired<BetaOrganizationRoleSchema>(
+          json['role'] != null
+              ? BetaOrganizationRoleSchema.fromJson(json['role'] as String)
+              : null,
+          'role',
+        ),
+        type: sdkRequired<BetaUserType>(
+          json['type'] != null
+              ? BetaUserType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'added_at': addedAt,
-    'email': email,
-    'id': id,
-    'name': name,
-    'role': role.toJson(),
-    'type': type.toJson(),
-  };
+        'added_at': addedAt,
+        'email': email,
+        'id': id,
+        'name': name,
+        'role': role.toJson(),
+        'type': type.toJson(),
+      };
 }

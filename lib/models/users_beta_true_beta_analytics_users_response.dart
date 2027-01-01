@@ -6,10 +6,12 @@ part of 'users_beta_true.dart';
 /// Response for GET /v1/organizations/analytics/users.
 class BetaAnalyticsUsersResponse implements SdkJsonModel {
   final List<BetaAnalyticsUserActivity> data;
+
   /// Opaque cursor for the next page, or null if no more results
   final String? nextPage;
 
-  const BetaAnalyticsUsersResponse({required this.data, required this.nextPage});
+  const BetaAnalyticsUsersResponse(
+      {required this.data, required this.nextPage});
 
   BetaAnalyticsUsersResponse Function({
     List<BetaAnalyticsUserActivity> data,
@@ -19,22 +21,33 @@ class BetaAnalyticsUsersResponse implements SdkJsonModel {
   BetaAnalyticsUsersResponse _copyWith({
     Object? data = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaAnalyticsUsersResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaAnalyticsUserActivity>,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaAnalyticsUsersResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaAnalyticsUserActivity>,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaAnalyticsUsersResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaAnalyticsUsersResponse(
-    data: sdkRequired<List<BetaAnalyticsUserActivity>>(
-      (json['data'] as List?)?.map((e) => BetaAnalyticsUserActivity.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaAnalyticsUsersResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAnalyticsUsersResponse(
+            data: sdkRequired<List<BetaAnalyticsUserActivity>>(
+              (json['data'] as List?)
+                  ?.map((e) => BetaAnalyticsUserActivity.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'next_page': nextPage,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'next_page': nextPage,
+      };
 }

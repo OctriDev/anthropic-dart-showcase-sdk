@@ -8,19 +8,24 @@ sealed class BetaThinkingConfigParam extends SdkUnion {
   factory BetaThinkingConfigParam.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaThinkingConfigParam>(json, [
-        () => BetaThinkingConfigParamEnabled(BetaThinkingConfigEnabled.fromJson(json)),
-        () => BetaThinkingConfigParamDisabled(BetaThinkingConfigDisabled.fromJson(json)),
-        () => BetaThinkingConfigParamAdaptive(BetaThinkingConfigAdaptive.fromJson(json)),
+        () => BetaThinkingConfigParamEnabled(
+            BetaThinkingConfigEnabled.fromJson(json)),
+        () => BetaThinkingConfigParamDisabled(
+            BetaThinkingConfigDisabled.fromJson(json)),
+        () => BetaThinkingConfigParamAdaptive(
+            BetaThinkingConfigAdaptive.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "adaptive",
-        "disabled",
-        "enabled",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "adaptive",
+          "disabled",
+          "enabled",
+        }.contains(json["type"])) {
       return UnknownBetaThinkingConfigParam(json);
     }
     throw FormatException("No variant matched for BetaThinkingConfigParam");
@@ -30,25 +35,30 @@ sealed class BetaThinkingConfigParam extends SdkUnion {
 final class BetaThinkingConfigParamEnabled extends BetaThinkingConfigParam {
   final BetaThinkingConfigEnabled value;
   const BetaThinkingConfigParamEnabled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaThinkingConfigParamDisabled extends BetaThinkingConfigParam {
   final BetaThinkingConfigDisabled value;
   const BetaThinkingConfigParamDisabled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaThinkingConfigParamAdaptive extends BetaThinkingConfigParam {
   final BetaThinkingConfigAdaptive value;
   const BetaThinkingConfigParamAdaptive(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaThinkingConfigParam] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaThinkingConfigParam extends BetaThinkingConfigParam {
   final Map<String, dynamic> raw;
   const UnknownBetaThinkingConfigParam(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

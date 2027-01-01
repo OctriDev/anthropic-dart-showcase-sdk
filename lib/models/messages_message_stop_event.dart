@@ -8,21 +8,30 @@ class MessageStopEvent implements SdkJsonModel {
 
   const MessageStopEvent({required this.type});
 
-  MessageStopEvent Function({MessageStopEventType type}) get copyWith => _copyWith;
+  MessageStopEvent Function({MessageStopEventType type}) get copyWith =>
+      _copyWith;
 
-  MessageStopEvent _copyWith({Object? type = sdkOmittedValue}) => MessageStopEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessageStopEventType,
-  );
+  MessageStopEvent _copyWith({Object? type = sdkOmittedValue}) =>
+      MessageStopEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessageStopEventType,
+      );
 
-  factory MessageStopEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MessageStopEvent(
-    type: sdkRequired<MessageStopEventType>(
-      json['type'] != null ? MessageStopEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory MessageStopEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageStopEvent(
+            type: sdkRequired<MessageStopEventType>(
+              json['type'] != null
+                  ? MessageStopEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

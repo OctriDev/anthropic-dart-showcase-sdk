@@ -7,30 +7,41 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsSession implements SdkJsonModel {
   final BetaManagedAgentsSessionType type;
   final String id;
+
   /// SessionStatus enum
   final BetaManagedAgentsSessionStatus status;
+
   /// A timestamp in RFC 3339 format
   final String createdAt;
+
   /// A timestamp in RFC 3339 format
   final String updatedAt;
   final String environmentId;
   final String? title;
   final Map<String, String> metadata;
+
   /// Resolved `agent` definition for a `session`. Snapshot of the `agent` at `session` creation time.
   final BetaManagedAgentsSessionAgent agent;
   final List<BetaManagedAgentsSessionResource> resources;
+
   /// Vault IDs attached to the session at creation. Empty when no vaults were supplied.
   final List<String> vaultIds;
+
   /// Per-outcome evaluation state. One entry per `define_outcome` event sent to the session.
   final List<BetaManagedAgentsOutcomeEvaluationResource> outcomeEvaluations;
+
   /// Cumulative token usage for the session.
   final BetaManagedAgentsSessionUsage usage;
+
   /// Timing statistics for the session.
   final BetaManagedAgentsSessionStats stats;
+
   /// When the session was archived. Null if not archived.
   final String? archivedAt;
+
   /// Deployment ID when the session was created from a deployment reference. Null otherwise.
   final String? deploymentId;
+
   /// The session's enforced spend ceiling, or null when no budget is set.
   final BetaManagedAgentsBudget? budget;
 
@@ -92,98 +103,163 @@ class BetaManagedAgentsSession implements SdkJsonModel {
     Object? archivedAt = sdkOmittedValue,
     Object? deploymentId = sdkOmittedValue,
     Object? budget = sdkOmittedValue,
-  }) => BetaManagedAgentsSession(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSessionType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as BetaManagedAgentsSessionStatus,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    environmentId: identical(environmentId, sdkOmittedValue) ? this.environmentId : environmentId as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String>,
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaManagedAgentsSessionAgent,
-    resources: identical(
-      resources,
-      sdkOmittedValue,
-    ) ? this.resources : resources as List<BetaManagedAgentsSessionResource>,
-    vaultIds: identical(vaultIds, sdkOmittedValue) ? this.vaultIds : vaultIds as List<String>,
-    outcomeEvaluations: identical(
-      outcomeEvaluations,
-      sdkOmittedValue,
-    ) ? this.outcomeEvaluations : outcomeEvaluations as List<BetaManagedAgentsOutcomeEvaluationResource>,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as BetaManagedAgentsSessionUsage,
-    stats: identical(stats, sdkOmittedValue) ? this.stats : stats as BetaManagedAgentsSessionStats,
-    archivedAt: identical(archivedAt, sdkOmittedValue) ? this.archivedAt : archivedAt as String?,
-    deploymentId: identical(deploymentId, sdkOmittedValue) ? this.deploymentId : deploymentId as String?,
-    budget: identical(budget, sdkOmittedValue) ? this.budget : budget as BetaManagedAgentsBudget?,
-  );
+  }) =>
+      BetaManagedAgentsSession(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSessionType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as BetaManagedAgentsSessionStatus,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        environmentId: identical(environmentId, sdkOmittedValue)
+            ? this.environmentId
+            : environmentId as String,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String>,
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaManagedAgentsSessionAgent,
+        resources: identical(
+          resources,
+          sdkOmittedValue,
+        )
+            ? this.resources
+            : resources as List<BetaManagedAgentsSessionResource>,
+        vaultIds: identical(vaultIds, sdkOmittedValue)
+            ? this.vaultIds
+            : vaultIds as List<String>,
+        outcomeEvaluations: identical(
+          outcomeEvaluations,
+          sdkOmittedValue,
+        )
+            ? this.outcomeEvaluations
+            : outcomeEvaluations
+                as List<BetaManagedAgentsOutcomeEvaluationResource>,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as BetaManagedAgentsSessionUsage,
+        stats: identical(stats, sdkOmittedValue)
+            ? this.stats
+            : stats as BetaManagedAgentsSessionStats,
+        archivedAt: identical(archivedAt, sdkOmittedValue)
+            ? this.archivedAt
+            : archivedAt as String?,
+        deploymentId: identical(deploymentId, sdkOmittedValue)
+            ? this.deploymentId
+            : deploymentId as String?,
+        budget: identical(budget, sdkOmittedValue)
+            ? this.budget
+            : budget as BetaManagedAgentsBudget?,
+      );
 
-  factory BetaManagedAgentsSession.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaManagedAgentsSession(
-    type: sdkRequired<BetaManagedAgentsSessionType>(
-      json['type'] != null ? BetaManagedAgentsSessionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    status: sdkRequired<BetaManagedAgentsSessionStatus>(
-      json['status'] != null ? BetaManagedAgentsSessionStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    environmentId: sdkRequired<String>(json['environment_id'] as String?, 'environment_id'),
-    title: json['title'] as String?,
-    metadata: sdkRequired<Map<String, String>>(
-      json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-        (key, value) => MapEntry(key, value as String)
-      ),
-      'metadata',
-    ),
-    agent: sdkRequired<BetaManagedAgentsSessionAgent>(
-      json['agent'] != null ? BetaManagedAgentsSessionAgent.fromJson(json['agent'] as Map<String, dynamic>) : null,
-      'agent',
-    ),
-    resources: sdkRequired<List<BetaManagedAgentsSessionResource>>(
-      (json['resources'] as List?)?.map((e) => BetaManagedAgentsSessionResource.fromJson(e)).toList(),
-      'resources',
-    ),
-    vaultIds: sdkRequired<List<String>>((json['vault_ids'] as List?)?.map((e) => e as String).toList(), 'vault_ids'),
-    outcomeEvaluations: sdkRequired<List<BetaManagedAgentsOutcomeEvaluationResource>>(
-      (json['outcome_evaluations'] as List?)?.map(
-        (e) => BetaManagedAgentsOutcomeEvaluationResource.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'outcome_evaluations',
-    ),
-    usage: sdkRequired<BetaManagedAgentsSessionUsage>(
-      json['usage'] != null ? BetaManagedAgentsSessionUsage.fromJson(json['usage'] as Map<String, dynamic>) : null,
-      'usage',
-    ),
-    stats: sdkRequired<BetaManagedAgentsSessionStats>(
-      json['stats'] != null ? BetaManagedAgentsSessionStats.fromJson(json['stats'] as Map<String, dynamic>) : null,
-      'stats',
-    ),
-    archivedAt: json['archived_at'] as String?,
-    deploymentId: json['deployment_id'] as String?,
-    budget: json['budget'] != null ? BetaManagedAgentsBudget.fromJson(json['budget']) : null,
-  ), json);
+  factory BetaManagedAgentsSession.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSession(
+            type: sdkRequired<BetaManagedAgentsSessionType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSessionType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            status: sdkRequired<BetaManagedAgentsSessionStatus>(
+              json['status'] != null
+                  ? BetaManagedAgentsSessionStatus.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            environmentId: sdkRequired<String>(
+                json['environment_id'] as String?, 'environment_id'),
+            title: json['title'] as String?,
+            metadata: sdkRequired<Map<String, String>>(
+              json['metadata'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['metadata'] as Map)
+                      .map((key, value) => MapEntry(key, value as String)),
+              'metadata',
+            ),
+            agent: sdkRequired<BetaManagedAgentsSessionAgent>(
+              json['agent'] != null
+                  ? BetaManagedAgentsSessionAgent.fromJson(
+                      json['agent'] as Map<String, dynamic>)
+                  : null,
+              'agent',
+            ),
+            resources: sdkRequired<List<BetaManagedAgentsSessionResource>>(
+              (json['resources'] as List?)
+                  ?.map((e) => BetaManagedAgentsSessionResource.fromJson(e))
+                  .toList(),
+              'resources',
+            ),
+            vaultIds: sdkRequired<List<String>>(
+                (json['vault_ids'] as List?)?.map((e) => e as String).toList(),
+                'vault_ids'),
+            outcomeEvaluations:
+                sdkRequired<List<BetaManagedAgentsOutcomeEvaluationResource>>(
+              (json['outcome_evaluations'] as List?)
+                  ?.map((e) =>
+                      BetaManagedAgentsOutcomeEvaluationResource.fromJson(
+                          e as Map<String, dynamic>))
+                  .toList(),
+              'outcome_evaluations',
+            ),
+            usage: sdkRequired<BetaManagedAgentsSessionUsage>(
+              json['usage'] != null
+                  ? BetaManagedAgentsSessionUsage.fromJson(
+                      json['usage'] as Map<String, dynamic>)
+                  : null,
+              'usage',
+            ),
+            stats: sdkRequired<BetaManagedAgentsSessionStats>(
+              json['stats'] != null
+                  ? BetaManagedAgentsSessionStats.fromJson(
+                      json['stats'] as Map<String, dynamic>)
+                  : null,
+              'stats',
+            ),
+            archivedAt: json['archived_at'] as String?,
+            deploymentId: json['deployment_id'] as String?,
+            budget: json['budget'] != null
+                ? BetaManagedAgentsBudget.fromJson(json['budget'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'status': status.toJson(),
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'environment_id': environmentId,
-    'title': title,
-    'metadata': metadata,
-    'agent': agent.toJson(),
-    'resources': resources.map((item) => item.toJson()).toList(),
-    'vault_ids': vaultIds,
-    'outcome_evaluations': outcomeEvaluations.map((item) => item.toJson()).toList(),
-    'usage': usage.toJson(),
-    'stats': stats.toJson(),
-    'archived_at': archivedAt,
-    if (deploymentId case final value?) 'deployment_id': value,
-    'budget': budget?.toJson(),
-  };
+        'type': type.toJson(),
+        'id': id,
+        'status': status.toJson(),
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'environment_id': environmentId,
+        'title': title,
+        'metadata': metadata,
+        'agent': agent.toJson(),
+        'resources': resources.map((item) => item.toJson()).toList(),
+        'vault_ids': vaultIds,
+        'outcome_evaluations':
+            outcomeEvaluations.map((item) => item.toJson()).toList(),
+        'usage': usage.toJson(),
+        'stats': stats.toJson(),
+        'archived_at': archivedAt,
+        if (deploymentId case final value?) 'deployment_id': value,
+        'budget': budget?.toJson(),
+      };
 }

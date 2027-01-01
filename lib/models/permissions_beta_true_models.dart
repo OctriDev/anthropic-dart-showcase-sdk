@@ -9,37 +9,46 @@ class BetaAllConnectorsPermissionResource implements SdkJsonModel {
 
   const BetaAllConnectorsPermissionResource({required this.type});
 
-  BetaAllConnectorsPermissionResource Function({
-    BetaAllConnectorsPermissionResourceType type
-  }) get copyWith => _copyWith;
+  BetaAllConnectorsPermissionResource Function(
+      {BetaAllConnectorsPermissionResourceType type}) get copyWith => _copyWith;
 
   BetaAllConnectorsPermissionResource _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaAllConnectorsPermissionResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaAllConnectorsPermissionResourceType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaAllConnectorsPermissionResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaAllConnectorsPermissionResourceType,
+      );
 
-  factory BetaAllConnectorsPermissionResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAllConnectorsPermissionResource(
-    type: sdkRequired<BetaAllConnectorsPermissionResourceType>(
-      json['type'] != null ? BetaAllConnectorsPermissionResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaAllConnectorsPermissionResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAllConnectorsPermissionResource(
+            type: sdkRequired<BetaAllConnectorsPermissionResourceType>(
+              json['type'] != null
+                  ? BetaAllConnectorsPermissionResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 class BetaConnectorPermissionResource implements SdkJsonModel {
   /// ID of the connector the permission applies to.
   final String connectorId;
+
   /// Kind of resource the permission applies to.
   final BetaConnectorPermissionResourceType type;
 
-  const BetaConnectorPermissionResource({required this.connectorId, required this.type});
+  const BetaConnectorPermissionResource(
+      {required this.connectorId, required this.type});
 
   BetaConnectorPermissionResource Function({
     String connectorId,
@@ -49,30 +58,42 @@ class BetaConnectorPermissionResource implements SdkJsonModel {
   BetaConnectorPermissionResource _copyWith({
     Object? connectorId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaConnectorPermissionResource(
-    connectorId: identical(connectorId, sdkOmittedValue) ? this.connectorId : connectorId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaConnectorPermissionResourceType,
-  );
+  }) =>
+      BetaConnectorPermissionResource(
+        connectorId: identical(connectorId, sdkOmittedValue)
+            ? this.connectorId
+            : connectorId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaConnectorPermissionResourceType,
+      );
 
   factory BetaConnectorPermissionResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaConnectorPermissionResource(
-    connectorId: sdkRequired<String>(json['connector_id'] as String?, 'connector_id'),
-    type: sdkRequired<BetaConnectorPermissionResourceType>(
-      json['type'] != null ? BetaConnectorPermissionResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaConnectorPermissionResource(
+            connectorId: sdkRequired<String>(
+                json['connector_id'] as String?, 'connector_id'),
+            type: sdkRequired<BetaConnectorPermissionResourceType>(
+              json['type'] != null
+                  ? BetaConnectorPermissionResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'connector_id': connectorId,
-    'type': type.toJson(),
-  };
+        'connector_id': connectorId,
+        'type': type.toJson(),
+      };
 }
 
 class BetaConnectorScopePermissionResource implements SdkJsonModel {
   /// ID of the connector the permission applies to.
   final String connectorId;
+
   /// OAuth scope the permission names — the role may receive this scope when
   /// tokens are minted for the connector.
   /// Subject to the same encoding rule as `tool_name`: a scope containing
@@ -80,10 +101,12 @@ class BetaConnectorScopePermissionResource implements SdkJsonModel {
   /// appears server-encoded in a stable `{prefix}_{32-hex}` form. OAuth
   /// scopes routinely contain `:` and `/`, so most appear encoded.
   final String scope;
+
   /// Kind of resource the permission applies to.
   final BetaConnectorScopePermissionResourceType type;
 
-  const BetaConnectorScopePermissionResource({required this.connectorId, required this.scope, required this.type});
+  const BetaConnectorScopePermissionResource(
+      {required this.connectorId, required this.scope, required this.type});
 
   BetaConnectorScopePermissionResource Function({
     String connectorId,
@@ -95,43 +118,58 @@ class BetaConnectorScopePermissionResource implements SdkJsonModel {
     Object? connectorId = sdkOmittedValue,
     Object? scope = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaConnectorScopePermissionResource(
-    connectorId: identical(connectorId, sdkOmittedValue) ? this.connectorId : connectorId as String,
-    scope: identical(scope, sdkOmittedValue) ? this.scope : scope as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaConnectorScopePermissionResourceType,
-  );
+  }) =>
+      BetaConnectorScopePermissionResource(
+        connectorId: identical(connectorId, sdkOmittedValue)
+            ? this.connectorId
+            : connectorId as String,
+        scope: identical(scope, sdkOmittedValue) ? this.scope : scope as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaConnectorScopePermissionResourceType,
+      );
 
-  factory BetaConnectorScopePermissionResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaConnectorScopePermissionResource(
-    connectorId: sdkRequired<String>(json['connector_id'] as String?, 'connector_id'),
-    scope: sdkRequired<String>(json['scope'] as String?, 'scope'),
-    type: sdkRequired<BetaConnectorScopePermissionResourceType>(
-      json['type'] != null ? BetaConnectorScopePermissionResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaConnectorScopePermissionResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaConnectorScopePermissionResource(
+            connectorId: sdkRequired<String>(
+                json['connector_id'] as String?, 'connector_id'),
+            scope: sdkRequired<String>(json['scope'] as String?, 'scope'),
+            type: sdkRequired<BetaConnectorScopePermissionResourceType>(
+              json['type'] != null
+                  ? BetaConnectorScopePermissionResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'connector_id': connectorId,
-    'scope': scope,
-    'type': type.toJson(),
-  };
+        'connector_id': connectorId,
+        'scope': scope,
+        'type': type.toJson(),
+      };
 }
 
 class BetaConnectorToolPermissionResource implements SdkJsonModel {
   /// ID of the connector the permission applies to.
   final String connectorId;
+
   /// Published name of the connector tool the permission applies to.
   /// When the published name contains characters outside `[a-zA-Z0-9_-]` (or
   /// collides with a reserved form), it is server-encoded into a stable
   /// `{prefix}_{32-hex}` form — a shortened readable prefix of the name plus
   /// a hash — from which the published name is not recoverable.
   final String toolName;
+
   /// Kind of resource the permission applies to.
   final BetaConnectorToolPermissionResourceType type;
 
-  const BetaConnectorToolPermissionResource({required this.connectorId, required this.toolName, required this.type});
+  const BetaConnectorToolPermissionResource(
+      {required this.connectorId, required this.toolName, required this.type});
 
   BetaConnectorToolPermissionResource Function({
     String connectorId,
@@ -143,37 +181,54 @@ class BetaConnectorToolPermissionResource implements SdkJsonModel {
     Object? connectorId = sdkOmittedValue,
     Object? toolName = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaConnectorToolPermissionResource(
-    connectorId: identical(connectorId, sdkOmittedValue) ? this.connectorId : connectorId as String,
-    toolName: identical(toolName, sdkOmittedValue) ? this.toolName : toolName as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaConnectorToolPermissionResourceType,
-  );
+  }) =>
+      BetaConnectorToolPermissionResource(
+        connectorId: identical(connectorId, sdkOmittedValue)
+            ? this.connectorId
+            : connectorId as String,
+        toolName: identical(toolName, sdkOmittedValue)
+            ? this.toolName
+            : toolName as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaConnectorToolPermissionResourceType,
+      );
 
-  factory BetaConnectorToolPermissionResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaConnectorToolPermissionResource(
-    connectorId: sdkRequired<String>(json['connector_id'] as String?, 'connector_id'),
-    toolName: sdkRequired<String>(json['tool_name'] as String?, 'tool_name'),
-    type: sdkRequired<BetaConnectorToolPermissionResourceType>(
-      json['type'] != null ? BetaConnectorToolPermissionResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaConnectorToolPermissionResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaConnectorToolPermissionResource(
+            connectorId: sdkRequired<String>(
+                json['connector_id'] as String?, 'connector_id'),
+            toolName:
+                sdkRequired<String>(json['tool_name'] as String?, 'tool_name'),
+            type: sdkRequired<BetaConnectorToolPermissionResourceType>(
+              json['type'] != null
+                  ? BetaConnectorToolPermissionResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'connector_id': connectorId,
-    'tool_name': toolName,
-    'type': type.toJson(),
-  };
+        'connector_id': connectorId,
+        'tool_name': toolName,
+        'type': type.toJson(),
+      };
 }
 
 class BetaOrganizationPermissionResource implements SdkJsonModel {
   /// UUID of the organization the permission applies to.
   final String organizationId;
+
   /// Kind of resource the permission applies to.
   final BetaOrganizationPermissionResourceType type;
 
-  const BetaOrganizationPermissionResource({required this.organizationId, required this.type});
+  const BetaOrganizationPermissionResource(
+      {required this.organizationId, required this.type});
 
   BetaOrganizationPermissionResource Function({
     String organizationId,
@@ -183,25 +238,37 @@ class BetaOrganizationPermissionResource implements SdkJsonModel {
   BetaOrganizationPermissionResource _copyWith({
     Object? organizationId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaOrganizationPermissionResource(
-    organizationId: identical(organizationId, sdkOmittedValue) ? this.organizationId : organizationId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaOrganizationPermissionResourceType,
-  );
+  }) =>
+      BetaOrganizationPermissionResource(
+        organizationId: identical(organizationId, sdkOmittedValue)
+            ? this.organizationId
+            : organizationId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaOrganizationPermissionResourceType,
+      );
 
-  factory BetaOrganizationPermissionResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaOrganizationPermissionResource(
-    organizationId: sdkRequired<String>(json['organization_id'] as String?, 'organization_id'),
-    type: sdkRequired<BetaOrganizationPermissionResourceType>(
-      json['type'] != null ? BetaOrganizationPermissionResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaOrganizationPermissionResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaOrganizationPermissionResource(
+            organizationId: sdkRequired<String>(
+                json['organization_id'] as String?, 'organization_id'),
+            type: sdkRequired<BetaOrganizationPermissionResourceType>(
+              json['type'] != null
+                  ? BetaOrganizationPermissionResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'organization_id': organizationId,
-    'type': type.toJson(),
-  };
+        'organization_id': organizationId,
+        'type': type.toJson(),
+      };
 }
 
 class BetaRbacRolePermission implements SdkJsonModel {
@@ -221,15 +288,18 @@ class BetaRbacRolePermission implements SdkJsonModel {
   /// `all_connectors` grants carry a tool-access action, the scope action, or
   /// an authentication-method action (`interactive` or `managed`).
   final String action;
+
   /// What the permission applies to.
   /// A tagged union: `type` names the kind of resource and determines which
   /// identifier fields are present.
   final BetaRbacRolePermissionResource resource;
+
   /// Object type.
   /// For RBAC Role Permissions, this is always `"rbac_role_permission"`.
   final BetaRbacRolePermissionType type;
 
-  const BetaRbacRolePermission({required this.action, required this.resource, required this.type});
+  const BetaRbacRolePermission(
+      {required this.action, required this.resource, required this.type});
 
   BetaRbacRolePermission Function({
     String action,
@@ -241,41 +311,57 @@ class BetaRbacRolePermission implements SdkJsonModel {
     Object? action = sdkOmittedValue,
     Object? resource = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRbacRolePermission(
-    action: identical(action, sdkOmittedValue) ? this.action : action as String,
-    resource: identical(resource, sdkOmittedValue) ? this.resource : resource as BetaRbacRolePermissionResource,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRbacRolePermissionType,
-  );
+  }) =>
+      BetaRbacRolePermission(
+        action:
+            identical(action, sdkOmittedValue) ? this.action : action as String,
+        resource: identical(resource, sdkOmittedValue)
+            ? this.resource
+            : resource as BetaRbacRolePermissionResource,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRbacRolePermissionType,
+      );
 
-  factory BetaRbacRolePermission.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRbacRolePermission(
-    action: sdkRequired<String>(json['action'] as String?, 'action'),
-    resource: sdkRequired<BetaRbacRolePermissionResource>(
-      json['resource'] != null ? BetaRbacRolePermissionResource.fromJson(json['resource']) : null,
-      'resource',
-    ),
-    type: sdkRequired<BetaRbacRolePermissionType>(
-      json['type'] != null ? BetaRbacRolePermissionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRbacRolePermission.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRbacRolePermission(
+            action: sdkRequired<String>(json['action'] as String?, 'action'),
+            resource: sdkRequired<BetaRbacRolePermissionResource>(
+              json['resource'] != null
+                  ? BetaRbacRolePermissionResource.fromJson(json['resource'])
+                  : null,
+              'resource',
+            ),
+            type: sdkRequired<BetaRbacRolePermissionType>(
+              json['type'] != null
+                  ? BetaRbacRolePermissionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action,
-    'resource': resource.toJson(),
-    'type': type.toJson(),
-  };
+        'action': action,
+        'resource': resource.toJson(),
+        'type': type.toJson(),
+      };
 }
 
 class BetaRbacRolePermissionList implements SdkJsonModel {
   final List<BetaRbacRolePermission> data;
+
   /// Indicates whether there are more results beyond this page.
   final bool hasMore;
+
   /// Opaque cursor for the next page. Pass as the `page` parameter on the next
   /// request.
   final String? nextPage;
 
-  const BetaRbacRolePermissionList({required this.data, required this.hasMore, required this.nextPage});
+  const BetaRbacRolePermissionList(
+      {required this.data, required this.hasMore, required this.nextPage});
 
   BetaRbacRolePermissionList Function({
     List<BetaRbacRolePermission> data,
@@ -287,27 +373,40 @@ class BetaRbacRolePermissionList implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaRbacRolePermissionList(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaRbacRolePermission>,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaRbacRolePermissionList(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaRbacRolePermission>,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaRbacRolePermissionList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRbacRolePermissionList(
-    data: sdkRequired<List<BetaRbacRolePermission>>(
-      (json['data'] as List?)?.map((e) => BetaRbacRolePermission.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaRbacRolePermissionList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRbacRolePermissionList(
+            data: sdkRequired<List<BetaRbacRolePermission>>(
+              (json['data'] as List?)
+                  ?.map((e) => BetaRbacRolePermission.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'has_more': hasMore,
-    'next_page': nextPage,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'has_more': hasMore,
+        'next_page': nextPage,
+      };
 }
 
 sealed class BetaRbacRolePermissionResource extends SdkUnion {
@@ -315,63 +414,84 @@ sealed class BetaRbacRolePermissionResource extends SdkUnion {
   factory BetaRbacRolePermissionResource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaRbacRolePermissionResource>(json, [
-        () => BetaRbacRolePermissionResourceOrganization(BetaOrganizationPermissionResource.fromJson(json)),
-        () => BetaRbacRolePermissionResourceConnectorTool(BetaConnectorToolPermissionResource.fromJson(json)),
-        () => BetaRbacRolePermissionResourceConnectorScope(BetaConnectorScopePermissionResource.fromJson(json)),
-        () => BetaRbacRolePermissionResourceConnector(BetaConnectorPermissionResource.fromJson(json)),
-        () => BetaRbacRolePermissionResourceAllConnectors(BetaAllConnectorsPermissionResource.fromJson(json)),
+        () => BetaRbacRolePermissionResourceOrganization(
+            BetaOrganizationPermissionResource.fromJson(json)),
+        () => BetaRbacRolePermissionResourceConnectorTool(
+            BetaConnectorToolPermissionResource.fromJson(json)),
+        () => BetaRbacRolePermissionResourceConnectorScope(
+            BetaConnectorScopePermissionResource.fromJson(json)),
+        () => BetaRbacRolePermissionResourceConnector(
+            BetaConnectorPermissionResource.fromJson(json)),
+        () => BetaRbacRolePermissionResourceAllConnectors(
+            BetaAllConnectorsPermissionResource.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "all_connectors",
-        "connector",
-        "connector_scope",
-        "connector_tool",
-        "organization",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "all_connectors",
+          "connector",
+          "connector_scope",
+          "connector_tool",
+          "organization",
+        }.contains(json["type"])) {
       return UnknownBetaRbacRolePermissionResource(json);
     }
-    throw FormatException("No variant matched for BetaRbacRolePermissionResource");
+    throw FormatException(
+        "No variant matched for BetaRbacRolePermissionResource");
   }
 }
 
-final class BetaRbacRolePermissionResourceOrganization extends BetaRbacRolePermissionResource {
+final class BetaRbacRolePermissionResourceOrganization
+    extends BetaRbacRolePermissionResource {
   final BetaOrganizationPermissionResource value;
   const BetaRbacRolePermissionResourceOrganization(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRbacRolePermissionResourceConnectorTool extends BetaRbacRolePermissionResource {
+final class BetaRbacRolePermissionResourceConnectorTool
+    extends BetaRbacRolePermissionResource {
   final BetaConnectorToolPermissionResource value;
   const BetaRbacRolePermissionResourceConnectorTool(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRbacRolePermissionResourceConnectorScope extends BetaRbacRolePermissionResource {
+final class BetaRbacRolePermissionResourceConnectorScope
+    extends BetaRbacRolePermissionResource {
   final BetaConnectorScopePermissionResource value;
   const BetaRbacRolePermissionResourceConnectorScope(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRbacRolePermissionResourceConnector extends BetaRbacRolePermissionResource {
+final class BetaRbacRolePermissionResourceConnector
+    extends BetaRbacRolePermissionResource {
   final BetaConnectorPermissionResource value;
   const BetaRbacRolePermissionResourceConnector(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRbacRolePermissionResourceAllConnectors extends BetaRbacRolePermissionResource {
+final class BetaRbacRolePermissionResourceAllConnectors
+    extends BetaRbacRolePermissionResource {
   final BetaAllConnectorsPermissionResource value;
   const BetaRbacRolePermissionResourceAllConnectors(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRbacRolePermissionResource] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaRbacRolePermissionResource extends BetaRbacRolePermissionResource {
+final class UnknownBetaRbacRolePermissionResource
+    extends BetaRbacRolePermissionResource {
   final Map<String, dynamic> raw;
   const UnknownBetaRbacRolePermissionResource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

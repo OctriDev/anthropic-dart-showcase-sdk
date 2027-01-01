@@ -9,6 +9,7 @@ class BetaSessionsThreadsNamespace {
   BetaSessionsThreadsNamespace(ClientConfig config) : _config = config {
     events = BetaSessionsThreadsEventsNamespace(config);
   }
+
   /// Lists execution threads belonging to a session, with the primary thread first and child threads following in spawn
   /// order. Use `page` to continue from a previous response's cursor and `limit` to control the number of results per
   /// page.
@@ -108,5 +109,4 @@ class BetaSessionsThreadsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

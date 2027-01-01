@@ -8,51 +8,66 @@ sealed class BetaContentBlock extends SdkUnion {
   factory BetaContentBlock.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaContentBlock>(json, [
-        () => BetaContentBlockResponseText(BetaResponseTextBlock.fromJson(json)),
-        () => BetaContentBlockResponseThinking(BetaResponseThinkingBlock.fromJson(json)),
-        () => BetaContentBlockResponseRedactedThinking(BetaResponseRedactedThinkingBlock.fromJson(json)),
-        () => BetaContentBlockResponseToolUse(BetaResponseToolUseBlock.fromJson(json)),
-        () => BetaContentBlockResponseServerToolUse(BetaResponseServerToolUseBlock.fromJson(json)),
-        () => BetaContentBlockResponseWebSearchToolResult(BetaResponseWebSearchToolResultBlock.fromJson(json)),
-        () => BetaContentBlockResponseWebFetchToolResult(BetaResponseWebFetchToolResultBlock.fromJson(json)),
-        () => BetaContentBlockResponseAdvisorToolResult(BetaResponseAdvisorToolResultBlock.fromJson(json)),
-        () => BetaContentBlockResponseCodeExecutionToolResult(BetaResponseCodeExecutionToolResultBlock.fromJson(json)),
+        () =>
+            BetaContentBlockResponseText(BetaResponseTextBlock.fromJson(json)),
+        () => BetaContentBlockResponseThinking(
+            BetaResponseThinkingBlock.fromJson(json)),
+        () => BetaContentBlockResponseRedactedThinking(
+            BetaResponseRedactedThinkingBlock.fromJson(json)),
+        () => BetaContentBlockResponseToolUse(
+            BetaResponseToolUseBlock.fromJson(json)),
+        () => BetaContentBlockResponseServerToolUse(
+            BetaResponseServerToolUseBlock.fromJson(json)),
+        () => BetaContentBlockResponseWebSearchToolResult(
+            BetaResponseWebSearchToolResultBlock.fromJson(json)),
+        () => BetaContentBlockResponseWebFetchToolResult(
+            BetaResponseWebFetchToolResultBlock.fromJson(json)),
+        () => BetaContentBlockResponseAdvisorToolResult(
+            BetaResponseAdvisorToolResultBlock.fromJson(json)),
+        () => BetaContentBlockResponseCodeExecutionToolResult(
+            BetaResponseCodeExecutionToolResultBlock.fromJson(json)),
         () => BetaContentBlockResponseBashCodeExecutionToolResult(
-          BetaResponseBashCodeExecutionToolResultBlock.fromJson(json)
-        ),
+            BetaResponseBashCodeExecutionToolResultBlock.fromJson(json)),
         () => BetaContentBlockResponseTextEditorCodeExecutionToolResult(
-          BetaResponseTextEditorCodeExecutionToolResultBlock.fromJson(json)
-        ),
-        () => BetaContentBlockResponseToolSearchToolResult(BetaResponseToolSearchToolResultBlock.fromJson(json)),
-        () => BetaContentBlockResponseMCPToolUse(BetaResponseMCPToolUseBlock.fromJson(json)),
-        () => BetaContentBlockResponseMCPToolResult(BetaResponseMCPToolResultBlock.fromJson(json)),
-        () => BetaContentBlockResponseContainerUpload(BetaResponseContainerUploadBlock.fromJson(json)),
-        () => BetaContentBlockResponseCompaction(BetaResponseCompactionBlock.fromJson(json)),
-        () => BetaContentBlockResponseFallback(BetaResponseFallbackBlock.fromJson(json)),
+            BetaResponseTextEditorCodeExecutionToolResultBlock.fromJson(json)),
+        () => BetaContentBlockResponseToolSearchToolResult(
+            BetaResponseToolSearchToolResultBlock.fromJson(json)),
+        () => BetaContentBlockResponseMCPToolUse(
+            BetaResponseMCPToolUseBlock.fromJson(json)),
+        () => BetaContentBlockResponseMCPToolResult(
+            BetaResponseMCPToolResultBlock.fromJson(json)),
+        () => BetaContentBlockResponseContainerUpload(
+            BetaResponseContainerUploadBlock.fromJson(json)),
+        () => BetaContentBlockResponseCompaction(
+            BetaResponseCompactionBlock.fromJson(json)),
+        () => BetaContentBlockResponseFallback(
+            BetaResponseFallbackBlock.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "advisor_tool_result",
-        "bash_code_execution_tool_result",
-        "code_execution_tool_result",
-        "compaction",
-        "container_upload",
-        "fallback",
-        "mcp_tool_result",
-        "mcp_tool_use",
-        "redacted_thinking",
-        "server_tool_use",
-        "text",
-        "text_editor_code_execution_tool_result",
-        "thinking",
-        "tool_search_tool_result",
-        "tool_use",
-        "web_fetch_tool_result",
-        "web_search_tool_result",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "advisor_tool_result",
+          "bash_code_execution_tool_result",
+          "code_execution_tool_result",
+          "compaction",
+          "container_upload",
+          "fallback",
+          "mcp_tool_result",
+          "mcp_tool_use",
+          "redacted_thinking",
+          "server_tool_use",
+          "text",
+          "text_editor_code_execution_tool_result",
+          "thinking",
+          "tool_search_tool_result",
+          "tool_use",
+          "web_fetch_tool_result",
+          "web_search_tool_result",
+        }.contains(json["type"])) {
       return UnknownBetaContentBlock(json);
     }
     throw FormatException("No variant matched for BetaContentBlock");
@@ -62,111 +77,136 @@ sealed class BetaContentBlock extends SdkUnion {
 final class BetaContentBlockResponseText extends BetaContentBlock {
   final BetaResponseTextBlock value;
   const BetaContentBlockResponseText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaContentBlockResponseThinking extends BetaContentBlock {
   final BetaResponseThinkingBlock value;
   const BetaContentBlockResponseThinking(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaContentBlockResponseRedactedThinking extends BetaContentBlock {
   final BetaResponseRedactedThinkingBlock value;
   const BetaContentBlockResponseRedactedThinking(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaContentBlockResponseToolUse extends BetaContentBlock {
   final BetaResponseToolUseBlock value;
   const BetaContentBlockResponseToolUse(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaContentBlockResponseServerToolUse extends BetaContentBlock {
   final BetaResponseServerToolUseBlock value;
   const BetaContentBlockResponseServerToolUse(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaContentBlockResponseWebSearchToolResult extends BetaContentBlock {
+final class BetaContentBlockResponseWebSearchToolResult
+    extends BetaContentBlock {
   final BetaResponseWebSearchToolResultBlock value;
   const BetaContentBlockResponseWebSearchToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaContentBlockResponseWebFetchToolResult extends BetaContentBlock {
+final class BetaContentBlockResponseWebFetchToolResult
+    extends BetaContentBlock {
   final BetaResponseWebFetchToolResultBlock value;
   const BetaContentBlockResponseWebFetchToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaContentBlockResponseAdvisorToolResult extends BetaContentBlock {
   final BetaResponseAdvisorToolResultBlock value;
   const BetaContentBlockResponseAdvisorToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaContentBlockResponseCodeExecutionToolResult extends BetaContentBlock {
+final class BetaContentBlockResponseCodeExecutionToolResult
+    extends BetaContentBlock {
   final BetaResponseCodeExecutionToolResultBlock value;
   const BetaContentBlockResponseCodeExecutionToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaContentBlockResponseBashCodeExecutionToolResult extends BetaContentBlock {
+final class BetaContentBlockResponseBashCodeExecutionToolResult
+    extends BetaContentBlock {
   final BetaResponseBashCodeExecutionToolResultBlock value;
   const BetaContentBlockResponseBashCodeExecutionToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaContentBlockResponseTextEditorCodeExecutionToolResult extends BetaContentBlock {
+final class BetaContentBlockResponseTextEditorCodeExecutionToolResult
+    extends BetaContentBlock {
   final BetaResponseTextEditorCodeExecutionToolResultBlock value;
   const BetaContentBlockResponseTextEditorCodeExecutionToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaContentBlockResponseToolSearchToolResult extends BetaContentBlock {
+final class BetaContentBlockResponseToolSearchToolResult
+    extends BetaContentBlock {
   final BetaResponseToolSearchToolResultBlock value;
   const BetaContentBlockResponseToolSearchToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaContentBlockResponseMCPToolUse extends BetaContentBlock {
   final BetaResponseMCPToolUseBlock value;
   const BetaContentBlockResponseMCPToolUse(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaContentBlockResponseMCPToolResult extends BetaContentBlock {
   final BetaResponseMCPToolResultBlock value;
   const BetaContentBlockResponseMCPToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaContentBlockResponseContainerUpload extends BetaContentBlock {
   final BetaResponseContainerUploadBlock value;
   const BetaContentBlockResponseContainerUpload(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaContentBlockResponseCompaction extends BetaContentBlock {
   final BetaResponseCompactionBlock value;
   const BetaContentBlockResponseCompaction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaContentBlockResponseFallback extends BetaContentBlock {
   final BetaResponseFallbackBlock value;
   const BetaContentBlockResponseFallback(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaContentBlock] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaContentBlock extends BetaContentBlock {
   final Map<String, dynamic> raw;
   const UnknownBetaContentBlock(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class BetaContentBlockSource implements SdkJsonModel {
@@ -183,87 +223,121 @@ class BetaContentBlockSource implements SdkJsonModel {
   BetaContentBlockSource _copyWith({
     Object? content = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaContentBlockSource(
-    content: identical(content, sdkOmittedValue) ? this.content : content as BetaContentBlockSourceContent,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaContentBlockSourceType,
-  );
+  }) =>
+      BetaContentBlockSource(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as BetaContentBlockSourceContent,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaContentBlockSourceType,
+      );
 
-  factory BetaContentBlockSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaContentBlockSource(
-    content: sdkRequired<BetaContentBlockSourceContent>(
-      json['content'] != null ? BetaContentBlockSourceContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    type: sdkRequired<BetaContentBlockSourceType>(
-      json['type'] != null ? BetaContentBlockSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaContentBlockSource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaContentBlockSource(
+            content: sdkRequired<BetaContentBlockSourceContent>(
+              json['content'] != null
+                  ? BetaContentBlockSourceContent.fromJson(json['content'])
+                  : null,
+              'content',
+            ),
+            type: sdkRequired<BetaContentBlockSourceType>(
+              json['type'] != null
+                  ? BetaContentBlockSourceType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content.toJson(),
-    'type': type.toJson(),
-  };
+        'content': content.toJson(),
+        'type': type.toJson(),
+      };
 }
 
 sealed class BetaContentBlockSourceContent extends SdkUnion {
   const BetaContentBlockSourceContent();
   factory BetaContentBlockSourceContent.fromJson(Object? json) {
-    if (json is String) { return BetaContentBlockSourceContentString(json); }
-    if (json is List) {
-      return BetaContentBlockSourceContentList(
-        json.map((item) => BetaContentBlockSourceContentItem.fromJson(item)).toList()
-      );
+    if (json is String) {
+      return BetaContentBlockSourceContentString(json);
     }
-    throw FormatException("No variant matched for BetaContentBlockSourceContent");
+    if (json is List) {
+      return BetaContentBlockSourceContentList(json
+          .map((item) => BetaContentBlockSourceContentItem.fromJson(item))
+          .toList());
+    }
+    throw FormatException(
+        "No variant matched for BetaContentBlockSourceContent");
   }
 }
 
-final class BetaContentBlockSourceContentString extends BetaContentBlockSourceContent {
+final class BetaContentBlockSourceContentString
+    extends BetaContentBlockSourceContent {
   final String value;
   const BetaContentBlockSourceContentString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class BetaContentBlockSourceContentList extends BetaContentBlockSourceContent {
+final class BetaContentBlockSourceContentList
+    extends BetaContentBlockSourceContent {
   final List<BetaContentBlockSourceContentItem> value;
   const BetaContentBlockSourceContentList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
 sealed class BetaContentBlockSourceContentItem extends SdkUnion {
   const BetaContentBlockSourceContentItem();
   factory BetaContentBlockSourceContentItem.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaContentBlockSourceContentItem>(json, [
-        () => BetaContentBlockSourceContentItemRequestText(BetaRequestTextBlock.fromJson(json)),
-        () => BetaContentBlockSourceContentItemRequestImage(BetaRequestImageBlock.fromJson(json)),
+      final closest =
+          sdkClosestMember<BetaContentBlockSourceContentItem>(json, [
+        () => BetaContentBlockSourceContentItemRequestText(
+            BetaRequestTextBlock.fromJson(json)),
+        () => BetaContentBlockSourceContentItemRequestImage(
+            BetaRequestImageBlock.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"image", "text"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"image", "text"}.contains(json["type"])) {
       return UnknownBetaContentBlockSourceContentItem(json);
     }
-    throw FormatException("No variant matched for BetaContentBlockSourceContentItem");
+    throw FormatException(
+        "No variant matched for BetaContentBlockSourceContentItem");
   }
 }
 
-final class BetaContentBlockSourceContentItemRequestText extends BetaContentBlockSourceContentItem {
+final class BetaContentBlockSourceContentItemRequestText
+    extends BetaContentBlockSourceContentItem {
   final BetaRequestTextBlock value;
   const BetaContentBlockSourceContentItemRequestText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaContentBlockSourceContentItemRequestImage extends BetaContentBlockSourceContentItem {
+final class BetaContentBlockSourceContentItemRequestImage
+    extends BetaContentBlockSourceContentItem {
   final BetaRequestImageBlock value;
   const BetaContentBlockSourceContentItemRequestImage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaContentBlockSourceContentItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaContentBlockSourceContentItem extends BetaContentBlockSourceContentItem {
+final class UnknownBetaContentBlockSourceContentItem
+    extends BetaContentBlockSourceContentItem {
   final Map<String, dynamic> raw;
   const UnknownBetaContentBlockSourceContentItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

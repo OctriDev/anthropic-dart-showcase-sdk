@@ -6,6 +6,7 @@ part of '../anthropic.dart';
 class BetaDreamsNamespace {
   final ClientConfig _config;
   BetaDreamsNamespace(ClientConfig config) : _config = config;
+
   /// Creates an asynchronous Dream job that reads memory-store data or session transcripts and writes consolidated
   /// memories to an output memory store. Supply `inputs` and `model`; use `output_behavior` to choose whether the job
   /// creates a new output store or writes to an existing one, and provide optional `instructions` to guide
@@ -133,5 +134,4 @@ class BetaDreamsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

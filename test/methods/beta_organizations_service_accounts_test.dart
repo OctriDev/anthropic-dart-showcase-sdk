@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_organizations_service_accounts.dart' as beta_organizations_service_accounts_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_organizations_service_accounts.dart'
+    as beta_organizations_service_accounts_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +13,8 @@ void main() {
   groupMethodTests('beta_organizations_service_accounts', (config) {
     test('archiveBetaOrganizationsServiceAccounts', () async {
       final example = MethodExample('archiveBetaOrganizationsServiceAccounts');
-      final actual = await beta_organizations_service_accounts_methods.archiveBetaOrganizationsServiceAccounts(
+      final actual = await beta_organizations_service_accounts_methods
+          .archiveBetaOrganizationsServiceAccounts(
         config,
         serviceAccountId: 'service_account-1',
         anthropicBeta: ['anthropic-beta'],
@@ -19,11 +22,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('archiveBetaOrganizationsServiceAccounts answers 400 with its declared error body', () async {
-      final example = MethodExample('archiveBetaOrganizationsServiceAccounts', '400');
+    test(
+        'archiveBetaOrganizationsServiceAccounts answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('archiveBetaOrganizationsServiceAccounts', '400');
       await example.expectError(
         400,
-        () => beta_organizations_service_accounts_methods.archiveBetaOrganizationsServiceAccounts(
+        () => beta_organizations_service_accounts_methods
+            .archiveBetaOrganizationsServiceAccounts(
           config,
           serviceAccountId: 'service_account-1',
           anthropicBeta: ['anthropic-beta'],
@@ -33,33 +40,41 @@ void main() {
 
     test('createBetaOrganizationsServiceAccounts', () async {
       final example = MethodExample('createBetaOrganizationsServiceAccounts');
-      final actual = await beta_organizations_service_accounts_methods.createBetaOrganizationsServiceAccounts(
+      final actual = await beta_organizations_service_accounts_methods
+          .createBetaOrganizationsServiceAccounts(
         config,
         name: 'ci-deploy-bot',
         anthropicBeta: ['anthropic-beta'],
         description: 'example text',
-        organizationRole: BetaServiceAccountCreateParamsOrganizationRole.fromJson('admin'),
+        organizationRole:
+            BetaServiceAccountCreateParamsOrganizationRole.fromJson('admin'),
       );
       example.expectAnswer(actual);
     });
 
-    test('createBetaOrganizationsServiceAccounts answers 400 with its declared error body', () async {
-      final example = MethodExample('createBetaOrganizationsServiceAccounts', '400');
+    test(
+        'createBetaOrganizationsServiceAccounts answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('createBetaOrganizationsServiceAccounts', '400');
       await example.expectError(
         400,
-        () => beta_organizations_service_accounts_methods.createBetaOrganizationsServiceAccounts(
+        () => beta_organizations_service_accounts_methods
+            .createBetaOrganizationsServiceAccounts(
           config,
           name: 'ci-deploy-bot',
           anthropicBeta: ['anthropic-beta'],
           description: 'example text',
-          organizationRole: BetaServiceAccountCreateParamsOrganizationRole.fromJson('admin'),
+          organizationRole:
+              BetaServiceAccountCreateParamsOrganizationRole.fromJson('admin'),
         ),
       );
     });
 
     test('listBetaOrganizationsServiceAccounts', () async {
       final example = MethodExample('listBetaOrganizationsServiceAccounts');
-      final actual = await beta_organizations_service_accounts_methods.listBetaOrganizationsServiceAccounts(
+      final actual = await beta_organizations_service_accounts_methods
+          .listBetaOrganizationsServiceAccounts(
         config,
         limit: 20,
         page: 'page',
@@ -69,11 +84,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaOrganizationsServiceAccounts answers 400 with its declared error body', () async {
-      final example = MethodExample('listBetaOrganizationsServiceAccounts', '400');
+    test(
+        'listBetaOrganizationsServiceAccounts answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('listBetaOrganizationsServiceAccounts', '400');
       await example.expectError(
         400,
-        () => beta_organizations_service_accounts_methods.listBetaOrganizationsServiceAccounts(
+        () => beta_organizations_service_accounts_methods
+            .listBetaOrganizationsServiceAccounts(
           config,
           limit: 20,
           page: 'page',
@@ -85,7 +104,8 @@ void main() {
 
     test('retrieveBetaOrganizationsServiceAccounts', () async {
       final example = MethodExample('retrieveBetaOrganizationsServiceAccounts');
-      final actual = await beta_organizations_service_accounts_methods.retrieveBetaOrganizationsServiceAccounts(
+      final actual = await beta_organizations_service_accounts_methods
+          .retrieveBetaOrganizationsServiceAccounts(
         config,
         serviceAccountId: 'service_account-1',
         anthropicBeta: ['anthropic-beta'],
@@ -93,11 +113,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaOrganizationsServiceAccounts answers 400 with its declared error body', () async {
-      final example = MethodExample('retrieveBetaOrganizationsServiceAccounts', '400');
+    test(
+        'retrieveBetaOrganizationsServiceAccounts answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('retrieveBetaOrganizationsServiceAccounts', '400');
       await example.expectError(
         400,
-        () => beta_organizations_service_accounts_methods.retrieveBetaOrganizationsServiceAccounts(
+        () => beta_organizations_service_accounts_methods
+            .retrieveBetaOrganizationsServiceAccounts(
           config,
           serviceAccountId: 'service_account-1',
           anthropicBeta: ['anthropic-beta'],
@@ -107,7 +131,8 @@ void main() {
 
     test('updateBetaOrganizationsServiceAccounts', () async {
       final example = MethodExample('updateBetaOrganizationsServiceAccounts');
-      final actual = await beta_organizations_service_accounts_methods.updateBetaOrganizationsServiceAccounts(
+      final actual = await beta_organizations_service_accounts_methods
+          .updateBetaOrganizationsServiceAccounts(
         config,
         serviceAccountId: 'service_account-1',
         anthropicBeta: ['anthropic-beta'],
@@ -117,11 +142,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateBetaOrganizationsServiceAccounts answers 400 with its declared error body', () async {
-      final example = MethodExample('updateBetaOrganizationsServiceAccounts', '400');
+    test(
+        'updateBetaOrganizationsServiceAccounts answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('updateBetaOrganizationsServiceAccounts', '400');
       await example.expectError(
         400,
-        () => beta_organizations_service_accounts_methods.updateBetaOrganizationsServiceAccounts(
+        () => beta_organizations_service_accounts_methods
+            .updateBetaOrganizationsServiceAccounts(
           config,
           serviceAccountId: 'service_account-1',
           anthropicBeta: ['anthropic-beta'],

@@ -6,24 +6,33 @@ part of 'claude_code_beta_true.dart';
 class BetaClaudeCodeUsageReportItem implements SdkJsonModel {
   /// The user or API key that performed the Claude Code actions.
   final BetaClaudeCodeUsageReportItemActor actor;
+
   /// Core productivity metrics measuring Claude Code usage and impact.
   final BetaCoreMetrics coreMetrics;
+
   /// Type of customer account (api for API customers, subscription for Pro/Team customers).
   final BetaCustomerType customerType;
+
   /// UTC day the usage metrics cover, as an RFC 3339 timestamp at midnight UTC
   /// (for example `2025-08-08T00:00:00Z`).
   final String date;
+
   /// Whether the usage came from remote Claude Code sessions, such as Claude Code
   /// on the web. Remote and local usage are reported as separate rows.
   final bool isRemote;
+
   /// Token usage and cost breakdown by AI model used.
   final List<BetaModelBreakdown> modelBreakdown;
+
   /// ID of the organization that owns the Claude Code usage.
   final String organizationId;
+
   /// Subscription tier for subscription customers. `null` for API customers.
   final BetaSubscriptionType? subscriptionType;
+
   /// Type of terminal or environment where Claude Code was used.
   final String terminalType;
+
   /// Breakdown of tool action acceptance and rejection rates by tool type.
   final Map<String, BetaApprovalMetrics> toolActions;
 
@@ -64,72 +73,113 @@ class BetaClaudeCodeUsageReportItem implements SdkJsonModel {
     Object? subscriptionType = sdkOmittedValue,
     Object? terminalType = sdkOmittedValue,
     Object? toolActions = sdkOmittedValue,
-  }) => BetaClaudeCodeUsageReportItem(
-    actor: identical(actor, sdkOmittedValue) ? this.actor : actor as BetaClaudeCodeUsageReportItemActor,
-    coreMetrics: identical(coreMetrics, sdkOmittedValue) ? this.coreMetrics : coreMetrics as BetaCoreMetrics,
-    customerType: identical(customerType, sdkOmittedValue) ? this.customerType : customerType as BetaCustomerType,
-    date: identical(date, sdkOmittedValue) ? this.date : date as String,
-    isRemote: identical(isRemote, sdkOmittedValue) ? this.isRemote : isRemote as bool,
-    modelBreakdown: identical(
-      modelBreakdown,
-      sdkOmittedValue,
-    ) ? this.modelBreakdown : modelBreakdown as List<BetaModelBreakdown>,
-    organizationId: identical(organizationId, sdkOmittedValue) ? this.organizationId : organizationId as String,
-    subscriptionType: identical(
-      subscriptionType,
-      sdkOmittedValue,
-    ) ? this.subscriptionType : subscriptionType as BetaSubscriptionType?,
-    terminalType: identical(terminalType, sdkOmittedValue) ? this.terminalType : terminalType as String,
-    toolActions: identical(
-      toolActions,
-      sdkOmittedValue,
-    ) ? this.toolActions : toolActions as Map<String, BetaApprovalMetrics>,
-  );
+  }) =>
+      BetaClaudeCodeUsageReportItem(
+        actor: identical(actor, sdkOmittedValue)
+            ? this.actor
+            : actor as BetaClaudeCodeUsageReportItemActor,
+        coreMetrics: identical(coreMetrics, sdkOmittedValue)
+            ? this.coreMetrics
+            : coreMetrics as BetaCoreMetrics,
+        customerType: identical(customerType, sdkOmittedValue)
+            ? this.customerType
+            : customerType as BetaCustomerType,
+        date: identical(date, sdkOmittedValue) ? this.date : date as String,
+        isRemote: identical(isRemote, sdkOmittedValue)
+            ? this.isRemote
+            : isRemote as bool,
+        modelBreakdown: identical(
+          modelBreakdown,
+          sdkOmittedValue,
+        )
+            ? this.modelBreakdown
+            : modelBreakdown as List<BetaModelBreakdown>,
+        organizationId: identical(organizationId, sdkOmittedValue)
+            ? this.organizationId
+            : organizationId as String,
+        subscriptionType: identical(
+          subscriptionType,
+          sdkOmittedValue,
+        )
+            ? this.subscriptionType
+            : subscriptionType as BetaSubscriptionType?,
+        terminalType: identical(terminalType, sdkOmittedValue)
+            ? this.terminalType
+            : terminalType as String,
+        toolActions: identical(
+          toolActions,
+          sdkOmittedValue,
+        )
+            ? this.toolActions
+            : toolActions as Map<String, BetaApprovalMetrics>,
+      );
 
   factory BetaClaudeCodeUsageReportItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaClaudeCodeUsageReportItem(
-    actor: sdkRequired<BetaClaudeCodeUsageReportItemActor>(
-      json['actor'] != null ? BetaClaudeCodeUsageReportItemActor.fromJson(json['actor']) : null,
-      'actor',
-    ),
-    coreMetrics: sdkRequired<BetaCoreMetrics>(
-      json['core_metrics'] != null ? BetaCoreMetrics.fromJson(json['core_metrics'] as Map<String, dynamic>) : null,
-      'core_metrics',
-    ),
-    customerType: sdkRequired<BetaCustomerType>(
-      json['customer_type'] != null ? BetaCustomerType.fromJson(json['customer_type'] as String) : null,
-      'customer_type',
-    ),
-    date: sdkRequired<String>(json['date'] as String?, 'date'),
-    isRemote: sdkRequired<bool>(json['is_remote'] as bool?, 'is_remote'),
-    modelBreakdown: sdkRequired<List<BetaModelBreakdown>>(
-      (json['model_breakdown'] as List?)?.map((e) => BetaModelBreakdown.fromJson(e as Map<String, dynamic>)).toList(),
-      'model_breakdown',
-    ),
-    organizationId: sdkRequired<String>(json['organization_id'] as String?, 'organization_id'),
-    subscriptionType: json['subscription_type'] != null
-      ? BetaSubscriptionType.fromJson(json['subscription_type'] as String)
-      : null,
-    terminalType: sdkRequired<String>(json['terminal_type'] as String?, 'terminal_type'),
-    toolActions: sdkRequired<Map<String, BetaApprovalMetrics>>(
-      json['tool_actions'] == null ? null : Map<String, dynamic>.from(json['tool_actions'] as Map).map(
-        (key, value) => MapEntry(key, BetaApprovalMetrics.fromJson(value as Map<String, dynamic>))
-      ),
-      'tool_actions',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaClaudeCodeUsageReportItem(
+            actor: sdkRequired<BetaClaudeCodeUsageReportItemActor>(
+              json['actor'] != null
+                  ? BetaClaudeCodeUsageReportItemActor.fromJson(json['actor'])
+                  : null,
+              'actor',
+            ),
+            coreMetrics: sdkRequired<BetaCoreMetrics>(
+              json['core_metrics'] != null
+                  ? BetaCoreMetrics.fromJson(
+                      json['core_metrics'] as Map<String, dynamic>)
+                  : null,
+              'core_metrics',
+            ),
+            customerType: sdkRequired<BetaCustomerType>(
+              json['customer_type'] != null
+                  ? BetaCustomerType.fromJson(json['customer_type'] as String)
+                  : null,
+              'customer_type',
+            ),
+            date: sdkRequired<String>(json['date'] as String?, 'date'),
+            isRemote:
+                sdkRequired<bool>(json['is_remote'] as bool?, 'is_remote'),
+            modelBreakdown: sdkRequired<List<BetaModelBreakdown>>(
+              (json['model_breakdown'] as List?)
+                  ?.map((e) =>
+                      BetaModelBreakdown.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'model_breakdown',
+            ),
+            organizationId: sdkRequired<String>(
+                json['organization_id'] as String?, 'organization_id'),
+            subscriptionType: json['subscription_type'] != null
+                ? BetaSubscriptionType.fromJson(
+                    json['subscription_type'] as String)
+                : null,
+            terminalType: sdkRequired<String>(
+                json['terminal_type'] as String?, 'terminal_type'),
+            toolActions: sdkRequired<Map<String, BetaApprovalMetrics>>(
+              json['tool_actions'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['tool_actions'] as Map).map(
+                      (key, value) => MapEntry(
+                          key,
+                          BetaApprovalMetrics.fromJson(
+                              value as Map<String, dynamic>))),
+              'tool_actions',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'actor': actor.toJson(),
-    'core_metrics': coreMetrics.toJson(),
-    'customer_type': customerType.toJson(),
-    'date': date,
-    'is_remote': isRemote,
-    'model_breakdown': modelBreakdown.map((item) => item.toJson()).toList(),
-    'organization_id': organizationId,
-    if (subscriptionType case final value?) 'subscription_type': value.toJson(),
-    'terminal_type': terminalType,
-    'tool_actions': toolActions.map((key, value) => MapEntry(key, value.toJson())),
-  };
+        'actor': actor.toJson(),
+        'core_metrics': coreMetrics.toJson(),
+        'customer_type': customerType.toJson(),
+        'date': date,
+        'is_remote': isRemote,
+        'model_breakdown': modelBreakdown.map((item) => item.toJson()).toList(),
+        'organization_id': organizationId,
+        if (subscriptionType case final value?)
+          'subscription_type': value.toJson(),
+        'terminal_type': terminalType,
+        'tool_actions':
+            toolActions.map((key, value) => MapEntry(key, value.toJson())),
+      };
 }

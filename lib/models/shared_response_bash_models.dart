@@ -7,7 +7,8 @@ class ResponseBashCodeExecutionOutputBlock implements SdkJsonModel {
   final String fileId;
   final ResponseBashCodeExecutionOutputBlockType type;
 
-  const ResponseBashCodeExecutionOutputBlock({required this.fileId, required this.type});
+  const ResponseBashCodeExecutionOutputBlock(
+      {required this.fileId, required this.type});
 
   ResponseBashCodeExecutionOutputBlock Function({
     String fileId,
@@ -17,25 +18,35 @@ class ResponseBashCodeExecutionOutputBlock implements SdkJsonModel {
   ResponseBashCodeExecutionOutputBlock _copyWith({
     Object? fileId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseBashCodeExecutionOutputBlock(
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseBashCodeExecutionOutputBlockType,
-  );
+  }) =>
+      ResponseBashCodeExecutionOutputBlock(
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseBashCodeExecutionOutputBlockType,
+      );
 
-  factory ResponseBashCodeExecutionOutputBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseBashCodeExecutionOutputBlock(
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-    type: sdkRequired<ResponseBashCodeExecutionOutputBlockType>(
-      json['type'] != null ? ResponseBashCodeExecutionOutputBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseBashCodeExecutionOutputBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseBashCodeExecutionOutputBlock(
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+            type: sdkRequired<ResponseBashCodeExecutionOutputBlockType>(
+              json['type'] != null
+                  ? ResponseBashCodeExecutionOutputBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'file_id': fileId,
-    'type': type.toJson(),
-  };
+        'file_id': fileId,
+        'type': type.toJson(),
+      };
 }
 
 class ResponseBashCodeExecutionResultBlock implements SdkJsonModel {
@@ -67,39 +78,56 @@ class ResponseBashCodeExecutionResultBlock implements SdkJsonModel {
     Object? stderr = sdkOmittedValue,
     Object? stdout = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseBashCodeExecutionResultBlock(
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<ResponseBashCodeExecutionOutputBlock>,
-    returnCode: identical(returnCode, sdkOmittedValue) ? this.returnCode : returnCode as int,
-    stderr: identical(stderr, sdkOmittedValue) ? this.stderr : stderr as String,
-    stdout: identical(stdout, sdkOmittedValue) ? this.stdout : stdout as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseBashCodeExecutionResultBlockType,
-  );
+  }) =>
+      ResponseBashCodeExecutionResultBlock(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<ResponseBashCodeExecutionOutputBlock>,
+        returnCode: identical(returnCode, sdkOmittedValue)
+            ? this.returnCode
+            : returnCode as int,
+        stderr:
+            identical(stderr, sdkOmittedValue) ? this.stderr : stderr as String,
+        stdout:
+            identical(stdout, sdkOmittedValue) ? this.stdout : stdout as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseBashCodeExecutionResultBlockType,
+      );
 
-  factory ResponseBashCodeExecutionResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseBashCodeExecutionResultBlock(
-    content: sdkRequired<List<ResponseBashCodeExecutionOutputBlock>>(
-      (json['content'] as List?)?.map(
-        (e) => ResponseBashCodeExecutionOutputBlock.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'content',
-    ),
-    returnCode: sdkRequired<int>((json['return_code'] as num?)?.toInt(), 'return_code'),
-    stderr: sdkRequired<String>(json['stderr'] as String?, 'stderr'),
-    stdout: sdkRequired<String>(json['stdout'] as String?, 'stdout'),
-    type: sdkRequired<ResponseBashCodeExecutionResultBlockType>(
-      json['type'] != null ? ResponseBashCodeExecutionResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseBashCodeExecutionResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseBashCodeExecutionResultBlock(
+            content: sdkRequired<List<ResponseBashCodeExecutionOutputBlock>>(
+              (json['content'] as List?)
+                  ?.map((e) => ResponseBashCodeExecutionOutputBlock.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'content',
+            ),
+            returnCode: sdkRequired<int>(
+                (json['return_code'] as num?)?.toInt(), 'return_code'),
+            stderr: sdkRequired<String>(json['stderr'] as String?, 'stderr'),
+            stdout: sdkRequired<String>(json['stdout'] as String?, 'stdout'),
+            type: sdkRequired<ResponseBashCodeExecutionResultBlockType>(
+              json['type'] != null
+                  ? ResponseBashCodeExecutionResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content.map((item) => item.toJson()).toList(),
-    'return_code': returnCode,
-    'stderr': stderr,
-    'stdout': stdout,
-    'type': type.toJson(),
-  };
+        'content': content.map((item) => item.toJson()).toList(),
+        'return_code': returnCode,
+        'stderr': stderr,
+        'stdout': stdout,
+        'type': type.toJson(),
+      };
 }
 
 class ResponseBashCodeExecutionToolResultBlock implements SdkJsonModel {
@@ -107,7 +135,8 @@ class ResponseBashCodeExecutionToolResultBlock implements SdkJsonModel {
   final String toolUseId;
   final ResponseBashCodeExecutionToolResultBlockType type;
 
-  const ResponseBashCodeExecutionToolResultBlock({required this.content, required this.toolUseId, required this.type});
+  const ResponseBashCodeExecutionToolResultBlock(
+      {required this.content, required this.toolUseId, required this.type});
 
   ResponseBashCodeExecutionToolResultBlock Function({
     ResponseBashCodeExecutionToolResultBlockContent content,
@@ -119,90 +148,119 @@ class ResponseBashCodeExecutionToolResultBlock implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? toolUseId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseBashCodeExecutionToolResultBlock(
-    content: identical(
-      content,
-      sdkOmittedValue,
-    ) ? this.content : content as ResponseBashCodeExecutionToolResultBlockContent,
-    toolUseId: identical(toolUseId, sdkOmittedValue) ? this.toolUseId : toolUseId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseBashCodeExecutionToolResultBlockType,
-  );
+  }) =>
+      ResponseBashCodeExecutionToolResultBlock(
+        content: identical(
+          content,
+          sdkOmittedValue,
+        )
+            ? this.content
+            : content as ResponseBashCodeExecutionToolResultBlockContent,
+        toolUseId: identical(toolUseId, sdkOmittedValue)
+            ? this.toolUseId
+            : toolUseId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseBashCodeExecutionToolResultBlockType,
+      );
 
-  factory ResponseBashCodeExecutionToolResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseBashCodeExecutionToolResultBlock(
-    content: sdkRequired<ResponseBashCodeExecutionToolResultBlockContent>(
-      json['content'] != null ? ResponseBashCodeExecutionToolResultBlockContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    toolUseId: sdkRequired<String>(json['tool_use_id'] as String?, 'tool_use_id'),
-    type: sdkRequired<ResponseBashCodeExecutionToolResultBlockType>(
-      json['type'] != null ? ResponseBashCodeExecutionToolResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseBashCodeExecutionToolResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseBashCodeExecutionToolResultBlock(
+            content:
+                sdkRequired<ResponseBashCodeExecutionToolResultBlockContent>(
+              json['content'] != null
+                  ? ResponseBashCodeExecutionToolResultBlockContent.fromJson(
+                      json['content'])
+                  : null,
+              'content',
+            ),
+            toolUseId: sdkRequired<String>(
+                json['tool_use_id'] as String?, 'tool_use_id'),
+            type: sdkRequired<ResponseBashCodeExecutionToolResultBlockType>(
+              json['type'] != null
+                  ? ResponseBashCodeExecutionToolResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content.toJson(),
-    'tool_use_id': toolUseId,
-    'type': type.toJson(),
-  };
+        'content': content.toJson(),
+        'tool_use_id': toolUseId,
+        'type': type.toJson(),
+      };
 }
 
 sealed class ResponseBashCodeExecutionToolResultBlockContent extends SdkUnion {
   const ResponseBashCodeExecutionToolResultBlockContent();
-  factory ResponseBashCodeExecutionToolResultBlockContent.fromJson(Object? json) {
+  factory ResponseBashCodeExecutionToolResultBlockContent.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<ResponseBashCodeExecutionToolResultBlockContent>(json, [
+      final closest =
+          sdkClosestMember<ResponseBashCodeExecutionToolResultBlockContent>(
+              json, [
         () => ResponseBashCodeExecutionToolResultBlockContentError(
-          ResponseBashCodeExecutionToolResultError.fromJson(json)
-        ),
-        () => ResponseBashCodeExecutionToolResultBlockContentResponseBashCodeExecutionResultBlock(
-          ResponseBashCodeExecutionResultBlock.fromJson(json)
-        ),
+            ResponseBashCodeExecutionToolResultError.fromJson(json)),
+        () =>
+            ResponseBashCodeExecutionToolResultBlockContentResponseBashCodeExecutionResultBlock(
+                ResponseBashCodeExecutionResultBlock.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "bash_code_execution_tool_result_error",
-        "bash_code_execution_result",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "bash_code_execution_tool_result_error",
+          "bash_code_execution_result",
+        }.contains(json["type"])) {
       return UnknownResponseBashCodeExecutionToolResultBlockContent(json);
     }
-    throw FormatException("No variant matched for ResponseBashCodeExecutionToolResultBlockContent");
+    throw FormatException(
+        "No variant matched for ResponseBashCodeExecutionToolResultBlockContent");
   }
 }
 
 final class ResponseBashCodeExecutionToolResultBlockContentError
-  extends ResponseBashCodeExecutionToolResultBlockContent {
+    extends ResponseBashCodeExecutionToolResultBlockContent {
   final ResponseBashCodeExecutionToolResultError value;
   const ResponseBashCodeExecutionToolResultBlockContentError(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponseBashCodeExecutionToolResultBlockContentResponseBashCodeExecutionResultBlock
-  extends ResponseBashCodeExecutionToolResultBlockContent {
+    extends ResponseBashCodeExecutionToolResultBlockContent {
   final ResponseBashCodeExecutionResultBlock value;
-  const ResponseBashCodeExecutionToolResultBlockContentResponseBashCodeExecutionResultBlock(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponseBashCodeExecutionToolResultBlockContentResponseBashCodeExecutionResultBlock(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ResponseBashCodeExecutionToolResultBlockContent] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownResponseBashCodeExecutionToolResultBlockContent
-  extends ResponseBashCodeExecutionToolResultBlockContent {
+    extends ResponseBashCodeExecutionToolResultBlockContent {
   final Map<String, dynamic> raw;
   const UnknownResponseBashCodeExecutionToolResultBlockContent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class ResponseBashCodeExecutionToolResultError implements SdkJsonModel {
   final BashCodeExecutionToolResultErrorCode errorCode;
   final ResponseBashCodeExecutionToolResultErrorType type;
 
-  const ResponseBashCodeExecutionToolResultError({required this.errorCode, required this.type});
+  const ResponseBashCodeExecutionToolResultError(
+      {required this.errorCode, required this.type});
 
   ResponseBashCodeExecutionToolResultError Function({
     BashCodeExecutionToolResultErrorCode errorCode,
@@ -212,29 +270,43 @@ class ResponseBashCodeExecutionToolResultError implements SdkJsonModel {
   ResponseBashCodeExecutionToolResultError _copyWith({
     Object? errorCode = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseBashCodeExecutionToolResultError(
-    errorCode: identical(
-      errorCode,
-      sdkOmittedValue,
-    ) ? this.errorCode : errorCode as BashCodeExecutionToolResultErrorCode,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseBashCodeExecutionToolResultErrorType,
-  );
+  }) =>
+      ResponseBashCodeExecutionToolResultError(
+        errorCode: identical(
+          errorCode,
+          sdkOmittedValue,
+        )
+            ? this.errorCode
+            : errorCode as BashCodeExecutionToolResultErrorCode,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseBashCodeExecutionToolResultErrorType,
+      );
 
-  factory ResponseBashCodeExecutionToolResultError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseBashCodeExecutionToolResultError(
-    errorCode: sdkRequired<BashCodeExecutionToolResultErrorCode>(
-      json['error_code'] != null ? BashCodeExecutionToolResultErrorCode.fromJson(json['error_code'] as String) : null,
-      'error_code',
-    ),
-    type: sdkRequired<ResponseBashCodeExecutionToolResultErrorType>(
-      json['type'] != null ? ResponseBashCodeExecutionToolResultErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseBashCodeExecutionToolResultError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseBashCodeExecutionToolResultError(
+            errorCode: sdkRequired<BashCodeExecutionToolResultErrorCode>(
+              json['error_code'] != null
+                  ? BashCodeExecutionToolResultErrorCode.fromJson(
+                      json['error_code'] as String)
+                  : null,
+              'error_code',
+            ),
+            type: sdkRequired<ResponseBashCodeExecutionToolResultErrorType>(
+              json['type'] != null
+                  ? ResponseBashCodeExecutionToolResultErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'error_code': errorCode.toJson(),
-    'type': type.toJson(),
-  };
+        'error_code': errorCode.toJson(),
+        'type': type.toJson(),
+      };
 }

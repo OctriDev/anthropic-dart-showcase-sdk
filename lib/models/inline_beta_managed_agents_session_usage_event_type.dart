@@ -9,14 +9,18 @@ enum BetaManagedAgentsSessionUsageEventType {
 
   static BetaManagedAgentsSessionUsageEventType fromJson(String value) {
     switch (value) {
-      case 'session.usage': return BetaManagedAgentsSessionUsageEventType.sessionUsage;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSessionUsageEventType: $value');
+      case 'session.usage':
+        return BetaManagedAgentsSessionUsageEventType.sessionUsage;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionUsageEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionUsageEventType.sessionUsage: return 'session.usage';
+      case BetaManagedAgentsSessionUsageEventType.sessionUsage:
+        return 'session.usage';
     }
   }
 
@@ -27,16 +31,23 @@ enum BetaManagedAgentsSessionUsageEventType {
 enum BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorType {
   skillNotFoundError;
 
-  static BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorType fromJson(String value) {
+  static BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorType fromJson(
+      String value) {
     switch (value) {
-      case 'skill_not_found_error': return BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorType.skillNotFoundError;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorType: $value');
+      case 'skill_not_found_error':
+        return BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorType
+            .skillNotFoundError;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorType.skillNotFoundError: return 'skill_not_found_error';
+      case BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorType
+            .skillNotFoundError:
+        return 'skill_not_found_error';
     }
   }
 
@@ -49,14 +60,18 @@ enum BetaManagedAgentsSkillNotFoundRunErrorType {
 
   static BetaManagedAgentsSkillNotFoundRunErrorType fromJson(String value) {
     switch (value) {
-      case 'skill_not_found_error': return BetaManagedAgentsSkillNotFoundRunErrorType.skillNotFoundError;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSkillNotFoundRunErrorType: $value');
+      case 'skill_not_found_error':
+        return BetaManagedAgentsSkillNotFoundRunErrorType.skillNotFoundError;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSkillNotFoundRunErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSkillNotFoundRunErrorType.skillNotFoundError: return 'skill_not_found_error';
+      case BetaManagedAgentsSkillNotFoundRunErrorType.skillNotFoundError:
+        return 'skill_not_found_error';
     }
   }
 
@@ -69,14 +84,19 @@ enum BetaManagedAgentsSpanModelRequestEndEventType {
 
   static BetaManagedAgentsSpanModelRequestEndEventType fromJson(String value) {
     switch (value) {
-      case 'span.model_request_end': return BetaManagedAgentsSpanModelRequestEndEventType.spanModelRequestEnd;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSpanModelRequestEndEventType: $value');
+      case 'span.model_request_end':
+        return BetaManagedAgentsSpanModelRequestEndEventType
+            .spanModelRequestEnd;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSpanModelRequestEndEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSpanModelRequestEndEventType.spanModelRequestEnd: return 'span.model_request_end';
+      case BetaManagedAgentsSpanModelRequestEndEventType.spanModelRequestEnd:
+        return 'span.model_request_end';
     }
   }
 
@@ -87,16 +107,23 @@ enum BetaManagedAgentsSpanModelRequestEndEventType {
 enum BetaManagedAgentsSpanModelRequestStartEventType {
   spanModelRequestStart;
 
-  static BetaManagedAgentsSpanModelRequestStartEventType fromJson(String value) {
+  static BetaManagedAgentsSpanModelRequestStartEventType fromJson(
+      String value) {
     switch (value) {
-      case 'span.model_request_start': return BetaManagedAgentsSpanModelRequestStartEventType.spanModelRequestStart;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSpanModelRequestStartEventType: $value');
+      case 'span.model_request_start':
+        return BetaManagedAgentsSpanModelRequestStartEventType
+            .spanModelRequestStart;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSpanModelRequestStartEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSpanModelRequestStartEventType.spanModelRequestStart: return 'span.model_request_start';
+      case BetaManagedAgentsSpanModelRequestStartEventType
+            .spanModelRequestStart:
+        return 'span.model_request_start';
     }
   }
 
@@ -107,16 +134,23 @@ enum BetaManagedAgentsSpanModelRequestStartEventType {
 enum BetaManagedAgentsSpanOutcomeEvaluationEndEventType {
   spanOutcomeEvaluationEnd;
 
-  static BetaManagedAgentsSpanOutcomeEvaluationEndEventType fromJson(String value) {
+  static BetaManagedAgentsSpanOutcomeEvaluationEndEventType fromJson(
+      String value) {
     switch (value) {
-      case 'span.outcome_evaluation_end': return BetaManagedAgentsSpanOutcomeEvaluationEndEventType.spanOutcomeEvaluationEnd;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSpanOutcomeEvaluationEndEventType: $value');
+      case 'span.outcome_evaluation_end':
+        return BetaManagedAgentsSpanOutcomeEvaluationEndEventType
+            .spanOutcomeEvaluationEnd;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSpanOutcomeEvaluationEndEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSpanOutcomeEvaluationEndEventType.spanOutcomeEvaluationEnd: return 'span.outcome_evaluation_end';
+      case BetaManagedAgentsSpanOutcomeEvaluationEndEventType
+            .spanOutcomeEvaluationEnd:
+        return 'span.outcome_evaluation_end';
     }
   }
 
@@ -127,16 +161,23 @@ enum BetaManagedAgentsSpanOutcomeEvaluationEndEventType {
 enum BetaManagedAgentsSpanOutcomeEvaluationOngoingEventType {
   spanOutcomeEvaluationOngoing;
 
-  static BetaManagedAgentsSpanOutcomeEvaluationOngoingEventType fromJson(String value) {
+  static BetaManagedAgentsSpanOutcomeEvaluationOngoingEventType fromJson(
+      String value) {
     switch (value) {
-      case 'span.outcome_evaluation_ongoing': return BetaManagedAgentsSpanOutcomeEvaluationOngoingEventType.spanOutcomeEvaluationOngoing;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSpanOutcomeEvaluationOngoingEventType: $value');
+      case 'span.outcome_evaluation_ongoing':
+        return BetaManagedAgentsSpanOutcomeEvaluationOngoingEventType
+            .spanOutcomeEvaluationOngoing;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSpanOutcomeEvaluationOngoingEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSpanOutcomeEvaluationOngoingEventType.spanOutcomeEvaluationOngoing: return 'span.outcome_evaluation_ongoing';
+      case BetaManagedAgentsSpanOutcomeEvaluationOngoingEventType
+            .spanOutcomeEvaluationOngoing:
+        return 'span.outcome_evaluation_ongoing';
     }
   }
 
@@ -147,16 +188,23 @@ enum BetaManagedAgentsSpanOutcomeEvaluationOngoingEventType {
 enum BetaManagedAgentsSpanOutcomeEvaluationStartEventType {
   spanOutcomeEvaluationStart;
 
-  static BetaManagedAgentsSpanOutcomeEvaluationStartEventType fromJson(String value) {
+  static BetaManagedAgentsSpanOutcomeEvaluationStartEventType fromJson(
+      String value) {
     switch (value) {
-      case 'span.outcome_evaluation_start': return BetaManagedAgentsSpanOutcomeEvaluationStartEventType.spanOutcomeEvaluationStart;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSpanOutcomeEvaluationStartEventType: $value');
+      case 'span.outcome_evaluation_start':
+        return BetaManagedAgentsSpanOutcomeEvaluationStartEventType
+            .spanOutcomeEvaluationStart;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSpanOutcomeEvaluationStartEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSpanOutcomeEvaluationStartEventType.spanOutcomeEvaluationStart: return 'span.outcome_evaluation_start';
+      case BetaManagedAgentsSpanOutcomeEvaluationStartEventType
+            .spanOutcomeEvaluationStart:
+        return 'span.outcome_evaluation_start';
     }
   }
 
@@ -169,14 +217,18 @@ enum BetaManagedAgentsStaticBearerAuthResponseType {
 
   static BetaManagedAgentsStaticBearerAuthResponseType fromJson(String value) {
     switch (value) {
-      case 'static_bearer': return BetaManagedAgentsStaticBearerAuthResponseType.staticBearer;
-      default: throw ArgumentError('Unknown BetaManagedAgentsStaticBearerAuthResponseType: $value');
+      case 'static_bearer':
+        return BetaManagedAgentsStaticBearerAuthResponseType.staticBearer;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsStaticBearerAuthResponseType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsStaticBearerAuthResponseType.staticBearer: return 'static_bearer';
+      case BetaManagedAgentsStaticBearerAuthResponseType.staticBearer:
+        return 'static_bearer';
     }
   }
 
@@ -189,14 +241,18 @@ enum BetaManagedAgentsStaticBearerCreateParamsType {
 
   static BetaManagedAgentsStaticBearerCreateParamsType fromJson(String value) {
     switch (value) {
-      case 'static_bearer': return BetaManagedAgentsStaticBearerCreateParamsType.staticBearer;
-      default: throw ArgumentError('Unknown BetaManagedAgentsStaticBearerCreateParamsType: $value');
+      case 'static_bearer':
+        return BetaManagedAgentsStaticBearerCreateParamsType.staticBearer;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsStaticBearerCreateParamsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsStaticBearerCreateParamsType.staticBearer: return 'static_bearer';
+      case BetaManagedAgentsStaticBearerCreateParamsType.staticBearer:
+        return 'static_bearer';
     }
   }
 
@@ -209,14 +265,18 @@ enum BetaManagedAgentsStaticBearerUpdateParamsType {
 
   static BetaManagedAgentsStaticBearerUpdateParamsType fromJson(String value) {
     switch (value) {
-      case 'static_bearer': return BetaManagedAgentsStaticBearerUpdateParamsType.staticBearer;
-      default: throw ArgumentError('Unknown BetaManagedAgentsStaticBearerUpdateParamsType: $value');
+      case 'static_bearer':
+        return BetaManagedAgentsStaticBearerUpdateParamsType.staticBearer;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsStaticBearerUpdateParamsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsStaticBearerUpdateParamsType.staticBearer: return 'static_bearer';
+      case BetaManagedAgentsStaticBearerUpdateParamsType.staticBearer:
+        return 'static_bearer';
     }
   }
 
@@ -229,14 +289,18 @@ enum BetaManagedAgentsSystemMessageEventType {
 
   static BetaManagedAgentsSystemMessageEventType fromJson(String value) {
     switch (value) {
-      case 'system.message': return BetaManagedAgentsSystemMessageEventType.systemMessage;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSystemMessageEventType: $value');
+      case 'system.message':
+        return BetaManagedAgentsSystemMessageEventType.systemMessage;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSystemMessageEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSystemMessageEventType.systemMessage: return 'system.message';
+      case BetaManagedAgentsSystemMessageEventType.systemMessage:
+        return 'system.message';
     }
   }
 
@@ -249,14 +313,18 @@ enum BetaManagedAgentsSystemMessageEventParamsType {
 
   static BetaManagedAgentsSystemMessageEventParamsType fromJson(String value) {
     switch (value) {
-      case 'system.message': return BetaManagedAgentsSystemMessageEventParamsType.systemMessage;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSystemMessageEventParamsType: $value');
+      case 'system.message':
+        return BetaManagedAgentsSystemMessageEventParamsType.systemMessage;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSystemMessageEventParamsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSystemMessageEventParamsType.systemMessage: return 'system.message';
+      case BetaManagedAgentsSystemMessageEventParamsType.systemMessage:
+        return 'system.message';
     }
   }
 
@@ -269,14 +337,17 @@ enum BetaManagedAgentsTextBlockType {
 
   static BetaManagedAgentsTextBlockType fromJson(String value) {
     switch (value) {
-      case 'text': return BetaManagedAgentsTextBlockType.text;
-      default: throw ArgumentError('Unknown BetaManagedAgentsTextBlockType: $value');
+      case 'text':
+        return BetaManagedAgentsTextBlockType.text;
+      default:
+        throw ArgumentError('Unknown BetaManagedAgentsTextBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsTextBlockType.text: return 'text';
+      case BetaManagedAgentsTextBlockType.text:
+        return 'text';
     }
   }
 

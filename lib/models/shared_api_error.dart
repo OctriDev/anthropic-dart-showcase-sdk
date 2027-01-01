@@ -9,24 +9,35 @@ class APIError implements SdkJsonModel {
 
   const APIError({required this.message, required this.type});
 
-  APIError Function({String message, APIErrorType type}) get copyWith => _copyWith;
+  APIError Function({String message, APIErrorType type}) get copyWith =>
+      _copyWith;
 
-  APIError _copyWith({Object? message = sdkOmittedValue, Object? type = sdkOmittedValue}) => APIError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as APIErrorType,
-  );
+  APIError _copyWith(
+          {Object? message = sdkOmittedValue,
+          Object? type = sdkOmittedValue}) =>
+      APIError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        type:
+            identical(type, sdkOmittedValue) ? this.type : type as APIErrorType,
+      );
 
-  factory APIError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(APIError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    type: sdkRequired<APIErrorType>(
-      json['type'] != null ? APIErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory APIError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      APIError(
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+        type: sdkRequired<APIErrorType>(
+          json['type'] != null
+              ? APIErrorType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    'type': type.toJson(),
-  };
+        'message': message,
+        'type': type.toJson(),
+      };
 }

@@ -23,66 +23,92 @@ class BetaCacheControlEphemeral implements SdkJsonModel {
   BetaCacheControlEphemeral _copyWith({
     Object? ttl = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaCacheControlEphemeral(
-    ttl: identical(ttl, sdkOmittedValue) ? this.ttl : ttl as BetaCacheControlEphemeralTtl?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaCacheControlEphemeralType,
-  );
+  }) =>
+      BetaCacheControlEphemeral(
+        ttl: identical(ttl, sdkOmittedValue)
+            ? this.ttl
+            : ttl as BetaCacheControlEphemeralTtl?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaCacheControlEphemeralType,
+      );
 
-  factory BetaCacheControlEphemeral.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaCacheControlEphemeral(
-    ttl: json['ttl'] != null ? BetaCacheControlEphemeralTtl.fromJson(json['ttl'] as String) : null,
-    type: sdkRequired<BetaCacheControlEphemeralType>(
-      json['type'] != null ? BetaCacheControlEphemeralType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaCacheControlEphemeral.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaCacheControlEphemeral(
+            ttl: json['ttl'] != null
+                ? BetaCacheControlEphemeralTtl.fromJson(json['ttl'] as String)
+                : null,
+            type: sdkRequired<BetaCacheControlEphemeralType>(
+              json['type'] != null
+                  ? BetaCacheControlEphemeralType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ttl case final value?) 'ttl': value.toJson(),
-    'type': type.toJson(),
-  };
+        if (ttl case final value?) 'ttl': value.toJson(),
+        'type': type.toJson(),
+      };
 }
 
 class BetaCacheCreation implements SdkJsonModel {
   /// The number of input tokens used to create the 1 hour cache entry.
   final int ephemeral1hInputTokens;
+
   /// The number of input tokens used to create the 5 minute cache entry.
   final int ephemeral5mInputTokens;
 
-  const BetaCacheCreation({required this.ephemeral1hInputTokens, required this.ephemeral5mInputTokens});
+  const BetaCacheCreation(
+      {required this.ephemeral1hInputTokens,
+      required this.ephemeral5mInputTokens});
 
-  BetaCacheCreation Function({int ephemeral1hInputTokens, int ephemeral5mInputTokens}) get copyWith => _copyWith;
+  BetaCacheCreation Function(
+      {int ephemeral1hInputTokens,
+      int ephemeral5mInputTokens}) get copyWith => _copyWith;
 
   BetaCacheCreation _copyWith({
     Object? ephemeral1hInputTokens = sdkOmittedValue,
     Object? ephemeral5mInputTokens = sdkOmittedValue,
-  }) => BetaCacheCreation(
-    ephemeral1hInputTokens: identical(
-      ephemeral1hInputTokens,
-      sdkOmittedValue,
-    ) ? this.ephemeral1hInputTokens : ephemeral1hInputTokens as int,
-    ephemeral5mInputTokens: identical(
-      ephemeral5mInputTokens,
-      sdkOmittedValue,
-    ) ? this.ephemeral5mInputTokens : ephemeral5mInputTokens as int,
-  );
+  }) =>
+      BetaCacheCreation(
+        ephemeral1hInputTokens: identical(
+          ephemeral1hInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.ephemeral1hInputTokens
+            : ephemeral1hInputTokens as int,
+        ephemeral5mInputTokens: identical(
+          ephemeral5mInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.ephemeral5mInputTokens
+            : ephemeral5mInputTokens as int,
+      );
 
-  factory BetaCacheCreation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaCacheCreation(
-    ephemeral1hInputTokens: sdkRequired<int>(
-      (json['ephemeral_1h_input_tokens'] as num?)?.toInt(),
-      'ephemeral_1h_input_tokens',
-    ),
-    ephemeral5mInputTokens: sdkRequired<int>(
-      (json['ephemeral_5m_input_tokens'] as num?)?.toInt(),
-      'ephemeral_5m_input_tokens',
-    ),
-  ), json);
+  factory BetaCacheCreation.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaCacheCreation(
+            ephemeral1hInputTokens: sdkRequired<int>(
+              (json['ephemeral_1h_input_tokens'] as num?)?.toInt(),
+              'ephemeral_1h_input_tokens',
+            ),
+            ephemeral5mInputTokens: sdkRequired<int>(
+              (json['ephemeral_5m_input_tokens'] as num?)?.toInt(),
+              'ephemeral_5m_input_tokens',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ephemeral_1h_input_tokens': ephemeral1hInputTokens,
-    'ephemeral_5m_input_tokens': ephemeral5mInputTokens,
-  };
+        'ephemeral_1h_input_tokens': ephemeral1hInputTokens,
+        'ephemeral_5m_input_tokens': ephemeral5mInputTokens,
+      };
 }
 
 class BetaCacheMissMessagesChanged implements SdkJsonModel {
@@ -91,7 +117,8 @@ class BetaCacheMissMessagesChanged implements SdkJsonModel {
   final int cacheMissedInputTokens;
   final BetaCacheMissMessagesChangedType type;
 
-  const BetaCacheMissMessagesChanged({required this.cacheMissedInputTokens, required this.type});
+  const BetaCacheMissMessagesChanged(
+      {required this.cacheMissedInputTokens, required this.type});
 
   BetaCacheMissMessagesChanged Function({
     int cacheMissedInputTokens,
@@ -101,31 +128,41 @@ class BetaCacheMissMessagesChanged implements SdkJsonModel {
   BetaCacheMissMessagesChanged _copyWith({
     Object? cacheMissedInputTokens = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaCacheMissMessagesChanged(
-    cacheMissedInputTokens: identical(
-      cacheMissedInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheMissedInputTokens : cacheMissedInputTokens as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaCacheMissMessagesChangedType,
-  );
+  }) =>
+      BetaCacheMissMessagesChanged(
+        cacheMissedInputTokens: identical(
+          cacheMissedInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheMissedInputTokens
+            : cacheMissedInputTokens as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaCacheMissMessagesChangedType,
+      );
 
   factory BetaCacheMissMessagesChanged.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaCacheMissMessagesChanged(
-    cacheMissedInputTokens: sdkRequired<int>(
-      (json['cache_missed_input_tokens'] as num?)?.toInt(),
-      'cache_missed_input_tokens',
-    ),
-    type: sdkRequired<BetaCacheMissMessagesChangedType>(
-      json['type'] != null ? BetaCacheMissMessagesChangedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaCacheMissMessagesChanged(
+            cacheMissedInputTokens: sdkRequired<int>(
+              (json['cache_missed_input_tokens'] as num?)?.toInt(),
+              'cache_missed_input_tokens',
+            ),
+            type: sdkRequired<BetaCacheMissMessagesChangedType>(
+              json['type'] != null
+                  ? BetaCacheMissMessagesChangedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cache_missed_input_tokens': cacheMissedInputTokens,
-    'type': type.toJson(),
-  };
+        'cache_missed_input_tokens': cacheMissedInputTokens,
+        'type': type.toJson(),
+      };
 }
 
 class BetaCacheMissModelChanged implements SdkJsonModel {
@@ -134,7 +171,8 @@ class BetaCacheMissModelChanged implements SdkJsonModel {
   final int cacheMissedInputTokens;
   final BetaCacheMissModelChangedType type;
 
-  const BetaCacheMissModelChanged({required this.cacheMissedInputTokens, required this.type});
+  const BetaCacheMissModelChanged(
+      {required this.cacheMissedInputTokens, required this.type});
 
   BetaCacheMissModelChanged Function({
     int cacheMissedInputTokens,
@@ -144,30 +182,41 @@ class BetaCacheMissModelChanged implements SdkJsonModel {
   BetaCacheMissModelChanged _copyWith({
     Object? cacheMissedInputTokens = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaCacheMissModelChanged(
-    cacheMissedInputTokens: identical(
-      cacheMissedInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheMissedInputTokens : cacheMissedInputTokens as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaCacheMissModelChangedType,
-  );
+  }) =>
+      BetaCacheMissModelChanged(
+        cacheMissedInputTokens: identical(
+          cacheMissedInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheMissedInputTokens
+            : cacheMissedInputTokens as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaCacheMissModelChangedType,
+      );
 
-  factory BetaCacheMissModelChanged.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaCacheMissModelChanged(
-    cacheMissedInputTokens: sdkRequired<int>(
-      (json['cache_missed_input_tokens'] as num?)?.toInt(),
-      'cache_missed_input_tokens',
-    ),
-    type: sdkRequired<BetaCacheMissModelChangedType>(
-      json['type'] != null ? BetaCacheMissModelChangedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaCacheMissModelChanged.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaCacheMissModelChanged(
+            cacheMissedInputTokens: sdkRequired<int>(
+              (json['cache_missed_input_tokens'] as num?)?.toInt(),
+              'cache_missed_input_tokens',
+            ),
+            type: sdkRequired<BetaCacheMissModelChangedType>(
+              json['type'] != null
+                  ? BetaCacheMissModelChangedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cache_missed_input_tokens': cacheMissedInputTokens,
-    'type': type.toJson(),
-  };
+        'cache_missed_input_tokens': cacheMissedInputTokens,
+        'type': type.toJson(),
+      };
 }
 
 class BetaCacheMissPreviousMessageNotFound implements SdkJsonModel {
@@ -175,28 +224,36 @@ class BetaCacheMissPreviousMessageNotFound implements SdkJsonModel {
 
   const BetaCacheMissPreviousMessageNotFound({required this.type});
 
-  BetaCacheMissPreviousMessageNotFound Function({
-    BetaCacheMissPreviousMessageNotFoundType type
-  }) get copyWith => _copyWith;
+  BetaCacheMissPreviousMessageNotFound Function(
+          {BetaCacheMissPreviousMessageNotFoundType type})
+      get copyWith => _copyWith;
 
   BetaCacheMissPreviousMessageNotFound _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaCacheMissPreviousMessageNotFound(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaCacheMissPreviousMessageNotFoundType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaCacheMissPreviousMessageNotFound(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaCacheMissPreviousMessageNotFoundType,
+      );
 
-  factory BetaCacheMissPreviousMessageNotFound.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaCacheMissPreviousMessageNotFound(
-    type: sdkRequired<BetaCacheMissPreviousMessageNotFoundType>(
-      json['type'] != null ? BetaCacheMissPreviousMessageNotFoundType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaCacheMissPreviousMessageNotFound.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaCacheMissPreviousMessageNotFound(
+            type: sdkRequired<BetaCacheMissPreviousMessageNotFoundType>(
+              json['type'] != null
+                  ? BetaCacheMissPreviousMessageNotFoundType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 class BetaCacheMissSystemChanged implements SdkJsonModel {
@@ -205,7 +262,8 @@ class BetaCacheMissSystemChanged implements SdkJsonModel {
   final int cacheMissedInputTokens;
   final BetaCacheMissSystemChangedType type;
 
-  const BetaCacheMissSystemChanged({required this.cacheMissedInputTokens, required this.type});
+  const BetaCacheMissSystemChanged(
+      {required this.cacheMissedInputTokens, required this.type});
 
   BetaCacheMissSystemChanged Function({
     int cacheMissedInputTokens,
@@ -215,30 +273,41 @@ class BetaCacheMissSystemChanged implements SdkJsonModel {
   BetaCacheMissSystemChanged _copyWith({
     Object? cacheMissedInputTokens = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaCacheMissSystemChanged(
-    cacheMissedInputTokens: identical(
-      cacheMissedInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheMissedInputTokens : cacheMissedInputTokens as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaCacheMissSystemChangedType,
-  );
+  }) =>
+      BetaCacheMissSystemChanged(
+        cacheMissedInputTokens: identical(
+          cacheMissedInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheMissedInputTokens
+            : cacheMissedInputTokens as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaCacheMissSystemChangedType,
+      );
 
-  factory BetaCacheMissSystemChanged.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaCacheMissSystemChanged(
-    cacheMissedInputTokens: sdkRequired<int>(
-      (json['cache_missed_input_tokens'] as num?)?.toInt(),
-      'cache_missed_input_tokens',
-    ),
-    type: sdkRequired<BetaCacheMissSystemChangedType>(
-      json['type'] != null ? BetaCacheMissSystemChangedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaCacheMissSystemChanged.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaCacheMissSystemChanged(
+            cacheMissedInputTokens: sdkRequired<int>(
+              (json['cache_missed_input_tokens'] as num?)?.toInt(),
+              'cache_missed_input_tokens',
+            ),
+            type: sdkRequired<BetaCacheMissSystemChangedType>(
+              json['type'] != null
+                  ? BetaCacheMissSystemChangedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cache_missed_input_tokens': cacheMissedInputTokens,
-    'type': type.toJson(),
-  };
+        'cache_missed_input_tokens': cacheMissedInputTokens,
+        'type': type.toJson(),
+      };
 }
 
 class BetaCacheMissToolsChanged implements SdkJsonModel {
@@ -247,7 +316,8 @@ class BetaCacheMissToolsChanged implements SdkJsonModel {
   final int cacheMissedInputTokens;
   final BetaCacheMissToolsChangedType type;
 
-  const BetaCacheMissToolsChanged({required this.cacheMissedInputTokens, required this.type});
+  const BetaCacheMissToolsChanged(
+      {required this.cacheMissedInputTokens, required this.type});
 
   BetaCacheMissToolsChanged Function({
     int cacheMissedInputTokens,
@@ -257,30 +327,41 @@ class BetaCacheMissToolsChanged implements SdkJsonModel {
   BetaCacheMissToolsChanged _copyWith({
     Object? cacheMissedInputTokens = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaCacheMissToolsChanged(
-    cacheMissedInputTokens: identical(
-      cacheMissedInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheMissedInputTokens : cacheMissedInputTokens as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaCacheMissToolsChangedType,
-  );
+  }) =>
+      BetaCacheMissToolsChanged(
+        cacheMissedInputTokens: identical(
+          cacheMissedInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheMissedInputTokens
+            : cacheMissedInputTokens as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaCacheMissToolsChangedType,
+      );
 
-  factory BetaCacheMissToolsChanged.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaCacheMissToolsChanged(
-    cacheMissedInputTokens: sdkRequired<int>(
-      (json['cache_missed_input_tokens'] as num?)?.toInt(),
-      'cache_missed_input_tokens',
-    ),
-    type: sdkRequired<BetaCacheMissToolsChangedType>(
-      json['type'] != null ? BetaCacheMissToolsChangedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaCacheMissToolsChanged.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaCacheMissToolsChanged(
+            cacheMissedInputTokens: sdkRequired<int>(
+              (json['cache_missed_input_tokens'] as num?)?.toInt(),
+              'cache_missed_input_tokens',
+            ),
+            type: sdkRequired<BetaCacheMissToolsChangedType>(
+              json['type'] != null
+                  ? BetaCacheMissToolsChangedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cache_missed_input_tokens': cacheMissedInputTokens,
-    'type': type.toJson(),
-  };
+        'cache_missed_input_tokens': cacheMissedInputTokens,
+        'type': type.toJson(),
+      };
 }
 
 class BetaCacheMissUnavailable implements SdkJsonModel {
@@ -288,21 +369,31 @@ class BetaCacheMissUnavailable implements SdkJsonModel {
 
   const BetaCacheMissUnavailable({required this.type});
 
-  BetaCacheMissUnavailable Function({BetaCacheMissUnavailableType type}) get copyWith => _copyWith;
+  BetaCacheMissUnavailable Function({BetaCacheMissUnavailableType type})
+      get copyWith => _copyWith;
 
-  BetaCacheMissUnavailable _copyWith({Object? type = sdkOmittedValue}) => BetaCacheMissUnavailable(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaCacheMissUnavailableType,
-  );
+  BetaCacheMissUnavailable _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaCacheMissUnavailable(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaCacheMissUnavailableType,
+      );
 
-  factory BetaCacheMissUnavailable.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaCacheMissUnavailable(
-    type: sdkRequired<BetaCacheMissUnavailableType>(
-      json['type'] != null ? BetaCacheMissUnavailableType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaCacheMissUnavailable.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaCacheMissUnavailable(
+            type: sdkRequired<BetaCacheMissUnavailableType>(
+              json['type'] != null
+                  ? BetaCacheMissUnavailableType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

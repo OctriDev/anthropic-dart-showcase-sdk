@@ -6,57 +6,76 @@ part of 'beta_message.dart';
 sealed class BetaMessageDeltaUsageCacheCreationInputTokens extends SdkUnion {
   const BetaMessageDeltaUsageCacheCreationInputTokens();
   factory BetaMessageDeltaUsageCacheCreationInputTokens.fromJson(Object? json) {
-    if (json is num) { return BetaMessageDeltaUsageCacheCreationInputTokensInt(json.toInt()); }
-    throw FormatException("No variant matched for BetaMessageDeltaUsageCacheCreationInputTokens");
+    if (json is num) {
+      return BetaMessageDeltaUsageCacheCreationInputTokensInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for BetaMessageDeltaUsageCacheCreationInputTokens");
   }
 }
 
-final class BetaMessageDeltaUsageCacheCreationInputTokensInt extends BetaMessageDeltaUsageCacheCreationInputTokens {
+final class BetaMessageDeltaUsageCacheCreationInputTokensInt
+    extends BetaMessageDeltaUsageCacheCreationInputTokens {
   final int value;
   const BetaMessageDeltaUsageCacheCreationInputTokensInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaMessageDeltaUsageCacheReadInputTokens extends SdkUnion {
   const BetaMessageDeltaUsageCacheReadInputTokens();
   factory BetaMessageDeltaUsageCacheReadInputTokens.fromJson(Object? json) {
-    if (json is num) { return BetaMessageDeltaUsageCacheReadInputTokensInt(json.toInt()); }
-    throw FormatException("No variant matched for BetaMessageDeltaUsageCacheReadInputTokens");
+    if (json is num) {
+      return BetaMessageDeltaUsageCacheReadInputTokensInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for BetaMessageDeltaUsageCacheReadInputTokens");
   }
 }
 
-final class BetaMessageDeltaUsageCacheReadInputTokensInt extends BetaMessageDeltaUsageCacheReadInputTokens {
+final class BetaMessageDeltaUsageCacheReadInputTokensInt
+    extends BetaMessageDeltaUsageCacheReadInputTokens {
   final int value;
   const BetaMessageDeltaUsageCacheReadInputTokensInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaMessageDeltaUsageInputTokens extends SdkUnion {
   const BetaMessageDeltaUsageInputTokens();
   factory BetaMessageDeltaUsageInputTokens.fromJson(Object? json) {
-    if (json is num) { return BetaMessageDeltaUsageInputTokensInt(json.toInt()); }
-    throw FormatException("No variant matched for BetaMessageDeltaUsageInputTokens");
+    if (json is num) {
+      return BetaMessageDeltaUsageInputTokensInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for BetaMessageDeltaUsageInputTokens");
   }
 }
 
-final class BetaMessageDeltaUsageInputTokensInt extends BetaMessageDeltaUsageInputTokens {
+final class BetaMessageDeltaUsageInputTokensInt
+    extends BetaMessageDeltaUsageInputTokens {
   final int value;
   const BetaMessageDeltaUsageInputTokensInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class BetaMessageDeltaUsage implements SdkJsonModel {
   /// The cumulative number of input tokens used to create the cache entry.
   final int? cacheCreationInputTokens;
+
   /// The cumulative number of input tokens read from the cache.
   final int? cacheReadInputTokens;
+
   /// Outcome of the `fallback_credit_token` presented on this request.
   /// Present on every response to a non-batch request that carried a
   /// `fallback_credit_token`, in either redemption mode; absent otherwise (batch
   /// items accept and ignore the token and carry no outcome object).
   final BetaFallbackCreditUsage? fallbackCredit;
+
   /// The cumulative number of input tokens which were used.
   final int? inputTokens;
+
   /// Per-iteration token usage breakdown.
   /// Each entry represents one sampling iteration, with its own input/output token counts and cache statistics,
   /// discriminated by `type`. For `message` entries (model sampling iterations, such as the turns of a server-side tool
@@ -73,14 +92,17 @@ class BetaMessageDeltaUsage implements SdkJsonModel {
   /// entry closes a context that had reached at least that threshold, though the context can exceed it by the final
   /// iteration's output and tool results.
   final List<BetaUsageIterationsItem>? iterations;
+
   /// The cumulative number of output tokens which were used.
   final int outputTokens;
+
   /// Breakdown of output tokens by category.
   /// `output_tokens` remains the inclusive, authoritative total used for billing.
   /// This object provides a read-only decomposition for observability — for example,
   /// how many of the billed output tokens were spent on internal reasoning that may
   /// have been summarized before being returned to you.
   final BetaOutputTokensDetails? outputTokensDetails;
+
   /// The number of server tool requests.
   final BetaServerToolUsage? serverToolUse;
 
@@ -115,58 +137,86 @@ class BetaMessageDeltaUsage implements SdkJsonModel {
     Object? outputTokens = sdkOmittedValue,
     Object? outputTokensDetails = sdkOmittedValue,
     Object? serverToolUse = sdkOmittedValue,
-  }) => BetaMessageDeltaUsage(
-    cacheCreationInputTokens: identical(
-      cacheCreationInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheCreationInputTokens : cacheCreationInputTokens as int?,
-    cacheReadInputTokens: identical(
-      cacheReadInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheReadInputTokens : cacheReadInputTokens as int?,
-    fallbackCredit: identical(
-      fallbackCredit,
-      sdkOmittedValue,
-    ) ? this.fallbackCredit : fallbackCredit as BetaFallbackCreditUsage?,
-    inputTokens: identical(inputTokens, sdkOmittedValue) ? this.inputTokens : inputTokens as int?,
-    iterations: identical(iterations, sdkOmittedValue) ? this.iterations : iterations as List<BetaUsageIterationsItem>?,
-    outputTokens: identical(outputTokens, sdkOmittedValue) ? this.outputTokens : outputTokens as int,
-    outputTokensDetails: identical(
-      outputTokensDetails,
-      sdkOmittedValue,
-    ) ? this.outputTokensDetails : outputTokensDetails as BetaOutputTokensDetails?,
-    serverToolUse: identical(
-      serverToolUse,
-      sdkOmittedValue,
-    ) ? this.serverToolUse : serverToolUse as BetaServerToolUsage?,
-  );
+  }) =>
+      BetaMessageDeltaUsage(
+        cacheCreationInputTokens: identical(
+          cacheCreationInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheCreationInputTokens
+            : cacheCreationInputTokens as int?,
+        cacheReadInputTokens: identical(
+          cacheReadInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheReadInputTokens
+            : cacheReadInputTokens as int?,
+        fallbackCredit: identical(
+          fallbackCredit,
+          sdkOmittedValue,
+        )
+            ? this.fallbackCredit
+            : fallbackCredit as BetaFallbackCreditUsage?,
+        inputTokens: identical(inputTokens, sdkOmittedValue)
+            ? this.inputTokens
+            : inputTokens as int?,
+        iterations: identical(iterations, sdkOmittedValue)
+            ? this.iterations
+            : iterations as List<BetaUsageIterationsItem>?,
+        outputTokens: identical(outputTokens, sdkOmittedValue)
+            ? this.outputTokens
+            : outputTokens as int,
+        outputTokensDetails: identical(
+          outputTokensDetails,
+          sdkOmittedValue,
+        )
+            ? this.outputTokensDetails
+            : outputTokensDetails as BetaOutputTokensDetails?,
+        serverToolUse: identical(
+          serverToolUse,
+          sdkOmittedValue,
+        )
+            ? this.serverToolUse
+            : serverToolUse as BetaServerToolUsage?,
+      );
 
-  factory BetaMessageDeltaUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaMessageDeltaUsage(
-    cacheCreationInputTokens: (json['cache_creation_input_tokens'] as num?)?.toInt(),
-    cacheReadInputTokens: (json['cache_read_input_tokens'] as num?)?.toInt(),
-    fallbackCredit: json['fallback_credit'] != null ? BetaFallbackCreditUsage.fromJson(
-      json['fallback_credit'] as Map<String, dynamic>
-    ) : null,
-    inputTokens: (json['input_tokens'] as num?)?.toInt(),
-    iterations: (json['iterations'] as List?)?.map((e) => BetaUsageIterationsItem.fromJson(e)).toList(),
-    outputTokens: sdkRequired<int>((json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
-    outputTokensDetails: json['output_tokens_details'] != null ? BetaOutputTokensDetails.fromJson(
-      json['output_tokens_details'] as Map<String, dynamic>
-    ) : null,
-    serverToolUse: json['server_tool_use'] != null ? BetaServerToolUsage.fromJson(
-      json['server_tool_use'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory BetaMessageDeltaUsage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMessageDeltaUsage(
+            cacheCreationInputTokens:
+                (json['cache_creation_input_tokens'] as num?)?.toInt(),
+            cacheReadInputTokens:
+                (json['cache_read_input_tokens'] as num?)?.toInt(),
+            fallbackCredit: json['fallback_credit'] != null
+                ? BetaFallbackCreditUsage.fromJson(
+                    json['fallback_credit'] as Map<String, dynamic>)
+                : null,
+            inputTokens: (json['input_tokens'] as num?)?.toInt(),
+            iterations: (json['iterations'] as List?)
+                ?.map((e) => BetaUsageIterationsItem.fromJson(e))
+                .toList(),
+            outputTokens: sdkRequired<int>(
+                (json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
+            outputTokensDetails: json['output_tokens_details'] != null
+                ? BetaOutputTokensDetails.fromJson(
+                    json['output_tokens_details'] as Map<String, dynamic>)
+                : null,
+            serverToolUse: json['server_tool_use'] != null
+                ? BetaServerToolUsage.fromJson(
+                    json['server_tool_use'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cache_creation_input_tokens': cacheCreationInputTokens,
-    'cache_read_input_tokens': cacheReadInputTokens,
-    'fallback_credit': fallbackCredit?.toJson(),
-    'input_tokens': inputTokens,
-    'iterations': iterations?.map((item) => item.toJson()).toList(),
-    'output_tokens': outputTokens,
-    'output_tokens_details': outputTokensDetails?.toJson(),
-    'server_tool_use': serverToolUse?.toJson(),
-  };
+        'cache_creation_input_tokens': cacheCreationInputTokens,
+        'cache_read_input_tokens': cacheReadInputTokens,
+        'fallback_credit': fallbackCredit?.toJson(),
+        'input_tokens': inputTokens,
+        'iterations': iterations?.map((item) => item.toJson()).toList(),
+        'output_tokens': outputTokens,
+        'output_tokens_details': outputTokensDetails?.toJson(),
+        'server_tool_use': serverToolUse?.toJson(),
+      };
 }

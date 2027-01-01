@@ -9,27 +9,38 @@ class AuthenticationError implements SdkJsonModel {
 
   const AuthenticationError({required this.message, required this.type});
 
-  AuthenticationError Function({String message, AuthenticationErrorType type}) get copyWith => _copyWith;
+  AuthenticationError Function({String message, AuthenticationErrorType type})
+      get copyWith => _copyWith;
 
   AuthenticationError _copyWith({
     Object? message = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => AuthenticationError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as AuthenticationErrorType,
-  );
+  }) =>
+      AuthenticationError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AuthenticationErrorType,
+      );
 
-  factory AuthenticationError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuthenticationError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    type: sdkRequired<AuthenticationErrorType>(
-      json['type'] != null ? AuthenticationErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory AuthenticationError.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuthenticationError(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            type: sdkRequired<AuthenticationErrorType>(
+              json['type'] != null
+                  ? AuthenticationErrorType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    'type': type.toJson(),
-  };
+        'message': message,
+        'type': type.toJson(),
+      };
 }

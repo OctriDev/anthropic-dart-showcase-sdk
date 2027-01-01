@@ -9,29 +9,40 @@ part of 'shared_beta.dart';
 class BetaSessionWorkData implements SdkJsonModel {
   /// Session identifier (e.g., 'session_...')
   final String id;
+
   /// Type of work data
   final BetaSessionWorkDataType type;
 
   const BetaSessionWorkData({required this.id, required this.type});
 
-  BetaSessionWorkData Function({String id, BetaSessionWorkDataType type}) get copyWith => _copyWith;
+  BetaSessionWorkData Function({String id, BetaSessionWorkDataType type})
+      get copyWith => _copyWith;
 
-  BetaSessionWorkData _copyWith({Object? id = sdkOmittedValue, Object? type = sdkOmittedValue}) => BetaSessionWorkData(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaSessionWorkDataType,
-  );
+  BetaSessionWorkData _copyWith(
+          {Object? id = sdkOmittedValue, Object? type = sdkOmittedValue}) =>
+      BetaSessionWorkData(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaSessionWorkDataType,
+      );
 
-  factory BetaSessionWorkData.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaSessionWorkData(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<BetaSessionWorkDataType>(
-      json['type'] != null ? BetaSessionWorkDataType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaSessionWorkData.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaSessionWorkData(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            type: sdkRequired<BetaSessionWorkDataType>(
+              json['type'] != null
+                  ? BetaSessionWorkDataType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'type': type.toJson(),
-  };
+        'id': id,
+        'type': type.toJson(),
+      };
 }

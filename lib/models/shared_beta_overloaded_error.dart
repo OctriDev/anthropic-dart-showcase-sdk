@@ -9,27 +9,38 @@ class BetaOverloadedError implements SdkJsonModel {
 
   const BetaOverloadedError({required this.message, required this.type});
 
-  BetaOverloadedError Function({String message, BetaOverloadedErrorType type}) get copyWith => _copyWith;
+  BetaOverloadedError Function({String message, BetaOverloadedErrorType type})
+      get copyWith => _copyWith;
 
   BetaOverloadedError _copyWith({
     Object? message = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaOverloadedError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaOverloadedErrorType,
-  );
+  }) =>
+      BetaOverloadedError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaOverloadedErrorType,
+      );
 
-  factory BetaOverloadedError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaOverloadedError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    type: sdkRequired<BetaOverloadedErrorType>(
-      json['type'] != null ? BetaOverloadedErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaOverloadedError.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaOverloadedError(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            type: sdkRequired<BetaOverloadedErrorType>(
+              json['type'] != null
+                  ? BetaOverloadedErrorType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    'type': type.toJson(),
-  };
+        'message': message,
+        'type': type.toJson(),
+      };
 }

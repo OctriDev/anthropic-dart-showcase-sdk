@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_sessions_threads.dart' as beta_sessions_threads_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_sessions_threads.dart'
+    as beta_sessions_threads_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +13,8 @@ void main() {
   groupMethodTests('beta_sessions_threads', (config) {
     test('archiveBetaSessionsThreads', () async {
       final example = MethodExample('archiveBetaSessionsThreads');
-      final actual = await beta_sessions_threads_methods.archiveBetaSessionsThreads(
+      final actual =
+          await beta_sessions_threads_methods.archiveBetaSessionsThreads(
         config,
         sessionId: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
         threadId: 'sthr_011CZkZVWa6oIjw0rgXZpnBt',
@@ -21,7 +24,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('archiveBetaSessionsThreads answers 400 with its declared error body', () async {
+    test('archiveBetaSessionsThreads answers 400 with its declared error body',
+        () async {
       final example = MethodExample('archiveBetaSessionsThreads', '400');
       await example.expectError(
         400,
@@ -37,7 +41,8 @@ void main() {
 
     test('listBetaSessionsThreads', () async {
       final example = MethodExample('listBetaSessionsThreads');
-      final actual = await beta_sessions_threads_methods.listBetaSessionsThreads(
+      final actual =
+          await beta_sessions_threads_methods.listBetaSessionsThreads(
         config,
         sessionId: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
         limit: 1,
@@ -48,7 +53,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaSessionsThreads answers 400 with its declared error body', () async {
+    test('listBetaSessionsThreads answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listBetaSessionsThreads', '400');
       await example.expectError(
         400,
@@ -65,7 +71,8 @@ void main() {
 
     test('retrieveBetaSessionsThreads', () async {
       final example = MethodExample('retrieveBetaSessionsThreads');
-      final actual = await beta_sessions_threads_methods.retrieveBetaSessionsThreads(
+      final actual =
+          await beta_sessions_threads_methods.retrieveBetaSessionsThreads(
         config,
         sessionId: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
         threadId: 'sthr_011CZkZVWa6oIjw0rgXZpnBt',
@@ -75,7 +82,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaSessionsThreads answers 400 with its declared error body', () async {
+    test('retrieveBetaSessionsThreads answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveBetaSessionsThreads', '400');
       await example.expectError(
         400,
@@ -91,18 +99,22 @@ void main() {
 
     test('streamBetaSessionsThreads', () async {
       final example = MethodExample('streamBetaSessionsThreads');
-      final actual = await beta_sessions_threads_methods.streamBetaSessionsThreads(
+      final actual =
+          await beta_sessions_threads_methods.streamBetaSessionsThreads(
         config,
         sessionId: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
         threadId: 'sthr_011CZkZVWa6oIjw0rgXZpnBt',
-        eventDeltas: [BetaManagedAgentsEventDeltaType.fromJson('agent.message')],
+        eventDeltas: [
+          BetaManagedAgentsEventDeltaType.fromJson('agent.message')
+        ],
         anthropicBeta: ['anthropic-beta'],
         anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
       );
       example.expectAnswer(actual);
     });
 
-    test('streamBetaSessionsThreads answers 400 with its declared error body', () async {
+    test('streamBetaSessionsThreads answers 400 with its declared error body',
+        () async {
       final example = MethodExample('streamBetaSessionsThreads', '400');
       await example.expectError(
         400,
@@ -110,7 +122,9 @@ void main() {
           config,
           sessionId: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
           threadId: 'sthr_011CZkZVWa6oIjw0rgXZpnBt',
-          eventDeltas: [BetaManagedAgentsEventDeltaType.fromJson('agent.message')],
+          eventDeltas: [
+            BetaManagedAgentsEventDeltaType.fromJson('agent.message')
+          ],
           anthropicBeta: ['anthropic-beta'],
           anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
         ),

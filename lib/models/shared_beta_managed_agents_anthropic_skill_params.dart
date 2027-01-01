@@ -6,24 +6,32 @@ part of 'shared_beta_managed_agents.dart';
 sealed class BetaManagedAgentsAnthropicSkillParamsVersion extends SdkUnion {
   const BetaManagedAgentsAnthropicSkillParamsVersion();
   factory BetaManagedAgentsAnthropicSkillParamsVersion.fromJson(Object? json) {
-    if (json is String) { return BetaManagedAgentsAnthropicSkillParamsVersionString(json); }
-    throw FormatException("No variant matched for BetaManagedAgentsAnthropicSkillParamsVersion");
+    if (json is String) {
+      return BetaManagedAgentsAnthropicSkillParamsVersionString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsAnthropicSkillParamsVersion");
   }
 }
 
-final class BetaManagedAgentsAnthropicSkillParamsVersionString extends BetaManagedAgentsAnthropicSkillParamsVersion {
+final class BetaManagedAgentsAnthropicSkillParamsVersionString
+    extends BetaManagedAgentsAnthropicSkillParamsVersion {
   final String value;
   const BetaManagedAgentsAnthropicSkillParamsVersionString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// An Anthropic-managed skill.
 class BetaManagedAgentsAnthropicSkillParams implements SdkJsonModel {
   final BetaManagedAgentsAnthropicSkillParamsType type;
+
   /// Identifier of the Anthropic skill (e.g., "xlsx").
   final String skillId;
+
   /// Version to pin. Defaults to latest if omitted.
   final String? version;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -44,28 +52,42 @@ class BetaManagedAgentsAnthropicSkillParams implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? skillId = sdkOmittedValue,
     Object? version = sdkOmittedValue,
-  }) => BetaManagedAgentsAnthropicSkillParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsAnthropicSkillParamsType,
-    skillId: identical(skillId, sdkOmittedValue) ? this.skillId : skillId as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    clear: clear,
-  );
+  }) =>
+      BetaManagedAgentsAnthropicSkillParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsAnthropicSkillParamsType,
+        skillId: identical(skillId, sdkOmittedValue)
+            ? this.skillId
+            : skillId as String,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        clear: clear,
+      );
 
-  factory BetaManagedAgentsAnthropicSkillParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsAnthropicSkillParams(
-    type: sdkRequired<BetaManagedAgentsAnthropicSkillParamsType>(
-      json['type'] != null ? BetaManagedAgentsAnthropicSkillParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    skillId: sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
-    version: json['version'] as String?,
-  ), json);
+  factory BetaManagedAgentsAnthropicSkillParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsAnthropicSkillParams(
+            type: sdkRequired<BetaManagedAgentsAnthropicSkillParamsType>(
+              json['type'] != null
+                  ? BetaManagedAgentsAnthropicSkillParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            skillId:
+                sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
+            version: json['version'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'version'}),
-    'type': type.toJson(),
-    'skill_id': skillId,
-    if (version case final value?) 'version': value,
-  };
+        ...sdkClearedFields(clear, const {'version'}),
+        'type': type.toJson(),
+        'skill_id': skillId,
+        if (version case final value?) 'version': value,
+      };
 }

@@ -6,16 +6,22 @@ part of 'shared_beta_managed_agents.dart';
 /// Event emitted when the agent invokes a built-in agent tool.
 class BetaManagedAgentsAgentToolUseEvent implements SdkJsonModel {
   final BetaManagedAgentsAgentToolUseEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// Name of the agent tool being used.
   final String name;
+
   /// Input parameters for the tool call.
   final Map<String, dynamic> input;
+
   /// Timestamp when this event was processed.
   final String processedAt;
+
   /// The evaluated permission policy for this tool invocation.
   final BetaManagedAgentsAgentEvaluatedPermission? evaluatedPermission;
+
   /// When set, this event was cross-posted from a subagent's thread to surface its permission request on the primary
   /// thread's stream. Empty on the thread's own events. Echo this on a `user.tool_confirmation` event to route the
   /// approval back.
@@ -49,46 +55,68 @@ class BetaManagedAgentsAgentToolUseEvent implements SdkJsonModel {
     Object? processedAt = sdkOmittedValue,
     Object? evaluatedPermission = sdkOmittedValue,
     Object? sessionThreadId = sdkOmittedValue,
-  }) => BetaManagedAgentsAgentToolUseEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsAgentToolUseEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    input: identical(input, sdkOmittedValue) ? this.input : input as Map<String, dynamic>,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String,
-    evaluatedPermission: identical(
-      evaluatedPermission,
-      sdkOmittedValue,
-    ) ? this.evaluatedPermission : evaluatedPermission as BetaManagedAgentsAgentEvaluatedPermission?,
-    sessionThreadId: identical(sessionThreadId, sdkOmittedValue) ? this.sessionThreadId : sessionThreadId as String?,
-  );
+  }) =>
+      BetaManagedAgentsAgentToolUseEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsAgentToolUseEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as Map<String, dynamic>,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String,
+        evaluatedPermission: identical(
+          evaluatedPermission,
+          sdkOmittedValue,
+        )
+            ? this.evaluatedPermission
+            : evaluatedPermission as BetaManagedAgentsAgentEvaluatedPermission?,
+        sessionThreadId: identical(sessionThreadId, sdkOmittedValue)
+            ? this.sessionThreadId
+            : sessionThreadId as String?,
+      );
 
-  factory BetaManagedAgentsAgentToolUseEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsAgentToolUseEvent(
-    type: sdkRequired<BetaManagedAgentsAgentToolUseEventType>(
-      json['type'] != null ? BetaManagedAgentsAgentToolUseEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    input: sdkRequired<Map<String, dynamic>>(
-      json['input'] == null ? null : json['input'] as Map<String, dynamic>,
-      'input',
-    ),
-    processedAt: sdkRequired<String>(json['processed_at'] as String?, 'processed_at'),
-    evaluatedPermission: json['evaluated_permission'] != null
-      ? BetaManagedAgentsAgentEvaluatedPermission.fromJson(json['evaluated_permission'] as String)
-      : null,
-    sessionThreadId: json['session_thread_id'] as String?,
-  ), json);
+  factory BetaManagedAgentsAgentToolUseEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsAgentToolUseEvent(
+            type: sdkRequired<BetaManagedAgentsAgentToolUseEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsAgentToolUseEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            input: sdkRequired<Map<String, dynamic>>(
+              json['input'] == null
+                  ? null
+                  : json['input'] as Map<String, dynamic>,
+              'input',
+            ),
+            processedAt: sdkRequired<String>(
+                json['processed_at'] as String?, 'processed_at'),
+            evaluatedPermission: json['evaluated_permission'] != null
+                ? BetaManagedAgentsAgentEvaluatedPermission.fromJson(
+                    json['evaluated_permission'] as String)
+                : null,
+            sessionThreadId: json['session_thread_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'name': name,
-    'input': input,
-    'processed_at': processedAt,
-    if (evaluatedPermission case final value?) 'evaluated_permission': value.toJson(),
-    if (sessionThreadId case final value?) 'session_thread_id': value,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'name': name,
+        'input': input,
+        'processed_at': processedAt,
+        if (evaluatedPermission case final value?)
+          'evaluated_permission': value.toJson(),
+        if (sessionThreadId case final value?) 'session_thread_id': value,
+      };
 }

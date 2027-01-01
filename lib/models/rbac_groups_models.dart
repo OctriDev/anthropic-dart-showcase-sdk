@@ -6,54 +6,72 @@ part of 'rbac_groups.dart';
 class BetaDeleteRbacGroupResponse implements SdkJsonModel {
   /// ID of the RBAC Group.
   final String id;
+
   /// Deleted object type.
   /// For RBAC Groups, this is always `"rbac_group_deleted"`.
   final BetaDeleteRbacGroupResponseType type;
 
   const BetaDeleteRbacGroupResponse({required this.id, required this.type});
 
-  BetaDeleteRbacGroupResponse Function({String id, BetaDeleteRbacGroupResponseType type}) get copyWith => _copyWith;
+  BetaDeleteRbacGroupResponse Function(
+      {String id,
+      BetaDeleteRbacGroupResponseType type}) get copyWith => _copyWith;
 
   BetaDeleteRbacGroupResponse _copyWith({
     Object? id = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaDeleteRbacGroupResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaDeleteRbacGroupResponseType,
-  );
+  }) =>
+      BetaDeleteRbacGroupResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaDeleteRbacGroupResponseType,
+      );
 
-  factory BetaDeleteRbacGroupResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaDeleteRbacGroupResponse(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<BetaDeleteRbacGroupResponseType>(
-      json['type'] != null ? BetaDeleteRbacGroupResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaDeleteRbacGroupResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaDeleteRbacGroupResponse(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            type: sdkRequired<BetaDeleteRbacGroupResponseType>(
+              json['type'] != null
+                  ? BetaDeleteRbacGroupResponseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'type': type.toJson(),
-  };
+        'id': id,
+        'type': type.toJson(),
+      };
 }
 
 sealed class BetaUpdateRbacGroupParamsName extends SdkUnion {
   const BetaUpdateRbacGroupParamsName();
   factory BetaUpdateRbacGroupParamsName.fromJson(Object? json) {
-    if (json is String) { return BetaUpdateRbacGroupParamsNameString(json); }
-    throw FormatException("No variant matched for BetaUpdateRbacGroupParamsName");
+    if (json is String) {
+      return BetaUpdateRbacGroupParamsNameString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaUpdateRbacGroupParamsName");
   }
 }
 
-final class BetaUpdateRbacGroupParamsNameString extends BetaUpdateRbacGroupParamsName {
+final class BetaUpdateRbacGroupParamsNameString
+    extends BetaUpdateRbacGroupParamsName {
   final String value;
   const BetaUpdateRbacGroupParamsNameString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class BetaUpdateRbacGroupParams implements SdkJsonModel {
   /// Name of the RBAC Group. Not uniqueness-enforced.
   final String? name;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -61,18 +79,22 @@ class BetaUpdateRbacGroupParams implements SdkJsonModel {
 
   BetaUpdateRbacGroupParams Function({String? name}) get copyWith => _copyWith;
 
-  BetaUpdateRbacGroupParams _copyWith({Object? name = sdkOmittedValue}) => BetaUpdateRbacGroupParams(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    clear: clear,
-  );
+  BetaUpdateRbacGroupParams _copyWith({Object? name = sdkOmittedValue}) =>
+      BetaUpdateRbacGroupParams(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        clear: clear,
+      );
 
-  factory BetaUpdateRbacGroupParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaUpdateRbacGroupParams(
-    name: json['name'] as String?,
-  ), json);
+  factory BetaUpdateRbacGroupParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaUpdateRbacGroupParams(
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'name'}),
-    if (name case final value?) 'name': value,
-  };
+        ...sdkClearedFields(clear, const {'name'}),
+        if (name case final value?) 'name': value,
+      };
 }

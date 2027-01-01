@@ -8,6 +8,7 @@ class BetaManagedAgentsWriteToolConfig implements SdkJsonModel {
   final BetaManagedAgentsWriteToolConfigType type;
   final BetaManagedAgentsWriteToolConfigName name;
   final bool enabled;
+
   /// Permission policy for tool execution.
   final BetaManagedAgentsPermissionPolicy permissionPolicy;
 
@@ -30,38 +31,59 @@ class BetaManagedAgentsWriteToolConfig implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
     Object? permissionPolicy = sdkOmittedValue,
-  }) => BetaManagedAgentsWriteToolConfig(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsWriteToolConfigType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as BetaManagedAgentsWriteToolConfigName,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-    permissionPolicy: identical(
-      permissionPolicy,
-      sdkOmittedValue,
-    ) ? this.permissionPolicy : permissionPolicy as BetaManagedAgentsPermissionPolicy,
-  );
+  }) =>
+      BetaManagedAgentsWriteToolConfig(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsWriteToolConfigType,
+        name: identical(name, sdkOmittedValue)
+            ? this.name
+            : name as BetaManagedAgentsWriteToolConfigName,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+        permissionPolicy: identical(
+          permissionPolicy,
+          sdkOmittedValue,
+        )
+            ? this.permissionPolicy
+            : permissionPolicy as BetaManagedAgentsPermissionPolicy,
+      );
 
-  factory BetaManagedAgentsWriteToolConfig.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsWriteToolConfig(
-    type: sdkRequired<BetaManagedAgentsWriteToolConfigType>(
-      json['type'] != null ? BetaManagedAgentsWriteToolConfigType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<BetaManagedAgentsWriteToolConfigName>(
-      json['name'] != null ? BetaManagedAgentsWriteToolConfigName.fromJson(json['name'] as String) : null,
-      'name',
-    ),
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-    permissionPolicy: sdkRequired<BetaManagedAgentsPermissionPolicy>(
-      json['permission_policy'] != null ? BetaManagedAgentsPermissionPolicy.fromJson(json['permission_policy']) : null,
-      'permission_policy',
-    ),
-  ), json);
+  factory BetaManagedAgentsWriteToolConfig.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsWriteToolConfig(
+            type: sdkRequired<BetaManagedAgentsWriteToolConfigType>(
+              json['type'] != null
+                  ? BetaManagedAgentsWriteToolConfigType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<BetaManagedAgentsWriteToolConfigName>(
+              json['name'] != null
+                  ? BetaManagedAgentsWriteToolConfigName.fromJson(
+                      json['name'] as String)
+                  : null,
+              'name',
+            ),
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+            permissionPolicy: sdkRequired<BetaManagedAgentsPermissionPolicy>(
+              json['permission_policy'] != null
+                  ? BetaManagedAgentsPermissionPolicy.fromJson(
+                      json['permission_policy'])
+                  : null,
+              'permission_policy',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name.toJson(),
-    'enabled': enabled,
-    'permission_policy': permissionPolicy.toJson(),
-  };
+        'type': type.toJson(),
+        'name': name.toJson(),
+        'enabled': enabled,
+        'permission_policy': permissionPolicy.toJson(),
+      };
 }

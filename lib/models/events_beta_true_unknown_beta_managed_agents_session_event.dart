@@ -4,9 +4,12 @@
 part of 'events_beta_true.dart';
 
 /// A [BetaManagedAgentsSessionEvent] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsSessionEvent extends BetaManagedAgentsSessionEvent {
+final class UnknownBetaManagedAgentsSessionEvent
+    extends BetaManagedAgentsSessionEvent {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsSessionEvent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

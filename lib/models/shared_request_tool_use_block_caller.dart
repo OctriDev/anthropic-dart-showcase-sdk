@@ -10,17 +10,20 @@ sealed class RequestToolUseBlockCaller extends SdkUnion {
       final closest = sdkClosestMember<RequestToolUseBlockCaller>(json, [
         () => RequestToolUseBlockCallerDirect(DirectCaller.fromJson(json)),
         () => RequestToolUseBlockCallerServer(ServerToolCaller.fromJson(json)),
-        () => RequestToolUseBlockCallerServerCaller20260120(ServerToolCaller20260120.fromJson(json)),
+        () => RequestToolUseBlockCallerServerCaller20260120(
+            ServerToolCaller20260120.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "code_execution_20250825",
-        "code_execution_20260120",
-        "direct",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "code_execution_20250825",
+          "code_execution_20260120",
+          "direct",
+        }.contains(json["type"])) {
       return UnknownRequestToolUseBlockCaller(json);
     }
     throw FormatException("No variant matched for RequestToolUseBlockCaller");
@@ -30,25 +33,31 @@ sealed class RequestToolUseBlockCaller extends SdkUnion {
 final class RequestToolUseBlockCallerDirect extends RequestToolUseBlockCaller {
   final DirectCaller value;
   const RequestToolUseBlockCallerDirect(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RequestToolUseBlockCallerServer extends RequestToolUseBlockCaller {
   final ServerToolCaller value;
   const RequestToolUseBlockCallerServer(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RequestToolUseBlockCallerServerCaller20260120 extends RequestToolUseBlockCaller {
+final class RequestToolUseBlockCallerServerCaller20260120
+    extends RequestToolUseBlockCaller {
   final ServerToolCaller20260120 value;
   const RequestToolUseBlockCallerServerCaller20260120(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestToolUseBlockCaller] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownRequestToolUseBlockCaller extends RequestToolUseBlockCaller {
   final Map<String, dynamic> raw;
   const UnknownRequestToolUseBlockCaller(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

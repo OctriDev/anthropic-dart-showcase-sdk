@@ -22,7 +22,8 @@ import '../types.dart';
 ///   one certificate and no private-key material.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<BetaOrganizationTunnelCertificate>
     createBetaOrganizationsTunnelsCertificates(ClientConfig config,
         {required String tunnelId,
@@ -31,33 +32,52 @@ Future<BetaOrganizationTunnelCertificate>
         RequestOptions? requestOptions}) async {
   validateLength('ca_certificate_pem', caCertificatePem, max: 8192);
 
-  return (await sdkRequest<BetaOrganizationTunnelCertificate>('POST',
+  return (await sdkRequest<BetaOrganizationTunnelCertificate>(
+          'POST',
           '/v1/organizations/tunnels'
               '/${SdkUtils.pathSegment('tunnel_id', tunnelId)}'
               '/certificates?beta=true',
           config: config,
           body: {'ca_certificate_pem': caCertificatePem},
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'createBetaOrganizationsTunnelsCertificates',
-          fromJsonRaw: (value) => BetaOrganizationTunnelCertificate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaOrganizationTunnelCertificate.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -78,7 +98,8 @@ Future<BetaOrganizationTunnelCertificate>
 ///   certificates are excluded by default.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<BetaTunnelCertificateListResponse>
     listBetaOrganizationsTunnelsCertificates(ClientConfig config,
         {required String tunnelId,
@@ -91,7 +112,8 @@ Future<BetaTunnelCertificateListResponse>
     validateRange('limit', limit, min: 1, max: 1000);
   }
 
-  return (await sdkRequest<BetaTunnelCertificateListResponse>('GET',
+  return (await sdkRequest<BetaTunnelCertificateListResponse>(
+          'GET',
           '/v1/organizations/tunnels'
               '/${SdkUtils.pathSegment('tunnel_id', tunnelId)}'
               '/certificates?beta=true',
@@ -101,27 +123,45 @@ Future<BetaTunnelCertificateListResponse>
             'limit': limit,
             'include_archived': includeArchived
           },
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'listBetaOrganizationsTunnelsCertificates',
-          fromJsonRaw: (value) => BetaTunnelCertificateListResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaTunnelCertificateListResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -142,46 +182,46 @@ Future<BetaTunnelCertificateListResponse>
 ///   certificates are excluded by default.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
-Stream<BetaOrganizationTunnelCertificate> listBetaOrganizationsTunnelsCertificatesPaginated(
-  ClientConfig config,
-  {
-    required String tunnelId,
-    required List<String> anthropicBeta,
-    String? page,
-    int? limit,
-    bool? includeArchived,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listBetaOrganizationsTunnelsCertificatesPages(
-      config,
-      tunnelId: tunnelId,
-      anthropicBeta: anthropicBeta,
-      page: page,
-      limit: limit,
-      includeArchived: includeArchived,
-      requestOptions: requestOptions,
-    )
-  ) {
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
+Stream<BetaOrganizationTunnelCertificate>
+    listBetaOrganizationsTunnelsCertificatesPaginated(
+  ClientConfig config, {
+  required String tunnelId,
+  required List<String> anthropicBeta,
+  String? page,
+  int? limit,
+  bool? includeArchived,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listBetaOrganizationsTunnelsCertificatesPages(
+    config,
+    tunnelId: tunnelId,
+    anthropicBeta: anthropicBeta,
+    page: page,
+    limit: limit,
+    includeArchived: includeArchived,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listBetaOrganizationsTunnelsCertificatesPaginated], each with the answer it came in.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
-Stream<SdkPage<BetaTunnelCertificateListResponse, BetaOrganizationTunnelCertificate>> listBetaOrganizationsTunnelsCertificatesPages(
-  ClientConfig config,
-  {
-    required String tunnelId,
-    required List<String> anthropicBeta,
-    String? page,
-    int? limit,
-    bool? includeArchived,
-    RequestOptions? requestOptions,
-  }
-) async* {
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
+Stream<
+        SdkPage<BetaTunnelCertificateListResponse,
+            BetaOrganizationTunnelCertificate>>
+    listBetaOrganizationsTunnelsCertificatesPages(
+  ClientConfig config, {
+  required String tunnelId,
+  required List<String> anthropicBeta,
+  String? page,
+  int? limit,
+  bool? includeArchived,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await listBetaOrganizationsTunnelsCertificates(
@@ -215,40 +255,60 @@ Stream<SdkPage<BetaTunnelCertificateListResponse, BetaOrganizationTunnelCertific
 ///   `mcp-tunnels-2026-05-19` in this header.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<BetaOrganizationTunnelCertificate>
     retrieveBetaOrganizationsTunnelsCertificates(ClientConfig config,
         {required String tunnelId,
         required String certificateId,
         required List<String> anthropicBeta,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaOrganizationTunnelCertificate>('GET',
+  return (await sdkRequest<BetaOrganizationTunnelCertificate>(
+          'GET',
           '/v1/organizations/tunnels'
               '/${SdkUtils.pathSegment('tunnel_id', tunnelId)}/certificates'
               '/${SdkUtils.pathSegment('certificate_id', certificateId)}?beta=true',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'retrieveBetaOrganizationsTunnelsCertificates',
-          fromJsonRaw: (value) => BetaOrganizationTunnelCertificate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaOrganizationTunnelCertificate.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '529': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -265,40 +325,60 @@ Future<BetaOrganizationTunnelCertificate>
 ///   `mcp-tunnels-2026-05-19` in this header.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<BetaOrganizationTunnelCertificate>
     archiveBetaOrganizationsTunnelsCertificates(ClientConfig config,
         {required String tunnelId,
         required String certificateId,
         required List<String> anthropicBeta,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaOrganizationTunnelCertificate>('POST',
+  return (await sdkRequest<BetaOrganizationTunnelCertificate>(
+          'POST',
           '/v1/organizations/tunnels'
               '/${SdkUtils.pathSegment('tunnel_id', tunnelId)}/certificates'
               '/${SdkUtils.pathSegment('certificate_id', certificateId)}'
               '/archive?beta=true',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'archiveBetaOrganizationsTunnelsCertificates',
-          fromJsonRaw: (value) => BetaOrganizationTunnelCertificate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaOrganizationTunnelCertificate.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '529': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

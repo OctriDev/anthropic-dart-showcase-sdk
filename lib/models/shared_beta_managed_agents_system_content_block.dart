@@ -7,25 +7,34 @@ sealed class BetaManagedAgentsSystemContentBlock extends SdkUnion {
   const BetaManagedAgentsSystemContentBlock();
   factory BetaManagedAgentsSystemContentBlock.fromJson(Object? json) {
     try {
-      return BetaManagedAgentsSystemContentBlockText(BetaManagedAgentsTextBlock.fromJson(json as Map<String, dynamic>));
+      return BetaManagedAgentsSystemContentBlockText(
+          BetaManagedAgentsTextBlock.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"text"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"text"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsSystemContentBlock(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsSystemContentBlock");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsSystemContentBlock");
   }
 }
 
-final class BetaManagedAgentsSystemContentBlockText extends BetaManagedAgentsSystemContentBlock {
+final class BetaManagedAgentsSystemContentBlockText
+    extends BetaManagedAgentsSystemContentBlock {
   final BetaManagedAgentsTextBlock value;
   const BetaManagedAgentsSystemContentBlockText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsSystemContentBlock] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsSystemContentBlock extends BetaManagedAgentsSystemContentBlock {
+final class UnknownBetaManagedAgentsSystemContentBlock
+    extends BetaManagedAgentsSystemContentBlock {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsSystemContentBlock(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

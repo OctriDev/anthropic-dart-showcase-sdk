@@ -8,26 +8,33 @@ sealed class BetaManagedAgentsMCPServer extends SdkUnion {
   factory BetaManagedAgentsMCPServer.fromJson(Object? json) {
     try {
       return BetaManagedAgentsMCPServerURLDefinitionModel(
-        BetaManagedAgentsMCPServerURLDefinition.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsMCPServerURLDefinition.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"url"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"url"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsMCPServer(json);
     }
     throw FormatException("No variant matched for BetaManagedAgentsMCPServer");
   }
 }
 
-final class BetaManagedAgentsMCPServerURLDefinitionModel extends BetaManagedAgentsMCPServer {
+final class BetaManagedAgentsMCPServerURLDefinitionModel
+    extends BetaManagedAgentsMCPServer {
   final BetaManagedAgentsMCPServerURLDefinition value;
   const BetaManagedAgentsMCPServerURLDefinitionModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsMCPServer] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsMCPServer extends BetaManagedAgentsMCPServer {
+final class UnknownBetaManagedAgentsMCPServer
+    extends BetaManagedAgentsMCPServer {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsMCPServer(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

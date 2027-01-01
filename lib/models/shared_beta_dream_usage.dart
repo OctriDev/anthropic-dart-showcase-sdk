@@ -7,10 +7,13 @@ part of 'shared_beta_dream.dart';
 class BetaDreamUsage implements SdkJsonModel {
   /// Total uncached input tokens consumed across every pipeline stage.
   final int inputTokens;
+
   /// Total output tokens generated across every pipeline stage.
   final int outputTokens;
+
   /// Total tokens read from prompt cache.
   final int cacheReadInputTokens;
+
   /// Total tokens used to create prompt-cache entries (sum of all TTL tiers).
   final int cacheCreationInputTokens;
 
@@ -33,37 +36,50 @@ class BetaDreamUsage implements SdkJsonModel {
     Object? outputTokens = sdkOmittedValue,
     Object? cacheReadInputTokens = sdkOmittedValue,
     Object? cacheCreationInputTokens = sdkOmittedValue,
-  }) => BetaDreamUsage(
-    inputTokens: identical(inputTokens, sdkOmittedValue) ? this.inputTokens : inputTokens as int,
-    outputTokens: identical(outputTokens, sdkOmittedValue) ? this.outputTokens : outputTokens as int,
-    cacheReadInputTokens: identical(
-      cacheReadInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheReadInputTokens : cacheReadInputTokens as int,
-    cacheCreationInputTokens: identical(
-      cacheCreationInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheCreationInputTokens : cacheCreationInputTokens as int,
-  );
+  }) =>
+      BetaDreamUsage(
+        inputTokens: identical(inputTokens, sdkOmittedValue)
+            ? this.inputTokens
+            : inputTokens as int,
+        outputTokens: identical(outputTokens, sdkOmittedValue)
+            ? this.outputTokens
+            : outputTokens as int,
+        cacheReadInputTokens: identical(
+          cacheReadInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheReadInputTokens
+            : cacheReadInputTokens as int,
+        cacheCreationInputTokens: identical(
+          cacheCreationInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheCreationInputTokens
+            : cacheCreationInputTokens as int,
+      );
 
-  factory BetaDreamUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaDreamUsage(
-    inputTokens: sdkRequired<int>((json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
-    outputTokens: sdkRequired<int>((json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
-    cacheReadInputTokens: sdkRequired<int>(
-      (json['cache_read_input_tokens'] as num?)?.toInt(),
-      'cache_read_input_tokens',
-    ),
-    cacheCreationInputTokens: sdkRequired<int>(
-      (json['cache_creation_input_tokens'] as num?)?.toInt(),
-      'cache_creation_input_tokens',
-    ),
-  ), json);
+  factory BetaDreamUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaDreamUsage(
+        inputTokens: sdkRequired<int>(
+            (json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
+        outputTokens: sdkRequired<int>(
+            (json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
+        cacheReadInputTokens: sdkRequired<int>(
+          (json['cache_read_input_tokens'] as num?)?.toInt(),
+          'cache_read_input_tokens',
+        ),
+        cacheCreationInputTokens: sdkRequired<int>(
+          (json['cache_creation_input_tokens'] as num?)?.toInt(),
+          'cache_creation_input_tokens',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'input_tokens': inputTokens,
-    'output_tokens': outputTokens,
-    'cache_read_input_tokens': cacheReadInputTokens,
-    'cache_creation_input_tokens': cacheCreationInputTokens,
-  };
+        'input_tokens': inputTokens,
+        'output_tokens': outputTokens,
+        'cache_read_input_tokens': cacheReadInputTokens,
+        'cache_creation_input_tokens': cacheCreationInputTokens,
+      };
 }

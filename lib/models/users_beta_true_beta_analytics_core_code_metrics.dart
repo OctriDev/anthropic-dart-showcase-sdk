@@ -9,13 +9,17 @@ class BetaAnalyticsCoreCodeMetrics implements SdkJsonModel {
   /// Counted from 2026-08-17; 0 on earlier days. Exact in date-range mode: a creation belongs to exactly one day, so
   /// the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it.
   final int artifactsCreatedCount;
+
   /// Number of commits made via Claude Code
   final int commitCount;
+
   /// Number of distinct Claude Code sessions. On aggregated rows and in date-range mode: summed per-day distinct
   /// counts. A session essentially never spans a UTC day, so the sum is in practice the true distinct count.
   final int? distinctSessionCount;
+
   /// Lines of code added and removed via Claude Code.
   final BetaAnalyticsLinesOfCode linesOfCode;
+
   /// Number of pull requests created via Claude Code
   final int pullRequestCount;
 
@@ -41,43 +45,61 @@ class BetaAnalyticsCoreCodeMetrics implements SdkJsonModel {
     Object? distinctSessionCount = sdkOmittedValue,
     Object? linesOfCode = sdkOmittedValue,
     Object? pullRequestCount = sdkOmittedValue,
-  }) => BetaAnalyticsCoreCodeMetrics(
-    artifactsCreatedCount: identical(
-      artifactsCreatedCount,
-      sdkOmittedValue,
-    ) ? this.artifactsCreatedCount : artifactsCreatedCount as int,
-    commitCount: identical(commitCount, sdkOmittedValue) ? this.commitCount : commitCount as int,
-    distinctSessionCount: identical(
-      distinctSessionCount,
-      sdkOmittedValue,
-    ) ? this.distinctSessionCount : distinctSessionCount as int?,
-    linesOfCode: identical(linesOfCode, sdkOmittedValue) ? this.linesOfCode : linesOfCode as BetaAnalyticsLinesOfCode,
-    pullRequestCount: identical(pullRequestCount, sdkOmittedValue) ? this.pullRequestCount : pullRequestCount as int,
-  );
+  }) =>
+      BetaAnalyticsCoreCodeMetrics(
+        artifactsCreatedCount: identical(
+          artifactsCreatedCount,
+          sdkOmittedValue,
+        )
+            ? this.artifactsCreatedCount
+            : artifactsCreatedCount as int,
+        commitCount: identical(commitCount, sdkOmittedValue)
+            ? this.commitCount
+            : commitCount as int,
+        distinctSessionCount: identical(
+          distinctSessionCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctSessionCount
+            : distinctSessionCount as int?,
+        linesOfCode: identical(linesOfCode, sdkOmittedValue)
+            ? this.linesOfCode
+            : linesOfCode as BetaAnalyticsLinesOfCode,
+        pullRequestCount: identical(pullRequestCount, sdkOmittedValue)
+            ? this.pullRequestCount
+            : pullRequestCount as int,
+      );
 
   factory BetaAnalyticsCoreCodeMetrics.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAnalyticsCoreCodeMetrics(
-    artifactsCreatedCount: sdkRequired<int>(
-      (json['artifacts_created_count'] as num?)?.toInt(),
-      'artifacts_created_count',
-    ),
-    commitCount: sdkRequired<int>((json['commit_count'] as num?)?.toInt(), 'commit_count'),
-    distinctSessionCount: (json['distinct_session_count'] as num?)?.toInt(),
-    linesOfCode: sdkRequired<BetaAnalyticsLinesOfCode>(
-      json['lines_of_code'] != null ? BetaAnalyticsLinesOfCode.fromJson(
-        json['lines_of_code'] as Map<String, dynamic>
-      ) : null,
-      'lines_of_code',
-    ),
-    pullRequestCount: sdkRequired<int>((json['pull_request_count'] as num?)?.toInt(), 'pull_request_count'),
-  ), json);
+      sdkKeepRawJson(
+          BetaAnalyticsCoreCodeMetrics(
+            artifactsCreatedCount: sdkRequired<int>(
+              (json['artifacts_created_count'] as num?)?.toInt(),
+              'artifacts_created_count',
+            ),
+            commitCount: sdkRequired<int>(
+                (json['commit_count'] as num?)?.toInt(), 'commit_count'),
+            distinctSessionCount:
+                (json['distinct_session_count'] as num?)?.toInt(),
+            linesOfCode: sdkRequired<BetaAnalyticsLinesOfCode>(
+              json['lines_of_code'] != null
+                  ? BetaAnalyticsLinesOfCode.fromJson(
+                      json['lines_of_code'] as Map<String, dynamic>)
+                  : null,
+              'lines_of_code',
+            ),
+            pullRequestCount: sdkRequired<int>(
+                (json['pull_request_count'] as num?)?.toInt(),
+                'pull_request_count'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'artifacts_created_count': artifactsCreatedCount,
-    'commit_count': commitCount,
-    'distinct_session_count': distinctSessionCount,
-    'lines_of_code': linesOfCode.toJson(),
-    'pull_request_count': pullRequestCount,
-  };
+        'artifacts_created_count': artifactsCreatedCount,
+        'commit_count': commitCount,
+        'distinct_session_count': distinctSessionCount,
+        'lines_of_code': linesOfCode.toJson(),
+        'pull_request_count': pullRequestCount,
+      };
 }

@@ -10,33 +10,47 @@ part of 'shared_beta.dart';
 /// cancel it, then retry. Carried with `x-should-retry: false`.
 class BetaTargetStoreHeldError implements SdkJsonModel {
   final BetaTargetStoreHeldErrorType type;
+
   /// Human-readable description of the conflict, naming the dream that holds the target store when the server can
   /// identify it.
   final String? message;
 
   const BetaTargetStoreHeldError({required this.type, this.message});
 
-  BetaTargetStoreHeldError Function({BetaTargetStoreHeldErrorType type, String? message}) get copyWith => _copyWith;
+  BetaTargetStoreHeldError Function(
+      {BetaTargetStoreHeldErrorType type,
+      String? message}) get copyWith => _copyWith;
 
   BetaTargetStoreHeldError _copyWith({
     Object? type = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => BetaTargetStoreHeldError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaTargetStoreHeldErrorType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-  );
+  }) =>
+      BetaTargetStoreHeldError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaTargetStoreHeldErrorType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+      );
 
-  factory BetaTargetStoreHeldError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaTargetStoreHeldError(
-    type: sdkRequired<BetaTargetStoreHeldErrorType>(
-      json['type'] != null ? BetaTargetStoreHeldErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    message: json['message'] as String?,
-  ), json);
+  factory BetaTargetStoreHeldError.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaTargetStoreHeldError(
+            type: sdkRequired<BetaTargetStoreHeldErrorType>(
+              json['type'] != null
+                  ? BetaTargetStoreHeldErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: json['message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (message case final value?) 'message': value,
-  };
+        'type': type.toJson(),
+        if (message case final value?) 'message': value,
+      };
 }

@@ -9,27 +9,36 @@ class TextContentBlockDelta implements SdkJsonModel {
 
   const TextContentBlockDelta({required this.text, required this.type});
 
-  TextContentBlockDelta Function({String text, TextContentBlockDeltaType type}) get copyWith => _copyWith;
+  TextContentBlockDelta Function({String text, TextContentBlockDeltaType type})
+      get copyWith => _copyWith;
 
   TextContentBlockDelta _copyWith({
     Object? text = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => TextContentBlockDelta(
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as TextContentBlockDeltaType,
-  );
+  }) =>
+      TextContentBlockDelta(
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as TextContentBlockDeltaType,
+      );
 
-  factory TextContentBlockDelta.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TextContentBlockDelta(
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    type: sdkRequired<TextContentBlockDeltaType>(
-      json['type'] != null ? TextContentBlockDeltaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory TextContentBlockDelta.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TextContentBlockDelta(
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            type: sdkRequired<TextContentBlockDeltaType>(
+              json['type'] != null
+                  ? TextContentBlockDeltaType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'text': text,
-    'type': type.toJson(),
-  };
+        'text': text,
+        'type': type.toJson(),
+      };
 }

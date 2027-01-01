@@ -10,21 +10,27 @@ class BetaManagedAgentsSearchResultCitations implements SdkJsonModel {
 
   const BetaManagedAgentsSearchResultCitations({required this.enabled});
 
-  BetaManagedAgentsSearchResultCitations Function({bool enabled}) get copyWith => _copyWith;
+  BetaManagedAgentsSearchResultCitations Function({bool enabled})
+      get copyWith => _copyWith;
 
   BetaManagedAgentsSearchResultCitations _copyWith(
-    {Object? enabled = sdkOmittedValue}
-  ) => BetaManagedAgentsSearchResultCitations(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-  );
+          {Object? enabled = sdkOmittedValue}) =>
+      BetaManagedAgentsSearchResultCitations(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+      );
 
-  factory BetaManagedAgentsSearchResultCitations.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSearchResultCitations(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-  ), json);
+  factory BetaManagedAgentsSearchResultCitations.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSearchResultCitations(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-  };
+        'enabled': enabled,
+      };
 }

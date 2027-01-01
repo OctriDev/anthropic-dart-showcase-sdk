@@ -28,35 +28,57 @@ class BetaResponseWebSearchToolResultBlock implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? toolUseId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseWebSearchToolResultBlock(
-    caller: identical(caller, sdkOmittedValue) ? this.caller : caller as BetaResponseWebSearchToolResultBlockCaller?,
-    content: identical(
-      content,
-      sdkOmittedValue,
-    ) ? this.content : content as BetaResponseWebSearchToolResultBlockContent,
-    toolUseId: identical(toolUseId, sdkOmittedValue) ? this.toolUseId : toolUseId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseWebSearchToolResultBlockType,
-  );
+  }) =>
+      BetaResponseWebSearchToolResultBlock(
+        caller: identical(caller, sdkOmittedValue)
+            ? this.caller
+            : caller as BetaResponseWebSearchToolResultBlockCaller?,
+        content: identical(
+          content,
+          sdkOmittedValue,
+        )
+            ? this.content
+            : content as BetaResponseWebSearchToolResultBlockContent,
+        toolUseId: identical(toolUseId, sdkOmittedValue)
+            ? this.toolUseId
+            : toolUseId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseWebSearchToolResultBlockType,
+      );
 
-  factory BetaResponseWebSearchToolResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseWebSearchToolResultBlock(
-    caller: json['caller'] != null ? BetaResponseWebSearchToolResultBlockCaller.fromJson(json['caller']) : null,
-    content: sdkRequired<BetaResponseWebSearchToolResultBlockContent>(
-      json['content'] != null ? BetaResponseWebSearchToolResultBlockContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    toolUseId: sdkRequired<String>(json['tool_use_id'] as String?, 'tool_use_id'),
-    type: sdkRequired<BetaResponseWebSearchToolResultBlockType>(
-      json['type'] != null ? BetaResponseWebSearchToolResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponseWebSearchToolResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseWebSearchToolResultBlock(
+            caller: json['caller'] != null
+                ? BetaResponseWebSearchToolResultBlockCaller.fromJson(
+                    json['caller'])
+                : null,
+            content: sdkRequired<BetaResponseWebSearchToolResultBlockContent>(
+              json['content'] != null
+                  ? BetaResponseWebSearchToolResultBlockContent.fromJson(
+                      json['content'])
+                  : null,
+              'content',
+            ),
+            toolUseId: sdkRequired<String>(
+                json['tool_use_id'] as String?, 'tool_use_id'),
+            type: sdkRequired<BetaResponseWebSearchToolResultBlockType>(
+              json['type'] != null
+                  ? BetaResponseWebSearchToolResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (caller case final value?) 'caller': value.toJson(),
-    'content': content.toJson(),
-    'tool_use_id': toolUseId,
-    'type': type.toJson(),
-  };
+        if (caller case final value?) 'caller': value.toJson(),
+        'content': content.toJson(),
+        'tool_use_id': toolUseId,
+        'type': type.toJson(),
+      };
 }

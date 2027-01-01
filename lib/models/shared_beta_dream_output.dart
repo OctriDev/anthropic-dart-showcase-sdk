@@ -7,9 +7,12 @@ sealed class BetaDreamOutput extends SdkUnion {
   const BetaDreamOutput();
   factory BetaDreamOutput.fromJson(Object? json) {
     try {
-      return BetaDreamOutputMemoryStore(BetaDreamMemoryStoreOutput.fromJson(json as Map<String, dynamic>));
+      return BetaDreamOutputMemoryStore(
+          BetaDreamMemoryStoreOutput.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"memory_store"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"memory_store"}.contains(json["type"])) {
       return UnknownBetaDreamOutput(json);
     }
     throw FormatException("No variant matched for BetaDreamOutput");
@@ -19,13 +22,16 @@ sealed class BetaDreamOutput extends SdkUnion {
 final class BetaDreamOutputMemoryStore extends BetaDreamOutput {
   final BetaDreamMemoryStoreOutput value;
   const BetaDreamOutputMemoryStore(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaDreamOutput] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaDreamOutput extends BetaDreamOutput {
   final Map<String, dynamic> raw;
   const UnknownBetaDreamOutput(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

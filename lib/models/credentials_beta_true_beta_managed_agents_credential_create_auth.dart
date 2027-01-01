@@ -7,53 +7,65 @@ sealed class BetaManagedAgentsCredentialCreateAuth extends SdkUnion {
   const BetaManagedAgentsCredentialCreateAuth();
   factory BetaManagedAgentsCredentialCreateAuth.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaManagedAgentsCredentialCreateAuth>(json, [
-        () => BetaManagedAgentsCredentialCreateAuthMcpOauthParams(BetaManagedAgentsMcpOauthCreateParams.fromJson(json)),
+      final closest =
+          sdkClosestMember<BetaManagedAgentsCredentialCreateAuth>(json, [
+        () => BetaManagedAgentsCredentialCreateAuthMcpOauthParams(
+            BetaManagedAgentsMcpOauthCreateParams.fromJson(json)),
         () => BetaManagedAgentsCredentialCreateAuthStaticBearerParams(
-          BetaManagedAgentsStaticBearerCreateParams.fromJson(json)
-        ),
+            BetaManagedAgentsStaticBearerCreateParams.fromJson(json)),
         () => BetaManagedAgentsCredentialCreateAuthEnvironmentVariableParams(
-          BetaManagedAgentsEnvironmentVariableCreateParams.fromJson(json)
-        ),
+            BetaManagedAgentsEnvironmentVariableCreateParams.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "mcp_oauth",
-        "static_bearer",
-        "environment_variable",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "mcp_oauth",
+          "static_bearer",
+          "environment_variable",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsCredentialCreateAuth(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsCredentialCreateAuth");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsCredentialCreateAuth");
   }
 }
 
-final class BetaManagedAgentsCredentialCreateAuthMcpOauthParams extends BetaManagedAgentsCredentialCreateAuth {
+final class BetaManagedAgentsCredentialCreateAuthMcpOauthParams
+    extends BetaManagedAgentsCredentialCreateAuth {
   final BetaManagedAgentsMcpOauthCreateParams value;
   const BetaManagedAgentsCredentialCreateAuthMcpOauthParams(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsCredentialCreateAuthStaticBearerParams extends BetaManagedAgentsCredentialCreateAuth {
+final class BetaManagedAgentsCredentialCreateAuthStaticBearerParams
+    extends BetaManagedAgentsCredentialCreateAuth {
   final BetaManagedAgentsStaticBearerCreateParams value;
   const BetaManagedAgentsCredentialCreateAuthStaticBearerParams(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsCredentialCreateAuthEnvironmentVariableParams
-  extends BetaManagedAgentsCredentialCreateAuth {
+    extends BetaManagedAgentsCredentialCreateAuth {
   final BetaManagedAgentsEnvironmentVariableCreateParams value;
-  const BetaManagedAgentsCredentialCreateAuthEnvironmentVariableParams(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsCredentialCreateAuthEnvironmentVariableParams(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsCredentialCreateAuth] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsCredentialCreateAuth extends BetaManagedAgentsCredentialCreateAuth {
+final class UnknownBetaManagedAgentsCredentialCreateAuth
+    extends BetaManagedAgentsCredentialCreateAuth {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsCredentialCreateAuth(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

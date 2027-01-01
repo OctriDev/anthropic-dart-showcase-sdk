@@ -9,29 +9,39 @@ class FileDocumentSource implements SdkJsonModel {
 
   const FileDocumentSource({required this.fileId, required this.type});
 
-  FileDocumentSource Function({String fileId, FileDocumentSourceType type}) get copyWith => _copyWith;
+  FileDocumentSource Function({String fileId, FileDocumentSourceType type})
+      get copyWith => _copyWith;
 
   FileDocumentSource _copyWith({
     Object? fileId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => FileDocumentSource(
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as FileDocumentSourceType,
-  );
+  }) =>
+      FileDocumentSource(
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as FileDocumentSourceType,
+      );
 
-  factory FileDocumentSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FileDocumentSource(
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-    type: sdkRequired<FileDocumentSourceType>(
-      json['type'] != null ? FileDocumentSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory FileDocumentSource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FileDocumentSource(
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+            type: sdkRequired<FileDocumentSourceType>(
+              json['type'] != null
+                  ? FileDocumentSourceType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'file_id': fileId,
-    'type': type.toJson(),
-  };
+        'file_id': fileId,
+        'type': type.toJson(),
+      };
 }
 
 class FileImageSource implements SdkJsonModel {
@@ -40,24 +50,34 @@ class FileImageSource implements SdkJsonModel {
 
   const FileImageSource({required this.fileId, required this.type});
 
-  FileImageSource Function({String fileId, FileImageSourceType type}) get copyWith => _copyWith;
+  FileImageSource Function({String fileId, FileImageSourceType type})
+      get copyWith => _copyWith;
 
-  FileImageSource _copyWith({Object? fileId = sdkOmittedValue, Object? type = sdkOmittedValue}) => FileImageSource(
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as FileImageSourceType,
-  );
+  FileImageSource _copyWith(
+          {Object? fileId = sdkOmittedValue, Object? type = sdkOmittedValue}) =>
+      FileImageSource(
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as FileImageSourceType,
+      );
 
-  factory FileImageSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FileImageSource(
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-    type: sdkRequired<FileImageSourceType>(
-      json['type'] != null ? FileImageSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory FileImageSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      FileImageSource(
+        fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+        type: sdkRequired<FileImageSourceType>(
+          json['type'] != null
+              ? FileImageSourceType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'file_id': fileId,
-    'type': type.toJson(),
-  };
+        'file_id': fileId,
+        'type': type.toJson(),
+      };
 }

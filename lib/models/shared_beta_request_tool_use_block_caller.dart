@@ -8,47 +8,62 @@ sealed class BetaRequestToolUseBlockCaller extends SdkUnion {
   factory BetaRequestToolUseBlockCaller.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaRequestToolUseBlockCaller>(json, [
-        () => BetaRequestToolUseBlockCallerDirect(BetaDirectCaller.fromJson(json)),
-        () => BetaRequestToolUseBlockCallerServer(BetaServerToolCaller.fromJson(json)),
-        () => BetaRequestToolUseBlockCallerServerCaller20260120(BetaServerToolCaller20260120.fromJson(json)),
+        () => BetaRequestToolUseBlockCallerDirect(
+            BetaDirectCaller.fromJson(json)),
+        () => BetaRequestToolUseBlockCallerServer(
+            BetaServerToolCaller.fromJson(json)),
+        () => BetaRequestToolUseBlockCallerServerCaller20260120(
+            BetaServerToolCaller20260120.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "code_execution_20250825",
-        "code_execution_20260120",
-        "direct",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "code_execution_20250825",
+          "code_execution_20260120",
+          "direct",
+        }.contains(json["type"])) {
       return UnknownBetaRequestToolUseBlockCaller(json);
     }
-    throw FormatException("No variant matched for BetaRequestToolUseBlockCaller");
+    throw FormatException(
+        "No variant matched for BetaRequestToolUseBlockCaller");
   }
 }
 
-final class BetaRequestToolUseBlockCallerDirect extends BetaRequestToolUseBlockCaller {
+final class BetaRequestToolUseBlockCallerDirect
+    extends BetaRequestToolUseBlockCaller {
   final BetaDirectCaller value;
   const BetaRequestToolUseBlockCallerDirect(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRequestToolUseBlockCallerServer extends BetaRequestToolUseBlockCaller {
+final class BetaRequestToolUseBlockCallerServer
+    extends BetaRequestToolUseBlockCaller {
   final BetaServerToolCaller value;
   const BetaRequestToolUseBlockCallerServer(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaRequestToolUseBlockCallerServerCaller20260120 extends BetaRequestToolUseBlockCaller {
+final class BetaRequestToolUseBlockCallerServerCaller20260120
+    extends BetaRequestToolUseBlockCaller {
   final BetaServerToolCaller20260120 value;
   const BetaRequestToolUseBlockCallerServerCaller20260120(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRequestToolUseBlockCaller] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaRequestToolUseBlockCaller extends BetaRequestToolUseBlockCaller {
+final class UnknownBetaRequestToolUseBlockCaller
+    extends BetaRequestToolUseBlockCaller {
   final Map<String, dynamic> raw;
   const UnknownBetaRequestToolUseBlockCaller(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

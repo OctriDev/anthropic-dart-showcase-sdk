@@ -7,43 +7,54 @@ sealed class RequestWebFetchToolResultBlockContent extends SdkUnion {
   const RequestWebFetchToolResultBlockContent();
   factory RequestWebFetchToolResultBlockContent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<RequestWebFetchToolResultBlockContent>(json, [
-        () => RequestWebFetchToolResultBlockContentError(RequestWebFetchToolResultError.fromJson(json)),
+      final closest =
+          sdkClosestMember<RequestWebFetchToolResultBlockContent>(json, [
+        () => RequestWebFetchToolResultBlockContentError(
+            RequestWebFetchToolResultError.fromJson(json)),
         () => RequestWebFetchToolResultBlockContentRequestWebFetchResultBlock(
-          RequestWebFetchResultBlock.fromJson(json)
-        ),
+            RequestWebFetchResultBlock.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "web_fetch_tool_result_error",
-        "web_fetch_result",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "web_fetch_tool_result_error",
+          "web_fetch_result",
+        }.contains(json["type"])) {
       return UnknownRequestWebFetchToolResultBlockContent(json);
     }
-    throw FormatException("No variant matched for RequestWebFetchToolResultBlockContent");
+    throw FormatException(
+        "No variant matched for RequestWebFetchToolResultBlockContent");
   }
 }
 
-final class RequestWebFetchToolResultBlockContentError extends RequestWebFetchToolResultBlockContent {
+final class RequestWebFetchToolResultBlockContentError
+    extends RequestWebFetchToolResultBlockContent {
   final RequestWebFetchToolResultError value;
   const RequestWebFetchToolResultBlockContentError(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RequestWebFetchToolResultBlockContentRequestWebFetchResultBlock
-  extends RequestWebFetchToolResultBlockContent {
+    extends RequestWebFetchToolResultBlockContent {
   final RequestWebFetchResultBlock value;
-  const RequestWebFetchToolResultBlockContentRequestWebFetchResultBlock(this.value);
-  @override Object? toJson() => value.toJson();
+  const RequestWebFetchToolResultBlockContentRequestWebFetchResultBlock(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestWebFetchToolResultBlockContent] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRequestWebFetchToolResultBlockContent extends RequestWebFetchToolResultBlockContent {
+final class UnknownRequestWebFetchToolResultBlockContent
+    extends RequestWebFetchToolResultBlockContent {
   final Map<String, dynamic> raw;
   const UnknownRequestWebFetchToolResultBlockContent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

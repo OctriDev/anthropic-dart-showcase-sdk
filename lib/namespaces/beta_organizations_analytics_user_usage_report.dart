@@ -5,33 +5,35 @@ part of '../anthropic.dart';
 
 class BetaOrganizationsAnalyticsUserUsageReportNamespace {
   final ClientConfig _config;
-  BetaOrganizationsAnalyticsUserUsageReportNamespace(ClientConfig config) : _config = config;
+  BetaOrganizationsAnalyticsUserUsageReportNamespace(ClientConfig config)
+      : _config = config;
+
   /// Get per-user token usage across a date range. Returns one row per user, ranked by the chosen token metric. Use
   /// this to see which users consume the most tokens. Only usage attributable to a seat user is included; for
   /// organization-wide totals including direct API-key and automation traffic, use the bucketed
   /// `/v1/organizations/analytics/usage_report` endpoint. Available to organizations on a Claude Enterprise plan.
   /// Requires an API key with the `read:analytics` scope.
-  Future<BetaAnalyticsUsageUsersResponse>
-      retrieve(
-          {required String startingAt,
-          String? endingAt,
-          List<BetaAnalyticsProductFilter>? products,
-          List<String>? models,
-          List<BetaMessagesUsageReportContextWindow>? contextWindows,
-          List<BetaInferenceGeoFilter>? inferenceGeos,
-          List<RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds>? speeds,
-          List<String>? slackChannelIds,
-          List<String>? rbacGroupIds,
-          List<String>? userIds,
-          String? bucketWidth,
-          BetaAnalyticsSortOrder? order,
-          bool? excludeDeletedUsers,
-          int? limit,
-          String? page,
-          BetaAnalyticsUsageUsersOrderBy? orderBy,
-          List<RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy>? groupBy,
-          RequestOptions? requestOptions}) async {
-    return user_usage_report_methods.retrieveBetaOrganizationsAnalyticsUserUsageReport(
+  Future<BetaAnalyticsUsageUsersResponse> retrieve(
+      {required String startingAt,
+      String? endingAt,
+      List<BetaAnalyticsProductFilter>? products,
+      List<String>? models,
+      List<BetaMessagesUsageReportContextWindow>? contextWindows,
+      List<BetaInferenceGeoFilter>? inferenceGeos,
+      List<RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds>? speeds,
+      List<String>? slackChannelIds,
+      List<String>? rbacGroupIds,
+      List<String>? userIds,
+      String? bucketWidth,
+      BetaAnalyticsSortOrder? order,
+      bool? excludeDeletedUsers,
+      int? limit,
+      String? page,
+      BetaAnalyticsUsageUsersOrderBy? orderBy,
+      List<RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy>? groupBy,
+      RequestOptions? requestOptions}) async {
+    return user_usage_report_methods
+        .retrieveBetaOrganizationsAnalyticsUserUsageReport(
       _config,
       startingAt: startingAt,
       endingAt: endingAt,
@@ -79,7 +81,8 @@ class BetaOrganizationsAnalyticsUserUsageReportNamespace {
     List<RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy>? groupBy,
     RequestOptions? requestOptions,
   }) async* {
-    yield* user_usage_report_methods.retrieveBetaOrganizationsAnalyticsUserUsageReportPaginated(
+    yield* user_usage_report_methods
+        .retrieveBetaOrganizationsAnalyticsUserUsageReportPaginated(
       _config,
       startingAt: startingAt,
       endingAt: endingAt,
@@ -101,5 +104,4 @@ class BetaOrganizationsAnalyticsUserUsageReportNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

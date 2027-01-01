@@ -8,23 +8,30 @@ sealed class BetaManagedAgentsEffort extends SdkUnion {
   factory BetaManagedAgentsEffort.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaManagedAgentsEffort>(json, [
-        () => BetaManagedAgentsEffortLowModel(BetaManagedAgentsEffortLow.fromJson(json)),
-        () => BetaManagedAgentsEffortMediumModel(BetaManagedAgentsEffortMedium.fromJson(json)),
-        () => BetaManagedAgentsEffortHighModel(BetaManagedAgentsEffortHigh.fromJson(json)),
-        () => BetaManagedAgentsEffortXhighModel(BetaManagedAgentsEffortXhigh.fromJson(json)),
-        () => BetaManagedAgentsEffortMaxModel(BetaManagedAgentsEffortMax.fromJson(json)),
+        () => BetaManagedAgentsEffortLowModel(
+            BetaManagedAgentsEffortLow.fromJson(json)),
+        () => BetaManagedAgentsEffortMediumModel(
+            BetaManagedAgentsEffortMedium.fromJson(json)),
+        () => BetaManagedAgentsEffortHighModel(
+            BetaManagedAgentsEffortHigh.fromJson(json)),
+        () => BetaManagedAgentsEffortXhighModel(
+            BetaManagedAgentsEffortXhigh.fromJson(json)),
+        () => BetaManagedAgentsEffortMaxModel(
+            BetaManagedAgentsEffortMax.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsEffort(json);
     }
     throw FormatException("No variant matched for BetaManagedAgentsEffort");
@@ -34,37 +41,44 @@ sealed class BetaManagedAgentsEffort extends SdkUnion {
 final class BetaManagedAgentsEffortLowModel extends BetaManagedAgentsEffort {
   final BetaManagedAgentsEffortLow value;
   const BetaManagedAgentsEffortLowModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsEffortMediumModel extends BetaManagedAgentsEffort {
   final BetaManagedAgentsEffortMedium value;
   const BetaManagedAgentsEffortMediumModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsEffortHighModel extends BetaManagedAgentsEffort {
   final BetaManagedAgentsEffortHigh value;
   const BetaManagedAgentsEffortHighModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsEffortXhighModel extends BetaManagedAgentsEffort {
   final BetaManagedAgentsEffortXhigh value;
   const BetaManagedAgentsEffortXhighModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsEffortMaxModel extends BetaManagedAgentsEffort {
   final BetaManagedAgentsEffortMax value;
   const BetaManagedAgentsEffortMaxModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsEffort] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaManagedAgentsEffort extends BetaManagedAgentsEffort {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsEffort(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

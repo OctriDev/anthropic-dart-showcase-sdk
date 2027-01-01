@@ -9,27 +9,39 @@ class BetaSeatTierScope implements SdkJsonModel {
 
   const BetaSeatTierScope({required this.seatTier, required this.type});
 
-  BetaSeatTierScope Function({String seatTier, BetaSeatTierScopeType type}) get copyWith => _copyWith;
+  BetaSeatTierScope Function({String seatTier, BetaSeatTierScopeType type})
+      get copyWith => _copyWith;
 
   BetaSeatTierScope _copyWith({
     Object? seatTier = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaSeatTierScope(
-    seatTier: identical(seatTier, sdkOmittedValue) ? this.seatTier : seatTier as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaSeatTierScopeType,
-  );
+  }) =>
+      BetaSeatTierScope(
+        seatTier: identical(seatTier, sdkOmittedValue)
+            ? this.seatTier
+            : seatTier as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaSeatTierScopeType,
+      );
 
-  factory BetaSeatTierScope.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaSeatTierScope(
-    seatTier: sdkRequired<String>(json['seat_tier'] as String?, 'seat_tier'),
-    type: sdkRequired<BetaSeatTierScopeType>(
-      json['type'] != null ? BetaSeatTierScopeType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaSeatTierScope.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaSeatTierScope(
+            seatTier:
+                sdkRequired<String>(json['seat_tier'] as String?, 'seat_tier'),
+            type: sdkRequired<BetaSeatTierScopeType>(
+              json['type'] != null
+                  ? BetaSeatTierScopeType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'seat_tier': seatTier,
-    'type': type.toJson(),
-  };
+        'seat_tier': seatTier,
+        'type': type.toJson(),
+      };
 }

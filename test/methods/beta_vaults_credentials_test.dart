@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_vaults_credentials.dart' as beta_vaults_credentials_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_vaults_credentials.dart'
+    as beta_vaults_credentials_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +13,8 @@ void main() {
   groupMethodTests('beta_vaults_credentials', (config) {
     test('archiveBetaVaultsCredentials', () async {
       final example = MethodExample('archiveBetaVaultsCredentials');
-      final actual = await beta_vaults_credentials_methods.archiveBetaVaultsCredentials(
+      final actual =
+          await beta_vaults_credentials_methods.archiveBetaVaultsCredentials(
         config,
         vaultId: 'vlt_011CZkZDLs7fYzm1hXNPeRjv',
         credentialId: 'vcrd_011CZkZEMt8gZan2iYOQfSkw',
@@ -21,7 +24,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('archiveBetaVaultsCredentials answers 400 with its declared error body', () async {
+    test(
+        'archiveBetaVaultsCredentials answers 400 with its declared error body',
+        () async {
       final example = MethodExample('archiveBetaVaultsCredentials', '400');
       await example.expectError(
         400,
@@ -37,10 +42,12 @@ void main() {
 
     test('createBetaVaultsCredentials', () async {
       final example = MethodExample('createBetaVaultsCredentials');
-      final actual = await beta_vaults_credentials_methods.createBetaVaultsCredentials(
+      final actual =
+          await beta_vaults_credentials_methods.createBetaVaultsCredentials(
         config,
         vaultId: 'vlt_011CZkZDLs7fYzm1hXNPeRjv',
-        auth: BetaManagedAgentsCredentialCreateAuth.fromJson((example.argument('auth') as Map).cast<String, dynamic>()),
+        auth: BetaManagedAgentsCredentialCreateAuth.fromJson(
+            (example.argument('auth') as Map).cast<String, dynamic>()),
         anthropicBeta: ['anthropic-beta'],
         anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
         displayName: 'Example credential',
@@ -49,7 +56,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createBetaVaultsCredentials answers 400 with its declared error body', () async {
+    test('createBetaVaultsCredentials answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createBetaVaultsCredentials', '400');
       await example.expectError(
         400,
@@ -57,8 +65,7 @@ void main() {
           config,
           vaultId: 'vlt_011CZkZDLs7fYzm1hXNPeRjv',
           auth: BetaManagedAgentsCredentialCreateAuth.fromJson(
-            (example.argument('auth') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('auth') as Map).cast<String, dynamic>()),
           anthropicBeta: ['anthropic-beta'],
           anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
           displayName: 'Example credential',
@@ -69,7 +76,8 @@ void main() {
 
     test('deleteBetaVaultsCredentials', () async {
       final example = MethodExample('deleteBetaVaultsCredentials');
-      final actual = await beta_vaults_credentials_methods.deleteBetaVaultsCredentials(
+      final actual =
+          await beta_vaults_credentials_methods.deleteBetaVaultsCredentials(
         config,
         vaultId: 'vlt_011CZkZDLs7fYzm1hXNPeRjv',
         credentialId: 'vcrd_011CZkZEMt8gZan2iYOQfSkw',
@@ -79,7 +87,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteBetaVaultsCredentials answers 400 with its declared error body', () async {
+    test('deleteBetaVaultsCredentials answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteBetaVaultsCredentials', '400');
       await example.expectError(
         400,
@@ -95,7 +104,8 @@ void main() {
 
     test('listBetaVaultsCredentials', () async {
       final example = MethodExample('listBetaVaultsCredentials');
-      final actual = await beta_vaults_credentials_methods.listBetaVaultsCredentials(
+      final actual =
+          await beta_vaults_credentials_methods.listBetaVaultsCredentials(
         config,
         vaultId: 'vlt_011CZkZDLs7fYzm1hXNPeRjv',
         limit: 1,
@@ -107,7 +117,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaVaultsCredentials answers 400 with its declared error body', () async {
+    test('listBetaVaultsCredentials answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listBetaVaultsCredentials', '400');
       await example.expectError(
         400,
@@ -125,7 +136,8 @@ void main() {
 
     test('retrieveBetaVaultsCredentials', () async {
       final example = MethodExample('retrieveBetaVaultsCredentials');
-      final actual = await beta_vaults_credentials_methods.retrieveBetaVaultsCredentials(
+      final actual =
+          await beta_vaults_credentials_methods.retrieveBetaVaultsCredentials(
         config,
         vaultId: 'vlt_011CZkZDLs7fYzm1hXNPeRjv',
         credentialId: 'vcrd_011CZkZEMt8gZan2iYOQfSkw',
@@ -135,7 +147,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaVaultsCredentials answers 400 with its declared error body', () async {
+    test(
+        'retrieveBetaVaultsCredentials answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveBetaVaultsCredentials', '400');
       await example.expectError(
         400,
@@ -151,7 +165,8 @@ void main() {
 
     test('updateBetaVaultsCredentials', () async {
       final example = MethodExample('updateBetaVaultsCredentials');
-      final actual = await beta_vaults_credentials_methods.updateBetaVaultsCredentials(
+      final actual =
+          await beta_vaults_credentials_methods.updateBetaVaultsCredentials(
         config,
         vaultId: 'vlt_011CZkZDLs7fYzm1hXNPeRjv',
         credentialId: 'vcrd_011CZkZEMt8gZan2iYOQfSkw',
@@ -164,7 +179,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateBetaVaultsCredentials answers 400 with its declared error body', () async {
+    test('updateBetaVaultsCredentials answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateBetaVaultsCredentials', '400');
       await example.expectError(
         400,
@@ -183,7 +199,8 @@ void main() {
 
     test('validateBetaVaultsCredentialsMcpOauth', () async {
       final example = MethodExample('validateBetaVaultsCredentialsMcpOauth');
-      final actual = await beta_vaults_credentials_methods.validateBetaVaultsCredentialsMcpOauth(
+      final actual = await beta_vaults_credentials_methods
+          .validateBetaVaultsCredentialsMcpOauth(
         config,
         vaultId: 'vlt_011CZkZDLs7fYzm1hXNPeRjv',
         credentialId: 'vcrd_011CZkZEMt8gZan2iYOQfSkw',
@@ -193,11 +210,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('validateBetaVaultsCredentialsMcpOauth answers 400 with its declared error body', () async {
-      final example = MethodExample('validateBetaVaultsCredentialsMcpOauth', '400');
+    test(
+        'validateBetaVaultsCredentialsMcpOauth answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('validateBetaVaultsCredentialsMcpOauth', '400');
       await example.expectError(
         400,
-        () => beta_vaults_credentials_methods.validateBetaVaultsCredentialsMcpOauth(
+        () => beta_vaults_credentials_methods
+            .validateBetaVaultsCredentialsMcpOauth(
           config,
           vaultId: 'vlt_011CZkZDLs7fYzm1hXNPeRjv',
           credentialId: 'vcrd_011CZkZEMt8gZan2iYOQfSkw',

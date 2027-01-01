@@ -7,12 +7,15 @@ part of 'shared_beta_managed_agents.dart';
 /// recent version
 class BetaManagedAgentsAgentParams implements SdkJsonModel {
   final BetaManagedAgentsAgentParamsType type;
+
   /// The `agent` ID.
   final String id;
+
   /// The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if specified.
   final int? version;
 
-  const BetaManagedAgentsAgentParams({required this.type, required this.id, this.version});
+  const BetaManagedAgentsAgentParams(
+      {required this.type, required this.id, this.version});
 
   BetaManagedAgentsAgentParams Function({
     BetaManagedAgentsAgentParamsType type,
@@ -24,26 +27,36 @@ class BetaManagedAgentsAgentParams implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? version = sdkOmittedValue,
-  }) => BetaManagedAgentsAgentParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsAgentParamsType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as int?,
-  );
+  }) =>
+      BetaManagedAgentsAgentParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsAgentParamsType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as int?,
+      );
 
   factory BetaManagedAgentsAgentParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsAgentParams(
-    type: sdkRequired<BetaManagedAgentsAgentParamsType>(
-      json['type'] != null ? BetaManagedAgentsAgentParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    version: (json['version'] as num?)?.toInt(),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsAgentParams(
+            type: sdkRequired<BetaManagedAgentsAgentParamsType>(
+              json['type'] != null
+                  ? BetaManagedAgentsAgentParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            version: (json['version'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    if (version case final value?) 'version': value,
-  };
+        'type': type.toJson(),
+        'id': id,
+        if (version case final value?) 'version': value,
+      };
 }

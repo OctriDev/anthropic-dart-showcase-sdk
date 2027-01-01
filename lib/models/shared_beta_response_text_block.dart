@@ -11,7 +11,8 @@ class BetaResponseTextBlock implements SdkJsonModel {
   final String text;
   final BetaResponseTextBlockType type;
 
-  const BetaResponseTextBlock({required this.citations, required this.text, required this.type});
+  const BetaResponseTextBlock(
+      {required this.citations, required this.text, required this.type});
 
   BetaResponseTextBlock Function({
     List<BetaResponseTextBlockCitationsItem>? citations,
@@ -23,28 +24,40 @@ class BetaResponseTextBlock implements SdkJsonModel {
     Object? citations = sdkOmittedValue,
     Object? text = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseTextBlock(
-    citations: identical(
-      citations,
-      sdkOmittedValue,
-    ) ? this.citations : citations as List<BetaResponseTextBlockCitationsItem>?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseTextBlockType,
-  );
+  }) =>
+      BetaResponseTextBlock(
+        citations: identical(
+          citations,
+          sdkOmittedValue,
+        )
+            ? this.citations
+            : citations as List<BetaResponseTextBlockCitationsItem>?,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseTextBlockType,
+      );
 
-  factory BetaResponseTextBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaResponseTextBlock(
-    citations: (json['citations'] as List?)?.map((e) => BetaResponseTextBlockCitationsItem.fromJson(e)).toList(),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    type: sdkRequired<BetaResponseTextBlockType>(
-      json['type'] != null ? BetaResponseTextBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponseTextBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseTextBlock(
+            citations: (json['citations'] as List?)
+                ?.map((e) => BetaResponseTextBlockCitationsItem.fromJson(e))
+                .toList(),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            type: sdkRequired<BetaResponseTextBlockType>(
+              json['type'] != null
+                  ? BetaResponseTextBlockType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'citations': citations?.map((item) => item.toJson()).toList(),
-    'text': text,
-    'type': type.toJson(),
-  };
+        'citations': citations?.map((item) => item.toJson()).toList(),
+        'text': text,
+        'type': type.toJson(),
+      };
 }

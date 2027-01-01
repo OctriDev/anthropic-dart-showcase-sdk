@@ -3,36 +3,46 @@
 
 part of 'shared_request_text.dart';
 
-sealed class RequestTextEditorCodeExecutionToolResultBlockCacheControl extends SdkUnion {
+sealed class RequestTextEditorCodeExecutionToolResultBlockCacheControl
+    extends SdkUnion {
   const RequestTextEditorCodeExecutionToolResultBlockCacheControl();
-  factory RequestTextEditorCodeExecutionToolResultBlockCacheControl.fromJson(Object? json) {
+  factory RequestTextEditorCodeExecutionToolResultBlockCacheControl.fromJson(
+      Object? json) {
     try {
       return RequestTextEditorCodeExecutionToolResultBlockCacheControlEphemeral(
-        CacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
-      return UnknownRequestTextEditorCodeExecutionToolResultBlockCacheControl(json);
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
+      return UnknownRequestTextEditorCodeExecutionToolResultBlockCacheControl(
+          json);
     }
-    throw FormatException("No variant matched for RequestTextEditorCodeExecutionToolResultBlockCacheControl");
+    throw FormatException(
+        "No variant matched for RequestTextEditorCodeExecutionToolResultBlockCacheControl");
   }
 }
 
 final class RequestTextEditorCodeExecutionToolResultBlockCacheControlEphemeral
-  extends RequestTextEditorCodeExecutionToolResultBlockCacheControl {
+    extends RequestTextEditorCodeExecutionToolResultBlockCacheControl {
   final CacheControlEphemeral value;
-  const RequestTextEditorCodeExecutionToolResultBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  const RequestTextEditorCodeExecutionToolResultBlockCacheControlEphemeral(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestTextEditorCodeExecutionToolResultBlockCacheControl] whose `type` names no branch this SDK knows, kept as
 /// received.
 final class UnknownRequestTextEditorCodeExecutionToolResultBlockCacheControl
-  extends RequestTextEditorCodeExecutionToolResultBlockCacheControl {
+    extends RequestTextEditorCodeExecutionToolResultBlockCacheControl {
   final Map<String, dynamic> raw;
-  const UnknownRequestTextEditorCodeExecutionToolResultBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  const UnknownRequestTextEditorCodeExecutionToolResultBlockCacheControl(
+      this.raw);
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class RequestTextEditorCodeExecutionToolResultBlock implements SdkJsonModel {
@@ -41,6 +51,7 @@ class RequestTextEditorCodeExecutionToolResultBlock implements SdkJsonModel {
   final RequestTextEditorCodeExecutionToolResultBlockContent content;
   final String toolUseId;
   final RequestTextEditorCodeExecutionToolResultBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -64,39 +75,61 @@ class RequestTextEditorCodeExecutionToolResultBlock implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? toolUseId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RequestTextEditorCodeExecutionToolResultBlock(
-    cacheControl: identical(cacheControl, sdkOmittedValue) ? this.cacheControl : cacheControl as CacheControlEphemeral?,
-    content: identical(
-      content,
-      sdkOmittedValue,
-    ) ? this.content : content as RequestTextEditorCodeExecutionToolResultBlockContent,
-    toolUseId: identical(toolUseId, sdkOmittedValue) ? this.toolUseId : toolUseId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RequestTextEditorCodeExecutionToolResultBlockType,
-    clear: clear,
-  );
+  }) =>
+      RequestTextEditorCodeExecutionToolResultBlock(
+        cacheControl: identical(cacheControl, sdkOmittedValue)
+            ? this.cacheControl
+            : cacheControl as CacheControlEphemeral?,
+        content: identical(
+          content,
+          sdkOmittedValue,
+        )
+            ? this.content
+            : content as RequestTextEditorCodeExecutionToolResultBlockContent,
+        toolUseId: identical(toolUseId, sdkOmittedValue)
+            ? this.toolUseId
+            : toolUseId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RequestTextEditorCodeExecutionToolResultBlockType,
+        clear: clear,
+      );
 
-  factory RequestTextEditorCodeExecutionToolResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RequestTextEditorCodeExecutionToolResultBlock(
-    cacheControl: json['cache_control'] != null ? CacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    content: sdkRequired<RequestTextEditorCodeExecutionToolResultBlockContent>(
-      json['content'] != null ? RequestTextEditorCodeExecutionToolResultBlockContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    toolUseId: sdkRequired<String>(json['tool_use_id'] as String?, 'tool_use_id'),
-    type: sdkRequired<RequestTextEditorCodeExecutionToolResultBlockType>(
-      json['type'] != null ? RequestTextEditorCodeExecutionToolResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RequestTextEditorCodeExecutionToolResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RequestTextEditorCodeExecutionToolResultBlock(
+            cacheControl: json['cache_control'] != null
+                ? CacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            content: sdkRequired<
+                RequestTextEditorCodeExecutionToolResultBlockContent>(
+              json['content'] != null
+                  ? RequestTextEditorCodeExecutionToolResultBlockContent
+                      .fromJson(json['content'])
+                  : null,
+              'content',
+            ),
+            toolUseId: sdkRequired<String>(
+                json['tool_use_id'] as String?, 'tool_use_id'),
+            type:
+                sdkRequired<RequestTextEditorCodeExecutionToolResultBlockType>(
+              json['type'] != null
+                  ? RequestTextEditorCodeExecutionToolResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    'content': content.toJson(),
-    'tool_use_id': toolUseId,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        'content': content.toJson(),
+        'tool_use_id': toolUseId,
+        'type': type.toJson(),
+      };
 }

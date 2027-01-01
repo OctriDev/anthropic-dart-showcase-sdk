@@ -6,6 +6,7 @@ part of '../anthropic.dart';
 class BetaOrganizationsUsersNamespace {
   final ClientConfig _config;
   BetaOrganizationsUsersNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves an organization member by user ID. Use this endpoint to inspect the member's email address, name,
   /// organization role, and join timestamp. The returned role identifies the member's permissions within the
   /// organization.
@@ -13,7 +14,8 @@ class BetaOrganizationsUsersNamespace {
   /// Retrieve a member of the organization by user ID.
   Future<BetaUser> retrieve(
       {required String userId, RequestOptions? requestOptions}) async {
-    return users_methods_import.retrieveBetaOrganizationsUsers(_config, userId: userId, requestOptions: requestOptions);
+    return users_methods_import.retrieveBetaOrganizationsUsers(_config,
+        userId: userId, requestOptions: requestOptions);
   }
 
   /// Updates an organization member's role. Provide the new `role` in the request body; accepted values depend on the
@@ -39,7 +41,8 @@ class BetaOrganizationsUsersNamespace {
   /// Remove a member from the organization.
   Future<BetaDeleteUserResponse> delete(
       {required String userId, RequestOptions? requestOptions}) async {
-    return users_methods_import.deleteBetaOrganizationsUsers(_config, userId: userId, requestOptions: requestOptions);
+    return users_methods_import.deleteBetaOrganizationsUsers(_config,
+        userId: userId, requestOptions: requestOptions);
   }
 
   /// Lists members of the organization, with cursor-based pagination and optional filters. Use `before_id` or
@@ -64,5 +67,4 @@ class BetaOrganizationsUsersNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

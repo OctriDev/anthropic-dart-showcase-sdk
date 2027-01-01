@@ -6,10 +6,11 @@ part of '../anthropic.dart';
 class BetaOrganizationsMeNamespace {
   final ClientConfig _config;
   BetaOrganizationsMeNamespace(ClientConfig config) : _config = config;
+
   /// Retrieve information about the organization associated with the authenticated API key.
   Future<BetaOrganizationSchema> retrieve(
       {RequestOptions? requestOptions}) async {
-    return me_methods.retrieveBetaOrganizationsMe(_config, requestOptions: requestOptions);
+    return me_methods.retrieveBetaOrganizationsMe(_config,
+        requestOptions: requestOptions);
   }
-
 }

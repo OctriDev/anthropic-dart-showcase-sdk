@@ -7,6 +7,7 @@ class BetaRequestToolSearchToolResultError implements SdkJsonModel {
   final BetaToolSearchToolResultErrorCode errorCode;
   final String? errorMessage;
   final BetaRequestToolSearchToolResultErrorType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -27,31 +28,47 @@ class BetaRequestToolSearchToolResultError implements SdkJsonModel {
     Object? errorCode = sdkOmittedValue,
     Object? errorMessage = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestToolSearchToolResultError(
-    errorCode: identical(errorCode, sdkOmittedValue) ? this.errorCode : errorCode as BetaToolSearchToolResultErrorCode,
-    errorMessage: identical(errorMessage, sdkOmittedValue) ? this.errorMessage : errorMessage as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestToolSearchToolResultErrorType,
-    clear: clear,
-  );
+  }) =>
+      BetaRequestToolSearchToolResultError(
+        errorCode: identical(errorCode, sdkOmittedValue)
+            ? this.errorCode
+            : errorCode as BetaToolSearchToolResultErrorCode,
+        errorMessage: identical(errorMessage, sdkOmittedValue)
+            ? this.errorMessage
+            : errorMessage as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestToolSearchToolResultErrorType,
+        clear: clear,
+      );
 
-  factory BetaRequestToolSearchToolResultError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaRequestToolSearchToolResultError(
-    errorCode: sdkRequired<BetaToolSearchToolResultErrorCode>(
-      json['error_code'] != null ? BetaToolSearchToolResultErrorCode.fromJson(json['error_code'] as String) : null,
-      'error_code',
-    ),
-    errorMessage: json['error_message'] as String?,
-    type: sdkRequired<BetaRequestToolSearchToolResultErrorType>(
-      json['type'] != null ? BetaRequestToolSearchToolResultErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRequestToolSearchToolResultError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestToolSearchToolResultError(
+            errorCode: sdkRequired<BetaToolSearchToolResultErrorCode>(
+              json['error_code'] != null
+                  ? BetaToolSearchToolResultErrorCode.fromJson(
+                      json['error_code'] as String)
+                  : null,
+              'error_code',
+            ),
+            errorMessage: json['error_message'] as String?,
+            type: sdkRequired<BetaRequestToolSearchToolResultErrorType>(
+              json['type'] != null
+                  ? BetaRequestToolSearchToolResultErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'error_message'}),
-    'error_code': errorCode.toJson(),
-    if (errorMessage case final value?) 'error_message': value,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'error_message'}),
+        'error_code': errorCode.toJson(),
+        if (errorMessage case final value?) 'error_message': value,
+        'type': type.toJson(),
+      };
 }

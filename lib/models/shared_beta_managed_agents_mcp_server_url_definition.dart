@@ -9,7 +9,8 @@ class BetaManagedAgentsMCPServerURLDefinition implements SdkJsonModel {
   final String name;
   final String url;
 
-  const BetaManagedAgentsMCPServerURLDefinition({required this.type, required this.name, required this.url});
+  const BetaManagedAgentsMCPServerURLDefinition(
+      {required this.type, required this.name, required this.url});
 
   BetaManagedAgentsMCPServerURLDefinition Function({
     BetaManagedAgentsMCPServerURLDefinitionType type,
@@ -21,26 +22,35 @@ class BetaManagedAgentsMCPServerURLDefinition implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => BetaManagedAgentsMCPServerURLDefinition(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsMCPServerURLDefinitionType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      BetaManagedAgentsMCPServerURLDefinition(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsMCPServerURLDefinitionType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory BetaManagedAgentsMCPServerURLDefinition.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsMCPServerURLDefinition(
-    type: sdkRequired<BetaManagedAgentsMCPServerURLDefinitionType>(
-      json['type'] != null ? BetaManagedAgentsMCPServerURLDefinitionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory BetaManagedAgentsMCPServerURLDefinition.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsMCPServerURLDefinition(
+            type: sdkRequired<BetaManagedAgentsMCPServerURLDefinitionType>(
+              json['type'] != null
+                  ? BetaManagedAgentsMCPServerURLDefinitionType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name,
-    'url': url,
-  };
+        'type': type.toJson(),
+        'name': name,
+        'url': url,
+      };
 }

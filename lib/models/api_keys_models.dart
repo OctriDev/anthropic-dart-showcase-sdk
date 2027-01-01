@@ -6,63 +6,84 @@ part of 'api_keys.dart';
 sealed class BetaApiKeyUpdateParamsName extends SdkUnion {
   const BetaApiKeyUpdateParamsName();
   factory BetaApiKeyUpdateParamsName.fromJson(Object? json) {
-    if (json is String) { return BetaApiKeyUpdateParamsNameString(json); }
+    if (json is String) {
+      return BetaApiKeyUpdateParamsNameString(json);
+    }
     throw FormatException("No variant matched for BetaApiKeyUpdateParamsName");
   }
 }
 
-final class BetaApiKeyUpdateParamsNameString extends BetaApiKeyUpdateParamsName {
+final class BetaApiKeyUpdateParamsNameString
+    extends BetaApiKeyUpdateParamsName {
   final String value;
   const BetaApiKeyUpdateParamsNameString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaApiKeyUpdateParamsStatus extends SdkUnion {
   const BetaApiKeyUpdateParamsStatus();
   factory BetaApiKeyUpdateParamsStatus.fromJson(Object? json) {
     try {
-      return BetaApiKeyUpdateParamsStatusPresetModel(BetaApiKeyUpdateParamsStatusPreset.fromJson(json as String));
+      return BetaApiKeyUpdateParamsStatusPresetModel(
+          BetaApiKeyUpdateParamsStatusPreset.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for BetaApiKeyUpdateParamsStatus");
+    throw FormatException(
+        "No variant matched for BetaApiKeyUpdateParamsStatus");
   }
 }
 
-final class BetaApiKeyUpdateParamsStatusPresetModel extends BetaApiKeyUpdateParamsStatus {
+final class BetaApiKeyUpdateParamsStatusPresetModel
+    extends BetaApiKeyUpdateParamsStatus {
   final BetaApiKeyUpdateParamsStatusPreset value;
   const BetaApiKeyUpdateParamsStatusPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 class BetaApiKeyUpdateParams implements SdkJsonModel {
   /// Name of the API key.
   final String? name;
+
   /// Status of the API key.
   final BetaApiKeyUpdateParamsStatusPreset? status;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
   const BetaApiKeyUpdateParams({this.name, this.status, this.clear = const {}});
 
-  BetaApiKeyUpdateParams Function({String? name, BetaApiKeyUpdateParamsStatusPreset? status}) get copyWith => _copyWith;
+  BetaApiKeyUpdateParams Function(
+      {String? name,
+      BetaApiKeyUpdateParamsStatusPreset? status}) get copyWith => _copyWith;
 
   BetaApiKeyUpdateParams _copyWith({
     Object? name = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => BetaApiKeyUpdateParams(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as BetaApiKeyUpdateParamsStatusPreset?,
-    clear: clear,
-  );
+  }) =>
+      BetaApiKeyUpdateParams(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as BetaApiKeyUpdateParamsStatusPreset?,
+        clear: clear,
+      );
 
-  factory BetaApiKeyUpdateParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaApiKeyUpdateParams(
-    name: json['name'] as String?,
-    status: json['status'] != null ? BetaApiKeyUpdateParamsStatusPreset.fromJson(json['status'] as String) : null,
-  ), json);
+  factory BetaApiKeyUpdateParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaApiKeyUpdateParams(
+            name: json['name'] as String?,
+            status: json['status'] != null
+                ? BetaApiKeyUpdateParamsStatusPreset.fromJson(
+                    json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'name', 'status'}),
-    if (name case final value?) 'name': value,
-    if (status case final value?) 'status': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'name', 'status'}),
+        if (name case final value?) 'name': value,
+        if (status case final value?) 'status': value.toJson(),
+      };
 }

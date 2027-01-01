@@ -4,7 +4,6 @@
 part of 'shared_beta.dart';
 
 final class BetaCurrency {
-
   final String value;
 
   const BetaCurrency._(this.value);
@@ -15,10 +14,13 @@ final class BetaCurrency {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaCurrency && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaCurrency && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

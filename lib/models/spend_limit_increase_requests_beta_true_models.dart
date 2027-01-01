@@ -7,7 +7,8 @@ class BetaSpendLimitIncreaseRequestListResponse implements SdkJsonModel {
   final List<BetaSpendLimitIncreaseRequestSchema> data;
   final String? nextPage;
 
-  const BetaSpendLimitIncreaseRequestListResponse({required this.data, required this.nextPage});
+  const BetaSpendLimitIncreaseRequestListResponse(
+      {required this.data, required this.nextPage});
 
   BetaSpendLimitIncreaseRequestListResponse Function({
     List<BetaSpendLimitIncreaseRequestSchema> data,
@@ -17,50 +18,64 @@ class BetaSpendLimitIncreaseRequestListResponse implements SdkJsonModel {
   BetaSpendLimitIncreaseRequestListResponse _copyWith({
     Object? data = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaSpendLimitIncreaseRequestListResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaSpendLimitIncreaseRequestSchema>,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaSpendLimitIncreaseRequestListResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaSpendLimitIncreaseRequestSchema>,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaSpendLimitIncreaseRequestListResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaSpendLimitIncreaseRequestListResponse(
-    data: sdkRequired<List<BetaSpendLimitIncreaseRequestSchema>>(
-      (json['data'] as List?)?.map(
-        (e) => BetaSpendLimitIncreaseRequestSchema.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'data',
-    ),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaSpendLimitIncreaseRequestListResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaSpendLimitIncreaseRequestListResponse(
+            data: sdkRequired<List<BetaSpendLimitIncreaseRequestSchema>>(
+              (json['data'] as List?)
+                  ?.map((e) => BetaSpendLimitIncreaseRequestSchema.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'next_page': nextPage,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'next_page': nextPage,
+      };
 }
 
 final class ListBetaOrganizationsSpendLimitIncreaseRequestsStatus {
-
   final String value;
 
   const ListBetaOrganizationsSpendLimitIncreaseRequestsStatus._(this.value);
 
-  factory ListBetaOrganizationsSpendLimitIncreaseRequestsStatus.fromJson(String value) =>
-    ListBetaOrganizationsSpendLimitIncreaseRequestsStatus._(value);
+  factory ListBetaOrganizationsSpendLimitIncreaseRequestsStatus.fromJson(
+          String value) =>
+      ListBetaOrganizationsSpendLimitIncreaseRequestsStatus._(value);
 
-  static const approved = ListBetaOrganizationsSpendLimitIncreaseRequestsStatus._('approved');
-  static const denied = ListBetaOrganizationsSpendLimitIncreaseRequestsStatus._('denied');
-  static const pending = ListBetaOrganizationsSpendLimitIncreaseRequestsStatus._('pending');
+  static const approved =
+      ListBetaOrganizationsSpendLimitIncreaseRequestsStatus._('approved');
+  static const denied =
+      ListBetaOrganizationsSpendLimitIncreaseRequestsStatus._('denied');
+  static const pending =
+      ListBetaOrganizationsSpendLimitIncreaseRequestsStatus._('pending');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ListBetaOrganizationsSpendLimitIncreaseRequestsStatus && other.value == value;
+      other is ListBetaOrganizationsSpendLimitIncreaseRequestsStatus &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -8,28 +8,35 @@ sealed class RequestSearchResultBlockCacheControl extends SdkUnion {
   factory RequestSearchResultBlockCacheControl.fromJson(Object? json) {
     try {
       return RequestSearchResultBlockCacheControlEphemeral(
-        CacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownRequestSearchResultBlockCacheControl(json);
     }
-    throw FormatException("No variant matched for RequestSearchResultBlockCacheControl");
+    throw FormatException(
+        "No variant matched for RequestSearchResultBlockCacheControl");
   }
 }
 
-final class RequestSearchResultBlockCacheControlEphemeral extends RequestSearchResultBlockCacheControl {
+final class RequestSearchResultBlockCacheControlEphemeral
+    extends RequestSearchResultBlockCacheControl {
   final CacheControlEphemeral value;
   const RequestSearchResultBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestSearchResultBlockCacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRequestSearchResultBlockCacheControl extends RequestSearchResultBlockCacheControl {
+final class UnknownRequestSearchResultBlockCacheControl
+    extends RequestSearchResultBlockCacheControl {
   final Map<String, dynamic> raw;
   const UnknownRequestSearchResultBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class RequestSearchResultBlock implements SdkJsonModel {
@@ -40,6 +47,7 @@ class RequestSearchResultBlock implements SdkJsonModel {
   final String source;
   final String title;
   final RequestSearchResultBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -69,45 +77,66 @@ class RequestSearchResultBlock implements SdkJsonModel {
     Object? source = sdkOmittedValue,
     Object? title = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RequestSearchResultBlock(
-    cacheControl: identical(cacheControl, sdkOmittedValue) ? this.cacheControl : cacheControl as CacheControlEphemeral?,
-    citations: identical(citations, sdkOmittedValue) ? this.citations : citations as RequestCitationsConfig?,
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<RequestTextBlock>,
-    source: identical(source, sdkOmittedValue) ? this.source : source as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RequestSearchResultBlockType,
-    clear: clear,
-  );
+  }) =>
+      RequestSearchResultBlock(
+        cacheControl: identical(cacheControl, sdkOmittedValue)
+            ? this.cacheControl
+            : cacheControl as CacheControlEphemeral?,
+        citations: identical(citations, sdkOmittedValue)
+            ? this.citations
+            : citations as RequestCitationsConfig?,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<RequestTextBlock>,
+        source:
+            identical(source, sdkOmittedValue) ? this.source : source as String,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RequestSearchResultBlockType,
+        clear: clear,
+      );
 
-  factory RequestSearchResultBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RequestSearchResultBlock(
-    cacheControl: json['cache_control'] != null ? CacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    citations: json['citations'] != null ? RequestCitationsConfig.fromJson(
-      json['citations'] as Map<String, dynamic>
-    ) : null,
-    content: sdkRequired<List<RequestTextBlock>>(
-      (json['content'] as List?)?.map((e) => RequestTextBlock.fromJson(e as Map<String, dynamic>)).toList(),
-      'content',
-    ),
-    source: sdkRequired<String>(json['source'] as String?, 'source'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    type: sdkRequired<RequestSearchResultBlockType>(
-      json['type'] != null ? RequestSearchResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RequestSearchResultBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RequestSearchResultBlock(
+            cacheControl: json['cache_control'] != null
+                ? CacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            citations: json['citations'] != null
+                ? RequestCitationsConfig.fromJson(
+                    json['citations'] as Map<String, dynamic>)
+                : null,
+            content: sdkRequired<List<RequestTextBlock>>(
+              (json['content'] as List?)
+                  ?.map((e) =>
+                      RequestTextBlock.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'content',
+            ),
+            source: sdkRequired<String>(json['source'] as String?, 'source'),
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            type: sdkRequired<RequestSearchResultBlockType>(
+              json['type'] != null
+                  ? RequestSearchResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (citations case final value?) 'citations': value.toJson(),
-    'content': content.map((item) => item.toJson()).toList(),
-    'source': source,
-    'title': title,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (citations case final value?) 'citations': value.toJson(),
+        'content': content.map((item) => item.toJson()).toList(),
+        'source': source,
+        'title': title,
+        'type': type.toJson(),
+      };
 }
 
 class RequestSearchResultLocationCitation implements SdkJsonModel {
@@ -116,14 +145,17 @@ class RequestSearchResultLocationCitation implements SdkJsonModel {
   /// minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not
   /// counted toward input tokens when sent back in subsequent turns.
   final String citedText;
+
   /// Exclusive 0-based end index of the cited block range in the source's `content` array.
   /// Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
   final int endBlockIndex;
+
   /// 0-based index of the cited search result among all `search_result` content blocks in the request, in the order
   /// they appear across messages and tool results.
   /// Counted separately from `document_index`; server-side web search results are not included in this count.
   final int searchResultIndex;
   final String source;
+
   /// 0-based index of the first cited block in the source's `content` array.
   final int startBlockIndex;
   final String? title;
@@ -157,41 +189,66 @@ class RequestSearchResultLocationCitation implements SdkJsonModel {
     Object? startBlockIndex = sdkOmittedValue,
     Object? title = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RequestSearchResultLocationCitation(
-    citedText: identical(citedText, sdkOmittedValue) ? this.citedText : citedText as String,
-    endBlockIndex: identical(endBlockIndex, sdkOmittedValue) ? this.endBlockIndex : endBlockIndex as int,
-    searchResultIndex: identical(
-      searchResultIndex,
-      sdkOmittedValue,
-    ) ? this.searchResultIndex : searchResultIndex as int,
-    source: identical(source, sdkOmittedValue) ? this.source : source as String,
-    startBlockIndex: identical(startBlockIndex, sdkOmittedValue) ? this.startBlockIndex : startBlockIndex as int,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RequestSearchResultLocationCitationType,
-  );
+  }) =>
+      RequestSearchResultLocationCitation(
+        citedText: identical(citedText, sdkOmittedValue)
+            ? this.citedText
+            : citedText as String,
+        endBlockIndex: identical(endBlockIndex, sdkOmittedValue)
+            ? this.endBlockIndex
+            : endBlockIndex as int,
+        searchResultIndex: identical(
+          searchResultIndex,
+          sdkOmittedValue,
+        )
+            ? this.searchResultIndex
+            : searchResultIndex as int,
+        source:
+            identical(source, sdkOmittedValue) ? this.source : source as String,
+        startBlockIndex: identical(startBlockIndex, sdkOmittedValue)
+            ? this.startBlockIndex
+            : startBlockIndex as int,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RequestSearchResultLocationCitationType,
+      );
 
-  factory RequestSearchResultLocationCitation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RequestSearchResultLocationCitation(
-    citedText: sdkRequired<String>(json['cited_text'] as String?, 'cited_text'),
-    endBlockIndex: sdkRequired<int>((json['end_block_index'] as num?)?.toInt(), 'end_block_index'),
-    searchResultIndex: sdkRequired<int>((json['search_result_index'] as num?)?.toInt(), 'search_result_index'),
-    source: sdkRequired<String>(json['source'] as String?, 'source'),
-    startBlockIndex: sdkRequired<int>((json['start_block_index'] as num?)?.toInt(), 'start_block_index'),
-    title: json['title'] as String?,
-    type: sdkRequired<RequestSearchResultLocationCitationType>(
-      json['type'] != null ? RequestSearchResultLocationCitationType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RequestSearchResultLocationCitation.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RequestSearchResultLocationCitation(
+            citedText: sdkRequired<String>(
+                json['cited_text'] as String?, 'cited_text'),
+            endBlockIndex: sdkRequired<int>(
+                (json['end_block_index'] as num?)?.toInt(), 'end_block_index'),
+            searchResultIndex: sdkRequired<int>(
+                (json['search_result_index'] as num?)?.toInt(),
+                'search_result_index'),
+            source: sdkRequired<String>(json['source'] as String?, 'source'),
+            startBlockIndex: sdkRequired<int>(
+                (json['start_block_index'] as num?)?.toInt(),
+                'start_block_index'),
+            title: json['title'] as String?,
+            type: sdkRequired<RequestSearchResultLocationCitationType>(
+              json['type'] != null
+                  ? RequestSearchResultLocationCitationType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cited_text': citedText,
-    'end_block_index': endBlockIndex,
-    'search_result_index': searchResultIndex,
-    'source': source,
-    'start_block_index': startBlockIndex,
-    'title': title,
-    'type': type.toJson(),
-  };
+        'cited_text': citedText,
+        'end_block_index': endBlockIndex,
+        'search_result_index': searchResultIndex,
+        'source': source,
+        'start_block_index': startBlockIndex,
+        'title': title,
+        'type': type.toJson(),
+      };
 }

@@ -9,6 +9,7 @@ class BetaTunnelsNamespace {
   BetaTunnelsNamespace(ClientConfig config) : _config = config {
     certificates = BetaTunnelsCertificatesNamespace(config);
   }
+
   /// Creates a tunnel with a fresh hostname and provisions it for routing MCP server traffic. Supply the
   /// `anthropic-beta` header value `mcp-tunnels-2026-06-22`; tunnel creation is not idempotent, and you must add at
   /// least one CA certificate before the tunnel accepts MCP traffic.
@@ -178,5 +179,4 @@ class BetaTunnelsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

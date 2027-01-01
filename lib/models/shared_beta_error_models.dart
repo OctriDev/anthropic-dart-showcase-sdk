@@ -8,7 +8,8 @@ class BetaErrorResponse implements SdkJsonModel {
   final String? requestId;
   final BetaErrorResponseType type;
 
-  const BetaErrorResponse({required this.error, required this.requestId, required this.type});
+  const BetaErrorResponse(
+      {required this.error, required this.requestId, required this.type});
 
   BetaErrorResponse Function({
     BetaErrorResponseError error,
@@ -20,30 +21,44 @@ class BetaErrorResponse implements SdkJsonModel {
     Object? error = sdkOmittedValue,
     Object? requestId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaErrorResponse(
-    error: identical(error, sdkOmittedValue) ? this.error : error as BetaErrorResponseError,
-    requestId: identical(requestId, sdkOmittedValue) ? this.requestId : requestId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaErrorResponseType,
-  );
+  }) =>
+      BetaErrorResponse(
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as BetaErrorResponseError,
+        requestId: identical(requestId, sdkOmittedValue)
+            ? this.requestId
+            : requestId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaErrorResponseType,
+      );
 
-  factory BetaErrorResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaErrorResponse(
-    error: sdkRequired<BetaErrorResponseError>(
-      json['error'] != null ? BetaErrorResponseError.fromJson(json['error']) : null,
-      'error',
-    ),
-    requestId: json['request_id'] as String?,
-    type: sdkRequired<BetaErrorResponseType>(
-      json['type'] != null ? BetaErrorResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaErrorResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaErrorResponse(
+            error: sdkRequired<BetaErrorResponseError>(
+              json['error'] != null
+                  ? BetaErrorResponseError.fromJson(json['error'])
+                  : null,
+              'error',
+            ),
+            requestId: json['request_id'] as String?,
+            type: sdkRequired<BetaErrorResponseType>(
+              json['type'] != null
+                  ? BetaErrorResponseType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'error': error.toJson(),
-    'request_id': requestId,
-    'type': type.toJson(),
-  };
+        'error': error.toJson(),
+        'request_id': requestId,
+        'type': type.toJson(),
+      };
 }
 
 sealed class BetaErrorResponseError extends SdkUnion {
@@ -51,95 +66,117 @@ sealed class BetaErrorResponseError extends SdkUnion {
   factory BetaErrorResponseError.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaErrorResponseError>(json, [
-        () => BetaErrorResponseErrorInvalidRequest(BetaInvalidRequestError.fromJson(json)),
-        () => BetaErrorResponseErrorAuthentication(BetaAuthenticationError.fromJson(json)),
+        () => BetaErrorResponseErrorInvalidRequest(
+            BetaInvalidRequestError.fromJson(json)),
+        () => BetaErrorResponseErrorAuthentication(
+            BetaAuthenticationError.fromJson(json)),
         () => BetaErrorResponseErrorBilling(BetaBillingError.fromJson(json)),
-        () => BetaErrorResponseErrorPermission(BetaPermissionError.fromJson(json)),
+        () => BetaErrorResponseErrorPermission(
+            BetaPermissionError.fromJson(json)),
         () => BetaErrorResponseErrorNotFound(BetaNotFoundError.fromJson(json)),
-        () => BetaErrorResponseErrorRateLimit(BetaRateLimitError.fromJson(json)),
-        () => BetaErrorResponseErrorGatewayTimeout(BetaGatewayTimeoutError.fromJson(json)),
+        () =>
+            BetaErrorResponseErrorRateLimit(BetaRateLimitError.fromJson(json)),
+        () => BetaErrorResponseErrorGatewayTimeout(
+            BetaGatewayTimeoutError.fromJson(json)),
         () => BetaErrorResponseErrorAPI(BetaAPIError.fromJson(json)),
-        () => BetaErrorResponseErrorOverloaded(BetaOverloadedError.fromJson(json)),
+        () => BetaErrorResponseErrorOverloaded(
+            BetaOverloadedError.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "api_error",
-        "authentication_error",
-        "billing_error",
-        "invalid_request_error",
-        "not_found_error",
-        "overloaded_error",
-        "permission_error",
-        "rate_limit_error",
-        "timeout_error",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "api_error",
+          "authentication_error",
+          "billing_error",
+          "invalid_request_error",
+          "not_found_error",
+          "overloaded_error",
+          "permission_error",
+          "rate_limit_error",
+          "timeout_error",
+        }.contains(json["type"])) {
       return UnknownBetaErrorResponseError(json);
     }
     throw FormatException("No variant matched for BetaErrorResponseError");
   }
 }
 
-final class BetaErrorResponseErrorInvalidRequest extends BetaErrorResponseError {
+final class BetaErrorResponseErrorInvalidRequest
+    extends BetaErrorResponseError {
   final BetaInvalidRequestError value;
   const BetaErrorResponseErrorInvalidRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaErrorResponseErrorAuthentication extends BetaErrorResponseError {
+final class BetaErrorResponseErrorAuthentication
+    extends BetaErrorResponseError {
   final BetaAuthenticationError value;
   const BetaErrorResponseErrorAuthentication(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaErrorResponseErrorBilling extends BetaErrorResponseError {
   final BetaBillingError value;
   const BetaErrorResponseErrorBilling(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaErrorResponseErrorPermission extends BetaErrorResponseError {
   final BetaPermissionError value;
   const BetaErrorResponseErrorPermission(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaErrorResponseErrorNotFound extends BetaErrorResponseError {
   final BetaNotFoundError value;
   const BetaErrorResponseErrorNotFound(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaErrorResponseErrorRateLimit extends BetaErrorResponseError {
   final BetaRateLimitError value;
   const BetaErrorResponseErrorRateLimit(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaErrorResponseErrorGatewayTimeout extends BetaErrorResponseError {
+final class BetaErrorResponseErrorGatewayTimeout
+    extends BetaErrorResponseError {
   final BetaGatewayTimeoutError value;
   const BetaErrorResponseErrorGatewayTimeout(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaErrorResponseErrorAPI extends BetaErrorResponseError {
   final BetaAPIError value;
   const BetaErrorResponseErrorAPI(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaErrorResponseErrorOverloaded extends BetaErrorResponseError {
   final BetaOverloadedError value;
   const BetaErrorResponseErrorOverloaded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaErrorResponseError] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaErrorResponseError extends BetaErrorResponseError {
   final Map<String, dynamic> raw;
   const UnknownBetaErrorResponseError(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

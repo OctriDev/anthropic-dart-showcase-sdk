@@ -7,11 +7,13 @@ part of 'vaults_beta_true.dart';
 class BetaManagedAgentsCreateVaultRequest implements SdkJsonModel {
   /// Human-readable name for the vault. 1-255 characters.
   final String displayName;
+
   /// Arbitrary key-value metadata to attach to the vault. Maximum 16 pairs, keys up to 64 chars, values up to 512
   /// chars.
   final Map<String, String>? metadata;
 
-  const BetaManagedAgentsCreateVaultRequest({required this.displayName, this.metadata});
+  const BetaManagedAgentsCreateVaultRequest(
+      {required this.displayName, this.metadata});
 
   BetaManagedAgentsCreateVaultRequest Function({
     String displayName,
@@ -21,30 +23,41 @@ class BetaManagedAgentsCreateVaultRequest implements SdkJsonModel {
   BetaManagedAgentsCreateVaultRequest _copyWith({
     Object? displayName = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => BetaManagedAgentsCreateVaultRequest(
-    displayName: identical(displayName, sdkOmittedValue) ? this.displayName : displayName as String,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String>?,
-  );
+  }) =>
+      BetaManagedAgentsCreateVaultRequest(
+        displayName: identical(displayName, sdkOmittedValue)
+            ? this.displayName
+            : displayName as String,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String>?,
+      );
 
-  factory BetaManagedAgentsCreateVaultRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsCreateVaultRequest(
-    displayName: sdkRequired<String>(json['display_name'] as String?, 'display_name'),
-    metadata: json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory BetaManagedAgentsCreateVaultRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsCreateVaultRequest(
+            displayName: sdkRequired<String>(
+                json['display_name'] as String?, 'display_name'),
+            metadata: json['metadata'] == null
+                ? null
+                : Map<String, dynamic>.from(json['metadata'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'display_name': displayName,
-    if (metadata case final value?) 'metadata': value,
-  };
+        'display_name': displayName,
+        if (metadata case final value?) 'metadata': value,
+      };
 }
 
 /// Response containing a paginated list of vaults.
 class BetaManagedAgentsListVaultsResponse implements SdkJsonModel {
   /// List of vaults.
   final List<BetaManagedAgentsVault>? data;
+
   /// Pagination token for the next page, or null if no more results.
   final String? nextPage;
 
@@ -58,20 +71,32 @@ class BetaManagedAgentsListVaultsResponse implements SdkJsonModel {
   BetaManagedAgentsListVaultsResponse _copyWith({
     Object? data = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaManagedAgentsListVaultsResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaManagedAgentsVault>?,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaManagedAgentsListVaultsResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaManagedAgentsVault>?,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaManagedAgentsListVaultsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsListVaultsResponse(
-    data: (json['data'] as List?)?.map((e) => BetaManagedAgentsVault.fromJson(e as Map<String, dynamic>)).toList(),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaManagedAgentsListVaultsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsListVaultsResponse(
+            data: (json['data'] as List?)
+                ?.map((e) =>
+                    BetaManagedAgentsVault.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-    if (nextPage case final value?) 'next_page': value,
-  };
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+        if (nextPage case final value?) 'next_page': value,
+      };
 }

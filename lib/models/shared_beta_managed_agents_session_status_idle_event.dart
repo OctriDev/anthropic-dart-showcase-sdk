@@ -6,8 +6,10 @@ part of 'shared_beta_managed_agents.dart';
 /// Indicates the agent has paused and is awaiting user input.
 class BetaManagedAgentsSessionStatusIdleEvent implements SdkJsonModel {
   final BetaManagedAgentsSessionStatusIdleEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// Timestamp of status change.
   final String processedAt;
   final BetaManagedAgentsSessionStatusIdleEventStopReason stopReason;
@@ -31,37 +33,53 @@ class BetaManagedAgentsSessionStatusIdleEvent implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? processedAt = sdkOmittedValue,
     Object? stopReason = sdkOmittedValue,
-  }) => BetaManagedAgentsSessionStatusIdleEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSessionStatusIdleEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String,
-    stopReason: identical(
-      stopReason,
-      sdkOmittedValue,
-    ) ? this.stopReason : stopReason as BetaManagedAgentsSessionStatusIdleEventStopReason,
-  );
+  }) =>
+      BetaManagedAgentsSessionStatusIdleEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSessionStatusIdleEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String,
+        stopReason: identical(
+          stopReason,
+          sdkOmittedValue,
+        )
+            ? this.stopReason
+            : stopReason as BetaManagedAgentsSessionStatusIdleEventStopReason,
+      );
 
-  factory BetaManagedAgentsSessionStatusIdleEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSessionStatusIdleEvent(
-    type: sdkRequired<BetaManagedAgentsSessionStatusIdleEventType>(
-      json['type'] != null ? BetaManagedAgentsSessionStatusIdleEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    processedAt: sdkRequired<String>(json['processed_at'] as String?, 'processed_at'),
-    stopReason: sdkRequired<BetaManagedAgentsSessionStatusIdleEventStopReason>(
-      json['stop_reason'] != null
-        ? BetaManagedAgentsSessionStatusIdleEventStopReason.fromJson(json['stop_reason'])
-        : null,
-      'stop_reason',
-    ),
-  ), json);
+  factory BetaManagedAgentsSessionStatusIdleEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSessionStatusIdleEvent(
+            type: sdkRequired<BetaManagedAgentsSessionStatusIdleEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSessionStatusIdleEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            processedAt: sdkRequired<String>(
+                json['processed_at'] as String?, 'processed_at'),
+            stopReason:
+                sdkRequired<BetaManagedAgentsSessionStatusIdleEventStopReason>(
+              json['stop_reason'] != null
+                  ? BetaManagedAgentsSessionStatusIdleEventStopReason.fromJson(
+                      json['stop_reason'])
+                  : null,
+              'stop_reason',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'processed_at': processedAt,
-    'stop_reason': stopReason.toJson(),
-  };
+        'type': type.toJson(),
+        'id': id,
+        'processed_at': processedAt,
+        'stop_reason': stopReason.toJson(),
+      };
 }

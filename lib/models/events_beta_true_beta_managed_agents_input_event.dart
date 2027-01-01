@@ -8,83 +8,105 @@ sealed class BetaManagedAgentsInputEvent extends SdkUnion {
   factory BetaManagedAgentsInputEvent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaManagedAgentsInputEvent>(json, [
-        () => BetaManagedAgentsInputEventUserMessage(BetaManagedAgentsUserMessageEvent.fromJson(json)),
-        () => BetaManagedAgentsInputEventUserInterrupt(BetaManagedAgentsUserInterruptEvent.fromJson(json)),
+        () => BetaManagedAgentsInputEventUserMessage(
+            BetaManagedAgentsUserMessageEvent.fromJson(json)),
+        () => BetaManagedAgentsInputEventUserInterrupt(
+            BetaManagedAgentsUserInterruptEvent.fromJson(json)),
         () => BetaManagedAgentsInputEventUserToolConfirmation(
-          BetaManagedAgentsUserToolConfirmationEvent.fromJson(json)
-        ),
+            BetaManagedAgentsUserToolConfirmationEvent.fromJson(json)),
         () => BetaManagedAgentsInputEventUserCustomToolResult(
-          BetaManagedAgentsUserCustomToolResultEvent.fromJson(json)
-        ),
-        () => BetaManagedAgentsInputEventUserDefineOutcome(BetaManagedAgentsUserDefineOutcomeEvent.fromJson(json)),
-        () => BetaManagedAgentsInputEventUserToolResult(BetaManagedAgentsUserToolResultEvent.fromJson(json)),
-        () => BetaManagedAgentsInputEventSystemMessage(BetaManagedAgentsSystemMessageEvent.fromJson(json)),
+            BetaManagedAgentsUserCustomToolResultEvent.fromJson(json)),
+        () => BetaManagedAgentsInputEventUserDefineOutcome(
+            BetaManagedAgentsUserDefineOutcomeEvent.fromJson(json)),
+        () => BetaManagedAgentsInputEventUserToolResult(
+            BetaManagedAgentsUserToolResultEvent.fromJson(json)),
+        () => BetaManagedAgentsInputEventSystemMessage(
+            BetaManagedAgentsSystemMessageEvent.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "user.message",
-        "user.interrupt",
-        "user.tool_confirmation",
-        "user.custom_tool_result",
-        "user.define_outcome",
-        "user.tool_result",
-        "system.message",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "user.message",
+          "user.interrupt",
+          "user.tool_confirmation",
+          "user.custom_tool_result",
+          "user.define_outcome",
+          "user.tool_result",
+          "system.message",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsInputEvent(json);
     }
     throw FormatException("No variant matched for BetaManagedAgentsInputEvent");
   }
 }
 
-final class BetaManagedAgentsInputEventUserMessage extends BetaManagedAgentsInputEvent {
+final class BetaManagedAgentsInputEventUserMessage
+    extends BetaManagedAgentsInputEvent {
   final BetaManagedAgentsUserMessageEvent value;
   const BetaManagedAgentsInputEventUserMessage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsInputEventUserInterrupt extends BetaManagedAgentsInputEvent {
+final class BetaManagedAgentsInputEventUserInterrupt
+    extends BetaManagedAgentsInputEvent {
   final BetaManagedAgentsUserInterruptEvent value;
   const BetaManagedAgentsInputEventUserInterrupt(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsInputEventUserToolConfirmation extends BetaManagedAgentsInputEvent {
+final class BetaManagedAgentsInputEventUserToolConfirmation
+    extends BetaManagedAgentsInputEvent {
   final BetaManagedAgentsUserToolConfirmationEvent value;
   const BetaManagedAgentsInputEventUserToolConfirmation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsInputEventUserCustomToolResult extends BetaManagedAgentsInputEvent {
+final class BetaManagedAgentsInputEventUserCustomToolResult
+    extends BetaManagedAgentsInputEvent {
   final BetaManagedAgentsUserCustomToolResultEvent value;
   const BetaManagedAgentsInputEventUserCustomToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsInputEventUserDefineOutcome extends BetaManagedAgentsInputEvent {
+final class BetaManagedAgentsInputEventUserDefineOutcome
+    extends BetaManagedAgentsInputEvent {
   final BetaManagedAgentsUserDefineOutcomeEvent value;
   const BetaManagedAgentsInputEventUserDefineOutcome(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsInputEventUserToolResult extends BetaManagedAgentsInputEvent {
+final class BetaManagedAgentsInputEventUserToolResult
+    extends BetaManagedAgentsInputEvent {
   final BetaManagedAgentsUserToolResultEvent value;
   const BetaManagedAgentsInputEventUserToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsInputEventSystemMessage extends BetaManagedAgentsInputEvent {
+final class BetaManagedAgentsInputEventSystemMessage
+    extends BetaManagedAgentsInputEvent {
   final BetaManagedAgentsSystemMessageEvent value;
   const BetaManagedAgentsInputEventSystemMessage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsInputEvent] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsInputEvent extends BetaManagedAgentsInputEvent {
+final class UnknownBetaManagedAgentsInputEvent
+    extends BetaManagedAgentsInputEvent {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsInputEvent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

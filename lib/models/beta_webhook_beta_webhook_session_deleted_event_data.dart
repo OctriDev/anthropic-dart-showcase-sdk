@@ -5,6 +5,7 @@ part of 'beta_webhook_beta_webhook_session.dart';
 
 class BetaWebhookSessionDeletedEventData implements SdkJsonModel {
   final BetaWebhookSessionDeletedEventDataType type;
+
   /// ID of the session that triggered the event.
   final String id;
   final String organizationId;
@@ -29,29 +30,44 @@ class BetaWebhookSessionDeletedEventData implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? organizationId = sdkOmittedValue,
     Object? workspaceId = sdkOmittedValue,
-  }) => BetaWebhookSessionDeletedEventData(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWebhookSessionDeletedEventDataType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    organizationId: identical(organizationId, sdkOmittedValue) ? this.organizationId : organizationId as String,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String,
-  );
+  }) =>
+      BetaWebhookSessionDeletedEventData(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWebhookSessionDeletedEventDataType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        organizationId: identical(organizationId, sdkOmittedValue)
+            ? this.organizationId
+            : organizationId as String,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String,
+      );
 
-  factory BetaWebhookSessionDeletedEventData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaWebhookSessionDeletedEventData(
-    type: sdkRequired<BetaWebhookSessionDeletedEventDataType>(
-      json['type'] != null ? BetaWebhookSessionDeletedEventDataType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    organizationId: sdkRequired<String>(json['organization_id'] as String?, 'organization_id'),
-    workspaceId: sdkRequired<String>(json['workspace_id'] as String?, 'workspace_id'),
-  ), json);
+  factory BetaWebhookSessionDeletedEventData.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebhookSessionDeletedEventData(
+            type: sdkRequired<BetaWebhookSessionDeletedEventDataType>(
+              json['type'] != null
+                  ? BetaWebhookSessionDeletedEventDataType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            organizationId: sdkRequired<String>(
+                json['organization_id'] as String?, 'organization_id'),
+            workspaceId: sdkRequired<String>(
+                json['workspace_id'] as String?, 'workspace_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'organization_id': organizationId,
-    'workspace_id': workspaceId,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'organization_id': organizationId,
+        'workspace_id': workspaceId,
+      };
 }

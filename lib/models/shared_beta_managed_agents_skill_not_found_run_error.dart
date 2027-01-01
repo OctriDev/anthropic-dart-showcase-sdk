@@ -6,10 +6,12 @@ part of 'shared_beta_managed_agents.dart';
 /// A skill referenced by the deployment's agent no longer exists.
 class BetaManagedAgentsSkillNotFoundRunError implements SdkJsonModel {
   final BetaManagedAgentsSkillNotFoundRunErrorType type;
+
   /// Human-readable error description.
   final String message;
 
-  const BetaManagedAgentsSkillNotFoundRunError({required this.type, required this.message});
+  const BetaManagedAgentsSkillNotFoundRunError(
+      {required this.type, required this.message});
 
   BetaManagedAgentsSkillNotFoundRunError Function({
     BetaManagedAgentsSkillNotFoundRunErrorType type,
@@ -19,23 +21,34 @@ class BetaManagedAgentsSkillNotFoundRunError implements SdkJsonModel {
   BetaManagedAgentsSkillNotFoundRunError _copyWith({
     Object? type = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => BetaManagedAgentsSkillNotFoundRunError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSkillNotFoundRunErrorType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  }) =>
+      BetaManagedAgentsSkillNotFoundRunError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSkillNotFoundRunErrorType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory BetaManagedAgentsSkillNotFoundRunError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSkillNotFoundRunError(
-    type: sdkRequired<BetaManagedAgentsSkillNotFoundRunErrorType>(
-      json['type'] != null ? BetaManagedAgentsSkillNotFoundRunErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory BetaManagedAgentsSkillNotFoundRunError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSkillNotFoundRunError(
+            type: sdkRequired<BetaManagedAgentsSkillNotFoundRunErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSkillNotFoundRunErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'message': message,
-  };
+        'type': type.toJson(),
+        'message': message,
+      };
 }

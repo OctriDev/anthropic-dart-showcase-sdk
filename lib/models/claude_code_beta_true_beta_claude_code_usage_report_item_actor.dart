@@ -7,40 +7,53 @@ sealed class BetaClaudeCodeUsageReportItemActor extends SdkUnion {
   const BetaClaudeCodeUsageReportItemActor();
   factory BetaClaudeCodeUsageReportItemActor.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaClaudeCodeUsageReportItemActor>(json, [
-        () => BetaClaudeCodeUsageReportItemActorUser(BetaClaudeCodeUserActor.fromJson(json)),
-        () => BetaClaudeCodeUsageReportItemActorApi(BetaClaudeCodeApiActor.fromJson(json)),
+      final closest =
+          sdkClosestMember<BetaClaudeCodeUsageReportItemActor>(json, [
+        () => BetaClaudeCodeUsageReportItemActorUser(
+            BetaClaudeCodeUserActor.fromJson(json)),
+        () => BetaClaudeCodeUsageReportItemActorApi(
+            BetaClaudeCodeApiActor.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "api_actor",
-        "user_actor",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "api_actor",
+          "user_actor",
+        }.contains(json["type"])) {
       return UnknownBetaClaudeCodeUsageReportItemActor(json);
     }
-    throw FormatException("No variant matched for BetaClaudeCodeUsageReportItemActor");
+    throw FormatException(
+        "No variant matched for BetaClaudeCodeUsageReportItemActor");
   }
 }
 
-final class BetaClaudeCodeUsageReportItemActorUser extends BetaClaudeCodeUsageReportItemActor {
+final class BetaClaudeCodeUsageReportItemActorUser
+    extends BetaClaudeCodeUsageReportItemActor {
   final BetaClaudeCodeUserActor value;
   const BetaClaudeCodeUsageReportItemActorUser(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaClaudeCodeUsageReportItemActorApi extends BetaClaudeCodeUsageReportItemActor {
+final class BetaClaudeCodeUsageReportItemActorApi
+    extends BetaClaudeCodeUsageReportItemActor {
   final BetaClaudeCodeApiActor value;
   const BetaClaudeCodeUsageReportItemActorApi(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaClaudeCodeUsageReportItemActor] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaClaudeCodeUsageReportItemActor extends BetaClaudeCodeUsageReportItemActor {
+final class UnknownBetaClaudeCodeUsageReportItemActor
+    extends BetaClaudeCodeUsageReportItemActor {
   final Map<String, dynamic> raw;
   const UnknownBetaClaudeCodeUsageReportItemActor(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

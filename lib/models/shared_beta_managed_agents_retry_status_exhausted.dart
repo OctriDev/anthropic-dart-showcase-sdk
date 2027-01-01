@@ -9,26 +9,34 @@ class BetaManagedAgentsRetryStatusExhausted implements SdkJsonModel {
 
   const BetaManagedAgentsRetryStatusExhausted({required this.type});
 
-  BetaManagedAgentsRetryStatusExhausted Function({
-    BetaManagedAgentsRetryStatusExhaustedType type
-  }) get copyWith => _copyWith;
+  BetaManagedAgentsRetryStatusExhausted Function(
+          {BetaManagedAgentsRetryStatusExhaustedType type})
+      get copyWith => _copyWith;
 
   BetaManagedAgentsRetryStatusExhausted _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaManagedAgentsRetryStatusExhausted(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsRetryStatusExhaustedType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaManagedAgentsRetryStatusExhausted(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsRetryStatusExhaustedType,
+      );
 
-  factory BetaManagedAgentsRetryStatusExhausted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsRetryStatusExhausted(
-    type: sdkRequired<BetaManagedAgentsRetryStatusExhaustedType>(
-      json['type'] != null ? BetaManagedAgentsRetryStatusExhaustedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaManagedAgentsRetryStatusExhausted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsRetryStatusExhausted(
+            type: sdkRequired<BetaManagedAgentsRetryStatusExhaustedType>(
+              json['type'] != null
+                  ? BetaManagedAgentsRetryStatusExhaustedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

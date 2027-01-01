@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_user_profiles.dart' as beta_user_profiles_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_user_profiles.dart'
+    as beta_user_profiles_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -23,7 +25,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createBetaUserProfiles answers 400 with its declared error body', () async {
+    test('createBetaUserProfiles answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createBetaUserProfiles', '400');
       await example.expectError(
         400,
@@ -41,7 +44,8 @@ void main() {
 
     test('createBetaUserProfilesEnrollmentUrl', () async {
       final example = MethodExample('createBetaUserProfilesEnrollmentUrl');
-      final actual = await beta_user_profiles_methods.createBetaUserProfilesEnrollmentUrl(
+      final actual =
+          await beta_user_profiles_methods.createBetaUserProfilesEnrollmentUrl(
         config,
         userProfileId: 'uprof_011CZkZCu8hGbp5mYRQgUmz9',
         anthropicBeta: ['anthropic-beta'],
@@ -49,8 +53,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createBetaUserProfilesEnrollmentUrl answers 400 with its declared error body', () async {
-      final example = MethodExample('createBetaUserProfilesEnrollmentUrl', '400');
+    test(
+        'createBetaUserProfilesEnrollmentUrl answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('createBetaUserProfilesEnrollmentUrl', '400');
       await example.expectError(
         400,
         () => beta_user_profiles_methods.createBetaUserProfilesEnrollmentUrl(
@@ -74,7 +81,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaUserProfiles answers 400 with its declared error body', () async {
+    test('listBetaUserProfiles answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listBetaUserProfiles', '400');
       await example.expectError(
         400,
@@ -99,7 +107,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaUserProfiles answers 400 with its declared error body', () async {
+    test('retrieveBetaUserProfiles answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveBetaUserProfiles', '400');
       await example.expectError(
         400,
@@ -126,7 +135,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateBetaUserProfiles answers 400 with its declared error body', () async {
+    test('updateBetaUserProfiles answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateBetaUserProfiles', '400');
       await example.expectError(
         400,

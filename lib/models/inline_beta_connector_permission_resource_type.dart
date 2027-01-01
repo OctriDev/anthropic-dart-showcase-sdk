@@ -10,14 +10,18 @@ enum BetaConnectorPermissionResourceType {
 
   static BetaConnectorPermissionResourceType fromJson(String value) {
     switch (value) {
-      case 'connector': return BetaConnectorPermissionResourceType.connector;
-      default: throw ArgumentError('Unknown BetaConnectorPermissionResourceType: $value');
+      case 'connector':
+        return BetaConnectorPermissionResourceType.connector;
+      default:
+        throw ArgumentError(
+            'Unknown BetaConnectorPermissionResourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaConnectorPermissionResourceType.connector: return 'connector';
+      case BetaConnectorPermissionResourceType.connector:
+        return 'connector';
     }
   }
 
@@ -31,14 +35,18 @@ enum BetaConnectorScopePermissionResourceType {
 
   static BetaConnectorScopePermissionResourceType fromJson(String value) {
     switch (value) {
-      case 'connector_scope': return BetaConnectorScopePermissionResourceType.connectorScope;
-      default: throw ArgumentError('Unknown BetaConnectorScopePermissionResourceType: $value');
+      case 'connector_scope':
+        return BetaConnectorScopePermissionResourceType.connectorScope;
+      default:
+        throw ArgumentError(
+            'Unknown BetaConnectorScopePermissionResourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaConnectorScopePermissionResourceType.connectorScope: return 'connector_scope';
+      case BetaConnectorScopePermissionResourceType.connectorScope:
+        return 'connector_scope';
     }
   }
 
@@ -52,14 +60,18 @@ enum BetaConnectorToolPermissionResourceType {
 
   static BetaConnectorToolPermissionResourceType fromJson(String value) {
     switch (value) {
-      case 'connector_tool': return BetaConnectorToolPermissionResourceType.connectorTool;
-      default: throw ArgumentError('Unknown BetaConnectorToolPermissionResourceType: $value');
+      case 'connector_tool':
+        return BetaConnectorToolPermissionResourceType.connectorTool;
+      default:
+        throw ArgumentError(
+            'Unknown BetaConnectorToolPermissionResourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaConnectorToolPermissionResourceType.connectorTool: return 'connector_tool';
+      case BetaConnectorToolPermissionResourceType.connectorTool:
+        return 'connector_tool';
     }
   }
 
@@ -69,24 +81,27 @@ enum BetaConnectorToolPermissionResourceType {
 
 /// Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined)
 final class BetaContainerSkillType {
-
   final String value;
 
   const BetaContainerSkillType._(this.value);
 
-  factory BetaContainerSkillType.fromJson(String value) => BetaContainerSkillType._(value);
+  factory BetaContainerSkillType.fromJson(String value) =>
+      BetaContainerSkillType._(value);
 
   static const anthropic = BetaContainerSkillType._('anthropic');
   static const custom = BetaContainerSkillType._('custom');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaContainerSkillType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaContainerSkillType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum BetaContentBlockDeltaEventType {
@@ -94,14 +109,17 @@ enum BetaContentBlockDeltaEventType {
 
   static BetaContentBlockDeltaEventType fromJson(String value) {
     switch (value) {
-      case 'content_block_delta': return BetaContentBlockDeltaEventType.contentBlockDelta;
-      default: throw ArgumentError('Unknown BetaContentBlockDeltaEventType: $value');
+      case 'content_block_delta':
+        return BetaContentBlockDeltaEventType.contentBlockDelta;
+      default:
+        throw ArgumentError('Unknown BetaContentBlockDeltaEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaContentBlockDeltaEventType.contentBlockDelta: return 'content_block_delta';
+      case BetaContentBlockDeltaEventType.contentBlockDelta:
+        return 'content_block_delta';
     }
   }
 
@@ -114,14 +132,17 @@ enum BetaContentBlockSourceType {
 
   static BetaContentBlockSourceType fromJson(String value) {
     switch (value) {
-      case 'content': return BetaContentBlockSourceType.content;
-      default: throw ArgumentError('Unknown BetaContentBlockSourceType: $value');
+      case 'content':
+        return BetaContentBlockSourceType.content;
+      default:
+        throw ArgumentError('Unknown BetaContentBlockSourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaContentBlockSourceType.content: return 'content';
+      case BetaContentBlockSourceType.content:
+        return 'content';
     }
   }
 
@@ -134,14 +155,17 @@ enum BetaContentBlockStartEventType {
 
   static BetaContentBlockStartEventType fromJson(String value) {
     switch (value) {
-      case 'content_block_start': return BetaContentBlockStartEventType.contentBlockStart;
-      default: throw ArgumentError('Unknown BetaContentBlockStartEventType: $value');
+      case 'content_block_start':
+        return BetaContentBlockStartEventType.contentBlockStart;
+      default:
+        throw ArgumentError('Unknown BetaContentBlockStartEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaContentBlockStartEventType.contentBlockStart: return 'content_block_start';
+      case BetaContentBlockStartEventType.contentBlockStart:
+        return 'content_block_start';
     }
   }
 
@@ -154,14 +178,17 @@ enum BetaContentBlockStopEventType {
 
   static BetaContentBlockStopEventType fromJson(String value) {
     switch (value) {
-      case 'content_block_stop': return BetaContentBlockStopEventType.contentBlockStop;
-      default: throw ArgumentError('Unknown BetaContentBlockStopEventType: $value');
+      case 'content_block_stop':
+        return BetaContentBlockStopEventType.contentBlockStop;
+      default:
+        throw ArgumentError('Unknown BetaContentBlockStopEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaContentBlockStopEventType.contentBlockStop: return 'content_block_stop';
+      case BetaContentBlockStopEventType.contentBlockStop:
+        return 'content_block_stop';
     }
   }
 
@@ -171,24 +198,27 @@ enum BetaContentBlockStopEventType {
 
 /// Type of the actor that created the object.
 final class BetaCreatedByType {
-
   final String value;
 
   const BetaCreatedByType._(this.value);
 
-  factory BetaCreatedByType.fromJson(String value) => BetaCreatedByType._(value);
+  factory BetaCreatedByType.fromJson(String value) =>
+      BetaCreatedByType._(value);
 
   static const serviceAccount = BetaCreatedByType._('service_account');
   static const user = BetaCreatedByType._('user');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaCreatedByType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaCreatedByType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Role for the invited User.
@@ -196,51 +226,59 @@ final class BetaCreatedByType {
 /// `billing`, and `claude_code_user`; `admin` cannot be assigned through the API. Claude Enterprise organizations
 /// accept `user` and `managed`.
 final class BetaCreateInviteParamsRole {
-
   final String value;
 
   const BetaCreateInviteParamsRole._(this.value);
 
-  factory BetaCreateInviteParamsRole.fromJson(String value) => BetaCreateInviteParamsRole._(value);
+  factory BetaCreateInviteParamsRole.fromJson(String value) =>
+      BetaCreateInviteParamsRole._(value);
 
   static const billing = BetaCreateInviteParamsRole._('billing');
-  static const claudeCodeUser = BetaCreateInviteParamsRole._('claude_code_user');
+  static const claudeCodeUser =
+      BetaCreateInviteParamsRole._('claude_code_user');
   static const developer = BetaCreateInviteParamsRole._('developer');
   static const managed = BetaCreateInviteParamsRole._('managed');
   static const user = BetaCreateInviteParamsRole._('user');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaCreateInviteParamsRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaCreateInviteParamsRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Determines whether to use priority capacity (if available) or standard capacity for this request.
 /// Anthropic offers different levels of service for your API requests. See
 /// [service-tiers](https://platform.claude.com/docs/en/api/service-tiers) for details.
 final class BetaCreateMessageParamsServiceTier {
-
   final String value;
 
   const BetaCreateMessageParamsServiceTier._(this.value);
 
-  factory BetaCreateMessageParamsServiceTier.fromJson(String value) => BetaCreateMessageParamsServiceTier._(value);
+  factory BetaCreateMessageParamsServiceTier.fromJson(String value) =>
+      BetaCreateMessageParamsServiceTier._(value);
 
   static const auto = BetaCreateMessageParamsServiceTier._('auto');
-  static const standardOnly = BetaCreateMessageParamsServiceTier._('standard_only');
+  static const standardOnly =
+      BetaCreateMessageParamsServiceTier._('standard_only');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaCreateMessageParamsServiceTier && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaCreateMessageParamsServiceTier && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum Default {
@@ -248,14 +286,17 @@ enum Default {
 
   static Default fromJson(String value) {
     switch (value) {
-      case 'default': return Default.default_;
-      default: throw ArgumentError('Unknown Default: $value');
+      case 'default':
+        return Default.default_;
+      default:
+        throw ArgumentError('Unknown Default: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case Default.default_: return 'default';
+      case Default.default_:
+        return 'default';
     }
   }
 
@@ -268,14 +309,17 @@ enum Unrestricted {
 
   static Unrestricted fromJson(String value) {
     switch (value) {
-      case 'unrestricted': return Unrestricted.unrestricted;
-      default: throw ArgumentError('Unknown Unrestricted: $value');
+      case 'unrestricted':
+        return Unrestricted.unrestricted;
+      default:
+        throw ArgumentError('Unknown Unrestricted: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case Unrestricted.unrestricted: return 'unrestricted';
+      case Unrestricted.unrestricted:
+        return 'unrestricted';
     }
   }
 

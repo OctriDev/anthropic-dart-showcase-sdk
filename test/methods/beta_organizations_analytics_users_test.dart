@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_organizations_analytics_users.dart' as beta_organizations_analytics_users_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_organizations_analytics_users.dart'
+    as beta_organizations_analytics_users_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,14 +13,17 @@ void main() {
   groupMethodTests('beta_organizations_analytics_users', (config) {
     test('listBetaOrganizationsAnalyticsUsers', () async {
       final example = MethodExample('listBetaOrganizationsAnalyticsUsers');
-      final actual = await beta_organizations_analytics_users_methods.listBetaOrganizationsAnalyticsUsers(
+      final actual = await beta_organizations_analytics_users_methods
+          .listBetaOrganizationsAnalyticsUsers(
         config,
         date: '2024-01-01',
         startingDate: '2024-01-01',
         endingDate: '2024-01-01',
         limit: 1,
         page: 'page',
-        groupBy: [ListBetaOrganizationsAnalyticsUsersGroupBy.fromJson('rbac_group_id')],
+        groupBy: [
+          ListBetaOrganizationsAnalyticsUsersGroupBy.fromJson('rbac_group_id')
+        ],
         filter: ['filter[]'],
         orderBy: 'order_by',
         order: 'asc',
@@ -26,18 +31,24 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaOrganizationsAnalyticsUsers answers 400 with its declared error body', () async {
-      final example = MethodExample('listBetaOrganizationsAnalyticsUsers', '400');
+    test(
+        'listBetaOrganizationsAnalyticsUsers answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('listBetaOrganizationsAnalyticsUsers', '400');
       await example.expectError(
         400,
-        () => beta_organizations_analytics_users_methods.listBetaOrganizationsAnalyticsUsers(
+        () => beta_organizations_analytics_users_methods
+            .listBetaOrganizationsAnalyticsUsers(
           config,
           date: '2024-01-01',
           startingDate: '2024-01-01',
           endingDate: '2024-01-01',
           limit: 1,
           page: 'page',
-          groupBy: [ListBetaOrganizationsAnalyticsUsersGroupBy.fromJson('rbac_group_id')],
+          groupBy: [
+            ListBetaOrganizationsAnalyticsUsersGroupBy.fromJson('rbac_group_id')
+          ],
           filter: ['filter[]'],
           orderBy: 'order_by',
           order: 'asc',

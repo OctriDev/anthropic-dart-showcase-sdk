@@ -39,25 +39,42 @@ Future<MessageBatch> createMessagesBatches(ClientConfig config,
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'createMessagesBatches',
-          fromJsonRaw: (value) => MessageBatch.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              MessageBatch.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -90,27 +107,45 @@ Future<ListResponseMessageBatch> listMessagesBatches(ClientConfig config,
           'GET', '/v1/messages/batches',
           config: config,
           query: {'before_id': beforeId, 'after_id': afterId, 'limit': limit},
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-workspace-id': anthropicWorkspaceId}),
+          extraHeaders: SdkUtils.serializeHeaders(
+              {'anthropic-workspace-id': anthropicWorkspaceId}),
           operationId: 'listMessagesBatches',
-          fromJsonRaw: (value) => ListResponseMessageBatch.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListResponseMessageBatch.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -129,32 +164,35 @@ Future<MessageBatch> retrieveMessagesBatches(ClientConfig config,
     {required String messageBatchId,
     String? anthropicWorkspaceId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<MessageBatch>('GET',
+  return (await sdkRequest<MessageBatch>(
+          'GET',
           '/v1/messages/batches'
               '/${SdkUtils.pathSegment('message_batch_id', messageBatchId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-workspace-id': anthropicWorkspaceId}),
+          extraHeaders: SdkUtils.serializeHeaders(
+              {'anthropic-workspace-id': anthropicWorkspaceId}),
           operationId: 'retrieveMessagesBatches',
-          fromJsonRaw: (value) => MessageBatch.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              MessageBatch.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '529': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -172,32 +210,35 @@ Future<DeleteMessageBatchResponse> deleteMessagesBatches(ClientConfig config,
     {required String messageBatchId,
     String? anthropicWorkspaceId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeleteMessageBatchResponse>('DELETE',
+  return (await sdkRequest<DeleteMessageBatchResponse>(
+          'DELETE',
           '/v1/messages/batches'
               '/${SdkUtils.pathSegment('message_batch_id', messageBatchId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-workspace-id': anthropicWorkspaceId}),
+          extraHeaders: SdkUtils.serializeHeaders(
+              {'anthropic-workspace-id': anthropicWorkspaceId}),
           operationId: 'deleteMessagesBatches',
-          fromJsonRaw: (value) => DeleteMessageBatchResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DeleteMessageBatchResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '529': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -218,32 +259,35 @@ Future<MessageBatch> cancelMessagesBatches(ClientConfig config,
     {required String messageBatchId,
     String? anthropicWorkspaceId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<MessageBatch>('POST',
+  return (await sdkRequest<MessageBatch>(
+          'POST',
           '/v1/messages/batches'
               '/${SdkUtils.pathSegment('message_batch_id', messageBatchId)}/cancel',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-workspace-id': anthropicWorkspaceId}),
+          extraHeaders: SdkUtils.serializeHeaders(
+              {'anthropic-workspace-id': anthropicWorkspaceId}),
           operationId: 'cancelMessagesBatches',
-          fromJsonRaw: (value) => MessageBatch.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              MessageBatch.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '529': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -258,36 +302,39 @@ Future<MessageBatch> cancelMessagesBatches(ClientConfig config,
 ///   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
 ///   on more than one Workspace. A credential that belongs to a specific
 ///   Workspace may omit it; if sent, it must match that Workspace.
-Future<MessageBatchIndividualResponse>
-    resultsMessagesBatches(ClientConfig config,
-        {required String messageBatchId,
-        String? anthropicWorkspaceId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<MessageBatchIndividualResponse>('GET',
+Future<MessageBatchIndividualResponse> resultsMessagesBatches(
+    ClientConfig config,
+    {required String messageBatchId,
+    String? anthropicWorkspaceId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<MessageBatchIndividualResponse>(
+          'GET',
           '/v1/messages/batches'
               '/${SdkUtils.pathSegment('message_batch_id', messageBatchId)}/results',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-workspace-id': anthropicWorkspaceId}),
+          extraHeaders: SdkUtils.serializeHeaders(
+              {'anthropic-workspace-id': anthropicWorkspaceId}),
           operationId: 'resultsMessagesBatches',
-          fromJsonRaw: (value) => MessageBatchIndividualResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => MessageBatchIndividualResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '529': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

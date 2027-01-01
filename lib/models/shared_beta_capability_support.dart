@@ -12,16 +12,23 @@ class BetaCapabilitySupport implements SdkJsonModel {
 
   BetaCapabilitySupport Function({bool supported}) get copyWith => _copyWith;
 
-  BetaCapabilitySupport _copyWith({Object? supported = sdkOmittedValue}) => BetaCapabilitySupport(
-    supported: identical(supported, sdkOmittedValue) ? this.supported : supported as bool,
-  );
+  BetaCapabilitySupport _copyWith({Object? supported = sdkOmittedValue}) =>
+      BetaCapabilitySupport(
+        supported: identical(supported, sdkOmittedValue)
+            ? this.supported
+            : supported as bool,
+      );
 
-  factory BetaCapabilitySupport.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaCapabilitySupport(
-    supported: sdkRequired<bool>(json['supported'] as bool?, 'supported'),
-  ), json);
+  factory BetaCapabilitySupport.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaCapabilitySupport(
+            supported:
+                sdkRequired<bool>(json['supported'] as bool?, 'supported'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'supported': supported,
-  };
+        'supported': supported,
+      };
 }

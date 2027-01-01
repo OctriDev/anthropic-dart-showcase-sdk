@@ -5,14 +5,21 @@ part of 'users_beta_true.dart';
 
 class BetaListResponseUser implements SdkJsonModel {
   final List<BetaUser> data;
+
   /// First ID in the `data` list. Can be used as the `before_id` for the previous page.
   final String? firstId;
+
   /// Indicates if there are more results in the requested page direction.
   final bool hasMore;
+
   /// Last ID in the `data` list. Can be used as the `after_id` for the next page.
   final String? lastId;
 
-  const BetaListResponseUser({required this.data, required this.firstId, required this.hasMore, required this.lastId});
+  const BetaListResponseUser(
+      {required this.data,
+      required this.firstId,
+      required this.hasMore,
+      required this.lastId});
 
   BetaListResponseUser Function({
     List<BetaUser> data,
@@ -26,28 +33,42 @@ class BetaListResponseUser implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
-  }) => BetaListResponseUser(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaUser>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-  );
+  }) =>
+      BetaListResponseUser(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaUser>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+      );
 
-  factory BetaListResponseUser.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaListResponseUser(
-    data: sdkRequired<List<BetaUser>>(
-      (json['data'] as List?)?.map((e) => BetaUser.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: json['first_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-    lastId: json['last_id'] as String?,
-  ), json);
+  factory BetaListResponseUser.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaListResponseUser(
+            data: sdkRequired<List<BetaUser>>(
+              (json['data'] as List?)
+                  ?.map((e) => BetaUser.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId: json['first_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+            lastId: json['last_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'has_more': hasMore,
-    'last_id': lastId,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'has_more': hasMore,
+        'last_id': lastId,
+      };
 }

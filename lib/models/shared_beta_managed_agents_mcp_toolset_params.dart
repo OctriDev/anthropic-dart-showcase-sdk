@@ -6,12 +6,16 @@ part of 'shared_beta_managed_agents.dart';
 /// Configuration for tools from an MCP server defined in `mcp_servers`.
 class BetaManagedAgentsMCPToolsetParams implements SdkJsonModel {
   final BetaManagedAgentsMCPToolsetParamsType type;
+
   /// Name of the MCP server. Must match a server name from the mcp_servers array. 1-255 characters.
   final String mcpServerName;
+
   /// Default configuration for all tools from this server.
   final BetaManagedAgentsMCPToolsetDefaultConfigParams? defaultConfig;
+
   /// Per-tool configuration overrides.
   final List<BetaManagedAgentsMCPToolConfigParams>? configs;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -35,41 +39,60 @@ class BetaManagedAgentsMCPToolsetParams implements SdkJsonModel {
     Object? mcpServerName = sdkOmittedValue,
     Object? defaultConfig = sdkOmittedValue,
     Object? configs = sdkOmittedValue,
-  }) => BetaManagedAgentsMCPToolsetParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsMCPToolsetParamsType,
-    mcpServerName: identical(mcpServerName, sdkOmittedValue) ? this.mcpServerName : mcpServerName as String,
-    defaultConfig: identical(
-      defaultConfig,
-      sdkOmittedValue,
-    ) ? this.defaultConfig : defaultConfig as BetaManagedAgentsMCPToolsetDefaultConfigParams?,
-    configs: identical(
-      configs,
-      sdkOmittedValue,
-    ) ? this.configs : configs as List<BetaManagedAgentsMCPToolConfigParams>?,
-    clear: clear,
-  );
+  }) =>
+      BetaManagedAgentsMCPToolsetParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsMCPToolsetParamsType,
+        mcpServerName: identical(mcpServerName, sdkOmittedValue)
+            ? this.mcpServerName
+            : mcpServerName as String,
+        defaultConfig: identical(
+          defaultConfig,
+          sdkOmittedValue,
+        )
+            ? this.defaultConfig
+            : defaultConfig as BetaManagedAgentsMCPToolsetDefaultConfigParams?,
+        configs: identical(
+          configs,
+          sdkOmittedValue,
+        )
+            ? this.configs
+            : configs as List<BetaManagedAgentsMCPToolConfigParams>?,
+        clear: clear,
+      );
 
-  factory BetaManagedAgentsMCPToolsetParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsMCPToolsetParams(
-    type: sdkRequired<BetaManagedAgentsMCPToolsetParamsType>(
-      json['type'] != null ? BetaManagedAgentsMCPToolsetParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    mcpServerName: sdkRequired<String>(json['mcp_server_name'] as String?, 'mcp_server_name'),
-    defaultConfig: json['default_config'] != null ? BetaManagedAgentsMCPToolsetDefaultConfigParams.fromJson(
-      json['default_config'] as Map<String, dynamic>
-    ) : null,
-    configs: (json['configs'] as List?)?.map(
-      (e) => BetaManagedAgentsMCPToolConfigParams.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory BetaManagedAgentsMCPToolsetParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsMCPToolsetParams(
+            type: sdkRequired<BetaManagedAgentsMCPToolsetParamsType>(
+              json['type'] != null
+                  ? BetaManagedAgentsMCPToolsetParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            mcpServerName: sdkRequired<String>(
+                json['mcp_server_name'] as String?, 'mcp_server_name'),
+            defaultConfig: json['default_config'] != null
+                ? BetaManagedAgentsMCPToolsetDefaultConfigParams.fromJson(
+                    json['default_config'] as Map<String, dynamic>)
+                : null,
+            configs: (json['configs'] as List?)
+                ?.map((e) => BetaManagedAgentsMCPToolConfigParams.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'default_config'}),
-    'type': type.toJson(),
-    'mcp_server_name': mcpServerName,
-    if (defaultConfig case final value?) 'default_config': value.toJson(),
-    if (configs case final value?) 'configs': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'default_config'}),
+        'type': type.toJson(),
+        'mcp_server_name': mcpServerName,
+        if (defaultConfig case final value?) 'default_config': value.toJson(),
+        if (configs case final value?)
+          'configs': value.map((item) => item.toJson()).toList(),
+      };
 }

@@ -3,59 +3,72 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-sealed class BetaManagedAgentsMultiagentRosterEntryParamsChoice extends SdkUnion {
+sealed class BetaManagedAgentsMultiagentRosterEntryParamsChoice
+    extends SdkUnion {
   const BetaManagedAgentsMultiagentRosterEntryParamsChoice();
-  factory BetaManagedAgentsMultiagentRosterEntryParamsChoice.fromJson(Object? json) {
+  factory BetaManagedAgentsMultiagentRosterEntryParamsChoice.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaManagedAgentsMultiagentRosterEntryParamsChoice>(json, [
-        () => BetaManagedAgentsMultiagentRosterEntryParamsChoiceAgent(BetaManagedAgentsAgentParams.fromJson(json)),
+      final closest =
+          sdkClosestMember<BetaManagedAgentsMultiagentRosterEntryParamsChoice>(
+              json, [
+        () => BetaManagedAgentsMultiagentRosterEntryParamsChoiceAgent(
+            BetaManagedAgentsAgentParams.fromJson(json)),
         () => BetaManagedAgentsMultiagentRosterEntryParamsChoiceSelf(
-          BetaManagedAgentsMultiagentSelfParams.fromJson(json)
-        ),
-        () => BetaManagedAgentsMultiagentRosterEntryParamsChoiceAdvisor(BetaManagedAgentsAdvisorParams.fromJson(json)),
+            BetaManagedAgentsMultiagentSelfParams.fromJson(json)),
+        () => BetaManagedAgentsMultiagentRosterEntryParamsChoiceAdvisor(
+            BetaManagedAgentsAdvisorParams.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "agent",
-        "self",
-        "advisor",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "agent",
+          "self",
+          "advisor",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsMultiagentRosterEntryParamsChoice(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsMultiagentRosterEntryParamsChoice");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsMultiagentRosterEntryParamsChoice");
   }
 }
 
 final class BetaManagedAgentsMultiagentRosterEntryParamsChoiceAgent
-  extends BetaManagedAgentsMultiagentRosterEntryParamsChoice {
+    extends BetaManagedAgentsMultiagentRosterEntryParamsChoice {
   final BetaManagedAgentsAgentParams value;
   const BetaManagedAgentsMultiagentRosterEntryParamsChoiceAgent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsMultiagentRosterEntryParamsChoiceSelf
-  extends BetaManagedAgentsMultiagentRosterEntryParamsChoice {
+    extends BetaManagedAgentsMultiagentRosterEntryParamsChoice {
   final BetaManagedAgentsMultiagentSelfParams value;
   const BetaManagedAgentsMultiagentRosterEntryParamsChoiceSelf(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsMultiagentRosterEntryParamsChoiceAdvisor
-  extends BetaManagedAgentsMultiagentRosterEntryParamsChoice {
+    extends BetaManagedAgentsMultiagentRosterEntryParamsChoice {
   final BetaManagedAgentsAdvisorParams value;
   const BetaManagedAgentsMultiagentRosterEntryParamsChoiceAdvisor(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsMultiagentRosterEntryParamsChoice] whose `type` names no branch this SDK knows, kept as
 /// received.
 final class UnknownBetaManagedAgentsMultiagentRosterEntryParamsChoice
-  extends BetaManagedAgentsMultiagentRosterEntryParamsChoice {
+    extends BetaManagedAgentsMultiagentRosterEntryParamsChoice {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsMultiagentRosterEntryParamsChoice(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

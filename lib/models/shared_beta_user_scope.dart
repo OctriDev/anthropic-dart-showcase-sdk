@@ -7,29 +7,40 @@ part of 'shared_beta_user.dart';
 class BetaUserScope implements SdkJsonModel {
   /// Scope type. Always `user` for this scope.
   final BetaUserScopeType type;
+
   /// Tagged ID of the member the spend limit applies to.
   final String userId;
 
   const BetaUserScope({required this.type, required this.userId});
 
-  BetaUserScope Function({BetaUserScopeType type, String userId}) get copyWith => _copyWith;
+  BetaUserScope Function({BetaUserScopeType type, String userId})
+      get copyWith => _copyWith;
 
-  BetaUserScope _copyWith({Object? type = sdkOmittedValue, Object? userId = sdkOmittedValue}) => BetaUserScope(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaUserScopeType,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String,
-  );
+  BetaUserScope _copyWith(
+          {Object? type = sdkOmittedValue, Object? userId = sdkOmittedValue}) =>
+      BetaUserScope(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaUserScopeType,
+        userId:
+            identical(userId, sdkOmittedValue) ? this.userId : userId as String,
+      );
 
-  factory BetaUserScope.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaUserScope(
-    type: sdkRequired<BetaUserScopeType>(
-      json['type'] != null ? BetaUserScopeType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
-  ), json);
+  factory BetaUserScope.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaUserScope(
+        type: sdkRequired<BetaUserScopeType>(
+          json['type'] != null
+              ? BetaUserScopeType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'user_id': userId,
-  };
+        'type': type.toJson(),
+        'user_id': userId,
+      };
 }

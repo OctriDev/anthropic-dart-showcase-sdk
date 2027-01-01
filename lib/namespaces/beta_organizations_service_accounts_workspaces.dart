@@ -5,7 +5,9 @@ part of '../anthropic.dart';
 
 class BetaOrganizationsServiceAccountsWorkspacesNamespace {
   final ClientConfig _config;
-  BetaOrganizationsServiceAccountsWorkspacesNamespace(ClientConfig config) : _config = config;
+  BetaOrganizationsServiceAccountsWorkspacesNamespace(ClientConfig config)
+      : _config = config;
+
   /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
   /// workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List the
   /// workspaces a service account is a member of. Each entry includes the service account's `workspace_role` in that
@@ -17,14 +19,14 @@ class BetaOrganizationsServiceAccountsWorkspacesNamespace {
   /// match an active membership returns a 400 invalid-request error. A cursor stops matching when the membership is
   /// removed, the workspace is deleted, or the service account is archived. Restart pagination from the first page to
   /// recover.
-  Future<BetaServiceAccountWorkspaceMemberListResponse>
-      list(
-          {required String serviceAccountId,
-          int? limit,
-          String? page,
-          List<String>? anthropicBeta,
-          RequestOptions? requestOptions}) async {
-    return workspaces_methods_import.listBetaOrganizationsServiceAccountsWorkspaces(
+  Future<BetaServiceAccountWorkspaceMemberListResponse> list(
+      {required String serviceAccountId,
+      int? limit,
+      String? page,
+      List<String>? anthropicBeta,
+      RequestOptions? requestOptions}) async {
+    return workspaces_methods_import
+        .listBetaOrganizationsServiceAccountsWorkspaces(
       _config,
       serviceAccountId: serviceAccountId,
       limit: limit,
@@ -52,7 +54,8 @@ class BetaOrganizationsServiceAccountsWorkspacesNamespace {
     List<String>? anthropicBeta,
     RequestOptions? requestOptions,
   }) async* {
-    yield* workspaces_methods_import.listBetaOrganizationsServiceAccountsWorkspacesPaginated(
+    yield* workspaces_methods_import
+        .listBetaOrganizationsServiceAccountsWorkspacesPaginated(
       _config,
       serviceAccountId: serviceAccountId,
       limit: limit,
@@ -69,14 +72,14 @@ class BetaOrganizationsServiceAccountsWorkspacesNamespace {
   /// membership. If the service account is already an explicit member of the workspace, its `workspace_role` is
   /// replaced with the value supplied here. Archived workspaces return 400. Archived service accounts cannot be added
   /// and are rejected.
-  Future<BetaServiceAccountWorkspaceMember>
-      create(
-          {required String serviceAccountId,
-          required String workspaceId,
-          required BetaNoBillingWorkspaceRoleSchema workspaceRole,
-          List<String>? anthropicBeta,
-          RequestOptions? requestOptions}) async {
-    return workspaces_methods_import.createBetaOrganizationsServiceAccountsWorkspaces(
+  Future<BetaServiceAccountWorkspaceMember> create(
+      {required String serviceAccountId,
+      required String workspaceId,
+      required BetaNoBillingWorkspaceRoleSchema workspaceRole,
+      List<String>? anthropicBeta,
+      RequestOptions? requestOptions}) async {
+    return workspaces_methods_import
+        .createBetaOrganizationsServiceAccountsWorkspaces(
       _config,
       serviceAccountId: serviceAccountId,
       workspaceId: workspaceId,
@@ -93,13 +96,13 @@ class BetaOrganizationsServiceAccountsWorkspacesNamespace {
   /// Removal is idempotent (returns 200 even if the membership was already removed). A DELETE against the implicit
   /// default-workspace membership returns 200 but is a no-op and the membership persists; deleting an explicit
   /// default-workspace row reverts to the implicit `workspace_user` membership. Archived workspaces return 400.
-  Future<BetaServiceAccountWorkspaceMemberDeleteResponse>
-      delete(
-          {required String workspaceId,
-          required String serviceAccountId,
-          List<String>? anthropicBeta,
-          RequestOptions? requestOptions}) async {
-    return workspaces_methods_import.deleteBetaOrganizationsServiceAccountsWorkspaces(
+  Future<BetaServiceAccountWorkspaceMemberDeleteResponse> delete(
+      {required String workspaceId,
+      required String serviceAccountId,
+      List<String>? anthropicBeta,
+      RequestOptions? requestOptions}) async {
+    return workspaces_methods_import
+        .deleteBetaOrganizationsServiceAccountsWorkspaces(
       _config,
       workspaceId: workspaceId,
       serviceAccountId: serviceAccountId,
@@ -107,5 +110,4 @@ class BetaOrganizationsServiceAccountsWorkspacesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

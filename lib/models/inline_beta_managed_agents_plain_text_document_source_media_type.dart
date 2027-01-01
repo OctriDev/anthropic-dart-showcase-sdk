@@ -6,25 +6,29 @@ part of 'inline.dart';
 // Inline operation models
 /// MIME type of the text content. Must be "text/plain".
 final class BetaManagedAgentsPlainTextDocumentSourceMediaType {
-
   final String value;
 
   const BetaManagedAgentsPlainTextDocumentSourceMediaType._(this.value);
 
-  factory BetaManagedAgentsPlainTextDocumentSourceMediaType.fromJson(String value) =>
-    BetaManagedAgentsPlainTextDocumentSourceMediaType._(value);
+  factory BetaManagedAgentsPlainTextDocumentSourceMediaType.fromJson(
+          String value) =>
+      BetaManagedAgentsPlainTextDocumentSourceMediaType._(value);
 
-  static const textPlain = BetaManagedAgentsPlainTextDocumentSourceMediaType._('text/plain');
+  static const textPlain =
+      BetaManagedAgentsPlainTextDocumentSourceMediaType._('text/plain');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is BetaManagedAgentsPlainTextDocumentSourceMediaType && other.value == value;
+  bool operator ==(Object other) =>
+      other is BetaManagedAgentsPlainTextDocumentSourceMediaType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum BetaManagedAgentsPlainTextDocumentSourceType {
@@ -32,14 +36,18 @@ enum BetaManagedAgentsPlainTextDocumentSourceType {
 
   static BetaManagedAgentsPlainTextDocumentSourceType fromJson(String value) {
     switch (value) {
-      case 'text': return BetaManagedAgentsPlainTextDocumentSourceType.text;
-      default: throw ArgumentError('Unknown BetaManagedAgentsPlainTextDocumentSourceType: $value');
+      case 'text':
+        return BetaManagedAgentsPlainTextDocumentSourceType.text;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsPlainTextDocumentSourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsPlainTextDocumentSourceType.text: return 'text';
+      case BetaManagedAgentsPlainTextDocumentSourceType.text:
+        return 'text';
     }
   }
 
@@ -52,14 +60,18 @@ enum BetaManagedAgentsReadToolConfigName {
 
   static BetaManagedAgentsReadToolConfigName fromJson(String value) {
     switch (value) {
-      case 'read': return BetaManagedAgentsReadToolConfigName.read;
-      default: throw ArgumentError('Unknown BetaManagedAgentsReadToolConfigName: $value');
+      case 'read':
+        return BetaManagedAgentsReadToolConfigName.read;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsReadToolConfigName: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsReadToolConfigName.read: return 'read';
+      case BetaManagedAgentsReadToolConfigName.read:
+        return 'read';
     }
   }
 
@@ -72,14 +84,18 @@ enum BetaManagedAgentsReadToolConfigType {
 
   static BetaManagedAgentsReadToolConfigType fromJson(String value) {
     switch (value) {
-      case 'read': return BetaManagedAgentsReadToolConfigType.read;
-      default: throw ArgumentError('Unknown BetaManagedAgentsReadToolConfigType: $value');
+      case 'read':
+        return BetaManagedAgentsReadToolConfigType.read;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsReadToolConfigType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsReadToolConfigType.read: return 'read';
+      case BetaManagedAgentsReadToolConfigType.read:
+        return 'read';
     }
   }
 
@@ -93,14 +109,18 @@ enum BetaManagedAgentsReadToolConfigParamsName {
 
   static BetaManagedAgentsReadToolConfigParamsName fromJson(String value) {
     switch (value) {
-      case 'read': return BetaManagedAgentsReadToolConfigParamsName.read;
-      default: throw ArgumentError('Unknown BetaManagedAgentsReadToolConfigParamsName: $value');
+      case 'read':
+        return BetaManagedAgentsReadToolConfigParamsName.read;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsReadToolConfigParamsName: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsReadToolConfigParamsName.read: return 'read';
+      case BetaManagedAgentsReadToolConfigParamsName.read:
+        return 'read';
     }
   }
 
@@ -113,14 +133,18 @@ enum BetaManagedAgentsReadToolConfigParamsType {
 
   static BetaManagedAgentsReadToolConfigParamsType fromJson(String value) {
     switch (value) {
-      case 'read': return BetaManagedAgentsReadToolConfigParamsType.read;
-      default: throw ArgumentError('Unknown BetaManagedAgentsReadToolConfigParamsType: $value');
+      case 'read':
+        return BetaManagedAgentsReadToolConfigParamsType.read;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsReadToolConfigParamsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsReadToolConfigParamsType.read: return 'read';
+      case BetaManagedAgentsReadToolConfigParamsType.read:
+        return 'read';
     }
   }
 
@@ -133,14 +157,18 @@ enum BetaManagedAgentsRedactedBlockType {
 
   static BetaManagedAgentsRedactedBlockType fromJson(String value) {
     switch (value) {
-      case 'redacted': return BetaManagedAgentsRedactedBlockType.redacted;
-      default: throw ArgumentError('Unknown BetaManagedAgentsRedactedBlockType: $value');
+      case 'redacted':
+        return BetaManagedAgentsRedactedBlockType.redacted;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsRedactedBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsRedactedBlockType.redacted: return 'redacted';
+      case BetaManagedAgentsRedactedBlockType.redacted:
+        return 'redacted';
     }
   }
 
@@ -153,14 +181,18 @@ enum BetaManagedAgentsRetryStatusExhaustedType {
 
   static BetaManagedAgentsRetryStatusExhaustedType fromJson(String value) {
     switch (value) {
-      case 'exhausted': return BetaManagedAgentsRetryStatusExhaustedType.exhausted;
-      default: throw ArgumentError('Unknown BetaManagedAgentsRetryStatusExhaustedType: $value');
+      case 'exhausted':
+        return BetaManagedAgentsRetryStatusExhaustedType.exhausted;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsRetryStatusExhaustedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsRetryStatusExhaustedType.exhausted: return 'exhausted';
+      case BetaManagedAgentsRetryStatusExhaustedType.exhausted:
+        return 'exhausted';
     }
   }
 
@@ -173,14 +205,18 @@ enum BetaManagedAgentsRetryStatusRetryingType {
 
   static BetaManagedAgentsRetryStatusRetryingType fromJson(String value) {
     switch (value) {
-      case 'retrying': return BetaManagedAgentsRetryStatusRetryingType.retrying;
-      default: throw ArgumentError('Unknown BetaManagedAgentsRetryStatusRetryingType: $value');
+      case 'retrying':
+        return BetaManagedAgentsRetryStatusRetryingType.retrying;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsRetryStatusRetryingType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsRetryStatusRetryingType.retrying: return 'retrying';
+      case BetaManagedAgentsRetryStatusRetryingType.retrying:
+        return 'retrying';
     }
   }
 
@@ -193,14 +229,18 @@ enum BetaManagedAgentsRetryStatusTerminalType {
 
   static BetaManagedAgentsRetryStatusTerminalType fromJson(String value) {
     switch (value) {
-      case 'terminal': return BetaManagedAgentsRetryStatusTerminalType.terminal;
-      default: throw ArgumentError('Unknown BetaManagedAgentsRetryStatusTerminalType: $value');
+      case 'terminal':
+        return BetaManagedAgentsRetryStatusTerminalType.terminal;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsRetryStatusTerminalType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsRetryStatusTerminalType.terminal: return 'terminal';
+      case BetaManagedAgentsRetryStatusTerminalType.terminal:
+        return 'terminal';
     }
   }
 
@@ -213,14 +253,18 @@ enum BetaManagedAgentsScheduleTriggerContextType {
 
   static BetaManagedAgentsScheduleTriggerContextType fromJson(String value) {
     switch (value) {
-      case 'schedule': return BetaManagedAgentsScheduleTriggerContextType.schedule;
-      default: throw ArgumentError('Unknown BetaManagedAgentsScheduleTriggerContextType: $value');
+      case 'schedule':
+        return BetaManagedAgentsScheduleTriggerContextType.schedule;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsScheduleTriggerContextType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsScheduleTriggerContextType.schedule: return 'schedule';
+      case BetaManagedAgentsScheduleTriggerContextType.schedule:
+        return 'schedule';
     }
   }
 
@@ -233,14 +277,18 @@ enum BetaManagedAgentsSearchResultBlockType {
 
   static BetaManagedAgentsSearchResultBlockType fromJson(String value) {
     switch (value) {
-      case 'search_result': return BetaManagedAgentsSearchResultBlockType.searchResult;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSearchResultBlockType: $value');
+      case 'search_result':
+        return BetaManagedAgentsSearchResultBlockType.searchResult;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSearchResultBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSearchResultBlockType.searchResult: return 'search_result';
+      case BetaManagedAgentsSearchResultBlockType.searchResult:
+        return 'search_result';
     }
   }
 
@@ -249,41 +297,48 @@ enum BetaManagedAgentsSearchResultBlockType {
 }
 
 final class BetaManagedAgentsSearchResultContentType {
-
   final String value;
 
   const BetaManagedAgentsSearchResultContentType._(this.value);
 
   factory BetaManagedAgentsSearchResultContentType.fromJson(String value) =>
-    BetaManagedAgentsSearchResultContentType._(value);
+      BetaManagedAgentsSearchResultContentType._(value);
 
   static const text = BetaManagedAgentsSearchResultContentType._('text');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaManagedAgentsSearchResultContentType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaManagedAgentsSearchResultContentType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorType {
   selfHostedResourcesUnsupportedError;
 
-  static BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorType fromJson(String value) {
+  static BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorType
+      fromJson(String value) {
     switch (value) {
-      case 'self_hosted_resources_unsupported_error': return BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorType.selfHostedResourcesUnsupportedError;
-      default: throw ArgumentError(
-        'Unknown BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorType: $value'
-      );
+      case 'self_hosted_resources_unsupported_error':
+        return BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorType
+            .selfHostedResourcesUnsupportedError;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorType.selfHostedResourcesUnsupportedError: return 'self_hosted_resources_unsupported_error';
+      case BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorType
+            .selfHostedResourcesUnsupportedError:
+        return 'self_hosted_resources_unsupported_error';
     }
   }
 

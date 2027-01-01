@@ -8,21 +8,31 @@ class BetaUnattachedAttachment implements SdkJsonModel {
 
   const BetaUnattachedAttachment({required this.type});
 
-  BetaUnattachedAttachment Function({BetaUnattachedAttachmentType type}) get copyWith => _copyWith;
+  BetaUnattachedAttachment Function({BetaUnattachedAttachmentType type})
+      get copyWith => _copyWith;
 
-  BetaUnattachedAttachment _copyWith({Object? type = sdkOmittedValue}) => BetaUnattachedAttachment(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaUnattachedAttachmentType,
-  );
+  BetaUnattachedAttachment _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaUnattachedAttachment(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaUnattachedAttachmentType,
+      );
 
-  factory BetaUnattachedAttachment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaUnattachedAttachment(
-    type: sdkRequired<BetaUnattachedAttachmentType>(
-      json['type'] != null ? BetaUnattachedAttachmentType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaUnattachedAttachment.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaUnattachedAttachment(
+            type: sdkRequired<BetaUnattachedAttachmentType>(
+              json['type'] != null
+                  ? BetaUnattachedAttachmentType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

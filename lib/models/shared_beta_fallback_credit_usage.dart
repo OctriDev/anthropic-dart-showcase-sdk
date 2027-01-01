@@ -14,21 +14,30 @@ class BetaFallbackCreditUsage implements SdkJsonModel {
 
   const BetaFallbackCreditUsage({required this.status});
 
-  BetaFallbackCreditUsage Function({BetaFallbackCreditUsageStatus status}) get copyWith => _copyWith;
+  BetaFallbackCreditUsage Function({BetaFallbackCreditUsageStatus status})
+      get copyWith => _copyWith;
 
-  BetaFallbackCreditUsage _copyWith({Object? status = sdkOmittedValue}) => BetaFallbackCreditUsage(
-    status: identical(status, sdkOmittedValue) ? this.status : status as BetaFallbackCreditUsageStatus,
-  );
+  BetaFallbackCreditUsage _copyWith({Object? status = sdkOmittedValue}) =>
+      BetaFallbackCreditUsage(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as BetaFallbackCreditUsageStatus,
+      );
 
-  factory BetaFallbackCreditUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaFallbackCreditUsage(
-    status: sdkRequired<BetaFallbackCreditUsageStatus>(
-      json['status'] != null ? BetaFallbackCreditUsageStatus.fromJson(json['status']) : null,
-      'status',
-    ),
-  ), json);
+  factory BetaFallbackCreditUsage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFallbackCreditUsage(
+            status: sdkRequired<BetaFallbackCreditUsageStatus>(
+              json['status'] != null
+                  ? BetaFallbackCreditUsageStatus.fromJson(json['status'])
+                  : null,
+              'status',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'status': status.toJson(),
-  };
+        'status': status.toJson(),
+      };
 }

@@ -9,24 +9,36 @@ class RateLimitError implements SdkJsonModel {
 
   const RateLimitError({required this.message, required this.type});
 
-  RateLimitError Function({String message, RateLimitErrorType type}) get copyWith => _copyWith;
+  RateLimitError Function({String message, RateLimitErrorType type})
+      get copyWith => _copyWith;
 
-  RateLimitError _copyWith({Object? message = sdkOmittedValue, Object? type = sdkOmittedValue}) => RateLimitError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RateLimitErrorType,
-  );
+  RateLimitError _copyWith(
+          {Object? message = sdkOmittedValue,
+          Object? type = sdkOmittedValue}) =>
+      RateLimitError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RateLimitErrorType,
+      );
 
-  factory RateLimitError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RateLimitError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    type: sdkRequired<RateLimitErrorType>(
-      json['type'] != null ? RateLimitErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RateLimitError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RateLimitError(
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+        type: sdkRequired<RateLimitErrorType>(
+          json['type'] != null
+              ? RateLimitErrorType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    'type': type.toJson(),
-  };
+        'message': message,
+        'type': type.toJson(),
+      };
 }

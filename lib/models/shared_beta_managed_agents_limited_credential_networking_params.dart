@@ -4,14 +4,17 @@
 part of 'shared_beta_managed_agents.dart';
 
 /// Substitute the secret only on requests to the listed hosts.
-class BetaManagedAgentsLimitedCredentialNetworkingParams implements SdkJsonModel {
+class BetaManagedAgentsLimitedCredentialNetworkingParams
+    implements SdkJsonModel {
   final BetaManagedAgentsLimitedCredentialNetworkingParamsType type;
+
   /// Hostnames on which the secret will be substituted. Each entry is a bare hostname (`api.example.com`), an IPv4
   /// address (`192.0.2.1`), or a `*.`-prefixed wildcard (`*.example.com`). URLs, ports, paths, and IPv6 addresses are
   /// not accepted. At most 16 entries.
   final List<String> allowedHosts;
 
-  const BetaManagedAgentsLimitedCredentialNetworkingParams({required this.type, required this.allowedHosts});
+  const BetaManagedAgentsLimitedCredentialNetworkingParams(
+      {required this.type, required this.allowedHosts});
 
   BetaManagedAgentsLimitedCredentialNetworkingParams Function({
     BetaManagedAgentsLimitedCredentialNetworkingParamsType type,
@@ -21,28 +24,40 @@ class BetaManagedAgentsLimitedCredentialNetworkingParams implements SdkJsonModel
   BetaManagedAgentsLimitedCredentialNetworkingParams _copyWith({
     Object? type = sdkOmittedValue,
     Object? allowedHosts = sdkOmittedValue,
-  }) => BetaManagedAgentsLimitedCredentialNetworkingParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsLimitedCredentialNetworkingParamsType,
-    allowedHosts: identical(allowedHosts, sdkOmittedValue) ? this.allowedHosts : allowedHosts as List<String>,
-  );
+  }) =>
+      BetaManagedAgentsLimitedCredentialNetworkingParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsLimitedCredentialNetworkingParamsType,
+        allowedHosts: identical(allowedHosts, sdkOmittedValue)
+            ? this.allowedHosts
+            : allowedHosts as List<String>,
+      );
 
-  factory BetaManagedAgentsLimitedCredentialNetworkingParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsLimitedCredentialNetworkingParams(
-    type: sdkRequired<BetaManagedAgentsLimitedCredentialNetworkingParamsType>(
-      json['type'] != null
-        ? BetaManagedAgentsLimitedCredentialNetworkingParamsType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    allowedHosts: sdkRequired<List<String>>(
-      (json['allowed_hosts'] as List?)?.map((e) => e as String).toList(),
-      'allowed_hosts',
-    ),
-  ), json);
+  factory BetaManagedAgentsLimitedCredentialNetworkingParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsLimitedCredentialNetworkingParams(
+            type: sdkRequired<
+                BetaManagedAgentsLimitedCredentialNetworkingParamsType>(
+              json['type'] != null
+                  ? BetaManagedAgentsLimitedCredentialNetworkingParamsType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            allowedHosts: sdkRequired<List<String>>(
+              (json['allowed_hosts'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'allowed_hosts',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'allowed_hosts': allowedHosts,
-  };
+        'type': type.toJson(),
+        'allowed_hosts': allowedHosts,
+      };
 }

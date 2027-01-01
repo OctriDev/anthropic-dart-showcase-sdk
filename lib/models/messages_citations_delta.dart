@@ -9,27 +9,42 @@ class CitationsDelta implements SdkJsonModel {
 
   const CitationsDelta({required this.citation, required this.type});
 
-  CitationsDelta Function({CitationsDeltaCitation citation, CitationsDeltaType type}) get copyWith => _copyWith;
+  CitationsDelta Function(
+      {CitationsDeltaCitation citation,
+      CitationsDeltaType type}) get copyWith => _copyWith;
 
-  CitationsDelta _copyWith({Object? citation = sdkOmittedValue, Object? type = sdkOmittedValue}) => CitationsDelta(
-    citation: identical(citation, sdkOmittedValue) ? this.citation : citation as CitationsDeltaCitation,
-    type: identical(type, sdkOmittedValue) ? this.type : type as CitationsDeltaType,
-  );
+  CitationsDelta _copyWith(
+          {Object? citation = sdkOmittedValue,
+          Object? type = sdkOmittedValue}) =>
+      CitationsDelta(
+        citation: identical(citation, sdkOmittedValue)
+            ? this.citation
+            : citation as CitationsDeltaCitation,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CitationsDeltaType,
+      );
 
-  factory CitationsDelta.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CitationsDelta(
-    citation: sdkRequired<CitationsDeltaCitation>(
-      json['citation'] != null ? CitationsDeltaCitation.fromJson(json['citation']) : null,
-      'citation',
-    ),
-    type: sdkRequired<CitationsDeltaType>(
-      json['type'] != null ? CitationsDeltaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory CitationsDelta.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CitationsDelta(
+        citation: sdkRequired<CitationsDeltaCitation>(
+          json['citation'] != null
+              ? CitationsDeltaCitation.fromJson(json['citation'])
+              : null,
+          'citation',
+        ),
+        type: sdkRequired<CitationsDeltaType>(
+          json['type'] != null
+              ? CitationsDeltaType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'citation': citation.toJson(),
-    'type': type.toJson(),
-  };
+        'citation': citation.toJson(),
+        'type': type.toJson(),
+      };
 }

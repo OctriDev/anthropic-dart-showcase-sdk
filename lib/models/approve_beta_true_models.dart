@@ -5,21 +5,24 @@ part of 'approve_beta_true.dart';
 
 sealed class BetaApproveSpendLimitIncreaseRequestParamsPeriod extends SdkUnion {
   const BetaApproveSpendLimitIncreaseRequestParamsPeriod();
-  factory BetaApproveSpendLimitIncreaseRequestParamsPeriod.fromJson(Object? json) {
+  factory BetaApproveSpendLimitIncreaseRequestParamsPeriod.fromJson(
+      Object? json) {
     try {
       return BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetModel(
-        BetaApproveSpendLimitIncreaseRequestParamsPeriodPreset.fromJson(json as String)
-      );
+          BetaApproveSpendLimitIncreaseRequestParamsPeriodPreset.fromJson(
+              json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for BetaApproveSpendLimitIncreaseRequestParamsPeriod");
+    throw FormatException(
+        "No variant matched for BetaApproveSpendLimitIncreaseRequestParamsPeriod");
   }
 }
 
 final class BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetModel
-  extends BetaApproveSpendLimitIncreaseRequestParamsPeriod {
+    extends BetaApproveSpendLimitIncreaseRequestParamsPeriod {
   final BetaApproveSpendLimitIncreaseRequestParamsPeriodPreset value;
   const BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 class BetaApproveSpendLimitIncreaseRequestParams implements SdkJsonModel {
@@ -27,6 +30,7 @@ class BetaApproveSpendLimitIncreaseRequestParams implements SdkJsonModel {
   final String amount;
   final BetaApproveSpendLimitIncreaseRequestParamsPeriodPreset? period;
   final bool? suppressNotification;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -47,50 +51,68 @@ class BetaApproveSpendLimitIncreaseRequestParams implements SdkJsonModel {
     Object? amount = sdkOmittedValue,
     Object? period = sdkOmittedValue,
     Object? suppressNotification = sdkOmittedValue,
-  }) => BetaApproveSpendLimitIncreaseRequestParams(
-    amount: identical(amount, sdkOmittedValue) ? this.amount : amount as String,
-    period: identical(
-      period,
-      sdkOmittedValue,
-    ) ? this.period : period as BetaApproveSpendLimitIncreaseRequestParamsPeriodPreset?,
-    suppressNotification: identical(
-      suppressNotification,
-      sdkOmittedValue,
-    ) ? this.suppressNotification : suppressNotification as bool?,
-    clear: clear,
-  );
+  }) =>
+      BetaApproveSpendLimitIncreaseRequestParams(
+        amount:
+            identical(amount, sdkOmittedValue) ? this.amount : amount as String,
+        period: identical(
+          period,
+          sdkOmittedValue,
+        )
+            ? this.period
+            : period as BetaApproveSpendLimitIncreaseRequestParamsPeriodPreset?,
+        suppressNotification: identical(
+          suppressNotification,
+          sdkOmittedValue,
+        )
+            ? this.suppressNotification
+            : suppressNotification as bool?,
+        clear: clear,
+      );
 
-  factory BetaApproveSpendLimitIncreaseRequestParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaApproveSpendLimitIncreaseRequestParams(
-    amount: sdkRequired<String>(json['amount'] as String?, 'amount'),
-    period: json['period'] != null
-      ? BetaApproveSpendLimitIncreaseRequestParamsPeriodPreset.fromJson(json['period'] as String)
-      : null,
-    suppressNotification: json['suppress_notification'] as bool?,
-  ), json);
+  factory BetaApproveSpendLimitIncreaseRequestParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaApproveSpendLimitIncreaseRequestParams(
+            amount: sdkRequired<String>(json['amount'] as String?, 'amount'),
+            period: json['period'] != null
+                ? BetaApproveSpendLimitIncreaseRequestParamsPeriodPreset
+                    .fromJson(json['period'] as String)
+                : null,
+            suppressNotification: json['suppress_notification'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'period'}),
-    'amount': amount,
-    if (period case final value?) 'period': value.toJson(),
-    if (suppressNotification case final value?) 'suppress_notification': value,
-  };
+        ...sdkClearedFields(clear, const {'period'}),
+        'amount': amount,
+        if (period case final value?) 'period': value.toJson(),
+        if (suppressNotification case final value?)
+          'suppress_notification': value,
+      };
 }
 
-sealed class BetaApproveSpendLimitIncreaseRequestResponseResolvedAt extends SdkUnion {
+sealed class BetaApproveSpendLimitIncreaseRequestResponseResolvedAt
+    extends SdkUnion {
   const BetaApproveSpendLimitIncreaseRequestResponseResolvedAt();
-  factory BetaApproveSpendLimitIncreaseRequestResponseResolvedAt.fromJson(Object? json) {
-    if (json is String) { return BetaApproveSpendLimitIncreaseRequestResponseResolvedAtString(json); }
-    throw FormatException("No variant matched for BetaApproveSpendLimitIncreaseRequestResponseResolvedAt");
+  factory BetaApproveSpendLimitIncreaseRequestResponseResolvedAt.fromJson(
+      Object? json) {
+    if (json is String) {
+      return BetaApproveSpendLimitIncreaseRequestResponseResolvedAtString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaApproveSpendLimitIncreaseRequestResponseResolvedAt");
   }
 }
 
 final class BetaApproveSpendLimitIncreaseRequestResponseResolvedAtString
-  extends BetaApproveSpendLimitIncreaseRequestResponseResolvedAt {
+    extends BetaApproveSpendLimitIncreaseRequestResponseResolvedAt {
   final String value;
-  const BetaApproveSpendLimitIncreaseRequestResponseResolvedAtString(this.value);
-  @override Object? toJson() => value;
+  const BetaApproveSpendLimitIncreaseRequestResponseResolvedAtString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 class BetaApproveSpendLimitIncreaseRequestResponse implements SdkJsonModel {
@@ -103,6 +125,7 @@ class BetaApproveSpendLimitIncreaseRequestResponse implements SdkJsonModel {
   final BetaApproveSpendLimitIncreaseRequestResponsePeriod period;
   final String? resolvedAt;
   final BetaApproveSpendLimitIncreaseRequestResponseResolvedBy? resolvedBy;
+
   /// A configured spend limit: a cap on metered spend for one scope and period.
   final BetaSpendLimit spendLimit;
   final BetaSpendSummary? spendSummary;
@@ -146,124 +169,178 @@ class BetaApproveSpendLimitIncreaseRequestResponse implements SdkJsonModel {
     Object? spendSummary = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaApproveSpendLimitIncreaseRequestResponse(
-    actor: identical(actor, sdkOmittedValue) ? this.actor : actor as BetaUserActorSchema,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    period: identical(
-      period,
-      sdkOmittedValue,
-    ) ? this.period : period as BetaApproveSpendLimitIncreaseRequestResponsePeriod,
-    resolvedAt: identical(resolvedAt, sdkOmittedValue) ? this.resolvedAt : resolvedAt as String?,
-    resolvedBy: identical(
-      resolvedBy,
-      sdkOmittedValue,
-    ) ? this.resolvedBy : resolvedBy as BetaApproveSpendLimitIncreaseRequestResponseResolvedBy?,
-    spendLimit: identical(spendLimit, sdkOmittedValue) ? this.spendLimit : spendLimit as BetaSpendLimit,
-    spendSummary: identical(spendSummary, sdkOmittedValue) ? this.spendSummary : spendSummary as BetaSpendSummary?,
-    status: identical(
-      status,
-      sdkOmittedValue,
-    ) ? this.status : status as BetaApproveSpendLimitIncreaseRequestResponseStatus,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaApproveSpendLimitIncreaseRequestResponseType,
-  );
+  }) =>
+      BetaApproveSpendLimitIncreaseRequestResponse(
+        actor: identical(actor, sdkOmittedValue)
+            ? this.actor
+            : actor as BetaUserActorSchema,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        period: identical(
+          period,
+          sdkOmittedValue,
+        )
+            ? this.period
+            : period as BetaApproveSpendLimitIncreaseRequestResponsePeriod,
+        resolvedAt: identical(resolvedAt, sdkOmittedValue)
+            ? this.resolvedAt
+            : resolvedAt as String?,
+        resolvedBy: identical(
+          resolvedBy,
+          sdkOmittedValue,
+        )
+            ? this.resolvedBy
+            : resolvedBy
+                as BetaApproveSpendLimitIncreaseRequestResponseResolvedBy?,
+        spendLimit: identical(spendLimit, sdkOmittedValue)
+            ? this.spendLimit
+            : spendLimit as BetaSpendLimit,
+        spendSummary: identical(spendSummary, sdkOmittedValue)
+            ? this.spendSummary
+            : spendSummary as BetaSpendSummary?,
+        status: identical(
+          status,
+          sdkOmittedValue,
+        )
+            ? this.status
+            : status as BetaApproveSpendLimitIncreaseRequestResponseStatus,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaApproveSpendLimitIncreaseRequestResponseType,
+      );
 
-  factory BetaApproveSpendLimitIncreaseRequestResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaApproveSpendLimitIncreaseRequestResponse(
-    actor: sdkRequired<BetaUserActorSchema>(
-      json['actor'] != null ? BetaUserActorSchema.fromJson(json['actor'] as Map<String, dynamic>) : null,
-      'actor',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    period: sdkRequired<BetaApproveSpendLimitIncreaseRequestResponsePeriod>(
-      json['period'] != null
-        ? BetaApproveSpendLimitIncreaseRequestResponsePeriod.fromJson(json['period'] as String)
-        : null,
-      'period',
-    ),
-    resolvedAt: json['resolved_at'] as String?,
-    resolvedBy: json['resolved_by'] != null
-      ? BetaApproveSpendLimitIncreaseRequestResponseResolvedBy.fromJson(json['resolved_by'])
-      : null,
-    spendLimit: sdkRequired<BetaSpendLimit>(
-      json['spend_limit'] != null ? BetaSpendLimit.fromJson(json['spend_limit'] as Map<String, dynamic>) : null,
-      'spend_limit',
-    ),
-    spendSummary: json['spend_summary'] != null ? BetaSpendSummary.fromJson(
-      json['spend_summary'] as Map<String, dynamic>
-    ) : null,
-    status: sdkRequired<BetaApproveSpendLimitIncreaseRequestResponseStatus>(
-      json['status'] != null
-        ? BetaApproveSpendLimitIncreaseRequestResponseStatus.fromJson(json['status'] as String)
-        : null,
-      'status',
-    ),
-    type: sdkRequired<BetaApproveSpendLimitIncreaseRequestResponseType>(
-      json['type'] != null ? BetaApproveSpendLimitIncreaseRequestResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaApproveSpendLimitIncreaseRequestResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaApproveSpendLimitIncreaseRequestResponse(
+            actor: sdkRequired<BetaUserActorSchema>(
+              json['actor'] != null
+                  ? BetaUserActorSchema.fromJson(
+                      json['actor'] as Map<String, dynamic>)
+                  : null,
+              'actor',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            period:
+                sdkRequired<BetaApproveSpendLimitIncreaseRequestResponsePeriod>(
+              json['period'] != null
+                  ? BetaApproveSpendLimitIncreaseRequestResponsePeriod.fromJson(
+                      json['period'] as String)
+                  : null,
+              'period',
+            ),
+            resolvedAt: json['resolved_at'] as String?,
+            resolvedBy: json['resolved_by'] != null
+                ? BetaApproveSpendLimitIncreaseRequestResponseResolvedBy
+                    .fromJson(json['resolved_by'])
+                : null,
+            spendLimit: sdkRequired<BetaSpendLimit>(
+              json['spend_limit'] != null
+                  ? BetaSpendLimit.fromJson(
+                      json['spend_limit'] as Map<String, dynamic>)
+                  : null,
+              'spend_limit',
+            ),
+            spendSummary: json['spend_summary'] != null
+                ? BetaSpendSummary.fromJson(
+                    json['spend_summary'] as Map<String, dynamic>)
+                : null,
+            status:
+                sdkRequired<BetaApproveSpendLimitIncreaseRequestResponseStatus>(
+              json['status'] != null
+                  ? BetaApproveSpendLimitIncreaseRequestResponseStatus.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+            type: sdkRequired<BetaApproveSpendLimitIncreaseRequestResponseType>(
+              json['type'] != null
+                  ? BetaApproveSpendLimitIncreaseRequestResponseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'actor': actor.toJson(),
-    'created_at': createdAt,
-    'id': id,
-    'period': period.toJson(),
-    'resolved_at': resolvedAt,
-    'resolved_by': resolvedBy?.toJson(),
-    'spend_limit': spendLimit.toJson(),
-    'spend_summary': spendSummary?.toJson(),
-    'status': status.toJson(),
-    'type': type.toJson(),
-  };
+        'actor': actor.toJson(),
+        'created_at': createdAt,
+        'id': id,
+        'period': period.toJson(),
+        'resolved_at': resolvedAt,
+        'resolved_by': resolvedBy?.toJson(),
+        'spend_limit': spendLimit.toJson(),
+        'spend_summary': spendSummary?.toJson(),
+        'status': status.toJson(),
+        'type': type.toJson(),
+      };
 }
 
-sealed class BetaApproveSpendLimitIncreaseRequestResponseResolvedBy extends SdkUnion {
+sealed class BetaApproveSpendLimitIncreaseRequestResponseResolvedBy
+    extends SdkUnion {
   const BetaApproveSpendLimitIncreaseRequestResponseResolvedBy();
-  factory BetaApproveSpendLimitIncreaseRequestResponseResolvedBy.fromJson(Object? json) {
+  factory BetaApproveSpendLimitIncreaseRequestResponseResolvedBy.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaApproveSpendLimitIncreaseRequestResponseResolvedBy>(json, [
-        () => BetaApproveSpendLimitIncreaseRequestResponseResolvedByUserActorSchema(BetaUserActorSchema.fromJson(json)),
-        () => BetaApproveSpendLimitIncreaseRequestResponseResolvedByScopedApiKeyActorSchema(
-          BetaScopedApiKeyActorSchema.fromJson(json)
-        ),
+      final closest = sdkClosestMember<
+          BetaApproveSpendLimitIncreaseRequestResponseResolvedBy>(json, [
+        () =>
+            BetaApproveSpendLimitIncreaseRequestResponseResolvedByUserActorSchema(
+                BetaUserActorSchema.fromJson(json)),
+        () =>
+            BetaApproveSpendLimitIncreaseRequestResponseResolvedByScopedApiKeyActorSchema(
+                BetaScopedApiKeyActorSchema.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "scoped_api_key_actor",
-        "user_actor",
-      }.contains(json["type"])
-    ) {
-      return UnknownBetaApproveSpendLimitIncreaseRequestResponseResolvedBy(json);
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "scoped_api_key_actor",
+          "user_actor",
+        }.contains(json["type"])) {
+      return UnknownBetaApproveSpendLimitIncreaseRequestResponseResolvedBy(
+          json);
     }
-    throw FormatException("No variant matched for BetaApproveSpendLimitIncreaseRequestResponseResolvedBy");
+    throw FormatException(
+        "No variant matched for BetaApproveSpendLimitIncreaseRequestResponseResolvedBy");
   }
 }
 
 final class BetaApproveSpendLimitIncreaseRequestResponseResolvedByUserActorSchema
-  extends BetaApproveSpendLimitIncreaseRequestResponseResolvedBy {
+    extends BetaApproveSpendLimitIncreaseRequestResponseResolvedBy {
   final BetaUserActorSchema value;
-  const BetaApproveSpendLimitIncreaseRequestResponseResolvedByUserActorSchema(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaApproveSpendLimitIncreaseRequestResponseResolvedByUserActorSchema(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaApproveSpendLimitIncreaseRequestResponseResolvedByScopedApiKeyActorSchema
-  extends BetaApproveSpendLimitIncreaseRequestResponseResolvedBy {
+    extends BetaApproveSpendLimitIncreaseRequestResponseResolvedBy {
   final BetaScopedApiKeyActorSchema value;
-  const BetaApproveSpendLimitIncreaseRequestResponseResolvedByScopedApiKeyActorSchema(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaApproveSpendLimitIncreaseRequestResponseResolvedByScopedApiKeyActorSchema(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaApproveSpendLimitIncreaseRequestResponseResolvedBy] whose `type` names no branch this SDK knows, kept as
 /// received.
 final class UnknownBetaApproveSpendLimitIncreaseRequestResponseResolvedBy
-  extends BetaApproveSpendLimitIncreaseRequestResponseResolvedBy {
+    extends BetaApproveSpendLimitIncreaseRequestResponseResolvedBy {
   final Map<String, dynamic> raw;
   const UnknownBetaApproveSpendLimitIncreaseRequestResponseResolvedBy(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

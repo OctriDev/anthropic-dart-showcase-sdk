@@ -9,29 +9,38 @@ part of 'shared_beta_managed_agents.dart';
 /// the path is the create key and can be changed via update.
 class BetaManagedAgentsMemory implements SdkJsonModel {
   final BetaManagedAgentsMemoryType type;
+
   /// Unique identifier for this memory (a `mem_...` value). Stable across renames; use this ID, not the path, to read,
   /// update, or delete the memory.
   final String id;
+
   /// ID of the memory store this memory belongs to (a `memstore_...` value).
   final String memoryStoreId;
+
   /// Hierarchical path of the memory within the store, e.g. `/projects/foo/notes.md`. Always starts with `/`. Paths are
   /// case-sensitive and unique within a store. Maximum 1,024 bytes.
   final String path;
+
   /// The memory's UTF-8 text content. Populated when `view=full`; `null` when `view=basic`. Maximum 100 kB (102,400
   /// bytes).
   final String? content;
+
   /// Size of `content` in bytes (the UTF-8 plaintext length). Always populated, regardless of `view`.
   final int contentSizeBytes;
+
   /// Lowercase hex SHA-256 digest of the UTF-8 `content` bytes (64 characters). The server applies no normalization, so
   /// clients can compute the same hash locally for staleness checks and as the value for a `content_sha256`
   /// precondition on update. Always populated, regardless of `view`.
   final String contentSha256;
+
   /// ID of the `memory_version` representing this memory's current content (a `memver_...` value). This is the
   /// authoritative head pointer; `memory_version` objects do not carry an `is_latest` flag, so compare against this
   /// field instead. Enumerate the history via List memory versions.
   final String memoryVersionId;
+
   /// When this memory was created, in RFC 3339 format.
   final String createdAt;
+
   /// When this memory was last modified, in RFC 3339 format. Use this as a cheap freshness signal; for who made the
   /// change, look up the head version's `created_by` via List memory versions.
   final String updatedAt;
@@ -73,46 +82,75 @@ class BetaManagedAgentsMemory implements SdkJsonModel {
     Object? memoryVersionId = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => BetaManagedAgentsMemory(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsMemoryType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    memoryStoreId: identical(memoryStoreId, sdkOmittedValue) ? this.memoryStoreId : memoryStoreId as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    content: identical(content, sdkOmittedValue) ? this.content : content as String?,
-    contentSizeBytes: identical(contentSizeBytes, sdkOmittedValue) ? this.contentSizeBytes : contentSizeBytes as int,
-    contentSha256: identical(contentSha256, sdkOmittedValue) ? this.contentSha256 : contentSha256 as String,
-    memoryVersionId: identical(memoryVersionId, sdkOmittedValue) ? this.memoryVersionId : memoryVersionId as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      BetaManagedAgentsMemory(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsMemoryType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        memoryStoreId: identical(memoryStoreId, sdkOmittedValue)
+            ? this.memoryStoreId
+            : memoryStoreId as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String?,
+        contentSizeBytes: identical(contentSizeBytes, sdkOmittedValue)
+            ? this.contentSizeBytes
+            : contentSizeBytes as int,
+        contentSha256: identical(contentSha256, sdkOmittedValue)
+            ? this.contentSha256
+            : contentSha256 as String,
+        memoryVersionId: identical(memoryVersionId, sdkOmittedValue)
+            ? this.memoryVersionId
+            : memoryVersionId as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory BetaManagedAgentsMemory.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaManagedAgentsMemory(
-    type: sdkRequired<BetaManagedAgentsMemoryType>(
-      json['type'] != null ? BetaManagedAgentsMemoryType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    memoryStoreId: sdkRequired<String>(json['memory_store_id'] as String?, 'memory_store_id'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    content: json['content'] as String?,
-    contentSizeBytes: sdkRequired<int>((json['content_size_bytes'] as num?)?.toInt(), 'content_size_bytes'),
-    contentSha256: sdkRequired<String>(json['content_sha256'] as String?, 'content_sha256'),
-    memoryVersionId: sdkRequired<String>(json['memory_version_id'] as String?, 'memory_version_id'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory BetaManagedAgentsMemory.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsMemory(
+            type: sdkRequired<BetaManagedAgentsMemoryType>(
+              json['type'] != null
+                  ? BetaManagedAgentsMemoryType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            memoryStoreId: sdkRequired<String>(
+                json['memory_store_id'] as String?, 'memory_store_id'),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            content: json['content'] as String?,
+            contentSizeBytes: sdkRequired<int>(
+                (json['content_size_bytes'] as num?)?.toInt(),
+                'content_size_bytes'),
+            contentSha256: sdkRequired<String>(
+                json['content_sha256'] as String?, 'content_sha256'),
+            memoryVersionId: sdkRequired<String>(
+                json['memory_version_id'] as String?, 'memory_version_id'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'memory_store_id': memoryStoreId,
-    'path': path,
-    if (content case final value?) 'content': value,
-    'content_size_bytes': contentSizeBytes,
-    'content_sha256': contentSha256,
-    'memory_version_id': memoryVersionId,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'memory_store_id': memoryStoreId,
+        'path': path,
+        if (content case final value?) 'content': value,
+        'content_size_bytes': contentSizeBytes,
+        'content_sha256': contentSha256,
+        'memory_version_id': memoryVersionId,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+      };
 }

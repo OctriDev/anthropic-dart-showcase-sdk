@@ -6,34 +6,47 @@ part of 'shared_beta_request_mcpserver.dart';
 class BetaRequestMCPServerToolConfiguration implements SdkJsonModel {
   final List<String>? allowedTools;
   final bool? enabled;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaRequestMCPServerToolConfiguration({this.allowedTools, this.enabled, this.clear = const {}});
+  const BetaRequestMCPServerToolConfiguration(
+      {this.allowedTools, this.enabled, this.clear = const {}});
 
-  BetaRequestMCPServerToolConfiguration Function({List<String>? allowedTools, bool? enabled}) get copyWith => _copyWith;
+  BetaRequestMCPServerToolConfiguration Function(
+      {List<String>? allowedTools, bool? enabled}) get copyWith => _copyWith;
 
   BetaRequestMCPServerToolConfiguration _copyWith({
     Object? allowedTools = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
-  }) => BetaRequestMCPServerToolConfiguration(
-    allowedTools: identical(allowedTools, sdkOmittedValue) ? this.allowedTools : allowedTools as List<String>?,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-    clear: clear,
-  );
+  }) =>
+      BetaRequestMCPServerToolConfiguration(
+        allowedTools: identical(allowedTools, sdkOmittedValue)
+            ? this.allowedTools
+            : allowedTools as List<String>?,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+        clear: clear,
+      );
 
-  factory BetaRequestMCPServerToolConfiguration.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaRequestMCPServerToolConfiguration(
-    allowedTools: (json['allowed_tools'] as List?)?.map((e) => e as String).toList(),
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory BetaRequestMCPServerToolConfiguration.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestMCPServerToolConfiguration(
+            allowedTools: (json['allowed_tools'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            enabled: json['enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'allowed_tools', 'enabled'}),
-    if (allowedTools case final value?) 'allowed_tools': value,
-    if (enabled case final value?) 'enabled': value,
-  };
+        ...sdkClearedFields(clear, const {'allowed_tools', 'enabled'}),
+        if (allowedTools case final value?) 'allowed_tools': value,
+        if (enabled case final value?) 'enabled': value,
+      };
 }
 
 class BetaRequestMCPServerURLDefinition implements SdkJsonModel {
@@ -42,6 +55,7 @@ class BetaRequestMCPServerURLDefinition implements SdkJsonModel {
   final BetaRequestMCPServerToolConfiguration? toolConfiguration;
   final BetaRequestMCPServerURLDefinitionType type;
   final String url;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -68,42 +82,58 @@ class BetaRequestMCPServerURLDefinition implements SdkJsonModel {
     Object? toolConfiguration = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => BetaRequestMCPServerURLDefinition(
-    authorizationToken: identical(
-      authorizationToken,
-      sdkOmittedValue,
-    ) ? this.authorizationToken : authorizationToken as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    toolConfiguration: identical(
-      toolConfiguration,
-      sdkOmittedValue,
-    ) ? this.toolConfiguration : toolConfiguration as BetaRequestMCPServerToolConfiguration?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestMCPServerURLDefinitionType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    clear: clear,
-  );
+  }) =>
+      BetaRequestMCPServerURLDefinition(
+        authorizationToken: identical(
+          authorizationToken,
+          sdkOmittedValue,
+        )
+            ? this.authorizationToken
+            : authorizationToken as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        toolConfiguration: identical(
+          toolConfiguration,
+          sdkOmittedValue,
+        )
+            ? this.toolConfiguration
+            : toolConfiguration as BetaRequestMCPServerToolConfiguration?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestMCPServerURLDefinitionType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        clear: clear,
+      );
 
-  factory BetaRequestMCPServerURLDefinition.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaRequestMCPServerURLDefinition(
-    authorizationToken: json['authorization_token'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    toolConfiguration: json['tool_configuration'] != null ? BetaRequestMCPServerToolConfiguration.fromJson(
-      json['tool_configuration'] as Map<String, dynamic>
-    ) : null,
-    type: sdkRequired<BetaRequestMCPServerURLDefinitionType>(
-      json['type'] != null ? BetaRequestMCPServerURLDefinitionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory BetaRequestMCPServerURLDefinition.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestMCPServerURLDefinition(
+            authorizationToken: json['authorization_token'] as String?,
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            toolConfiguration: json['tool_configuration'] != null
+                ? BetaRequestMCPServerToolConfiguration.fromJson(
+                    json['tool_configuration'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaRequestMCPServerURLDefinitionType>(
+              json['type'] != null
+                  ? BetaRequestMCPServerURLDefinitionType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'authorization_token', 'tool_configuration'}),
-    if (authorizationToken case final value?) 'authorization_token': value,
-    'name': name,
-    if (toolConfiguration case final value?) 'tool_configuration': value.toJson(),
-    'type': type.toJson(),
-    'url': url,
-  };
+        ...sdkClearedFields(
+            clear, const {'authorization_token', 'tool_configuration'}),
+        if (authorizationToken case final value?) 'authorization_token': value,
+        'name': name,
+        if (toolConfiguration case final value?)
+          'tool_configuration': value.toJson(),
+        'type': type.toJson(),
+        'url': url,
+      };
 }

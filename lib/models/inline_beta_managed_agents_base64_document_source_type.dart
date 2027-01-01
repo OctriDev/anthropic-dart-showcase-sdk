@@ -9,14 +9,18 @@ enum BetaManagedAgentsBase64DocumentSourceType {
 
   static BetaManagedAgentsBase64DocumentSourceType fromJson(String value) {
     switch (value) {
-      case 'base64': return BetaManagedAgentsBase64DocumentSourceType.base64;
-      default: throw ArgumentError('Unknown BetaManagedAgentsBase64DocumentSourceType: $value');
+      case 'base64':
+        return BetaManagedAgentsBase64DocumentSourceType.base64;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsBase64DocumentSourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsBase64DocumentSourceType.base64: return 'base64';
+      case BetaManagedAgentsBase64DocumentSourceType.base64:
+        return 'base64';
     }
   }
 
@@ -29,14 +33,18 @@ enum BetaManagedAgentsBase64ImageSourceType {
 
   static BetaManagedAgentsBase64ImageSourceType fromJson(String value) {
     switch (value) {
-      case 'base64': return BetaManagedAgentsBase64ImageSourceType.base64;
-      default: throw ArgumentError('Unknown BetaManagedAgentsBase64ImageSourceType: $value');
+      case 'base64':
+        return BetaManagedAgentsBase64ImageSourceType.base64;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsBase64ImageSourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsBase64ImageSourceType.base64: return 'base64';
+      case BetaManagedAgentsBase64ImageSourceType.base64:
+        return 'base64';
     }
   }
 
@@ -49,14 +57,18 @@ enum BetaManagedAgentsBashToolConfigName {
 
   static BetaManagedAgentsBashToolConfigName fromJson(String value) {
     switch (value) {
-      case 'bash': return BetaManagedAgentsBashToolConfigName.bash;
-      default: throw ArgumentError('Unknown BetaManagedAgentsBashToolConfigName: $value');
+      case 'bash':
+        return BetaManagedAgentsBashToolConfigName.bash;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsBashToolConfigName: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsBashToolConfigName.bash: return 'bash';
+      case BetaManagedAgentsBashToolConfigName.bash:
+        return 'bash';
     }
   }
 
@@ -69,14 +81,18 @@ enum BetaManagedAgentsBashToolConfigType {
 
   static BetaManagedAgentsBashToolConfigType fromJson(String value) {
     switch (value) {
-      case 'bash': return BetaManagedAgentsBashToolConfigType.bash;
-      default: throw ArgumentError('Unknown BetaManagedAgentsBashToolConfigType: $value');
+      case 'bash':
+        return BetaManagedAgentsBashToolConfigType.bash;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsBashToolConfigType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsBashToolConfigType.bash: return 'bash';
+      case BetaManagedAgentsBashToolConfigType.bash:
+        return 'bash';
     }
   }
 
@@ -90,14 +106,18 @@ enum BetaManagedAgentsBashToolConfigParamsName {
 
   static BetaManagedAgentsBashToolConfigParamsName fromJson(String value) {
     switch (value) {
-      case 'bash': return BetaManagedAgentsBashToolConfigParamsName.bash;
-      default: throw ArgumentError('Unknown BetaManagedAgentsBashToolConfigParamsName: $value');
+      case 'bash':
+        return BetaManagedAgentsBashToolConfigParamsName.bash;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsBashToolConfigParamsName: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsBashToolConfigParamsName.bash: return 'bash';
+      case BetaManagedAgentsBashToolConfigParamsName.bash:
+        return 'bash';
     }
   }
 
@@ -110,14 +130,18 @@ enum BetaManagedAgentsBashToolConfigParamsType {
 
   static BetaManagedAgentsBashToolConfigParamsType fromJson(String value) {
     switch (value) {
-      case 'bash': return BetaManagedAgentsBashToolConfigParamsType.bash;
-      default: throw ArgumentError('Unknown BetaManagedAgentsBashToolConfigParamsType: $value');
+      case 'bash':
+        return BetaManagedAgentsBashToolConfigParamsType.bash;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsBashToolConfigParamsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsBashToolConfigParamsType.bash: return 'bash';
+      case BetaManagedAgentsBashToolConfigParamsType.bash:
+        return 'bash';
     }
   }
 
@@ -130,14 +154,18 @@ enum BetaManagedAgentsBillingErrorType {
 
   static BetaManagedAgentsBillingErrorType fromJson(String value) {
     switch (value) {
-      case 'billing_error': return BetaManagedAgentsBillingErrorType.billingError;
-      default: throw ArgumentError('Unknown BetaManagedAgentsBillingErrorType: $value');
+      case 'billing_error':
+        return BetaManagedAgentsBillingErrorType.billingError;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsBillingErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsBillingErrorType.billingError: return 'billing_error';
+      case BetaManagedAgentsBillingErrorType.billingError:
+        return 'billing_error';
     }
   }
 
@@ -150,14 +178,18 @@ enum BetaManagedAgentsBranchCheckoutType {
 
   static BetaManagedAgentsBranchCheckoutType fromJson(String value) {
     switch (value) {
-      case 'branch': return BetaManagedAgentsBranchCheckoutType.branch;
-      default: throw ArgumentError('Unknown BetaManagedAgentsBranchCheckoutType: $value');
+      case 'branch':
+        return BetaManagedAgentsBranchCheckoutType.branch;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsBranchCheckoutType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsBranchCheckoutType.branch: return 'branch';
+      case BetaManagedAgentsBranchCheckoutType.branch:
+        return 'branch';
     }
   }
 
@@ -170,14 +202,17 @@ enum BetaManagedAgentsBudgetLimitType {
 
   static BetaManagedAgentsBudgetLimitType fromJson(String value) {
     switch (value) {
-      case 'limit': return BetaManagedAgentsBudgetLimitType.limit;
-      default: throw ArgumentError('Unknown BetaManagedAgentsBudgetLimitType: $value');
+      case 'limit':
+        return BetaManagedAgentsBudgetLimitType.limit;
+      default:
+        throw ArgumentError('Unknown BetaManagedAgentsBudgetLimitType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsBudgetLimitType.limit: return 'limit';
+      case BetaManagedAgentsBudgetLimitType.limit:
+        return 'limit';
     }
   }
 
@@ -190,14 +225,18 @@ enum BetaManagedAgentsCommitCheckoutType {
 
   static BetaManagedAgentsCommitCheckoutType fromJson(String value) {
     switch (value) {
-      case 'commit': return BetaManagedAgentsCommitCheckoutType.commit;
-      default: throw ArgumentError('Unknown BetaManagedAgentsCommitCheckoutType: $value');
+      case 'commit':
+        return BetaManagedAgentsCommitCheckoutType.commit;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsCommitCheckoutType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsCommitCheckoutType.commit: return 'commit';
+      case BetaManagedAgentsCommitCheckoutType.commit:
+        return 'commit';
     }
   }
 
@@ -210,14 +249,18 @@ enum BetaManagedAgentsConflictErrorType {
 
   static BetaManagedAgentsConflictErrorType fromJson(String value) {
     switch (value) {
-      case 'conflict_error': return BetaManagedAgentsConflictErrorType.conflictError;
-      default: throw ArgumentError('Unknown BetaManagedAgentsConflictErrorType: $value');
+      case 'conflict_error':
+        return BetaManagedAgentsConflictErrorType.conflictError;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsConflictErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsConflictErrorType.conflictError: return 'conflict_error';
+      case BetaManagedAgentsConflictErrorType.conflictError:
+        return 'conflict_error';
     }
   }
 
@@ -230,14 +273,18 @@ enum BetaManagedAgentsContentSha256PreconditionType {
 
   static BetaManagedAgentsContentSha256PreconditionType fromJson(String value) {
     switch (value) {
-      case 'content_sha256': return BetaManagedAgentsContentSha256PreconditionType.contentSha256;
-      default: throw ArgumentError('Unknown BetaManagedAgentsContentSha256PreconditionType: $value');
+      case 'content_sha256':
+        return BetaManagedAgentsContentSha256PreconditionType.contentSha256;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsContentSha256PreconditionType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsContentSha256PreconditionType.contentSha256: return 'content_sha256';
+      case BetaManagedAgentsContentSha256PreconditionType.contentSha256:
+        return 'content_sha256';
     }
   }
 
@@ -246,38 +293,49 @@ enum BetaManagedAgentsContentSha256PreconditionType {
 }
 
 final class BetaManagedAgentsCredentialType {
-
   final String value;
 
   const BetaManagedAgentsCredentialType._(this.value);
 
-  factory BetaManagedAgentsCredentialType.fromJson(String value) => BetaManagedAgentsCredentialType._(value);
+  factory BetaManagedAgentsCredentialType.fromJson(String value) =>
+      BetaManagedAgentsCredentialType._(value);
 
-  static const vaultCredential = BetaManagedAgentsCredentialType._('vault_credential');
+  static const vaultCredential =
+      BetaManagedAgentsCredentialType._('vault_credential');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaManagedAgentsCredentialType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaManagedAgentsCredentialType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum BetaManagedAgentsCredentialHostUnreachableErrorType {
   credentialHostUnreachableError;
 
-  static BetaManagedAgentsCredentialHostUnreachableErrorType fromJson(String value) {
+  static BetaManagedAgentsCredentialHostUnreachableErrorType fromJson(
+      String value) {
     switch (value) {
-      case 'credential_host_unreachable_error': return BetaManagedAgentsCredentialHostUnreachableErrorType.credentialHostUnreachableError;
-      default: throw ArgumentError('Unknown BetaManagedAgentsCredentialHostUnreachableErrorType: $value');
+      case 'credential_host_unreachable_error':
+        return BetaManagedAgentsCredentialHostUnreachableErrorType
+            .credentialHostUnreachableError;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsCredentialHostUnreachableErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsCredentialHostUnreachableErrorType.credentialHostUnreachableError: return 'credential_host_unreachable_error';
+      case BetaManagedAgentsCredentialHostUnreachableErrorType
+            .credentialHostUnreachableError:
+        return 'credential_host_unreachable_error';
     }
   }
 

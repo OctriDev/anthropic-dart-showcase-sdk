@@ -7,10 +7,12 @@ part of 'shared_beta_managed_agents.dart';
 class BetaManagedAgentsCacheCreationUsage implements SdkJsonModel {
   /// Tokens used to create 1-hour ephemeral cache entries.
   final int? ephemeral1hInputTokens;
+
   /// Tokens used to create 5-minute ephemeral cache entries.
   final int? ephemeral5mInputTokens;
 
-  const BetaManagedAgentsCacheCreationUsage({this.ephemeral1hInputTokens, this.ephemeral5mInputTokens});
+  const BetaManagedAgentsCacheCreationUsage(
+      {this.ephemeral1hInputTokens, this.ephemeral5mInputTokens});
 
   BetaManagedAgentsCacheCreationUsage Function({
     int? ephemeral1hInputTokens,
@@ -20,26 +22,38 @@ class BetaManagedAgentsCacheCreationUsage implements SdkJsonModel {
   BetaManagedAgentsCacheCreationUsage _copyWith({
     Object? ephemeral1hInputTokens = sdkOmittedValue,
     Object? ephemeral5mInputTokens = sdkOmittedValue,
-  }) => BetaManagedAgentsCacheCreationUsage(
-    ephemeral1hInputTokens: identical(
-      ephemeral1hInputTokens,
-      sdkOmittedValue,
-    ) ? this.ephemeral1hInputTokens : ephemeral1hInputTokens as int?,
-    ephemeral5mInputTokens: identical(
-      ephemeral5mInputTokens,
-      sdkOmittedValue,
-    ) ? this.ephemeral5mInputTokens : ephemeral5mInputTokens as int?,
-  );
+  }) =>
+      BetaManagedAgentsCacheCreationUsage(
+        ephemeral1hInputTokens: identical(
+          ephemeral1hInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.ephemeral1hInputTokens
+            : ephemeral1hInputTokens as int?,
+        ephemeral5mInputTokens: identical(
+          ephemeral5mInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.ephemeral5mInputTokens
+            : ephemeral5mInputTokens as int?,
+      );
 
-  factory BetaManagedAgentsCacheCreationUsage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsCacheCreationUsage(
-    ephemeral1hInputTokens: (json['ephemeral_1h_input_tokens'] as num?)?.toInt(),
-    ephemeral5mInputTokens: (json['ephemeral_5m_input_tokens'] as num?)?.toInt(),
-  ), json);
+  factory BetaManagedAgentsCacheCreationUsage.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsCacheCreationUsage(
+            ephemeral1hInputTokens:
+                (json['ephemeral_1h_input_tokens'] as num?)?.toInt(),
+            ephemeral5mInputTokens:
+                (json['ephemeral_5m_input_tokens'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ephemeral1hInputTokens case final value?) 'ephemeral_1h_input_tokens': value,
-    if (ephemeral5mInputTokens case final value?) 'ephemeral_5m_input_tokens': value,
-  };
+        if (ephemeral1hInputTokens case final value?)
+          'ephemeral_1h_input_tokens': value,
+        if (ephemeral5mInputTokens case final value?)
+          'ephemeral_5m_input_tokens': value,
+      };
 }

@@ -8,44 +8,56 @@ sealed class BetaTextEditor20250124CacheControl extends SdkUnion {
   factory BetaTextEditor20250124CacheControl.fromJson(Object? json) {
     try {
       return BetaTextEditor20250124CacheControlEphemeral(
-        BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownBetaTextEditor20250124CacheControl(json);
     }
-    throw FormatException("No variant matched for BetaTextEditor20250124CacheControl");
+    throw FormatException(
+        "No variant matched for BetaTextEditor20250124CacheControl");
   }
 }
 
-final class BetaTextEditor20250124CacheControlEphemeral extends BetaTextEditor20250124CacheControl {
+final class BetaTextEditor20250124CacheControlEphemeral
+    extends BetaTextEditor20250124CacheControl {
   final BetaCacheControlEphemeral value;
   const BetaTextEditor20250124CacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaTextEditor20250124CacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaTextEditor20250124CacheControl extends BetaTextEditor20250124CacheControl {
+final class UnknownBetaTextEditor20250124CacheControl
+    extends BetaTextEditor20250124CacheControl {
   final Map<String, dynamic> raw;
   const UnknownBetaTextEditor20250124CacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class BetaTextEditor20250124 implements SdkJsonModel {
   final List<BetaAllowedCaller>? allowedCallers;
+
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
+
   /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
   /// tool search.
   final bool? deferLoading;
   final List<Map<String, dynamic>>? inputExamples;
+
   /// Name of the tool.
   /// This is how the tool will be called by the model and in `tool_use` blocks.
   final BetaTextEditor20250124Name name;
+
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
   final BetaTextEditor20250124Type type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -78,53 +90,80 @@ class BetaTextEditor20250124 implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? strict = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaTextEditor20250124(
-    allowedCallers: identical(
-      allowedCallers,
-      sdkOmittedValue,
-    ) ? this.allowedCallers : allowedCallers as List<BetaAllowedCaller>?,
-    cacheControl: identical(
-      cacheControl,
-      sdkOmittedValue,
-    ) ? this.cacheControl : cacheControl as BetaCacheControlEphemeral?,
-    deferLoading: identical(deferLoading, sdkOmittedValue) ? this.deferLoading : deferLoading as bool?,
-    inputExamples: identical(
-      inputExamples,
-      sdkOmittedValue,
-    ) ? this.inputExamples : inputExamples as List<Map<String, dynamic>>?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as BetaTextEditor20250124Name,
-    strict: identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaTextEditor20250124Type,
-    clear: clear,
-  );
+  }) =>
+      BetaTextEditor20250124(
+        allowedCallers: identical(
+          allowedCallers,
+          sdkOmittedValue,
+        )
+            ? this.allowedCallers
+            : allowedCallers as List<BetaAllowedCaller>?,
+        cacheControl: identical(
+          cacheControl,
+          sdkOmittedValue,
+        )
+            ? this.cacheControl
+            : cacheControl as BetaCacheControlEphemeral?,
+        deferLoading: identical(deferLoading, sdkOmittedValue)
+            ? this.deferLoading
+            : deferLoading as bool?,
+        inputExamples: identical(
+          inputExamples,
+          sdkOmittedValue,
+        )
+            ? this.inputExamples
+            : inputExamples as List<Map<String, dynamic>>?,
+        name: identical(name, sdkOmittedValue)
+            ? this.name
+            : name as BetaTextEditor20250124Name,
+        strict:
+            identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaTextEditor20250124Type,
+        clear: clear,
+      );
 
-  factory BetaTextEditor20250124.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaTextEditor20250124(
-    allowedCallers: (json['allowed_callers'] as List?)?.map((e) => BetaAllowedCaller.fromJson(e as String)).toList(),
-    cacheControl: json['cache_control'] != null ? BetaCacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    deferLoading: json['defer_loading'] as bool?,
-    inputExamples: (json['input_examples'] as List?)?.map((e) => e as Map<String, dynamic>).toList(),
-    name: sdkRequired<BetaTextEditor20250124Name>(
-      json['name'] != null ? BetaTextEditor20250124Name.fromJson(json['name'] as String) : null,
-      'name',
-    ),
-    strict: json['strict'] as bool?,
-    type: sdkRequired<BetaTextEditor20250124Type>(
-      json['type'] != null ? BetaTextEditor20250124Type.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaTextEditor20250124.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaTextEditor20250124(
+            allowedCallers: (json['allowed_callers'] as List?)
+                ?.map((e) => BetaAllowedCaller.fromJson(e as String))
+                .toList(),
+            cacheControl: json['cache_control'] != null
+                ? BetaCacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            deferLoading: json['defer_loading'] as bool?,
+            inputExamples: (json['input_examples'] as List?)
+                ?.map((e) => e as Map<String, dynamic>)
+                .toList(),
+            name: sdkRequired<BetaTextEditor20250124Name>(
+              json['name'] != null
+                  ? BetaTextEditor20250124Name.fromJson(json['name'] as String)
+                  : null,
+              'name',
+            ),
+            strict: json['strict'] as bool?,
+            type: sdkRequired<BetaTextEditor20250124Type>(
+              json['type'] != null
+                  ? BetaTextEditor20250124Type.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control'}),
-    if (allowedCallers case final value?) 'allowed_callers': value.map((item) => item.toJson()).toList(),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (deferLoading case final value?) 'defer_loading': value,
-    if (inputExamples case final value?) 'input_examples': value,
-    'name': name.toJson(),
-    if (strict case final value?) 'strict': value,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control'}),
+        if (allowedCallers case final value?)
+          'allowed_callers': value.map((item) => item.toJson()).toList(),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (deferLoading case final value?) 'defer_loading': value,
+        if (inputExamples case final value?) 'input_examples': value,
+        'name': name.toJson(),
+        if (strict case final value?) 'strict': value,
+        'type': type.toJson(),
+      };
 }

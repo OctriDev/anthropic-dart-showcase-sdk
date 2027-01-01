@@ -6,30 +6,40 @@ part of 'shared_beta_browser.dart';
 sealed class BetaBrowserStateChangeDownloadCompletedPath extends SdkUnion {
   const BetaBrowserStateChangeDownloadCompletedPath();
   factory BetaBrowserStateChangeDownloadCompletedPath.fromJson(Object? json) {
-    if (json is String) { return BetaBrowserStateChangeDownloadCompletedPathString(json); }
-    throw FormatException("No variant matched for BetaBrowserStateChangeDownloadCompletedPath");
+    if (json is String) {
+      return BetaBrowserStateChangeDownloadCompletedPathString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaBrowserStateChangeDownloadCompletedPath");
   }
 }
 
-final class BetaBrowserStateChangeDownloadCompletedPathString extends BetaBrowserStateChangeDownloadCompletedPath {
+final class BetaBrowserStateChangeDownloadCompletedPathString
+    extends BetaBrowserStateChangeDownloadCompletedPath {
   final String value;
   const BetaBrowserStateChangeDownloadCompletedPathString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaBrowserStateChangeDownloadCompletedSizeBytes extends SdkUnion {
   const BetaBrowserStateChangeDownloadCompletedSizeBytes();
-  factory BetaBrowserStateChangeDownloadCompletedSizeBytes.fromJson(Object? json) {
-    if (json is num) { return BetaBrowserStateChangeDownloadCompletedSizeBytesInt(json.toInt()); }
-    throw FormatException("No variant matched for BetaBrowserStateChangeDownloadCompletedSizeBytes");
+  factory BetaBrowserStateChangeDownloadCompletedSizeBytes.fromJson(
+      Object? json) {
+    if (json is num) {
+      return BetaBrowserStateChangeDownloadCompletedSizeBytesInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for BetaBrowserStateChangeDownloadCompletedSizeBytes");
   }
 }
 
 final class BetaBrowserStateChangeDownloadCompletedSizeBytesInt
-  extends BetaBrowserStateChangeDownloadCompletedSizeBytes {
+    extends BetaBrowserStateChangeDownloadCompletedSizeBytes {
   final int value;
   const BetaBrowserStateChangeDownloadCompletedSizeBytesInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// A file download that finished during this call, reported with the
@@ -39,14 +49,18 @@ final class BetaBrowserStateChangeDownloadCompletedSizeBytesInt
 class BetaBrowserStateChangeDownloadCompleted implements SdkJsonModel {
   /// The caller-assigned identifier for this download, stable across the state changes reporting it.
   final String downloadId;
+
   /// Where the executor saved the file, on the executor's filesystem. Only included when another tool in the same
   /// environment can read the file at that path.
   final String? path;
+
   /// The completed download's size.
   final int? sizeBytes;
   final BetaBrowserStateChangeDownloadCompletedType type;
+
   /// The final post-redirect URL the download was served from.
   final String url;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -73,34 +87,48 @@ class BetaBrowserStateChangeDownloadCompleted implements SdkJsonModel {
     Object? sizeBytes = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => BetaBrowserStateChangeDownloadCompleted(
-    downloadId: identical(downloadId, sdkOmittedValue) ? this.downloadId : downloadId as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String?,
-    sizeBytes: identical(sizeBytes, sdkOmittedValue) ? this.sizeBytes : sizeBytes as int?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaBrowserStateChangeDownloadCompletedType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    clear: clear,
-  );
+  }) =>
+      BetaBrowserStateChangeDownloadCompleted(
+        downloadId: identical(downloadId, sdkOmittedValue)
+            ? this.downloadId
+            : downloadId as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String?,
+        sizeBytes: identical(sizeBytes, sdkOmittedValue)
+            ? this.sizeBytes
+            : sizeBytes as int?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaBrowserStateChangeDownloadCompletedType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        clear: clear,
+      );
 
-  factory BetaBrowserStateChangeDownloadCompleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaBrowserStateChangeDownloadCompleted(
-    downloadId: sdkRequired<String>(json['download_id'] as String?, 'download_id'),
-    path: json['path'] as String?,
-    sizeBytes: (json['size_bytes'] as num?)?.toInt(),
-    type: sdkRequired<BetaBrowserStateChangeDownloadCompletedType>(
-      json['type'] != null ? BetaBrowserStateChangeDownloadCompletedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory BetaBrowserStateChangeDownloadCompleted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaBrowserStateChangeDownloadCompleted(
+            downloadId: sdkRequired<String>(
+                json['download_id'] as String?, 'download_id'),
+            path: json['path'] as String?,
+            sizeBytes: (json['size_bytes'] as num?)?.toInt(),
+            type: sdkRequired<BetaBrowserStateChangeDownloadCompletedType>(
+              json['type'] != null
+                  ? BetaBrowserStateChangeDownloadCompletedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'path', 'size_bytes'}),
-    'download_id': downloadId,
-    if (path case final value?) 'path': value,
-    if (sizeBytes case final value?) 'size_bytes': value,
-    'type': type.toJson(),
-    'url': url,
-  };
+        ...sdkClearedFields(clear, const {'path', 'size_bytes'}),
+        'download_id': downloadId,
+        if (path case final value?) 'path': value,
+        if (sizeBytes case final value?) 'size_bytes': value,
+        'type': type.toJson(),
+        'url': url,
+      };
 }

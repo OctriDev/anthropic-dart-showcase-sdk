@@ -7,6 +7,7 @@ part of 'events_beta_true.dart';
 class BetaManagedAgentsListSessionThreadEvents implements SdkJsonModel {
   /// Events for the thread, ordered by `processed_at`.
   final List<BetaManagedAgentsSessionEvent>? data;
+
   /// Opaque cursor for the next page. Null when no more results.
   final String? nextPage;
 
@@ -20,20 +21,31 @@ class BetaManagedAgentsListSessionThreadEvents implements SdkJsonModel {
   BetaManagedAgentsListSessionThreadEvents _copyWith({
     Object? data = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaManagedAgentsListSessionThreadEvents(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaManagedAgentsSessionEvent>?,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaManagedAgentsListSessionThreadEvents(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaManagedAgentsSessionEvent>?,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaManagedAgentsListSessionThreadEvents.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsListSessionThreadEvents(
-    data: (json['data'] as List?)?.map((e) => BetaManagedAgentsSessionEvent.fromJson(e)).toList(),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaManagedAgentsListSessionThreadEvents.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsListSessionThreadEvents(
+            data: (json['data'] as List?)
+                ?.map((e) => BetaManagedAgentsSessionEvent.fromJson(e))
+                .toList(),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-    if (nextPage case final value?) 'next_page': value,
-  };
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+        if (nextPage case final value?) 'next_page': value,
+      };
 }

@@ -6,10 +6,12 @@ part of 'shared_beta_managed_agents.dart';
 /// Resolved default configuration for all tools from an MCP server.
 class BetaManagedAgentsMCPToolsetDefaultConfig implements SdkJsonModel {
   final bool enabled;
+
   /// Permission policy for tool execution.
   final BetaManagedAgentsPermissionPolicy permissionPolicy;
 
-  const BetaManagedAgentsMCPToolsetDefaultConfig({required this.enabled, required this.permissionPolicy});
+  const BetaManagedAgentsMCPToolsetDefaultConfig(
+      {required this.enabled, required this.permissionPolicy});
 
   BetaManagedAgentsMCPToolsetDefaultConfig Function({
     bool enabled,
@@ -19,26 +21,37 @@ class BetaManagedAgentsMCPToolsetDefaultConfig implements SdkJsonModel {
   BetaManagedAgentsMCPToolsetDefaultConfig _copyWith({
     Object? enabled = sdkOmittedValue,
     Object? permissionPolicy = sdkOmittedValue,
-  }) => BetaManagedAgentsMCPToolsetDefaultConfig(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-    permissionPolicy: identical(
-      permissionPolicy,
-      sdkOmittedValue,
-    ) ? this.permissionPolicy : permissionPolicy as BetaManagedAgentsPermissionPolicy,
-  );
+  }) =>
+      BetaManagedAgentsMCPToolsetDefaultConfig(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+        permissionPolicy: identical(
+          permissionPolicy,
+          sdkOmittedValue,
+        )
+            ? this.permissionPolicy
+            : permissionPolicy as BetaManagedAgentsPermissionPolicy,
+      );
 
-  factory BetaManagedAgentsMCPToolsetDefaultConfig.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsMCPToolsetDefaultConfig(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-    permissionPolicy: sdkRequired<BetaManagedAgentsPermissionPolicy>(
-      json['permission_policy'] != null ? BetaManagedAgentsPermissionPolicy.fromJson(json['permission_policy']) : null,
-      'permission_policy',
-    ),
-  ), json);
+  factory BetaManagedAgentsMCPToolsetDefaultConfig.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsMCPToolsetDefaultConfig(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+            permissionPolicy: sdkRequired<BetaManagedAgentsPermissionPolicy>(
+              json['permission_policy'] != null
+                  ? BetaManagedAgentsPermissionPolicy.fromJson(
+                      json['permission_policy'])
+                  : null,
+              'permission_policy',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-    'permission_policy': permissionPolicy.toJson(),
-  };
+        'enabled': enabled,
+        'permission_policy': permissionPolicy.toJson(),
+      };
 }

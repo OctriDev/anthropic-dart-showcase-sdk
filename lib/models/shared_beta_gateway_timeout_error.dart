@@ -9,27 +9,39 @@ class BetaGatewayTimeoutError implements SdkJsonModel {
 
   const BetaGatewayTimeoutError({required this.message, required this.type});
 
-  BetaGatewayTimeoutError Function({String message, BetaGatewayTimeoutErrorType type}) get copyWith => _copyWith;
+  BetaGatewayTimeoutError Function(
+      {String message,
+      BetaGatewayTimeoutErrorType type}) get copyWith => _copyWith;
 
   BetaGatewayTimeoutError _copyWith({
     Object? message = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaGatewayTimeoutError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaGatewayTimeoutErrorType,
-  );
+  }) =>
+      BetaGatewayTimeoutError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaGatewayTimeoutErrorType,
+      );
 
-  factory BetaGatewayTimeoutError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaGatewayTimeoutError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    type: sdkRequired<BetaGatewayTimeoutErrorType>(
-      json['type'] != null ? BetaGatewayTimeoutErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaGatewayTimeoutError.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaGatewayTimeoutError(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            type: sdkRequired<BetaGatewayTimeoutErrorType>(
+              json['type'] != null
+                  ? BetaGatewayTimeoutErrorType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    'type': type.toJson(),
-  };
+        'message': message,
+        'type': type.toJson(),
+      };
 }

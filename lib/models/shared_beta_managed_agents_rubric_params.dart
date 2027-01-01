@@ -8,34 +8,48 @@ sealed class BetaManagedAgentsRubricParams extends SdkUnion {
   factory BetaManagedAgentsRubricParams.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaManagedAgentsRubricParams>(json, [
-        () => BetaManagedAgentsRubricParamsFile(BetaManagedAgentsFileRubricParams.fromJson(json)),
-        () => BetaManagedAgentsRubricParamsText(BetaManagedAgentsTextRubricParams.fromJson(json)),
+        () => BetaManagedAgentsRubricParamsFile(
+            BetaManagedAgentsFileRubricParams.fromJson(json)),
+        () => BetaManagedAgentsRubricParamsText(
+            BetaManagedAgentsTextRubricParams.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"file", "text"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"file", "text"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsRubricParams(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsRubricParams");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsRubricParams");
   }
 }
 
-final class BetaManagedAgentsRubricParamsFile extends BetaManagedAgentsRubricParams {
+final class BetaManagedAgentsRubricParamsFile
+    extends BetaManagedAgentsRubricParams {
   final BetaManagedAgentsFileRubricParams value;
   const BetaManagedAgentsRubricParamsFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsRubricParamsText extends BetaManagedAgentsRubricParams {
+final class BetaManagedAgentsRubricParamsText
+    extends BetaManagedAgentsRubricParams {
   final BetaManagedAgentsTextRubricParams value;
   const BetaManagedAgentsRubricParamsText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsRubricParams] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsRubricParams extends BetaManagedAgentsRubricParams {
+final class UnknownBetaManagedAgentsRubricParams
+    extends BetaManagedAgentsRubricParams {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsRubricParams(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

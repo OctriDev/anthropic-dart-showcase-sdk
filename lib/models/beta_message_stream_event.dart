@@ -11,22 +11,27 @@ sealed class BetaMessageStreamEvent extends SdkUnion {
         () => BetaMessageStreamEventStart(BetaMessageStartEvent.fromJson(json)),
         () => BetaMessageStreamEventDelta(BetaMessageDeltaEvent.fromJson(json)),
         () => BetaMessageStreamEventStop(BetaMessageStopEvent.fromJson(json)),
-        () => BetaMessageStreamEventContentBlockStart(BetaContentBlockStartEvent.fromJson(json)),
-        () => BetaMessageStreamEventContentBlockDelta(BetaContentBlockDeltaEvent.fromJson(json)),
-        () => BetaMessageStreamEventContentBlockStop(BetaContentBlockStopEvent.fromJson(json)),
+        () => BetaMessageStreamEventContentBlockStart(
+            BetaContentBlockStartEvent.fromJson(json)),
+        () => BetaMessageStreamEventContentBlockDelta(
+            BetaContentBlockDeltaEvent.fromJson(json)),
+        () => BetaMessageStreamEventContentBlockStop(
+            BetaContentBlockStopEvent.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "content_block_delta",
-        "content_block_start",
-        "content_block_stop",
-        "message_delta",
-        "message_start",
-        "message_stop",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "content_block_delta",
+          "content_block_start",
+          "content_block_stop",
+          "message_delta",
+          "message_start",
+          "message_stop",
+        }.contains(json["type"])) {
       return UnknownBetaMessageStreamEvent(json);
     }
     throw FormatException("No variant matched for BetaMessageStreamEvent");
@@ -36,43 +41,54 @@ sealed class BetaMessageStreamEvent extends SdkUnion {
 final class BetaMessageStreamEventStart extends BetaMessageStreamEvent {
   final BetaMessageStartEvent value;
   const BetaMessageStreamEventStart(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaMessageStreamEventDelta extends BetaMessageStreamEvent {
   final BetaMessageDeltaEvent value;
   const BetaMessageStreamEventDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaMessageStreamEventStop extends BetaMessageStreamEvent {
   final BetaMessageStopEvent value;
   const BetaMessageStreamEventStop(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaMessageStreamEventContentBlockStart extends BetaMessageStreamEvent {
+final class BetaMessageStreamEventContentBlockStart
+    extends BetaMessageStreamEvent {
   final BetaContentBlockStartEvent value;
   const BetaMessageStreamEventContentBlockStart(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaMessageStreamEventContentBlockDelta extends BetaMessageStreamEvent {
+final class BetaMessageStreamEventContentBlockDelta
+    extends BetaMessageStreamEvent {
   final BetaContentBlockDeltaEvent value;
   const BetaMessageStreamEventContentBlockDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaMessageStreamEventContentBlockStop extends BetaMessageStreamEvent {
+final class BetaMessageStreamEventContentBlockStop
+    extends BetaMessageStreamEvent {
   final BetaContentBlockStopEvent value;
   const BetaMessageStreamEventContentBlockStop(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaMessageStreamEvent] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaMessageStreamEvent extends BetaMessageStreamEvent {
   final Map<String, dynamic> raw;
   const UnknownBetaMessageStreamEvent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

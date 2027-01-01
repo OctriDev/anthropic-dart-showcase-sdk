@@ -6,6 +6,7 @@ part of '../anthropic.dart';
 class BetaSessionsResourcesNamespace {
   final ClientConfig _config;
   BetaSessionsResourcesNamespace(ClientConfig config) : _config = config;
+
   /// Lists resources attached to a session, ordered by creation time. Use `page` to continue from a previous response's
   /// cursor; omit `limit` to return all resources, or set it to request a bounded page of up to 1000 resources.
   Future<BetaManagedAgentsListSessionResources> list(
@@ -120,5 +121,4 @@ class BetaSessionsResourcesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

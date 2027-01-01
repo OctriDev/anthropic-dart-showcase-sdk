@@ -8,52 +8,66 @@ sealed class BetaManagedAgentsAgentUnionParamsObject extends SdkUnion {
   factory BetaManagedAgentsAgentUnionParamsObject.fromJson(Object? json) {
     try {
       return BetaManagedAgentsAgentUnionParamsObjectBetaManagedAgentsAgentParams(
-        BetaManagedAgentsAgentParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsAgentParams.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"agent"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"agent"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsAgentUnionParamsObject(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsAgentUnionParamsObject");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsAgentUnionParamsObject");
   }
 }
 
 final class BetaManagedAgentsAgentUnionParamsObjectBetaManagedAgentsAgentParams
-  extends BetaManagedAgentsAgentUnionParamsObject {
+    extends BetaManagedAgentsAgentUnionParamsObject {
   final BetaManagedAgentsAgentParams value;
-  const BetaManagedAgentsAgentUnionParamsObjectBetaManagedAgentsAgentParams(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsAgentUnionParamsObjectBetaManagedAgentsAgentParams(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsAgentUnionParamsObject] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsAgentUnionParamsObject extends BetaManagedAgentsAgentUnionParamsObject {
+final class UnknownBetaManagedAgentsAgentUnionParamsObject
+    extends BetaManagedAgentsAgentUnionParamsObject {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsAgentUnionParamsObject(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 sealed class BetaManagedAgentsAgentUnionParams extends SdkUnion {
   const BetaManagedAgentsAgentUnionParams();
   factory BetaManagedAgentsAgentUnionParams.fromJson(Object? json) {
-    if (json is String) { return BetaManagedAgentsAgentUnionParamsString(json); }
+    if (json is String) {
+      return BetaManagedAgentsAgentUnionParamsString(json);
+    }
     try {
       return BetaManagedAgentsAgentUnionParamsBetaManagedAgentsAgentParams(
-        BetaManagedAgentsAgentParams.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsAgentParams.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for BetaManagedAgentsAgentUnionParams");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsAgentUnionParams");
   }
 }
 
-final class BetaManagedAgentsAgentUnionParamsString extends BetaManagedAgentsAgentUnionParams {
+final class BetaManagedAgentsAgentUnionParamsString
+    extends BetaManagedAgentsAgentUnionParams {
   final String value;
   const BetaManagedAgentsAgentUnionParamsString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class BetaManagedAgentsAgentUnionParamsBetaManagedAgentsAgentParams extends BetaManagedAgentsAgentUnionParams {
+final class BetaManagedAgentsAgentUnionParamsBetaManagedAgentsAgentParams
+    extends BetaManagedAgentsAgentUnionParams {
   final BetaManagedAgentsAgentParams value;
-  const BetaManagedAgentsAgentUnionParamsBetaManagedAgentsAgentParams(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsAgentUnionParamsBetaManagedAgentsAgentParams(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }

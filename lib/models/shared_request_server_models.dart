@@ -8,28 +8,35 @@ sealed class RequestServerToolUseBlockCacheControl extends SdkUnion {
   factory RequestServerToolUseBlockCacheControl.fromJson(Object? json) {
     try {
       return RequestServerToolUseBlockCacheControlEphemeral(
-        CacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownRequestServerToolUseBlockCacheControl(json);
     }
-    throw FormatException("No variant matched for RequestServerToolUseBlockCacheControl");
+    throw FormatException(
+        "No variant matched for RequestServerToolUseBlockCacheControl");
   }
 }
 
-final class RequestServerToolUseBlockCacheControlEphemeral extends RequestServerToolUseBlockCacheControl {
+final class RequestServerToolUseBlockCacheControlEphemeral
+    extends RequestServerToolUseBlockCacheControl {
   final CacheControlEphemeral value;
   const RequestServerToolUseBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestServerToolUseBlockCacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRequestServerToolUseBlockCacheControl extends RequestServerToolUseBlockCacheControl {
+final class UnknownRequestServerToolUseBlockCacheControl
+    extends RequestServerToolUseBlockCacheControl {
   final Map<String, dynamic> raw;
   const UnknownRequestServerToolUseBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class RequestServerToolUseBlock implements SdkJsonModel {
@@ -40,6 +47,7 @@ class RequestServerToolUseBlock implements SdkJsonModel {
   final Map<String, Object?> input;
   final RequestServerToolUseBlockName name;
   final RequestServerToolUseBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -69,48 +77,72 @@ class RequestServerToolUseBlock implements SdkJsonModel {
     Object? input = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RequestServerToolUseBlock(
-    cacheControl: identical(cacheControl, sdkOmittedValue) ? this.cacheControl : cacheControl as CacheControlEphemeral?,
-    caller: identical(caller, sdkOmittedValue) ? this.caller : caller as RequestServerToolUseBlockCaller?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    input: identical(input, sdkOmittedValue) ? this.input : input as Map<String, Object?>,
-    name: identical(name, sdkOmittedValue) ? this.name : name as RequestServerToolUseBlockName,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RequestServerToolUseBlockType,
-    clear: clear,
-  );
+  }) =>
+      RequestServerToolUseBlock(
+        cacheControl: identical(cacheControl, sdkOmittedValue)
+            ? this.cacheControl
+            : cacheControl as CacheControlEphemeral?,
+        caller: identical(caller, sdkOmittedValue)
+            ? this.caller
+            : caller as RequestServerToolUseBlockCaller?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as Map<String, Object?>,
+        name: identical(name, sdkOmittedValue)
+            ? this.name
+            : name as RequestServerToolUseBlockName,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RequestServerToolUseBlockType,
+        clear: clear,
+      );
 
-  factory RequestServerToolUseBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RequestServerToolUseBlock(
-    cacheControl: json['cache_control'] != null ? CacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    caller: json['caller'] != null ? RequestServerToolUseBlockCaller.fromJson(json['caller']) : null,
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    input: sdkRequired<Map<String, Object?>>(
-      json['input'] == null
-        ? null
-        : Map<String, dynamic>.from(json['input'] as Map).map((key, value) => MapEntry(key, value)),
-      'input',
-    ),
-    name: sdkRequired<RequestServerToolUseBlockName>(
-      json['name'] != null ? RequestServerToolUseBlockName.fromJson(json['name'] as String) : null,
-      'name',
-    ),
-    type: sdkRequired<RequestServerToolUseBlockType>(
-      json['type'] != null ? RequestServerToolUseBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RequestServerToolUseBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RequestServerToolUseBlock(
+            cacheControl: json['cache_control'] != null
+                ? CacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            caller: json['caller'] != null
+                ? RequestServerToolUseBlockCaller.fromJson(json['caller'])
+                : null,
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            input: sdkRequired<Map<String, Object?>>(
+              json['input'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['input'] as Map)
+                      .map((key, value) => MapEntry(key, value)),
+              'input',
+            ),
+            name: sdkRequired<RequestServerToolUseBlockName>(
+              json['name'] != null
+                  ? RequestServerToolUseBlockName.fromJson(
+                      json['name'] as String)
+                  : null,
+              'name',
+            ),
+            type: sdkRequired<RequestServerToolUseBlockType>(
+              json['type'] != null
+                  ? RequestServerToolUseBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (caller case final value?) 'caller': value.toJson(),
-    'id': id,
-    'input': input,
-    'name': name.toJson(),
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (caller case final value?) 'caller': value.toJson(),
+        'id': id,
+        'input': input,
+        'name': name.toJson(),
+        'type': type.toJson(),
+      };
 }
 
 sealed class RequestServerToolUseBlockCaller extends SdkUnion {
@@ -118,47 +150,62 @@ sealed class RequestServerToolUseBlockCaller extends SdkUnion {
   factory RequestServerToolUseBlockCaller.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<RequestServerToolUseBlockCaller>(json, [
-        () => RequestServerToolUseBlockCallerDirect(DirectCaller.fromJson(json)),
-        () => RequestServerToolUseBlockCallerServerToolCaller(ServerToolCaller.fromJson(json)),
-        () => RequestServerToolUseBlockCallerCaller20260120(ServerToolCaller20260120.fromJson(json)),
+        () =>
+            RequestServerToolUseBlockCallerDirect(DirectCaller.fromJson(json)),
+        () => RequestServerToolUseBlockCallerServerToolCaller(
+            ServerToolCaller.fromJson(json)),
+        () => RequestServerToolUseBlockCallerCaller20260120(
+            ServerToolCaller20260120.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "code_execution_20250825",
-        "code_execution_20260120",
-        "direct",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "code_execution_20250825",
+          "code_execution_20260120",
+          "direct",
+        }.contains(json["type"])) {
       return UnknownRequestServerToolUseBlockCaller(json);
     }
-    throw FormatException("No variant matched for RequestServerToolUseBlockCaller");
+    throw FormatException(
+        "No variant matched for RequestServerToolUseBlockCaller");
   }
 }
 
-final class RequestServerToolUseBlockCallerDirect extends RequestServerToolUseBlockCaller {
+final class RequestServerToolUseBlockCallerDirect
+    extends RequestServerToolUseBlockCaller {
   final DirectCaller value;
   const RequestServerToolUseBlockCallerDirect(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RequestServerToolUseBlockCallerServerToolCaller extends RequestServerToolUseBlockCaller {
+final class RequestServerToolUseBlockCallerServerToolCaller
+    extends RequestServerToolUseBlockCaller {
   final ServerToolCaller value;
   const RequestServerToolUseBlockCallerServerToolCaller(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RequestServerToolUseBlockCallerCaller20260120 extends RequestServerToolUseBlockCaller {
+final class RequestServerToolUseBlockCallerCaller20260120
+    extends RequestServerToolUseBlockCaller {
   final ServerToolCaller20260120 value;
   const RequestServerToolUseBlockCallerCaller20260120(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestServerToolUseBlockCaller] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRequestServerToolUseBlockCaller extends RequestServerToolUseBlockCaller {
+final class UnknownRequestServerToolUseBlockCaller
+    extends RequestServerToolUseBlockCaller {
   final Map<String, dynamic> raw;
   const UnknownRequestServerToolUseBlockCaller(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

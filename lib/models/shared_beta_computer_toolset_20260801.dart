@@ -8,28 +8,35 @@ sealed class BetaComputerToolset20260801CacheControl extends SdkUnion {
   factory BetaComputerToolset20260801CacheControl.fromJson(Object? json) {
     try {
       return BetaComputerToolset20260801CacheControlEphemeral(
-        BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownBetaComputerToolset20260801CacheControl(json);
     }
-    throw FormatException("No variant matched for BetaComputerToolset20260801CacheControl");
+    throw FormatException(
+        "No variant matched for BetaComputerToolset20260801CacheControl");
   }
 }
 
-final class BetaComputerToolset20260801CacheControlEphemeral extends BetaComputerToolset20260801CacheControl {
+final class BetaComputerToolset20260801CacheControlEphemeral
+    extends BetaComputerToolset20260801CacheControl {
   final BetaCacheControlEphemeral value;
   const BetaComputerToolset20260801CacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaComputerToolset20260801CacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaComputerToolset20260801CacheControl extends BetaComputerToolset20260801CacheControl {
+final class UnknownBetaComputerToolset20260801CacheControl
+    extends BetaComputerToolset20260801CacheControl {
   final Map<String, dynamic> raw;
   const UnknownBetaComputerToolset20260801CacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// The computer toolset: a single ``tools[]`` entry (carrying no
@@ -43,14 +50,20 @@ final class UnknownBetaComputerToolset20260801CacheControl extends BetaComputerT
 class BetaComputerToolset20260801 implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
+
   /// Sparse per-member overrides, keyed by member name. Absent, null, and {} are equivalent; a member's defaults apply
   /// wherever its key is absent.
   final BetaComputerToolsetConfigs? configs;
   final BetaComputerToolset20260801Type type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaComputerToolset20260801({this.cacheControl, this.configs, required this.type, this.clear = const {}});
+  const BetaComputerToolset20260801(
+      {this.cacheControl,
+      this.configs,
+      required this.type,
+      this.clear = const {}});
 
   BetaComputerToolset20260801 Function({
     BetaCacheControlEphemeral? cacheControl,
@@ -62,34 +75,49 @@ class BetaComputerToolset20260801 implements SdkJsonModel {
     Object? cacheControl = sdkOmittedValue,
     Object? configs = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaComputerToolset20260801(
-    cacheControl: identical(
-      cacheControl,
-      sdkOmittedValue,
-    ) ? this.cacheControl : cacheControl as BetaCacheControlEphemeral?,
-    configs: identical(configs, sdkOmittedValue) ? this.configs : configs as BetaComputerToolsetConfigs?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaComputerToolset20260801Type,
-    clear: clear,
-  );
+  }) =>
+      BetaComputerToolset20260801(
+        cacheControl: identical(
+          cacheControl,
+          sdkOmittedValue,
+        )
+            ? this.cacheControl
+            : cacheControl as BetaCacheControlEphemeral?,
+        configs: identical(configs, sdkOmittedValue)
+            ? this.configs
+            : configs as BetaComputerToolsetConfigs?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaComputerToolset20260801Type,
+        clear: clear,
+      );
 
-  factory BetaComputerToolset20260801.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaComputerToolset20260801(
-    cacheControl: json['cache_control'] != null ? BetaCacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    configs: json['configs'] != null
-      ? BetaComputerToolsetConfigs.fromJson(json['configs'] as Map<String, dynamic>)
-      : null,
-    type: sdkRequired<BetaComputerToolset20260801Type>(
-      json['type'] != null ? BetaComputerToolset20260801Type.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaComputerToolset20260801.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaComputerToolset20260801(
+            cacheControl: json['cache_control'] != null
+                ? BetaCacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            configs: json['configs'] != null
+                ? BetaComputerToolsetConfigs.fromJson(
+                    json['configs'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaComputerToolset20260801Type>(
+              json['type'] != null
+                  ? BetaComputerToolset20260801Type.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control', 'configs'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (configs case final value?) 'configs': value.toJson(),
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control', 'configs'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (configs case final value?) 'configs': value.toJson(),
+        'type': type.toJson(),
+      };
 }

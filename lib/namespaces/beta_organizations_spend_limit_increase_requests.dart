@@ -5,14 +5,16 @@ part of '../anthropic.dart';
 
 class BetaOrganizationsSpendLimitIncreaseRequestsNamespace {
   final ClientConfig _config;
-  BetaOrganizationsSpendLimitIncreaseRequestsNamespace(ClientConfig config) : _config = config;
+  BetaOrganizationsSpendLimitIncreaseRequestsNamespace(ClientConfig config)
+      : _config = config;
+
   /// Retrieve a spend limit increase request. While `pending`, the response includes a live `spend_summary` for the
   /// requester at the request's period.
-  Future<BetaSpendLimitIncreaseRequestSchema>
-      retrieve(
-          {required String spendLimitIncreaseRequestId,
-          RequestOptions? requestOptions}) async {
-    return spend_limit_increase_requests_methods.retrieveBetaOrganizationsSpendLimitIncreaseRequests(
+  Future<BetaSpendLimitIncreaseRequestSchema> retrieve(
+      {required String spendLimitIncreaseRequestId,
+      RequestOptions? requestOptions}) async {
+    return spend_limit_increase_requests_methods
+        .retrieveBetaOrganizationsSpendLimitIncreaseRequests(
       _config,
       spendLimitIncreaseRequestId: spendLimitIncreaseRequestId,
       requestOptions: requestOptions,
@@ -25,12 +27,12 @@ class BetaOrganizationsSpendLimitIncreaseRequestsNamespace {
   ///
   /// Deny a pending spend limit increase request. Idempotent on `denied`; denying an already-`approved` request returns 400.
   /// Anthropic emails the requester unless `suppress_notification` is set.
-  Future<BetaSpendLimitIncreaseRequestSchema>
-      deny(
-          {required String spendLimitIncreaseRequestId,
-          bool? suppressNotification,
-          RequestOptions? requestOptions}) async {
-    return spend_limit_increase_requests_methods.denyBetaOrganizationsSpendLimitIncreaseRequests(
+  Future<BetaSpendLimitIncreaseRequestSchema> deny(
+      {required String spendLimitIncreaseRequestId,
+      bool? suppressNotification,
+      RequestOptions? requestOptions}) async {
+    return spend_limit_increase_requests_methods
+        .denyBetaOrganizationsSpendLimitIncreaseRequests(
       _config,
       spendLimitIncreaseRequestId: spendLimitIncreaseRequestId,
       suppressNotification: suppressNotification,
@@ -45,14 +47,14 @@ class BetaOrganizationsSpendLimitIncreaseRequestsNamespace {
   /// Approve a pending spend limit increase request. Writes a per-user spend limit at `amount` for the requester and
   /// transitions the request to `approved`. `period` defaults to the period the member was blocked on. Anthropic emails
   /// the requester unless `suppress_notification` is set.
-  Future<BetaApproveSpendLimitIncreaseRequestResponse>
-      approve(
-          {required String spendLimitIncreaseRequestId,
-          required String amount,
-          String? period,
-          bool? suppressNotification,
-          RequestOptions? requestOptions}) async {
-    return spend_limit_increase_requests_methods.approveBetaOrganizationsSpendLimitIncreaseRequests(
+  Future<BetaApproveSpendLimitIncreaseRequestResponse> approve(
+      {required String spendLimitIncreaseRequestId,
+      required String amount,
+      String? period,
+      bool? suppressNotification,
+      RequestOptions? requestOptions}) async {
+    return spend_limit_increase_requests_methods
+        .approveBetaOrganizationsSpendLimitIncreaseRequests(
       _config,
       spendLimitIncreaseRequestId: spendLimitIncreaseRequestId,
       amount: amount,
@@ -68,14 +70,14 @@ class BetaOrganizationsSpendLimitIncreaseRequestsNamespace {
   ///
   /// List spend limit increase requests, most recent first. Pending requests include a live `spend_summary` for the
   /// requester. Requests whose requester is no longer a member are excluded.
-  Future<BetaSpendLimitIncreaseRequestListResponse>
-      list(
-          {List<ListBetaOrganizationsSpendLimitIncreaseRequestsStatus>? status,
-          List<String>? actorIds,
-          String? page,
-          int? limit,
-          RequestOptions? requestOptions}) async {
-    return spend_limit_increase_requests_methods.listBetaOrganizationsSpendLimitIncreaseRequests(
+  Future<BetaSpendLimitIncreaseRequestListResponse> list(
+      {List<ListBetaOrganizationsSpendLimitIncreaseRequestsStatus>? status,
+      List<String>? actorIds,
+      String? page,
+      int? limit,
+      RequestOptions? requestOptions}) async {
+    return spend_limit_increase_requests_methods
+        .listBetaOrganizationsSpendLimitIncreaseRequests(
       _config,
       status: status,
       actorIds: actorIds,
@@ -98,7 +100,8 @@ class BetaOrganizationsSpendLimitIncreaseRequestsNamespace {
     int? limit,
     RequestOptions? requestOptions,
   }) async* {
-    yield* spend_limit_increase_requests_methods.listBetaOrganizationsSpendLimitIncreaseRequestsPaginated(
+    yield* spend_limit_increase_requests_methods
+        .listBetaOrganizationsSpendLimitIncreaseRequestsPaginated(
       _config,
       status: status,
       actorIds: actorIds,
@@ -107,5 +110,4 @@ class BetaOrganizationsSpendLimitIncreaseRequestsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -6,6 +6,7 @@ part of '../anthropic.dart';
 class BetaUserProfilesNamespace {
   final ClientConfig _config;
   BetaUserProfilesNamespace(ClientConfig config) : _config = config;
+
   /// Creates a user profile representing an individual end user or a company the platform resells API access to. Set
   /// `access_type` to `application` or `passthrough` to identify how the platform uses the API; it defaults to
   /// `application`.
@@ -122,5 +123,4 @@ class BetaUserProfilesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

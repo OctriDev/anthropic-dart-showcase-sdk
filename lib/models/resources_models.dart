@@ -8,7 +8,8 @@ class BetaManagedAgentsDeleteSessionResource implements SdkJsonModel {
   final BetaManagedAgentsDeleteSessionResourceType type;
   final String id;
 
-  const BetaManagedAgentsDeleteSessionResource({required this.type, required this.id});
+  const BetaManagedAgentsDeleteSessionResource(
+      {required this.type, required this.id});
 
   BetaManagedAgentsDeleteSessionResource Function({
     BetaManagedAgentsDeleteSessionResourceType type,
@@ -18,129 +19,166 @@ class BetaManagedAgentsDeleteSessionResource implements SdkJsonModel {
   BetaManagedAgentsDeleteSessionResource _copyWith({
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => BetaManagedAgentsDeleteSessionResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsDeleteSessionResourceType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  }) =>
+      BetaManagedAgentsDeleteSessionResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsDeleteSessionResourceType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory BetaManagedAgentsDeleteSessionResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsDeleteSessionResource(
-    type: sdkRequired<BetaManagedAgentsDeleteSessionResourceType>(
-      json['type'] != null ? BetaManagedAgentsDeleteSessionResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory BetaManagedAgentsDeleteSessionResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsDeleteSessionResource(
+            type: sdkRequired<BetaManagedAgentsDeleteSessionResourceType>(
+              json['type'] != null
+                  ? BetaManagedAgentsDeleteSessionResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-  };
+        'type': type.toJson(),
+        'id': id,
+      };
 }
 
 sealed class BetaManagedAgentsGetSessionResource extends SdkUnion {
   const BetaManagedAgentsGetSessionResource();
   factory BetaManagedAgentsGetSessionResource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaManagedAgentsGetSessionResource>(json, [
+      final closest =
+          sdkClosestMember<BetaManagedAgentsGetSessionResource>(json, [
         () => BetaManagedAgentsGetSessionResourceGitHubRepository(
-          BetaManagedAgentsGitHubRepositoryResource.fromJson(json)
-        ),
-        () => BetaManagedAgentsGetSessionResourceFile(BetaManagedAgentsFileResource.fromJson(json)),
-        () => BetaManagedAgentsGetSessionResourceMemoryStore(BetaManagedAgentsMemoryStoreResource.fromJson(json)),
+            BetaManagedAgentsGitHubRepositoryResource.fromJson(json)),
+        () => BetaManagedAgentsGetSessionResourceFile(
+            BetaManagedAgentsFileResource.fromJson(json)),
+        () => BetaManagedAgentsGetSessionResourceMemoryStore(
+            BetaManagedAgentsMemoryStoreResource.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "github_repository",
-        "file",
-        "memory_store",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "github_repository",
+          "file",
+          "memory_store",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsGetSessionResource(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsGetSessionResource");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsGetSessionResource");
   }
 }
 
-final class BetaManagedAgentsGetSessionResourceGitHubRepository extends BetaManagedAgentsGetSessionResource {
+final class BetaManagedAgentsGetSessionResourceGitHubRepository
+    extends BetaManagedAgentsGetSessionResource {
   final BetaManagedAgentsGitHubRepositoryResource value;
   const BetaManagedAgentsGetSessionResourceGitHubRepository(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsGetSessionResourceFile extends BetaManagedAgentsGetSessionResource {
+final class BetaManagedAgentsGetSessionResourceFile
+    extends BetaManagedAgentsGetSessionResource {
   final BetaManagedAgentsFileResource value;
   const BetaManagedAgentsGetSessionResourceFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsGetSessionResourceMemoryStore extends BetaManagedAgentsGetSessionResource {
+final class BetaManagedAgentsGetSessionResourceMemoryStore
+    extends BetaManagedAgentsGetSessionResource {
   final BetaManagedAgentsMemoryStoreResource value;
   const BetaManagedAgentsGetSessionResourceMemoryStore(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsGetSessionResource] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsGetSessionResource extends BetaManagedAgentsGetSessionResource {
+final class UnknownBetaManagedAgentsGetSessionResource
+    extends BetaManagedAgentsGetSessionResource {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsGetSessionResource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 sealed class BetaManagedAgentsUpdateSessionResource extends SdkUnion {
   const BetaManagedAgentsUpdateSessionResource();
   factory BetaManagedAgentsUpdateSessionResource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaManagedAgentsUpdateSessionResource>(json, [
+      final closest =
+          sdkClosestMember<BetaManagedAgentsUpdateSessionResource>(json, [
         () => BetaManagedAgentsUpdateSessionResourceGitHubRepository(
-          BetaManagedAgentsGitHubRepositoryResource.fromJson(json)
-        ),
-        () => BetaManagedAgentsUpdateSessionResourceFile(BetaManagedAgentsFileResource.fromJson(json)),
-        () => BetaManagedAgentsUpdateSessionResourceMemoryStore(BetaManagedAgentsMemoryStoreResource.fromJson(json)),
+            BetaManagedAgentsGitHubRepositoryResource.fromJson(json)),
+        () => BetaManagedAgentsUpdateSessionResourceFile(
+            BetaManagedAgentsFileResource.fromJson(json)),
+        () => BetaManagedAgentsUpdateSessionResourceMemoryStore(
+            BetaManagedAgentsMemoryStoreResource.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "github_repository",
-        "file",
-        "memory_store",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "github_repository",
+          "file",
+          "memory_store",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsUpdateSessionResource(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsUpdateSessionResource");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsUpdateSessionResource");
   }
 }
 
-final class BetaManagedAgentsUpdateSessionResourceGitHubRepository extends BetaManagedAgentsUpdateSessionResource {
+final class BetaManagedAgentsUpdateSessionResourceGitHubRepository
+    extends BetaManagedAgentsUpdateSessionResource {
   final BetaManagedAgentsGitHubRepositoryResource value;
   const BetaManagedAgentsUpdateSessionResourceGitHubRepository(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsUpdateSessionResourceFile extends BetaManagedAgentsUpdateSessionResource {
+final class BetaManagedAgentsUpdateSessionResourceFile
+    extends BetaManagedAgentsUpdateSessionResource {
   final BetaManagedAgentsFileResource value;
   const BetaManagedAgentsUpdateSessionResourceFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsUpdateSessionResourceMemoryStore extends BetaManagedAgentsUpdateSessionResource {
+final class BetaManagedAgentsUpdateSessionResourceMemoryStore
+    extends BetaManagedAgentsUpdateSessionResource {
   final BetaManagedAgentsMemoryStoreResource value;
   const BetaManagedAgentsUpdateSessionResourceMemoryStore(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsUpdateSessionResource] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsUpdateSessionResource extends BetaManagedAgentsUpdateSessionResource {
+final class UnknownBetaManagedAgentsUpdateSessionResource
+    extends BetaManagedAgentsUpdateSessionResource {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsUpdateSessionResource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Request parameters for updating a session resource.
@@ -148,26 +186,34 @@ class BetaManagedAgentsUpdateSessionResourceParams implements SdkJsonModel {
   /// New authorization token for the resource. Currently only `github_repository` resources support token rotation.
   final String authorizationToken;
 
-  const BetaManagedAgentsUpdateSessionResourceParams({required this.authorizationToken});
+  const BetaManagedAgentsUpdateSessionResourceParams(
+      {required this.authorizationToken});
 
-  BetaManagedAgentsUpdateSessionResourceParams Function({String authorizationToken}) get copyWith => _copyWith;
+  BetaManagedAgentsUpdateSessionResourceParams Function(
+      {String authorizationToken}) get copyWith => _copyWith;
 
-  BetaManagedAgentsUpdateSessionResourceParams _copyWith({
-    Object? authorizationToken = sdkOmittedValue
-  }) => BetaManagedAgentsUpdateSessionResourceParams(
-    authorizationToken: identical(
-      authorizationToken,
-      sdkOmittedValue,
-    ) ? this.authorizationToken : authorizationToken as String,
-  );
+  BetaManagedAgentsUpdateSessionResourceParams _copyWith(
+          {Object? authorizationToken = sdkOmittedValue}) =>
+      BetaManagedAgentsUpdateSessionResourceParams(
+        authorizationToken: identical(
+          authorizationToken,
+          sdkOmittedValue,
+        )
+            ? this.authorizationToken
+            : authorizationToken as String,
+      );
 
-  factory BetaManagedAgentsUpdateSessionResourceParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsUpdateSessionResourceParams(
-    authorizationToken: sdkRequired<String>(json['authorization_token'] as String?, 'authorization_token'),
-  ), json);
+  factory BetaManagedAgentsUpdateSessionResourceParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsUpdateSessionResourceParams(
+            authorizationToken: sdkRequired<String>(
+                json['authorization_token'] as String?, 'authorization_token'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'authorization_token': authorizationToken,
-  };
+        'authorization_token': authorizationToken,
+      };
 }

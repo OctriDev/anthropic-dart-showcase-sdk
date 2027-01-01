@@ -8,7 +8,8 @@ class PlainTextSource implements SdkJsonModel {
   final PlainTextSourceMediaType mediaType;
   final PlainTextSourceType type;
 
-  const PlainTextSource({required this.data, required this.mediaType, required this.type});
+  const PlainTextSource(
+      {required this.data, required this.mediaType, required this.type});
 
   PlainTextSource Function({
     String data,
@@ -20,28 +21,39 @@ class PlainTextSource implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? mediaType = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => PlainTextSource(
-    data: identical(data, sdkOmittedValue) ? this.data : data as String,
-    mediaType: identical(mediaType, sdkOmittedValue) ? this.mediaType : mediaType as PlainTextSourceMediaType,
-    type: identical(type, sdkOmittedValue) ? this.type : type as PlainTextSourceType,
-  );
+  }) =>
+      PlainTextSource(
+        data: identical(data, sdkOmittedValue) ? this.data : data as String,
+        mediaType: identical(mediaType, sdkOmittedValue)
+            ? this.mediaType
+            : mediaType as PlainTextSourceMediaType,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as PlainTextSourceType,
+      );
 
-  factory PlainTextSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PlainTextSource(
-    data: sdkRequired<String>(json['data'] as String?, 'data'),
-    mediaType: sdkRequired<PlainTextSourceMediaType>(
-      json['media_type'] != null ? PlainTextSourceMediaType.fromJson(json['media_type'] as String) : null,
-      'media_type',
-    ),
-    type: sdkRequired<PlainTextSourceType>(
-      json['type'] != null ? PlainTextSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory PlainTextSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      PlainTextSource(
+        data: sdkRequired<String>(json['data'] as String?, 'data'),
+        mediaType: sdkRequired<PlainTextSourceMediaType>(
+          json['media_type'] != null
+              ? PlainTextSourceMediaType.fromJson(json['media_type'] as String)
+              : null,
+          'media_type',
+        ),
+        type: sdkRequired<PlainTextSourceType>(
+          json['type'] != null
+              ? PlainTextSourceType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data,
-    'media_type': mediaType.toJson(),
-    'type': type.toJson(),
-  };
+        'data': data,
+        'media_type': mediaType.toJson(),
+        'type': type.toJson(),
+      };
 }

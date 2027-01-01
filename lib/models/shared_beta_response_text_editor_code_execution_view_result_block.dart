@@ -3,7 +3,8 @@
 
 part of 'shared_beta_response_text.dart';
 
-class BetaResponseTextEditorCodeExecutionViewResultBlock implements SdkJsonModel {
+class BetaResponseTextEditorCodeExecutionViewResultBlock
+    implements SdkJsonModel {
   final String content;
   final BetaResponseTextEditorCodeExecutionViewResultBlockFileType fileType;
   final int? numLines;
@@ -36,45 +37,66 @@ class BetaResponseTextEditorCodeExecutionViewResultBlock implements SdkJsonModel
     Object? startLine = sdkOmittedValue,
     Object? totalLines = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseTextEditorCodeExecutionViewResultBlock(
-    content: identical(content, sdkOmittedValue) ? this.content : content as String,
-    fileType: identical(
-      fileType,
-      sdkOmittedValue,
-    ) ? this.fileType : fileType as BetaResponseTextEditorCodeExecutionViewResultBlockFileType,
-    numLines: identical(numLines, sdkOmittedValue) ? this.numLines : numLines as int?,
-    startLine: identical(startLine, sdkOmittedValue) ? this.startLine : startLine as int?,
-    totalLines: identical(totalLines, sdkOmittedValue) ? this.totalLines : totalLines as int?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseTextEditorCodeExecutionViewResultBlockType,
-  );
+  }) =>
+      BetaResponseTextEditorCodeExecutionViewResultBlock(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String,
+        fileType: identical(
+          fileType,
+          sdkOmittedValue,
+        )
+            ? this.fileType
+            : fileType
+                as BetaResponseTextEditorCodeExecutionViewResultBlockFileType,
+        numLines: identical(numLines, sdkOmittedValue)
+            ? this.numLines
+            : numLines as int?,
+        startLine: identical(startLine, sdkOmittedValue)
+            ? this.startLine
+            : startLine as int?,
+        totalLines: identical(totalLines, sdkOmittedValue)
+            ? this.totalLines
+            : totalLines as int?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseTextEditorCodeExecutionViewResultBlockType,
+      );
 
-  factory BetaResponseTextEditorCodeExecutionViewResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseTextEditorCodeExecutionViewResultBlock(
-    content: sdkRequired<String>(json['content'] as String?, 'content'),
-    fileType: sdkRequired<BetaResponseTextEditorCodeExecutionViewResultBlockFileType>(
-      json['file_type'] != null
-        ? BetaResponseTextEditorCodeExecutionViewResultBlockFileType.fromJson(json['file_type'] as String)
-        : null,
-      'file_type',
-    ),
-    numLines: (json['num_lines'] as num?)?.toInt(),
-    startLine: (json['start_line'] as num?)?.toInt(),
-    totalLines: (json['total_lines'] as num?)?.toInt(),
-    type: sdkRequired<BetaResponseTextEditorCodeExecutionViewResultBlockType>(
-      json['type'] != null
-        ? BetaResponseTextEditorCodeExecutionViewResultBlockType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponseTextEditorCodeExecutionViewResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseTextEditorCodeExecutionViewResultBlock(
+            content: sdkRequired<String>(json['content'] as String?, 'content'),
+            fileType: sdkRequired<
+                BetaResponseTextEditorCodeExecutionViewResultBlockFileType>(
+              json['file_type'] != null
+                  ? BetaResponseTextEditorCodeExecutionViewResultBlockFileType
+                      .fromJson(json['file_type'] as String)
+                  : null,
+              'file_type',
+            ),
+            numLines: (json['num_lines'] as num?)?.toInt(),
+            startLine: (json['start_line'] as num?)?.toInt(),
+            totalLines: (json['total_lines'] as num?)?.toInt(),
+            type: sdkRequired<
+                BetaResponseTextEditorCodeExecutionViewResultBlockType>(
+              json['type'] != null
+                  ? BetaResponseTextEditorCodeExecutionViewResultBlockType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content,
-    'file_type': fileType.toJson(),
-    'num_lines': numLines,
-    'start_line': startLine,
-    'total_lines': totalLines,
-    'type': type.toJson(),
-  };
+        'content': content,
+        'file_type': fileType.toJson(),
+        'num_lines': numLines,
+        'start_line': startLine,
+        'total_lines': totalLines,
+        'type': type.toJson(),
+      };
 }

@@ -16,27 +16,38 @@ class BrowserStateChangeTabOpened implements SdkJsonModel {
 
   const BrowserStateChangeTabOpened({required this.tabId, required this.type});
 
-  BrowserStateChangeTabOpened Function({String tabId, BrowserStateChangeTabOpenedType type}) get copyWith => _copyWith;
+  BrowserStateChangeTabOpened Function(
+      {String tabId,
+      BrowserStateChangeTabOpenedType type}) get copyWith => _copyWith;
 
   BrowserStateChangeTabOpened _copyWith({
     Object? tabId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BrowserStateChangeTabOpened(
-    tabId: identical(tabId, sdkOmittedValue) ? this.tabId : tabId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BrowserStateChangeTabOpenedType,
-  );
+  }) =>
+      BrowserStateChangeTabOpened(
+        tabId: identical(tabId, sdkOmittedValue) ? this.tabId : tabId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BrowserStateChangeTabOpenedType,
+      );
 
-  factory BrowserStateChangeTabOpened.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BrowserStateChangeTabOpened(
-    tabId: sdkRequired<String>(json['tab_id'] as String?, 'tab_id'),
-    type: sdkRequired<BrowserStateChangeTabOpenedType>(
-      json['type'] != null ? BrowserStateChangeTabOpenedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BrowserStateChangeTabOpened.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BrowserStateChangeTabOpened(
+            tabId: sdkRequired<String>(json['tab_id'] as String?, 'tab_id'),
+            type: sdkRequired<BrowserStateChangeTabOpenedType>(
+              json['type'] != null
+                  ? BrowserStateChangeTabOpenedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'tab_id': tabId,
-    'type': type.toJson(),
-  };
+        'tab_id': tabId,
+        'type': type.toJson(),
+      };
 }

@@ -38,24 +38,40 @@ Future<BetaDream> createBetaDreams(ClientConfig config,
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'createBetaDreams',
-          fromJsonRaw: (value) => BetaDream.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaDream.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '401': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '403': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '404': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '408': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '409': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '412': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '413': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '429': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '431': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '499': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '500': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '501': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '503': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '504': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -111,24 +127,40 @@ Future<BetaListDreamsResponse> listBetaDreams(ClientConfig config,
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'listBetaDreams',
-          fromJsonRaw: (value) => BetaListDreamsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaListDreamsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '401': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '403': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '404': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '408': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '409': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '412': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '413': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '429': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '431': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '499': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '500': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '501': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '503': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '504': (value) => BetaDreamingErrorResponse.fromJson(
+                value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -152,52 +184,46 @@ Future<BetaListDreamsResponse> listBetaDreams(ClientConfig config,
 ///   on more than one Workspace. A credential that belongs to a specific
 ///   Workspace may omit it; if sent, it must match that Workspace.
 Stream<BetaDream> listBetaDreamsPaginated(
-  ClientConfig config,
-  {
-    int? limit,
-    String? page,
-    bool? includeArchived,
-    List<BetaDreamStatus>? statuses,
-    String? createdAtGt,
-    String? createdAtLt,
-    List<String>? anthropicBeta,
-    String? anthropicWorkspaceId,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listBetaDreamsPages(
-      config,
-      limit: limit,
-      page: page,
-      includeArchived: includeArchived,
-      statuses: statuses,
-      createdAtGt: createdAtGt,
-      createdAtLt: createdAtLt,
-      anthropicBeta: anthropicBeta,
-      anthropicWorkspaceId: anthropicWorkspaceId,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  int? limit,
+  String? page,
+  bool? includeArchived,
+  List<BetaDreamStatus>? statuses,
+  String? createdAtGt,
+  String? createdAtLt,
+  List<String>? anthropicBeta,
+  String? anthropicWorkspaceId,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listBetaDreamsPages(
+    config,
+    limit: limit,
+    page: page,
+    includeArchived: includeArchived,
+    statuses: statuses,
+    createdAtGt: createdAtGt,
+    createdAtLt: createdAtLt,
+    anthropicBeta: anthropicBeta,
+    anthropicWorkspaceId: anthropicWorkspaceId,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listBetaDreamsPaginated], each with the answer it came in.
 Stream<SdkPage<BetaListDreamsResponse, BetaDream>> listBetaDreamsPages(
-  ClientConfig config,
-  {
-    int? limit,
-    String? page,
-    bool? includeArchived,
-    List<BetaDreamStatus>? statuses,
-    String? createdAtGt,
-    String? createdAtLt,
-    List<String>? anthropicBeta,
-    String? anthropicWorkspaceId,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  int? limit,
+  String? page,
+  bool? includeArchived,
+  List<BetaDreamStatus>? statuses,
+  String? createdAtGt,
+  String? createdAtLt,
+  List<String>? anthropicBeta,
+  String? anthropicWorkspaceId,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await listBetaDreams(
@@ -245,25 +271,41 @@ Future<BetaDream> retrieveBetaDreams(ClientConfig config,
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'retrieveBetaDreams',
-          fromJsonRaw: (value) => BetaDream.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaDream.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -281,7 +323,8 @@ Future<BetaDream> cancelBetaDreams(ClientConfig config,
     List<String>? anthropicBeta,
     String? anthropicWorkspaceId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaDream>('POST',
+  return (await sdkRequest<BetaDream>(
+          'POST',
           '/v1/dreams/${SdkUtils.pathSegment('dream_id', dreamId)}'
               '/cancel?beta=true',
           config: config,
@@ -290,25 +333,41 @@ Future<BetaDream> cancelBetaDreams(ClientConfig config,
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'cancelBetaDreams',
-          fromJsonRaw: (value) => BetaDream.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaDream.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -326,7 +385,8 @@ Future<BetaDream> archiveBetaDreams(ClientConfig config,
     List<String>? anthropicBeta,
     String? anthropicWorkspaceId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaDream>('POST',
+  return (await sdkRequest<BetaDream>(
+          'POST',
           '/v1/dreams/${SdkUtils.pathSegment('dream_id', dreamId)}'
               '/archive?beta=true',
           config: config,
@@ -335,24 +395,40 @@ Future<BetaDream> archiveBetaDreams(ClientConfig config,
             'anthropic-workspace-id': anthropicWorkspaceId,
           }),
           operationId: 'archiveBetaDreams',
-          fromJsonRaw: (value) => BetaDream.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaDream.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) =>
+            BetaDreamingErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

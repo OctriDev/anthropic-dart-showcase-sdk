@@ -8,28 +8,35 @@ sealed class BetaRequestToolReferenceBlockCacheControl extends SdkUnion {
   factory BetaRequestToolReferenceBlockCacheControl.fromJson(Object? json) {
     try {
       return BetaRequestToolReferenceBlockCacheControlEphemeral(
-        BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownBetaRequestToolReferenceBlockCacheControl(json);
     }
-    throw FormatException("No variant matched for BetaRequestToolReferenceBlockCacheControl");
+    throw FormatException(
+        "No variant matched for BetaRequestToolReferenceBlockCacheControl");
   }
 }
 
-final class BetaRequestToolReferenceBlockCacheControlEphemeral extends BetaRequestToolReferenceBlockCacheControl {
+final class BetaRequestToolReferenceBlockCacheControlEphemeral
+    extends BetaRequestToolReferenceBlockCacheControl {
   final BetaCacheControlEphemeral value;
   const BetaRequestToolReferenceBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRequestToolReferenceBlockCacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaRequestToolReferenceBlockCacheControl extends BetaRequestToolReferenceBlockCacheControl {
+final class UnknownBetaRequestToolReferenceBlockCacheControl
+    extends BetaRequestToolReferenceBlockCacheControl {
   final Map<String, dynamic> raw;
   const UnknownBetaRequestToolReferenceBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Tool reference block that can be included in tool_result content.
@@ -38,6 +45,7 @@ class BetaRequestToolReferenceBlock implements SdkJsonModel {
   final BetaCacheControlEphemeral? cacheControl;
   final String toolName;
   final BetaRequestToolReferenceBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -58,33 +66,47 @@ class BetaRequestToolReferenceBlock implements SdkJsonModel {
     Object? cacheControl = sdkOmittedValue,
     Object? toolName = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestToolReferenceBlock(
-    cacheControl: identical(
-      cacheControl,
-      sdkOmittedValue,
-    ) ? this.cacheControl : cacheControl as BetaCacheControlEphemeral?,
-    toolName: identical(toolName, sdkOmittedValue) ? this.toolName : toolName as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestToolReferenceBlockType,
-    clear: clear,
-  );
+  }) =>
+      BetaRequestToolReferenceBlock(
+        cacheControl: identical(
+          cacheControl,
+          sdkOmittedValue,
+        )
+            ? this.cacheControl
+            : cacheControl as BetaCacheControlEphemeral?,
+        toolName: identical(toolName, sdkOmittedValue)
+            ? this.toolName
+            : toolName as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestToolReferenceBlockType,
+        clear: clear,
+      );
 
   factory BetaRequestToolReferenceBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaRequestToolReferenceBlock(
-    cacheControl: json['cache_control'] != null ? BetaCacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    toolName: sdkRequired<String>(json['tool_name'] as String?, 'tool_name'),
-    type: sdkRequired<BetaRequestToolReferenceBlockType>(
-      json['type'] != null ? BetaRequestToolReferenceBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaRequestToolReferenceBlock(
+            cacheControl: json['cache_control'] != null
+                ? BetaCacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            toolName:
+                sdkRequired<String>(json['tool_name'] as String?, 'tool_name'),
+            type: sdkRequired<BetaRequestToolReferenceBlockType>(
+              json['type'] != null
+                  ? BetaRequestToolReferenceBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    'tool_name': toolName,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        'tool_name': toolName,
+        'type': type.toJson(),
+      };
 }

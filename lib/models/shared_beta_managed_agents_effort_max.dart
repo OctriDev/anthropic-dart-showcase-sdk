@@ -9,21 +9,31 @@ class BetaManagedAgentsEffortMax implements SdkJsonModel {
 
   const BetaManagedAgentsEffortMax({required this.type});
 
-  BetaManagedAgentsEffortMax Function({BetaManagedAgentsEffortMaxType type}) get copyWith => _copyWith;
+  BetaManagedAgentsEffortMax Function({BetaManagedAgentsEffortMaxType type})
+      get copyWith => _copyWith;
 
-  BetaManagedAgentsEffortMax _copyWith({Object? type = sdkOmittedValue}) => BetaManagedAgentsEffortMax(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsEffortMaxType,
-  );
+  BetaManagedAgentsEffortMax _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaManagedAgentsEffortMax(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsEffortMaxType,
+      );
 
-  factory BetaManagedAgentsEffortMax.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaManagedAgentsEffortMax(
-    type: sdkRequired<BetaManagedAgentsEffortMaxType>(
-      json['type'] != null ? BetaManagedAgentsEffortMaxType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaManagedAgentsEffortMax.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsEffortMax(
+            type: sdkRequired<BetaManagedAgentsEffortMaxType>(
+              json['type'] != null
+                  ? BetaManagedAgentsEffortMaxType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

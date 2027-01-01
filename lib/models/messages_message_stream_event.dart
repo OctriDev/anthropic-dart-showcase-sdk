@@ -11,22 +11,27 @@ sealed class MessageStreamEvent extends SdkUnion {
         () => MessageStreamEventStart(MessageStartEvent.fromJson(json)),
         () => MessageStreamEventDelta(MessageDeltaEvent.fromJson(json)),
         () => MessageStreamEventStop(MessageStopEvent.fromJson(json)),
-        () => MessageStreamEventContentBlockStart(ContentBlockStartEvent.fromJson(json)),
-        () => MessageStreamEventContentBlockDelta(ContentBlockDeltaEvent.fromJson(json)),
-        () => MessageStreamEventContentBlockStop(ContentBlockStopEvent.fromJson(json)),
+        () => MessageStreamEventContentBlockStart(
+            ContentBlockStartEvent.fromJson(json)),
+        () => MessageStreamEventContentBlockDelta(
+            ContentBlockDeltaEvent.fromJson(json)),
+        () => MessageStreamEventContentBlockStop(
+            ContentBlockStopEvent.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "content_block_delta",
-        "content_block_start",
-        "content_block_stop",
-        "message_delta",
-        "message_start",
-        "message_stop",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "content_block_delta",
+          "content_block_start",
+          "content_block_stop",
+          "message_delta",
+          "message_start",
+          "message_stop",
+        }.contains(json["type"])) {
       return UnknownMessageStreamEvent(json);
     }
     throw FormatException("No variant matched for MessageStreamEvent");
@@ -36,43 +41,51 @@ sealed class MessageStreamEvent extends SdkUnion {
 final class MessageStreamEventStart extends MessageStreamEvent {
   final MessageStartEvent value;
   const MessageStreamEventStart(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class MessageStreamEventDelta extends MessageStreamEvent {
   final MessageDeltaEvent value;
   const MessageStreamEventDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class MessageStreamEventStop extends MessageStreamEvent {
   final MessageStopEvent value;
   const MessageStreamEventStop(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class MessageStreamEventContentBlockStart extends MessageStreamEvent {
   final ContentBlockStartEvent value;
   const MessageStreamEventContentBlockStart(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class MessageStreamEventContentBlockDelta extends MessageStreamEvent {
   final ContentBlockDeltaEvent value;
   const MessageStreamEventContentBlockDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class MessageStreamEventContentBlockStop extends MessageStreamEvent {
   final ContentBlockStopEvent value;
   const MessageStreamEventContentBlockStop(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [MessageStreamEvent] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownMessageStreamEvent extends MessageStreamEvent {
   final Map<String, dynamic> raw;
   const UnknownMessageStreamEvent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

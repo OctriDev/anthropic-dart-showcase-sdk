@@ -8,43 +8,55 @@ sealed class ToolSearchToolRegex20251119CacheControl extends SdkUnion {
   factory ToolSearchToolRegex20251119CacheControl.fromJson(Object? json) {
     try {
       return ToolSearchToolRegex20251119CacheControlEphemeral(
-        CacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownToolSearchToolRegex20251119CacheControl(json);
     }
-    throw FormatException("No variant matched for ToolSearchToolRegex20251119CacheControl");
+    throw FormatException(
+        "No variant matched for ToolSearchToolRegex20251119CacheControl");
   }
 }
 
-final class ToolSearchToolRegex20251119CacheControlEphemeral extends ToolSearchToolRegex20251119CacheControl {
+final class ToolSearchToolRegex20251119CacheControlEphemeral
+    extends ToolSearchToolRegex20251119CacheControl {
   final CacheControlEphemeral value;
   const ToolSearchToolRegex20251119CacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ToolSearchToolRegex20251119CacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownToolSearchToolRegex20251119CacheControl extends ToolSearchToolRegex20251119CacheControl {
+final class UnknownToolSearchToolRegex20251119CacheControl
+    extends ToolSearchToolRegex20251119CacheControl {
   final Map<String, dynamic> raw;
   const UnknownToolSearchToolRegex20251119CacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class ToolSearchToolRegex20251119 implements SdkJsonModel {
   final List<AllowedCaller>? allowedCallers;
+
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
+
   /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
   /// tool search.
   final bool? deferLoading;
+
   /// Name of the tool.
   /// This is how the tool will be called by the model and in `tool_use` blocks.
   final ToolSearchToolRegex20251119Name name;
+
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
   final ToolSearchToolRegex20251119Type type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -74,44 +86,69 @@ class ToolSearchToolRegex20251119 implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? strict = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ToolSearchToolRegex20251119(
-    allowedCallers: identical(
-      allowedCallers,
-      sdkOmittedValue,
-    ) ? this.allowedCallers : allowedCallers as List<AllowedCaller>?,
-    cacheControl: identical(cacheControl, sdkOmittedValue) ? this.cacheControl : cacheControl as CacheControlEphemeral?,
-    deferLoading: identical(deferLoading, sdkOmittedValue) ? this.deferLoading : deferLoading as bool?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as ToolSearchToolRegex20251119Name,
-    strict: identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ToolSearchToolRegex20251119Type,
-    clear: clear,
-  );
+  }) =>
+      ToolSearchToolRegex20251119(
+        allowedCallers: identical(
+          allowedCallers,
+          sdkOmittedValue,
+        )
+            ? this.allowedCallers
+            : allowedCallers as List<AllowedCaller>?,
+        cacheControl: identical(cacheControl, sdkOmittedValue)
+            ? this.cacheControl
+            : cacheControl as CacheControlEphemeral?,
+        deferLoading: identical(deferLoading, sdkOmittedValue)
+            ? this.deferLoading
+            : deferLoading as bool?,
+        name: identical(name, sdkOmittedValue)
+            ? this.name
+            : name as ToolSearchToolRegex20251119Name,
+        strict:
+            identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ToolSearchToolRegex20251119Type,
+        clear: clear,
+      );
 
-  factory ToolSearchToolRegex20251119.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToolSearchToolRegex20251119(
-    allowedCallers: (json['allowed_callers'] as List?)?.map((e) => AllowedCaller.fromJson(e as String)).toList(),
-    cacheControl: json['cache_control'] != null ? CacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    deferLoading: json['defer_loading'] as bool?,
-    name: sdkRequired<ToolSearchToolRegex20251119Name>(
-      json['name'] != null ? ToolSearchToolRegex20251119Name.fromJson(json['name'] as String) : null,
-      'name',
-    ),
-    strict: json['strict'] as bool?,
-    type: sdkRequired<ToolSearchToolRegex20251119Type>(
-      json['type'] != null ? ToolSearchToolRegex20251119Type.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ToolSearchToolRegex20251119.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ToolSearchToolRegex20251119(
+            allowedCallers: (json['allowed_callers'] as List?)
+                ?.map((e) => AllowedCaller.fromJson(e as String))
+                .toList(),
+            cacheControl: json['cache_control'] != null
+                ? CacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            deferLoading: json['defer_loading'] as bool?,
+            name: sdkRequired<ToolSearchToolRegex20251119Name>(
+              json['name'] != null
+                  ? ToolSearchToolRegex20251119Name.fromJson(
+                      json['name'] as String)
+                  : null,
+              'name',
+            ),
+            strict: json['strict'] as bool?,
+            type: sdkRequired<ToolSearchToolRegex20251119Type>(
+              json['type'] != null
+                  ? ToolSearchToolRegex20251119Type.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control'}),
-    if (allowedCallers case final value?) 'allowed_callers': value.map((item) => item.toJson()).toList(),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (deferLoading case final value?) 'defer_loading': value,
-    'name': name.toJson(),
-    if (strict case final value?) 'strict': value,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control'}),
+        if (allowedCallers case final value?)
+          'allowed_callers': value.map((item) => item.toJson()).toList(),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (deferLoading case final value?) 'defer_loading': value,
+        'name': name.toJson(),
+        if (strict case final value?) 'strict': value,
+        'type': type.toJson(),
+      };
 }

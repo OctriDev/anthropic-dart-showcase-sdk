@@ -12,26 +12,35 @@ class BetaSystemMessageOutputConfig implements SdkJsonModel {
   /// but take longer.
   /// Valid values are `low`, `medium`, `high`, `xhigh`, or `max`.
   final BetaEffortLevel? effort;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
   const BetaSystemMessageOutputConfig({this.effort, this.clear = const {}});
 
-  BetaSystemMessageOutputConfig Function({BetaEffortLevel? effort}) get copyWith => _copyWith;
+  BetaSystemMessageOutputConfig Function({BetaEffortLevel? effort})
+      get copyWith => _copyWith;
 
-  BetaSystemMessageOutputConfig _copyWith({Object? effort = sdkOmittedValue}) => BetaSystemMessageOutputConfig(
-    effort: identical(effort, sdkOmittedValue) ? this.effort : effort as BetaEffortLevel?,
-    clear: clear,
-  );
+  BetaSystemMessageOutputConfig _copyWith({Object? effort = sdkOmittedValue}) =>
+      BetaSystemMessageOutputConfig(
+        effort: identical(effort, sdkOmittedValue)
+            ? this.effort
+            : effort as BetaEffortLevel?,
+        clear: clear,
+      );
 
   factory BetaSystemMessageOutputConfig.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaSystemMessageOutputConfig(
-    effort: json['effort'] != null ? BetaEffortLevel.fromJson(json['effort'] as String) : null,
-  ), json);
+      sdkKeepRawJson(
+          BetaSystemMessageOutputConfig(
+            effort: json['effort'] != null
+                ? BetaEffortLevel.fromJson(json['effort'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'effort'}),
-    if (effort case final value?) 'effort': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'effort'}),
+        if (effort case final value?) 'effort': value.toJson(),
+      };
 }

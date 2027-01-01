@@ -8,159 +8,203 @@ sealed class BetaManagedAgentsRunError extends SdkUnion {
   factory BetaManagedAgentsRunError.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaManagedAgentsRunError>(json, [
-        () => BetaManagedAgentsRunErrorEnvironmentArchived(BetaManagedAgentsEnvironmentArchivedRunError.fromJson(json)),
-        () => BetaManagedAgentsRunErrorAgentArchived(BetaManagedAgentsAgentArchivedRunError.fromJson(json)),
-        () => BetaManagedAgentsRunErrorEnvironmentNotFound(BetaManagedAgentsEnvironmentNotFoundRunError.fromJson(json)),
-        () => BetaManagedAgentsRunErrorVaultNotFound(BetaManagedAgentsVaultNotFoundRunError.fromJson(json)),
-        () => BetaManagedAgentsRunErrorVaultArchived(BetaManagedAgentsVaultArchivedRunError.fromJson(json)),
-        () => BetaManagedAgentsRunErrorFileNotFound(BetaManagedAgentsFileNotFoundRunError.fromJson(json)),
-        () => BetaManagedAgentsRunErrorMemoryStoreArchived(BetaManagedAgentsMemoryStoreArchivedRunError.fromJson(json)),
-        () => BetaManagedAgentsRunErrorSkillNotFound(BetaManagedAgentsSkillNotFoundRunError.fromJson(json)),
+        () => BetaManagedAgentsRunErrorEnvironmentArchived(
+            BetaManagedAgentsEnvironmentArchivedRunError.fromJson(json)),
+        () => BetaManagedAgentsRunErrorAgentArchived(
+            BetaManagedAgentsAgentArchivedRunError.fromJson(json)),
+        () => BetaManagedAgentsRunErrorEnvironmentNotFound(
+            BetaManagedAgentsEnvironmentNotFoundRunError.fromJson(json)),
+        () => BetaManagedAgentsRunErrorVaultNotFound(
+            BetaManagedAgentsVaultNotFoundRunError.fromJson(json)),
+        () => BetaManagedAgentsRunErrorVaultArchived(
+            BetaManagedAgentsVaultArchivedRunError.fromJson(json)),
+        () => BetaManagedAgentsRunErrorFileNotFound(
+            BetaManagedAgentsFileNotFoundRunError.fromJson(json)),
+        () => BetaManagedAgentsRunErrorMemoryStoreArchived(
+            BetaManagedAgentsMemoryStoreArchivedRunError.fromJson(json)),
+        () => BetaManagedAgentsRunErrorSkillNotFound(
+            BetaManagedAgentsSkillNotFoundRunError.fromJson(json)),
         () => BetaManagedAgentsRunErrorSessionResourceNotFound(
-          BetaManagedAgentsSessionResourceNotFoundRunError.fromJson(json)
-        ),
-        () => BetaManagedAgentsRunErrorWorkspaceArchived(BetaManagedAgentsWorkspaceArchivedRunError.fromJson(json)),
+            BetaManagedAgentsSessionResourceNotFoundRunError.fromJson(json)),
+        () => BetaManagedAgentsRunErrorWorkspaceArchived(
+            BetaManagedAgentsWorkspaceArchivedRunError.fromJson(json)),
         () => BetaManagedAgentsRunErrorOrganizationDisabled(
-          BetaManagedAgentsOrganizationDisabledRunError.fromJson(json)
-        ),
-        () => BetaManagedAgentsRunErrorSessionRateLimited(BetaManagedAgentsSessionRateLimitedRunError.fromJson(json)),
+            BetaManagedAgentsOrganizationDisabledRunError.fromJson(json)),
+        () => BetaManagedAgentsRunErrorSessionRateLimited(
+            BetaManagedAgentsSessionRateLimitedRunError.fromJson(json)),
         () => BetaManagedAgentsRunErrorSessionCreationRejected(
-          BetaManagedAgentsSessionCreationRejectedRunError.fromJson(json)
-        ),
-        () => BetaManagedAgentsRunErrorUnknown(BetaManagedAgentsUnknownRunError.fromJson(json)),
+            BetaManagedAgentsSessionCreationRejectedRunError.fromJson(json)),
+        () => BetaManagedAgentsRunErrorUnknown(
+            BetaManagedAgentsUnknownRunError.fromJson(json)),
         () => BetaManagedAgentsRunErrorSelfHostedResourcesUnsupported(
-          BetaManagedAgentsSelfHostedResourcesUnsupportedRunError.fromJson(json)
-        ),
-        () => BetaManagedAgentsRunErrorMcpEgressBlocked(BetaManagedAgentsMcpEgressBlockedRunError.fromJson(json)),
+            BetaManagedAgentsSelfHostedResourcesUnsupportedRunError.fromJson(
+                json)),
+        () => BetaManagedAgentsRunErrorMcpEgressBlocked(
+            BetaManagedAgentsMcpEgressBlockedRunError.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "environment_archived_error",
-        "agent_archived_error",
-        "environment_not_found_error",
-        "vault_not_found_error",
-        "vault_archived_error",
-        "file_not_found_error",
-        "memory_store_archived_error",
-        "skill_not_found_error",
-        "session_resource_not_found_error",
-        "workspace_archived_error",
-        "organization_disabled_error",
-        "session_rate_limited_error",
-        "session_creation_rejected_error",
-        "unknown_error",
-        "self_hosted_resources_unsupported_error",
-        "mcp_egress_blocked_error",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "environment_archived_error",
+          "agent_archived_error",
+          "environment_not_found_error",
+          "vault_not_found_error",
+          "vault_archived_error",
+          "file_not_found_error",
+          "memory_store_archived_error",
+          "skill_not_found_error",
+          "session_resource_not_found_error",
+          "workspace_archived_error",
+          "organization_disabled_error",
+          "session_rate_limited_error",
+          "session_creation_rejected_error",
+          "unknown_error",
+          "self_hosted_resources_unsupported_error",
+          "mcp_egress_blocked_error",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsRunError(json);
     }
     throw FormatException("No variant matched for BetaManagedAgentsRunError");
   }
 }
 
-final class BetaManagedAgentsRunErrorEnvironmentArchived extends BetaManagedAgentsRunError {
+final class BetaManagedAgentsRunErrorEnvironmentArchived
+    extends BetaManagedAgentsRunError {
   final BetaManagedAgentsEnvironmentArchivedRunError value;
   const BetaManagedAgentsRunErrorEnvironmentArchived(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsRunErrorAgentArchived extends BetaManagedAgentsRunError {
+final class BetaManagedAgentsRunErrorAgentArchived
+    extends BetaManagedAgentsRunError {
   final BetaManagedAgentsAgentArchivedRunError value;
   const BetaManagedAgentsRunErrorAgentArchived(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsRunErrorEnvironmentNotFound extends BetaManagedAgentsRunError {
+final class BetaManagedAgentsRunErrorEnvironmentNotFound
+    extends BetaManagedAgentsRunError {
   final BetaManagedAgentsEnvironmentNotFoundRunError value;
   const BetaManagedAgentsRunErrorEnvironmentNotFound(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsRunErrorVaultNotFound extends BetaManagedAgentsRunError {
+final class BetaManagedAgentsRunErrorVaultNotFound
+    extends BetaManagedAgentsRunError {
   final BetaManagedAgentsVaultNotFoundRunError value;
   const BetaManagedAgentsRunErrorVaultNotFound(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsRunErrorVaultArchived extends BetaManagedAgentsRunError {
+final class BetaManagedAgentsRunErrorVaultArchived
+    extends BetaManagedAgentsRunError {
   final BetaManagedAgentsVaultArchivedRunError value;
   const BetaManagedAgentsRunErrorVaultArchived(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsRunErrorFileNotFound extends BetaManagedAgentsRunError {
+final class BetaManagedAgentsRunErrorFileNotFound
+    extends BetaManagedAgentsRunError {
   final BetaManagedAgentsFileNotFoundRunError value;
   const BetaManagedAgentsRunErrorFileNotFound(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsRunErrorMemoryStoreArchived extends BetaManagedAgentsRunError {
+final class BetaManagedAgentsRunErrorMemoryStoreArchived
+    extends BetaManagedAgentsRunError {
   final BetaManagedAgentsMemoryStoreArchivedRunError value;
   const BetaManagedAgentsRunErrorMemoryStoreArchived(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsRunErrorSkillNotFound extends BetaManagedAgentsRunError {
+final class BetaManagedAgentsRunErrorSkillNotFound
+    extends BetaManagedAgentsRunError {
   final BetaManagedAgentsSkillNotFoundRunError value;
   const BetaManagedAgentsRunErrorSkillNotFound(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsRunErrorSessionResourceNotFound extends BetaManagedAgentsRunError {
+final class BetaManagedAgentsRunErrorSessionResourceNotFound
+    extends BetaManagedAgentsRunError {
   final BetaManagedAgentsSessionResourceNotFoundRunError value;
   const BetaManagedAgentsRunErrorSessionResourceNotFound(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsRunErrorWorkspaceArchived extends BetaManagedAgentsRunError {
+final class BetaManagedAgentsRunErrorWorkspaceArchived
+    extends BetaManagedAgentsRunError {
   final BetaManagedAgentsWorkspaceArchivedRunError value;
   const BetaManagedAgentsRunErrorWorkspaceArchived(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsRunErrorOrganizationDisabled extends BetaManagedAgentsRunError {
+final class BetaManagedAgentsRunErrorOrganizationDisabled
+    extends BetaManagedAgentsRunError {
   final BetaManagedAgentsOrganizationDisabledRunError value;
   const BetaManagedAgentsRunErrorOrganizationDisabled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsRunErrorSessionRateLimited extends BetaManagedAgentsRunError {
+final class BetaManagedAgentsRunErrorSessionRateLimited
+    extends BetaManagedAgentsRunError {
   final BetaManagedAgentsSessionRateLimitedRunError value;
   const BetaManagedAgentsRunErrorSessionRateLimited(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsRunErrorSessionCreationRejected extends BetaManagedAgentsRunError {
+final class BetaManagedAgentsRunErrorSessionCreationRejected
+    extends BetaManagedAgentsRunError {
   final BetaManagedAgentsSessionCreationRejectedRunError value;
   const BetaManagedAgentsRunErrorSessionCreationRejected(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsRunErrorUnknown extends BetaManagedAgentsRunError {
   final BetaManagedAgentsUnknownRunError value;
   const BetaManagedAgentsRunErrorUnknown(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsRunErrorSelfHostedResourcesUnsupported extends BetaManagedAgentsRunError {
+final class BetaManagedAgentsRunErrorSelfHostedResourcesUnsupported
+    extends BetaManagedAgentsRunError {
   final BetaManagedAgentsSelfHostedResourcesUnsupportedRunError value;
   const BetaManagedAgentsRunErrorSelfHostedResourcesUnsupported(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsRunErrorMcpEgressBlocked extends BetaManagedAgentsRunError {
+final class BetaManagedAgentsRunErrorMcpEgressBlocked
+    extends BetaManagedAgentsRunError {
   final BetaManagedAgentsMcpEgressBlockedRunError value;
   const BetaManagedAgentsRunErrorMcpEgressBlocked(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsRunError] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaManagedAgentsRunError extends BetaManagedAgentsRunError {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsRunError(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

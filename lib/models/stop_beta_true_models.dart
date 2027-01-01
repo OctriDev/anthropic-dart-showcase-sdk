@@ -10,19 +10,23 @@ class BetaSelfHostedWorkStopRequest implements SdkJsonModel {
 
   const BetaSelfHostedWorkStopRequest({this.force});
 
-  BetaSelfHostedWorkStopRequest Function({bool? force}) get copyWith => _copyWith;
+  BetaSelfHostedWorkStopRequest Function({bool? force}) get copyWith =>
+      _copyWith;
 
-  BetaSelfHostedWorkStopRequest _copyWith({Object? force = sdkOmittedValue}) => BetaSelfHostedWorkStopRequest(
-    force: identical(force, sdkOmittedValue) ? this.force : force as bool?,
-  );
+  BetaSelfHostedWorkStopRequest _copyWith({Object? force = sdkOmittedValue}) =>
+      BetaSelfHostedWorkStopRequest(
+        force: identical(force, sdkOmittedValue) ? this.force : force as bool?,
+      );
 
   factory BetaSelfHostedWorkStopRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaSelfHostedWorkStopRequest(
-    force: json['force'] as bool?,
-  ), json);
+      sdkKeepRawJson(
+          BetaSelfHostedWorkStopRequest(
+            force: json['force'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (force case final value?) 'force': value,
-  };
+        if (force case final value?) 'force': value,
+      };
 }

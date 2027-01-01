@@ -10,27 +10,41 @@ class BetaGcpExternalKeyConfig implements SdkJsonModel {
 
   const BetaGcpExternalKeyConfig({required this.keyName, required this.type});
 
-  BetaGcpExternalKeyConfig Function({String keyName, BetaGcpExternalKeyConfigType type}) get copyWith => _copyWith;
+  BetaGcpExternalKeyConfig Function(
+      {String keyName,
+      BetaGcpExternalKeyConfigType type}) get copyWith => _copyWith;
 
   BetaGcpExternalKeyConfig _copyWith({
     Object? keyName = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaGcpExternalKeyConfig(
-    keyName: identical(keyName, sdkOmittedValue) ? this.keyName : keyName as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaGcpExternalKeyConfigType,
-  );
+  }) =>
+      BetaGcpExternalKeyConfig(
+        keyName: identical(keyName, sdkOmittedValue)
+            ? this.keyName
+            : keyName as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaGcpExternalKeyConfigType,
+      );
 
-  factory BetaGcpExternalKeyConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaGcpExternalKeyConfig(
-    keyName: sdkRequired<String>(json['key_name'] as String?, 'key_name'),
-    type: sdkRequired<BetaGcpExternalKeyConfigType>(
-      json['type'] != null ? BetaGcpExternalKeyConfigType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaGcpExternalKeyConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaGcpExternalKeyConfig(
+            keyName:
+                sdkRequired<String>(json['key_name'] as String?, 'key_name'),
+            type: sdkRequired<BetaGcpExternalKeyConfigType>(
+              json['type'] != null
+                  ? BetaGcpExternalKeyConfigType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'key_name': keyName,
-    'type': type.toJson(),
-  };
+        'key_name': keyName,
+        'type': type.toJson(),
+      };
 }

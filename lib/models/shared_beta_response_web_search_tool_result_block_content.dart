@@ -7,27 +7,33 @@ sealed class BetaResponseWebSearchToolResultBlockContent extends SdkUnion {
   const BetaResponseWebSearchToolResultBlockContent();
   factory BetaResponseWebSearchToolResultBlockContent.fromJson(Object? json) {
     if (json is List) {
-      return BetaResponseWebSearchToolResultBlockContentList(
-        json.map((item) => BetaResponseWebSearchResultBlock.fromJson(item as Map<String, dynamic>)).toList()
-      );
+      return BetaResponseWebSearchToolResultBlockContentList(json
+          .map((item) => BetaResponseWebSearchResultBlock.fromJson(
+              item as Map<String, dynamic>))
+          .toList());
     }
     try {
       return BetaResponseWebSearchToolResultBlockContentError(
-        BetaResponseWebSearchToolResultError.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseWebSearchToolResultError.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for BetaResponseWebSearchToolResultBlockContent");
+    throw FormatException(
+        "No variant matched for BetaResponseWebSearchToolResultBlockContent");
   }
 }
 
-final class BetaResponseWebSearchToolResultBlockContentError extends BetaResponseWebSearchToolResultBlockContent {
+final class BetaResponseWebSearchToolResultBlockContentError
+    extends BetaResponseWebSearchToolResultBlockContent {
   final BetaResponseWebSearchToolResultError value;
   const BetaResponseWebSearchToolResultBlockContentError(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseWebSearchToolResultBlockContentList extends BetaResponseWebSearchToolResultBlockContent {
+final class BetaResponseWebSearchToolResultBlockContentList
+    extends BetaResponseWebSearchToolResultBlockContent {
   final List<BetaResponseWebSearchResultBlock> value;
   const BetaResponseWebSearchToolResultBlockContentList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

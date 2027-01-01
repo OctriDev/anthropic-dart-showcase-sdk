@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_deployments.dart' as beta_deployments_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_deployments.dart'
+    as beta_deployments_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -20,7 +22,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('archiveBetaDeployments answers 400 with its declared error body', () async {
+    test('archiveBetaDeployments answers 400 with its declared error body',
+        () async {
       final example = MethodExample('archiveBetaDeployments', '400');
       await example.expectError(
         400,
@@ -40,20 +43,22 @@ void main() {
         name: 'Example Name',
         agent: BetaManagedAgentsAgentUnionParams.fromJson('agent'),
         environmentId: 'environment-1',
-        initialEvents: (example.argument('initialEvents') as List).map(
-          (element) => BetaManagedAgentsDeploymentInitialEventParams.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        initialEvents: (example.argument('initialEvents') as List)
+            .map((element) =>
+                BetaManagedAgentsDeploymentInitialEventParams.fromJson(
+                    (element as Map).cast<String, dynamic>()))
+            .toList(),
         anthropicBeta: ['anthropic-beta'],
         anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
         description: 'example text',
         vaultIds: ['vault_ids'],
-        resources: (example.argument('resources') as List).map(
-          (element) => BetaManagedAgentsSessionResourceParams.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        resources: (example.argument('resources') as List)
+            .map((element) => BetaManagedAgentsSessionResourceParams.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         metadata: {'key': 'key'},
         schedule: BetaManagedAgentsScheduleParams.fromJson(
-          (example.argument('schedule') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('schedule') as Map).cast<String, dynamic>()),
         budget: BetaManagedAgentsBudget.fromJson({
           'type': 'limit',
           'max_list_cost': {'currency': 'USD', 'amount': '2500'},
@@ -62,7 +67,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createBetaDeployments answers 400 with its declared error body', () async {
+    test('createBetaDeployments answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createBetaDeployments', '400');
       await example.expectError(
         400,
@@ -71,22 +77,22 @@ void main() {
           name: 'Example Name',
           agent: BetaManagedAgentsAgentUnionParams.fromJson('agent'),
           environmentId: 'environment-1',
-          initialEvents: (example.argument('initialEvents') as List).map(
-            (element) => BetaManagedAgentsDeploymentInitialEventParams.fromJson(
-              (element as Map).cast<String, dynamic>()
-            )
-          ).toList(),
+          initialEvents: (example.argument('initialEvents') as List)
+              .map((element) =>
+                  BetaManagedAgentsDeploymentInitialEventParams.fromJson(
+                      (element as Map).cast<String, dynamic>()))
+              .toList(),
           anthropicBeta: ['anthropic-beta'],
           anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
           description: 'example text',
           vaultIds: ['vault_ids'],
-          resources: (example.argument('resources') as List).map(
-            (element) => BetaManagedAgentsSessionResourceParams.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          resources: (example.argument('resources') as List)
+              .map((element) => BetaManagedAgentsSessionResourceParams.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           metadata: {'key': 'key'},
           schedule: BetaManagedAgentsScheduleParams.fromJson(
-            (example.argument('schedule') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('schedule') as Map).cast<String, dynamic>()),
           budget: BetaManagedAgentsBudget.fromJson({
             'type': 'limit',
             'max_list_cost': {'currency': 'USD', 'amount': '2500'},
@@ -112,7 +118,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaDeployments answers 400 with its declared error body', () async {
+    test('listBetaDeployments answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listBetaDeployments', '400');
       await example.expectError(
         400,
@@ -142,7 +149,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('pauseBetaDeployments answers 400 with its declared error body', () async {
+    test('pauseBetaDeployments answers 400 with its declared error body',
+        () async {
       final example = MethodExample('pauseBetaDeployments', '400');
       await example.expectError(
         400,
@@ -166,7 +174,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaDeployments answers 400 with its declared error body', () async {
+    test('retrieveBetaDeployments answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveBetaDeployments', '400');
       await example.expectError(
         400,
@@ -190,7 +199,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('runBetaDeployments answers 400 with its declared error body', () async {
+    test('runBetaDeployments answers 400 with its declared error body',
+        () async {
       final example = MethodExample('runBetaDeployments', '400');
       await example.expectError(
         400,
@@ -214,7 +224,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('unpauseBetaDeployments answers 400 with its declared error body', () async {
+    test('unpauseBetaDeployments answers 400 with its declared error body',
+        () async {
       final example = MethodExample('unpauseBetaDeployments', '400');
       await example.expectError(
         400,
@@ -239,16 +250,18 @@ void main() {
         agent: BetaManagedAgentsAgentUnionParams.fromJson('agent'),
         environmentId: 'environment-1',
         vaultIds: ['vault_ids'],
-        initialEvents: (example.argument('initialEvents') as List).map(
-          (element) => BetaManagedAgentsDeploymentInitialEventParams.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
-        resources: (example.argument('resources') as List).map(
-          (element) => BetaManagedAgentsSessionResourceParams.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        initialEvents: (example.argument('initialEvents') as List)
+            .map((element) =>
+                BetaManagedAgentsDeploymentInitialEventParams.fromJson(
+                    (element as Map).cast<String, dynamic>()))
+            .toList(),
+        resources: (example.argument('resources') as List)
+            .map((element) => BetaManagedAgentsSessionResourceParams.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         metadata: {'key': 'key'},
         schedule: BetaManagedAgentsScheduleParams.fromJson(
-          (example.argument('schedule') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('schedule') as Map).cast<String, dynamic>()),
         budget: BetaManagedAgentsBudget.fromJson({
           'type': 'limit',
           'max_list_cost': {'currency': 'USD', 'amount': '2500'},
@@ -257,7 +270,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateBetaDeployments answers 400 with its declared error body', () async {
+    test('updateBetaDeployments answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateBetaDeployments', '400');
       await example.expectError(
         400,
@@ -271,18 +285,18 @@ void main() {
           agent: BetaManagedAgentsAgentUnionParams.fromJson('agent'),
           environmentId: 'environment-1',
           vaultIds: ['vault_ids'],
-          initialEvents: (example.argument('initialEvents') as List).map(
-            (element) => BetaManagedAgentsDeploymentInitialEventParams.fromJson(
-              (element as Map).cast<String, dynamic>()
-            )
-          ).toList(),
-          resources: (example.argument('resources') as List).map(
-            (element) => BetaManagedAgentsSessionResourceParams.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          initialEvents: (example.argument('initialEvents') as List)
+              .map((element) =>
+                  BetaManagedAgentsDeploymentInitialEventParams.fromJson(
+                      (element as Map).cast<String, dynamic>()))
+              .toList(),
+          resources: (example.argument('resources') as List)
+              .map((element) => BetaManagedAgentsSessionResourceParams.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           metadata: {'key': 'key'},
           schedule: BetaManagedAgentsScheduleParams.fromJson(
-            (example.argument('schedule') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('schedule') as Map).cast<String, dynamic>()),
           budget: BetaManagedAgentsBudget.fromJson({
             'type': 'limit',
             'max_list_cost': {'currency': 'USD', 'amount': '2500'},

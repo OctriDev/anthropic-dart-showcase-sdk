@@ -7,45 +7,54 @@ sealed class BetaManagedAgentsCredentialNetworkingParams extends SdkUnion {
   const BetaManagedAgentsCredentialNetworkingParams();
   factory BetaManagedAgentsCredentialNetworkingParams.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaManagedAgentsCredentialNetworkingParams>(json, [
+      final closest =
+          sdkClosestMember<BetaManagedAgentsCredentialNetworkingParams>(json, [
         () => BetaManagedAgentsCredentialNetworkingParamsUnrestricted(
-          BetaManagedAgentsUnrestrictedCredentialNetworkingParams.fromJson(json)
-        ),
+            BetaManagedAgentsUnrestrictedCredentialNetworkingParams.fromJson(
+                json)),
         () => BetaManagedAgentsCredentialNetworkingParamsLimited(
-          BetaManagedAgentsLimitedCredentialNetworkingParams.fromJson(json)
-        ),
+            BetaManagedAgentsLimitedCredentialNetworkingParams.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "unrestricted",
-        "limited",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "unrestricted",
+          "limited",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsCredentialNetworkingParams(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsCredentialNetworkingParams");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsCredentialNetworkingParams");
   }
 }
 
 final class BetaManagedAgentsCredentialNetworkingParamsUnrestricted
-  extends BetaManagedAgentsCredentialNetworkingParams {
+    extends BetaManagedAgentsCredentialNetworkingParams {
   final BetaManagedAgentsUnrestrictedCredentialNetworkingParams value;
   const BetaManagedAgentsCredentialNetworkingParamsUnrestricted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsCredentialNetworkingParamsLimited extends BetaManagedAgentsCredentialNetworkingParams {
+final class BetaManagedAgentsCredentialNetworkingParamsLimited
+    extends BetaManagedAgentsCredentialNetworkingParams {
   final BetaManagedAgentsLimitedCredentialNetworkingParams value;
   const BetaManagedAgentsCredentialNetworkingParamsLimited(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsCredentialNetworkingParams] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsCredentialNetworkingParams extends BetaManagedAgentsCredentialNetworkingParams {
+final class UnknownBetaManagedAgentsCredentialNetworkingParams
+    extends BetaManagedAgentsCredentialNetworkingParams {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsCredentialNetworkingParams(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -7,35 +7,46 @@ part of 'shared_beta_computer.dart';
 class BetaComputerLeftMouseUpConfig implements SdkJsonModel {
   /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
   final bool? deferLoading;
+
   /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
   /// whose enabled resolves false is withheld from the served schema.
   final bool? enabled;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaComputerLeftMouseUpConfig({this.deferLoading, this.enabled, this.clear = const {}});
+  const BetaComputerLeftMouseUpConfig(
+      {this.deferLoading, this.enabled, this.clear = const {}});
 
-  BetaComputerLeftMouseUpConfig Function({bool? deferLoading, bool? enabled}) get copyWith => _copyWith;
+  BetaComputerLeftMouseUpConfig Function({bool? deferLoading, bool? enabled})
+      get copyWith => _copyWith;
 
   BetaComputerLeftMouseUpConfig _copyWith({
     Object? deferLoading = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
-  }) => BetaComputerLeftMouseUpConfig(
-    deferLoading: identical(deferLoading, sdkOmittedValue) ? this.deferLoading : deferLoading as bool?,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-    clear: clear,
-  );
+  }) =>
+      BetaComputerLeftMouseUpConfig(
+        deferLoading: identical(deferLoading, sdkOmittedValue)
+            ? this.deferLoading
+            : deferLoading as bool?,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+        clear: clear,
+      );
 
   factory BetaComputerLeftMouseUpConfig.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaComputerLeftMouseUpConfig(
-    deferLoading: json['defer_loading'] as bool?,
-    enabled: json['enabled'] as bool?,
-  ), json);
+      sdkKeepRawJson(
+          BetaComputerLeftMouseUpConfig(
+            deferLoading: json['defer_loading'] as bool?,
+            enabled: json['enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'defer_loading', 'enabled'}),
-    if (deferLoading case final value?) 'defer_loading': value,
-    if (enabled case final value?) 'enabled': value,
-  };
+        ...sdkClearedFields(clear, const {'defer_loading', 'enabled'}),
+        if (deferLoading case final value?) 'defer_loading': value,
+        if (enabled case final value?) 'enabled': value,
+      };
 }

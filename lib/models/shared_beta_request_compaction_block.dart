@@ -8,28 +8,35 @@ sealed class BetaRequestCompactionBlockCacheControl extends SdkUnion {
   factory BetaRequestCompactionBlockCacheControl.fromJson(Object? json) {
     try {
       return BetaRequestCompactionBlockCacheControlEphemeral(
-        BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownBetaRequestCompactionBlockCacheControl(json);
     }
-    throw FormatException("No variant matched for BetaRequestCompactionBlockCacheControl");
+    throw FormatException(
+        "No variant matched for BetaRequestCompactionBlockCacheControl");
   }
 }
 
-final class BetaRequestCompactionBlockCacheControlEphemeral extends BetaRequestCompactionBlockCacheControl {
+final class BetaRequestCompactionBlockCacheControlEphemeral
+    extends BetaRequestCompactionBlockCacheControl {
   final BetaCacheControlEphemeral value;
   const BetaRequestCompactionBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRequestCompactionBlockCacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaRequestCompactionBlockCacheControl extends BetaRequestCompactionBlockCacheControl {
+final class UnknownBetaRequestCompactionBlockCacheControl
+    extends BetaRequestCompactionBlockCacheControl {
   final Map<String, dynamic> raw;
   const UnknownBetaRequestCompactionBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// A compaction block containing summary of previous context.
@@ -40,11 +47,14 @@ final class UnknownBetaRequestCompactionBlockCacheControl extends BetaRequestCom
 class BetaRequestCompactionBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
+
   /// Summary of previously compacted content, or null if compaction failed
   final String? content;
+
   /// Opaque metadata from prior compaction, to be round-tripped verbatim
   final String? encryptedContent;
   final BetaRequestCompactionBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -68,38 +78,55 @@ class BetaRequestCompactionBlock implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? encryptedContent = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestCompactionBlock(
-    cacheControl: identical(
-      cacheControl,
-      sdkOmittedValue,
-    ) ? this.cacheControl : cacheControl as BetaCacheControlEphemeral?,
-    content: identical(content, sdkOmittedValue) ? this.content : content as String?,
-    encryptedContent: identical(
-      encryptedContent,
-      sdkOmittedValue,
-    ) ? this.encryptedContent : encryptedContent as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestCompactionBlockType,
-    clear: clear,
-  );
+  }) =>
+      BetaRequestCompactionBlock(
+        cacheControl: identical(
+          cacheControl,
+          sdkOmittedValue,
+        )
+            ? this.cacheControl
+            : cacheControl as BetaCacheControlEphemeral?,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String?,
+        encryptedContent: identical(
+          encryptedContent,
+          sdkOmittedValue,
+        )
+            ? this.encryptedContent
+            : encryptedContent as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestCompactionBlockType,
+        clear: clear,
+      );
 
-  factory BetaRequestCompactionBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRequestCompactionBlock(
-    cacheControl: json['cache_control'] != null ? BetaCacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    content: json['content'] as String?,
-    encryptedContent: json['encrypted_content'] as String?,
-    type: sdkRequired<BetaRequestCompactionBlockType>(
-      json['type'] != null ? BetaRequestCompactionBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRequestCompactionBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestCompactionBlock(
+            cacheControl: json['cache_control'] != null
+                ? BetaCacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            content: json['content'] as String?,
+            encryptedContent: json['encrypted_content'] as String?,
+            type: sdkRequired<BetaRequestCompactionBlockType>(
+              json['type'] != null
+                  ? BetaRequestCompactionBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control', 'content', 'encrypted_content'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (content case final value?) 'content': value,
-    if (encryptedContent case final value?) 'encrypted_content': value,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(
+            clear, const {'cache_control', 'content', 'encrypted_content'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (content case final value?) 'content': value,
+        if (encryptedContent case final value?) 'encrypted_content': value,
+        'type': type.toJson(),
+      };
 }

@@ -81,27 +81,45 @@ Future<BetaGetMessagesUsageReportResponse>
             'group_by[]': groupBy,
             'bucket_width': bucketWidth
           },
-          extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'listBetaOrganizationsUsageReportMessages',
-          fromJsonRaw: (value) => BetaGetMessagesUsageReportResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaGetMessagesUsageReportResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -139,77 +157,75 @@ Future<BetaGetMessagesUsageReportResponse>
 /// [anthropicBeta] Optional header to specify the beta version(s) you want to
 ///   use. To use multiple betas, use a comma separated list like `beta1,beta2` or
 ///   specify the header multiple times for each beta.
-Stream<BetaMessagesUsageReportTimeBucket> listBetaOrganizationsUsageReportMessagesPaginated(
-  ClientConfig config,
-  {
-    required String startingAt,
-    int? limit,
-    String? page,
-    String? endingAt,
-    List<String>? apiKeyIds,
-    List<String>? workspaceIds,
-    List<String>? accountIds,
-    List<String>? serviceAccountIds,
-    List<String>? models,
-    List<BetaUsageReportServiceTier>? serviceTiers,
-    List<BetaMessagesUsageReportContextWindow>? contextWindow,
-    List<BetaInferenceGeoFilter>? inferenceGeos,
-    List<BetaSpeed>? speeds,
-    List<BetaMessagesUsageReportGroupBy>? groupBy,
-    BetaMessagesUsageReportTimeBucketWidth? bucketWidth,
-    List<String>? anthropicBeta,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listBetaOrganizationsUsageReportMessagesPages(
-      config,
-      startingAt: startingAt,
-      limit: limit,
-      page: page,
-      endingAt: endingAt,
-      apiKeyIds: apiKeyIds,
-      workspaceIds: workspaceIds,
-      accountIds: accountIds,
-      serviceAccountIds: serviceAccountIds,
-      models: models,
-      serviceTiers: serviceTiers,
-      contextWindow: contextWindow,
-      inferenceGeos: inferenceGeos,
-      speeds: speeds,
-      groupBy: groupBy,
-      bucketWidth: bucketWidth,
-      anthropicBeta: anthropicBeta,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<BetaMessagesUsageReportTimeBucket>
+    listBetaOrganizationsUsageReportMessagesPaginated(
+  ClientConfig config, {
+  required String startingAt,
+  int? limit,
+  String? page,
+  String? endingAt,
+  List<String>? apiKeyIds,
+  List<String>? workspaceIds,
+  List<String>? accountIds,
+  List<String>? serviceAccountIds,
+  List<String>? models,
+  List<BetaUsageReportServiceTier>? serviceTiers,
+  List<BetaMessagesUsageReportContextWindow>? contextWindow,
+  List<BetaInferenceGeoFilter>? inferenceGeos,
+  List<BetaSpeed>? speeds,
+  List<BetaMessagesUsageReportGroupBy>? groupBy,
+  BetaMessagesUsageReportTimeBucketWidth? bucketWidth,
+  List<String>? anthropicBeta,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listBetaOrganizationsUsageReportMessagesPages(
+    config,
+    startingAt: startingAt,
+    limit: limit,
+    page: page,
+    endingAt: endingAt,
+    apiKeyIds: apiKeyIds,
+    workspaceIds: workspaceIds,
+    accountIds: accountIds,
+    serviceAccountIds: serviceAccountIds,
+    models: models,
+    serviceTiers: serviceTiers,
+    contextWindow: contextWindow,
+    inferenceGeos: inferenceGeos,
+    speeds: speeds,
+    groupBy: groupBy,
+    bucketWidth: bucketWidth,
+    anthropicBeta: anthropicBeta,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listBetaOrganizationsUsageReportMessagesPaginated], each with the answer it came in.
-Stream<SdkPage<BetaGetMessagesUsageReportResponse, BetaMessagesUsageReportTimeBucket>> listBetaOrganizationsUsageReportMessagesPages(
-  ClientConfig config,
-  {
-    required String startingAt,
-    int? limit,
-    String? page,
-    String? endingAt,
-    List<String>? apiKeyIds,
-    List<String>? workspaceIds,
-    List<String>? accountIds,
-    List<String>? serviceAccountIds,
-    List<String>? models,
-    List<BetaUsageReportServiceTier>? serviceTiers,
-    List<BetaMessagesUsageReportContextWindow>? contextWindow,
-    List<BetaInferenceGeoFilter>? inferenceGeos,
-    List<BetaSpeed>? speeds,
-    List<BetaMessagesUsageReportGroupBy>? groupBy,
-    BetaMessagesUsageReportTimeBucketWidth? bucketWidth,
-    List<String>? anthropicBeta,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<
+        SdkPage<BetaGetMessagesUsageReportResponse,
+            BetaMessagesUsageReportTimeBucket>>
+    listBetaOrganizationsUsageReportMessagesPages(
+  ClientConfig config, {
+  required String startingAt,
+  int? limit,
+  String? page,
+  String? endingAt,
+  List<String>? apiKeyIds,
+  List<String>? workspaceIds,
+  List<String>? accountIds,
+  List<String>? serviceAccountIds,
+  List<String>? models,
+  List<BetaUsageReportServiceTier>? serviceTiers,
+  List<BetaMessagesUsageReportContextWindow>? contextWindow,
+  List<BetaInferenceGeoFilter>? inferenceGeos,
+  List<BetaSpeed>? speeds,
+  List<BetaMessagesUsageReportGroupBy>? groupBy,
+  BetaMessagesUsageReportTimeBucketWidth? bucketWidth,
+  List<String>? anthropicBeta,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await listBetaOrganizationsUsageReportMessages(

@@ -6,9 +6,11 @@ part of 'shared_beta_managed_agents.dart';
 /// OAuth credential details for an MCP server.
 class BetaManagedAgentsMcpOauthAuthResponse implements SdkJsonModel {
   final BetaManagedAgentsMcpOauthAuthResponseType type;
+
   /// URL of the MCP server this credential authenticates against.
   final String mcpServerUrl;
   final String? expiresAt;
+
   /// Refresh token configuration, if the credential supports token refresh.
   final BetaManagedAgentsMcpOauthRefreshResponse? refresh;
 
@@ -31,31 +33,48 @@ class BetaManagedAgentsMcpOauthAuthResponse implements SdkJsonModel {
     Object? mcpServerUrl = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
     Object? refresh = sdkOmittedValue,
-  }) => BetaManagedAgentsMcpOauthAuthResponse(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsMcpOauthAuthResponseType,
-    mcpServerUrl: identical(mcpServerUrl, sdkOmittedValue) ? this.mcpServerUrl : mcpServerUrl as String,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-    refresh: identical(refresh, sdkOmittedValue) ? this.refresh : refresh as BetaManagedAgentsMcpOauthRefreshResponse?,
-  );
+  }) =>
+      BetaManagedAgentsMcpOauthAuthResponse(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsMcpOauthAuthResponseType,
+        mcpServerUrl: identical(mcpServerUrl, sdkOmittedValue)
+            ? this.mcpServerUrl
+            : mcpServerUrl as String,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+        refresh: identical(refresh, sdkOmittedValue)
+            ? this.refresh
+            : refresh as BetaManagedAgentsMcpOauthRefreshResponse?,
+      );
 
-  factory BetaManagedAgentsMcpOauthAuthResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsMcpOauthAuthResponse(
-    type: sdkRequired<BetaManagedAgentsMcpOauthAuthResponseType>(
-      json['type'] != null ? BetaManagedAgentsMcpOauthAuthResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    mcpServerUrl: sdkRequired<String>(json['mcp_server_url'] as String?, 'mcp_server_url'),
-    expiresAt: json['expires_at'] as String?,
-    refresh: json['refresh'] != null
-      ? BetaManagedAgentsMcpOauthRefreshResponse.fromJson(json['refresh'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory BetaManagedAgentsMcpOauthAuthResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsMcpOauthAuthResponse(
+            type: sdkRequired<BetaManagedAgentsMcpOauthAuthResponseType>(
+              json['type'] != null
+                  ? BetaManagedAgentsMcpOauthAuthResponseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            mcpServerUrl: sdkRequired<String>(
+                json['mcp_server_url'] as String?, 'mcp_server_url'),
+            expiresAt: json['expires_at'] as String?,
+            refresh: json['refresh'] != null
+                ? BetaManagedAgentsMcpOauthRefreshResponse.fromJson(
+                    json['refresh'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'mcp_server_url': mcpServerUrl,
-    if (expiresAt case final value?) 'expires_at': value,
-    if (refresh case final value?) 'refresh': value.toJson(),
-  };
+        'type': type.toJson(),
+        'mcp_server_url': mcpServerUrl,
+        if (expiresAt case final value?) 'expires_at': value,
+        if (refresh case final value?) 'refresh': value.toJson(),
+      };
 }

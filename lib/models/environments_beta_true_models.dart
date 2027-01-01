@@ -9,49 +9,68 @@ part of 'environments_beta_true.dart';
 class BetaEnvironmentListResponse implements SdkJsonModel {
   /// List of environments.
   final List<BetaEnvironment> data;
+
   /// Token for fetching the next page of results. If `null`, there are no more results available. Pass this value to
   /// the `page` parameter in the next request.
   final String? nextPage;
 
-  const BetaEnvironmentListResponse({required this.data, required this.nextPage});
+  const BetaEnvironmentListResponse(
+      {required this.data, required this.nextPage});
 
-  BetaEnvironmentListResponse Function({List<BetaEnvironment> data, String? nextPage}) get copyWith => _copyWith;
+  BetaEnvironmentListResponse Function(
+      {List<BetaEnvironment> data, String? nextPage}) get copyWith => _copyWith;
 
   BetaEnvironmentListResponse _copyWith({
     Object? data = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaEnvironmentListResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaEnvironment>,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaEnvironmentListResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaEnvironment>,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaEnvironmentListResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaEnvironmentListResponse(
-    data: sdkRequired<List<BetaEnvironment>>(
-      (json['data'] as List?)?.map((e) => BetaEnvironment.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaEnvironmentListResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaEnvironmentListResponse(
+            data: sdkRequired<List<BetaEnvironment>>(
+              (json['data'] as List?)
+                  ?.map((e) =>
+                      BetaEnvironment.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'next_page': nextPage,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'next_page': nextPage,
+      };
 }
 
 sealed class BetaPublicEnvironmentCreateRequestDescription extends SdkUnion {
   const BetaPublicEnvironmentCreateRequestDescription();
   factory BetaPublicEnvironmentCreateRequestDescription.fromJson(Object? json) {
-    if (json is String) { return BetaPublicEnvironmentCreateRequestDescriptionString(json); }
-    throw FormatException("No variant matched for BetaPublicEnvironmentCreateRequestDescription");
+    if (json is String) {
+      return BetaPublicEnvironmentCreateRequestDescriptionString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaPublicEnvironmentCreateRequestDescription");
   }
 }
 
-final class BetaPublicEnvironmentCreateRequestDescriptionString extends BetaPublicEnvironmentCreateRequestDescription {
+final class BetaPublicEnvironmentCreateRequestDescriptionString
+    extends BetaPublicEnvironmentCreateRequestDescription {
   final String value;
   const BetaPublicEnvironmentCreateRequestDescriptionString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaPublicEnvironmentCreateRequestScope extends SdkUnion {
@@ -59,33 +78,41 @@ sealed class BetaPublicEnvironmentCreateRequestScope extends SdkUnion {
   factory BetaPublicEnvironmentCreateRequestScope.fromJson(Object? json) {
     try {
       return BetaPublicEnvironmentCreateRequestScopePresetModel(
-        BetaPublicEnvironmentCreateRequestScopePreset.fromJson(json as String)
-      );
+          BetaPublicEnvironmentCreateRequestScopePreset.fromJson(
+              json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for BetaPublicEnvironmentCreateRequestScope");
+    throw FormatException(
+        "No variant matched for BetaPublicEnvironmentCreateRequestScope");
   }
 }
 
-final class BetaPublicEnvironmentCreateRequestScopePresetModel extends BetaPublicEnvironmentCreateRequestScope {
+final class BetaPublicEnvironmentCreateRequestScopePresetModel
+    extends BetaPublicEnvironmentCreateRequestScope {
   final BetaPublicEnvironmentCreateRequestScopePreset value;
   const BetaPublicEnvironmentCreateRequestScopePresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// Public API request to create a new environment (without org/account fields).
 class BetaPublicEnvironmentCreateRequest implements SdkJsonModel {
   /// Environment configuration
   final BetaPublicEnvironmentCreateRequestConfig? config;
+
   /// Optional description of the environment
   final String? description;
+
   /// User-provided metadata key-value pairs
   final Map<String, String>? metadata;
+
   /// Human-readable name for the environment
   final String name;
+
   /// The visibility scope for this environment. 'organization' makes the environment visible to all accounts. 'account'
   /// restricts visibility to the owning account only. Only applicable for self-hosted environments. If not specified,
   /// defaults based on organization type.
   final BetaPublicEnvironmentCreateRequestScopePreset? scope;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -112,74 +139,104 @@ class BetaPublicEnvironmentCreateRequest implements SdkJsonModel {
     Object? metadata = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? scope = sdkOmittedValue,
-  }) => BetaPublicEnvironmentCreateRequest(
-    config: identical(config, sdkOmittedValue) ? this.config : config as BetaPublicEnvironmentCreateRequestConfig?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String>?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    scope: identical(scope, sdkOmittedValue) ? this.scope : scope as BetaPublicEnvironmentCreateRequestScopePreset?,
-    clear: clear,
-  );
+  }) =>
+      BetaPublicEnvironmentCreateRequest(
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as BetaPublicEnvironmentCreateRequestConfig?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String>?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        scope: identical(scope, sdkOmittedValue)
+            ? this.scope
+            : scope as BetaPublicEnvironmentCreateRequestScopePreset?,
+        clear: clear,
+      );
 
-  factory BetaPublicEnvironmentCreateRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaPublicEnvironmentCreateRequest(
-    config: json['config'] != null ? BetaPublicEnvironmentCreateRequestConfig.fromJson(json['config']) : null,
-    description: json['description'] as String?,
-    metadata: json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    scope: json['scope'] != null
-      ? BetaPublicEnvironmentCreateRequestScopePreset.fromJson(json['scope'] as String)
-      : null,
-  ), json);
+  factory BetaPublicEnvironmentCreateRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaPublicEnvironmentCreateRequest(
+            config: json['config'] != null
+                ? BetaPublicEnvironmentCreateRequestConfig.fromJson(
+                    json['config'])
+                : null,
+            description: json['description'] as String?,
+            metadata: json['metadata'] == null
+                ? null
+                : Map<String, dynamic>.from(json['metadata'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            scope: json['scope'] != null
+                ? BetaPublicEnvironmentCreateRequestScopePreset.fromJson(
+                    json['scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'config', 'description', 'scope'}),
-    if (config case final value?) 'config': value.toJson(),
-    if (description case final value?) 'description': value,
-    if (metadata case final value?) 'metadata': value,
-    'name': name,
-    if (scope case final value?) 'scope': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'config', 'description', 'scope'}),
+        if (config case final value?) 'config': value.toJson(),
+        if (description case final value?) 'description': value,
+        if (metadata case final value?) 'metadata': value,
+        'name': name,
+        if (scope case final value?) 'scope': value.toJson(),
+      };
 }
 
 sealed class BetaPublicEnvironmentCreateRequestConfig extends SdkUnion {
   const BetaPublicEnvironmentCreateRequestConfig();
   factory BetaPublicEnvironmentCreateRequestConfig.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaPublicEnvironmentCreateRequestConfig>(json, [
-        () => BetaPublicEnvironmentCreateRequestConfigCloudParams(BetaCloudConfigParams.fromJson(json)),
-        () => BetaPublicEnvironmentCreateRequestConfigSelfHostedParams(BetaSelfHostedConfigParams.fromJson(json)),
+      final closest =
+          sdkClosestMember<BetaPublicEnvironmentCreateRequestConfig>(json, [
+        () => BetaPublicEnvironmentCreateRequestConfigCloudParams(
+            BetaCloudConfigParams.fromJson(json)),
+        () => BetaPublicEnvironmentCreateRequestConfigSelfHostedParams(
+            BetaSelfHostedConfigParams.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"cloud", "self_hosted"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"cloud", "self_hosted"}.contains(json["type"])) {
       return UnknownBetaPublicEnvironmentCreateRequestConfig(json);
     }
-    throw FormatException("No variant matched for BetaPublicEnvironmentCreateRequestConfig");
+    throw FormatException(
+        "No variant matched for BetaPublicEnvironmentCreateRequestConfig");
   }
 }
 
-final class BetaPublicEnvironmentCreateRequestConfigCloudParams extends BetaPublicEnvironmentCreateRequestConfig {
+final class BetaPublicEnvironmentCreateRequestConfigCloudParams
+    extends BetaPublicEnvironmentCreateRequestConfig {
   final BetaCloudConfigParams value;
   const BetaPublicEnvironmentCreateRequestConfigCloudParams(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaPublicEnvironmentCreateRequestConfigSelfHostedParams extends BetaPublicEnvironmentCreateRequestConfig {
+final class BetaPublicEnvironmentCreateRequestConfigSelfHostedParams
+    extends BetaPublicEnvironmentCreateRequestConfig {
   final BetaSelfHostedConfigParams value;
   const BetaPublicEnvironmentCreateRequestConfigSelfHostedParams(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaPublicEnvironmentCreateRequestConfig] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaPublicEnvironmentCreateRequestConfig extends BetaPublicEnvironmentCreateRequestConfig {
+final class UnknownBetaPublicEnvironmentCreateRequestConfig
+    extends BetaPublicEnvironmentCreateRequestConfig {
   final Map<String, dynamic> raw;
   const UnknownBetaPublicEnvironmentCreateRequestConfig(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -7,69 +7,93 @@ sealed class WebSearchTool20260318CacheControl extends SdkUnion {
   const WebSearchTool20260318CacheControl();
   factory WebSearchTool20260318CacheControl.fromJson(Object? json) {
     try {
-      return WebSearchTool20260318CacheControlEphemeral(CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
+      return WebSearchTool20260318CacheControlEphemeral(
+          CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownWebSearchTool20260318CacheControl(json);
     }
-    throw FormatException("No variant matched for WebSearchTool20260318CacheControl");
+    throw FormatException(
+        "No variant matched for WebSearchTool20260318CacheControl");
   }
 }
 
-final class WebSearchTool20260318CacheControlEphemeral extends WebSearchTool20260318CacheControl {
+final class WebSearchTool20260318CacheControlEphemeral
+    extends WebSearchTool20260318CacheControl {
   final CacheControlEphemeral value;
   const WebSearchTool20260318CacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [WebSearchTool20260318CacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownWebSearchTool20260318CacheControl extends WebSearchTool20260318CacheControl {
+final class UnknownWebSearchTool20260318CacheControl
+    extends WebSearchTool20260318CacheControl {
   final Map<String, dynamic> raw;
   const UnknownWebSearchTool20260318CacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 sealed class WebSearchTool20260318MaxUses extends SdkUnion {
   const WebSearchTool20260318MaxUses();
   factory WebSearchTool20260318MaxUses.fromJson(Object? json) {
-    if (json is num) { return WebSearchTool20260318MaxUsesInt(json.toInt()); }
-    throw FormatException("No variant matched for WebSearchTool20260318MaxUses");
+    if (json is num) {
+      return WebSearchTool20260318MaxUsesInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebSearchTool20260318MaxUses");
   }
 }
 
-final class WebSearchTool20260318MaxUsesInt extends WebSearchTool20260318MaxUses {
+final class WebSearchTool20260318MaxUsesInt
+    extends WebSearchTool20260318MaxUses {
   final int value;
   const WebSearchTool20260318MaxUsesInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class WebSearchTool20260318 implements SdkJsonModel {
   final List<AllowedCaller>? allowedCallers;
+
   /// If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
   final List<String>? allowedDomains;
+
   /// If provided, these domains will never appear in results. Cannot be used alongside `allowed_domains`.
   final List<String>? blockedDomains;
+
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
+
   /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
   /// tool search.
   final bool? deferLoading;
+
   /// Maximum number of times the tool can be used in the API request.
   final int? maxUses;
+
   /// Name of the tool.
   /// This is how the tool will be called by the model and in `tool_use` blocks.
   final WebSearchTool20260318Name name;
+
   /// How this tool's result blocks appear in the API response when the result was consumed by a completed
   /// code_execution call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested
   /// server_tool_use and result block pair entirely. Results from direct calls, or from code_execution calls that
   /// paused before completing, are always returned in full so they can be sent back on the next turn.
   final WebSearchTool20260318ResponseInclusion? responseInclusion;
+
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
   final WebSearchTool20260318Type type;
+
   /// Parameters for the user's location. Used to provide more relevant search results.
   final UserLocation? userLocation;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -114,69 +138,115 @@ class WebSearchTool20260318 implements SdkJsonModel {
     Object? strict = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? userLocation = sdkOmittedValue,
-  }) => WebSearchTool20260318(
-    allowedCallers: identical(
-      allowedCallers,
-      sdkOmittedValue,
-    ) ? this.allowedCallers : allowedCallers as List<AllowedCaller>?,
-    allowedDomains: identical(allowedDomains, sdkOmittedValue) ? this.allowedDomains : allowedDomains as List<String>?,
-    blockedDomains: identical(blockedDomains, sdkOmittedValue) ? this.blockedDomains : blockedDomains as List<String>?,
-    cacheControl: identical(cacheControl, sdkOmittedValue) ? this.cacheControl : cacheControl as CacheControlEphemeral?,
-    deferLoading: identical(deferLoading, sdkOmittedValue) ? this.deferLoading : deferLoading as bool?,
-    maxUses: identical(maxUses, sdkOmittedValue) ? this.maxUses : maxUses as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as WebSearchTool20260318Name,
-    responseInclusion: identical(
-      responseInclusion,
-      sdkOmittedValue,
-    ) ? this.responseInclusion : responseInclusion as WebSearchTool20260318ResponseInclusion?,
-    strict: identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebSearchTool20260318Type,
-    userLocation: identical(userLocation, sdkOmittedValue) ? this.userLocation : userLocation as UserLocation?,
-    clear: clear,
-  );
+  }) =>
+      WebSearchTool20260318(
+        allowedCallers: identical(
+          allowedCallers,
+          sdkOmittedValue,
+        )
+            ? this.allowedCallers
+            : allowedCallers as List<AllowedCaller>?,
+        allowedDomains: identical(allowedDomains, sdkOmittedValue)
+            ? this.allowedDomains
+            : allowedDomains as List<String>?,
+        blockedDomains: identical(blockedDomains, sdkOmittedValue)
+            ? this.blockedDomains
+            : blockedDomains as List<String>?,
+        cacheControl: identical(cacheControl, sdkOmittedValue)
+            ? this.cacheControl
+            : cacheControl as CacheControlEphemeral?,
+        deferLoading: identical(deferLoading, sdkOmittedValue)
+            ? this.deferLoading
+            : deferLoading as bool?,
+        maxUses: identical(maxUses, sdkOmittedValue)
+            ? this.maxUses
+            : maxUses as int?,
+        name: identical(name, sdkOmittedValue)
+            ? this.name
+            : name as WebSearchTool20260318Name,
+        responseInclusion: identical(
+          responseInclusion,
+          sdkOmittedValue,
+        )
+            ? this.responseInclusion
+            : responseInclusion as WebSearchTool20260318ResponseInclusion?,
+        strict:
+            identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebSearchTool20260318Type,
+        userLocation: identical(userLocation, sdkOmittedValue)
+            ? this.userLocation
+            : userLocation as UserLocation?,
+        clear: clear,
+      );
 
-  factory WebSearchTool20260318.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebSearchTool20260318(
-    allowedCallers: (json['allowed_callers'] as List?)?.map((e) => AllowedCaller.fromJson(e as String)).toList(),
-    allowedDomains: (json['allowed_domains'] as List?)?.map((e) => e as String).toList(),
-    blockedDomains: (json['blocked_domains'] as List?)?.map((e) => e as String).toList(),
-    cacheControl: json['cache_control'] != null ? CacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    deferLoading: json['defer_loading'] as bool?,
-    maxUses: (json['max_uses'] as num?)?.toInt(),
-    name: sdkRequired<WebSearchTool20260318Name>(
-      json['name'] != null ? WebSearchTool20260318Name.fromJson(json['name'] as String) : null,
-      'name',
-    ),
-    responseInclusion: json['response_inclusion'] != null
-      ? WebSearchTool20260318ResponseInclusion.fromJson(json['response_inclusion'] as String)
-      : null,
-    strict: json['strict'] as bool?,
-    type: sdkRequired<WebSearchTool20260318Type>(
-      json['type'] != null ? WebSearchTool20260318Type.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    userLocation: json['user_location'] != null ? UserLocation.fromJson(
-      json['user_location'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory WebSearchTool20260318.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebSearchTool20260318(
+            allowedCallers: (json['allowed_callers'] as List?)
+                ?.map((e) => AllowedCaller.fromJson(e as String))
+                .toList(),
+            allowedDomains: (json['allowed_domains'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            blockedDomains: (json['blocked_domains'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            cacheControl: json['cache_control'] != null
+                ? CacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            deferLoading: json['defer_loading'] as bool?,
+            maxUses: (json['max_uses'] as num?)?.toInt(),
+            name: sdkRequired<WebSearchTool20260318Name>(
+              json['name'] != null
+                  ? WebSearchTool20260318Name.fromJson(json['name'] as String)
+                  : null,
+              'name',
+            ),
+            responseInclusion: json['response_inclusion'] != null
+                ? WebSearchTool20260318ResponseInclusion.fromJson(
+                    json['response_inclusion'] as String)
+                : null,
+            strict: json['strict'] as bool?,
+            type: sdkRequired<WebSearchTool20260318Type>(
+              json['type'] != null
+                  ? WebSearchTool20260318Type.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            userLocation: json['user_location'] != null
+                ? UserLocation.fromJson(
+                    json['user_location'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(
-      clear,
-      const {'allowed_domains', 'blocked_domains', 'cache_control', 'max_uses', 'user_location'},
-    ),
-    if (allowedCallers case final value?) 'allowed_callers': value.map((item) => item.toJson()).toList(),
-    if (allowedDomains case final value?) 'allowed_domains': value,
-    if (blockedDomains case final value?) 'blocked_domains': value,
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (deferLoading case final value?) 'defer_loading': value,
-    if (maxUses case final value?) 'max_uses': value,
-    'name': name.toJson(),
-    if (responseInclusion case final value?) 'response_inclusion': value.toJson(),
-    if (strict case final value?) 'strict': value,
-    'type': type.toJson(),
-    if (userLocation case final value?) 'user_location': value.toJson(),
-  };
+        ...sdkClearedFields(
+          clear,
+          const {
+            'allowed_domains',
+            'blocked_domains',
+            'cache_control',
+            'max_uses',
+            'user_location'
+          },
+        ),
+        if (allowedCallers case final value?)
+          'allowed_callers': value.map((item) => item.toJson()).toList(),
+        if (allowedDomains case final value?) 'allowed_domains': value,
+        if (blockedDomains case final value?) 'blocked_domains': value,
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (deferLoading case final value?) 'defer_loading': value,
+        if (maxUses case final value?) 'max_uses': value,
+        'name': name.toJson(),
+        if (responseInclusion case final value?)
+          'response_inclusion': value.toJson(),
+        if (strict case final value?) 'strict': value,
+        'type': type.toJson(),
+        if (userLocation case final value?) 'user_location': value.toJson(),
+      };
 }

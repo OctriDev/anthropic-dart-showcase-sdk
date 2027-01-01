@@ -9,24 +9,31 @@ class BetaContextManagementResponse implements SdkJsonModel {
 
   const BetaContextManagementResponse({required this.originalInputTokens});
 
-  BetaContextManagementResponse Function({int originalInputTokens}) get copyWith => _copyWith;
+  BetaContextManagementResponse Function({int originalInputTokens})
+      get copyWith => _copyWith;
 
-  BetaContextManagementResponse _copyWith({
-    Object? originalInputTokens = sdkOmittedValue
-  }) => BetaContextManagementResponse(
-    originalInputTokens: identical(
-      originalInputTokens,
-      sdkOmittedValue,
-    ) ? this.originalInputTokens : originalInputTokens as int,
-  );
+  BetaContextManagementResponse _copyWith(
+          {Object? originalInputTokens = sdkOmittedValue}) =>
+      BetaContextManagementResponse(
+        originalInputTokens: identical(
+          originalInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.originalInputTokens
+            : originalInputTokens as int,
+      );
 
   factory BetaContextManagementResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaContextManagementResponse(
-    originalInputTokens: sdkRequired<int>((json['original_input_tokens'] as num?)?.toInt(), 'original_input_tokens'),
-  ), json);
+      sdkKeepRawJson(
+          BetaContextManagementResponse(
+            originalInputTokens: sdkRequired<int>(
+                (json['original_input_tokens'] as num?)?.toInt(),
+                'original_input_tokens'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'original_input_tokens': originalInputTokens,
-  };
+        'original_input_tokens': originalInputTokens,
+      };
 }

@@ -7,27 +7,36 @@ sealed class ComputerToolset20260801CacheControl extends SdkUnion {
   const ComputerToolset20260801CacheControl();
   factory ComputerToolset20260801CacheControl.fromJson(Object? json) {
     try {
-      return ComputerToolset20260801CacheControlEphemeral(CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
+      return ComputerToolset20260801CacheControlEphemeral(
+          CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownComputerToolset20260801CacheControl(json);
     }
-    throw FormatException("No variant matched for ComputerToolset20260801CacheControl");
+    throw FormatException(
+        "No variant matched for ComputerToolset20260801CacheControl");
   }
 }
 
-final class ComputerToolset20260801CacheControlEphemeral extends ComputerToolset20260801CacheControl {
+final class ComputerToolset20260801CacheControlEphemeral
+    extends ComputerToolset20260801CacheControl {
   final CacheControlEphemeral value;
   const ComputerToolset20260801CacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ComputerToolset20260801CacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownComputerToolset20260801CacheControl extends ComputerToolset20260801CacheControl {
+final class UnknownComputerToolset20260801CacheControl
+    extends ComputerToolset20260801CacheControl {
   final Map<String, dynamic> raw;
   const UnknownComputerToolset20260801CacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// The computer toolset: a single ``tools[]`` entry (carrying no
@@ -41,14 +50,20 @@ final class UnknownComputerToolset20260801CacheControl extends ComputerToolset20
 class ComputerToolset20260801 implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
+
   /// Sparse per-member overrides, keyed by member name. Absent, null, and {} are equivalent; a member's defaults apply
   /// wherever its key is absent.
   final ComputerToolsetConfigs? configs;
   final ComputerToolset20260801Type type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const ComputerToolset20260801({this.cacheControl, this.configs, required this.type, this.clear = const {}});
+  const ComputerToolset20260801(
+      {this.cacheControl,
+      this.configs,
+      required this.type,
+      this.clear = const {}});
 
   ComputerToolset20260801 Function({
     CacheControlEphemeral? cacheControl,
@@ -60,29 +75,45 @@ class ComputerToolset20260801 implements SdkJsonModel {
     Object? cacheControl = sdkOmittedValue,
     Object? configs = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ComputerToolset20260801(
-    cacheControl: identical(cacheControl, sdkOmittedValue) ? this.cacheControl : cacheControl as CacheControlEphemeral?,
-    configs: identical(configs, sdkOmittedValue) ? this.configs : configs as ComputerToolsetConfigs?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ComputerToolset20260801Type,
-    clear: clear,
-  );
+  }) =>
+      ComputerToolset20260801(
+        cacheControl: identical(cacheControl, sdkOmittedValue)
+            ? this.cacheControl
+            : cacheControl as CacheControlEphemeral?,
+        configs: identical(configs, sdkOmittedValue)
+            ? this.configs
+            : configs as ComputerToolsetConfigs?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ComputerToolset20260801Type,
+        clear: clear,
+      );
 
-  factory ComputerToolset20260801.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ComputerToolset20260801(
-    cacheControl: json['cache_control'] != null ? CacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    configs: json['configs'] != null ? ComputerToolsetConfigs.fromJson(json['configs'] as Map<String, dynamic>) : null,
-    type: sdkRequired<ComputerToolset20260801Type>(
-      json['type'] != null ? ComputerToolset20260801Type.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ComputerToolset20260801.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ComputerToolset20260801(
+            cacheControl: json['cache_control'] != null
+                ? CacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            configs: json['configs'] != null
+                ? ComputerToolsetConfigs.fromJson(
+                    json['configs'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<ComputerToolset20260801Type>(
+              json['type'] != null
+                  ? ComputerToolset20260801Type.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control', 'configs'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (configs case final value?) 'configs': value.toJson(),
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control', 'configs'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (configs case final value?) 'configs': value.toJson(),
+        'type': type.toJson(),
+      };
 }

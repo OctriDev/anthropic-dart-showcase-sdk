@@ -6,15 +6,20 @@ part of 'user_usage_report_beta_true.dart';
 sealed class BetaAnalyticsUsageUsersItemEndingAt extends SdkUnion {
   const BetaAnalyticsUsageUsersItemEndingAt();
   factory BetaAnalyticsUsageUsersItemEndingAt.fromJson(Object? json) {
-    if (json is String) { return BetaAnalyticsUsageUsersItemEndingAtString(json); }
-    throw FormatException("No variant matched for BetaAnalyticsUsageUsersItemEndingAt");
+    if (json is String) {
+      return BetaAnalyticsUsageUsersItemEndingAtString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaAnalyticsUsageUsersItemEndingAt");
   }
 }
 
-final class BetaAnalyticsUsageUsersItemEndingAtString extends BetaAnalyticsUsageUsersItemEndingAt {
+final class BetaAnalyticsUsageUsersItemEndingAtString
+    extends BetaAnalyticsUsageUsersItemEndingAt {
   final String value;
   const BetaAnalyticsUsageUsersItemEndingAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaAnalyticsUsageUsersItemSpeed extends SdkUnion {
@@ -22,60 +27,76 @@ sealed class BetaAnalyticsUsageUsersItemSpeed extends SdkUnion {
   factory BetaAnalyticsUsageUsersItemSpeed.fromJson(Object? json) {
     try {
       return BetaAnalyticsUsageUsersItemSpeedPresetModel(
-        BetaAnalyticsUsageUsersItemSpeedPreset.fromJson(json as String)
-      );
+          BetaAnalyticsUsageUsersItemSpeedPreset.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for BetaAnalyticsUsageUsersItemSpeed");
+    throw FormatException(
+        "No variant matched for BetaAnalyticsUsageUsersItemSpeed");
   }
 }
 
-final class BetaAnalyticsUsageUsersItemSpeedPresetModel extends BetaAnalyticsUsageUsersItemSpeed {
+final class BetaAnalyticsUsageUsersItemSpeedPresetModel
+    extends BetaAnalyticsUsageUsersItemSpeed {
   final BetaAnalyticsUsageUsersItemSpeedPreset value;
   const BetaAnalyticsUsageUsersItemSpeedPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 sealed class BetaAnalyticsUsageUsersItemStartingAt extends SdkUnion {
   const BetaAnalyticsUsageUsersItemStartingAt();
   factory BetaAnalyticsUsageUsersItemStartingAt.fromJson(Object? json) {
-    if (json is String) { return BetaAnalyticsUsageUsersItemStartingAtString(json); }
-    throw FormatException("No variant matched for BetaAnalyticsUsageUsersItemStartingAt");
+    if (json is String) {
+      return BetaAnalyticsUsageUsersItemStartingAtString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaAnalyticsUsageUsersItemStartingAt");
   }
 }
 
-final class BetaAnalyticsUsageUsersItemStartingAtString extends BetaAnalyticsUsageUsersItemStartingAt {
+final class BetaAnalyticsUsageUsersItemStartingAtString
+    extends BetaAnalyticsUsageUsersItemStartingAt {
   final String value;
   const BetaAnalyticsUsageUsersItemStartingAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class BetaAnalyticsUsageUsersItem implements SdkJsonModel {
   /// The user this row's usage or cost is attributed to. Always a `user_actor`.
   final BetaAnalyticsUserActor actor;
+
   /// The number of input tokens for cache creation.
   final BetaCacheCreation cacheCreation;
+
   /// The number of input tokens read from the cache.
   final int cacheReadInputTokens;
+
   /// Context-window pricing tier of the usage or cost. Null unless `context_window` is in `group_by[]`; it can also be
   /// null on grouped rows with no context-window tier, such as code execution.
   final BetaMessagesUsageReportContextWindow? contextWindow;
+
   /// End of the row's UTC time bucket (exclusive), as an RFC 3339 timestamp; equal to `starting_at` plus one
   /// `bucket_width`. Null unless `bucket_width` is set.
   final String? endingAt;
+
   /// Inference region of the usage or cost. Null unless `inference_geo` is in `group_by[]`; it can also be null on
   /// grouped rows where the region is not set (the rows that `inference_geos[]=not_available` matches).
   final BetaInferenceGeo? inferenceGeo;
+
   /// Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example,
   /// `claude-opus-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost
   /// is not attributed to a specific model, such as code execution.
   final String? model;
+
   /// The number of output tokens generated.
   final int outputTokens;
+
   /// Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on
   /// grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`,
   /// `office_agent`, `claude_in_chrome`, `claude_design`, and `claude-tag`. `claude-tag` is Claude Tag, the Claude
   /// product in Slack. Some unattributed usage is reported as "other".
   final String? product;
+
   /// RBAC group (team) the usage is attributed to, in the public tagged `rbac_group_...` spelling — the same spelling
   /// the activity resources use for this key, so the same team has one id across resources and it round-trips as an
   /// `rbac_group_ids[]` filter value. Populated only when `rbac_group_id` is in `group_by[]`. Any-membership semantics:
@@ -83,21 +104,28 @@ class BetaAnalyticsUsageUsersItem implements SdkJsonModel {
   /// overlap and their sum can exceed the org total. A null value is the single unassigned row: users in no group on
   /// that (UTC) day. For the true org total, run the same query without `group_by[]`.
   final String? rbacGroupId;
+
   /// Number of API requests in this row's scope. For sandbox / code-execution events, this counts execution spans
   /// rather than HTTP requests (these rows surface with `product: null`).
   final int? requests;
+
   /// Server-side tool usage metrics.
   final BetaServerToolUse serverToolUse;
+
   /// Slack channel the usage originated from. Populated only when `slack_channel_id` is in `group_by[]`; null for usage
   /// outside Slack (and for rows recorded before channel attribution was enabled).
   final String? slackChannelId;
+
   /// Inference speed mode of the usage or cost: `fast` or `standard`. Null unless `speed` is in `group_by[]`.
   final BetaAnalyticsUsageUsersItemSpeedPreset? speed;
+
   /// Start of the row's UTC time bucket (inclusive), as an RFC 3339 timestamp. Null unless `bucket_width` is set;
   /// without `bucket_width`, each row aggregates the full requested range.
   final String? startingAt;
+
   /// Total token count across all token types. This is the value the default `order_by` (`total_tokens`) sorts on.
   final int totalTokens;
+
   /// The number of uncached input tokens processed.
   final int uncachedInputTokens;
 
@@ -159,131 +187,192 @@ class BetaAnalyticsUsageUsersItem implements SdkJsonModel {
     Object? startingAt = sdkOmittedValue,
     Object? totalTokens = sdkOmittedValue,
     Object? uncachedInputTokens = sdkOmittedValue,
-  }) => BetaAnalyticsUsageUsersItem(
-    actor: identical(actor, sdkOmittedValue) ? this.actor : actor as BetaAnalyticsUserActor,
-    cacheCreation: identical(cacheCreation, sdkOmittedValue) ? this.cacheCreation : cacheCreation as BetaCacheCreation,
-    cacheReadInputTokens: identical(
-      cacheReadInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheReadInputTokens : cacheReadInputTokens as int,
-    contextWindow: identical(
-      contextWindow,
-      sdkOmittedValue,
-    ) ? this.contextWindow : contextWindow as BetaMessagesUsageReportContextWindow?,
-    endingAt: identical(endingAt, sdkOmittedValue) ? this.endingAt : endingAt as String?,
-    inferenceGeo: identical(inferenceGeo, sdkOmittedValue) ? this.inferenceGeo : inferenceGeo as BetaInferenceGeo?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    outputTokens: identical(outputTokens, sdkOmittedValue) ? this.outputTokens : outputTokens as int,
-    product: identical(product, sdkOmittedValue) ? this.product : product as String?,
-    rbacGroupId: identical(rbacGroupId, sdkOmittedValue) ? this.rbacGroupId : rbacGroupId as String?,
-    requests: identical(requests, sdkOmittedValue) ? this.requests : requests as int?,
-    serverToolUse: identical(serverToolUse, sdkOmittedValue) ? this.serverToolUse : serverToolUse as BetaServerToolUse,
-    slackChannelId: identical(slackChannelId, sdkOmittedValue) ? this.slackChannelId : slackChannelId as String?,
-    speed: identical(speed, sdkOmittedValue) ? this.speed : speed as BetaAnalyticsUsageUsersItemSpeedPreset?,
-    startingAt: identical(startingAt, sdkOmittedValue) ? this.startingAt : startingAt as String?,
-    totalTokens: identical(totalTokens, sdkOmittedValue) ? this.totalTokens : totalTokens as int,
-    uncachedInputTokens: identical(
-      uncachedInputTokens,
-      sdkOmittedValue,
-    ) ? this.uncachedInputTokens : uncachedInputTokens as int,
-  );
+  }) =>
+      BetaAnalyticsUsageUsersItem(
+        actor: identical(actor, sdkOmittedValue)
+            ? this.actor
+            : actor as BetaAnalyticsUserActor,
+        cacheCreation: identical(cacheCreation, sdkOmittedValue)
+            ? this.cacheCreation
+            : cacheCreation as BetaCacheCreation,
+        cacheReadInputTokens: identical(
+          cacheReadInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheReadInputTokens
+            : cacheReadInputTokens as int,
+        contextWindow: identical(
+          contextWindow,
+          sdkOmittedValue,
+        )
+            ? this.contextWindow
+            : contextWindow as BetaMessagesUsageReportContextWindow?,
+        endingAt: identical(endingAt, sdkOmittedValue)
+            ? this.endingAt
+            : endingAt as String?,
+        inferenceGeo: identical(inferenceGeo, sdkOmittedValue)
+            ? this.inferenceGeo
+            : inferenceGeo as BetaInferenceGeo?,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        outputTokens: identical(outputTokens, sdkOmittedValue)
+            ? this.outputTokens
+            : outputTokens as int,
+        product: identical(product, sdkOmittedValue)
+            ? this.product
+            : product as String?,
+        rbacGroupId: identical(rbacGroupId, sdkOmittedValue)
+            ? this.rbacGroupId
+            : rbacGroupId as String?,
+        requests: identical(requests, sdkOmittedValue)
+            ? this.requests
+            : requests as int?,
+        serverToolUse: identical(serverToolUse, sdkOmittedValue)
+            ? this.serverToolUse
+            : serverToolUse as BetaServerToolUse,
+        slackChannelId: identical(slackChannelId, sdkOmittedValue)
+            ? this.slackChannelId
+            : slackChannelId as String?,
+        speed: identical(speed, sdkOmittedValue)
+            ? this.speed
+            : speed as BetaAnalyticsUsageUsersItemSpeedPreset?,
+        startingAt: identical(startingAt, sdkOmittedValue)
+            ? this.startingAt
+            : startingAt as String?,
+        totalTokens: identical(totalTokens, sdkOmittedValue)
+            ? this.totalTokens
+            : totalTokens as int,
+        uncachedInputTokens: identical(
+          uncachedInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.uncachedInputTokens
+            : uncachedInputTokens as int,
+      );
 
-  factory BetaAnalyticsUsageUsersItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaAnalyticsUsageUsersItem(
-    actor: sdkRequired<BetaAnalyticsUserActor>(
-      json['actor'] != null ? BetaAnalyticsUserActor.fromJson(json['actor'] as Map<String, dynamic>) : null,
-      'actor',
-    ),
-    cacheCreation: sdkRequired<BetaCacheCreation>(
-      json['cache_creation'] != null ? BetaCacheCreation.fromJson(
-        json['cache_creation'] as Map<String, dynamic>
-      ) : null,
-      'cache_creation',
-    ),
-    cacheReadInputTokens: sdkRequired<int>(
-      (json['cache_read_input_tokens'] as num?)?.toInt(),
-      'cache_read_input_tokens',
-    ),
-    contextWindow: json['context_window'] != null
-      ? BetaMessagesUsageReportContextWindow.fromJson(json['context_window'] as String)
-      : null,
-    endingAt: json['ending_at'] as String?,
-    inferenceGeo: json['inference_geo'] != null ? BetaInferenceGeo.fromJson(json['inference_geo'] as String) : null,
-    model: json['model'] as String?,
-    outputTokens: sdkRequired<int>((json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
-    product: json['product'] as String?,
-    rbacGroupId: json['rbac_group_id'] as String?,
-    requests: (json['requests'] as num?)?.toInt(),
-    serverToolUse: sdkRequired<BetaServerToolUse>(
-      json['server_tool_use'] != null ? BetaServerToolUse.fromJson(
-        json['server_tool_use'] as Map<String, dynamic>
-      ) : null,
-      'server_tool_use',
-    ),
-    slackChannelId: json['slack_channel_id'] as String?,
-    speed: json['speed'] != null ? BetaAnalyticsUsageUsersItemSpeedPreset.fromJson(json['speed'] as String) : null,
-    startingAt: json['starting_at'] as String?,
-    totalTokens: sdkRequired<int>((json['total_tokens'] as num?)?.toInt(), 'total_tokens'),
-    uncachedInputTokens: sdkRequired<int>((json['uncached_input_tokens'] as num?)?.toInt(), 'uncached_input_tokens'),
-  ), json);
+  factory BetaAnalyticsUsageUsersItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAnalyticsUsageUsersItem(
+            actor: sdkRequired<BetaAnalyticsUserActor>(
+              json['actor'] != null
+                  ? BetaAnalyticsUserActor.fromJson(
+                      json['actor'] as Map<String, dynamic>)
+                  : null,
+              'actor',
+            ),
+            cacheCreation: sdkRequired<BetaCacheCreation>(
+              json['cache_creation'] != null
+                  ? BetaCacheCreation.fromJson(
+                      json['cache_creation'] as Map<String, dynamic>)
+                  : null,
+              'cache_creation',
+            ),
+            cacheReadInputTokens: sdkRequired<int>(
+              (json['cache_read_input_tokens'] as num?)?.toInt(),
+              'cache_read_input_tokens',
+            ),
+            contextWindow: json['context_window'] != null
+                ? BetaMessagesUsageReportContextWindow.fromJson(
+                    json['context_window'] as String)
+                : null,
+            endingAt: json['ending_at'] as String?,
+            inferenceGeo: json['inference_geo'] != null
+                ? BetaInferenceGeo.fromJson(json['inference_geo'] as String)
+                : null,
+            model: json['model'] as String?,
+            outputTokens: sdkRequired<int>(
+                (json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
+            product: json['product'] as String?,
+            rbacGroupId: json['rbac_group_id'] as String?,
+            requests: (json['requests'] as num?)?.toInt(),
+            serverToolUse: sdkRequired<BetaServerToolUse>(
+              json['server_tool_use'] != null
+                  ? BetaServerToolUse.fromJson(
+                      json['server_tool_use'] as Map<String, dynamic>)
+                  : null,
+              'server_tool_use',
+            ),
+            slackChannelId: json['slack_channel_id'] as String?,
+            speed: json['speed'] != null
+                ? BetaAnalyticsUsageUsersItemSpeedPreset.fromJson(
+                    json['speed'] as String)
+                : null,
+            startingAt: json['starting_at'] as String?,
+            totalTokens: sdkRequired<int>(
+                (json['total_tokens'] as num?)?.toInt(), 'total_tokens'),
+            uncachedInputTokens: sdkRequired<int>(
+                (json['uncached_input_tokens'] as num?)?.toInt(),
+                'uncached_input_tokens'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'actor': actor.toJson(),
-    'cache_creation': cacheCreation.toJson(),
-    'cache_read_input_tokens': cacheReadInputTokens,
-    'context_window': contextWindow?.toJson(),
-    'ending_at': endingAt,
-    'inference_geo': inferenceGeo?.toJson(),
-    'model': model,
-    'output_tokens': outputTokens,
-    'product': product,
-    'rbac_group_id': rbacGroupId,
-    'requests': requests,
-    'server_tool_use': serverToolUse.toJson(),
-    'slack_channel_id': slackChannelId,
-    'speed': speed?.toJson(),
-    'starting_at': startingAt,
-    'total_tokens': totalTokens,
-    'uncached_input_tokens': uncachedInputTokens,
-  };
+        'actor': actor.toJson(),
+        'cache_creation': cacheCreation.toJson(),
+        'cache_read_input_tokens': cacheReadInputTokens,
+        'context_window': contextWindow?.toJson(),
+        'ending_at': endingAt,
+        'inference_geo': inferenceGeo?.toJson(),
+        'model': model,
+        'output_tokens': outputTokens,
+        'product': product,
+        'rbac_group_id': rbacGroupId,
+        'requests': requests,
+        'server_tool_use': serverToolUse.toJson(),
+        'slack_channel_id': slackChannelId,
+        'speed': speed?.toJson(),
+        'starting_at': startingAt,
+        'total_tokens': totalTokens,
+        'uncached_input_tokens': uncachedInputTokens,
+      };
 }
 
 final class BetaAnalyticsUsageUsersOrderBy {
-
   final String value;
 
   const BetaAnalyticsUsageUsersOrderBy._(this.value);
 
-  factory BetaAnalyticsUsageUsersOrderBy.fromJson(String value) => BetaAnalyticsUsageUsersOrderBy._(value);
+  factory BetaAnalyticsUsageUsersOrderBy.fromJson(String value) =>
+      BetaAnalyticsUsageUsersOrderBy._(value);
 
   static const outputTokens = BetaAnalyticsUsageUsersOrderBy._('output_tokens');
   static const requests = BetaAnalyticsUsageUsersOrderBy._('requests');
   static const totalTokens = BetaAnalyticsUsageUsersOrderBy._('total_tokens');
-  static const uncachedInputTokens = BetaAnalyticsUsageUsersOrderBy._('uncached_input_tokens');
+  static const uncachedInputTokens =
+      BetaAnalyticsUsageUsersOrderBy._('uncached_input_tokens');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaAnalyticsUsageUsersOrderBy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaAnalyticsUsageUsersOrderBy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 sealed class BetaAnalyticsUsageUsersResponseDataRefreshedAt extends SdkUnion {
   const BetaAnalyticsUsageUsersResponseDataRefreshedAt();
-  factory BetaAnalyticsUsageUsersResponseDataRefreshedAt.fromJson(Object? json) {
-    if (json is String) { return BetaAnalyticsUsageUsersResponseDataRefreshedAtString(json); }
-    throw FormatException("No variant matched for BetaAnalyticsUsageUsersResponseDataRefreshedAt");
+  factory BetaAnalyticsUsageUsersResponseDataRefreshedAt.fromJson(
+      Object? json) {
+    if (json is String) {
+      return BetaAnalyticsUsageUsersResponseDataRefreshedAtString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaAnalyticsUsageUsersResponseDataRefreshedAt");
   }
 }
 
 final class BetaAnalyticsUsageUsersResponseDataRefreshedAtString
-  extends BetaAnalyticsUsageUsersResponseDataRefreshedAt {
+    extends BetaAnalyticsUsageUsersResponseDataRefreshedAt {
   final String value;
   const BetaAnalyticsUsageUsersResponseDataRefreshedAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class BetaAnalyticsUsageUsersResponse implements SdkJsonModel {
@@ -291,17 +380,21 @@ class BetaAnalyticsUsageUsersResponse implements SdkJsonModel {
   /// `group_by[]` or `bucket_width` breaks that user's usage or cost out across rows. Rows split out by `cost_type` or
   /// `token_type` (cost endpoint only) stay adjacent and are ranked as one unit.
   final List<BetaAnalyticsUsageUsersItem> data;
+
   /// RFC 3339 timestamp of the export this response was served from. Null when no export yet covers any part of the
   /// requested range, in which case `data` is empty. Data beyond this watermark is incomplete; for stable results, set
   /// `ending_at` to this value or earlier. Data is typically refreshed every 4 hours but not final until about 30 days
   /// after the usage date (late-arriving events, reconciliation adjustments).
   final String? dataRefreshedAt;
+
   /// Whether another page is available. When true, pass `next_page` as the `page` parameter to fetch it.
   final bool hasMore;
+
   /// Opaque cursor for the next page, or null when `has_more` is false. Pass it as the `page` parameter, keeping the
   /// other parameters unchanged. A cursor can expire after the underlying data refreshes; the request then returns HTTP
   /// 410 and pagination must restart from the first page.
   final String? nextPage;
+
   /// ID of the Organization.
   final String organizationId;
 
@@ -327,85 +420,119 @@ class BetaAnalyticsUsageUsersResponse implements SdkJsonModel {
     Object? hasMore = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
     Object? organizationId = sdkOmittedValue,
-  }) => BetaAnalyticsUsageUsersResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaAnalyticsUsageUsersItem>,
-    dataRefreshedAt: identical(dataRefreshedAt, sdkOmittedValue) ? this.dataRefreshedAt : dataRefreshedAt as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-    organizationId: identical(organizationId, sdkOmittedValue) ? this.organizationId : organizationId as String,
-  );
+  }) =>
+      BetaAnalyticsUsageUsersResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaAnalyticsUsageUsersItem>,
+        dataRefreshedAt: identical(dataRefreshedAt, sdkOmittedValue)
+            ? this.dataRefreshedAt
+            : dataRefreshedAt as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+        organizationId: identical(organizationId, sdkOmittedValue)
+            ? this.organizationId
+            : organizationId as String,
+      );
 
   factory BetaAnalyticsUsageUsersResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAnalyticsUsageUsersResponse(
-    data: sdkRequired<List<BetaAnalyticsUsageUsersItem>>(
-      (json['data'] as List?)?.map((e) => BetaAnalyticsUsageUsersItem.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    dataRefreshedAt: json['data_refreshed_at'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-    nextPage: json['next_page'] as String?,
-    organizationId: sdkRequired<String>(json['organization_id'] as String?, 'organization_id'),
-  ), json);
+      sdkKeepRawJson(
+          BetaAnalyticsUsageUsersResponse(
+            data: sdkRequired<List<BetaAnalyticsUsageUsersItem>>(
+              (json['data'] as List?)
+                  ?.map((e) => BetaAnalyticsUsageUsersItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            dataRefreshedAt: json['data_refreshed_at'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+            nextPage: json['next_page'] as String?,
+            organizationId: sdkRequired<String>(
+                json['organization_id'] as String?, 'organization_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'data_refreshed_at': dataRefreshedAt,
-    'has_more': hasMore,
-    'next_page': nextPage,
-    'organization_id': organizationId,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'data_refreshed_at': dataRefreshedAt,
+        'has_more': hasMore,
+        'next_page': nextPage,
+        'organization_id': organizationId,
+      };
 }
 
 final class RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy {
-
   final String value;
 
   const RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy._(this.value);
 
-  factory RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy.fromJson(String value) =>
-    RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy._(value);
+  factory RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy.fromJson(
+          String value) =>
+      RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy._(value);
 
-  static const contextWindow = RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy._('context_window');
-  static const inferenceGeo = RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy._('inference_geo');
-  static const model = RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy._('model');
-  static const product = RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy._('product');
-  static const rbacGroupId = RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy._('rbac_group_id');
-  static const slackChannelId = RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy._('slack_channel_id');
-  static const speed = RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy._('speed');
+  static const contextWindow =
+      RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy._(
+          'context_window');
+  static const inferenceGeo =
+      RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy._(
+          'inference_geo');
+  static const model =
+      RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy._('model');
+  static const product =
+      RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy._('product');
+  static const rbacGroupId =
+      RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy._(
+          'rbac_group_id');
+  static const slackChannelId =
+      RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy._(
+          'slack_channel_id');
+  static const speed =
+      RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy._('speed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy && other.value == value;
+      other is RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds {
-
   final String value;
 
   const RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds._(this.value);
 
-  factory RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds.fromJson(String value) =>
-    RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds._(value);
+  factory RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds.fromJson(
+          String value) =>
+      RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds._(value);
 
-  static const fast = RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds._('fast');
-  static const standard = RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds._('standard');
+  static const fast =
+      RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds._('fast');
+  static const standard =
+      RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds._('standard');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds && other.value == value;
+      other is RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

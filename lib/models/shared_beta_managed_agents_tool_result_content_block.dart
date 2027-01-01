@@ -7,56 +7,75 @@ sealed class BetaManagedAgentsToolResultContentBlock extends SdkUnion {
   const BetaManagedAgentsToolResultContentBlock();
   factory BetaManagedAgentsToolResultContentBlock.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaManagedAgentsToolResultContentBlock>(json, [
-        () => BetaManagedAgentsToolResultContentBlockText(BetaManagedAgentsTextBlock.fromJson(json)),
-        () => BetaManagedAgentsToolResultContentBlockImage(BetaManagedAgentsImageBlock.fromJson(json)),
-        () => BetaManagedAgentsToolResultContentBlockDocument(BetaManagedAgentsDocumentBlock.fromJson(json)),
-        () => BetaManagedAgentsToolResultContentBlockSearch(BetaManagedAgentsSearchResultBlock.fromJson(json)),
+      final closest =
+          sdkClosestMember<BetaManagedAgentsToolResultContentBlock>(json, [
+        () => BetaManagedAgentsToolResultContentBlockText(
+            BetaManagedAgentsTextBlock.fromJson(json)),
+        () => BetaManagedAgentsToolResultContentBlockImage(
+            BetaManagedAgentsImageBlock.fromJson(json)),
+        () => BetaManagedAgentsToolResultContentBlockDocument(
+            BetaManagedAgentsDocumentBlock.fromJson(json)),
+        () => BetaManagedAgentsToolResultContentBlockSearch(
+            BetaManagedAgentsSearchResultBlock.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "text",
-        "image",
-        "document",
-        "search_result",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "text",
+          "image",
+          "document",
+          "search_result",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsToolResultContentBlock(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsToolResultContentBlock");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsToolResultContentBlock");
   }
 }
 
-final class BetaManagedAgentsToolResultContentBlockText extends BetaManagedAgentsToolResultContentBlock {
+final class BetaManagedAgentsToolResultContentBlockText
+    extends BetaManagedAgentsToolResultContentBlock {
   final BetaManagedAgentsTextBlock value;
   const BetaManagedAgentsToolResultContentBlockText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsToolResultContentBlockImage extends BetaManagedAgentsToolResultContentBlock {
+final class BetaManagedAgentsToolResultContentBlockImage
+    extends BetaManagedAgentsToolResultContentBlock {
   final BetaManagedAgentsImageBlock value;
   const BetaManagedAgentsToolResultContentBlockImage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsToolResultContentBlockDocument extends BetaManagedAgentsToolResultContentBlock {
+final class BetaManagedAgentsToolResultContentBlockDocument
+    extends BetaManagedAgentsToolResultContentBlock {
   final BetaManagedAgentsDocumentBlock value;
   const BetaManagedAgentsToolResultContentBlockDocument(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsToolResultContentBlockSearch extends BetaManagedAgentsToolResultContentBlock {
+final class BetaManagedAgentsToolResultContentBlockSearch
+    extends BetaManagedAgentsToolResultContentBlock {
   final BetaManagedAgentsSearchResultBlock value;
   const BetaManagedAgentsToolResultContentBlockSearch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsToolResultContentBlock] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsToolResultContentBlock extends BetaManagedAgentsToolResultContentBlock {
+final class UnknownBetaManagedAgentsToolResultContentBlock
+    extends BetaManagedAgentsToolResultContentBlock {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsToolResultContentBlock(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

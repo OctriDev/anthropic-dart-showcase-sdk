@@ -8,36 +8,48 @@ sealed class BetaManagedAgentsTriggerContext extends SdkUnion {
   factory BetaManagedAgentsTriggerContext.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaManagedAgentsTriggerContext>(json, [
-        () => BetaManagedAgentsTriggerContextSchedule(BetaManagedAgentsScheduleTriggerContext.fromJson(json)),
-        () => BetaManagedAgentsTriggerContextManual(BetaManagedAgentsManualTriggerContext.fromJson(json)),
+        () => BetaManagedAgentsTriggerContextSchedule(
+            BetaManagedAgentsScheduleTriggerContext.fromJson(json)),
+        () => BetaManagedAgentsTriggerContextManual(
+            BetaManagedAgentsManualTriggerContext.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"schedule", "manual"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"schedule", "manual"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsTriggerContext(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsTriggerContext");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsTriggerContext");
   }
 }
 
-final class BetaManagedAgentsTriggerContextSchedule extends BetaManagedAgentsTriggerContext {
+final class BetaManagedAgentsTriggerContextSchedule
+    extends BetaManagedAgentsTriggerContext {
   final BetaManagedAgentsScheduleTriggerContext value;
   const BetaManagedAgentsTriggerContextSchedule(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsTriggerContextManual extends BetaManagedAgentsTriggerContext {
+final class BetaManagedAgentsTriggerContextManual
+    extends BetaManagedAgentsTriggerContext {
   final BetaManagedAgentsManualTriggerContext value;
   const BetaManagedAgentsTriggerContextManual(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsTriggerContext] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsTriggerContext extends BetaManagedAgentsTriggerContext {
+final class UnknownBetaManagedAgentsTriggerContext
+    extends BetaManagedAgentsTriggerContext {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsTriggerContext(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

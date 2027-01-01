@@ -6,10 +6,12 @@ part of 'shared_beta_managed_agents.dart';
 /// A referenced resource no longer exists and its kind was not reported.
 class BetaManagedAgentsSessionResourceNotFoundRunError implements SdkJsonModel {
   final BetaManagedAgentsSessionResourceNotFoundRunErrorType type;
+
   /// Human-readable error description.
   final String message;
 
-  const BetaManagedAgentsSessionResourceNotFoundRunError({required this.type, required this.message});
+  const BetaManagedAgentsSessionResourceNotFoundRunError(
+      {required this.type, required this.message});
 
   BetaManagedAgentsSessionResourceNotFoundRunError Function({
     BetaManagedAgentsSessionResourceNotFoundRunErrorType type,
@@ -19,25 +21,35 @@ class BetaManagedAgentsSessionResourceNotFoundRunError implements SdkJsonModel {
   BetaManagedAgentsSessionResourceNotFoundRunError _copyWith({
     Object? type = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => BetaManagedAgentsSessionResourceNotFoundRunError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSessionResourceNotFoundRunErrorType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  }) =>
+      BetaManagedAgentsSessionResourceNotFoundRunError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSessionResourceNotFoundRunErrorType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory BetaManagedAgentsSessionResourceNotFoundRunError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSessionResourceNotFoundRunError(
-    type: sdkRequired<BetaManagedAgentsSessionResourceNotFoundRunErrorType>(
-      json['type'] != null
-        ? BetaManagedAgentsSessionResourceNotFoundRunErrorType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory BetaManagedAgentsSessionResourceNotFoundRunError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSessionResourceNotFoundRunError(
+            type: sdkRequired<
+                BetaManagedAgentsSessionResourceNotFoundRunErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSessionResourceNotFoundRunErrorType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'message': message,
-  };
+        'type': type.toJson(),
+        'message': message,
+      };
 }

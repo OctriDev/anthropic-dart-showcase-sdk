@@ -4,8 +4,10 @@
 import 'dart:convert';
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_skills.dart' as beta_skills_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_skills.dart'
+    as beta_skills_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -15,9 +17,10 @@ void main() {
       final example = MethodExample('createBetaSkills');
       final actual = await beta_skills_methods.createBetaSkills(
         config,
-        files: (example.argument('files') as List).map(
-          (element) => SdkUploadFile(utf8.encode(element as String), filename: 'mock.bin')
-        ).toList(),
+        files: (example.argument('files') as List)
+            .map((element) => SdkUploadFile(utf8.encode(element as String),
+                filename: 'mock.bin'))
+            .toList(),
         anthropicBeta: ['anthropic-beta'],
         anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
         displayName: 'Example Name',
@@ -31,9 +34,10 @@ void main() {
         400,
         () => beta_skills_methods.createBetaSkills(
           config,
-          files: (example.argument('files') as List).map(
-            (element) => SdkUploadFile(utf8.encode(element as String), filename: 'mock.bin')
-          ).toList(),
+          files: (example.argument('files') as List)
+              .map((element) => SdkUploadFile(utf8.encode(element as String),
+                  filename: 'mock.bin'))
+              .toList(),
           anthropicBeta: ['anthropic-beta'],
           anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
           displayName: 'Example Name',
@@ -104,7 +108,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaSkills answers 400 with its declared error body', () async {
+    test('retrieveBetaSkills answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveBetaSkills', '400');
       await example.expectError(
         400,

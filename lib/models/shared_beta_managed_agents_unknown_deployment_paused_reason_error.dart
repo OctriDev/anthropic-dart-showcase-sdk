@@ -5,36 +5,45 @@ part of 'shared_beta_managed_agents.dart';
 
 /// An unrecognized error auto-paused the deployment. A fallback variant; matches a run whose `error.type` is
 /// `unknown_error`.
-class BetaManagedAgentsUnknownDeploymentPausedReasonError implements SdkJsonModel {
+class BetaManagedAgentsUnknownDeploymentPausedReasonError
+    implements SdkJsonModel {
   final BetaManagedAgentsUnknownDeploymentPausedReasonErrorType type;
 
-  const BetaManagedAgentsUnknownDeploymentPausedReasonError({required this.type});
+  const BetaManagedAgentsUnknownDeploymentPausedReasonError(
+      {required this.type});
 
-  BetaManagedAgentsUnknownDeploymentPausedReasonError Function({
-    BetaManagedAgentsUnknownDeploymentPausedReasonErrorType type
-  }) get copyWith => _copyWith;
+  BetaManagedAgentsUnknownDeploymentPausedReasonError Function(
+          {BetaManagedAgentsUnknownDeploymentPausedReasonErrorType type})
+      get copyWith => _copyWith;
 
   BetaManagedAgentsUnknownDeploymentPausedReasonError _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaManagedAgentsUnknownDeploymentPausedReasonError(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as BetaManagedAgentsUnknownDeploymentPausedReasonErrorType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaManagedAgentsUnknownDeploymentPausedReasonError(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type as BetaManagedAgentsUnknownDeploymentPausedReasonErrorType,
+      );
 
-  factory BetaManagedAgentsUnknownDeploymentPausedReasonError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsUnknownDeploymentPausedReasonError(
-    type: sdkRequired<BetaManagedAgentsUnknownDeploymentPausedReasonErrorType>(
-      json['type'] != null
-        ? BetaManagedAgentsUnknownDeploymentPausedReasonErrorType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-  ), json);
+  factory BetaManagedAgentsUnknownDeploymentPausedReasonError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsUnknownDeploymentPausedReasonError(
+            type: sdkRequired<
+                BetaManagedAgentsUnknownDeploymentPausedReasonErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsUnknownDeploymentPausedReasonErrorType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

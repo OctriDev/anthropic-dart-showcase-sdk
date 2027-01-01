@@ -3,10 +3,12 @@
 
 part of 'shared_beta_request_text.dart';
 
-class BetaRequestTextEditorCodeExecutionToolResultError implements SdkJsonModel {
+class BetaRequestTextEditorCodeExecutionToolResultError
+    implements SdkJsonModel {
   final BetaTextEditorCodeExecutionToolResultErrorCode errorCode;
   final String? errorMessage;
   final BetaRequestTextEditorCodeExecutionToolResultErrorType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -27,38 +29,52 @@ class BetaRequestTextEditorCodeExecutionToolResultError implements SdkJsonModel 
     Object? errorCode = sdkOmittedValue,
     Object? errorMessage = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestTextEditorCodeExecutionToolResultError(
-    errorCode: identical(
-      errorCode,
-      sdkOmittedValue,
-    ) ? this.errorCode : errorCode as BetaTextEditorCodeExecutionToolResultErrorCode,
-    errorMessage: identical(errorMessage, sdkOmittedValue) ? this.errorMessage : errorMessage as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestTextEditorCodeExecutionToolResultErrorType,
-    clear: clear,
-  );
+  }) =>
+      BetaRequestTextEditorCodeExecutionToolResultError(
+        errorCode: identical(
+          errorCode,
+          sdkOmittedValue,
+        )
+            ? this.errorCode
+            : errorCode as BetaTextEditorCodeExecutionToolResultErrorCode,
+        errorMessage: identical(errorMessage, sdkOmittedValue)
+            ? this.errorMessage
+            : errorMessage as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestTextEditorCodeExecutionToolResultErrorType,
+        clear: clear,
+      );
 
-  factory BetaRequestTextEditorCodeExecutionToolResultError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaRequestTextEditorCodeExecutionToolResultError(
-    errorCode: sdkRequired<BetaTextEditorCodeExecutionToolResultErrorCode>(
-      json['error_code'] != null
-        ? BetaTextEditorCodeExecutionToolResultErrorCode.fromJson(json['error_code'] as String)
-        : null,
-      'error_code',
-    ),
-    errorMessage: json['error_message'] as String?,
-    type: sdkRequired<BetaRequestTextEditorCodeExecutionToolResultErrorType>(
-      json['type'] != null
-        ? BetaRequestTextEditorCodeExecutionToolResultErrorType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRequestTextEditorCodeExecutionToolResultError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestTextEditorCodeExecutionToolResultError(
+            errorCode:
+                sdkRequired<BetaTextEditorCodeExecutionToolResultErrorCode>(
+              json['error_code'] != null
+                  ? BetaTextEditorCodeExecutionToolResultErrorCode.fromJson(
+                      json['error_code'] as String)
+                  : null,
+              'error_code',
+            ),
+            errorMessage: json['error_message'] as String?,
+            type: sdkRequired<
+                BetaRequestTextEditorCodeExecutionToolResultErrorType>(
+              json['type'] != null
+                  ? BetaRequestTextEditorCodeExecutionToolResultErrorType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'error_message'}),
-    'error_code': errorCode.toJson(),
-    if (errorMessage case final value?) 'error_message': value,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'error_message'}),
+        'error_code': errorCode.toJson(),
+        if (errorMessage case final value?) 'error_message': value,
+        'type': type.toJson(),
+      };
 }

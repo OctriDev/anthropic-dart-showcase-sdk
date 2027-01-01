@@ -9,11 +9,13 @@ class ResponseThinkingBlock implements SdkJsonModel {
   /// (required when using tools with extended thinking), pass them back exactly as received, with this field intact.
   /// See [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) for details.
   final String signature;
+
   /// The text of Claude's thinking process for this block.
   final String thinking;
   final ResponseThinkingBlockType type;
 
-  const ResponseThinkingBlock({required this.signature, required this.thinking, required this.type});
+  const ResponseThinkingBlock(
+      {required this.signature, required this.thinking, required this.type});
 
   ResponseThinkingBlock Function({
     String signature,
@@ -25,25 +27,39 @@ class ResponseThinkingBlock implements SdkJsonModel {
     Object? signature = sdkOmittedValue,
     Object? thinking = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseThinkingBlock(
-    signature: identical(signature, sdkOmittedValue) ? this.signature : signature as String,
-    thinking: identical(thinking, sdkOmittedValue) ? this.thinking : thinking as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseThinkingBlockType,
-  );
+  }) =>
+      ResponseThinkingBlock(
+        signature: identical(signature, sdkOmittedValue)
+            ? this.signature
+            : signature as String,
+        thinking: identical(thinking, sdkOmittedValue)
+            ? this.thinking
+            : thinking as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseThinkingBlockType,
+      );
 
-  factory ResponseThinkingBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseThinkingBlock(
-    signature: sdkRequired<String>(json['signature'] as String?, 'signature'),
-    thinking: sdkRequired<String>(json['thinking'] as String?, 'thinking'),
-    type: sdkRequired<ResponseThinkingBlockType>(
-      json['type'] != null ? ResponseThinkingBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseThinkingBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseThinkingBlock(
+            signature:
+                sdkRequired<String>(json['signature'] as String?, 'signature'),
+            thinking:
+                sdkRequired<String>(json['thinking'] as String?, 'thinking'),
+            type: sdkRequired<ResponseThinkingBlockType>(
+              json['type'] != null
+                  ? ResponseThinkingBlockType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'signature': signature,
-    'thinking': thinking,
-    'type': type.toJson(),
-  };
+        'signature': signature,
+        'thinking': thinking,
+        'type': type.toJson(),
+      };
 }

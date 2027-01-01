@@ -7,47 +7,62 @@ sealed class RequestDocumentBlockCacheControl extends SdkUnion {
   const RequestDocumentBlockCacheControl();
   factory RequestDocumentBlockCacheControl.fromJson(Object? json) {
     try {
-      return RequestDocumentBlockCacheControlEphemeral(CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
+      return RequestDocumentBlockCacheControlEphemeral(
+          CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownRequestDocumentBlockCacheControl(json);
     }
-    throw FormatException("No variant matched for RequestDocumentBlockCacheControl");
+    throw FormatException(
+        "No variant matched for RequestDocumentBlockCacheControl");
   }
 }
 
-final class RequestDocumentBlockCacheControlEphemeral extends RequestDocumentBlockCacheControl {
+final class RequestDocumentBlockCacheControlEphemeral
+    extends RequestDocumentBlockCacheControl {
   final CacheControlEphemeral value;
   const RequestDocumentBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestDocumentBlockCacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRequestDocumentBlockCacheControl extends RequestDocumentBlockCacheControl {
+final class UnknownRequestDocumentBlockCacheControl
+    extends RequestDocumentBlockCacheControl {
   final Map<String, dynamic> raw;
   const UnknownRequestDocumentBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 sealed class RequestDocumentBlockContext extends SdkUnion {
   const RequestDocumentBlockContext();
   factory RequestDocumentBlockContext.fromJson(Object? json) {
-    if (json is String) { return RequestDocumentBlockContextString(json); }
+    if (json is String) {
+      return RequestDocumentBlockContextString(json);
+    }
     throw FormatException("No variant matched for RequestDocumentBlockContext");
   }
 }
 
-final class RequestDocumentBlockContextString extends RequestDocumentBlockContext {
+final class RequestDocumentBlockContextString
+    extends RequestDocumentBlockContext {
   final String value;
   const RequestDocumentBlockContextString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class RequestDocumentBlockTitle extends SdkUnion {
   const RequestDocumentBlockTitle();
   factory RequestDocumentBlockTitle.fromJson(Object? json) {
-    if (json is String) { return RequestDocumentBlockTitleString(json); }
+    if (json is String) {
+      return RequestDocumentBlockTitleString(json);
+    }
     throw FormatException("No variant matched for RequestDocumentBlockTitle");
   }
 }
@@ -55,7 +70,8 @@ sealed class RequestDocumentBlockTitle extends SdkUnion {
 final class RequestDocumentBlockTitleString extends RequestDocumentBlockTitle {
   final String value;
   const RequestDocumentBlockTitleString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class RequestDocumentBlock implements SdkJsonModel {
@@ -66,6 +82,7 @@ class RequestDocumentBlock implements SdkJsonModel {
   final RequestDocumentBlockSource source;
   final String? title;
   final RequestDocumentBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -95,45 +112,67 @@ class RequestDocumentBlock implements SdkJsonModel {
     Object? source = sdkOmittedValue,
     Object? title = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RequestDocumentBlock(
-    cacheControl: identical(cacheControl, sdkOmittedValue) ? this.cacheControl : cacheControl as CacheControlEphemeral?,
-    citations: identical(citations, sdkOmittedValue) ? this.citations : citations as RequestCitationsConfig?,
-    context: identical(context, sdkOmittedValue) ? this.context : context as String?,
-    source: identical(source, sdkOmittedValue) ? this.source : source as RequestDocumentBlockSource,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RequestDocumentBlockType,
-    clear: clear,
-  );
+  }) =>
+      RequestDocumentBlock(
+        cacheControl: identical(cacheControl, sdkOmittedValue)
+            ? this.cacheControl
+            : cacheControl as CacheControlEphemeral?,
+        citations: identical(citations, sdkOmittedValue)
+            ? this.citations
+            : citations as RequestCitationsConfig?,
+        context: identical(context, sdkOmittedValue)
+            ? this.context
+            : context as String?,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as RequestDocumentBlockSource,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RequestDocumentBlockType,
+        clear: clear,
+      );
 
-  factory RequestDocumentBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RequestDocumentBlock(
-    cacheControl: json['cache_control'] != null ? CacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    citations: json['citations'] != null ? RequestCitationsConfig.fromJson(
-      json['citations'] as Map<String, dynamic>
-    ) : null,
-    context: json['context'] as String?,
-    source: sdkRequired<RequestDocumentBlockSource>(
-      json['source'] != null ? RequestDocumentBlockSource.fromJson(json['source']) : null,
-      'source',
-    ),
-    title: json['title'] as String?,
-    type: sdkRequired<RequestDocumentBlockType>(
-      json['type'] != null ? RequestDocumentBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RequestDocumentBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RequestDocumentBlock(
+            cacheControl: json['cache_control'] != null
+                ? CacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            citations: json['citations'] != null
+                ? RequestCitationsConfig.fromJson(
+                    json['citations'] as Map<String, dynamic>)
+                : null,
+            context: json['context'] as String?,
+            source: sdkRequired<RequestDocumentBlockSource>(
+              json['source'] != null
+                  ? RequestDocumentBlockSource.fromJson(json['source'])
+                  : null,
+              'source',
+            ),
+            title: json['title'] as String?,
+            type: sdkRequired<RequestDocumentBlockType>(
+              json['type'] != null
+                  ? RequestDocumentBlockType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control', 'citations', 'context', 'title'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (citations case final value?) 'citations': value.toJson(),
-    if (context case final value?) 'context': value,
-    'source': source.toJson(),
-    if (title case final value?) 'title': value,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(
+            clear, const {'cache_control', 'citations', 'context', 'title'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (citations case final value?) 'citations': value.toJson(),
+        if (context case final value?) 'context': value,
+        'source': source.toJson(),
+        if (title case final value?) 'title': value,
+        'type': type.toJson(),
+      };
 }
 
 sealed class RequestDocumentBlockSource extends SdkUnion {
@@ -141,63 +180,80 @@ sealed class RequestDocumentBlockSource extends SdkUnion {
   factory RequestDocumentBlockSource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<RequestDocumentBlockSource>(json, [
-        () => RequestDocumentBlockSourceBase64PDF(Base64PDFSource.fromJson(json)),
-        () => RequestDocumentBlockSourcePlainText(PlainTextSource.fromJson(json)),
-        () => RequestDocumentBlockSourceContent(ContentBlockSource.fromJson(json)),
+        () =>
+            RequestDocumentBlockSourceBase64PDF(Base64PDFSource.fromJson(json)),
+        () =>
+            RequestDocumentBlockSourcePlainText(PlainTextSource.fromJson(json)),
+        () => RequestDocumentBlockSourceContent(
+            ContentBlockSource.fromJson(json)),
         () => RequestDocumentBlockSourceURLPDF(URLPDFSource.fromJson(json)),
         () => RequestDocumentBlockSourceFile(FileDocumentSource.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "base64",
-        "content",
-        "file",
-        "text",
-        "url",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "base64",
+          "content",
+          "file",
+          "text",
+          "url",
+        }.contains(json["type"])) {
       return UnknownRequestDocumentBlockSource(json);
     }
     throw FormatException("No variant matched for RequestDocumentBlockSource");
   }
 }
 
-final class RequestDocumentBlockSourceBase64PDF extends RequestDocumentBlockSource {
+final class RequestDocumentBlockSourceBase64PDF
+    extends RequestDocumentBlockSource {
   final Base64PDFSource value;
   const RequestDocumentBlockSourceBase64PDF(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RequestDocumentBlockSourcePlainText extends RequestDocumentBlockSource {
+final class RequestDocumentBlockSourcePlainText
+    extends RequestDocumentBlockSource {
   final PlainTextSource value;
   const RequestDocumentBlockSourcePlainText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RequestDocumentBlockSourceContent extends RequestDocumentBlockSource {
+final class RequestDocumentBlockSourceContent
+    extends RequestDocumentBlockSource {
   final ContentBlockSource value;
   const RequestDocumentBlockSourceContent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RequestDocumentBlockSourceURLPDF extends RequestDocumentBlockSource {
+final class RequestDocumentBlockSourceURLPDF
+    extends RequestDocumentBlockSource {
   final URLPDFSource value;
   const RequestDocumentBlockSourceURLPDF(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RequestDocumentBlockSourceFile extends RequestDocumentBlockSource {
   final FileDocumentSource value;
   const RequestDocumentBlockSourceFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestDocumentBlockSource] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRequestDocumentBlockSource extends RequestDocumentBlockSource {
+final class UnknownRequestDocumentBlockSource
+    extends RequestDocumentBlockSource {
   final Map<String, dynamic> raw;
   const UnknownRequestDocumentBlockSource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

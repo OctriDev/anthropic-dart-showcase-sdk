@@ -7,7 +7,8 @@ class ResponseCodeExecutionOutputBlock implements SdkJsonModel {
   final String fileId;
   final ResponseCodeExecutionOutputBlockType type;
 
-  const ResponseCodeExecutionOutputBlock({required this.fileId, required this.type});
+  const ResponseCodeExecutionOutputBlock(
+      {required this.fileId, required this.type});
 
   ResponseCodeExecutionOutputBlock Function({
     String fileId,
@@ -17,25 +18,35 @@ class ResponseCodeExecutionOutputBlock implements SdkJsonModel {
   ResponseCodeExecutionOutputBlock _copyWith({
     Object? fileId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseCodeExecutionOutputBlock(
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseCodeExecutionOutputBlockType,
-  );
+  }) =>
+      ResponseCodeExecutionOutputBlock(
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseCodeExecutionOutputBlockType,
+      );
 
-  factory ResponseCodeExecutionOutputBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseCodeExecutionOutputBlock(
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-    type: sdkRequired<ResponseCodeExecutionOutputBlockType>(
-      json['type'] != null ? ResponseCodeExecutionOutputBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseCodeExecutionOutputBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseCodeExecutionOutputBlock(
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+            type: sdkRequired<ResponseCodeExecutionOutputBlockType>(
+              json['type'] != null
+                  ? ResponseCodeExecutionOutputBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'file_id': fileId,
-    'type': type.toJson(),
-  };
+        'file_id': fileId,
+        'type': type.toJson(),
+      };
 }
 
 class ResponseCodeExecutionResultBlock implements SdkJsonModel {
@@ -67,39 +78,56 @@ class ResponseCodeExecutionResultBlock implements SdkJsonModel {
     Object? stderr = sdkOmittedValue,
     Object? stdout = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseCodeExecutionResultBlock(
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<ResponseCodeExecutionOutputBlock>,
-    returnCode: identical(returnCode, sdkOmittedValue) ? this.returnCode : returnCode as int,
-    stderr: identical(stderr, sdkOmittedValue) ? this.stderr : stderr as String,
-    stdout: identical(stdout, sdkOmittedValue) ? this.stdout : stdout as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseCodeExecutionResultBlockType,
-  );
+  }) =>
+      ResponseCodeExecutionResultBlock(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<ResponseCodeExecutionOutputBlock>,
+        returnCode: identical(returnCode, sdkOmittedValue)
+            ? this.returnCode
+            : returnCode as int,
+        stderr:
+            identical(stderr, sdkOmittedValue) ? this.stderr : stderr as String,
+        stdout:
+            identical(stdout, sdkOmittedValue) ? this.stdout : stdout as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseCodeExecutionResultBlockType,
+      );
 
-  factory ResponseCodeExecutionResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseCodeExecutionResultBlock(
-    content: sdkRequired<List<ResponseCodeExecutionOutputBlock>>(
-      (json['content'] as List?)?.map(
-        (e) => ResponseCodeExecutionOutputBlock.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'content',
-    ),
-    returnCode: sdkRequired<int>((json['return_code'] as num?)?.toInt(), 'return_code'),
-    stderr: sdkRequired<String>(json['stderr'] as String?, 'stderr'),
-    stdout: sdkRequired<String>(json['stdout'] as String?, 'stdout'),
-    type: sdkRequired<ResponseCodeExecutionResultBlockType>(
-      json['type'] != null ? ResponseCodeExecutionResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseCodeExecutionResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseCodeExecutionResultBlock(
+            content: sdkRequired<List<ResponseCodeExecutionOutputBlock>>(
+              (json['content'] as List?)
+                  ?.map((e) => ResponseCodeExecutionOutputBlock.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'content',
+            ),
+            returnCode: sdkRequired<int>(
+                (json['return_code'] as num?)?.toInt(), 'return_code'),
+            stderr: sdkRequired<String>(json['stderr'] as String?, 'stderr'),
+            stdout: sdkRequired<String>(json['stdout'] as String?, 'stdout'),
+            type: sdkRequired<ResponseCodeExecutionResultBlockType>(
+              json['type'] != null
+                  ? ResponseCodeExecutionResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content.map((item) => item.toJson()).toList(),
-    'return_code': returnCode,
-    'stderr': stderr,
-    'stdout': stdout,
-    'type': type.toJson(),
-  };
+        'content': content.map((item) => item.toJson()).toList(),
+        'return_code': returnCode,
+        'stderr': stderr,
+        'stdout': stdout,
+        'type': type.toJson(),
+      };
 }
 
 class ResponseCodeExecutionToolResultBlock implements SdkJsonModel {
@@ -107,7 +135,8 @@ class ResponseCodeExecutionToolResultBlock implements SdkJsonModel {
   final String toolUseId;
   final ResponseCodeExecutionToolResultBlockType type;
 
-  const ResponseCodeExecutionToolResultBlock({required this.content, required this.toolUseId, required this.type});
+  const ResponseCodeExecutionToolResultBlock(
+      {required this.content, required this.toolUseId, required this.type});
 
   ResponseCodeExecutionToolResultBlock Function({
     ResponseCodeExecutionToolResultBlockContent content,
@@ -119,96 +148,127 @@ class ResponseCodeExecutionToolResultBlock implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? toolUseId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseCodeExecutionToolResultBlock(
-    content: identical(
-      content,
-      sdkOmittedValue,
-    ) ? this.content : content as ResponseCodeExecutionToolResultBlockContent,
-    toolUseId: identical(toolUseId, sdkOmittedValue) ? this.toolUseId : toolUseId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseCodeExecutionToolResultBlockType,
-  );
+  }) =>
+      ResponseCodeExecutionToolResultBlock(
+        content: identical(
+          content,
+          sdkOmittedValue,
+        )
+            ? this.content
+            : content as ResponseCodeExecutionToolResultBlockContent,
+        toolUseId: identical(toolUseId, sdkOmittedValue)
+            ? this.toolUseId
+            : toolUseId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseCodeExecutionToolResultBlockType,
+      );
 
-  factory ResponseCodeExecutionToolResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseCodeExecutionToolResultBlock(
-    content: sdkRequired<ResponseCodeExecutionToolResultBlockContent>(
-      json['content'] != null ? ResponseCodeExecutionToolResultBlockContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    toolUseId: sdkRequired<String>(json['tool_use_id'] as String?, 'tool_use_id'),
-    type: sdkRequired<ResponseCodeExecutionToolResultBlockType>(
-      json['type'] != null ? ResponseCodeExecutionToolResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseCodeExecutionToolResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseCodeExecutionToolResultBlock(
+            content: sdkRequired<ResponseCodeExecutionToolResultBlockContent>(
+              json['content'] != null
+                  ? ResponseCodeExecutionToolResultBlockContent.fromJson(
+                      json['content'])
+                  : null,
+              'content',
+            ),
+            toolUseId: sdkRequired<String>(
+                json['tool_use_id'] as String?, 'tool_use_id'),
+            type: sdkRequired<ResponseCodeExecutionToolResultBlockType>(
+              json['type'] != null
+                  ? ResponseCodeExecutionToolResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content.toJson(),
-    'tool_use_id': toolUseId,
-    'type': type.toJson(),
-  };
+        'content': content.toJson(),
+        'tool_use_id': toolUseId,
+        'type': type.toJson(),
+      };
 }
 
 sealed class ResponseCodeExecutionToolResultBlockContent extends SdkUnion {
   const ResponseCodeExecutionToolResultBlockContent();
   factory ResponseCodeExecutionToolResultBlockContent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<ResponseCodeExecutionToolResultBlockContent>(json, [
-        () => ResponseCodeExecutionToolResultBlockContentError(ResponseCodeExecutionToolResultError.fromJson(json)),
-        () => ResponseCodeExecutionToolResultBlockContentResponseCodeExecutionResultBlock(
-          ResponseCodeExecutionResultBlock.fromJson(json)
-        ),
+      final closest =
+          sdkClosestMember<ResponseCodeExecutionToolResultBlockContent>(json, [
+        () => ResponseCodeExecutionToolResultBlockContentError(
+            ResponseCodeExecutionToolResultError.fromJson(json)),
+        () =>
+            ResponseCodeExecutionToolResultBlockContentResponseCodeExecutionResultBlock(
+                ResponseCodeExecutionResultBlock.fromJson(json)),
         () => ResponseCodeExecutionToolResultBlockContentEncrypted(
-          ResponseEncryptedCodeExecutionResultBlock.fromJson(json)
-        ),
+            ResponseEncryptedCodeExecutionResultBlock.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "code_execution_tool_result_error",
-        "code_execution_result",
-        "encrypted_code_execution_result",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "code_execution_tool_result_error",
+          "code_execution_result",
+          "encrypted_code_execution_result",
+        }.contains(json["type"])) {
       return UnknownResponseCodeExecutionToolResultBlockContent(json);
     }
-    throw FormatException("No variant matched for ResponseCodeExecutionToolResultBlockContent");
+    throw FormatException(
+        "No variant matched for ResponseCodeExecutionToolResultBlockContent");
   }
 }
 
-final class ResponseCodeExecutionToolResultBlockContentError extends ResponseCodeExecutionToolResultBlockContent {
+final class ResponseCodeExecutionToolResultBlockContentError
+    extends ResponseCodeExecutionToolResultBlockContent {
   final ResponseCodeExecutionToolResultError value;
   const ResponseCodeExecutionToolResultBlockContentError(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponseCodeExecutionToolResultBlockContentResponseCodeExecutionResultBlock
-  extends ResponseCodeExecutionToolResultBlockContent {
+    extends ResponseCodeExecutionToolResultBlockContent {
   final ResponseCodeExecutionResultBlock value;
-  const ResponseCodeExecutionToolResultBlockContentResponseCodeExecutionResultBlock(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponseCodeExecutionToolResultBlockContentResponseCodeExecutionResultBlock(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseCodeExecutionToolResultBlockContentEncrypted extends ResponseCodeExecutionToolResultBlockContent {
+final class ResponseCodeExecutionToolResultBlockContentEncrypted
+    extends ResponseCodeExecutionToolResultBlockContent {
   final ResponseEncryptedCodeExecutionResultBlock value;
   const ResponseCodeExecutionToolResultBlockContentEncrypted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ResponseCodeExecutionToolResultBlockContent] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownResponseCodeExecutionToolResultBlockContent extends ResponseCodeExecutionToolResultBlockContent {
+final class UnknownResponseCodeExecutionToolResultBlockContent
+    extends ResponseCodeExecutionToolResultBlockContent {
   final Map<String, dynamic> raw;
   const UnknownResponseCodeExecutionToolResultBlockContent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class ResponseCodeExecutionToolResultError implements SdkJsonModel {
   final CodeExecutionToolResultErrorCode errorCode;
   final ResponseCodeExecutionToolResultErrorType type;
 
-  const ResponseCodeExecutionToolResultError({required this.errorCode, required this.type});
+  const ResponseCodeExecutionToolResultError(
+      {required this.errorCode, required this.type});
 
   ResponseCodeExecutionToolResultError Function({
     CodeExecutionToolResultErrorCode errorCode,
@@ -218,26 +278,40 @@ class ResponseCodeExecutionToolResultError implements SdkJsonModel {
   ResponseCodeExecutionToolResultError _copyWith({
     Object? errorCode = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseCodeExecutionToolResultError(
-    errorCode: identical(errorCode, sdkOmittedValue) ? this.errorCode : errorCode as CodeExecutionToolResultErrorCode,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseCodeExecutionToolResultErrorType,
-  );
+  }) =>
+      ResponseCodeExecutionToolResultError(
+        errorCode: identical(errorCode, sdkOmittedValue)
+            ? this.errorCode
+            : errorCode as CodeExecutionToolResultErrorCode,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseCodeExecutionToolResultErrorType,
+      );
 
-  factory ResponseCodeExecutionToolResultError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseCodeExecutionToolResultError(
-    errorCode: sdkRequired<CodeExecutionToolResultErrorCode>(
-      json['error_code'] != null ? CodeExecutionToolResultErrorCode.fromJson(json['error_code'] as String) : null,
-      'error_code',
-    ),
-    type: sdkRequired<ResponseCodeExecutionToolResultErrorType>(
-      json['type'] != null ? ResponseCodeExecutionToolResultErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseCodeExecutionToolResultError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseCodeExecutionToolResultError(
+            errorCode: sdkRequired<CodeExecutionToolResultErrorCode>(
+              json['error_code'] != null
+                  ? CodeExecutionToolResultErrorCode.fromJson(
+                      json['error_code'] as String)
+                  : null,
+              'error_code',
+            ),
+            type: sdkRequired<ResponseCodeExecutionToolResultErrorType>(
+              json['type'] != null
+                  ? ResponseCodeExecutionToolResultErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'error_code': errorCode.toJson(),
-    'type': type.toJson(),
-  };
+        'error_code': errorCode.toJson(),
+        'type': type.toJson(),
+      };
 }

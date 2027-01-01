@@ -36,43 +36,66 @@ class ResponseTextEditorCodeExecutionViewResultBlock implements SdkJsonModel {
     Object? startLine = sdkOmittedValue,
     Object? totalLines = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ResponseTextEditorCodeExecutionViewResultBlock(
-    content: identical(content, sdkOmittedValue) ? this.content : content as String,
-    fileType: identical(
-      fileType,
-      sdkOmittedValue,
-    ) ? this.fileType : fileType as ResponseTextEditorCodeExecutionViewResultBlockFileType,
-    numLines: identical(numLines, sdkOmittedValue) ? this.numLines : numLines as int?,
-    startLine: identical(startLine, sdkOmittedValue) ? this.startLine : startLine as int?,
-    totalLines: identical(totalLines, sdkOmittedValue) ? this.totalLines : totalLines as int?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseTextEditorCodeExecutionViewResultBlockType,
-  );
+  }) =>
+      ResponseTextEditorCodeExecutionViewResultBlock(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String,
+        fileType: identical(
+          fileType,
+          sdkOmittedValue,
+        )
+            ? this.fileType
+            : fileType
+                as ResponseTextEditorCodeExecutionViewResultBlockFileType,
+        numLines: identical(numLines, sdkOmittedValue)
+            ? this.numLines
+            : numLines as int?,
+        startLine: identical(startLine, sdkOmittedValue)
+            ? this.startLine
+            : startLine as int?,
+        totalLines: identical(totalLines, sdkOmittedValue)
+            ? this.totalLines
+            : totalLines as int?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseTextEditorCodeExecutionViewResultBlockType,
+      );
 
-  factory ResponseTextEditorCodeExecutionViewResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseTextEditorCodeExecutionViewResultBlock(
-    content: sdkRequired<String>(json['content'] as String?, 'content'),
-    fileType: sdkRequired<ResponseTextEditorCodeExecutionViewResultBlockFileType>(
-      json['file_type'] != null
-        ? ResponseTextEditorCodeExecutionViewResultBlockFileType.fromJson(json['file_type'] as String)
-        : null,
-      'file_type',
-    ),
-    numLines: (json['num_lines'] as num?)?.toInt(),
-    startLine: (json['start_line'] as num?)?.toInt(),
-    totalLines: (json['total_lines'] as num?)?.toInt(),
-    type: sdkRequired<ResponseTextEditorCodeExecutionViewResultBlockType>(
-      json['type'] != null ? ResponseTextEditorCodeExecutionViewResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseTextEditorCodeExecutionViewResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseTextEditorCodeExecutionViewResultBlock(
+            content: sdkRequired<String>(json['content'] as String?, 'content'),
+            fileType: sdkRequired<
+                ResponseTextEditorCodeExecutionViewResultBlockFileType>(
+              json['file_type'] != null
+                  ? ResponseTextEditorCodeExecutionViewResultBlockFileType
+                      .fromJson(json['file_type'] as String)
+                  : null,
+              'file_type',
+            ),
+            numLines: (json['num_lines'] as num?)?.toInt(),
+            startLine: (json['start_line'] as num?)?.toInt(),
+            totalLines: (json['total_lines'] as num?)?.toInt(),
+            type:
+                sdkRequired<ResponseTextEditorCodeExecutionViewResultBlockType>(
+              json['type'] != null
+                  ? ResponseTextEditorCodeExecutionViewResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content,
-    'file_type': fileType.toJson(),
-    'num_lines': numLines,
-    'start_line': startLine,
-    'total_lines': totalLines,
-    'type': type.toJson(),
-  };
+        'content': content,
+        'file_type': fileType.toJson(),
+        'num_lines': numLines,
+        'start_line': startLine,
+        'total_lines': totalLines,
+        'type': type.toJson(),
+      };
 }

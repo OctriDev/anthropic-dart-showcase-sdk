@@ -11,10 +11,12 @@ class BetaResponseContentBlockLocationCitation implements SdkJsonModel {
   final String citedText;
   final int documentIndex;
   final String? documentTitle;
+
   /// Exclusive 0-based end index of the cited block range in the source's `content` array.
   /// Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
   final int endBlockIndex;
   final String? fileId;
+
   /// 0-based index of the first cited block in the source's `content` array.
   final int startBlockIndex;
   final BetaResponseContentBlockLocationCitationType type;
@@ -47,38 +49,64 @@ class BetaResponseContentBlockLocationCitation implements SdkJsonModel {
     Object? fileId = sdkOmittedValue,
     Object? startBlockIndex = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseContentBlockLocationCitation(
-    citedText: identical(citedText, sdkOmittedValue) ? this.citedText : citedText as String,
-    documentIndex: identical(documentIndex, sdkOmittedValue) ? this.documentIndex : documentIndex as int,
-    documentTitle: identical(documentTitle, sdkOmittedValue) ? this.documentTitle : documentTitle as String?,
-    endBlockIndex: identical(endBlockIndex, sdkOmittedValue) ? this.endBlockIndex : endBlockIndex as int,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String?,
-    startBlockIndex: identical(startBlockIndex, sdkOmittedValue) ? this.startBlockIndex : startBlockIndex as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseContentBlockLocationCitationType,
-  );
+  }) =>
+      BetaResponseContentBlockLocationCitation(
+        citedText: identical(citedText, sdkOmittedValue)
+            ? this.citedText
+            : citedText as String,
+        documentIndex: identical(documentIndex, sdkOmittedValue)
+            ? this.documentIndex
+            : documentIndex as int,
+        documentTitle: identical(documentTitle, sdkOmittedValue)
+            ? this.documentTitle
+            : documentTitle as String?,
+        endBlockIndex: identical(endBlockIndex, sdkOmittedValue)
+            ? this.endBlockIndex
+            : endBlockIndex as int,
+        fileId: identical(fileId, sdkOmittedValue)
+            ? this.fileId
+            : fileId as String?,
+        startBlockIndex: identical(startBlockIndex, sdkOmittedValue)
+            ? this.startBlockIndex
+            : startBlockIndex as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseContentBlockLocationCitationType,
+      );
 
-  factory BetaResponseContentBlockLocationCitation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseContentBlockLocationCitation(
-    citedText: sdkRequired<String>(json['cited_text'] as String?, 'cited_text'),
-    documentIndex: sdkRequired<int>((json['document_index'] as num?)?.toInt(), 'document_index'),
-    documentTitle: json['document_title'] as String?,
-    endBlockIndex: sdkRequired<int>((json['end_block_index'] as num?)?.toInt(), 'end_block_index'),
-    fileId: json['file_id'] as String?,
-    startBlockIndex: sdkRequired<int>((json['start_block_index'] as num?)?.toInt(), 'start_block_index'),
-    type: sdkRequired<BetaResponseContentBlockLocationCitationType>(
-      json['type'] != null ? BetaResponseContentBlockLocationCitationType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponseContentBlockLocationCitation.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseContentBlockLocationCitation(
+            citedText: sdkRequired<String>(
+                json['cited_text'] as String?, 'cited_text'),
+            documentIndex: sdkRequired<int>(
+                (json['document_index'] as num?)?.toInt(), 'document_index'),
+            documentTitle: json['document_title'] as String?,
+            endBlockIndex: sdkRequired<int>(
+                (json['end_block_index'] as num?)?.toInt(), 'end_block_index'),
+            fileId: json['file_id'] as String?,
+            startBlockIndex: sdkRequired<int>(
+                (json['start_block_index'] as num?)?.toInt(),
+                'start_block_index'),
+            type: sdkRequired<BetaResponseContentBlockLocationCitationType>(
+              json['type'] != null
+                  ? BetaResponseContentBlockLocationCitationType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cited_text': citedText,
-    'document_index': documentIndex,
-    'document_title': documentTitle,
-    'end_block_index': endBlockIndex,
-    'file_id': fileId,
-    'start_block_index': startBlockIndex,
-    'type': type.toJson(),
-  };
+        'cited_text': citedText,
+        'document_index': documentIndex,
+        'document_title': documentTitle,
+        'end_block_index': endBlockIndex,
+        'file_id': fileId,
+        'start_block_index': startBlockIndex,
+        'type': type.toJson(),
+      };
 }

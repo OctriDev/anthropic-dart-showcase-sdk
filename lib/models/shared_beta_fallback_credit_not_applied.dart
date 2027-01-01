@@ -9,6 +9,7 @@ class BetaFallbackCreditNotApplied implements SdkJsonModel {
   /// A closed enum; additions to the redemption-check vocabulary arrive as
   /// deliberate schema updates.
   final BetaFallbackCreditNotAppliedReason reason;
+
   /// Request fields to remove before retrying, so the retry can redeem this
   /// token.
   /// Present exactly when `reason` is `variant_fields_present` — never null,
@@ -19,7 +20,8 @@ class BetaFallbackCreditNotApplied implements SdkJsonModel {
   final List<String>? removeToRedeem;
   final BetaFallbackCreditNotAppliedType type;
 
-  const BetaFallbackCreditNotApplied({required this.reason, this.removeToRedeem, required this.type});
+  const BetaFallbackCreditNotApplied(
+      {required this.reason, this.removeToRedeem, required this.type});
 
   BetaFallbackCreditNotApplied Function({
     BetaFallbackCreditNotAppliedReason reason,
@@ -31,29 +33,46 @@ class BetaFallbackCreditNotApplied implements SdkJsonModel {
     Object? reason = sdkOmittedValue,
     Object? removeToRedeem = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaFallbackCreditNotApplied(
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as BetaFallbackCreditNotAppliedReason,
-    removeToRedeem: identical(removeToRedeem, sdkOmittedValue) ? this.removeToRedeem : removeToRedeem as List<String>?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaFallbackCreditNotAppliedType,
-  );
+  }) =>
+      BetaFallbackCreditNotApplied(
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as BetaFallbackCreditNotAppliedReason,
+        removeToRedeem: identical(removeToRedeem, sdkOmittedValue)
+            ? this.removeToRedeem
+            : removeToRedeem as List<String>?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaFallbackCreditNotAppliedType,
+      );
 
   factory BetaFallbackCreditNotApplied.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaFallbackCreditNotApplied(
-    reason: sdkRequired<BetaFallbackCreditNotAppliedReason>(
-      json['reason'] != null ? BetaFallbackCreditNotAppliedReason.fromJson(json['reason'] as String) : null,
-      'reason',
-    ),
-    removeToRedeem: (json['remove_to_redeem'] as List?)?.map((e) => e as String).toList(),
-    type: sdkRequired<BetaFallbackCreditNotAppliedType>(
-      json['type'] != null ? BetaFallbackCreditNotAppliedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaFallbackCreditNotApplied(
+            reason: sdkRequired<BetaFallbackCreditNotAppliedReason>(
+              json['reason'] != null
+                  ? BetaFallbackCreditNotAppliedReason.fromJson(
+                      json['reason'] as String)
+                  : null,
+              'reason',
+            ),
+            removeToRedeem: (json['remove_to_redeem'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            type: sdkRequired<BetaFallbackCreditNotAppliedType>(
+              json['type'] != null
+                  ? BetaFallbackCreditNotAppliedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'reason': reason.toJson(),
-    if (removeToRedeem case final value?) 'remove_to_redeem': value,
-    'type': type.toJson(),
-  };
+        'reason': reason.toJson(),
+        if (removeToRedeem case final value?) 'remove_to_redeem': value,
+        'type': type.toJson(),
+      };
 }

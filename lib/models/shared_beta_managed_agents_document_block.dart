@@ -6,12 +6,16 @@ part of 'shared_beta_managed_agents.dart';
 /// Document content, either specified directly as base64 data, as text, or as a reference via a URL.
 class BetaManagedAgentsDocumentBlock implements SdkJsonModel {
   final BetaManagedAgentsDocumentBlockType type;
+
   /// The source of the document data.
   final BetaManagedAgentsDocumentSource source;
+
   /// The title of the document.
   final String? title;
+
   /// Additional context about the document for the model.
   final String? context;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -35,34 +39,49 @@ class BetaManagedAgentsDocumentBlock implements SdkJsonModel {
     Object? source = sdkOmittedValue,
     Object? title = sdkOmittedValue,
     Object? context = sdkOmittedValue,
-  }) => BetaManagedAgentsDocumentBlock(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsDocumentBlockType,
-    source: identical(source, sdkOmittedValue) ? this.source : source as BetaManagedAgentsDocumentSource,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    context: identical(context, sdkOmittedValue) ? this.context : context as String?,
-    clear: clear,
-  );
+  }) =>
+      BetaManagedAgentsDocumentBlock(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsDocumentBlockType,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as BetaManagedAgentsDocumentSource,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        context: identical(context, sdkOmittedValue)
+            ? this.context
+            : context as String?,
+        clear: clear,
+      );
 
   factory BetaManagedAgentsDocumentBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsDocumentBlock(
-    type: sdkRequired<BetaManagedAgentsDocumentBlockType>(
-      json['type'] != null ? BetaManagedAgentsDocumentBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    source: sdkRequired<BetaManagedAgentsDocumentSource>(
-      json['source'] != null ? BetaManagedAgentsDocumentSource.fromJson(json['source']) : null,
-      'source',
-    ),
-    title: json['title'] as String?,
-    context: json['context'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsDocumentBlock(
+            type: sdkRequired<BetaManagedAgentsDocumentBlockType>(
+              json['type'] != null
+                  ? BetaManagedAgentsDocumentBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            source: sdkRequired<BetaManagedAgentsDocumentSource>(
+              json['source'] != null
+                  ? BetaManagedAgentsDocumentSource.fromJson(json['source'])
+                  : null,
+              'source',
+            ),
+            title: json['title'] as String?,
+            context: json['context'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'title', 'context'}),
-    'type': type.toJson(),
-    'source': source.toJson(),
-    if (title case final value?) 'title': value,
-    if (context case final value?) 'context': value,
-  };
+        ...sdkClearedFields(clear, const {'title', 'context'}),
+        'type': type.toJson(),
+        'source': source.toJson(),
+        if (title case final value?) 'title': value,
+        if (context case final value?) 'context': value,
+      };
 }

@@ -6,15 +6,20 @@ part of 'shared_request.dart';
 sealed class RequestCharLocationCitationDocumentTitle extends SdkUnion {
   const RequestCharLocationCitationDocumentTitle();
   factory RequestCharLocationCitationDocumentTitle.fromJson(Object? json) {
-    if (json is String) { return RequestCharLocationCitationDocumentTitleString(json); }
-    throw FormatException("No variant matched for RequestCharLocationCitationDocumentTitle");
+    if (json is String) {
+      return RequestCharLocationCitationDocumentTitleString(json);
+    }
+    throw FormatException(
+        "No variant matched for RequestCharLocationCitationDocumentTitle");
   }
 }
 
-final class RequestCharLocationCitationDocumentTitleString extends RequestCharLocationCitationDocumentTitle {
+final class RequestCharLocationCitationDocumentTitleString
+    extends RequestCharLocationCitationDocumentTitle {
   final String value;
   const RequestCharLocationCitationDocumentTitleString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class RequestCharLocationCitation implements SdkJsonModel {
@@ -50,34 +55,58 @@ class RequestCharLocationCitation implements SdkJsonModel {
     Object? endCharIndex = sdkOmittedValue,
     Object? startCharIndex = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RequestCharLocationCitation(
-    citedText: identical(citedText, sdkOmittedValue) ? this.citedText : citedText as String,
-    documentIndex: identical(documentIndex, sdkOmittedValue) ? this.documentIndex : documentIndex as int,
-    documentTitle: identical(documentTitle, sdkOmittedValue) ? this.documentTitle : documentTitle as String?,
-    endCharIndex: identical(endCharIndex, sdkOmittedValue) ? this.endCharIndex : endCharIndex as int,
-    startCharIndex: identical(startCharIndex, sdkOmittedValue) ? this.startCharIndex : startCharIndex as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RequestCharLocationCitationType,
-  );
+  }) =>
+      RequestCharLocationCitation(
+        citedText: identical(citedText, sdkOmittedValue)
+            ? this.citedText
+            : citedText as String,
+        documentIndex: identical(documentIndex, sdkOmittedValue)
+            ? this.documentIndex
+            : documentIndex as int,
+        documentTitle: identical(documentTitle, sdkOmittedValue)
+            ? this.documentTitle
+            : documentTitle as String?,
+        endCharIndex: identical(endCharIndex, sdkOmittedValue)
+            ? this.endCharIndex
+            : endCharIndex as int,
+        startCharIndex: identical(startCharIndex, sdkOmittedValue)
+            ? this.startCharIndex
+            : startCharIndex as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RequestCharLocationCitationType,
+      );
 
-  factory RequestCharLocationCitation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RequestCharLocationCitation(
-    citedText: sdkRequired<String>(json['cited_text'] as String?, 'cited_text'),
-    documentIndex: sdkRequired<int>((json['document_index'] as num?)?.toInt(), 'document_index'),
-    documentTitle: json['document_title'] as String?,
-    endCharIndex: sdkRequired<int>((json['end_char_index'] as num?)?.toInt(), 'end_char_index'),
-    startCharIndex: sdkRequired<int>((json['start_char_index'] as num?)?.toInt(), 'start_char_index'),
-    type: sdkRequired<RequestCharLocationCitationType>(
-      json['type'] != null ? RequestCharLocationCitationType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RequestCharLocationCitation.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RequestCharLocationCitation(
+            citedText: sdkRequired<String>(
+                json['cited_text'] as String?, 'cited_text'),
+            documentIndex: sdkRequired<int>(
+                (json['document_index'] as num?)?.toInt(), 'document_index'),
+            documentTitle: json['document_title'] as String?,
+            endCharIndex: sdkRequired<int>(
+                (json['end_char_index'] as num?)?.toInt(), 'end_char_index'),
+            startCharIndex: sdkRequired<int>(
+                (json['start_char_index'] as num?)?.toInt(),
+                'start_char_index'),
+            type: sdkRequired<RequestCharLocationCitationType>(
+              json['type'] != null
+                  ? RequestCharLocationCitationType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cited_text': citedText,
-    'document_index': documentIndex,
-    'document_title': documentTitle,
-    'end_char_index': endCharIndex,
-    'start_char_index': startCharIndex,
-    'type': type.toJson(),
-  };
+        'cited_text': citedText,
+        'document_index': documentIndex,
+        'document_title': documentTitle,
+        'end_char_index': endCharIndex,
+        'start_char_index': startCharIndex,
+        'type': type.toJson(),
+      };
 }

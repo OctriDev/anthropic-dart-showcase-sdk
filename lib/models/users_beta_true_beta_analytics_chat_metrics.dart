@@ -7,35 +7,46 @@ part of 'users_beta_true.dart';
 class BetaAnalyticsChatMetrics implements SdkJsonModel {
   /// Number of MCP connector invocations.
   final int connectorsUsedCount;
+
   /// Number of distinct artifacts created. Exact in date-range mode: a creation belongs to exactly one day, so the
   /// per-day counts never overlap and their sum over the window is the exact count of distinct creations in it.
   final int distinctArtifactsCreatedCount;
+
   /// Distinct claude.ai connectors this user used. Excludes calls whose connector could not be identified and all calls
   /// from organizations with zero data retention. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on
   /// aggregated rows where a distinct count cannot be computed.
   final int? distinctConnectorsUsedCount;
+
   /// Number of distinct conversations the user participated in. Approximate (HLL, typical error &lt;2%) in date-range
   /// mode. Null on aggregated rows where a distinct count cannot be computed.
   final int? distinctConversationCount;
+
   /// Number of distinct files uploaded. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated
   /// rows where a distinct count cannot be computed.
   final int? distinctFilesUploadedCount;
+
   /// Number of distinct projects created. Exact in date-range mode: a creation belongs to exactly one day, so the
   /// per-day counts never overlap and their sum over the window is the exact count of distinct creations in it.
   final int distinctProjectsCreatedCount;
+
   /// Number of distinct projects used. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated
   /// rows where a distinct count cannot be computed.
   final int? distinctProjectsUsedCount;
+
   /// Number of distinct shared artifacts the user viewed. Approximate (HLL, typical error &lt;2%) in date-range mode.
   /// Null on aggregated rows where a distinct count cannot be computed.
   final int? distinctSharedArtifactsViewedCount;
+
   /// Number of distinct skills used. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated
   /// rows where a distinct count cannot be computed.
   final int? distinctSkillsUsedCount;
+
   /// Number of messages sent
   final int messageCount;
+
   /// Number of times the user opened a shared conversation in a project
   final int sharedConversationsViewedCount;
+
   /// Number of messages that used extended thinking
   final int thinkingMessageCount;
 
@@ -82,91 +93,132 @@ class BetaAnalyticsChatMetrics implements SdkJsonModel {
     Object? messageCount = sdkOmittedValue,
     Object? sharedConversationsViewedCount = sdkOmittedValue,
     Object? thinkingMessageCount = sdkOmittedValue,
-  }) => BetaAnalyticsChatMetrics(
-    connectorsUsedCount: identical(
-      connectorsUsedCount,
-      sdkOmittedValue,
-    ) ? this.connectorsUsedCount : connectorsUsedCount as int,
-    distinctArtifactsCreatedCount: identical(
-      distinctArtifactsCreatedCount,
-      sdkOmittedValue,
-    ) ? this.distinctArtifactsCreatedCount : distinctArtifactsCreatedCount as int,
-    distinctConnectorsUsedCount: identical(
-      distinctConnectorsUsedCount,
-      sdkOmittedValue,
-    ) ? this.distinctConnectorsUsedCount : distinctConnectorsUsedCount as int?,
-    distinctConversationCount: identical(
-      distinctConversationCount,
-      sdkOmittedValue,
-    ) ? this.distinctConversationCount : distinctConversationCount as int?,
-    distinctFilesUploadedCount: identical(
-      distinctFilesUploadedCount,
-      sdkOmittedValue,
-    ) ? this.distinctFilesUploadedCount : distinctFilesUploadedCount as int?,
-    distinctProjectsCreatedCount: identical(
-      distinctProjectsCreatedCount,
-      sdkOmittedValue,
-    ) ? this.distinctProjectsCreatedCount : distinctProjectsCreatedCount as int,
-    distinctProjectsUsedCount: identical(
-      distinctProjectsUsedCount,
-      sdkOmittedValue,
-    ) ? this.distinctProjectsUsedCount : distinctProjectsUsedCount as int?,
-    distinctSharedArtifactsViewedCount: identical(
-      distinctSharedArtifactsViewedCount,
-      sdkOmittedValue,
-    ) ? this.distinctSharedArtifactsViewedCount : distinctSharedArtifactsViewedCount as int?,
-    distinctSkillsUsedCount: identical(
-      distinctSkillsUsedCount,
-      sdkOmittedValue,
-    ) ? this.distinctSkillsUsedCount : distinctSkillsUsedCount as int?,
-    messageCount: identical(messageCount, sdkOmittedValue) ? this.messageCount : messageCount as int,
-    sharedConversationsViewedCount: identical(
-      sharedConversationsViewedCount,
-      sdkOmittedValue,
-    ) ? this.sharedConversationsViewedCount : sharedConversationsViewedCount as int,
-    thinkingMessageCount: identical(
-      thinkingMessageCount,
-      sdkOmittedValue,
-    ) ? this.thinkingMessageCount : thinkingMessageCount as int,
-  );
+  }) =>
+      BetaAnalyticsChatMetrics(
+        connectorsUsedCount: identical(
+          connectorsUsedCount,
+          sdkOmittedValue,
+        )
+            ? this.connectorsUsedCount
+            : connectorsUsedCount as int,
+        distinctArtifactsCreatedCount: identical(
+          distinctArtifactsCreatedCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctArtifactsCreatedCount
+            : distinctArtifactsCreatedCount as int,
+        distinctConnectorsUsedCount: identical(
+          distinctConnectorsUsedCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctConnectorsUsedCount
+            : distinctConnectorsUsedCount as int?,
+        distinctConversationCount: identical(
+          distinctConversationCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctConversationCount
+            : distinctConversationCount as int?,
+        distinctFilesUploadedCount: identical(
+          distinctFilesUploadedCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctFilesUploadedCount
+            : distinctFilesUploadedCount as int?,
+        distinctProjectsCreatedCount: identical(
+          distinctProjectsCreatedCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctProjectsCreatedCount
+            : distinctProjectsCreatedCount as int,
+        distinctProjectsUsedCount: identical(
+          distinctProjectsUsedCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctProjectsUsedCount
+            : distinctProjectsUsedCount as int?,
+        distinctSharedArtifactsViewedCount: identical(
+          distinctSharedArtifactsViewedCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctSharedArtifactsViewedCount
+            : distinctSharedArtifactsViewedCount as int?,
+        distinctSkillsUsedCount: identical(
+          distinctSkillsUsedCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctSkillsUsedCount
+            : distinctSkillsUsedCount as int?,
+        messageCount: identical(messageCount, sdkOmittedValue)
+            ? this.messageCount
+            : messageCount as int,
+        sharedConversationsViewedCount: identical(
+          sharedConversationsViewedCount,
+          sdkOmittedValue,
+        )
+            ? this.sharedConversationsViewedCount
+            : sharedConversationsViewedCount as int,
+        thinkingMessageCount: identical(
+          thinkingMessageCount,
+          sdkOmittedValue,
+        )
+            ? this.thinkingMessageCount
+            : thinkingMessageCount as int,
+      );
 
-  factory BetaAnalyticsChatMetrics.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaAnalyticsChatMetrics(
-    connectorsUsedCount: sdkRequired<int>((json['connectors_used_count'] as num?)?.toInt(), 'connectors_used_count'),
-    distinctArtifactsCreatedCount: sdkRequired<int>(
-      (json['distinct_artifacts_created_count'] as num?)?.toInt(),
-      'distinct_artifacts_created_count',
-    ),
-    distinctConnectorsUsedCount: (json['distinct_connectors_used_count'] as num?)?.toInt(),
-    distinctConversationCount: (json['distinct_conversation_count'] as num?)?.toInt(),
-    distinctFilesUploadedCount: (json['distinct_files_uploaded_count'] as num?)?.toInt(),
-    distinctProjectsCreatedCount: sdkRequired<int>(
-      (json['distinct_projects_created_count'] as num?)?.toInt(),
-      'distinct_projects_created_count',
-    ),
-    distinctProjectsUsedCount: (json['distinct_projects_used_count'] as num?)?.toInt(),
-    distinctSharedArtifactsViewedCount: (json['distinct_shared_artifacts_viewed_count'] as num?)?.toInt(),
-    distinctSkillsUsedCount: (json['distinct_skills_used_count'] as num?)?.toInt(),
-    messageCount: sdkRequired<int>((json['message_count'] as num?)?.toInt(), 'message_count'),
-    sharedConversationsViewedCount: sdkRequired<int>(
-      (json['shared_conversations_viewed_count'] as num?)?.toInt(),
-      'shared_conversations_viewed_count',
-    ),
-    thinkingMessageCount: sdkRequired<int>((json['thinking_message_count'] as num?)?.toInt(), 'thinking_message_count'),
-  ), json);
+  factory BetaAnalyticsChatMetrics.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAnalyticsChatMetrics(
+            connectorsUsedCount: sdkRequired<int>(
+                (json['connectors_used_count'] as num?)?.toInt(),
+                'connectors_used_count'),
+            distinctArtifactsCreatedCount: sdkRequired<int>(
+              (json['distinct_artifacts_created_count'] as num?)?.toInt(),
+              'distinct_artifacts_created_count',
+            ),
+            distinctConnectorsUsedCount:
+                (json['distinct_connectors_used_count'] as num?)?.toInt(),
+            distinctConversationCount:
+                (json['distinct_conversation_count'] as num?)?.toInt(),
+            distinctFilesUploadedCount:
+                (json['distinct_files_uploaded_count'] as num?)?.toInt(),
+            distinctProjectsCreatedCount: sdkRequired<int>(
+              (json['distinct_projects_created_count'] as num?)?.toInt(),
+              'distinct_projects_created_count',
+            ),
+            distinctProjectsUsedCount:
+                (json['distinct_projects_used_count'] as num?)?.toInt(),
+            distinctSharedArtifactsViewedCount:
+                (json['distinct_shared_artifacts_viewed_count'] as num?)
+                    ?.toInt(),
+            distinctSkillsUsedCount:
+                (json['distinct_skills_used_count'] as num?)?.toInt(),
+            messageCount: sdkRequired<int>(
+                (json['message_count'] as num?)?.toInt(), 'message_count'),
+            sharedConversationsViewedCount: sdkRequired<int>(
+              (json['shared_conversations_viewed_count'] as num?)?.toInt(),
+              'shared_conversations_viewed_count',
+            ),
+            thinkingMessageCount: sdkRequired<int>(
+                (json['thinking_message_count'] as num?)?.toInt(),
+                'thinking_message_count'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'connectors_used_count': connectorsUsedCount,
-    'distinct_artifacts_created_count': distinctArtifactsCreatedCount,
-    'distinct_connectors_used_count': distinctConnectorsUsedCount,
-    'distinct_conversation_count': distinctConversationCount,
-    'distinct_files_uploaded_count': distinctFilesUploadedCount,
-    'distinct_projects_created_count': distinctProjectsCreatedCount,
-    'distinct_projects_used_count': distinctProjectsUsedCount,
-    'distinct_shared_artifacts_viewed_count': distinctSharedArtifactsViewedCount,
-    'distinct_skills_used_count': distinctSkillsUsedCount,
-    'message_count': messageCount,
-    'shared_conversations_viewed_count': sharedConversationsViewedCount,
-    'thinking_message_count': thinkingMessageCount,
-  };
+        'connectors_used_count': connectorsUsedCount,
+        'distinct_artifacts_created_count': distinctArtifactsCreatedCount,
+        'distinct_connectors_used_count': distinctConnectorsUsedCount,
+        'distinct_conversation_count': distinctConversationCount,
+        'distinct_files_uploaded_count': distinctFilesUploadedCount,
+        'distinct_projects_created_count': distinctProjectsCreatedCount,
+        'distinct_projects_used_count': distinctProjectsUsedCount,
+        'distinct_shared_artifacts_viewed_count':
+            distinctSharedArtifactsViewedCount,
+        'distinct_skills_used_count': distinctSkillsUsedCount,
+        'message_count': messageCount,
+        'shared_conversations_viewed_count': sharedConversationsViewedCount,
+        'thinking_message_count': thinkingMessageCount,
+      };
 }

@@ -7,6 +7,7 @@ class MessageDelta implements SdkJsonModel {
   /// Information about the container used in this request.
   /// This will be non-null if a container tool (e.g. code execution) was used.
   final Container? container;
+
   /// Structured information about why model output stopped.
   /// This is `null` when the `stop_reason` has no additional detail to report.
   final RefusalStopDetails? stopDetails;
@@ -32,27 +33,43 @@ class MessageDelta implements SdkJsonModel {
     Object? stopDetails = sdkOmittedValue,
     Object? stopReason = sdkOmittedValue,
     Object? stopSequence = sdkOmittedValue,
-  }) => MessageDelta(
-    container: identical(container, sdkOmittedValue) ? this.container : container as Container?,
-    stopDetails: identical(stopDetails, sdkOmittedValue) ? this.stopDetails : stopDetails as RefusalStopDetails?,
-    stopReason: identical(stopReason, sdkOmittedValue) ? this.stopReason : stopReason as StopReason?,
-    stopSequence: identical(stopSequence, sdkOmittedValue) ? this.stopSequence : stopSequence as String?,
-  );
+  }) =>
+      MessageDelta(
+        container: identical(container, sdkOmittedValue)
+            ? this.container
+            : container as Container?,
+        stopDetails: identical(stopDetails, sdkOmittedValue)
+            ? this.stopDetails
+            : stopDetails as RefusalStopDetails?,
+        stopReason: identical(stopReason, sdkOmittedValue)
+            ? this.stopReason
+            : stopReason as StopReason?,
+        stopSequence: identical(stopSequence, sdkOmittedValue)
+            ? this.stopSequence
+            : stopSequence as String?,
+      );
 
-  factory MessageDelta.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MessageDelta(
-    container: json['container'] != null ? Container.fromJson(json['container'] as Map<String, dynamic>) : null,
-    stopDetails: json['stop_details'] != null ? RefusalStopDetails.fromJson(
-      json['stop_details'] as Map<String, dynamic>
-    ) : null,
-    stopReason: json['stop_reason'] != null ? StopReason.fromJson(json['stop_reason'] as String) : null,
-    stopSequence: json['stop_sequence'] as String?,
-  ), json);
+  factory MessageDelta.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      MessageDelta(
+        container: json['container'] != null
+            ? Container.fromJson(json['container'] as Map<String, dynamic>)
+            : null,
+        stopDetails: json['stop_details'] != null
+            ? RefusalStopDetails.fromJson(
+                json['stop_details'] as Map<String, dynamic>)
+            : null,
+        stopReason: json['stop_reason'] != null
+            ? StopReason.fromJson(json['stop_reason'] as String)
+            : null,
+        stopSequence: json['stop_sequence'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'container': container?.toJson(),
-    'stop_details': stopDetails?.toJson(),
-    'stop_reason': stopReason?.toJson(),
-    'stop_sequence': stopSequence,
-  };
+        'container': container?.toJson(),
+        'stop_details': stopDetails?.toJson(),
+        'stop_reason': stopReason?.toJson(),
+        'stop_sequence': stopSequence,
+      };
 }

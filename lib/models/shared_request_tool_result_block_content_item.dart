@@ -7,72 +7,97 @@ sealed class RequestToolResultBlockContentItem extends SdkUnion {
   const RequestToolResultBlockContentItem();
   factory RequestToolResultBlockContentItem.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<RequestToolResultBlockContentItem>(json, [
-        () => RequestToolResultBlockContentItemText(RequestTextBlock.fromJson(json)),
-        () => RequestToolResultBlockContentItemImage(RequestImageBlock.fromJson(json)),
-        () => RequestToolResultBlockContentItemSearch(RequestSearchResultBlock.fromJson(json)),
-        () => RequestToolResultBlockContentItemDocument(RequestDocumentBlock.fromJson(json)),
-        () => RequestToolResultBlockContentItemReference(RequestToolReferenceBlock.fromJson(json)),
-        () => RequestToolResultBlockContentItemBrowserState(RequestBrowserStateBlock.fromJson(json)),
+      final closest =
+          sdkClosestMember<RequestToolResultBlockContentItem>(json, [
+        () => RequestToolResultBlockContentItemText(
+            RequestTextBlock.fromJson(json)),
+        () => RequestToolResultBlockContentItemImage(
+            RequestImageBlock.fromJson(json)),
+        () => RequestToolResultBlockContentItemSearch(
+            RequestSearchResultBlock.fromJson(json)),
+        () => RequestToolResultBlockContentItemDocument(
+            RequestDocumentBlock.fromJson(json)),
+        () => RequestToolResultBlockContentItemReference(
+            RequestToolReferenceBlock.fromJson(json)),
+        () => RequestToolResultBlockContentItemBrowserState(
+            RequestBrowserStateBlock.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "browser_state",
-        "document",
-        "image",
-        "search_result",
-        "text",
-        "tool_reference",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "browser_state",
+          "document",
+          "image",
+          "search_result",
+          "text",
+          "tool_reference",
+        }.contains(json["type"])) {
       return UnknownRequestToolResultBlockContentItem(json);
     }
-    throw FormatException("No variant matched for RequestToolResultBlockContentItem");
+    throw FormatException(
+        "No variant matched for RequestToolResultBlockContentItem");
   }
 }
 
-final class RequestToolResultBlockContentItemText extends RequestToolResultBlockContentItem {
+final class RequestToolResultBlockContentItemText
+    extends RequestToolResultBlockContentItem {
   final RequestTextBlock value;
   const RequestToolResultBlockContentItemText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RequestToolResultBlockContentItemImage extends RequestToolResultBlockContentItem {
+final class RequestToolResultBlockContentItemImage
+    extends RequestToolResultBlockContentItem {
   final RequestImageBlock value;
   const RequestToolResultBlockContentItemImage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RequestToolResultBlockContentItemSearch extends RequestToolResultBlockContentItem {
+final class RequestToolResultBlockContentItemSearch
+    extends RequestToolResultBlockContentItem {
   final RequestSearchResultBlock value;
   const RequestToolResultBlockContentItemSearch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RequestToolResultBlockContentItemDocument extends RequestToolResultBlockContentItem {
+final class RequestToolResultBlockContentItemDocument
+    extends RequestToolResultBlockContentItem {
   final RequestDocumentBlock value;
   const RequestToolResultBlockContentItemDocument(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RequestToolResultBlockContentItemReference extends RequestToolResultBlockContentItem {
+final class RequestToolResultBlockContentItemReference
+    extends RequestToolResultBlockContentItem {
   final RequestToolReferenceBlock value;
   const RequestToolResultBlockContentItemReference(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RequestToolResultBlockContentItemBrowserState extends RequestToolResultBlockContentItem {
+final class RequestToolResultBlockContentItemBrowserState
+    extends RequestToolResultBlockContentItem {
   final RequestBrowserStateBlock value;
   const RequestToolResultBlockContentItemBrowserState(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RequestToolResultBlockContentItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRequestToolResultBlockContentItem extends RequestToolResultBlockContentItem {
+final class UnknownRequestToolResultBlockContentItem
+    extends RequestToolResultBlockContentItem {
   final Map<String, dynamic> raw;
   const UnknownRequestToolResultBlockContentItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

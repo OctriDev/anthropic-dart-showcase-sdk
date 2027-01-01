@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_organizations_external_keys.dart' as beta_organizations_external_keys_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_organizations_external_keys.dart'
+    as beta_organizations_external_keys_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,26 +13,31 @@ void main() {
   groupMethodTests('beta_organizations_external_keys', (config) {
     test('createBetaOrganizationsExternalKeys', () async {
       final example = MethodExample('createBetaOrganizationsExternalKeys');
-      final actual = await beta_organizations_external_keys_methods.createBetaOrganizationsExternalKeys(
+      final actual = await beta_organizations_external_keys_methods
+          .createBetaOrganizationsExternalKeys(
         config,
         providerConfig: BetaExternalKeyCreateParamsProviderConfig.fromJson(
-          (example.argument('providerConfig') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('providerConfig') as Map)
+                .cast<String, dynamic>()),
         displayName: 'Example Name',
         geo: BetaExternalKeyCreateParamsGeo.fromJson('us'),
       );
       example.expectAnswer(actual);
     });
 
-    test('createBetaOrganizationsExternalKeys answers 400 with its declared error body', () async {
-      final example = MethodExample('createBetaOrganizationsExternalKeys', '400');
+    test(
+        'createBetaOrganizationsExternalKeys answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('createBetaOrganizationsExternalKeys', '400');
       await example.expectError(
         400,
-        () => beta_organizations_external_keys_methods.createBetaOrganizationsExternalKeys(
+        () => beta_organizations_external_keys_methods
+            .createBetaOrganizationsExternalKeys(
           config,
           providerConfig: BetaExternalKeyCreateParamsProviderConfig.fromJson(
-            (example.argument('providerConfig') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('providerConfig') as Map)
+                  .cast<String, dynamic>()),
           displayName: 'Example Name',
           geo: BetaExternalKeyCreateParamsGeo.fromJson('us'),
         ),
@@ -39,18 +46,23 @@ void main() {
 
     test('deleteBetaOrganizationsExternalKeys', () async {
       final example = MethodExample('deleteBetaOrganizationsExternalKeys');
-      final actual = await beta_organizations_external_keys_methods.deleteBetaOrganizationsExternalKeys(
+      final actual = await beta_organizations_external_keys_methods
+          .deleteBetaOrganizationsExternalKeys(
         config,
         externalKeyId: 'external_key-1',
       );
       example.expectAnswer(actual);
     });
 
-    test('deleteBetaOrganizationsExternalKeys answers 400 with its declared error body', () async {
-      final example = MethodExample('deleteBetaOrganizationsExternalKeys', '400');
+    test(
+        'deleteBetaOrganizationsExternalKeys answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('deleteBetaOrganizationsExternalKeys', '400');
       await example.expectError(
         400,
-        () => beta_organizations_external_keys_methods.deleteBetaOrganizationsExternalKeys(
+        () => beta_organizations_external_keys_methods
+            .deleteBetaOrganizationsExternalKeys(
           config,
           externalKeyId: 'external_key-1',
         ),
@@ -59,7 +71,8 @@ void main() {
 
     test('listBetaOrganizationsExternalKeys', () async {
       final example = MethodExample('listBetaOrganizationsExternalKeys');
-      final actual = await beta_organizations_external_keys_methods.listBetaOrganizationsExternalKeys(
+      final actual = await beta_organizations_external_keys_methods
+          .listBetaOrganizationsExternalKeys(
         config,
         limit: 20,
         page: 'page',
@@ -67,11 +80,14 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaOrganizationsExternalKeys answers 400 with its declared error body', () async {
+    test(
+        'listBetaOrganizationsExternalKeys answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listBetaOrganizationsExternalKeys', '400');
       await example.expectError(
         400,
-        () => beta_organizations_external_keys_methods.listBetaOrganizationsExternalKeys(
+        () => beta_organizations_external_keys_methods
+            .listBetaOrganizationsExternalKeys(
           config,
           limit: 20,
           page: 'page',
@@ -81,18 +97,23 @@ void main() {
 
     test('retrieveBetaOrganizationsExternalKeys', () async {
       final example = MethodExample('retrieveBetaOrganizationsExternalKeys');
-      final actual = await beta_organizations_external_keys_methods.retrieveBetaOrganizationsExternalKeys(
+      final actual = await beta_organizations_external_keys_methods
+          .retrieveBetaOrganizationsExternalKeys(
         config,
         externalKeyId: 'external_key-1',
       );
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaOrganizationsExternalKeys answers 400 with its declared error body', () async {
-      final example = MethodExample('retrieveBetaOrganizationsExternalKeys', '400');
+    test(
+        'retrieveBetaOrganizationsExternalKeys answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('retrieveBetaOrganizationsExternalKeys', '400');
       await example.expectError(
         400,
-        () => beta_organizations_external_keys_methods.retrieveBetaOrganizationsExternalKeys(
+        () => beta_organizations_external_keys_methods
+            .retrieveBetaOrganizationsExternalKeys(
           config,
           externalKeyId: 'external_key-1',
         ),
@@ -101,48 +122,58 @@ void main() {
 
     test('updateBetaOrganizationsExternalKeys', () async {
       final example = MethodExample('updateBetaOrganizationsExternalKeys');
-      final actual = await beta_organizations_external_keys_methods.updateBetaOrganizationsExternalKeys(
+      final actual = await beta_organizations_external_keys_methods
+          .updateBetaOrganizationsExternalKeys(
         config,
         externalKeyId: 'external_key-1',
         displayName: 'Example Name',
         geo: BetaExternalKeyUpdateParamsGeoUs.fromJson('us'),
         providerConfig: BetaExternalKeyUpdateParamsProviderConfig.fromJson(
-          (example.argument('providerConfig') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('providerConfig') as Map)
+                .cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('updateBetaOrganizationsExternalKeys answers 400 with its declared error body', () async {
-      final example = MethodExample('updateBetaOrganizationsExternalKeys', '400');
+    test(
+        'updateBetaOrganizationsExternalKeys answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('updateBetaOrganizationsExternalKeys', '400');
       await example.expectError(
         400,
-        () => beta_organizations_external_keys_methods.updateBetaOrganizationsExternalKeys(
+        () => beta_organizations_external_keys_methods
+            .updateBetaOrganizationsExternalKeys(
           config,
           externalKeyId: 'external_key-1',
           displayName: 'Example Name',
           geo: BetaExternalKeyUpdateParamsGeoUs.fromJson('us'),
           providerConfig: BetaExternalKeyUpdateParamsProviderConfig.fromJson(
-            (example.argument('providerConfig') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('providerConfig') as Map)
+                  .cast<String, dynamic>()),
         ),
       );
     });
 
     test('validateBetaOrganizationsExternalKeys', () async {
       final example = MethodExample('validateBetaOrganizationsExternalKeys');
-      final actual = await beta_organizations_external_keys_methods.validateBetaOrganizationsExternalKeys(
+      final actual = await beta_organizations_external_keys_methods
+          .validateBetaOrganizationsExternalKeys(
         config,
         externalKeyId: 'external_key-1',
       );
       example.expectAnswer(actual);
     });
 
-    test('validateBetaOrganizationsExternalKeys answers 400 with its declared error body', () async {
-      final example = MethodExample('validateBetaOrganizationsExternalKeys', '400');
+    test(
+        'validateBetaOrganizationsExternalKeys answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('validateBetaOrganizationsExternalKeys', '400');
       await example.expectError(
         400,
-        () => beta_organizations_external_keys_methods.validateBetaOrganizationsExternalKeys(
+        () => beta_organizations_external_keys_methods
+            .validateBetaOrganizationsExternalKeys(
           config,
           externalKeyId: 'external_key-1',
         ),

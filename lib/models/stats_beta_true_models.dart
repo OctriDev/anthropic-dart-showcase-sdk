@@ -8,13 +8,17 @@ part of 'stats_beta_true.dart';
 class BetaSelfHostedWorkQueueStats implements SdkJsonModel {
   /// Number of work items waiting to be picked up (lag from consumer group)
   final int depth;
+
   /// RFC 3339 timestamp of oldest item in the work stream (includes both queued and pending items), null if stream
   /// empty
   final String? oldestQueuedAt;
+
   /// Number of work items being processed (polled but not acknowledged)
   final int pending;
+
   /// The type of object
   final BetaSelfHostedWorkQueueStatsType type;
+
   /// Number of workers that have polled for work in the last 30 seconds. Requires worker_id to be sent with poll
   /// requests.
   final int? workersPolling;
@@ -41,32 +45,46 @@ class BetaSelfHostedWorkQueueStats implements SdkJsonModel {
     Object? pending = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? workersPolling = sdkOmittedValue,
-  }) => BetaSelfHostedWorkQueueStats(
-    depth: identical(depth, sdkOmittedValue) ? this.depth : depth as int,
-    oldestQueuedAt: identical(oldestQueuedAt, sdkOmittedValue) ? this.oldestQueuedAt : oldestQueuedAt as String?,
-    pending: identical(pending, sdkOmittedValue) ? this.pending : pending as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaSelfHostedWorkQueueStatsType,
-    workersPolling: identical(workersPolling, sdkOmittedValue) ? this.workersPolling : workersPolling as int?,
-  );
+  }) =>
+      BetaSelfHostedWorkQueueStats(
+        depth: identical(depth, sdkOmittedValue) ? this.depth : depth as int,
+        oldestQueuedAt: identical(oldestQueuedAt, sdkOmittedValue)
+            ? this.oldestQueuedAt
+            : oldestQueuedAt as String?,
+        pending:
+            identical(pending, sdkOmittedValue) ? this.pending : pending as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaSelfHostedWorkQueueStatsType,
+        workersPolling: identical(workersPolling, sdkOmittedValue)
+            ? this.workersPolling
+            : workersPolling as int?,
+      );
 
   factory BetaSelfHostedWorkQueueStats.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaSelfHostedWorkQueueStats(
-    depth: sdkRequired<int>((json['depth'] as num?)?.toInt(), 'depth'),
-    oldestQueuedAt: json['oldest_queued_at'] as String?,
-    pending: sdkRequired<int>((json['pending'] as num?)?.toInt(), 'pending'),
-    type: sdkRequired<BetaSelfHostedWorkQueueStatsType>(
-      json['type'] != null ? BetaSelfHostedWorkQueueStatsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    workersPolling: (json['workers_polling'] as num?)?.toInt(),
-  ), json);
+      sdkKeepRawJson(
+          BetaSelfHostedWorkQueueStats(
+            depth: sdkRequired<int>((json['depth'] as num?)?.toInt(), 'depth'),
+            oldestQueuedAt: json['oldest_queued_at'] as String?,
+            pending:
+                sdkRequired<int>((json['pending'] as num?)?.toInt(), 'pending'),
+            type: sdkRequired<BetaSelfHostedWorkQueueStatsType>(
+              json['type'] != null
+                  ? BetaSelfHostedWorkQueueStatsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            workersPolling: (json['workers_polling'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'depth': depth,
-    'oldest_queued_at': oldestQueuedAt,
-    'pending': pending,
-    'type': type.toJson(),
-    'workers_polling': workersPolling,
-  };
+        'depth': depth,
+        'oldest_queued_at': oldestQueuedAt,
+        'pending': pending,
+        'type': type.toJson(),
+        'workers_polling': workersPolling,
+      };
 }

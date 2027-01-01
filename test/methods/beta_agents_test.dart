@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_agents.dart' as beta_agents_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_agents.dart'
+    as beta_agents_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -20,7 +22,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('archiveBetaAgents answers 400 with its declared error body', () async {
+    test('archiveBetaAgents answers 400 with its declared error body',
+        () async {
       final example = MethodExample('archiveBetaAgents', '400');
       await example.expectError(
         400,
@@ -43,7 +46,10 @@ void main() {
         anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
         description: 'A general-purpose starter agent.',
         system: example.argument('system') as String,
-        tools: [BetaManagedAgentsAgentToolParams.fromJson({'type': 'agent_toolset_20260401'})],
+        tools: [
+          BetaManagedAgentsAgentToolParams.fromJson(
+              {'type': 'agent_toolset_20260401'})
+        ],
         mcpServers: null,
         skills: null,
         metadata: {'foo': 'bar'},
@@ -64,7 +70,10 @@ void main() {
           anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
           description: 'A general-purpose starter agent.',
           system: example.argument('system') as String,
-          tools: [BetaManagedAgentsAgentToolParams.fromJson({'type': 'agent_toolset_20260401'})],
+          tools: [
+            BetaManagedAgentsAgentToolParams.fromJson(
+                {'type': 'agent_toolset_20260401'})
+          ],
           mcpServers: null,
           skills: null,
           metadata: {'foo': 'bar'},
@@ -117,7 +126,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaAgents answers 400 with its declared error body', () async {
+    test('retrieveBetaAgents answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveBetaAgents', '400');
       await example.expectError(
         400,

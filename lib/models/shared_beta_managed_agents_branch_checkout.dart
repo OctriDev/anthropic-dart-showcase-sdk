@@ -5,10 +5,12 @@ part of 'shared_beta_managed_agents.dart';
 
 class BetaManagedAgentsBranchCheckout implements SdkJsonModel {
   final BetaManagedAgentsBranchCheckoutType type;
+
   /// Branch name to check out.
   final String name;
 
-  const BetaManagedAgentsBranchCheckout({required this.type, required this.name});
+  const BetaManagedAgentsBranchCheckout(
+      {required this.type, required this.name});
 
   BetaManagedAgentsBranchCheckout Function({
     BetaManagedAgentsBranchCheckoutType type,
@@ -18,23 +20,31 @@ class BetaManagedAgentsBranchCheckout implements SdkJsonModel {
   BetaManagedAgentsBranchCheckout _copyWith({
     Object? type = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => BetaManagedAgentsBranchCheckout(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsBranchCheckoutType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  }) =>
+      BetaManagedAgentsBranchCheckout(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsBranchCheckoutType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
   factory BetaManagedAgentsBranchCheckout.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsBranchCheckout(
-    type: sdkRequired<BetaManagedAgentsBranchCheckoutType>(
-      json['type'] != null ? BetaManagedAgentsBranchCheckoutType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsBranchCheckout(
+            type: sdkRequired<BetaManagedAgentsBranchCheckoutType>(
+              json['type'] != null
+                  ? BetaManagedAgentsBranchCheckoutType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name,
-  };
+        'type': type.toJson(),
+        'name': name,
+      };
 }

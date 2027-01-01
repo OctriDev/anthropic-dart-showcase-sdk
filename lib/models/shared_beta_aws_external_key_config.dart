@@ -7,12 +7,15 @@ class BetaAwsExternalKeyConfig implements SdkJsonModel {
   /// Full ARN of the AWS KMS key. On Claude Platform on AWS the key must be a single-Region key in your organization's
   /// own AWS account; cross-account keys, multi-Region keys, and alias ARNs are rejected.
   final String kmsArn;
+
   /// AWS region. Derived from `kms_arn` if omitted.
   final String? region;
+
   /// IAM role ARN. Deprecated — Anthropic reaches the KMS key through its own intermediate role (or, on Claude Platform
   /// on AWS, with credentials AWS issues for the Workspace); this field is ignored.
   final String? roleArn;
   final BetaAwsExternalKeyConfigType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -36,30 +39,44 @@ class BetaAwsExternalKeyConfig implements SdkJsonModel {
     Object? region = sdkOmittedValue,
     Object? roleArn = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaAwsExternalKeyConfig(
-    kmsArn: identical(kmsArn, sdkOmittedValue) ? this.kmsArn : kmsArn as String,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    roleArn: identical(roleArn, sdkOmittedValue) ? this.roleArn : roleArn as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaAwsExternalKeyConfigType,
-    clear: clear,
-  );
+  }) =>
+      BetaAwsExternalKeyConfig(
+        kmsArn:
+            identical(kmsArn, sdkOmittedValue) ? this.kmsArn : kmsArn as String,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        roleArn: identical(roleArn, sdkOmittedValue)
+            ? this.roleArn
+            : roleArn as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaAwsExternalKeyConfigType,
+        clear: clear,
+      );
 
-  factory BetaAwsExternalKeyConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaAwsExternalKeyConfig(
-    kmsArn: sdkRequired<String>(json['kms_arn'] as String?, 'kms_arn'),
-    region: json['region'] as String?,
-    roleArn: json['role_arn'] as String?,
-    type: sdkRequired<BetaAwsExternalKeyConfigType>(
-      json['type'] != null ? BetaAwsExternalKeyConfigType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaAwsExternalKeyConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAwsExternalKeyConfig(
+            kmsArn: sdkRequired<String>(json['kms_arn'] as String?, 'kms_arn'),
+            region: json['region'] as String?,
+            roleArn: json['role_arn'] as String?,
+            type: sdkRequired<BetaAwsExternalKeyConfigType>(
+              json['type'] != null
+                  ? BetaAwsExternalKeyConfigType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'region', 'role_arn'}),
-    'kms_arn': kmsArn,
-    if (region case final value?) 'region': value,
-    if (roleArn case final value?) 'role_arn': value,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'region', 'role_arn'}),
+        'kms_arn': kmsArn,
+        if (region case final value?) 'region': value,
+        if (roleArn case final value?) 'role_arn': value,
+        'type': type.toJson(),
+      };
 }

@@ -7,35 +7,50 @@ sealed class BetaManagedAgentsSessionRosterEntry extends SdkUnion {
   const BetaManagedAgentsSessionRosterEntry();
   factory BetaManagedAgentsSessionRosterEntry.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaManagedAgentsSessionRosterEntry>(json, [
-        () => BetaManagedAgentsSessionRosterEntryThreadAgent(BetaManagedAgentsSessionThreadAgent.fromJson(json)),
-        () => BetaManagedAgentsSessionRosterEntryAdvisor(BetaManagedAgentsAdvisor.fromJson(json)),
+      final closest =
+          sdkClosestMember<BetaManagedAgentsSessionRosterEntry>(json, [
+        () => BetaManagedAgentsSessionRosterEntryThreadAgent(
+            BetaManagedAgentsSessionThreadAgent.fromJson(json)),
+        () => BetaManagedAgentsSessionRosterEntryAdvisor(
+            BetaManagedAgentsAdvisor.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"agent", "advisor"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"agent", "advisor"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsSessionRosterEntry(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsSessionRosterEntry");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsSessionRosterEntry");
   }
 }
 
-final class BetaManagedAgentsSessionRosterEntryThreadAgent extends BetaManagedAgentsSessionRosterEntry {
+final class BetaManagedAgentsSessionRosterEntryThreadAgent
+    extends BetaManagedAgentsSessionRosterEntry {
   final BetaManagedAgentsSessionThreadAgent value;
   const BetaManagedAgentsSessionRosterEntryThreadAgent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsSessionRosterEntryAdvisor extends BetaManagedAgentsSessionRosterEntry {
+final class BetaManagedAgentsSessionRosterEntryAdvisor
+    extends BetaManagedAgentsSessionRosterEntry {
   final BetaManagedAgentsAdvisor value;
   const BetaManagedAgentsSessionRosterEntryAdvisor(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsSessionRosterEntry] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsSessionRosterEntry extends BetaManagedAgentsSessionRosterEntry {
+final class UnknownBetaManagedAgentsSessionRosterEntry
+    extends BetaManagedAgentsSessionRosterEntry {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsSessionRosterEntry(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -6,12 +6,15 @@ part of 'shared_beta_managed_agents.dart';
 /// The model is currently overloaded. Emitted after automatic retries are exhausted.
 class BetaManagedAgentsModelOverloadedError implements SdkJsonModel {
   final BetaManagedAgentsModelOverloadedErrorType type;
+
   /// Human-readable error description.
   final String message;
+
   /// What the client should do next.
   final BetaManagedAgentsRetryStatus retryStatus;
 
-  const BetaManagedAgentsModelOverloadedError({required this.type, required this.message, required this.retryStatus});
+  const BetaManagedAgentsModelOverloadedError(
+      {required this.type, required this.message, required this.retryStatus});
 
   BetaManagedAgentsModelOverloadedError Function({
     BetaManagedAgentsModelOverloadedErrorType type,
@@ -23,32 +26,47 @@ class BetaManagedAgentsModelOverloadedError implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? message = sdkOmittedValue,
     Object? retryStatus = sdkOmittedValue,
-  }) => BetaManagedAgentsModelOverloadedError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsModelOverloadedErrorType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    retryStatus: identical(
-      retryStatus,
-      sdkOmittedValue,
-    ) ? this.retryStatus : retryStatus as BetaManagedAgentsRetryStatus,
-  );
+  }) =>
+      BetaManagedAgentsModelOverloadedError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsModelOverloadedErrorType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        retryStatus: identical(
+          retryStatus,
+          sdkOmittedValue,
+        )
+            ? this.retryStatus
+            : retryStatus as BetaManagedAgentsRetryStatus,
+      );
 
-  factory BetaManagedAgentsModelOverloadedError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsModelOverloadedError(
-    type: sdkRequired<BetaManagedAgentsModelOverloadedErrorType>(
-      json['type'] != null ? BetaManagedAgentsModelOverloadedErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    retryStatus: sdkRequired<BetaManagedAgentsRetryStatus>(
-      json['retry_status'] != null ? BetaManagedAgentsRetryStatus.fromJson(json['retry_status']) : null,
-      'retry_status',
-    ),
-  ), json);
+  factory BetaManagedAgentsModelOverloadedError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsModelOverloadedError(
+            type: sdkRequired<BetaManagedAgentsModelOverloadedErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsModelOverloadedErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            retryStatus: sdkRequired<BetaManagedAgentsRetryStatus>(
+              json['retry_status'] != null
+                  ? BetaManagedAgentsRetryStatus.fromJson(json['retry_status'])
+                  : null,
+              'retry_status',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'message': message,
-    'retry_status': retryStatus.toJson(),
-  };
+        'type': type.toJson(),
+        'message': message,
+        'retry_status': retryStatus.toJson(),
+      };
 }

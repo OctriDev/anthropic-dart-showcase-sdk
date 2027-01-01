@@ -9,22 +9,28 @@ sealed class BetaSpendSummarySource extends SdkUnion {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaSpendSummarySource>(json, [
         () => BetaSpendSummarySourceUserScope(BetaUserScope.fromJson(json)),
-        () => BetaSpendSummarySourceSeatTierScope(BetaSeatTierScope.fromJson(json)),
-        () => BetaSpendSummarySourceRbacGroupScope(BetaRbacGroupScope.fromJson(json)),
-        () => BetaSpendSummarySourceOrgServiceScope(BetaOrgServiceScope.fromJson(json)),
-        () => BetaSpendSummarySourceOrganizationScope(BetaOrganizationScope.fromJson(json)),
+        () => BetaSpendSummarySourceSeatTierScope(
+            BetaSeatTierScope.fromJson(json)),
+        () => BetaSpendSummarySourceRbacGroupScope(
+            BetaRbacGroupScope.fromJson(json)),
+        () => BetaSpendSummarySourceOrgServiceScope(
+            BetaOrgServiceScope.fromJson(json)),
+        () => BetaSpendSummarySourceOrganizationScope(
+            BetaOrganizationScope.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "organization",
-        "organization_service",
-        "rbac_group",
-        "seat_tier",
-        "user",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "organization",
+          "organization_service",
+          "rbac_group",
+          "seat_tier",
+          "user",
+        }.contains(json["type"])) {
       return UnknownBetaSpendSummarySource(json);
     }
     throw FormatException("No variant matched for BetaSpendSummarySource");
@@ -34,37 +40,47 @@ sealed class BetaSpendSummarySource extends SdkUnion {
 final class BetaSpendSummarySourceUserScope extends BetaSpendSummarySource {
   final BetaUserScope value;
   const BetaSpendSummarySourceUserScope(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaSpendSummarySourceSeatTierScope extends BetaSpendSummarySource {
   final BetaSeatTierScope value;
   const BetaSpendSummarySourceSeatTierScope(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaSpendSummarySourceRbacGroupScope extends BetaSpendSummarySource {
+final class BetaSpendSummarySourceRbacGroupScope
+    extends BetaSpendSummarySource {
   final BetaRbacGroupScope value;
   const BetaSpendSummarySourceRbacGroupScope(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaSpendSummarySourceOrgServiceScope extends BetaSpendSummarySource {
+final class BetaSpendSummarySourceOrgServiceScope
+    extends BetaSpendSummarySource {
   final BetaOrgServiceScope value;
   const BetaSpendSummarySourceOrgServiceScope(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaSpendSummarySourceOrganizationScope extends BetaSpendSummarySource {
+final class BetaSpendSummarySourceOrganizationScope
+    extends BetaSpendSummarySource {
   final BetaOrganizationScope value;
   const BetaSpendSummarySourceOrganizationScope(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaSpendSummarySource] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaSpendSummarySource extends BetaSpendSummarySource {
   final Map<String, dynamic> raw;
   const UnknownBetaSpendSummarySource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

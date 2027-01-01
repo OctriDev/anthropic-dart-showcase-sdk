@@ -7,11 +7,14 @@ class BetaAzureExternalKeyConfig implements SdkJsonModel {
   /// Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provide only if using a single-tenant
   /// app registration in the customer's directory.
   final String? clientId;
+
   /// Name of the key within the vault.
   final String keyName;
+
   /// Azure AD tenant ID.
   final String tenantId;
   final BetaAzureExternalKeyConfigType type;
+
   /// Key Vault data-plane URI — `https://{vault-name}.vault.azure.net` or `https://{hsm-name}.managedhsm.azure.net`.
   final String vaultUri;
 
@@ -37,33 +40,53 @@ class BetaAzureExternalKeyConfig implements SdkJsonModel {
     Object? tenantId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? vaultUri = sdkOmittedValue,
-  }) => BetaAzureExternalKeyConfig(
-    clientId: identical(clientId, sdkOmittedValue) ? this.clientId : clientId as String?,
-    keyName: identical(keyName, sdkOmittedValue) ? this.keyName : keyName as String,
-    tenantId: identical(tenantId, sdkOmittedValue) ? this.tenantId : tenantId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaAzureExternalKeyConfigType,
-    vaultUri: identical(vaultUri, sdkOmittedValue) ? this.vaultUri : vaultUri as String,
-  );
+  }) =>
+      BetaAzureExternalKeyConfig(
+        clientId: identical(clientId, sdkOmittedValue)
+            ? this.clientId
+            : clientId as String?,
+        keyName: identical(keyName, sdkOmittedValue)
+            ? this.keyName
+            : keyName as String,
+        tenantId: identical(tenantId, sdkOmittedValue)
+            ? this.tenantId
+            : tenantId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaAzureExternalKeyConfigType,
+        vaultUri: identical(vaultUri, sdkOmittedValue)
+            ? this.vaultUri
+            : vaultUri as String,
+      );
 
-  factory BetaAzureExternalKeyConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaAzureExternalKeyConfig(
-    clientId: json['client_id'] as String?,
-    keyName: sdkRequired<String>(json['key_name'] as String?, 'key_name'),
-    tenantId: sdkRequired<String>(json['tenant_id'] as String?, 'tenant_id'),
-    type: sdkRequired<BetaAzureExternalKeyConfigType>(
-      json['type'] != null ? BetaAzureExternalKeyConfigType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    vaultUri: sdkRequired<String>(json['vault_uri'] as String?, 'vault_uri'),
-  ), json);
+  factory BetaAzureExternalKeyConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAzureExternalKeyConfig(
+            clientId: json['client_id'] as String?,
+            keyName:
+                sdkRequired<String>(json['key_name'] as String?, 'key_name'),
+            tenantId:
+                sdkRequired<String>(json['tenant_id'] as String?, 'tenant_id'),
+            type: sdkRequired<BetaAzureExternalKeyConfigType>(
+              json['type'] != null
+                  ? BetaAzureExternalKeyConfigType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            vaultUri:
+                sdkRequired<String>(json['vault_uri'] as String?, 'vault_uri'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (clientId case final value?) 'client_id': value,
-    'key_name': keyName,
-    'tenant_id': tenantId,
-    'type': type.toJson(),
-    'vault_uri': vaultUri,
-  };
+        if (clientId case final value?) 'client_id': value,
+        'key_name': keyName,
+        'tenant_id': tenantId,
+        'type': type.toJson(),
+        'vault_uri': vaultUri,
+      };
 }
 
 /// Azure Key Vault provider configuration.
@@ -71,13 +94,17 @@ class BetaAzureExternalKeyConfigParams implements SdkJsonModel {
   /// Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provide only if using a single-tenant
   /// app registration in the customer's directory.
   final String? clientId;
+
   /// Name of the key within the vault.
   final String keyName;
+
   /// Azure AD tenant ID.
   final String tenantId;
   final BetaAzureExternalKeyConfigParamsType type;
+
   /// Key Vault data-plane URI — `https://{vault-name}.vault.azure.net` or `https://{hsm-name}.managedhsm.azure.net`.
   final String vaultUri;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -104,34 +131,54 @@ class BetaAzureExternalKeyConfigParams implements SdkJsonModel {
     Object? tenantId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? vaultUri = sdkOmittedValue,
-  }) => BetaAzureExternalKeyConfigParams(
-    clientId: identical(clientId, sdkOmittedValue) ? this.clientId : clientId as String?,
-    keyName: identical(keyName, sdkOmittedValue) ? this.keyName : keyName as String,
-    tenantId: identical(tenantId, sdkOmittedValue) ? this.tenantId : tenantId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaAzureExternalKeyConfigParamsType,
-    vaultUri: identical(vaultUri, sdkOmittedValue) ? this.vaultUri : vaultUri as String,
-    clear: clear,
-  );
+  }) =>
+      BetaAzureExternalKeyConfigParams(
+        clientId: identical(clientId, sdkOmittedValue)
+            ? this.clientId
+            : clientId as String?,
+        keyName: identical(keyName, sdkOmittedValue)
+            ? this.keyName
+            : keyName as String,
+        tenantId: identical(tenantId, sdkOmittedValue)
+            ? this.tenantId
+            : tenantId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaAzureExternalKeyConfigParamsType,
+        vaultUri: identical(vaultUri, sdkOmittedValue)
+            ? this.vaultUri
+            : vaultUri as String,
+        clear: clear,
+      );
 
-  factory BetaAzureExternalKeyConfigParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAzureExternalKeyConfigParams(
-    clientId: json['client_id'] as String?,
-    keyName: sdkRequired<String>(json['key_name'] as String?, 'key_name'),
-    tenantId: sdkRequired<String>(json['tenant_id'] as String?, 'tenant_id'),
-    type: sdkRequired<BetaAzureExternalKeyConfigParamsType>(
-      json['type'] != null ? BetaAzureExternalKeyConfigParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    vaultUri: sdkRequired<String>(json['vault_uri'] as String?, 'vault_uri'),
-  ), json);
+  factory BetaAzureExternalKeyConfigParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAzureExternalKeyConfigParams(
+            clientId: json['client_id'] as String?,
+            keyName:
+                sdkRequired<String>(json['key_name'] as String?, 'key_name'),
+            tenantId:
+                sdkRequired<String>(json['tenant_id'] as String?, 'tenant_id'),
+            type: sdkRequired<BetaAzureExternalKeyConfigParamsType>(
+              json['type'] != null
+                  ? BetaAzureExternalKeyConfigParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            vaultUri:
+                sdkRequired<String>(json['vault_uri'] as String?, 'vault_uri'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'client_id'}),
-    if (clientId case final value?) 'client_id': value,
-    'key_name': keyName,
-    'tenant_id': tenantId,
-    'type': type.toJson(),
-    'vault_uri': vaultUri,
-  };
+        ...sdkClearedFields(clear, const {'client_id'}),
+        if (clientId case final value?) 'client_id': value,
+        'key_name': keyName,
+        'tenant_id': tenantId,
+        'type': type.toJson(),
+        'vault_uri': vaultUri,
+      };
 }

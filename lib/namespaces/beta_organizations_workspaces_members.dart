@@ -5,7 +5,9 @@ part of '../anthropic.dart';
 
 class BetaOrganizationsWorkspacesMembersNamespace {
   final ClientConfig _config;
-  BetaOrganizationsWorkspacesMembersNamespace(ClientConfig config) : _config = config;
+  BetaOrganizationsWorkspacesMembersNamespace(ClientConfig config)
+      : _config = config;
+
   /// Retrieves a user's membership in a workspace. Supply both `workspace_id` and `user_id` to identify the membership.
   /// The response includes the user's workspace role.
   Future<BetaWorkspaceMemberSchema> retrieve(
@@ -39,11 +41,10 @@ class BetaOrganizationsWorkspacesMembersNamespace {
   /// Removes a user's membership from a workspace. Identify the membership with `workspace_id` and `user_id`, and
   /// authenticate with an Admin API key in the `x-api-key` header. The response identifies the deleted workspace
   /// membership.
-  Future<BetaDeleteWorkspaceMemberResponse>
-      delete(
-          {required String userId,
-          required String workspaceId,
-          RequestOptions? requestOptions}) async {
+  Future<BetaDeleteWorkspaceMemberResponse> delete(
+      {required String userId,
+      required String workspaceId,
+      RequestOptions? requestOptions}) async {
     return members_methods_import.deleteBetaOrganizationsWorkspacesMembers(
       _config,
       userId: userId,
@@ -54,13 +55,12 @@ class BetaOrganizationsWorkspacesMembersNamespace {
 
   /// Lists members of a specified workspace. Use `before_id` or `after_id` to navigate the results, and `limit` to
   /// control the page size. The response includes cursor IDs and a `has_more` flag.
-  Future<BetaListResponseWorkspaceMemberSchema>
-      list(
-          {required String workspaceId,
-          String? beforeId,
-          String? afterId,
-          int? limit,
-          RequestOptions? requestOptions}) async {
+  Future<BetaListResponseWorkspaceMemberSchema> list(
+      {required String workspaceId,
+      String? beforeId,
+      String? afterId,
+      int? limit,
+      RequestOptions? requestOptions}) async {
     return members_methods_import.listBetaOrganizationsWorkspacesMembers(
       _config,
       workspaceId: workspaceId,
@@ -87,5 +87,4 @@ class BetaOrganizationsWorkspacesMembersNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

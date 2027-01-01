@@ -10,16 +10,22 @@ class RequestCitationsConfig implements SdkJsonModel {
 
   RequestCitationsConfig Function({bool? enabled}) get copyWith => _copyWith;
 
-  RequestCitationsConfig _copyWith({Object? enabled = sdkOmittedValue}) => RequestCitationsConfig(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  RequestCitationsConfig _copyWith({Object? enabled = sdkOmittedValue}) =>
+      RequestCitationsConfig(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
-  factory RequestCitationsConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RequestCitationsConfig(
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory RequestCitationsConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RequestCitationsConfig(
+            enabled: json['enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+      };
 }

@@ -7,10 +7,12 @@ part of 'users_beta_true.dart';
 class BetaAnalyticsClaudeCodeMetrics implements SdkJsonModel {
   /// Core Claude Code activity metrics for a single user on a given day.
   final BetaAnalyticsCoreCodeMetrics coreMetrics;
+
   /// Per-tool accepted/rejected counts for Claude Code file modification tools.
   final BetaAnalyticsToolActions toolActions;
 
-  const BetaAnalyticsClaudeCodeMetrics({required this.coreMetrics, required this.toolActions});
+  const BetaAnalyticsClaudeCodeMetrics(
+      {required this.coreMetrics, required this.toolActions});
 
   BetaAnalyticsClaudeCodeMetrics Function({
     BetaAnalyticsCoreCodeMetrics coreMetrics,
@@ -20,33 +22,42 @@ class BetaAnalyticsClaudeCodeMetrics implements SdkJsonModel {
   BetaAnalyticsClaudeCodeMetrics _copyWith({
     Object? coreMetrics = sdkOmittedValue,
     Object? toolActions = sdkOmittedValue,
-  }) => BetaAnalyticsClaudeCodeMetrics(
-    coreMetrics: identical(
-      coreMetrics,
-      sdkOmittedValue,
-    ) ? this.coreMetrics : coreMetrics as BetaAnalyticsCoreCodeMetrics,
-    toolActions: identical(toolActions, sdkOmittedValue) ? this.toolActions : toolActions as BetaAnalyticsToolActions,
-  );
+  }) =>
+      BetaAnalyticsClaudeCodeMetrics(
+        coreMetrics: identical(
+          coreMetrics,
+          sdkOmittedValue,
+        )
+            ? this.coreMetrics
+            : coreMetrics as BetaAnalyticsCoreCodeMetrics,
+        toolActions: identical(toolActions, sdkOmittedValue)
+            ? this.toolActions
+            : toolActions as BetaAnalyticsToolActions,
+      );
 
   factory BetaAnalyticsClaudeCodeMetrics.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAnalyticsClaudeCodeMetrics(
-    coreMetrics: sdkRequired<BetaAnalyticsCoreCodeMetrics>(
-      json['core_metrics'] != null ? BetaAnalyticsCoreCodeMetrics.fromJson(
-        json['core_metrics'] as Map<String, dynamic>
-      ) : null,
-      'core_metrics',
-    ),
-    toolActions: sdkRequired<BetaAnalyticsToolActions>(
-      json['tool_actions'] != null ? BetaAnalyticsToolActions.fromJson(
-        json['tool_actions'] as Map<String, dynamic>
-      ) : null,
-      'tool_actions',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaAnalyticsClaudeCodeMetrics(
+            coreMetrics: sdkRequired<BetaAnalyticsCoreCodeMetrics>(
+              json['core_metrics'] != null
+                  ? BetaAnalyticsCoreCodeMetrics.fromJson(
+                      json['core_metrics'] as Map<String, dynamic>)
+                  : null,
+              'core_metrics',
+            ),
+            toolActions: sdkRequired<BetaAnalyticsToolActions>(
+              json['tool_actions'] != null
+                  ? BetaAnalyticsToolActions.fromJson(
+                      json['tool_actions'] as Map<String, dynamic>)
+                  : null,
+              'tool_actions',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'core_metrics': coreMetrics.toJson(),
-    'tool_actions': toolActions.toJson(),
-  };
+        'core_metrics': coreMetrics.toJson(),
+        'tool_actions': toolActions.toJson(),
+      };
 }

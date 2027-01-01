@@ -5,12 +5,12 @@ part of 'inline.dart';
 
 // Inline operation models
 final class BetaUsageServiceTierPreset {
-
   final String value;
 
   const BetaUsageServiceTierPreset._(this.value);
 
-  factory BetaUsageServiceTierPreset.fromJson(String value) => BetaUsageServiceTierPreset._(value);
+  factory BetaUsageServiceTierPreset.fromJson(String value) =>
+      BetaUsageServiceTierPreset._(value);
 
   static const standard = BetaUsageServiceTierPreset._('standard');
   static const priority = BetaUsageServiceTierPreset._('priority');
@@ -18,12 +18,15 @@ final class BetaUsageServiceTierPreset {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaUsageServiceTierPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaUsageServiceTierPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Object type.
@@ -33,14 +36,17 @@ enum BetaUserType {
 
   static BetaUserType fromJson(String value) {
     switch (value) {
-      case 'user': return BetaUserType.user;
-      default: throw ArgumentError('Unknown BetaUserType: $value');
+      case 'user':
+        return BetaUserType.user;
+      default:
+        throw ArgumentError('Unknown BetaUserType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaUserType.user: return 'user';
+      case BetaUserType.user:
+        return 'user';
     }
   }
 
@@ -54,14 +60,17 @@ enum BetaUserActorSchemaType {
 
   static BetaUserActorSchemaType fromJson(String value) {
     switch (value) {
-      case 'user_actor': return BetaUserActorSchemaType.userActor;
-      default: throw ArgumentError('Unknown BetaUserActorSchemaType: $value');
+      case 'user_actor':
+        return BetaUserActorSchemaType.userActor;
+      default:
+        throw ArgumentError('Unknown BetaUserActorSchemaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaUserActorSchemaType.userActor: return 'user_actor';
+      case BetaUserActorSchemaType.userActor:
+        return 'user_actor';
     }
   }
 
@@ -74,14 +83,17 @@ enum BetaUserLocationType {
 
   static BetaUserLocationType fromJson(String value) {
     switch (value) {
-      case 'approximate': return BetaUserLocationType.approximate;
-      default: throw ArgumentError('Unknown BetaUserLocationType: $value');
+      case 'approximate':
+        return BetaUserLocationType.approximate;
+      default:
+        throw ArgumentError('Unknown BetaUserLocationType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaUserLocationType.approximate: return 'approximate';
+      case BetaUserLocationType.approximate:
+        return 'approximate';
     }
   }
 
@@ -91,33 +103,36 @@ enum BetaUserLocationType {
 
 /// Object type. Always `user_profile`.
 final class BetaUserProfileType {
-
   final String value;
 
   const BetaUserProfileType._(this.value);
 
-  factory BetaUserProfileType.fromJson(String value) => BetaUserProfileType._(value);
+  factory BetaUserProfileType.fromJson(String value) =>
+      BetaUserProfileType._(value);
 
   static const userProfile = BetaUserProfileType._('user_profile');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaUserProfileType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaUserProfileType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Status of the trust grant.
 final class BetaUserProfileTrustGrantStatus {
-
   final String value;
 
   const BetaUserProfileTrustGrantStatus._(this.value);
 
-  factory BetaUserProfileTrustGrantStatus.fromJson(String value) => BetaUserProfileTrustGrantStatus._(value);
+  factory BetaUserProfileTrustGrantStatus.fromJson(String value) =>
+      BetaUserProfileTrustGrantStatus._(value);
 
   static const active = BetaUserProfileTrustGrantStatus._('active');
   static const pending = BetaUserProfileTrustGrantStatus._('pending');
@@ -125,12 +140,15 @@ final class BetaUserProfileTrustGrantStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaUserProfileTrustGrantStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaUserProfileTrustGrantStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Scope type. Always `user` for this scope.
@@ -139,14 +157,17 @@ enum BetaUserScopeType {
 
   static BetaUserScopeType fromJson(String value) {
     switch (value) {
-      case 'user': return BetaUserScopeType.user;
-      default: throw ArgumentError('Unknown BetaUserScopeType: $value');
+      case 'user':
+        return BetaUserScopeType.user;
+      default:
+        throw ArgumentError('Unknown BetaUserScopeType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaUserScopeType.user: return 'user';
+      case BetaUserScopeType.user:
+        return 'user';
     }
   }
 
@@ -156,25 +177,27 @@ enum BetaUserScopeType {
 
 /// `success` — encrypt/decrypt roundtrip succeeded. `failure` — the roundtrip failed or timed out; see `error`.
 final class BetaValidateExternalKeyResponseStatus {
-
   final String value;
 
   const BetaValidateExternalKeyResponseStatus._(this.value);
 
   factory BetaValidateExternalKeyResponseStatus.fromJson(String value) =>
-    BetaValidateExternalKeyResponseStatus._(value);
+      BetaValidateExternalKeyResponseStatus._(value);
 
   static const failure = BetaValidateExternalKeyResponseStatus._('failure');
   static const success = BetaValidateExternalKeyResponseStatus._('success');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaValidateExternalKeyResponseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaValidateExternalKeyResponseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum BetaValidateExternalKeyResponseType {
@@ -182,14 +205,18 @@ enum BetaValidateExternalKeyResponseType {
 
   static BetaValidateExternalKeyResponseType fromJson(String value) {
     switch (value) {
-      case 'external_key_validation': return BetaValidateExternalKeyResponseType.externalKeyValidation;
-      default: throw ArgumentError('Unknown BetaValidateExternalKeyResponseType: $value');
+      case 'external_key_validation':
+        return BetaValidateExternalKeyResponseType.externalKeyValidation;
+      default:
+        throw ArgumentError(
+            'Unknown BetaValidateExternalKeyResponseType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaValidateExternalKeyResponseType.externalKeyValidation: return 'external_key_validation';
+      case BetaValidateExternalKeyResponseType.externalKeyValidation:
+        return 'external_key_validation';
     }
   }
 
@@ -204,14 +231,17 @@ enum BetaWebFetchTool20250910Name {
 
   static BetaWebFetchTool20250910Name fromJson(String value) {
     switch (value) {
-      case 'web_fetch': return BetaWebFetchTool20250910Name.webFetch;
-      default: throw ArgumentError('Unknown BetaWebFetchTool20250910Name: $value');
+      case 'web_fetch':
+        return BetaWebFetchTool20250910Name.webFetch;
+      default:
+        throw ArgumentError('Unknown BetaWebFetchTool20250910Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebFetchTool20250910Name.webFetch: return 'web_fetch';
+      case BetaWebFetchTool20250910Name.webFetch:
+        return 'web_fetch';
     }
   }
 
@@ -224,14 +254,17 @@ enum BetaWebFetchTool20250910Type {
 
   static BetaWebFetchTool20250910Type fromJson(String value) {
     switch (value) {
-      case 'web_fetch_20250910': return BetaWebFetchTool20250910Type.webFetch20250910;
-      default: throw ArgumentError('Unknown BetaWebFetchTool20250910Type: $value');
+      case 'web_fetch_20250910':
+        return BetaWebFetchTool20250910Type.webFetch20250910;
+      default:
+        throw ArgumentError('Unknown BetaWebFetchTool20250910Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebFetchTool20250910Type.webFetch20250910: return 'web_fetch_20250910';
+      case BetaWebFetchTool20250910Type.webFetch20250910:
+        return 'web_fetch_20250910';
     }
   }
 
@@ -246,14 +279,17 @@ enum BetaWebFetchTool20260209Name {
 
   static BetaWebFetchTool20260209Name fromJson(String value) {
     switch (value) {
-      case 'web_fetch': return BetaWebFetchTool20260209Name.webFetch;
-      default: throw ArgumentError('Unknown BetaWebFetchTool20260209Name: $value');
+      case 'web_fetch':
+        return BetaWebFetchTool20260209Name.webFetch;
+      default:
+        throw ArgumentError('Unknown BetaWebFetchTool20260209Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebFetchTool20260209Name.webFetch: return 'web_fetch';
+      case BetaWebFetchTool20260209Name.webFetch:
+        return 'web_fetch';
     }
   }
 
@@ -266,14 +302,17 @@ enum BetaWebFetchTool20260209Type {
 
   static BetaWebFetchTool20260209Type fromJson(String value) {
     switch (value) {
-      case 'web_fetch_20260209': return BetaWebFetchTool20260209Type.webFetch20260209;
-      default: throw ArgumentError('Unknown BetaWebFetchTool20260209Type: $value');
+      case 'web_fetch_20260209':
+        return BetaWebFetchTool20260209Type.webFetch20260209;
+      default:
+        throw ArgumentError('Unknown BetaWebFetchTool20260209Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebFetchTool20260209Type.webFetch20260209: return 'web_fetch_20260209';
+      case BetaWebFetchTool20260209Type.webFetch20260209:
+        return 'web_fetch_20260209';
     }
   }
 

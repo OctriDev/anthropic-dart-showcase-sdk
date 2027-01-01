@@ -6,21 +6,28 @@ part of 'shared.dart';
 sealed class UsageCacheCreationInputTokens extends SdkUnion {
   const UsageCacheCreationInputTokens();
   factory UsageCacheCreationInputTokens.fromJson(Object? json) {
-    if (json is num) { return UsageCacheCreationInputTokensInt(json.toInt()); }
-    throw FormatException("No variant matched for UsageCacheCreationInputTokens");
+    if (json is num) {
+      return UsageCacheCreationInputTokensInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for UsageCacheCreationInputTokens");
   }
 }
 
-final class UsageCacheCreationInputTokensInt extends UsageCacheCreationInputTokens {
+final class UsageCacheCreationInputTokensInt
+    extends UsageCacheCreationInputTokens {
   final int value;
   const UsageCacheCreationInputTokensInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class UsageCacheReadInputTokens extends SdkUnion {
   const UsageCacheReadInputTokens();
   factory UsageCacheReadInputTokens.fromJson(Object? json) {
-    if (json is num) { return UsageCacheReadInputTokensInt(json.toInt()); }
+    if (json is num) {
+      return UsageCacheReadInputTokensInt(json.toInt());
+    }
     throw FormatException("No variant matched for UsageCacheReadInputTokens");
   }
 }
@@ -28,13 +35,17 @@ sealed class UsageCacheReadInputTokens extends SdkUnion {
 final class UsageCacheReadInputTokensInt extends UsageCacheReadInputTokens {
   final int value;
   const UsageCacheReadInputTokensInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class UsageServiceTier extends SdkUnion {
   const UsageServiceTier();
   factory UsageServiceTier.fromJson(Object? json) {
-    try { return UsageServiceTierPresetModel(UsageServiceTierPreset.fromJson(json as String)); } catch (_) {}
+    try {
+      return UsageServiceTierPresetModel(
+          UsageServiceTierPreset.fromJson(json as String));
+    } catch (_) {}
     throw FormatException("No variant matched for UsageServiceTier");
   }
 }
@@ -42,30 +53,39 @@ sealed class UsageServiceTier extends SdkUnion {
 final class UsageServiceTierPresetModel extends UsageServiceTier {
   final UsageServiceTierPreset value;
   const UsageServiceTierPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 class Usage implements SdkJsonModel {
   /// Breakdown of cached tokens by TTL
   final CacheCreation? cacheCreation;
+
   /// The number of input tokens used to create the cache entry.
   final int? cacheCreationInputTokens;
+
   /// The number of input tokens read from the cache.
   final int? cacheReadInputTokens;
+
   /// The geographic region where inference was performed for this request.
   final String? inferenceGeo;
+
   /// The number of input tokens which were used.
   final int inputTokens;
+
   /// The number of output tokens which were used.
   final int outputTokens;
+
   /// Breakdown of output tokens by category.
   /// `output_tokens` remains the inclusive, authoritative total used for billing.
   /// This object provides a read-only decomposition for observability — for example,
   /// how many of the billed output tokens were spent on internal reasoning that may
   /// have been summarized before being returned to you.
   final OutputTokensDetails? outputTokensDetails;
+
   /// The number of server tool requests.
   final ServerToolUsage? serverToolUse;
+
   /// If the request used the priority, standard, or batch tier.
   final UsageServiceTierPreset? serviceTier;
 
@@ -103,55 +123,85 @@ class Usage implements SdkJsonModel {
     Object? outputTokensDetails = sdkOmittedValue,
     Object? serverToolUse = sdkOmittedValue,
     Object? serviceTier = sdkOmittedValue,
-  }) => Usage(
-    cacheCreation: identical(cacheCreation, sdkOmittedValue) ? this.cacheCreation : cacheCreation as CacheCreation?,
-    cacheCreationInputTokens: identical(
-      cacheCreationInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheCreationInputTokens : cacheCreationInputTokens as int?,
-    cacheReadInputTokens: identical(
-      cacheReadInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheReadInputTokens : cacheReadInputTokens as int?,
-    inferenceGeo: identical(inferenceGeo, sdkOmittedValue) ? this.inferenceGeo : inferenceGeo as String?,
-    inputTokens: identical(inputTokens, sdkOmittedValue) ? this.inputTokens : inputTokens as int,
-    outputTokens: identical(outputTokens, sdkOmittedValue) ? this.outputTokens : outputTokens as int,
-    outputTokensDetails: identical(
-      outputTokensDetails,
-      sdkOmittedValue,
-    ) ? this.outputTokensDetails : outputTokensDetails as OutputTokensDetails?,
-    serverToolUse: identical(serverToolUse, sdkOmittedValue) ? this.serverToolUse : serverToolUse as ServerToolUsage?,
-    serviceTier: identical(serviceTier, sdkOmittedValue) ? this.serviceTier : serviceTier as UsageServiceTierPreset?,
-  );
+  }) =>
+      Usage(
+        cacheCreation: identical(cacheCreation, sdkOmittedValue)
+            ? this.cacheCreation
+            : cacheCreation as CacheCreation?,
+        cacheCreationInputTokens: identical(
+          cacheCreationInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheCreationInputTokens
+            : cacheCreationInputTokens as int?,
+        cacheReadInputTokens: identical(
+          cacheReadInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheReadInputTokens
+            : cacheReadInputTokens as int?,
+        inferenceGeo: identical(inferenceGeo, sdkOmittedValue)
+            ? this.inferenceGeo
+            : inferenceGeo as String?,
+        inputTokens: identical(inputTokens, sdkOmittedValue)
+            ? this.inputTokens
+            : inputTokens as int,
+        outputTokens: identical(outputTokens, sdkOmittedValue)
+            ? this.outputTokens
+            : outputTokens as int,
+        outputTokensDetails: identical(
+          outputTokensDetails,
+          sdkOmittedValue,
+        )
+            ? this.outputTokensDetails
+            : outputTokensDetails as OutputTokensDetails?,
+        serverToolUse: identical(serverToolUse, sdkOmittedValue)
+            ? this.serverToolUse
+            : serverToolUse as ServerToolUsage?,
+        serviceTier: identical(serviceTier, sdkOmittedValue)
+            ? this.serviceTier
+            : serviceTier as UsageServiceTierPreset?,
+      );
 
-  factory Usage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Usage(
-    cacheCreation: json['cache_creation'] != null ? CacheCreation.fromJson(
-      json['cache_creation'] as Map<String, dynamic>
-    ) : null,
-    cacheCreationInputTokens: (json['cache_creation_input_tokens'] as num?)?.toInt(),
-    cacheReadInputTokens: (json['cache_read_input_tokens'] as num?)?.toInt(),
-    inferenceGeo: json['inference_geo'] as String?,
-    inputTokens: sdkRequired<int>((json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
-    outputTokens: sdkRequired<int>((json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
-    outputTokensDetails: json['output_tokens_details'] != null ? OutputTokensDetails.fromJson(
-      json['output_tokens_details'] as Map<String, dynamic>
-    ) : null,
-    serverToolUse: json['server_tool_use'] != null ? ServerToolUsage.fromJson(
-      json['server_tool_use'] as Map<String, dynamic>
-    ) : null,
-    serviceTier: json['service_tier'] != null ? UsageServiceTierPreset.fromJson(json['service_tier'] as String) : null,
-  ), json);
+  factory Usage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Usage(
+        cacheCreation: json['cache_creation'] != null
+            ? CacheCreation.fromJson(
+                json['cache_creation'] as Map<String, dynamic>)
+            : null,
+        cacheCreationInputTokens:
+            (json['cache_creation_input_tokens'] as num?)?.toInt(),
+        cacheReadInputTokens:
+            (json['cache_read_input_tokens'] as num?)?.toInt(),
+        inferenceGeo: json['inference_geo'] as String?,
+        inputTokens: sdkRequired<int>(
+            (json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
+        outputTokens: sdkRequired<int>(
+            (json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
+        outputTokensDetails: json['output_tokens_details'] != null
+            ? OutputTokensDetails.fromJson(
+                json['output_tokens_details'] as Map<String, dynamic>)
+            : null,
+        serverToolUse: json['server_tool_use'] != null
+            ? ServerToolUsage.fromJson(
+                json['server_tool_use'] as Map<String, dynamic>)
+            : null,
+        serviceTier: json['service_tier'] != null
+            ? UsageServiceTierPreset.fromJson(json['service_tier'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cache_creation': cacheCreation?.toJson(),
-    'cache_creation_input_tokens': cacheCreationInputTokens,
-    'cache_read_input_tokens': cacheReadInputTokens,
-    'inference_geo': inferenceGeo,
-    'input_tokens': inputTokens,
-    'output_tokens': outputTokens,
-    'output_tokens_details': outputTokensDetails?.toJson(),
-    'server_tool_use': serverToolUse?.toJson(),
-    'service_tier': serviceTier?.toJson(),
-  };
+        'cache_creation': cacheCreation?.toJson(),
+        'cache_creation_input_tokens': cacheCreationInputTokens,
+        'cache_read_input_tokens': cacheReadInputTokens,
+        'inference_geo': inferenceGeo,
+        'input_tokens': inputTokens,
+        'output_tokens': outputTokens,
+        'output_tokens_details': outputTokensDetails?.toJson(),
+        'server_tool_use': serverToolUse?.toJson(),
+        'service_tier': serviceTier?.toJson(),
+      };
 }

@@ -4,23 +4,26 @@
 part of 'users_beta_true.dart';
 
 final class ListBetaOrganizationsAnalyticsUsersGroupBy {
-
   final String value;
 
   const ListBetaOrganizationsAnalyticsUsersGroupBy._(this.value);
 
   factory ListBetaOrganizationsAnalyticsUsersGroupBy.fromJson(String value) =>
-    ListBetaOrganizationsAnalyticsUsersGroupBy._(value);
+      ListBetaOrganizationsAnalyticsUsersGroupBy._(value);
 
-  static const rbacGroupId = ListBetaOrganizationsAnalyticsUsersGroupBy._('rbac_group_id');
+  static const rbacGroupId =
+      ListBetaOrganizationsAnalyticsUsersGroupBy._('rbac_group_id');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ListBetaOrganizationsAnalyticsUsersGroupBy && other.value == value;
+  bool operator ==(Object other) =>
+      other is ListBetaOrganizationsAnalyticsUsersGroupBy &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

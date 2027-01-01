@@ -3,74 +3,91 @@
 
 part of 'shared_beta_response_text.dart';
 
-sealed class BetaResponseTextEditorCodeExecutionToolResultBlockContent extends SdkUnion {
+sealed class BetaResponseTextEditorCodeExecutionToolResultBlockContent
+    extends SdkUnion {
   const BetaResponseTextEditorCodeExecutionToolResultBlockContent();
-  factory BetaResponseTextEditorCodeExecutionToolResultBlockContent.fromJson(Object? json) {
+  factory BetaResponseTextEditorCodeExecutionToolResultBlockContent.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaResponseTextEditorCodeExecutionToolResultBlockContent>(json, [
+      final closest = sdkClosestMember<
+          BetaResponseTextEditorCodeExecutionToolResultBlockContent>(json, [
         () => BetaResponseTextEditorCodeExecutionToolResultBlockContentError(
-          BetaResponseTextEditorCodeExecutionToolResultError.fromJson(json)
-        ),
+            BetaResponseTextEditorCodeExecutionToolResultError.fromJson(json)),
         () => BetaResponseTextEditorCodeExecutionToolResultBlockContentView(
-          BetaResponseTextEditorCodeExecutionViewResultBlock.fromJson(json)
-        ),
+            BetaResponseTextEditorCodeExecutionViewResultBlock.fromJson(json)),
         () => BetaResponseTextEditorCodeExecutionToolResultBlockContentCreate(
-          BetaResponseTextEditorCodeExecutionCreateResultBlock.fromJson(json)
-        ),
-        () => BetaResponseTextEditorCodeExecutionToolResultBlockContentStrReplace(
-          BetaResponseTextEditorCodeExecutionStrReplaceResultBlock.fromJson(json)
-        ),
+            BetaResponseTextEditorCodeExecutionCreateResultBlock.fromJson(
+                json)),
+        () =>
+            BetaResponseTextEditorCodeExecutionToolResultBlockContentStrReplace(
+                BetaResponseTextEditorCodeExecutionStrReplaceResultBlock
+                    .fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "text_editor_code_execution_tool_result_error",
-        "text_editor_code_execution_view_result",
-        "text_editor_code_execution_create_result",
-        "text_editor_code_execution_str_replace_result",
-      }.contains(json["type"])
-    ) {
-      return UnknownBetaResponseTextEditorCodeExecutionToolResultBlockContent(json);
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "text_editor_code_execution_tool_result_error",
+          "text_editor_code_execution_view_result",
+          "text_editor_code_execution_create_result",
+          "text_editor_code_execution_str_replace_result",
+        }.contains(json["type"])) {
+      return UnknownBetaResponseTextEditorCodeExecutionToolResultBlockContent(
+          json);
     }
-    throw FormatException("No variant matched for BetaResponseTextEditorCodeExecutionToolResultBlockContent");
+    throw FormatException(
+        "No variant matched for BetaResponseTextEditorCodeExecutionToolResultBlockContent");
   }
 }
 
 final class BetaResponseTextEditorCodeExecutionToolResultBlockContentError
-  extends BetaResponseTextEditorCodeExecutionToolResultBlockContent {
+    extends BetaResponseTextEditorCodeExecutionToolResultBlockContent {
   final BetaResponseTextEditorCodeExecutionToolResultError value;
-  const BetaResponseTextEditorCodeExecutionToolResultBlockContentError(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponseTextEditorCodeExecutionToolResultBlockContentError(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponseTextEditorCodeExecutionToolResultBlockContentView
-  extends BetaResponseTextEditorCodeExecutionToolResultBlockContent {
+    extends BetaResponseTextEditorCodeExecutionToolResultBlockContent {
   final BetaResponseTextEditorCodeExecutionViewResultBlock value;
-  const BetaResponseTextEditorCodeExecutionToolResultBlockContentView(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponseTextEditorCodeExecutionToolResultBlockContentView(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponseTextEditorCodeExecutionToolResultBlockContentCreate
-  extends BetaResponseTextEditorCodeExecutionToolResultBlockContent {
+    extends BetaResponseTextEditorCodeExecutionToolResultBlockContent {
   final BetaResponseTextEditorCodeExecutionCreateResultBlock value;
-  const BetaResponseTextEditorCodeExecutionToolResultBlockContentCreate(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponseTextEditorCodeExecutionToolResultBlockContentCreate(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponseTextEditorCodeExecutionToolResultBlockContentStrReplace
-  extends BetaResponseTextEditorCodeExecutionToolResultBlockContent {
+    extends BetaResponseTextEditorCodeExecutionToolResultBlockContent {
   final BetaResponseTextEditorCodeExecutionStrReplaceResultBlock value;
-  const BetaResponseTextEditorCodeExecutionToolResultBlockContentStrReplace(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponseTextEditorCodeExecutionToolResultBlockContentStrReplace(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaResponseTextEditorCodeExecutionToolResultBlockContent] whose `type` names no branch this SDK knows, kept as
 /// received.
 final class UnknownBetaResponseTextEditorCodeExecutionToolResultBlockContent
-  extends BetaResponseTextEditorCodeExecutionToolResultBlockContent {
+    extends BetaResponseTextEditorCodeExecutionToolResultBlockContent {
   final Map<String, dynamic> raw;
-  const UnknownBetaResponseTextEditorCodeExecutionToolResultBlockContent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  const UnknownBetaResponseTextEditorCodeExecutionToolResultBlockContent(
+      this.raw);
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

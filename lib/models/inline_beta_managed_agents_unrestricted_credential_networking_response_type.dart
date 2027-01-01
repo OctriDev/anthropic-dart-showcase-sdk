@@ -7,16 +7,23 @@ part of 'inline.dart';
 enum BetaManagedAgentsUnrestrictedCredentialNetworkingResponseType {
   unrestricted;
 
-  static BetaManagedAgentsUnrestrictedCredentialNetworkingResponseType fromJson(String value) {
+  static BetaManagedAgentsUnrestrictedCredentialNetworkingResponseType fromJson(
+      String value) {
     switch (value) {
-      case 'unrestricted': return BetaManagedAgentsUnrestrictedCredentialNetworkingResponseType.unrestricted;
-      default: throw ArgumentError('Unknown BetaManagedAgentsUnrestrictedCredentialNetworkingResponseType: $value');
+      case 'unrestricted':
+        return BetaManagedAgentsUnrestrictedCredentialNetworkingResponseType
+            .unrestricted;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsUnrestrictedCredentialNetworkingResponseType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsUnrestrictedCredentialNetworkingResponseType.unrestricted: return 'unrestricted';
+      case BetaManagedAgentsUnrestrictedCredentialNetworkingResponseType
+            .unrestricted:
+        return 'unrestricted';
     }
   }
 
@@ -29,14 +36,18 @@ enum BetaManagedAgentsURLDocumentSourceType {
 
   static BetaManagedAgentsURLDocumentSourceType fromJson(String value) {
     switch (value) {
-      case 'url': return BetaManagedAgentsURLDocumentSourceType.url;
-      default: throw ArgumentError('Unknown BetaManagedAgentsURLDocumentSourceType: $value');
+      case 'url':
+        return BetaManagedAgentsURLDocumentSourceType.url;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsURLDocumentSourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsURLDocumentSourceType.url: return 'url';
+      case BetaManagedAgentsURLDocumentSourceType.url:
+        return 'url';
     }
   }
 
@@ -49,14 +60,18 @@ enum BetaManagedAgentsURLImageSourceType {
 
   static BetaManagedAgentsURLImageSourceType fromJson(String value) {
     switch (value) {
-      case 'url': return BetaManagedAgentsURLImageSourceType.url;
-      default: throw ArgumentError('Unknown BetaManagedAgentsURLImageSourceType: $value');
+      case 'url':
+        return BetaManagedAgentsURLImageSourceType.url;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsURLImageSourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsURLImageSourceType.url: return 'url';
+      case BetaManagedAgentsURLImageSourceType.url:
+        return 'url';
     }
   }
 
@@ -69,14 +84,18 @@ enum BetaManagedAgentsURLMCPServerParamsType {
 
   static BetaManagedAgentsURLMCPServerParamsType fromJson(String value) {
     switch (value) {
-      case 'url': return BetaManagedAgentsURLMCPServerParamsType.url;
-      default: throw ArgumentError('Unknown BetaManagedAgentsURLMCPServerParamsType: $value');
+      case 'url':
+        return BetaManagedAgentsURLMCPServerParamsType.url;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsURLMCPServerParamsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsURLMCPServerParamsType.url: return 'url';
+      case BetaManagedAgentsURLMCPServerParamsType.url:
+        return 'url';
     }
   }
 
@@ -89,14 +108,17 @@ enum BetaManagedAgentsUserActorType {
 
   static BetaManagedAgentsUserActorType fromJson(String value) {
     switch (value) {
-      case 'user_actor': return BetaManagedAgentsUserActorType.userActor;
-      default: throw ArgumentError('Unknown BetaManagedAgentsUserActorType: $value');
+      case 'user_actor':
+        return BetaManagedAgentsUserActorType.userActor;
+      default:
+        throw ArgumentError('Unknown BetaManagedAgentsUserActorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsUserActorType.userActor: return 'user_actor';
+      case BetaManagedAgentsUserActorType.userActor:
+        return 'user_actor';
     }
   }
 
@@ -109,14 +131,19 @@ enum BetaManagedAgentsUserCustomToolResultEventType {
 
   static BetaManagedAgentsUserCustomToolResultEventType fromJson(String value) {
     switch (value) {
-      case 'user.custom_tool_result': return BetaManagedAgentsUserCustomToolResultEventType.userCustomToolResult;
-      default: throw ArgumentError('Unknown BetaManagedAgentsUserCustomToolResultEventType: $value');
+      case 'user.custom_tool_result':
+        return BetaManagedAgentsUserCustomToolResultEventType
+            .userCustomToolResult;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsUserCustomToolResultEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsUserCustomToolResultEventType.userCustomToolResult: return 'user.custom_tool_result';
+      case BetaManagedAgentsUserCustomToolResultEventType.userCustomToolResult:
+        return 'user.custom_tool_result';
     }
   }
 
@@ -127,16 +154,23 @@ enum BetaManagedAgentsUserCustomToolResultEventType {
 enum BetaManagedAgentsUserCustomToolResultEventParamsType {
   userCustomToolResult;
 
-  static BetaManagedAgentsUserCustomToolResultEventParamsType fromJson(String value) {
+  static BetaManagedAgentsUserCustomToolResultEventParamsType fromJson(
+      String value) {
     switch (value) {
-      case 'user.custom_tool_result': return BetaManagedAgentsUserCustomToolResultEventParamsType.userCustomToolResult;
-      default: throw ArgumentError('Unknown BetaManagedAgentsUserCustomToolResultEventParamsType: $value');
+      case 'user.custom_tool_result':
+        return BetaManagedAgentsUserCustomToolResultEventParamsType
+            .userCustomToolResult;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsUserCustomToolResultEventParamsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsUserCustomToolResultEventParamsType.userCustomToolResult: return 'user.custom_tool_result';
+      case BetaManagedAgentsUserCustomToolResultEventParamsType
+            .userCustomToolResult:
+        return 'user.custom_tool_result';
     }
   }
 
@@ -149,14 +183,18 @@ enum BetaManagedAgentsUserDefineOutcomeEventType {
 
   static BetaManagedAgentsUserDefineOutcomeEventType fromJson(String value) {
     switch (value) {
-      case 'user.define_outcome': return BetaManagedAgentsUserDefineOutcomeEventType.userDefineOutcome;
-      default: throw ArgumentError('Unknown BetaManagedAgentsUserDefineOutcomeEventType: $value');
+      case 'user.define_outcome':
+        return BetaManagedAgentsUserDefineOutcomeEventType.userDefineOutcome;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsUserDefineOutcomeEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsUserDefineOutcomeEventType.userDefineOutcome: return 'user.define_outcome';
+      case BetaManagedAgentsUserDefineOutcomeEventType.userDefineOutcome:
+        return 'user.define_outcome';
     }
   }
 
@@ -167,16 +205,22 @@ enum BetaManagedAgentsUserDefineOutcomeEventType {
 enum BetaManagedAgentsUserDefineOutcomeEventParamsType {
   userDefineOutcome;
 
-  static BetaManagedAgentsUserDefineOutcomeEventParamsType fromJson(String value) {
+  static BetaManagedAgentsUserDefineOutcomeEventParamsType fromJson(
+      String value) {
     switch (value) {
-      case 'user.define_outcome': return BetaManagedAgentsUserDefineOutcomeEventParamsType.userDefineOutcome;
-      default: throw ArgumentError('Unknown BetaManagedAgentsUserDefineOutcomeEventParamsType: $value');
+      case 'user.define_outcome':
+        return BetaManagedAgentsUserDefineOutcomeEventParamsType
+            .userDefineOutcome;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsUserDefineOutcomeEventParamsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsUserDefineOutcomeEventParamsType.userDefineOutcome: return 'user.define_outcome';
+      case BetaManagedAgentsUserDefineOutcomeEventParamsType.userDefineOutcome:
+        return 'user.define_outcome';
     }
   }
 
@@ -189,14 +233,18 @@ enum BetaManagedAgentsUserInterruptEventType {
 
   static BetaManagedAgentsUserInterruptEventType fromJson(String value) {
     switch (value) {
-      case 'user.interrupt': return BetaManagedAgentsUserInterruptEventType.userInterrupt;
-      default: throw ArgumentError('Unknown BetaManagedAgentsUserInterruptEventType: $value');
+      case 'user.interrupt':
+        return BetaManagedAgentsUserInterruptEventType.userInterrupt;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsUserInterruptEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsUserInterruptEventType.userInterrupt: return 'user.interrupt';
+      case BetaManagedAgentsUserInterruptEventType.userInterrupt:
+        return 'user.interrupt';
     }
   }
 
@@ -209,14 +257,18 @@ enum BetaManagedAgentsUserInterruptEventParamsType {
 
   static BetaManagedAgentsUserInterruptEventParamsType fromJson(String value) {
     switch (value) {
-      case 'user.interrupt': return BetaManagedAgentsUserInterruptEventParamsType.userInterrupt;
-      default: throw ArgumentError('Unknown BetaManagedAgentsUserInterruptEventParamsType: $value');
+      case 'user.interrupt':
+        return BetaManagedAgentsUserInterruptEventParamsType.userInterrupt;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsUserInterruptEventParamsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsUserInterruptEventParamsType.userInterrupt: return 'user.interrupt';
+      case BetaManagedAgentsUserInterruptEventParamsType.userInterrupt:
+        return 'user.interrupt';
     }
   }
 
@@ -230,14 +282,18 @@ enum BetaManagedAgentsUserLocationType {
 
   static BetaManagedAgentsUserLocationType fromJson(String value) {
     switch (value) {
-      case 'approximate': return BetaManagedAgentsUserLocationType.approximate;
-      default: throw ArgumentError('Unknown BetaManagedAgentsUserLocationType: $value');
+      case 'approximate':
+        return BetaManagedAgentsUserLocationType.approximate;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsUserLocationType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsUserLocationType.approximate: return 'approximate';
+      case BetaManagedAgentsUserLocationType.approximate:
+        return 'approximate';
     }
   }
 
@@ -250,14 +306,18 @@ enum BetaManagedAgentsUserMessageEventType {
 
   static BetaManagedAgentsUserMessageEventType fromJson(String value) {
     switch (value) {
-      case 'user.message': return BetaManagedAgentsUserMessageEventType.userMessage;
-      default: throw ArgumentError('Unknown BetaManagedAgentsUserMessageEventType: $value');
+      case 'user.message':
+        return BetaManagedAgentsUserMessageEventType.userMessage;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsUserMessageEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsUserMessageEventType.userMessage: return 'user.message';
+      case BetaManagedAgentsUserMessageEventType.userMessage:
+        return 'user.message';
     }
   }
 
@@ -270,14 +330,18 @@ enum BetaManagedAgentsUserMessageEventParamsType {
 
   static BetaManagedAgentsUserMessageEventParamsType fromJson(String value) {
     switch (value) {
-      case 'user.message': return BetaManagedAgentsUserMessageEventParamsType.userMessage;
-      default: throw ArgumentError('Unknown BetaManagedAgentsUserMessageEventParamsType: $value');
+      case 'user.message':
+        return BetaManagedAgentsUserMessageEventParamsType.userMessage;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsUserMessageEventParamsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsUserMessageEventParamsType.userMessage: return 'user.message';
+      case BetaManagedAgentsUserMessageEventParamsType.userMessage:
+        return 'user.message';
     }
   }
 

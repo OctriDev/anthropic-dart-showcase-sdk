@@ -13,6 +13,7 @@ class BetaSessionsNamespace {
     threads = BetaSessionsThreadsNamespace(config);
     resources = BetaSessionsResourcesNamespace(config);
   }
+
   /// Creates a session using an agent and an environment, with optional resources, credentials, events, and a spend
   /// budget. Provide `agent` and `environment_id`; use `initial_events` to send events as the session is created, or
   /// omit it to create the session without initial events. The response contains the created session and its initial
@@ -203,5 +204,4 @@ class BetaSessionsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

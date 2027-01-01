@@ -9,24 +9,33 @@ class URLPDFSource implements SdkJsonModel {
 
   const URLPDFSource({required this.type, required this.url});
 
-  URLPDFSource Function({URLPDFSourceType type, String url}) get copyWith => _copyWith;
+  URLPDFSource Function({URLPDFSourceType type, String url}) get copyWith =>
+      _copyWith;
 
-  URLPDFSource _copyWith({Object? type = sdkOmittedValue, Object? url = sdkOmittedValue}) => URLPDFSource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as URLPDFSourceType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  URLPDFSource _copyWith(
+          {Object? type = sdkOmittedValue, Object? url = sdkOmittedValue}) =>
+      URLPDFSource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as URLPDFSourceType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory URLPDFSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(URLPDFSource(
-    type: sdkRequired<URLPDFSourceType>(
-      json['type'] != null ? URLPDFSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory URLPDFSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      URLPDFSource(
+        type: sdkRequired<URLPDFSourceType>(
+          json['type'] != null
+              ? URLPDFSourceType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'url': url,
-  };
+        'type': type.toJson(),
+        'url': url,
+      };
 }

@@ -9,48 +9,61 @@ sealed class BetaManagedAgentsSessionResource extends SdkUnion {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaManagedAgentsSessionResource>(json, [
         () => BetaManagedAgentsSessionResourceGitHubRepository(
-          BetaManagedAgentsGitHubRepositoryResource.fromJson(json)
-        ),
-        () => BetaManagedAgentsSessionResourceFile(BetaManagedAgentsFileResource.fromJson(json)),
-        () => BetaManagedAgentsSessionResourceMemoryStore(BetaManagedAgentsMemoryStoreResource.fromJson(json)),
+            BetaManagedAgentsGitHubRepositoryResource.fromJson(json)),
+        () => BetaManagedAgentsSessionResourceFile(
+            BetaManagedAgentsFileResource.fromJson(json)),
+        () => BetaManagedAgentsSessionResourceMemoryStore(
+            BetaManagedAgentsMemoryStoreResource.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "github_repository",
-        "file",
-        "memory_store",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "github_repository",
+          "file",
+          "memory_store",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsSessionResource(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsSessionResource");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsSessionResource");
   }
 }
 
-final class BetaManagedAgentsSessionResourceGitHubRepository extends BetaManagedAgentsSessionResource {
+final class BetaManagedAgentsSessionResourceGitHubRepository
+    extends BetaManagedAgentsSessionResource {
   final BetaManagedAgentsGitHubRepositoryResource value;
   const BetaManagedAgentsSessionResourceGitHubRepository(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsSessionResourceFile extends BetaManagedAgentsSessionResource {
+final class BetaManagedAgentsSessionResourceFile
+    extends BetaManagedAgentsSessionResource {
   final BetaManagedAgentsFileResource value;
   const BetaManagedAgentsSessionResourceFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsSessionResourceMemoryStore extends BetaManagedAgentsSessionResource {
+final class BetaManagedAgentsSessionResourceMemoryStore
+    extends BetaManagedAgentsSessionResource {
   final BetaManagedAgentsMemoryStoreResource value;
   const BetaManagedAgentsSessionResourceMemoryStore(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsSessionResource] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsSessionResource extends BetaManagedAgentsSessionResource {
+final class UnknownBetaManagedAgentsSessionResource
+    extends BetaManagedAgentsSessionResource {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsSessionResource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -6,24 +6,32 @@ part of 'shared_beta_managed_agents.dart';
 sealed class BetaManagedAgentsCustomSkillParamsVersion extends SdkUnion {
   const BetaManagedAgentsCustomSkillParamsVersion();
   factory BetaManagedAgentsCustomSkillParamsVersion.fromJson(Object? json) {
-    if (json is String) { return BetaManagedAgentsCustomSkillParamsVersionString(json); }
-    throw FormatException("No variant matched for BetaManagedAgentsCustomSkillParamsVersion");
+    if (json is String) {
+      return BetaManagedAgentsCustomSkillParamsVersionString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsCustomSkillParamsVersion");
   }
 }
 
-final class BetaManagedAgentsCustomSkillParamsVersionString extends BetaManagedAgentsCustomSkillParamsVersion {
+final class BetaManagedAgentsCustomSkillParamsVersionString
+    extends BetaManagedAgentsCustomSkillParamsVersion {
   final String value;
   const BetaManagedAgentsCustomSkillParamsVersionString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// A user-created custom skill.
 class BetaManagedAgentsCustomSkillParams implements SdkJsonModel {
   final BetaManagedAgentsCustomSkillParamsType type;
+
   /// Tagged ID of the custom skill (e.g., "skill_01XJ5...").
   final String skillId;
+
   /// Version to pin. Defaults to latest if omitted.
   final String? version;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -44,28 +52,42 @@ class BetaManagedAgentsCustomSkillParams implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? skillId = sdkOmittedValue,
     Object? version = sdkOmittedValue,
-  }) => BetaManagedAgentsCustomSkillParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsCustomSkillParamsType,
-    skillId: identical(skillId, sdkOmittedValue) ? this.skillId : skillId as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    clear: clear,
-  );
+  }) =>
+      BetaManagedAgentsCustomSkillParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsCustomSkillParamsType,
+        skillId: identical(skillId, sdkOmittedValue)
+            ? this.skillId
+            : skillId as String,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        clear: clear,
+      );
 
-  factory BetaManagedAgentsCustomSkillParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsCustomSkillParams(
-    type: sdkRequired<BetaManagedAgentsCustomSkillParamsType>(
-      json['type'] != null ? BetaManagedAgentsCustomSkillParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    skillId: sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
-    version: json['version'] as String?,
-  ), json);
+  factory BetaManagedAgentsCustomSkillParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsCustomSkillParams(
+            type: sdkRequired<BetaManagedAgentsCustomSkillParamsType>(
+              json['type'] != null
+                  ? BetaManagedAgentsCustomSkillParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            skillId:
+                sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
+            version: json['version'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'version'}),
-    'type': type.toJson(),
-    'skill_id': skillId,
-    if (version case final value?) 'version': value,
-  };
+        ...sdkClearedFields(clear, const {'version'}),
+        'type': type.toJson(),
+        'skill_id': skillId,
+        if (version case final value?) 'version': value,
+      };
 }

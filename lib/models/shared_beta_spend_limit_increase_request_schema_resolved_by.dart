@@ -7,44 +7,55 @@ sealed class BetaSpendLimitIncreaseRequestSchemaResolvedBy extends SdkUnion {
   const BetaSpendLimitIncreaseRequestSchemaResolvedBy();
   factory BetaSpendLimitIncreaseRequestSchemaResolvedBy.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaSpendLimitIncreaseRequestSchemaResolvedBy>(json, [
-        () => BetaSpendLimitIncreaseRequestSchemaResolvedByUserActor(BetaUserActorSchema.fromJson(json)),
+      final closest =
+          sdkClosestMember<BetaSpendLimitIncreaseRequestSchemaResolvedBy>(
+              json, [
+        () => BetaSpendLimitIncreaseRequestSchemaResolvedByUserActor(
+            BetaUserActorSchema.fromJson(json)),
         () => BetaSpendLimitIncreaseRequestSchemaResolvedByScopedApiKeyActor(
-          BetaScopedApiKeyActorSchema.fromJson(json)
-        ),
+            BetaScopedApiKeyActorSchema.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "scoped_api_key_actor",
-        "user_actor",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "scoped_api_key_actor",
+          "user_actor",
+        }.contains(json["type"])) {
       return UnknownBetaSpendLimitIncreaseRequestSchemaResolvedBy(json);
     }
-    throw FormatException("No variant matched for BetaSpendLimitIncreaseRequestSchemaResolvedBy");
+    throw FormatException(
+        "No variant matched for BetaSpendLimitIncreaseRequestSchemaResolvedBy");
   }
 }
 
 final class BetaSpendLimitIncreaseRequestSchemaResolvedByUserActor
-  extends BetaSpendLimitIncreaseRequestSchemaResolvedBy {
+    extends BetaSpendLimitIncreaseRequestSchemaResolvedBy {
   final BetaUserActorSchema value;
   const BetaSpendLimitIncreaseRequestSchemaResolvedByUserActor(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaSpendLimitIncreaseRequestSchemaResolvedByScopedApiKeyActor
-  extends BetaSpendLimitIncreaseRequestSchemaResolvedBy {
+    extends BetaSpendLimitIncreaseRequestSchemaResolvedBy {
   final BetaScopedApiKeyActorSchema value;
-  const BetaSpendLimitIncreaseRequestSchemaResolvedByScopedApiKeyActor(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaSpendLimitIncreaseRequestSchemaResolvedByScopedApiKeyActor(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaSpendLimitIncreaseRequestSchemaResolvedBy] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaSpendLimitIncreaseRequestSchemaResolvedBy extends BetaSpendLimitIncreaseRequestSchemaResolvedBy {
+final class UnknownBetaSpendLimitIncreaseRequestSchemaResolvedBy
+    extends BetaSpendLimitIncreaseRequestSchemaResolvedBy {
   final Map<String, dynamic> raw;
   const UnknownBetaSpendLimitIncreaseRequestSchemaResolvedBy(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

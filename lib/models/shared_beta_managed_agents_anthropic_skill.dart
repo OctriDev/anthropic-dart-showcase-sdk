@@ -9,7 +9,8 @@ class BetaManagedAgentsAnthropicSkill implements SdkJsonModel {
   final String skillId;
   final String version;
 
-  const BetaManagedAgentsAnthropicSkill({required this.type, required this.skillId, required this.version});
+  const BetaManagedAgentsAnthropicSkill(
+      {required this.type, required this.skillId, required this.version});
 
   BetaManagedAgentsAnthropicSkill Function({
     BetaManagedAgentsAnthropicSkillType type,
@@ -21,26 +22,39 @@ class BetaManagedAgentsAnthropicSkill implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? skillId = sdkOmittedValue,
     Object? version = sdkOmittedValue,
-  }) => BetaManagedAgentsAnthropicSkill(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsAnthropicSkillType,
-    skillId: identical(skillId, sdkOmittedValue) ? this.skillId : skillId as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String,
-  );
+  }) =>
+      BetaManagedAgentsAnthropicSkill(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsAnthropicSkillType,
+        skillId: identical(skillId, sdkOmittedValue)
+            ? this.skillId
+            : skillId as String,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String,
+      );
 
   factory BetaManagedAgentsAnthropicSkill.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsAnthropicSkill(
-    type: sdkRequired<BetaManagedAgentsAnthropicSkillType>(
-      json['type'] != null ? BetaManagedAgentsAnthropicSkillType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    skillId: sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
-    version: sdkRequired<String>(json['version'] as String?, 'version'),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsAnthropicSkill(
+            type: sdkRequired<BetaManagedAgentsAnthropicSkillType>(
+              json['type'] != null
+                  ? BetaManagedAgentsAnthropicSkillType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            skillId:
+                sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
+            version: sdkRequired<String>(json['version'] as String?, 'version'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'skill_id': skillId,
-    'version': version,
-  };
+        'type': type.toJson(),
+        'skill_id': skillId,
+        'version': version,
+      };
 }

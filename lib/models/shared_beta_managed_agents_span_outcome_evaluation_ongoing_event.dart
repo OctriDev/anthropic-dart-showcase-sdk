@@ -6,14 +6,19 @@ part of 'shared_beta_managed_agents.dart';
 /// Periodic heartbeat emitted while an outcome evaluation cycle is in progress. Distinguishes 'evaluation is actively
 /// running' from 'evaluation is stuck' between the corresponding `span.outcome_evaluation_start` and
 /// `span.outcome_evaluation_end` events.
-class BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent implements SdkJsonModel {
+class BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent
+    implements SdkJsonModel {
   final BetaManagedAgentsSpanOutcomeEvaluationOngoingEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// Timestamp when this heartbeat was emitted.
   final String processedAt;
+
   /// 0-indexed revision cycle, matching the corresponding `span.outcome_evaluation_start`.
   final int iteration;
+
   /// The `outc_` ID of the outcome being evaluated.
   final String outcomeId;
 
@@ -39,34 +44,51 @@ class BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent implements SdkJsonModel
     Object? processedAt = sdkOmittedValue,
     Object? iteration = sdkOmittedValue,
     Object? outcomeId = sdkOmittedValue,
-  }) => BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSpanOutcomeEvaluationOngoingEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String,
-    iteration: identical(iteration, sdkOmittedValue) ? this.iteration : iteration as int,
-    outcomeId: identical(outcomeId, sdkOmittedValue) ? this.outcomeId : outcomeId as String,
-  );
+  }) =>
+      BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSpanOutcomeEvaluationOngoingEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String,
+        iteration: identical(iteration, sdkOmittedValue)
+            ? this.iteration
+            : iteration as int,
+        outcomeId: identical(outcomeId, sdkOmittedValue)
+            ? this.outcomeId
+            : outcomeId as String,
+      );
 
-  factory BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent(
-    type: sdkRequired<BetaManagedAgentsSpanOutcomeEvaluationOngoingEventType>(
-      json['type'] != null
-        ? BetaManagedAgentsSpanOutcomeEvaluationOngoingEventType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    processedAt: sdkRequired<String>(json['processed_at'] as String?, 'processed_at'),
-    iteration: sdkRequired<int>((json['iteration'] as num?)?.toInt(), 'iteration'),
-    outcomeId: sdkRequired<String>(json['outcome_id'] as String?, 'outcome_id'),
-  ), json);
+  factory BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent(
+            type: sdkRequired<
+                BetaManagedAgentsSpanOutcomeEvaluationOngoingEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSpanOutcomeEvaluationOngoingEventType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            processedAt: sdkRequired<String>(
+                json['processed_at'] as String?, 'processed_at'),
+            iteration: sdkRequired<int>(
+                (json['iteration'] as num?)?.toInt(), 'iteration'),
+            outcomeId: sdkRequired<String>(
+                json['outcome_id'] as String?, 'outcome_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'processed_at': processedAt,
-    'iteration': iteration,
-    'outcome_id': outcomeId,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'processed_at': processedAt,
+        'iteration': iteration,
+        'outcome_id': outcomeId,
+      };
 }

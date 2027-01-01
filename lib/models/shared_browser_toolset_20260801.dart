@@ -7,27 +7,36 @@ sealed class BrowserToolset20260801CacheControl extends SdkUnion {
   const BrowserToolset20260801CacheControl();
   factory BrowserToolset20260801CacheControl.fromJson(Object? json) {
     try {
-      return BrowserToolset20260801CacheControlEphemeral(CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
+      return BrowserToolset20260801CacheControlEphemeral(
+          CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownBrowserToolset20260801CacheControl(json);
     }
-    throw FormatException("No variant matched for BrowserToolset20260801CacheControl");
+    throw FormatException(
+        "No variant matched for BrowserToolset20260801CacheControl");
   }
 }
 
-final class BrowserToolset20260801CacheControlEphemeral extends BrowserToolset20260801CacheControl {
+final class BrowserToolset20260801CacheControlEphemeral
+    extends BrowserToolset20260801CacheControl {
   final CacheControlEphemeral value;
   const BrowserToolset20260801CacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BrowserToolset20260801CacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBrowserToolset20260801CacheControl extends BrowserToolset20260801CacheControl {
+final class UnknownBrowserToolset20260801CacheControl
+    extends BrowserToolset20260801CacheControl {
   final Map<String, dynamic> raw;
   const UnknownBrowserToolset20260801CacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// The browser toolset: a single ``tools[]`` entry (carrying no
@@ -37,14 +46,20 @@ final class UnknownBrowserToolset20260801CacheControl extends BrowserToolset2026
 class BrowserToolset20260801 implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
+
   /// Sparse per-member overrides, keyed by member name. Absent, null, and {} are equivalent; a member's defaults apply
   /// wherever its key is absent.
   final BrowserToolsetConfigs? configs;
   final BrowserToolset20260801Type type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BrowserToolset20260801({this.cacheControl, this.configs, required this.type, this.clear = const {}});
+  const BrowserToolset20260801(
+      {this.cacheControl,
+      this.configs,
+      required this.type,
+      this.clear = const {}});
 
   BrowserToolset20260801 Function({
     CacheControlEphemeral? cacheControl,
@@ -56,29 +71,45 @@ class BrowserToolset20260801 implements SdkJsonModel {
     Object? cacheControl = sdkOmittedValue,
     Object? configs = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BrowserToolset20260801(
-    cacheControl: identical(cacheControl, sdkOmittedValue) ? this.cacheControl : cacheControl as CacheControlEphemeral?,
-    configs: identical(configs, sdkOmittedValue) ? this.configs : configs as BrowserToolsetConfigs?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BrowserToolset20260801Type,
-    clear: clear,
-  );
+  }) =>
+      BrowserToolset20260801(
+        cacheControl: identical(cacheControl, sdkOmittedValue)
+            ? this.cacheControl
+            : cacheControl as CacheControlEphemeral?,
+        configs: identical(configs, sdkOmittedValue)
+            ? this.configs
+            : configs as BrowserToolsetConfigs?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BrowserToolset20260801Type,
+        clear: clear,
+      );
 
-  factory BrowserToolset20260801.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BrowserToolset20260801(
-    cacheControl: json['cache_control'] != null ? CacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    configs: json['configs'] != null ? BrowserToolsetConfigs.fromJson(json['configs'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BrowserToolset20260801Type>(
-      json['type'] != null ? BrowserToolset20260801Type.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BrowserToolset20260801.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BrowserToolset20260801(
+            cacheControl: json['cache_control'] != null
+                ? CacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            configs: json['configs'] != null
+                ? BrowserToolsetConfigs.fromJson(
+                    json['configs'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BrowserToolset20260801Type>(
+              json['type'] != null
+                  ? BrowserToolset20260801Type.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control', 'configs'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (configs case final value?) 'configs': value.toJson(),
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control', 'configs'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (configs case final value?) 'configs': value.toJson(),
+        'type': type.toJson(),
+      };
 }

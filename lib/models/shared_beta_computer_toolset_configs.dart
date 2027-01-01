@@ -27,6 +27,7 @@ class BetaComputerToolsetConfigs implements SdkJsonModel {
   final BetaComputerTypeConfig? type;
   final BetaComputerWaitConfig? wait;
   final BetaComputerZoomConfig? zoom;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -89,132 +90,197 @@ class BetaComputerToolsetConfigs implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? wait = sdkOmittedValue,
     Object? zoom = sdkOmittedValue,
-  }) => BetaComputerToolsetConfigs(
-    cursorPosition: identical(
-      cursorPosition,
-      sdkOmittedValue,
-    ) ? this.cursorPosition : cursorPosition as BetaComputerCursorPositionConfig?,
-    doubleClick: identical(
-      doubleClick,
-      sdkOmittedValue,
-    ) ? this.doubleClick : doubleClick as BetaComputerDoubleClickConfig?,
-    holdKey: identical(holdKey, sdkOmittedValue) ? this.holdKey : holdKey as BetaComputerHoldKeyConfig?,
-    key: identical(key, sdkOmittedValue) ? this.key : key as BetaComputerKeyConfig?,
-    leftClick: identical(leftClick, sdkOmittedValue) ? this.leftClick : leftClick as BetaComputerLeftClickConfig?,
-    leftClickDrag: identical(
-      leftClickDrag,
-      sdkOmittedValue,
-    ) ? this.leftClickDrag : leftClickDrag as BetaComputerLeftClickDragConfig?,
-    leftMouseDown: identical(
-      leftMouseDown,
-      sdkOmittedValue,
-    ) ? this.leftMouseDown : leftMouseDown as BetaComputerLeftMouseDownConfig?,
-    leftMouseUp: identical(
-      leftMouseUp,
-      sdkOmittedValue,
-    ) ? this.leftMouseUp : leftMouseUp as BetaComputerLeftMouseUpConfig?,
-    middleClick: identical(
-      middleClick,
-      sdkOmittedValue,
-    ) ? this.middleClick : middleClick as BetaComputerMiddleClickConfig?,
-    mouseMove: identical(mouseMove, sdkOmittedValue) ? this.mouseMove : mouseMove as BetaComputerMouseMoveConfig?,
-    rightClick: identical(rightClick, sdkOmittedValue) ? this.rightClick : rightClick as BetaComputerRightClickConfig?,
-    screenshot: identical(screenshot, sdkOmittedValue) ? this.screenshot : screenshot as BetaComputerScreenshotConfig?,
-    scroll: identical(scroll, sdkOmittedValue) ? this.scroll : scroll as BetaComputerScrollConfig?,
-    tripleClick: identical(
-      tripleClick,
-      sdkOmittedValue,
-    ) ? this.tripleClick : tripleClick as BetaComputerTripleClickConfig?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaComputerTypeConfig?,
-    wait: identical(wait, sdkOmittedValue) ? this.wait : wait as BetaComputerWaitConfig?,
-    zoom: identical(zoom, sdkOmittedValue) ? this.zoom : zoom as BetaComputerZoomConfig?,
-    clear: clear,
-  );
+  }) =>
+      BetaComputerToolsetConfigs(
+        cursorPosition: identical(
+          cursorPosition,
+          sdkOmittedValue,
+        )
+            ? this.cursorPosition
+            : cursorPosition as BetaComputerCursorPositionConfig?,
+        doubleClick: identical(
+          doubleClick,
+          sdkOmittedValue,
+        )
+            ? this.doubleClick
+            : doubleClick as BetaComputerDoubleClickConfig?,
+        holdKey: identical(holdKey, sdkOmittedValue)
+            ? this.holdKey
+            : holdKey as BetaComputerHoldKeyConfig?,
+        key: identical(key, sdkOmittedValue)
+            ? this.key
+            : key as BetaComputerKeyConfig?,
+        leftClick: identical(leftClick, sdkOmittedValue)
+            ? this.leftClick
+            : leftClick as BetaComputerLeftClickConfig?,
+        leftClickDrag: identical(
+          leftClickDrag,
+          sdkOmittedValue,
+        )
+            ? this.leftClickDrag
+            : leftClickDrag as BetaComputerLeftClickDragConfig?,
+        leftMouseDown: identical(
+          leftMouseDown,
+          sdkOmittedValue,
+        )
+            ? this.leftMouseDown
+            : leftMouseDown as BetaComputerLeftMouseDownConfig?,
+        leftMouseUp: identical(
+          leftMouseUp,
+          sdkOmittedValue,
+        )
+            ? this.leftMouseUp
+            : leftMouseUp as BetaComputerLeftMouseUpConfig?,
+        middleClick: identical(
+          middleClick,
+          sdkOmittedValue,
+        )
+            ? this.middleClick
+            : middleClick as BetaComputerMiddleClickConfig?,
+        mouseMove: identical(mouseMove, sdkOmittedValue)
+            ? this.mouseMove
+            : mouseMove as BetaComputerMouseMoveConfig?,
+        rightClick: identical(rightClick, sdkOmittedValue)
+            ? this.rightClick
+            : rightClick as BetaComputerRightClickConfig?,
+        screenshot: identical(screenshot, sdkOmittedValue)
+            ? this.screenshot
+            : screenshot as BetaComputerScreenshotConfig?,
+        scroll: identical(scroll, sdkOmittedValue)
+            ? this.scroll
+            : scroll as BetaComputerScrollConfig?,
+        tripleClick: identical(
+          tripleClick,
+          sdkOmittedValue,
+        )
+            ? this.tripleClick
+            : tripleClick as BetaComputerTripleClickConfig?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaComputerTypeConfig?,
+        wait: identical(wait, sdkOmittedValue)
+            ? this.wait
+            : wait as BetaComputerWaitConfig?,
+        zoom: identical(zoom, sdkOmittedValue)
+            ? this.zoom
+            : zoom as BetaComputerZoomConfig?,
+        clear: clear,
+      );
 
-  factory BetaComputerToolsetConfigs.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaComputerToolsetConfigs(
-    cursorPosition: json['cursor_position'] != null ? BetaComputerCursorPositionConfig.fromJson(
-      json['cursor_position'] as Map<String, dynamic>
-    ) : null,
-    doubleClick: json['double_click'] != null ? BetaComputerDoubleClickConfig.fromJson(
-      json['double_click'] as Map<String, dynamic>
-    ) : null,
-    holdKey: json['hold_key'] != null ? BetaComputerHoldKeyConfig.fromJson(
-      json['hold_key'] as Map<String, dynamic>
-    ) : null,
-    key: json['key'] != null ? BetaComputerKeyConfig.fromJson(json['key'] as Map<String, dynamic>) : null,
-    leftClick: json['left_click'] != null ? BetaComputerLeftClickConfig.fromJson(
-      json['left_click'] as Map<String, dynamic>
-    ) : null,
-    leftClickDrag: json['left_click_drag'] != null ? BetaComputerLeftClickDragConfig.fromJson(
-      json['left_click_drag'] as Map<String, dynamic>
-    ) : null,
-    leftMouseDown: json['left_mouse_down'] != null ? BetaComputerLeftMouseDownConfig.fromJson(
-      json['left_mouse_down'] as Map<String, dynamic>
-    ) : null,
-    leftMouseUp: json['left_mouse_up'] != null ? BetaComputerLeftMouseUpConfig.fromJson(
-      json['left_mouse_up'] as Map<String, dynamic>
-    ) : null,
-    middleClick: json['middle_click'] != null ? BetaComputerMiddleClickConfig.fromJson(
-      json['middle_click'] as Map<String, dynamic>
-    ) : null,
-    mouseMove: json['mouse_move'] != null ? BetaComputerMouseMoveConfig.fromJson(
-      json['mouse_move'] as Map<String, dynamic>
-    ) : null,
-    rightClick: json['right_click'] != null ? BetaComputerRightClickConfig.fromJson(
-      json['right_click'] as Map<String, dynamic>
-    ) : null,
-    screenshot: json['screenshot'] != null ? BetaComputerScreenshotConfig.fromJson(
-      json['screenshot'] as Map<String, dynamic>
-    ) : null,
-    scroll: json['scroll'] != null ? BetaComputerScrollConfig.fromJson(json['scroll'] as Map<String, dynamic>) : null,
-    tripleClick: json['triple_click'] != null ? BetaComputerTripleClickConfig.fromJson(
-      json['triple_click'] as Map<String, dynamic>
-    ) : null,
-    type: json['type'] != null ? BetaComputerTypeConfig.fromJson(json['type'] as Map<String, dynamic>) : null,
-    wait: json['wait'] != null ? BetaComputerWaitConfig.fromJson(json['wait'] as Map<String, dynamic>) : null,
-    zoom: json['zoom'] != null ? BetaComputerZoomConfig.fromJson(json['zoom'] as Map<String, dynamic>) : null,
-  ), json);
+  factory BetaComputerToolsetConfigs.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaComputerToolsetConfigs(
+            cursorPosition: json['cursor_position'] != null
+                ? BetaComputerCursorPositionConfig.fromJson(
+                    json['cursor_position'] as Map<String, dynamic>)
+                : null,
+            doubleClick: json['double_click'] != null
+                ? BetaComputerDoubleClickConfig.fromJson(
+                    json['double_click'] as Map<String, dynamic>)
+                : null,
+            holdKey: json['hold_key'] != null
+                ? BetaComputerHoldKeyConfig.fromJson(
+                    json['hold_key'] as Map<String, dynamic>)
+                : null,
+            key: json['key'] != null
+                ? BetaComputerKeyConfig.fromJson(
+                    json['key'] as Map<String, dynamic>)
+                : null,
+            leftClick: json['left_click'] != null
+                ? BetaComputerLeftClickConfig.fromJson(
+                    json['left_click'] as Map<String, dynamic>)
+                : null,
+            leftClickDrag: json['left_click_drag'] != null
+                ? BetaComputerLeftClickDragConfig.fromJson(
+                    json['left_click_drag'] as Map<String, dynamic>)
+                : null,
+            leftMouseDown: json['left_mouse_down'] != null
+                ? BetaComputerLeftMouseDownConfig.fromJson(
+                    json['left_mouse_down'] as Map<String, dynamic>)
+                : null,
+            leftMouseUp: json['left_mouse_up'] != null
+                ? BetaComputerLeftMouseUpConfig.fromJson(
+                    json['left_mouse_up'] as Map<String, dynamic>)
+                : null,
+            middleClick: json['middle_click'] != null
+                ? BetaComputerMiddleClickConfig.fromJson(
+                    json['middle_click'] as Map<String, dynamic>)
+                : null,
+            mouseMove: json['mouse_move'] != null
+                ? BetaComputerMouseMoveConfig.fromJson(
+                    json['mouse_move'] as Map<String, dynamic>)
+                : null,
+            rightClick: json['right_click'] != null
+                ? BetaComputerRightClickConfig.fromJson(
+                    json['right_click'] as Map<String, dynamic>)
+                : null,
+            screenshot: json['screenshot'] != null
+                ? BetaComputerScreenshotConfig.fromJson(
+                    json['screenshot'] as Map<String, dynamic>)
+                : null,
+            scroll: json['scroll'] != null
+                ? BetaComputerScrollConfig.fromJson(
+                    json['scroll'] as Map<String, dynamic>)
+                : null,
+            tripleClick: json['triple_click'] != null
+                ? BetaComputerTripleClickConfig.fromJson(
+                    json['triple_click'] as Map<String, dynamic>)
+                : null,
+            type: json['type'] != null
+                ? BetaComputerTypeConfig.fromJson(
+                    json['type'] as Map<String, dynamic>)
+                : null,
+            wait: json['wait'] != null
+                ? BetaComputerWaitConfig.fromJson(
+                    json['wait'] as Map<String, dynamic>)
+                : null,
+            zoom: json['zoom'] != null
+                ? BetaComputerZoomConfig.fromJson(
+                    json['zoom'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(
-      clear,
-      const {
-        'cursor_position',
-        'double_click',
-        'hold_key',
-        'key',
-        'left_click',
-        'left_click_drag',
-        'left_mouse_down',
-        'left_mouse_up',
-        'middle_click',
-        'mouse_move',
-        'right_click',
-        'screenshot',
-        'scroll',
-        'triple_click',
-        'type',
-        'wait',
-        'zoom',
-      },
-    ),
-    if (cursorPosition case final value?) 'cursor_position': value.toJson(),
-    if (doubleClick case final value?) 'double_click': value.toJson(),
-    if (holdKey case final value?) 'hold_key': value.toJson(),
-    if (key case final value?) 'key': value.toJson(),
-    if (leftClick case final value?) 'left_click': value.toJson(),
-    if (leftClickDrag case final value?) 'left_click_drag': value.toJson(),
-    if (leftMouseDown case final value?) 'left_mouse_down': value.toJson(),
-    if (leftMouseUp case final value?) 'left_mouse_up': value.toJson(),
-    if (middleClick case final value?) 'middle_click': value.toJson(),
-    if (mouseMove case final value?) 'mouse_move': value.toJson(),
-    if (rightClick case final value?) 'right_click': value.toJson(),
-    if (screenshot case final value?) 'screenshot': value.toJson(),
-    if (scroll case final value?) 'scroll': value.toJson(),
-    if (tripleClick case final value?) 'triple_click': value.toJson(),
-    if (type case final value?) 'type': value.toJson(),
-    if (wait case final value?) 'wait': value.toJson(),
-    if (zoom case final value?) 'zoom': value.toJson(),
-  };
+        ...sdkClearedFields(
+          clear,
+          const {
+            'cursor_position',
+            'double_click',
+            'hold_key',
+            'key',
+            'left_click',
+            'left_click_drag',
+            'left_mouse_down',
+            'left_mouse_up',
+            'middle_click',
+            'mouse_move',
+            'right_click',
+            'screenshot',
+            'scroll',
+            'triple_click',
+            'type',
+            'wait',
+            'zoom',
+          },
+        ),
+        if (cursorPosition case final value?) 'cursor_position': value.toJson(),
+        if (doubleClick case final value?) 'double_click': value.toJson(),
+        if (holdKey case final value?) 'hold_key': value.toJson(),
+        if (key case final value?) 'key': value.toJson(),
+        if (leftClick case final value?) 'left_click': value.toJson(),
+        if (leftClickDrag case final value?) 'left_click_drag': value.toJson(),
+        if (leftMouseDown case final value?) 'left_mouse_down': value.toJson(),
+        if (leftMouseUp case final value?) 'left_mouse_up': value.toJson(),
+        if (middleClick case final value?) 'middle_click': value.toJson(),
+        if (mouseMove case final value?) 'mouse_move': value.toJson(),
+        if (rightClick case final value?) 'right_click': value.toJson(),
+        if (screenshot case final value?) 'screenshot': value.toJson(),
+        if (scroll case final value?) 'scroll': value.toJson(),
+        if (tripleClick case final value?) 'triple_click': value.toJson(),
+        if (type case final value?) 'type': value.toJson(),
+        if (wait case final value?) 'wait': value.toJson(),
+        if (zoom case final value?) 'zoom': value.toJson(),
+      };
 }

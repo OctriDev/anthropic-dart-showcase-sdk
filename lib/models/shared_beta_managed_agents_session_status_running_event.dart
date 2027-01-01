@@ -6,12 +6,15 @@ part of 'shared_beta_managed_agents.dart';
 /// Indicates the session is actively running and the agent is working.
 class BetaManagedAgentsSessionStatusRunningEvent implements SdkJsonModel {
   final BetaManagedAgentsSessionStatusRunningEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// Timestamp of status change.
   final String processedAt;
 
-  const BetaManagedAgentsSessionStatusRunningEvent({required this.type, required this.id, required this.processedAt});
+  const BetaManagedAgentsSessionStatusRunningEvent(
+      {required this.type, required this.id, required this.processedAt});
 
   BetaManagedAgentsSessionStatusRunningEvent Function({
     BetaManagedAgentsSessionStatusRunningEventType type,
@@ -23,26 +26,38 @@ class BetaManagedAgentsSessionStatusRunningEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? processedAt = sdkOmittedValue,
-  }) => BetaManagedAgentsSessionStatusRunningEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSessionStatusRunningEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String,
-  );
+  }) =>
+      BetaManagedAgentsSessionStatusRunningEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSessionStatusRunningEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String,
+      );
 
-  factory BetaManagedAgentsSessionStatusRunningEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSessionStatusRunningEvent(
-    type: sdkRequired<BetaManagedAgentsSessionStatusRunningEventType>(
-      json['type'] != null ? BetaManagedAgentsSessionStatusRunningEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    processedAt: sdkRequired<String>(json['processed_at'] as String?, 'processed_at'),
-  ), json);
+  factory BetaManagedAgentsSessionStatusRunningEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSessionStatusRunningEvent(
+            type: sdkRequired<BetaManagedAgentsSessionStatusRunningEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSessionStatusRunningEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            processedAt: sdkRequired<String>(
+                json['processed_at'] as String?, 'processed_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'processed_at': processedAt,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'processed_at': processedAt,
+      };
 }

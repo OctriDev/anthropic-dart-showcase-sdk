@@ -9,22 +9,25 @@ part of 'shared_beta_thinking.dart';
 /// 400 error. `"drop_block"` removes the failing blocks and the request
 /// proceeds; the model no longer sees the dropped reasoning.
 final class BetaThinkingPrefixMismatchBehavior {
-
   final String value;
 
   const BetaThinkingPrefixMismatchBehavior._(this.value);
 
-  factory BetaThinkingPrefixMismatchBehavior.fromJson(String value) => BetaThinkingPrefixMismatchBehavior._(value);
+  factory BetaThinkingPrefixMismatchBehavior.fromJson(String value) =>
+      BetaThinkingPrefixMismatchBehavior._(value);
 
   static const error = BetaThinkingPrefixMismatchBehavior._('error');
   static const dropBlock = BetaThinkingPrefixMismatchBehavior._('drop_block');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaThinkingPrefixMismatchBehavior && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaThinkingPrefixMismatchBehavior && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

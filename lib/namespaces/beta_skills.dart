@@ -9,6 +9,7 @@ class BetaSkillsNamespace {
   BetaSkillsNamespace(ClientConfig config) : _config = config {
     versions = BetaSkillsVersionsNamespace(config);
   }
+
   /// Creates a skill by uploading its files. Include all skill files in the same top-level directory, with `SKILL.md`
   /// at that directory's root; you can also provide a display name. The response returns the created skill and its
   /// latest version identifier.
@@ -102,5 +103,4 @@ class BetaSkillsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

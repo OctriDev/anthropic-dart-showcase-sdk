@@ -7,18 +7,24 @@ part of 'shared_beta_managed_agents.dart';
 /// fields were not part of the update. The new configuration applies from the next turn.
 class BetaManagedAgentsSessionUpdatedEvent implements SdkJsonModel {
   final BetaManagedAgentsSessionUpdatedEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// Timestamp when the update was applied.
   final String processedAt;
+
   /// The session's new title. Present only when the update changed it.
   final String? title;
+
   /// The session's full metadata bag after the update. Present when the update set non-empty metadata; absent when
   /// metadata was unchanged or cleared to empty.
   final Map<String, String>? metadata;
+
   /// The session's effective agent configuration after the update. Present only when the update changed `agent` (tools
   /// or mcp_servers); when present it is the full materialised snapshot, not a diff.
   final BetaManagedAgentsSessionAgent? agent;
+
   /// The session's budget after the update: the new budget when set or replaced, or null when the update removed it.
   /// Present only when the update changed the budget.
   final BetaManagedAgentsBudget? budget;
@@ -51,40 +57,65 @@ class BetaManagedAgentsSessionUpdatedEvent implements SdkJsonModel {
     Object? metadata = sdkOmittedValue,
     Object? agent = sdkOmittedValue,
     Object? budget = sdkOmittedValue,
-  }) => BetaManagedAgentsSessionUpdatedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSessionUpdatedEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String>?,
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaManagedAgentsSessionAgent?,
-    budget: identical(budget, sdkOmittedValue) ? this.budget : budget as BetaManagedAgentsBudget?,
-  );
+  }) =>
+      BetaManagedAgentsSessionUpdatedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSessionUpdatedEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String>?,
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaManagedAgentsSessionAgent?,
+        budget: identical(budget, sdkOmittedValue)
+            ? this.budget
+            : budget as BetaManagedAgentsBudget?,
+      );
 
-  factory BetaManagedAgentsSessionUpdatedEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSessionUpdatedEvent(
-    type: sdkRequired<BetaManagedAgentsSessionUpdatedEventType>(
-      json['type'] != null ? BetaManagedAgentsSessionUpdatedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    processedAt: sdkRequired<String>(json['processed_at'] as String?, 'processed_at'),
-    title: json['title'] as String?,
-    metadata: json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    agent: json['agent'] != null ? BetaManagedAgentsSessionAgent.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    budget: json['budget'] != null ? BetaManagedAgentsBudget.fromJson(json['budget']) : null,
-  ), json);
+  factory BetaManagedAgentsSessionUpdatedEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSessionUpdatedEvent(
+            type: sdkRequired<BetaManagedAgentsSessionUpdatedEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSessionUpdatedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            processedAt: sdkRequired<String>(
+                json['processed_at'] as String?, 'processed_at'),
+            title: json['title'] as String?,
+            metadata: json['metadata'] == null
+                ? null
+                : Map<String, dynamic>.from(json['metadata'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            agent: json['agent'] != null
+                ? BetaManagedAgentsSessionAgent.fromJson(
+                    json['agent'] as Map<String, dynamic>)
+                : null,
+            budget: json['budget'] != null
+                ? BetaManagedAgentsBudget.fromJson(json['budget'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'processed_at': processedAt,
-    if (title case final value?) 'title': value,
-    if (metadata case final value?) 'metadata': value,
-    if (agent case final value?) 'agent': value.toJson(),
-    if (budget case final value?) 'budget': value.toJson(),
-  };
+        'type': type.toJson(),
+        'id': id,
+        'processed_at': processedAt,
+        if (title case final value?) 'title': value,
+        if (metadata case final value?) 'metadata': value,
+        if (agent case final value?) 'agent': value.toJson(),
+        if (budget case final value?) 'budget': value.toJson(),
+      };
 }

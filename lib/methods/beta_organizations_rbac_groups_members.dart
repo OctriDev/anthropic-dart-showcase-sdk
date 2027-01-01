@@ -18,32 +18,50 @@ Future<BetaDeleteRbacGroupMemberResponse>
         {required String groupId,
         required String userId,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaDeleteRbacGroupMemberResponse>('DELETE',
+  return (await sdkRequest<BetaDeleteRbacGroupMemberResponse>(
+          'DELETE',
           '/v1/organizations/rbac_groups'
               '/${SdkUtils.pathSegment('group_id', groupId)}/members'
               '/${SdkUtils.pathSegment('user_id', userId)}?beta=true',
           config: config,
           operationId: 'deleteBetaOrganizationsRbacGroupsMembers',
-          fromJsonRaw: (value) => BetaDeleteRbacGroupMemberResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaDeleteRbacGroupMemberResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '408': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '412': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '413': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '431': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '499': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '501': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '504': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '529': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -53,41 +71,59 @@ Future<BetaDeleteRbacGroupMemberResponse>
 /// [limit] Number of items to return per page. Defaults to `20`. Ranges from
 ///   `1` to `1000`.
 /// [page] Optionally set to the `next_page` token from the previous response.
-Future<BetaRbacGroupMemberList>
-    listBetaOrganizationsRbacGroupsMembers(ClientConfig config,
-        {required String groupId,
-        int? limit,
-        String? page,
-        RequestOptions? requestOptions}) async {
+Future<BetaRbacGroupMemberList> listBetaOrganizationsRbacGroupsMembers(
+    ClientConfig config,
+    {required String groupId,
+    int? limit,
+    String? page,
+    RequestOptions? requestOptions}) async {
   if (limit != null) {
     validateRange('limit', limit, min: 1, max: 1000);
   }
 
-  return (await sdkRequest<BetaRbacGroupMemberList>('GET',
+  return (await sdkRequest<BetaRbacGroupMemberList>(
+          'GET',
           '/v1/organizations/rbac_groups'
               '/${SdkUtils.pathSegment('group_id', groupId)}/members?beta=true',
           config: config,
           query: {'limit': limit, 'page': page},
           operationId: 'listBetaOrganizationsRbacGroupsMembers',
-          fromJsonRaw: (value) => BetaRbacGroupMemberList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaRbacGroupMemberList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -99,27 +135,29 @@ Future<BetaRbacGroupMemberList>
 ///   `1` to `1000`.
 /// [page] Optionally set to the `next_page` token from the previous response.
 Stream<BetaRbacGroupMember> listBetaOrganizationsRbacGroupsMembersPaginated(
-  ClientConfig config,
-  {required String groupId, int? limit, String? page, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listBetaOrganizationsRbacGroupsMembersPages(
-      config,
-      groupId: groupId,
-      limit: limit,
-      page: page,
-      requestOptions: requestOptions,
-    )
-  ) {
+    ClientConfig config,
+    {required String groupId,
+    int? limit,
+    String? page,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listBetaOrganizationsRbacGroupsMembersPages(
+    config,
+    groupId: groupId,
+    limit: limit,
+    page: page,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listBetaOrganizationsRbacGroupsMembersPaginated], each with the answer it came in.
-Stream<SdkPage<BetaRbacGroupMemberList, BetaRbacGroupMember>> listBetaOrganizationsRbacGroupsMembersPages(
-  ClientConfig config,
-  {required String groupId, int? limit, String? page, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<BetaRbacGroupMemberList, BetaRbacGroupMember>>
+    listBetaOrganizationsRbacGroupsMembersPages(ClientConfig config,
+        {required String groupId,
+        int? limit,
+        String? page,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await listBetaOrganizationsRbacGroupsMembers(
@@ -145,36 +183,54 @@ Stream<SdkPage<BetaRbacGroupMemberList, BetaRbacGroupMember>> listBetaOrganizati
 ///
 /// [groupId] ID of the RBAC Group.
 /// [userId] ID of the User.
-Future<BetaRbacGroupMember>
-    createBetaOrganizationsRbacGroupsMembers(ClientConfig config,
-        {required String groupId,
-        required String userId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaRbacGroupMember>('POST',
+Future<BetaRbacGroupMember> createBetaOrganizationsRbacGroupsMembers(
+    ClientConfig config,
+    {required String groupId,
+    required String userId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<BetaRbacGroupMember>(
+          'POST',
           '/v1/organizations/rbac_groups'
               '/${SdkUtils.pathSegment('group_id', groupId)}/members?beta=true',
           config: config,
           body: {'user_id': userId},
           operationId: 'createBetaOrganizationsRbacGroupsMembers',
-          fromJsonRaw: (value) => BetaRbacGroupMember.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaRbacGroupMember.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

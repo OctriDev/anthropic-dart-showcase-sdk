@@ -7,177 +7,208 @@ sealed class BetaManagedAgentsDeploymentPausedReasonError extends SdkUnion {
   const BetaManagedAgentsDeploymentPausedReasonError();
   factory BetaManagedAgentsDeploymentPausedReasonError.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaManagedAgentsDeploymentPausedReasonError>(json, [
+      final closest =
+          sdkClosestMember<BetaManagedAgentsDeploymentPausedReasonError>(json, [
         () => BetaManagedAgentsDeploymentPausedReasonErrorEnvironmentArchived(
-          BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError.fromJson(json)
-        ),
+            BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError
+                .fromJson(json)),
         () => BetaManagedAgentsDeploymentPausedReasonErrorAgentArchived(
-          BetaManagedAgentsAgentArchivedDeploymentPausedReasonError.fromJson(json)
-        ),
+            BetaManagedAgentsAgentArchivedDeploymentPausedReasonError.fromJson(
+                json)),
         () => BetaManagedAgentsDeploymentPausedReasonErrorEnvironmentNotFound(
-          BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError.fromJson(json)
-        ),
+            BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError
+                .fromJson(json)),
         () => BetaManagedAgentsDeploymentPausedReasonErrorVaultNotFound(
-          BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError.fromJson(json)
-        ),
+            BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError.fromJson(
+                json)),
         () => BetaManagedAgentsDeploymentPausedReasonErrorFileNotFound(
-          BetaManagedAgentsFileNotFoundDeploymentPausedReasonError.fromJson(json)
-        ),
+            BetaManagedAgentsFileNotFoundDeploymentPausedReasonError.fromJson(
+                json)),
         () => BetaManagedAgentsDeploymentPausedReasonErrorSessionResourceNotFound(
-          BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError.fromJson(json)
-        ),
+            BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError
+                .fromJson(json)),
         () => BetaManagedAgentsDeploymentPausedReasonErrorWorkspaceArchived(
-          BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonError.fromJson(json)
-        ),
+            BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonError
+                .fromJson(json)),
         () => BetaManagedAgentsDeploymentPausedReasonErrorOrganizationDisabled(
-          BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError.fromJson(json)
-        ),
+            BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError
+                .fromJson(json)),
         () => BetaManagedAgentsDeploymentPausedReasonErrorMemoryStoreArchived(
-          BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonError.fromJson(json)
-        ),
+            BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonError
+                .fromJson(json)),
         () => BetaManagedAgentsDeploymentPausedReasonErrorSkillNotFound(
-          BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError.fromJson(json)
-        ),
+            BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError.fromJson(
+                json)),
         () => BetaManagedAgentsDeploymentPausedReasonErrorVaultArchived(
-          BetaManagedAgentsVaultArchivedDeploymentPausedReasonError.fromJson(json)
-        ),
+            BetaManagedAgentsVaultArchivedDeploymentPausedReasonError.fromJson(
+                json)),
         () => BetaManagedAgentsDeploymentPausedReasonErrorUnknown(
-          BetaManagedAgentsUnknownDeploymentPausedReasonError.fromJson(json)
-        ),
+            BetaManagedAgentsUnknownDeploymentPausedReasonError.fromJson(json)),
         () => BetaManagedAgentsDeploymentPausedReasonErrorSelfHostedResourcesUnsupported(
-          BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError.fromJson(json)
-        ),
+            BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError
+                .fromJson(json)),
         () => BetaManagedAgentsDeploymentPausedReasonErrorMcpEgressBlocked(
-          BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError.fromJson(json)
-        ),
+            BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError
+                .fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "environment_archived_error",
-        "agent_archived_error",
-        "environment_not_found_error",
-        "vault_not_found_error",
-        "file_not_found_error",
-        "session_resource_not_found_error",
-        "workspace_archived_error",
-        "organization_disabled_error",
-        "memory_store_archived_error",
-        "skill_not_found_error",
-        "vault_archived_error",
-        "unknown_error",
-        "self_hosted_resources_unsupported_error",
-        "mcp_egress_blocked_error",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "environment_archived_error",
+          "agent_archived_error",
+          "environment_not_found_error",
+          "vault_not_found_error",
+          "file_not_found_error",
+          "session_resource_not_found_error",
+          "workspace_archived_error",
+          "organization_disabled_error",
+          "memory_store_archived_error",
+          "skill_not_found_error",
+          "vault_archived_error",
+          "unknown_error",
+          "self_hosted_resources_unsupported_error",
+          "mcp_egress_blocked_error",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsDeploymentPausedReasonError(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsDeploymentPausedReasonError");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsDeploymentPausedReasonError");
   }
 }
 
 final class BetaManagedAgentsDeploymentPausedReasonErrorEnvironmentArchived
-  extends BetaManagedAgentsDeploymentPausedReasonError {
+    extends BetaManagedAgentsDeploymentPausedReasonError {
   final BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError value;
-  const BetaManagedAgentsDeploymentPausedReasonErrorEnvironmentArchived(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsDeploymentPausedReasonErrorEnvironmentArchived(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsDeploymentPausedReasonErrorAgentArchived
-  extends BetaManagedAgentsDeploymentPausedReasonError {
+    extends BetaManagedAgentsDeploymentPausedReasonError {
   final BetaManagedAgentsAgentArchivedDeploymentPausedReasonError value;
   const BetaManagedAgentsDeploymentPausedReasonErrorAgentArchived(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsDeploymentPausedReasonErrorEnvironmentNotFound
-  extends BetaManagedAgentsDeploymentPausedReasonError {
+    extends BetaManagedAgentsDeploymentPausedReasonError {
   final BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError value;
-  const BetaManagedAgentsDeploymentPausedReasonErrorEnvironmentNotFound(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsDeploymentPausedReasonErrorEnvironmentNotFound(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsDeploymentPausedReasonErrorVaultNotFound
-  extends BetaManagedAgentsDeploymentPausedReasonError {
+    extends BetaManagedAgentsDeploymentPausedReasonError {
   final BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError value;
   const BetaManagedAgentsDeploymentPausedReasonErrorVaultNotFound(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsDeploymentPausedReasonErrorFileNotFound
-  extends BetaManagedAgentsDeploymentPausedReasonError {
+    extends BetaManagedAgentsDeploymentPausedReasonError {
   final BetaManagedAgentsFileNotFoundDeploymentPausedReasonError value;
   const BetaManagedAgentsDeploymentPausedReasonErrorFileNotFound(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsDeploymentPausedReasonErrorSessionResourceNotFound
-  extends BetaManagedAgentsDeploymentPausedReasonError {
-  final BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError value;
-  const BetaManagedAgentsDeploymentPausedReasonErrorSessionResourceNotFound(this.value);
-  @override Object? toJson() => value.toJson();
+    extends BetaManagedAgentsDeploymentPausedReasonError {
+  final BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError
+      value;
+  const BetaManagedAgentsDeploymentPausedReasonErrorSessionResourceNotFound(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsDeploymentPausedReasonErrorWorkspaceArchived
-  extends BetaManagedAgentsDeploymentPausedReasonError {
+    extends BetaManagedAgentsDeploymentPausedReasonError {
   final BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonError value;
-  const BetaManagedAgentsDeploymentPausedReasonErrorWorkspaceArchived(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsDeploymentPausedReasonErrorWorkspaceArchived(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsDeploymentPausedReasonErrorOrganizationDisabled
-  extends BetaManagedAgentsDeploymentPausedReasonError {
+    extends BetaManagedAgentsDeploymentPausedReasonError {
   final BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError value;
-  const BetaManagedAgentsDeploymentPausedReasonErrorOrganizationDisabled(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsDeploymentPausedReasonErrorOrganizationDisabled(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsDeploymentPausedReasonErrorMemoryStoreArchived
-  extends BetaManagedAgentsDeploymentPausedReasonError {
+    extends BetaManagedAgentsDeploymentPausedReasonError {
   final BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonError value;
-  const BetaManagedAgentsDeploymentPausedReasonErrorMemoryStoreArchived(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsDeploymentPausedReasonErrorMemoryStoreArchived(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsDeploymentPausedReasonErrorSkillNotFound
-  extends BetaManagedAgentsDeploymentPausedReasonError {
+    extends BetaManagedAgentsDeploymentPausedReasonError {
   final BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError value;
   const BetaManagedAgentsDeploymentPausedReasonErrorSkillNotFound(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsDeploymentPausedReasonErrorVaultArchived
-  extends BetaManagedAgentsDeploymentPausedReasonError {
+    extends BetaManagedAgentsDeploymentPausedReasonError {
   final BetaManagedAgentsVaultArchivedDeploymentPausedReasonError value;
   const BetaManagedAgentsDeploymentPausedReasonErrorVaultArchived(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsDeploymentPausedReasonErrorUnknown extends BetaManagedAgentsDeploymentPausedReasonError {
+final class BetaManagedAgentsDeploymentPausedReasonErrorUnknown
+    extends BetaManagedAgentsDeploymentPausedReasonError {
   final BetaManagedAgentsUnknownDeploymentPausedReasonError value;
   const BetaManagedAgentsDeploymentPausedReasonErrorUnknown(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsDeploymentPausedReasonErrorSelfHostedResourcesUnsupported
-  extends BetaManagedAgentsDeploymentPausedReasonError {
-  final BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError value;
-  const BetaManagedAgentsDeploymentPausedReasonErrorSelfHostedResourcesUnsupported(this.value);
-  @override Object? toJson() => value.toJson();
+    extends BetaManagedAgentsDeploymentPausedReasonError {
+  final BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError
+      value;
+  const BetaManagedAgentsDeploymentPausedReasonErrorSelfHostedResourcesUnsupported(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsDeploymentPausedReasonErrorMcpEgressBlocked
-  extends BetaManagedAgentsDeploymentPausedReasonError {
+    extends BetaManagedAgentsDeploymentPausedReasonError {
   final BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError value;
-  const BetaManagedAgentsDeploymentPausedReasonErrorMcpEgressBlocked(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsDeploymentPausedReasonErrorMcpEgressBlocked(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsDeploymentPausedReasonError] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsDeploymentPausedReasonError extends BetaManagedAgentsDeploymentPausedReasonError {
+final class UnknownBetaManagedAgentsDeploymentPausedReasonError
+    extends BetaManagedAgentsDeploymentPausedReasonError {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsDeploymentPausedReasonError(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

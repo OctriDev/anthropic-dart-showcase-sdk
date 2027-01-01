@@ -8,7 +8,8 @@ class BetaContentBlockStartEvent implements SdkJsonModel {
   final int index;
   final BetaContentBlockStartEventType type;
 
-  const BetaContentBlockStartEvent({required this.contentBlock, required this.index, required this.type});
+  const BetaContentBlockStartEvent(
+      {required this.contentBlock, required this.index, required this.type});
 
   BetaContentBlockStartEvent Function({
     BetaContentBlockStartEventContentBlock contentBlock,
@@ -20,31 +21,45 @@ class BetaContentBlockStartEvent implements SdkJsonModel {
     Object? contentBlock = sdkOmittedValue,
     Object? index = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaContentBlockStartEvent(
-    contentBlock: identical(
-      contentBlock,
-      sdkOmittedValue,
-    ) ? this.contentBlock : contentBlock as BetaContentBlockStartEventContentBlock,
-    index: identical(index, sdkOmittedValue) ? this.index : index as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaContentBlockStartEventType,
-  );
+  }) =>
+      BetaContentBlockStartEvent(
+        contentBlock: identical(
+          contentBlock,
+          sdkOmittedValue,
+        )
+            ? this.contentBlock
+            : contentBlock as BetaContentBlockStartEventContentBlock,
+        index: identical(index, sdkOmittedValue) ? this.index : index as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaContentBlockStartEventType,
+      );
 
-  factory BetaContentBlockStartEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaContentBlockStartEvent(
-    contentBlock: sdkRequired<BetaContentBlockStartEventContentBlock>(
-      json['content_block'] != null ? BetaContentBlockStartEventContentBlock.fromJson(json['content_block']) : null,
-      'content_block',
-    ),
-    index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
-    type: sdkRequired<BetaContentBlockStartEventType>(
-      json['type'] != null ? BetaContentBlockStartEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaContentBlockStartEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaContentBlockStartEvent(
+            contentBlock: sdkRequired<BetaContentBlockStartEventContentBlock>(
+              json['content_block'] != null
+                  ? BetaContentBlockStartEventContentBlock.fromJson(
+                      json['content_block'])
+                  : null,
+              'content_block',
+            ),
+            index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
+            type: sdkRequired<BetaContentBlockStartEventType>(
+              json['type'] != null
+                  ? BetaContentBlockStartEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content_block': contentBlock.toJson(),
-    'index': index,
-    'type': type.toJson(),
-  };
+        'content_block': contentBlock.toJson(),
+        'index': index,
+        'type': type.toJson(),
+      };
 }

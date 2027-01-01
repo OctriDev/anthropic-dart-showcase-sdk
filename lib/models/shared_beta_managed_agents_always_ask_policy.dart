@@ -9,22 +9,33 @@ class BetaManagedAgentsAlwaysAskPolicy implements SdkJsonModel {
 
   const BetaManagedAgentsAlwaysAskPolicy({required this.type});
 
-  BetaManagedAgentsAlwaysAskPolicy Function({BetaManagedAgentsAlwaysAskPolicyType type}) get copyWith => _copyWith;
+  BetaManagedAgentsAlwaysAskPolicy Function(
+      {BetaManagedAgentsAlwaysAskPolicyType type}) get copyWith => _copyWith;
 
-  BetaManagedAgentsAlwaysAskPolicy _copyWith({Object? type = sdkOmittedValue}) => BetaManagedAgentsAlwaysAskPolicy(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsAlwaysAskPolicyType,
-  );
+  BetaManagedAgentsAlwaysAskPolicy _copyWith(
+          {Object? type = sdkOmittedValue}) =>
+      BetaManagedAgentsAlwaysAskPolicy(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsAlwaysAskPolicyType,
+      );
 
-  factory BetaManagedAgentsAlwaysAskPolicy.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsAlwaysAskPolicy(
-    type: sdkRequired<BetaManagedAgentsAlwaysAskPolicyType>(
-      json['type'] != null ? BetaManagedAgentsAlwaysAskPolicyType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaManagedAgentsAlwaysAskPolicy.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsAlwaysAskPolicy(
+            type: sdkRequired<BetaManagedAgentsAlwaysAskPolicyType>(
+              json['type'] != null
+                  ? BetaManagedAgentsAlwaysAskPolicyType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

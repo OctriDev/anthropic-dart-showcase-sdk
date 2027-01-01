@@ -6,14 +6,19 @@ part of 'shared_beta_managed_agents.dart';
 /// Observability event emitted to the sender's output stream when an agent-to-agent message is sent.
 class BetaManagedAgentsAgentThreadMessageSentEvent implements SdkJsonModel {
   final BetaManagedAgentsAgentThreadMessageSentEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// Timestamp when the message was sent.
   final String processedAt;
+
   /// Name of the callable agent this message was sent to. Absent when sent to the primary agent.
   final String? toAgentName;
+
   /// Message content blocks.
   final List<BetaManagedAgentsUserContentBlock> content;
+
   /// Public `sthr_` ID of the thread the message was sent to.
   final String toSessionThreadId;
 
@@ -42,41 +47,63 @@ class BetaManagedAgentsAgentThreadMessageSentEvent implements SdkJsonModel {
     Object? toAgentName = sdkOmittedValue,
     Object? content = sdkOmittedValue,
     Object? toSessionThreadId = sdkOmittedValue,
-  }) => BetaManagedAgentsAgentThreadMessageSentEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsAgentThreadMessageSentEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String,
-    toAgentName: identical(toAgentName, sdkOmittedValue) ? this.toAgentName : toAgentName as String?,
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<BetaManagedAgentsUserContentBlock>,
-    toSessionThreadId: identical(
-      toSessionThreadId,
-      sdkOmittedValue,
-    ) ? this.toSessionThreadId : toSessionThreadId as String,
-  );
+  }) =>
+      BetaManagedAgentsAgentThreadMessageSentEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsAgentThreadMessageSentEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String,
+        toAgentName: identical(toAgentName, sdkOmittedValue)
+            ? this.toAgentName
+            : toAgentName as String?,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<BetaManagedAgentsUserContentBlock>,
+        toSessionThreadId: identical(
+          toSessionThreadId,
+          sdkOmittedValue,
+        )
+            ? this.toSessionThreadId
+            : toSessionThreadId as String,
+      );
 
-  factory BetaManagedAgentsAgentThreadMessageSentEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsAgentThreadMessageSentEvent(
-    type: sdkRequired<BetaManagedAgentsAgentThreadMessageSentEventType>(
-      json['type'] != null ? BetaManagedAgentsAgentThreadMessageSentEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    processedAt: sdkRequired<String>(json['processed_at'] as String?, 'processed_at'),
-    toAgentName: json['to_agent_name'] as String?,
-    content: sdkRequired<List<BetaManagedAgentsUserContentBlock>>(
-      (json['content'] as List?)?.map((e) => BetaManagedAgentsUserContentBlock.fromJson(e)).toList(),
-      'content',
-    ),
-    toSessionThreadId: sdkRequired<String>(json['to_session_thread_id'] as String?, 'to_session_thread_id'),
-  ), json);
+  factory BetaManagedAgentsAgentThreadMessageSentEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsAgentThreadMessageSentEvent(
+            type: sdkRequired<BetaManagedAgentsAgentThreadMessageSentEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsAgentThreadMessageSentEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            processedAt: sdkRequired<String>(
+                json['processed_at'] as String?, 'processed_at'),
+            toAgentName: json['to_agent_name'] as String?,
+            content: sdkRequired<List<BetaManagedAgentsUserContentBlock>>(
+              (json['content'] as List?)
+                  ?.map((e) => BetaManagedAgentsUserContentBlock.fromJson(e))
+                  .toList(),
+              'content',
+            ),
+            toSessionThreadId: sdkRequired<String>(
+                json['to_session_thread_id'] as String?,
+                'to_session_thread_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'processed_at': processedAt,
-    if (toAgentName case final value?) 'to_agent_name': value,
-    'content': content.map((item) => item.toJson()).toList(),
-    'to_session_thread_id': toSessionThreadId,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'processed_at': processedAt,
+        if (toAgentName case final value?) 'to_agent_name': value,
+        'content': content.map((item) => item.toJson()).toList(),
+        'to_session_thread_id': toSessionThreadId,
+      };
 }

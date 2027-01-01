@@ -7,7 +7,8 @@ class BetaRequestToolSearchToolSearchResultBlock implements SdkJsonModel {
   final List<BetaRequestToolReferenceBlock> toolReferences;
   final BetaRequestToolSearchToolSearchResultBlockType type;
 
-  const BetaRequestToolSearchToolSearchResultBlock({required this.toolReferences, required this.type});
+  const BetaRequestToolSearchToolSearchResultBlock(
+      {required this.toolReferences, required this.type});
 
   BetaRequestToolSearchToolSearchResultBlock Function({
     List<BetaRequestToolReferenceBlock> toolReferences,
@@ -17,31 +18,43 @@ class BetaRequestToolSearchToolSearchResultBlock implements SdkJsonModel {
   BetaRequestToolSearchToolSearchResultBlock _copyWith({
     Object? toolReferences = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestToolSearchToolSearchResultBlock(
-    toolReferences: identical(
-      toolReferences,
-      sdkOmittedValue,
-    ) ? this.toolReferences : toolReferences as List<BetaRequestToolReferenceBlock>,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestToolSearchToolSearchResultBlockType,
-  );
+  }) =>
+      BetaRequestToolSearchToolSearchResultBlock(
+        toolReferences: identical(
+          toolReferences,
+          sdkOmittedValue,
+        )
+            ? this.toolReferences
+            : toolReferences as List<BetaRequestToolReferenceBlock>,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestToolSearchToolSearchResultBlockType,
+      );
 
-  factory BetaRequestToolSearchToolSearchResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaRequestToolSearchToolSearchResultBlock(
-    toolReferences: sdkRequired<List<BetaRequestToolReferenceBlock>>(
-      (json['tool_references'] as List?)?.map(
-        (e) => BetaRequestToolReferenceBlock.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'tool_references',
-    ),
-    type: sdkRequired<BetaRequestToolSearchToolSearchResultBlockType>(
-      json['type'] != null ? BetaRequestToolSearchToolSearchResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRequestToolSearchToolSearchResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestToolSearchToolSearchResultBlock(
+            toolReferences: sdkRequired<List<BetaRequestToolReferenceBlock>>(
+              (json['tool_references'] as List?)
+                  ?.map((e) => BetaRequestToolReferenceBlock.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'tool_references',
+            ),
+            type: sdkRequired<BetaRequestToolSearchToolSearchResultBlockType>(
+              json['type'] != null
+                  ? BetaRequestToolSearchToolSearchResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'tool_references': toolReferences.map((item) => item.toJson()).toList(),
-    'type': type.toJson(),
-  };
+        'tool_references': toolReferences.map((item) => item.toJson()).toList(),
+        'type': type.toJson(),
+      };
 }

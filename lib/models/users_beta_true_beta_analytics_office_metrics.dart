@@ -7,10 +7,13 @@ part of 'users_beta_true.dart';
 class BetaAnalyticsOfficeMetrics implements SdkJsonModel {
   /// Office Agent activity metrics for a single user on a given day within one Office product.
   final BetaAnalyticsOfficeProductMetrics excel;
+
   /// Office Agent activity metrics for a single user on a given day within one Office product.
   final BetaAnalyticsOfficeProductMetrics outlook;
+
   /// Office Agent activity metrics for a single user on a given day within one Office product.
   final BetaAnalyticsOfficeProductMetrics powerpoint;
+
   /// Office Agent activity metrics for a single user on a given day within one Office product.
   final BetaAnalyticsOfficeProductMetrics word;
 
@@ -33,44 +36,64 @@ class BetaAnalyticsOfficeMetrics implements SdkJsonModel {
     Object? outlook = sdkOmittedValue,
     Object? powerpoint = sdkOmittedValue,
     Object? word = sdkOmittedValue,
-  }) => BetaAnalyticsOfficeMetrics(
-    excel: identical(excel, sdkOmittedValue) ? this.excel : excel as BetaAnalyticsOfficeProductMetrics,
-    outlook: identical(outlook, sdkOmittedValue) ? this.outlook : outlook as BetaAnalyticsOfficeProductMetrics,
-    powerpoint: identical(
-      powerpoint,
-      sdkOmittedValue,
-    ) ? this.powerpoint : powerpoint as BetaAnalyticsOfficeProductMetrics,
-    word: identical(word, sdkOmittedValue) ? this.word : word as BetaAnalyticsOfficeProductMetrics,
-  );
+  }) =>
+      BetaAnalyticsOfficeMetrics(
+        excel: identical(excel, sdkOmittedValue)
+            ? this.excel
+            : excel as BetaAnalyticsOfficeProductMetrics,
+        outlook: identical(outlook, sdkOmittedValue)
+            ? this.outlook
+            : outlook as BetaAnalyticsOfficeProductMetrics,
+        powerpoint: identical(
+          powerpoint,
+          sdkOmittedValue,
+        )
+            ? this.powerpoint
+            : powerpoint as BetaAnalyticsOfficeProductMetrics,
+        word: identical(word, sdkOmittedValue)
+            ? this.word
+            : word as BetaAnalyticsOfficeProductMetrics,
+      );
 
-  factory BetaAnalyticsOfficeMetrics.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaAnalyticsOfficeMetrics(
-    excel: sdkRequired<BetaAnalyticsOfficeProductMetrics>(
-      json['excel'] != null ? BetaAnalyticsOfficeProductMetrics.fromJson(json['excel'] as Map<String, dynamic>) : null,
-      'excel',
-    ),
-    outlook: sdkRequired<BetaAnalyticsOfficeProductMetrics>(
-      json['outlook'] != null
-        ? BetaAnalyticsOfficeProductMetrics.fromJson(json['outlook'] as Map<String, dynamic>)
-        : null,
-      'outlook',
-    ),
-    powerpoint: sdkRequired<BetaAnalyticsOfficeProductMetrics>(
-      json['powerpoint'] != null ? BetaAnalyticsOfficeProductMetrics.fromJson(
-        json['powerpoint'] as Map<String, dynamic>
-      ) : null,
-      'powerpoint',
-    ),
-    word: sdkRequired<BetaAnalyticsOfficeProductMetrics>(
-      json['word'] != null ? BetaAnalyticsOfficeProductMetrics.fromJson(json['word'] as Map<String, dynamic>) : null,
-      'word',
-    ),
-  ), json);
+  factory BetaAnalyticsOfficeMetrics.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAnalyticsOfficeMetrics(
+            excel: sdkRequired<BetaAnalyticsOfficeProductMetrics>(
+              json['excel'] != null
+                  ? BetaAnalyticsOfficeProductMetrics.fromJson(
+                      json['excel'] as Map<String, dynamic>)
+                  : null,
+              'excel',
+            ),
+            outlook: sdkRequired<BetaAnalyticsOfficeProductMetrics>(
+              json['outlook'] != null
+                  ? BetaAnalyticsOfficeProductMetrics.fromJson(
+                      json['outlook'] as Map<String, dynamic>)
+                  : null,
+              'outlook',
+            ),
+            powerpoint: sdkRequired<BetaAnalyticsOfficeProductMetrics>(
+              json['powerpoint'] != null
+                  ? BetaAnalyticsOfficeProductMetrics.fromJson(
+                      json['powerpoint'] as Map<String, dynamic>)
+                  : null,
+              'powerpoint',
+            ),
+            word: sdkRequired<BetaAnalyticsOfficeProductMetrics>(
+              json['word'] != null
+                  ? BetaAnalyticsOfficeProductMetrics.fromJson(
+                      json['word'] as Map<String, dynamic>)
+                  : null,
+              'word',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'excel': excel.toJson(),
-    'outlook': outlook.toJson(),
-    'powerpoint': powerpoint.toJson(),
-    'word': word.toJson(),
-  };
+        'excel': excel.toJson(),
+        'outlook': outlook.toJson(),
+        'powerpoint': powerpoint.toJson(),
+        'word': word.toJson(),
+      };
 }

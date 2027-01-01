@@ -9,34 +9,44 @@ class BetaAddFederationRuleWorkspaceParams implements SdkJsonModel {
 
   const BetaAddFederationRuleWorkspaceParams({required this.workspaceId});
 
-  BetaAddFederationRuleWorkspaceParams Function({String workspaceId}) get copyWith => _copyWith;
+  BetaAddFederationRuleWorkspaceParams Function({String workspaceId})
+      get copyWith => _copyWith;
 
   BetaAddFederationRuleWorkspaceParams _copyWith(
-    {Object? workspaceId = sdkOmittedValue}
-  ) => BetaAddFederationRuleWorkspaceParams(
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String,
-  );
+          {Object? workspaceId = sdkOmittedValue}) =>
+      BetaAddFederationRuleWorkspaceParams(
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String,
+      );
 
-  factory BetaAddFederationRuleWorkspaceParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAddFederationRuleWorkspaceParams(
-    workspaceId: sdkRequired<String>(json['workspace_id'] as String?, 'workspace_id'),
-  ), json);
+  factory BetaAddFederationRuleWorkspaceParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAddFederationRuleWorkspaceParams(
+            workspaceId: sdkRequired<String>(
+                json['workspace_id'] as String?, 'workspace_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'workspace_id': workspaceId,
-  };
+        'workspace_id': workspaceId,
+      };
 }
 
 class BetaDataResidencyCreateParams implements SdkJsonModel {
   /// Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string
   /// 'unrestricted' to allow all geos, or a list of specific geos.
   final List<BetaAllowedInferenceGeo>? allowedInferenceGeos;
+
   /// Default inference geo applied when requests omit the parameter. Defaults to 'global' if omitted. Must be a member
   /// of `allowed_inference_geos` unless `allowed_inference_geos` is `"unrestricted"`.
   final BetaInferenceGeo? defaultInferenceGeo;
+
   /// Geographic region for workspace data storage. Immutable after creation. Defaults to 'us' if omitted.
   final BetaWorkspaceGeo? workspaceGeo;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -57,49 +67,71 @@ class BetaDataResidencyCreateParams implements SdkJsonModel {
     Object? allowedInferenceGeos = sdkOmittedValue,
     Object? defaultInferenceGeo = sdkOmittedValue,
     Object? workspaceGeo = sdkOmittedValue,
-  }) => BetaDataResidencyCreateParams(
-    allowedInferenceGeos: identical(
-      allowedInferenceGeos,
-      sdkOmittedValue,
-    ) ? this.allowedInferenceGeos : allowedInferenceGeos as List<BetaAllowedInferenceGeo>?,
-    defaultInferenceGeo: identical(
-      defaultInferenceGeo,
-      sdkOmittedValue,
-    ) ? this.defaultInferenceGeo : defaultInferenceGeo as BetaInferenceGeo?,
-    workspaceGeo: identical(workspaceGeo, sdkOmittedValue) ? this.workspaceGeo : workspaceGeo as BetaWorkspaceGeo?,
-    clear: clear,
-  );
+  }) =>
+      BetaDataResidencyCreateParams(
+        allowedInferenceGeos: identical(
+          allowedInferenceGeos,
+          sdkOmittedValue,
+        )
+            ? this.allowedInferenceGeos
+            : allowedInferenceGeos as List<BetaAllowedInferenceGeo>?,
+        defaultInferenceGeo: identical(
+          defaultInferenceGeo,
+          sdkOmittedValue,
+        )
+            ? this.defaultInferenceGeo
+            : defaultInferenceGeo as BetaInferenceGeo?,
+        workspaceGeo: identical(workspaceGeo, sdkOmittedValue)
+            ? this.workspaceGeo
+            : workspaceGeo as BetaWorkspaceGeo?,
+        clear: clear,
+      );
 
   factory BetaDataResidencyCreateParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaDataResidencyCreateParams(
-    allowedInferenceGeos: (json['allowed_inference_geos'] as List?)?.map(
-      (e) => BetaAllowedInferenceGeo.fromJson(e as String)
-    ).toList(),
-    defaultInferenceGeo: json['default_inference_geo'] != null
-      ? BetaInferenceGeo.fromJson(json['default_inference_geo'] as String)
-      : null,
-    workspaceGeo: json['workspace_geo'] != null ? BetaWorkspaceGeo.fromJson(json['workspace_geo'] as String) : null,
-  ), json);
+      sdkKeepRawJson(
+          BetaDataResidencyCreateParams(
+            allowedInferenceGeos: (json['allowed_inference_geos'] as List?)
+                ?.map((e) => BetaAllowedInferenceGeo.fromJson(e as String))
+                .toList(),
+            defaultInferenceGeo: json['default_inference_geo'] != null
+                ? BetaInferenceGeo.fromJson(
+                    json['default_inference_geo'] as String)
+                : null,
+            workspaceGeo: json['workspace_geo'] != null
+                ? BetaWorkspaceGeo.fromJson(json['workspace_geo'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'allowed_inference_geos', 'default_inference_geo', 'workspace_geo'}),
-    if (allowedInferenceGeos case final value?) 'allowed_inference_geos': value.map((item) => item.toJson()).toList(),
-    if (defaultInferenceGeo case final value?) 'default_inference_geo': value.toJson(),
-    if (workspaceGeo case final value?) 'workspace_geo': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {
+          'allowed_inference_geos',
+          'default_inference_geo',
+          'workspace_geo'
+        }),
+        if (allowedInferenceGeos case final value?)
+          'allowed_inference_geos': value.map((item) => item.toJson()).toList(),
+        if (defaultInferenceGeo case final value?)
+          'default_inference_geo': value.toJson(),
+        if (workspaceGeo case final value?) 'workspace_geo': value.toJson(),
+      };
 }
 
 class BetaFederationRuleWorkspace implements SdkJsonModel {
   /// When this workspace was enabled for the rule.
   final String createdAt;
+
   /// Tagged ID (`user_...` or `svac_...`) of the actor that enabled this workspace for the rule, if known.
   final String? createdByActorId;
+
   /// Tagged ID of the federation rule.
   final String federationRuleId;
   final BetaFederationRuleWorkspaceType type;
+
   /// Tagged ID of the workspace this rule is enabled for.
   final String workspaceId;
+
   /// Workspace display name. Populated when listing; null in the enable response.
   final String? workspaceName;
 
@@ -128,47 +160,71 @@ class BetaFederationRuleWorkspace implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? workspaceId = sdkOmittedValue,
     Object? workspaceName = sdkOmittedValue,
-  }) => BetaFederationRuleWorkspace(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    createdByActorId: identical(
-      createdByActorId,
-      sdkOmittedValue,
-    ) ? this.createdByActorId : createdByActorId as String?,
-    federationRuleId: identical(federationRuleId, sdkOmittedValue) ? this.federationRuleId : federationRuleId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaFederationRuleWorkspaceType,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String,
-    workspaceName: identical(workspaceName, sdkOmittedValue) ? this.workspaceName : workspaceName as String?,
-  );
+  }) =>
+      BetaFederationRuleWorkspace(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        createdByActorId: identical(
+          createdByActorId,
+          sdkOmittedValue,
+        )
+            ? this.createdByActorId
+            : createdByActorId as String?,
+        federationRuleId: identical(federationRuleId, sdkOmittedValue)
+            ? this.federationRuleId
+            : federationRuleId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaFederationRuleWorkspaceType,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String,
+        workspaceName: identical(workspaceName, sdkOmittedValue)
+            ? this.workspaceName
+            : workspaceName as String?,
+      );
 
-  factory BetaFederationRuleWorkspace.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaFederationRuleWorkspace(
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    createdByActorId: json['created_by_actor_id'] as String?,
-    federationRuleId: sdkRequired<String>(json['federation_rule_id'] as String?, 'federation_rule_id'),
-    type: sdkRequired<BetaFederationRuleWorkspaceType>(
-      json['type'] != null ? BetaFederationRuleWorkspaceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    workspaceId: sdkRequired<String>(json['workspace_id'] as String?, 'workspace_id'),
-    workspaceName: json['workspace_name'] as String?,
-  ), json);
+  factory BetaFederationRuleWorkspace.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFederationRuleWorkspace(
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            createdByActorId: json['created_by_actor_id'] as String?,
+            federationRuleId: sdkRequired<String>(
+                json['federation_rule_id'] as String?, 'federation_rule_id'),
+            type: sdkRequired<BetaFederationRuleWorkspaceType>(
+              json['type'] != null
+                  ? BetaFederationRuleWorkspaceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            workspaceId: sdkRequired<String>(
+                json['workspace_id'] as String?, 'workspace_id'),
+            workspaceName: json['workspace_name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'created_by_actor_id': createdByActorId,
-    'federation_rule_id': federationRuleId,
-    'type': type.toJson(),
-    'workspace_id': workspaceId,
-    'workspace_name': workspaceName,
-  };
+        'created_at': createdAt,
+        'created_by_actor_id': createdByActorId,
+        'federation_rule_id': federationRuleId,
+        'type': type.toJson(),
+        'workspace_id': workspaceId,
+        'workspace_name': workspaceName,
+      };
 }
 
 class BetaFederationRuleWorkspaceListResponse implements SdkJsonModel {
   final List<BetaFederationRuleWorkspace> data;
+
   /// Opaque cursor for the next page; null when there are no more results.
   final String? nextPage;
 
-  const BetaFederationRuleWorkspaceListResponse({required this.data, required this.nextPage});
+  const BetaFederationRuleWorkspaceListResponse(
+      {required this.data, required this.nextPage});
 
   BetaFederationRuleWorkspaceListResponse Function({
     List<BetaFederationRuleWorkspace> data,
@@ -178,33 +234,47 @@ class BetaFederationRuleWorkspaceListResponse implements SdkJsonModel {
   BetaFederationRuleWorkspaceListResponse _copyWith({
     Object? data = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaFederationRuleWorkspaceListResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaFederationRuleWorkspace>,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaFederationRuleWorkspaceListResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaFederationRuleWorkspace>,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaFederationRuleWorkspaceListResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaFederationRuleWorkspaceListResponse(
-    data: sdkRequired<List<BetaFederationRuleWorkspace>>(
-      (json['data'] as List?)?.map((e) => BetaFederationRuleWorkspace.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaFederationRuleWorkspaceListResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFederationRuleWorkspaceListResponse(
+            data: sdkRequired<List<BetaFederationRuleWorkspace>>(
+              (json['data'] as List?)
+                  ?.map((e) => BetaFederationRuleWorkspace.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'next_page': nextPage,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'next_page': nextPage,
+      };
 }
 
 class BetaListResponseWorkspace implements SdkJsonModel {
   final List<BetaWorkspace> data;
+
   /// First ID in the `data` list. Can be used as the `before_id` for the previous page.
   final String? firstId;
+
   /// Indicates if there are more results in the requested page direction.
   final bool hasMore;
+
   /// Last ID in the `data` list. Can be used as the `after_id` for the next page.
   final String? lastId;
 
@@ -227,39 +297,57 @@ class BetaListResponseWorkspace implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
-  }) => BetaListResponseWorkspace(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaWorkspace>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-  );
+  }) =>
+      BetaListResponseWorkspace(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaWorkspace>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+      );
 
-  factory BetaListResponseWorkspace.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaListResponseWorkspace(
-    data: sdkRequired<List<BetaWorkspace>>(
-      (json['data'] as List?)?.map((e) => BetaWorkspace.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: json['first_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-    lastId: json['last_id'] as String?,
-  ), json);
+  factory BetaListResponseWorkspace.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaListResponseWorkspace(
+            data: sdkRequired<List<BetaWorkspace>>(
+              (json['data'] as List?)
+                  ?.map(
+                      (e) => BetaWorkspace.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId: json['first_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+            lastId: json['last_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'has_more': hasMore,
-    'last_id': lastId,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'has_more': hasMore,
+        'last_id': lastId,
+      };
 }
 
-class BetaServiceAccountWorkspaceMemberCreateFromSAParams implements SdkJsonModel {
+class BetaServiceAccountWorkspaceMemberCreateFromSAParams
+    implements SdkJsonModel {
   /// Tagged workspace ID to add the service account to.
   final String workspaceId;
+
   /// Role to assign to the service account in this workspace.
   final BetaNoBillingWorkspaceRoleSchema workspaceRole;
 
-  const BetaServiceAccountWorkspaceMemberCreateFromSAParams({required this.workspaceId, required this.workspaceRole});
+  const BetaServiceAccountWorkspaceMemberCreateFromSAParams(
+      {required this.workspaceId, required this.workspaceRole});
 
   BetaServiceAccountWorkspaceMemberCreateFromSAParams Function({
     String workspaceId,
@@ -269,52 +357,69 @@ class BetaServiceAccountWorkspaceMemberCreateFromSAParams implements SdkJsonMode
   BetaServiceAccountWorkspaceMemberCreateFromSAParams _copyWith({
     Object? workspaceId = sdkOmittedValue,
     Object? workspaceRole = sdkOmittedValue,
-  }) => BetaServiceAccountWorkspaceMemberCreateFromSAParams(
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String,
-    workspaceRole: identical(
-      workspaceRole,
-      sdkOmittedValue,
-    ) ? this.workspaceRole : workspaceRole as BetaNoBillingWorkspaceRoleSchema,
-  );
+  }) =>
+      BetaServiceAccountWorkspaceMemberCreateFromSAParams(
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String,
+        workspaceRole: identical(
+          workspaceRole,
+          sdkOmittedValue,
+        )
+            ? this.workspaceRole
+            : workspaceRole as BetaNoBillingWorkspaceRoleSchema,
+      );
 
-  factory BetaServiceAccountWorkspaceMemberCreateFromSAParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaServiceAccountWorkspaceMemberCreateFromSAParams(
-    workspaceId: sdkRequired<String>(json['workspace_id'] as String?, 'workspace_id'),
-    workspaceRole: sdkRequired<BetaNoBillingWorkspaceRoleSchema>(
-      json['workspace_role'] != null
-        ? BetaNoBillingWorkspaceRoleSchema.fromJson(json['workspace_role'] as String)
-        : null,
-      'workspace_role',
-    ),
-  ), json);
+  factory BetaServiceAccountWorkspaceMemberCreateFromSAParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaServiceAccountWorkspaceMemberCreateFromSAParams(
+            workspaceId: sdkRequired<String>(
+                json['workspace_id'] as String?, 'workspace_id'),
+            workspaceRole: sdkRequired<BetaNoBillingWorkspaceRoleSchema>(
+              json['workspace_role'] != null
+                  ? BetaNoBillingWorkspaceRoleSchema.fromJson(
+                      json['workspace_role'] as String)
+                  : null,
+              'workspace_role',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'workspace_id': workspaceId,
-    'workspace_role': workspaceRole.toJson(),
-  };
+        'workspace_id': workspaceId,
+        'workspace_role': workspaceRole.toJson(),
+      };
 }
 
 sealed class BetaWorkspaceCreateParamsDisplayColor extends SdkUnion {
   const BetaWorkspaceCreateParamsDisplayColor();
   factory BetaWorkspaceCreateParamsDisplayColor.fromJson(Object? json) {
-    if (json is String) { return BetaWorkspaceCreateParamsDisplayColorString(json); }
-    throw FormatException("No variant matched for BetaWorkspaceCreateParamsDisplayColor");
+    if (json is String) {
+      return BetaWorkspaceCreateParamsDisplayColorString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaWorkspaceCreateParamsDisplayColor");
   }
 }
 
-final class BetaWorkspaceCreateParamsDisplayColorString extends BetaWorkspaceCreateParamsDisplayColor {
+final class BetaWorkspaceCreateParamsDisplayColorString
+    extends BetaWorkspaceCreateParamsDisplayColor {
   final String value;
   const BetaWorkspaceCreateParamsDisplayColorString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class BetaWorkspaceCreateParams implements SdkJsonModel {
   /// Data residency configuration for the workspace. If omitted, defaults to `workspace_geo: "us"`,
   /// `allowed_inference_geos: "unrestricted"`, and `default_inference_geo: "global"`.
   final BetaDataResidencyCreateParams? dataResidency;
+
   /// Hex color code representing the Workspace in the Anthropic Console.
   final String? displayColor;
+
   /// ID of the customer-managed encryption key (CMEK) configuration to use for this
   /// Workspace. Setting this field requires CMEK to be enabled for your
   /// organization. When set, data stored for this Workspace is encrypted with the
@@ -327,10 +432,13 @@ class BetaWorkspaceCreateParams implements SdkJsonModel {
   /// rotate key material, rotate the underlying key on your cloud KMS; the
   /// `external_key_id` stays the same.
   final String? externalKeyId;
+
   /// Name of the Workspace.
   final String name;
+
   /// User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
   final Map<String, String>? tags;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -357,43 +465,61 @@ class BetaWorkspaceCreateParams implements SdkJsonModel {
     Object? externalKeyId = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
-  }) => BetaWorkspaceCreateParams(
-    dataResidency: identical(
-      dataResidency,
-      sdkOmittedValue,
-    ) ? this.dataResidency : dataResidency as BetaDataResidencyCreateParams?,
-    displayColor: identical(displayColor, sdkOmittedValue) ? this.displayColor : displayColor as String?,
-    externalKeyId: identical(externalKeyId, sdkOmittedValue) ? this.externalKeyId : externalKeyId as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as Map<String, String>?,
-    clear: clear,
-  );
+  }) =>
+      BetaWorkspaceCreateParams(
+        dataResidency: identical(
+          dataResidency,
+          sdkOmittedValue,
+        )
+            ? this.dataResidency
+            : dataResidency as BetaDataResidencyCreateParams?,
+        displayColor: identical(displayColor, sdkOmittedValue)
+            ? this.displayColor
+            : displayColor as String?,
+        externalKeyId: identical(externalKeyId, sdkOmittedValue)
+            ? this.externalKeyId
+            : externalKeyId as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as Map<String, String>?,
+        clear: clear,
+      );
 
-  factory BetaWorkspaceCreateParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaWorkspaceCreateParams(
-    dataResidency: json['data_residency'] != null ? BetaDataResidencyCreateParams.fromJson(
-      json['data_residency'] as Map<String, dynamic>
-    ) : null,
-    displayColor: json['display_color'] as String?,
-    externalKeyId: json['external_key_id'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    tags: json['tags'] == null ? null : Map<String, dynamic>.from(json['tags'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory BetaWorkspaceCreateParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWorkspaceCreateParams(
+            dataResidency: json['data_residency'] != null
+                ? BetaDataResidencyCreateParams.fromJson(
+                    json['data_residency'] as Map<String, dynamic>)
+                : null,
+            displayColor: json['display_color'] as String?,
+            externalKeyId: json['external_key_id'] as String?,
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            tags: json['tags'] == null
+                ? null
+                : Map<String, dynamic>.from(json['tags'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'data_residency', 'display_color', 'external_key_id', 'tags'}),
-    if (dataResidency case final value?) 'data_residency': value.toJson(),
-    if (displayColor case final value?) 'display_color': value,
-    if (externalKeyId case final value?) 'external_key_id': value,
-    'name': name,
-    if (tags case final value?) 'tags': value,
-  };
+        ...sdkClearedFields(clear, const {
+          'data_residency',
+          'display_color',
+          'external_key_id',
+          'tags'
+        }),
+        if (dataResidency case final value?) 'data_residency': value.toJson(),
+        if (displayColor case final value?) 'display_color': value,
+        if (externalKeyId case final value?) 'external_key_id': value,
+        'name': name,
+        if (tags case final value?) 'tags': value,
+      };
 }
 
 final class BetaWorkspaceGeo {
-
   final String value;
 
   const BetaWorkspaceGeo._(this.value);
@@ -404,10 +530,13 @@ final class BetaWorkspaceGeo {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaWorkspaceGeo && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaWorkspaceGeo && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

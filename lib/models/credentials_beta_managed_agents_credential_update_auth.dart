@@ -7,53 +7,65 @@ sealed class BetaManagedAgentsCredentialUpdateAuth extends SdkUnion {
   const BetaManagedAgentsCredentialUpdateAuth();
   factory BetaManagedAgentsCredentialUpdateAuth.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaManagedAgentsCredentialUpdateAuth>(json, [
-        () => BetaManagedAgentsCredentialUpdateAuthMcpOauthParams(BetaManagedAgentsMcpOauthUpdateParams.fromJson(json)),
+      final closest =
+          sdkClosestMember<BetaManagedAgentsCredentialUpdateAuth>(json, [
+        () => BetaManagedAgentsCredentialUpdateAuthMcpOauthParams(
+            BetaManagedAgentsMcpOauthUpdateParams.fromJson(json)),
         () => BetaManagedAgentsCredentialUpdateAuthStaticBearerParams(
-          BetaManagedAgentsStaticBearerUpdateParams.fromJson(json)
-        ),
+            BetaManagedAgentsStaticBearerUpdateParams.fromJson(json)),
         () => BetaManagedAgentsCredentialUpdateAuthEnvironmentVariableParams(
-          BetaManagedAgentsEnvironmentVariableUpdateParams.fromJson(json)
-        ),
+            BetaManagedAgentsEnvironmentVariableUpdateParams.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "mcp_oauth",
-        "static_bearer",
-        "environment_variable",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "mcp_oauth",
+          "static_bearer",
+          "environment_variable",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsCredentialUpdateAuth(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsCredentialUpdateAuth");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsCredentialUpdateAuth");
   }
 }
 
-final class BetaManagedAgentsCredentialUpdateAuthMcpOauthParams extends BetaManagedAgentsCredentialUpdateAuth {
+final class BetaManagedAgentsCredentialUpdateAuthMcpOauthParams
+    extends BetaManagedAgentsCredentialUpdateAuth {
   final BetaManagedAgentsMcpOauthUpdateParams value;
   const BetaManagedAgentsCredentialUpdateAuthMcpOauthParams(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsCredentialUpdateAuthStaticBearerParams extends BetaManagedAgentsCredentialUpdateAuth {
+final class BetaManagedAgentsCredentialUpdateAuthStaticBearerParams
+    extends BetaManagedAgentsCredentialUpdateAuth {
   final BetaManagedAgentsStaticBearerUpdateParams value;
   const BetaManagedAgentsCredentialUpdateAuthStaticBearerParams(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsCredentialUpdateAuthEnvironmentVariableParams
-  extends BetaManagedAgentsCredentialUpdateAuth {
+    extends BetaManagedAgentsCredentialUpdateAuth {
   final BetaManagedAgentsEnvironmentVariableUpdateParams value;
-  const BetaManagedAgentsCredentialUpdateAuthEnvironmentVariableParams(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsCredentialUpdateAuthEnvironmentVariableParams(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsCredentialUpdateAuth] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsCredentialUpdateAuth extends BetaManagedAgentsCredentialUpdateAuth {
+final class UnknownBetaManagedAgentsCredentialUpdateAuth
+    extends BetaManagedAgentsCredentialUpdateAuth {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsCredentialUpdateAuth(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

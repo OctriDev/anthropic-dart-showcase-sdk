@@ -5,7 +5,9 @@ part of '../anthropic.dart';
 
 class BetaOrganizationsTunnelsCertificatesNamespace {
   final ClientConfig _config;
-  BetaOrganizationsTunnelsCertificatesNamespace(ClientConfig config) : _config = config;
+  BetaOrganizationsTunnelsCertificatesNamespace(ClientConfig config)
+      : _config = config;
+
   /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed after
   /// a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta: mcp-tunnels-2026-06-22`
   /// header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing integrations continue to work with
@@ -15,13 +17,13 @@ class BetaOrganizationsTunnelsCertificatesNamespace {
   /// material. A tunnel holds at most two non-archived certificates.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
-  Future<BetaOrganizationTunnelCertificate>
-      create(
-          {required String tunnelId,
-          required List<String> anthropicBeta,
-          required String caCertificatePem,
-          RequestOptions? requestOptions}) async {
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
+  Future<BetaOrganizationTunnelCertificate> create(
+      {required String tunnelId,
+      required List<String> anthropicBeta,
+      required String caCertificatePem,
+      RequestOptions? requestOptions}) async {
     return certificates_methods.createBetaOrganizationsTunnelsCertificates(
       _config,
       tunnelId: tunnelId,
@@ -38,15 +40,15 @@ class BetaOrganizationsTunnelsCertificatesNamespace {
   /// certificates registered on a tunnel. Archived certificates are excluded unless `include_archived` is set.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
-  Future<BetaTunnelCertificateListResponse>
-      list(
-          {required String tunnelId,
-          required List<String> anthropicBeta,
-          String? page,
-          int? limit,
-          bool? includeArchived,
-          RequestOptions? requestOptions}) async {
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
+  Future<BetaTunnelCertificateListResponse> list(
+      {required String tunnelId,
+      required List<String> anthropicBeta,
+      String? page,
+      int? limit,
+      bool? includeArchived,
+      RequestOptions? requestOptions}) async {
     return certificates_methods.listBetaOrganizationsTunnelsCertificates(
       _config,
       tunnelId: tunnelId,
@@ -65,7 +67,8 @@ class BetaOrganizationsTunnelsCertificatesNamespace {
   /// certificates registered on a tunnel. Archived certificates are excluded unless `include_archived` is set.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Stream<BetaOrganizationTunnelCertificate> listPaginated({
     required String tunnelId,
     required List<String> anthropicBeta,
@@ -74,7 +77,8 @@ class BetaOrganizationsTunnelsCertificatesNamespace {
     bool? includeArchived,
     RequestOptions? requestOptions,
   }) async* {
-    yield* certificates_methods.listBetaOrganizationsTunnelsCertificatesPaginated(
+    yield* certificates_methods
+        .listBetaOrganizationsTunnelsCertificatesPaginated(
       _config,
       tunnelId: tunnelId,
       anthropicBeta: anthropicBeta,
@@ -92,13 +96,13 @@ class BetaOrganizationsTunnelsCertificatesNamespace {
   /// certificate registered on a tunnel by ID.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
-  Future<BetaOrganizationTunnelCertificate>
-      retrieve(
-          {required String tunnelId,
-          required String certificateId,
-          required List<String> anthropicBeta,
-          RequestOptions? requestOptions}) async {
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
+  Future<BetaOrganizationTunnelCertificate> retrieve(
+      {required String tunnelId,
+      required String certificateId,
+      required List<String> anthropicBeta,
+      RequestOptions? requestOptions}) async {
     return certificates_methods.retrieveBetaOrganizationsTunnelsCertificates(
       _config,
       tunnelId: tunnelId,
@@ -117,13 +121,13 @@ class BetaOrganizationsTunnelsCertificatesNamespace {
   /// is added.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
-  Future<BetaOrganizationTunnelCertificate>
-      archive(
-          {required String tunnelId,
-          required String certificateId,
-          required List<String> anthropicBeta,
-          RequestOptions? requestOptions}) async {
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
+  Future<BetaOrganizationTunnelCertificate> archive(
+      {required String tunnelId,
+      required String certificateId,
+      required List<String> anthropicBeta,
+      RequestOptions? requestOptions}) async {
     return certificates_methods.archiveBetaOrganizationsTunnelsCertificates(
       _config,
       tunnelId: tunnelId,
@@ -132,5 +136,4 @@ class BetaOrganizationsTunnelsCertificatesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

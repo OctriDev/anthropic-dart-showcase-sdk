@@ -3,19 +3,25 @@
 
 part of 'shared_beta_request.dart';
 
-sealed class BetaRequestContentBlockLocationCitationDocumentTitle extends SdkUnion {
+sealed class BetaRequestContentBlockLocationCitationDocumentTitle
+    extends SdkUnion {
   const BetaRequestContentBlockLocationCitationDocumentTitle();
-  factory BetaRequestContentBlockLocationCitationDocumentTitle.fromJson(Object? json) {
-    if (json is String) { return BetaRequestContentBlockLocationCitationDocumentTitleString(json); }
-    throw FormatException("No variant matched for BetaRequestContentBlockLocationCitationDocumentTitle");
+  factory BetaRequestContentBlockLocationCitationDocumentTitle.fromJson(
+      Object? json) {
+    if (json is String) {
+      return BetaRequestContentBlockLocationCitationDocumentTitleString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaRequestContentBlockLocationCitationDocumentTitle");
   }
 }
 
 final class BetaRequestContentBlockLocationCitationDocumentTitleString
-  extends BetaRequestContentBlockLocationCitationDocumentTitle {
+    extends BetaRequestContentBlockLocationCitationDocumentTitle {
   final String value;
   const BetaRequestContentBlockLocationCitationDocumentTitleString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class BetaRequestContentBlockLocationCitation implements SdkJsonModel {
@@ -26,9 +32,11 @@ class BetaRequestContentBlockLocationCitation implements SdkJsonModel {
   final String citedText;
   final int documentIndex;
   final String? documentTitle;
+
   /// Exclusive 0-based end index of the cited block range in the source's `content` array.
   /// Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
   final int endBlockIndex;
+
   /// 0-based index of the first cited block in the source's `content` array.
   final int startBlockIndex;
   final BetaRequestContentBlockLocationCitationType type;
@@ -58,35 +66,59 @@ class BetaRequestContentBlockLocationCitation implements SdkJsonModel {
     Object? endBlockIndex = sdkOmittedValue,
     Object? startBlockIndex = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestContentBlockLocationCitation(
-    citedText: identical(citedText, sdkOmittedValue) ? this.citedText : citedText as String,
-    documentIndex: identical(documentIndex, sdkOmittedValue) ? this.documentIndex : documentIndex as int,
-    documentTitle: identical(documentTitle, sdkOmittedValue) ? this.documentTitle : documentTitle as String?,
-    endBlockIndex: identical(endBlockIndex, sdkOmittedValue) ? this.endBlockIndex : endBlockIndex as int,
-    startBlockIndex: identical(startBlockIndex, sdkOmittedValue) ? this.startBlockIndex : startBlockIndex as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestContentBlockLocationCitationType,
-  );
+  }) =>
+      BetaRequestContentBlockLocationCitation(
+        citedText: identical(citedText, sdkOmittedValue)
+            ? this.citedText
+            : citedText as String,
+        documentIndex: identical(documentIndex, sdkOmittedValue)
+            ? this.documentIndex
+            : documentIndex as int,
+        documentTitle: identical(documentTitle, sdkOmittedValue)
+            ? this.documentTitle
+            : documentTitle as String?,
+        endBlockIndex: identical(endBlockIndex, sdkOmittedValue)
+            ? this.endBlockIndex
+            : endBlockIndex as int,
+        startBlockIndex: identical(startBlockIndex, sdkOmittedValue)
+            ? this.startBlockIndex
+            : startBlockIndex as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestContentBlockLocationCitationType,
+      );
 
-  factory BetaRequestContentBlockLocationCitation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaRequestContentBlockLocationCitation(
-    citedText: sdkRequired<String>(json['cited_text'] as String?, 'cited_text'),
-    documentIndex: sdkRequired<int>((json['document_index'] as num?)?.toInt(), 'document_index'),
-    documentTitle: json['document_title'] as String?,
-    endBlockIndex: sdkRequired<int>((json['end_block_index'] as num?)?.toInt(), 'end_block_index'),
-    startBlockIndex: sdkRequired<int>((json['start_block_index'] as num?)?.toInt(), 'start_block_index'),
-    type: sdkRequired<BetaRequestContentBlockLocationCitationType>(
-      json['type'] != null ? BetaRequestContentBlockLocationCitationType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRequestContentBlockLocationCitation.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestContentBlockLocationCitation(
+            citedText: sdkRequired<String>(
+                json['cited_text'] as String?, 'cited_text'),
+            documentIndex: sdkRequired<int>(
+                (json['document_index'] as num?)?.toInt(), 'document_index'),
+            documentTitle: json['document_title'] as String?,
+            endBlockIndex: sdkRequired<int>(
+                (json['end_block_index'] as num?)?.toInt(), 'end_block_index'),
+            startBlockIndex: sdkRequired<int>(
+                (json['start_block_index'] as num?)?.toInt(),
+                'start_block_index'),
+            type: sdkRequired<BetaRequestContentBlockLocationCitationType>(
+              json['type'] != null
+                  ? BetaRequestContentBlockLocationCitationType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cited_text': citedText,
-    'document_index': documentIndex,
-    'document_title': documentTitle,
-    'end_block_index': endBlockIndex,
-    'start_block_index': startBlockIndex,
-    'type': type.toJson(),
-  };
+        'cited_text': citedText,
+        'document_index': documentIndex,
+        'document_title': documentTitle,
+        'end_block_index': endBlockIndex,
+        'start_block_index': startBlockIndex,
+        'type': type.toJson(),
+      };
 }

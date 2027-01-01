@@ -13,7 +13,8 @@ class BetaResponseRedactedThinkingBlock implements SdkJsonModel {
   final String data;
   final BetaResponseRedactedThinkingBlockType type;
 
-  const BetaResponseRedactedThinkingBlock({required this.data, required this.type});
+  const BetaResponseRedactedThinkingBlock(
+      {required this.data, required this.type});
 
   BetaResponseRedactedThinkingBlock Function({
     String data,
@@ -23,23 +24,32 @@ class BetaResponseRedactedThinkingBlock implements SdkJsonModel {
   BetaResponseRedactedThinkingBlock _copyWith({
     Object? data = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseRedactedThinkingBlock(
-    data: identical(data, sdkOmittedValue) ? this.data : data as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseRedactedThinkingBlockType,
-  );
+  }) =>
+      BetaResponseRedactedThinkingBlock(
+        data: identical(data, sdkOmittedValue) ? this.data : data as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseRedactedThinkingBlockType,
+      );
 
-  factory BetaResponseRedactedThinkingBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseRedactedThinkingBlock(
-    data: sdkRequired<String>(json['data'] as String?, 'data'),
-    type: sdkRequired<BetaResponseRedactedThinkingBlockType>(
-      json['type'] != null ? BetaResponseRedactedThinkingBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponseRedactedThinkingBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseRedactedThinkingBlock(
+            data: sdkRequired<String>(json['data'] as String?, 'data'),
+            type: sdkRequired<BetaResponseRedactedThinkingBlockType>(
+              json['type'] != null
+                  ? BetaResponseRedactedThinkingBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data,
-    'type': type.toJson(),
-  };
+        'data': data,
+        'type': type.toJson(),
+      };
 }

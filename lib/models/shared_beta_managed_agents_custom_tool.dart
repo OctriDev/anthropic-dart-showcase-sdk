@@ -8,6 +8,7 @@ class BetaManagedAgentsCustomTool implements SdkJsonModel {
   final BetaManagedAgentsCustomToolType type;
   final String name;
   final String description;
+
   /// JSON Schema for custom tool input parameters.
   final BetaManagedAgentsCustomToolInputSchema inputSchema;
 
@@ -30,36 +31,51 @@ class BetaManagedAgentsCustomTool implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? inputSchema = sdkOmittedValue,
-  }) => BetaManagedAgentsCustomTool(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsCustomToolType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    inputSchema: identical(
-      inputSchema,
-      sdkOmittedValue,
-    ) ? this.inputSchema : inputSchema as BetaManagedAgentsCustomToolInputSchema,
-  );
+  }) =>
+      BetaManagedAgentsCustomTool(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsCustomToolType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        inputSchema: identical(
+          inputSchema,
+          sdkOmittedValue,
+        )
+            ? this.inputSchema
+            : inputSchema as BetaManagedAgentsCustomToolInputSchema,
+      );
 
-  factory BetaManagedAgentsCustomTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaManagedAgentsCustomTool(
-    type: sdkRequired<BetaManagedAgentsCustomToolType>(
-      json['type'] != null ? BetaManagedAgentsCustomToolType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    inputSchema: sdkRequired<BetaManagedAgentsCustomToolInputSchema>(
-      json['input_schema'] != null ? BetaManagedAgentsCustomToolInputSchema.fromJson(
-        json['input_schema'] as Map<String, dynamic>
-      ) : null,
-      'input_schema',
-    ),
-  ), json);
+  factory BetaManagedAgentsCustomTool.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsCustomTool(
+            type: sdkRequired<BetaManagedAgentsCustomToolType>(
+              json['type'] != null
+                  ? BetaManagedAgentsCustomToolType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            inputSchema: sdkRequired<BetaManagedAgentsCustomToolInputSchema>(
+              json['input_schema'] != null
+                  ? BetaManagedAgentsCustomToolInputSchema.fromJson(
+                      json['input_schema'] as Map<String, dynamic>)
+                  : null,
+              'input_schema',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name,
-    'description': description,
-    'input_schema': inputSchema.toJson(),
-  };
+        'type': type.toJson(),
+        'name': name,
+        'description': description,
+        'input_schema': inputSchema.toJson(),
+      };
 }

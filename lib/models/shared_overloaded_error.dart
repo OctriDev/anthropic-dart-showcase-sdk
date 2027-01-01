@@ -9,24 +9,36 @@ class OverloadedError implements SdkJsonModel {
 
   const OverloadedError({required this.message, required this.type});
 
-  OverloadedError Function({String message, OverloadedErrorType type}) get copyWith => _copyWith;
+  OverloadedError Function({String message, OverloadedErrorType type})
+      get copyWith => _copyWith;
 
-  OverloadedError _copyWith({Object? message = sdkOmittedValue, Object? type = sdkOmittedValue}) => OverloadedError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as OverloadedErrorType,
-  );
+  OverloadedError _copyWith(
+          {Object? message = sdkOmittedValue,
+          Object? type = sdkOmittedValue}) =>
+      OverloadedError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as OverloadedErrorType,
+      );
 
-  factory OverloadedError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OverloadedError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    type: sdkRequired<OverloadedErrorType>(
-      json['type'] != null ? OverloadedErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory OverloadedError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      OverloadedError(
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+        type: sdkRequired<OverloadedErrorType>(
+          json['type'] != null
+              ? OverloadedErrorType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    'type': type.toJson(),
-  };
+        'message': message,
+        'type': type.toJson(),
+      };
 }

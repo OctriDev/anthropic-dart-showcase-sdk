@@ -8,28 +8,35 @@ sealed class BetaRequestContainerUploadBlockCacheControl extends SdkUnion {
   factory BetaRequestContainerUploadBlockCacheControl.fromJson(Object? json) {
     try {
       return BetaRequestContainerUploadBlockCacheControlEphemeral(
-        BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownBetaRequestContainerUploadBlockCacheControl(json);
     }
-    throw FormatException("No variant matched for BetaRequestContainerUploadBlockCacheControl");
+    throw FormatException(
+        "No variant matched for BetaRequestContainerUploadBlockCacheControl");
   }
 }
 
-final class BetaRequestContainerUploadBlockCacheControlEphemeral extends BetaRequestContainerUploadBlockCacheControl {
+final class BetaRequestContainerUploadBlockCacheControlEphemeral
+    extends BetaRequestContainerUploadBlockCacheControl {
   final BetaCacheControlEphemeral value;
   const BetaRequestContainerUploadBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRequestContainerUploadBlockCacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaRequestContainerUploadBlockCacheControl extends BetaRequestContainerUploadBlockCacheControl {
+final class UnknownBetaRequestContainerUploadBlockCacheControl
+    extends BetaRequestContainerUploadBlockCacheControl {
   final Map<String, dynamic> raw;
   const UnknownBetaRequestContainerUploadBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// A content block that represents a file to be uploaded to the container
@@ -39,6 +46,7 @@ class BetaRequestContainerUploadBlock implements SdkJsonModel {
   final BetaCacheControlEphemeral? cacheControl;
   final String fileId;
   final BetaRequestContainerUploadBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -59,33 +67,45 @@ class BetaRequestContainerUploadBlock implements SdkJsonModel {
     Object? cacheControl = sdkOmittedValue,
     Object? fileId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestContainerUploadBlock(
-    cacheControl: identical(
-      cacheControl,
-      sdkOmittedValue,
-    ) ? this.cacheControl : cacheControl as BetaCacheControlEphemeral?,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestContainerUploadBlockType,
-    clear: clear,
-  );
+  }) =>
+      BetaRequestContainerUploadBlock(
+        cacheControl: identical(
+          cacheControl,
+          sdkOmittedValue,
+        )
+            ? this.cacheControl
+            : cacheControl as BetaCacheControlEphemeral?,
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestContainerUploadBlockType,
+        clear: clear,
+      );
 
   factory BetaRequestContainerUploadBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaRequestContainerUploadBlock(
-    cacheControl: json['cache_control'] != null ? BetaCacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-    type: sdkRequired<BetaRequestContainerUploadBlockType>(
-      json['type'] != null ? BetaRequestContainerUploadBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaRequestContainerUploadBlock(
+            cacheControl: json['cache_control'] != null
+                ? BetaCacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+            type: sdkRequired<BetaRequestContainerUploadBlockType>(
+              json['type'] != null
+                  ? BetaRequestContainerUploadBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    'file_id': fileId,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        'file_id': fileId,
+        'type': type.toJson(),
+      };
 }

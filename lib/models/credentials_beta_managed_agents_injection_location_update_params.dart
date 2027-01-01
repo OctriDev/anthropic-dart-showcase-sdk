@@ -7,30 +7,38 @@ part of 'credentials.dart';
 class BetaManagedAgentsInjectionLocationUpdateParams implements SdkJsonModel {
   /// Substitute when the placeholder appears in a request header value.
   final bool? header;
+
   /// Substitute when the placeholder appears in the request body.
   final bool? body;
 
-  const BetaManagedAgentsInjectionLocationUpdateParams({this.header, this.body});
+  const BetaManagedAgentsInjectionLocationUpdateParams(
+      {this.header, this.body});
 
-  BetaManagedAgentsInjectionLocationUpdateParams Function({bool? header, bool? body}) get copyWith => _copyWith;
+  BetaManagedAgentsInjectionLocationUpdateParams Function(
+      {bool? header, bool? body}) get copyWith => _copyWith;
 
   BetaManagedAgentsInjectionLocationUpdateParams _copyWith({
     Object? header = sdkOmittedValue,
     Object? body = sdkOmittedValue,
-  }) => BetaManagedAgentsInjectionLocationUpdateParams(
-    header: identical(header, sdkOmittedValue) ? this.header : header as bool?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as bool?,
-  );
+  }) =>
+      BetaManagedAgentsInjectionLocationUpdateParams(
+        header:
+            identical(header, sdkOmittedValue) ? this.header : header as bool?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as bool?,
+      );
 
-  factory BetaManagedAgentsInjectionLocationUpdateParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsInjectionLocationUpdateParams(
-    header: json['header'] as bool?,
-    body: json['body'] as bool?,
-  ), json);
+  factory BetaManagedAgentsInjectionLocationUpdateParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsInjectionLocationUpdateParams(
+            header: json['header'] as bool?,
+            body: json['body'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (header case final value?) 'header': value,
-    if (body case final value?) 'body': value,
-  };
+        if (header case final value?) 'header': value,
+        if (body case final value?) 'body': value,
+      };
 }

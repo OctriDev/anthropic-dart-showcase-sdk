@@ -6,29 +6,39 @@ part of 'shared_beta.dart';
 class BetaCreatedBy implements SdkJsonModel {
   /// ID of the actor that created the object.
   final String id;
+
   /// Type of the actor that created the object.
   final BetaCreatedByType type;
 
   const BetaCreatedBy({required this.id, required this.type});
 
-  BetaCreatedBy Function({String id, BetaCreatedByType type}) get copyWith => _copyWith;
+  BetaCreatedBy Function({String id, BetaCreatedByType type}) get copyWith =>
+      _copyWith;
 
-  BetaCreatedBy _copyWith({Object? id = sdkOmittedValue, Object? type = sdkOmittedValue}) => BetaCreatedBy(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaCreatedByType,
-  );
+  BetaCreatedBy _copyWith(
+          {Object? id = sdkOmittedValue, Object? type = sdkOmittedValue}) =>
+      BetaCreatedBy(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaCreatedByType,
+      );
 
-  factory BetaCreatedBy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaCreatedBy(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<BetaCreatedByType>(
-      json['type'] != null ? BetaCreatedByType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaCreatedBy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaCreatedBy(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        type: sdkRequired<BetaCreatedByType>(
+          json['type'] != null
+              ? BetaCreatedByType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'type': type.toJson(),
-  };
+        'id': id,
+        'type': type.toJson(),
+      };
 }

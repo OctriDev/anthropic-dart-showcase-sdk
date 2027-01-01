@@ -11,14 +11,17 @@ enum MessageType {
 
   static MessageType fromJson(String value) {
     switch (value) {
-      case 'message': return MessageType.message;
-      default: throw ArgumentError('Unknown MessageType: $value');
+      case 'message':
+        return MessageType.message;
+      default:
+        throw ArgumentError('Unknown MessageType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MessageType.message: return 'message';
+      case MessageType.message:
+        return 'message';
     }
   }
 
@@ -28,12 +31,12 @@ enum MessageType {
 
 /// Processing status of the Message Batch.
 final class MessageBatchProcessingStatus {
-
   final String value;
 
   const MessageBatchProcessingStatus._(this.value);
 
-  factory MessageBatchProcessingStatus.fromJson(String value) => MessageBatchProcessingStatus._(value);
+  factory MessageBatchProcessingStatus.fromJson(String value) =>
+      MessageBatchProcessingStatus._(value);
 
   static const inProgress = MessageBatchProcessingStatus._('in_progress');
   static const canceling = MessageBatchProcessingStatus._('canceling');
@@ -41,12 +44,15 @@ final class MessageBatchProcessingStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MessageBatchProcessingStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MessageBatchProcessingStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Object type.
@@ -56,14 +62,17 @@ enum MessageBatchType {
 
   static MessageBatchType fromJson(String value) {
     switch (value) {
-      case 'message_batch': return MessageBatchType.messageBatch;
-      default: throw ArgumentError('Unknown MessageBatchType: $value');
+      case 'message_batch':
+        return MessageBatchType.messageBatch;
+      default:
+        throw ArgumentError('Unknown MessageBatchType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MessageBatchType.messageBatch: return 'message_batch';
+      case MessageBatchType.messageBatch:
+        return 'message_batch';
     }
   }
 
@@ -76,14 +85,17 @@ enum MessageDeltaEventType {
 
   static MessageDeltaEventType fromJson(String value) {
     switch (value) {
-      case 'message_delta': return MessageDeltaEventType.messageDelta;
-      default: throw ArgumentError('Unknown MessageDeltaEventType: $value');
+      case 'message_delta':
+        return MessageDeltaEventType.messageDelta;
+      default:
+        throw ArgumentError('Unknown MessageDeltaEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MessageDeltaEventType.messageDelta: return 'message_delta';
+      case MessageDeltaEventType.messageDelta:
+        return 'message_delta';
     }
   }
 
@@ -96,14 +108,17 @@ enum MessageStartEventType {
 
   static MessageStartEventType fromJson(String value) {
     switch (value) {
-      case 'message_start': return MessageStartEventType.messageStart;
-      default: throw ArgumentError('Unknown MessageStartEventType: $value');
+      case 'message_start':
+        return MessageStartEventType.messageStart;
+      default:
+        throw ArgumentError('Unknown MessageStartEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MessageStartEventType.messageStart: return 'message_start';
+      case MessageStartEventType.messageStart:
+        return 'message_start';
     }
   }
 
@@ -116,14 +131,17 @@ enum MessageStopEventType {
 
   static MessageStopEventType fromJson(String value) {
     switch (value) {
-      case 'message_stop': return MessageStopEventType.messageStop;
-      default: throw ArgumentError('Unknown MessageStopEventType: $value');
+      case 'message_stop':
+        return MessageStopEventType.messageStop;
+      default:
+        throw ArgumentError('Unknown MessageStopEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MessageStopEventType.messageStop: return 'message_stop';
+      case MessageStopEventType.messageStop:
+        return 'message_stop';
     }
   }
 
@@ -138,14 +156,17 @@ enum ModelInfoType {
 
   static ModelInfoType fromJson(String value) {
     switch (value) {
-      case 'model': return ModelInfoType.model;
-      default: throw ArgumentError('Unknown ModelInfoType: $value');
+      case 'model':
+        return ModelInfoType.model;
+      default:
+        throw ArgumentError('Unknown ModelInfoType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ModelInfoType.model: return 'model';
+      case ModelInfoType.model:
+        return 'model';
     }
   }
 
@@ -158,14 +179,17 @@ enum NotFoundErrorType {
 
   static NotFoundErrorType fromJson(String value) {
     switch (value) {
-      case 'not_found_error': return NotFoundErrorType.notFoundError;
-      default: throw ArgumentError('Unknown NotFoundErrorType: $value');
+      case 'not_found_error':
+        return NotFoundErrorType.notFoundError;
+      default:
+        throw ArgumentError('Unknown NotFoundErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case NotFoundErrorType.notFoundError: return 'not_found_error';
+      case NotFoundErrorType.notFoundError:
+        return 'not_found_error';
     }
   }
 
@@ -178,14 +202,17 @@ enum OverloadedErrorType {
 
   static OverloadedErrorType fromJson(String value) {
     switch (value) {
-      case 'overloaded_error': return OverloadedErrorType.overloadedError;
-      default: throw ArgumentError('Unknown OverloadedErrorType: $value');
+      case 'overloaded_error':
+        return OverloadedErrorType.overloadedError;
+      default:
+        throw ArgumentError('Unknown OverloadedErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case OverloadedErrorType.overloadedError: return 'overloaded_error';
+      case OverloadedErrorType.overloadedError:
+        return 'overloaded_error';
     }
   }
 
@@ -198,14 +225,17 @@ enum PermissionErrorType {
 
   static PermissionErrorType fromJson(String value) {
     switch (value) {
-      case 'permission_error': return PermissionErrorType.permissionError;
-      default: throw ArgumentError('Unknown PermissionErrorType: $value');
+      case 'permission_error':
+        return PermissionErrorType.permissionError;
+      default:
+        throw ArgumentError('Unknown PermissionErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case PermissionErrorType.permissionError: return 'permission_error';
+      case PermissionErrorType.permissionError:
+        return 'permission_error';
     }
   }
 
@@ -218,14 +248,17 @@ enum PlainTextSourceMediaType {
 
   static PlainTextSourceMediaType fromJson(String value) {
     switch (value) {
-      case 'text/plain': return PlainTextSourceMediaType.textPlain;
-      default: throw ArgumentError('Unknown PlainTextSourceMediaType: $value');
+      case 'text/plain':
+        return PlainTextSourceMediaType.textPlain;
+      default:
+        throw ArgumentError('Unknown PlainTextSourceMediaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case PlainTextSourceMediaType.textPlain: return 'text/plain';
+      case PlainTextSourceMediaType.textPlain:
+        return 'text/plain';
     }
   }
 
@@ -238,14 +271,17 @@ enum PlainTextSourceType {
 
   static PlainTextSourceType fromJson(String value) {
     switch (value) {
-      case 'text': return PlainTextSourceType.text;
-      default: throw ArgumentError('Unknown PlainTextSourceType: $value');
+      case 'text':
+        return PlainTextSourceType.text;
+      default:
+        throw ArgumentError('Unknown PlainTextSourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case PlainTextSourceType.text: return 'text';
+      case PlainTextSourceType.text:
+        return 'text';
     }
   }
 
@@ -258,14 +294,17 @@ enum RateLimitErrorType {
 
   static RateLimitErrorType fromJson(String value) {
     switch (value) {
-      case 'rate_limit_error': return RateLimitErrorType.rateLimitError;
-      default: throw ArgumentError('Unknown RateLimitErrorType: $value');
+      case 'rate_limit_error':
+        return RateLimitErrorType.rateLimitError;
+      default:
+        throw ArgumentError('Unknown RateLimitErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RateLimitErrorType.rateLimitError: return 'rate_limit_error';
+      case RateLimitErrorType.rateLimitError:
+        return 'rate_limit_error';
     }
   }
 

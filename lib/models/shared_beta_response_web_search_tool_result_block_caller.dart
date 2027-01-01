@@ -7,51 +7,65 @@ sealed class BetaResponseWebSearchToolResultBlockCaller extends SdkUnion {
   const BetaResponseWebSearchToolResultBlockCaller();
   factory BetaResponseWebSearchToolResultBlockCaller.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaResponseWebSearchToolResultBlockCaller>(json, [
-        () => BetaResponseWebSearchToolResultBlockCallerDirect(BetaDirectCaller.fromJson(json)),
-        () => BetaResponseWebSearchToolResultBlockCallerServer(BetaServerToolCaller.fromJson(json)),
+      final closest =
+          sdkClosestMember<BetaResponseWebSearchToolResultBlockCaller>(json, [
+        () => BetaResponseWebSearchToolResultBlockCallerDirect(
+            BetaDirectCaller.fromJson(json)),
+        () => BetaResponseWebSearchToolResultBlockCallerServer(
+            BetaServerToolCaller.fromJson(json)),
         () => BetaResponseWebSearchToolResultBlockCallerServerCaller20260120(
-          BetaServerToolCaller20260120.fromJson(json)
-        ),
+            BetaServerToolCaller20260120.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "code_execution_20250825",
-        "code_execution_20260120",
-        "direct",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "code_execution_20250825",
+          "code_execution_20260120",
+          "direct",
+        }.contains(json["type"])) {
       return UnknownBetaResponseWebSearchToolResultBlockCaller(json);
     }
-    throw FormatException("No variant matched for BetaResponseWebSearchToolResultBlockCaller");
+    throw FormatException(
+        "No variant matched for BetaResponseWebSearchToolResultBlockCaller");
   }
 }
 
-final class BetaResponseWebSearchToolResultBlockCallerDirect extends BetaResponseWebSearchToolResultBlockCaller {
+final class BetaResponseWebSearchToolResultBlockCallerDirect
+    extends BetaResponseWebSearchToolResultBlockCaller {
   final BetaDirectCaller value;
   const BetaResponseWebSearchToolResultBlockCallerDirect(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseWebSearchToolResultBlockCallerServer extends BetaResponseWebSearchToolResultBlockCaller {
+final class BetaResponseWebSearchToolResultBlockCallerServer
+    extends BetaResponseWebSearchToolResultBlockCaller {
   final BetaServerToolCaller value;
   const BetaResponseWebSearchToolResultBlockCallerServer(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponseWebSearchToolResultBlockCallerServerCaller20260120
-  extends BetaResponseWebSearchToolResultBlockCaller {
+    extends BetaResponseWebSearchToolResultBlockCaller {
   final BetaServerToolCaller20260120 value;
-  const BetaResponseWebSearchToolResultBlockCallerServerCaller20260120(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponseWebSearchToolResultBlockCallerServerCaller20260120(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaResponseWebSearchToolResultBlockCaller] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaResponseWebSearchToolResultBlockCaller extends BetaResponseWebSearchToolResultBlockCaller {
+final class UnknownBetaResponseWebSearchToolResultBlockCaller
+    extends BetaResponseWebSearchToolResultBlockCaller {
   final Map<String, dynamic> raw;
   const UnknownBetaResponseWebSearchToolResultBlockCaller(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

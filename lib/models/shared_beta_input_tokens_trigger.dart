@@ -9,27 +9,36 @@ class BetaInputTokensTrigger implements SdkJsonModel {
 
   const BetaInputTokensTrigger({required this.type, required this.value});
 
-  BetaInputTokensTrigger Function({BetaInputTokensTriggerType type, int value}) get copyWith => _copyWith;
+  BetaInputTokensTrigger Function({BetaInputTokensTriggerType type, int value})
+      get copyWith => _copyWith;
 
   BetaInputTokensTrigger _copyWith({
     Object? type = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => BetaInputTokensTrigger(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaInputTokensTriggerType,
-    value: identical(value, sdkOmittedValue) ? this.value : value as int,
-  );
+  }) =>
+      BetaInputTokensTrigger(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaInputTokensTriggerType,
+        value: identical(value, sdkOmittedValue) ? this.value : value as int,
+      );
 
-  factory BetaInputTokensTrigger.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaInputTokensTrigger(
-    type: sdkRequired<BetaInputTokensTriggerType>(
-      json['type'] != null ? BetaInputTokensTriggerType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    value: sdkRequired<int>((json['value'] as num?)?.toInt(), 'value'),
-  ), json);
+  factory BetaInputTokensTrigger.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaInputTokensTrigger(
+            type: sdkRequired<BetaInputTokensTriggerType>(
+              json['type'] != null
+                  ? BetaInputTokensTriggerType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            value: sdkRequired<int>((json['value'] as num?)?.toInt(), 'value'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'value': value,
-  };
+        'type': type.toJson(),
+        'value': value,
+      };
 }

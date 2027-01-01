@@ -8,63 +8,83 @@ sealed class ContentBlockDeltaEventDelta extends SdkUnion {
   factory ContentBlockDeltaEventDelta.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<ContentBlockDeltaEventDelta>(json, [
-        () => ContentBlockDeltaEventDeltaText(TextContentBlockDelta.fromJson(json)),
-        () => ContentBlockDeltaEventDeltaInputJson(InputJsonContentBlockDelta.fromJson(json)),
-        () => ContentBlockDeltaEventDeltaCitations(CitationsDelta.fromJson(json)),
-        () => ContentBlockDeltaEventDeltaThinking(ThinkingContentBlockDelta.fromJson(json)),
-        () => ContentBlockDeltaEventDeltaSignature(SignatureContentBlockDelta.fromJson(json)),
+        () => ContentBlockDeltaEventDeltaText(
+            TextContentBlockDelta.fromJson(json)),
+        () => ContentBlockDeltaEventDeltaInputJson(
+            InputJsonContentBlockDelta.fromJson(json)),
+        () =>
+            ContentBlockDeltaEventDeltaCitations(CitationsDelta.fromJson(json)),
+        () => ContentBlockDeltaEventDeltaThinking(
+            ThinkingContentBlockDelta.fromJson(json)),
+        () => ContentBlockDeltaEventDeltaSignature(
+            SignatureContentBlockDelta.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "citations_delta",
-        "input_json_delta",
-        "signature_delta",
-        "text_delta",
-        "thinking_delta",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "citations_delta",
+          "input_json_delta",
+          "signature_delta",
+          "text_delta",
+          "thinking_delta",
+        }.contains(json["type"])) {
       return UnknownContentBlockDeltaEventDelta(json);
     }
     throw FormatException("No variant matched for ContentBlockDeltaEventDelta");
   }
 }
 
-final class ContentBlockDeltaEventDeltaText extends ContentBlockDeltaEventDelta {
+final class ContentBlockDeltaEventDeltaText
+    extends ContentBlockDeltaEventDelta {
   final TextContentBlockDelta value;
   const ContentBlockDeltaEventDeltaText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ContentBlockDeltaEventDeltaInputJson extends ContentBlockDeltaEventDelta {
+final class ContentBlockDeltaEventDeltaInputJson
+    extends ContentBlockDeltaEventDelta {
   final InputJsonContentBlockDelta value;
   const ContentBlockDeltaEventDeltaInputJson(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ContentBlockDeltaEventDeltaCitations extends ContentBlockDeltaEventDelta {
+final class ContentBlockDeltaEventDeltaCitations
+    extends ContentBlockDeltaEventDelta {
   final CitationsDelta value;
   const ContentBlockDeltaEventDeltaCitations(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ContentBlockDeltaEventDeltaThinking extends ContentBlockDeltaEventDelta {
+final class ContentBlockDeltaEventDeltaThinking
+    extends ContentBlockDeltaEventDelta {
   final ThinkingContentBlockDelta value;
   const ContentBlockDeltaEventDeltaThinking(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ContentBlockDeltaEventDeltaSignature extends ContentBlockDeltaEventDelta {
+final class ContentBlockDeltaEventDeltaSignature
+    extends ContentBlockDeltaEventDelta {
   final SignatureContentBlockDelta value;
   const ContentBlockDeltaEventDeltaSignature(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ContentBlockDeltaEventDelta] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownContentBlockDeltaEventDelta extends ContentBlockDeltaEventDelta {
+final class UnknownContentBlockDeltaEventDelta
+    extends ContentBlockDeltaEventDelta {
   final Map<String, dynamic> raw;
   const UnknownContentBlockDeltaEventDelta(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

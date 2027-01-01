@@ -14,7 +14,8 @@ class BetaBrowserStateChangeTabOpened implements SdkJsonModel {
   final String tabId;
   final BetaBrowserStateChangeTabOpenedType type;
 
-  const BetaBrowserStateChangeTabOpened({required this.tabId, required this.type});
+  const BetaBrowserStateChangeTabOpened(
+      {required this.tabId, required this.type});
 
   BetaBrowserStateChangeTabOpened Function({
     String tabId,
@@ -24,23 +25,31 @@ class BetaBrowserStateChangeTabOpened implements SdkJsonModel {
   BetaBrowserStateChangeTabOpened _copyWith({
     Object? tabId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaBrowserStateChangeTabOpened(
-    tabId: identical(tabId, sdkOmittedValue) ? this.tabId : tabId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaBrowserStateChangeTabOpenedType,
-  );
+  }) =>
+      BetaBrowserStateChangeTabOpened(
+        tabId: identical(tabId, sdkOmittedValue) ? this.tabId : tabId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaBrowserStateChangeTabOpenedType,
+      );
 
   factory BetaBrowserStateChangeTabOpened.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaBrowserStateChangeTabOpened(
-    tabId: sdkRequired<String>(json['tab_id'] as String?, 'tab_id'),
-    type: sdkRequired<BetaBrowserStateChangeTabOpenedType>(
-      json['type'] != null ? BetaBrowserStateChangeTabOpenedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaBrowserStateChangeTabOpened(
+            tabId: sdkRequired<String>(json['tab_id'] as String?, 'tab_id'),
+            type: sdkRequired<BetaBrowserStateChangeTabOpenedType>(
+              json['type'] != null
+                  ? BetaBrowserStateChangeTabOpenedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'tab_id': tabId,
-    'type': type.toJson(),
-  };
+        'tab_id': tabId,
+        'type': type.toJson(),
+      };
 }

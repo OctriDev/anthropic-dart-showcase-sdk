@@ -11,14 +11,17 @@ enum BetaWebFetchTool20260309Name {
 
   static BetaWebFetchTool20260309Name fromJson(String value) {
     switch (value) {
-      case 'web_fetch': return BetaWebFetchTool20260309Name.webFetch;
-      default: throw ArgumentError('Unknown BetaWebFetchTool20260309Name: $value');
+      case 'web_fetch':
+        return BetaWebFetchTool20260309Name.webFetch;
+      default:
+        throw ArgumentError('Unknown BetaWebFetchTool20260309Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebFetchTool20260309Name.webFetch: return 'web_fetch';
+      case BetaWebFetchTool20260309Name.webFetch:
+        return 'web_fetch';
     }
   }
 
@@ -31,14 +34,17 @@ enum BetaWebFetchTool20260309Type {
 
   static BetaWebFetchTool20260309Type fromJson(String value) {
     switch (value) {
-      case 'web_fetch_20260309': return BetaWebFetchTool20260309Type.webFetch20260309;
-      default: throw ArgumentError('Unknown BetaWebFetchTool20260309Type: $value');
+      case 'web_fetch_20260309':
+        return BetaWebFetchTool20260309Type.webFetch20260309;
+      default:
+        throw ArgumentError('Unknown BetaWebFetchTool20260309Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebFetchTool20260309Type.webFetch20260309: return 'web_fetch_20260309';
+      case BetaWebFetchTool20260309Type.webFetch20260309:
+        return 'web_fetch_20260309';
     }
   }
 
@@ -53,14 +59,17 @@ enum BetaWebFetchTool20260318Name {
 
   static BetaWebFetchTool20260318Name fromJson(String value) {
     switch (value) {
-      case 'web_fetch': return BetaWebFetchTool20260318Name.webFetch;
-      default: throw ArgumentError('Unknown BetaWebFetchTool20260318Name: $value');
+      case 'web_fetch':
+        return BetaWebFetchTool20260318Name.webFetch;
+      default:
+        throw ArgumentError('Unknown BetaWebFetchTool20260318Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebFetchTool20260318Name.webFetch: return 'web_fetch';
+      case BetaWebFetchTool20260318Name.webFetch:
+        return 'web_fetch';
     }
   }
 
@@ -73,26 +82,29 @@ enum BetaWebFetchTool20260318Name {
 /// and result block pair entirely. Results from direct calls, or from code_execution calls that paused before
 /// completing, are always returned in full so they can be sent back on the next turn.
 final class BetaWebFetchTool20260318ResponseInclusion {
-
   final String value;
 
   const BetaWebFetchTool20260318ResponseInclusion._(this.value);
 
   factory BetaWebFetchTool20260318ResponseInclusion.fromJson(String value) =>
-    BetaWebFetchTool20260318ResponseInclusion._(value);
+      BetaWebFetchTool20260318ResponseInclusion._(value);
 
   static const full = BetaWebFetchTool20260318ResponseInclusion._('full');
-  static const excluded = BetaWebFetchTool20260318ResponseInclusion._('excluded');
+  static const excluded =
+      BetaWebFetchTool20260318ResponseInclusion._('excluded');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is BetaWebFetchTool20260318ResponseInclusion && other.value == value;
+  bool operator ==(Object other) =>
+      other is BetaWebFetchTool20260318ResponseInclusion &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum BetaWebFetchTool20260318Type {
@@ -100,14 +112,17 @@ enum BetaWebFetchTool20260318Type {
 
   static BetaWebFetchTool20260318Type fromJson(String value) {
     switch (value) {
-      case 'web_fetch_20260318': return BetaWebFetchTool20260318Type.webFetch20260318;
-      default: throw ArgumentError('Unknown BetaWebFetchTool20260318Type: $value');
+      case 'web_fetch_20260318':
+        return BetaWebFetchTool20260318Type.webFetch20260318;
+      default:
+        throw ArgumentError('Unknown BetaWebFetchTool20260318Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebFetchTool20260318Type.webFetch20260318: return 'web_fetch_20260318';
+      case BetaWebFetchTool20260318Type.webFetch20260318:
+        return 'web_fetch_20260318';
     }
   }
 
@@ -120,14 +135,18 @@ enum BetaWebhookAgentArchivedEventDataType {
 
   static BetaWebhookAgentArchivedEventDataType fromJson(String value) {
     switch (value) {
-      case 'agent.archived': return BetaWebhookAgentArchivedEventDataType.agentArchived;
-      default: throw ArgumentError('Unknown BetaWebhookAgentArchivedEventDataType: $value');
+      case 'agent.archived':
+        return BetaWebhookAgentArchivedEventDataType.agentArchived;
+      default:
+        throw ArgumentError(
+            'Unknown BetaWebhookAgentArchivedEventDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebhookAgentArchivedEventDataType.agentArchived: return 'agent.archived';
+      case BetaWebhookAgentArchivedEventDataType.agentArchived:
+        return 'agent.archived';
     }
   }
 
@@ -140,14 +159,18 @@ enum BetaWebhookAgentCreatedEventDataType {
 
   static BetaWebhookAgentCreatedEventDataType fromJson(String value) {
     switch (value) {
-      case 'agent.created': return BetaWebhookAgentCreatedEventDataType.agentCreated;
-      default: throw ArgumentError('Unknown BetaWebhookAgentCreatedEventDataType: $value');
+      case 'agent.created':
+        return BetaWebhookAgentCreatedEventDataType.agentCreated;
+      default:
+        throw ArgumentError(
+            'Unknown BetaWebhookAgentCreatedEventDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebhookAgentCreatedEventDataType.agentCreated: return 'agent.created';
+      case BetaWebhookAgentCreatedEventDataType.agentCreated:
+        return 'agent.created';
     }
   }
 
@@ -160,14 +183,18 @@ enum BetaWebhookAgentDeletedEventDataType {
 
   static BetaWebhookAgentDeletedEventDataType fromJson(String value) {
     switch (value) {
-      case 'agent.deleted': return BetaWebhookAgentDeletedEventDataType.agentDeleted;
-      default: throw ArgumentError('Unknown BetaWebhookAgentDeletedEventDataType: $value');
+      case 'agent.deleted':
+        return BetaWebhookAgentDeletedEventDataType.agentDeleted;
+      default:
+        throw ArgumentError(
+            'Unknown BetaWebhookAgentDeletedEventDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebhookAgentDeletedEventDataType.agentDeleted: return 'agent.deleted';
+      case BetaWebhookAgentDeletedEventDataType.agentDeleted:
+        return 'agent.deleted';
     }
   }
 
@@ -180,14 +207,18 @@ enum BetaWebhookAgentUpdatedEventDataType {
 
   static BetaWebhookAgentUpdatedEventDataType fromJson(String value) {
     switch (value) {
-      case 'agent.updated': return BetaWebhookAgentUpdatedEventDataType.agentUpdated;
-      default: throw ArgumentError('Unknown BetaWebhookAgentUpdatedEventDataType: $value');
+      case 'agent.updated':
+        return BetaWebhookAgentUpdatedEventDataType.agentUpdated;
+      default:
+        throw ArgumentError(
+            'Unknown BetaWebhookAgentUpdatedEventDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebhookAgentUpdatedEventDataType.agentUpdated: return 'agent.updated';
+      case BetaWebhookAgentUpdatedEventDataType.agentUpdated:
+        return 'agent.updated';
     }
   }
 
@@ -200,14 +231,18 @@ enum BetaWebhookDeploymentArchivedEventDataType {
 
   static BetaWebhookDeploymentArchivedEventDataType fromJson(String value) {
     switch (value) {
-      case 'deployment.archived': return BetaWebhookDeploymentArchivedEventDataType.deploymentArchived;
-      default: throw ArgumentError('Unknown BetaWebhookDeploymentArchivedEventDataType: $value');
+      case 'deployment.archived':
+        return BetaWebhookDeploymentArchivedEventDataType.deploymentArchived;
+      default:
+        throw ArgumentError(
+            'Unknown BetaWebhookDeploymentArchivedEventDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebhookDeploymentArchivedEventDataType.deploymentArchived: return 'deployment.archived';
+      case BetaWebhookDeploymentArchivedEventDataType.deploymentArchived:
+        return 'deployment.archived';
     }
   }
 
@@ -220,14 +255,18 @@ enum BetaWebhookDeploymentCreatedEventDataType {
 
   static BetaWebhookDeploymentCreatedEventDataType fromJson(String value) {
     switch (value) {
-      case 'deployment.created': return BetaWebhookDeploymentCreatedEventDataType.deploymentCreated;
-      default: throw ArgumentError('Unknown BetaWebhookDeploymentCreatedEventDataType: $value');
+      case 'deployment.created':
+        return BetaWebhookDeploymentCreatedEventDataType.deploymentCreated;
+      default:
+        throw ArgumentError(
+            'Unknown BetaWebhookDeploymentCreatedEventDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebhookDeploymentCreatedEventDataType.deploymentCreated: return 'deployment.created';
+      case BetaWebhookDeploymentCreatedEventDataType.deploymentCreated:
+        return 'deployment.created';
     }
   }
 
@@ -240,14 +279,18 @@ enum BetaWebhookDeploymentDeletedEventDataType {
 
   static BetaWebhookDeploymentDeletedEventDataType fromJson(String value) {
     switch (value) {
-      case 'deployment.deleted': return BetaWebhookDeploymentDeletedEventDataType.deploymentDeleted;
-      default: throw ArgumentError('Unknown BetaWebhookDeploymentDeletedEventDataType: $value');
+      case 'deployment.deleted':
+        return BetaWebhookDeploymentDeletedEventDataType.deploymentDeleted;
+      default:
+        throw ArgumentError(
+            'Unknown BetaWebhookDeploymentDeletedEventDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebhookDeploymentDeletedEventDataType.deploymentDeleted: return 'deployment.deleted';
+      case BetaWebhookDeploymentDeletedEventDataType.deploymentDeleted:
+        return 'deployment.deleted';
     }
   }
 
@@ -260,14 +303,18 @@ enum BetaWebhookDeploymentPausedEventDataType {
 
   static BetaWebhookDeploymentPausedEventDataType fromJson(String value) {
     switch (value) {
-      case 'deployment.paused': return BetaWebhookDeploymentPausedEventDataType.deploymentPaused;
-      default: throw ArgumentError('Unknown BetaWebhookDeploymentPausedEventDataType: $value');
+      case 'deployment.paused':
+        return BetaWebhookDeploymentPausedEventDataType.deploymentPaused;
+      default:
+        throw ArgumentError(
+            'Unknown BetaWebhookDeploymentPausedEventDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebhookDeploymentPausedEventDataType.deploymentPaused: return 'deployment.paused';
+      case BetaWebhookDeploymentPausedEventDataType.deploymentPaused:
+        return 'deployment.paused';
     }
   }
 
@@ -280,14 +327,18 @@ enum BetaWebhookDeploymentRunFailedEventDataType {
 
   static BetaWebhookDeploymentRunFailedEventDataType fromJson(String value) {
     switch (value) {
-      case 'deployment_run.failed': return BetaWebhookDeploymentRunFailedEventDataType.deploymentRunFailed;
-      default: throw ArgumentError('Unknown BetaWebhookDeploymentRunFailedEventDataType: $value');
+      case 'deployment_run.failed':
+        return BetaWebhookDeploymentRunFailedEventDataType.deploymentRunFailed;
+      default:
+        throw ArgumentError(
+            'Unknown BetaWebhookDeploymentRunFailedEventDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebhookDeploymentRunFailedEventDataType.deploymentRunFailed: return 'deployment_run.failed';
+      case BetaWebhookDeploymentRunFailedEventDataType.deploymentRunFailed:
+        return 'deployment_run.failed';
     }
   }
 

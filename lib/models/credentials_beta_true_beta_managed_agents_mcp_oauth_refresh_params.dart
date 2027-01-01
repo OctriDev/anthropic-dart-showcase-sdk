@@ -6,45 +6,61 @@ part of 'credentials_beta_true.dart';
 sealed class BetaManagedAgentsMcpOauthRefreshParamsScope extends SdkUnion {
   const BetaManagedAgentsMcpOauthRefreshParamsScope();
   factory BetaManagedAgentsMcpOauthRefreshParamsScope.fromJson(Object? json) {
-    if (json is String) { return BetaManagedAgentsMcpOauthRefreshParamsScopeString(json); }
-    throw FormatException("No variant matched for BetaManagedAgentsMcpOauthRefreshParamsScope");
+    if (json is String) {
+      return BetaManagedAgentsMcpOauthRefreshParamsScopeString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsMcpOauthRefreshParamsScope");
   }
 }
 
-final class BetaManagedAgentsMcpOauthRefreshParamsScopeString extends BetaManagedAgentsMcpOauthRefreshParamsScope {
+final class BetaManagedAgentsMcpOauthRefreshParamsScopeString
+    extends BetaManagedAgentsMcpOauthRefreshParamsScope {
   final String value;
   const BetaManagedAgentsMcpOauthRefreshParamsScopeString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaManagedAgentsMcpOauthRefreshParamsResource extends SdkUnion {
   const BetaManagedAgentsMcpOauthRefreshParamsResource();
-  factory BetaManagedAgentsMcpOauthRefreshParamsResource.fromJson(Object? json) {
-    if (json is String) { return BetaManagedAgentsMcpOauthRefreshParamsResourceString(json); }
-    throw FormatException("No variant matched for BetaManagedAgentsMcpOauthRefreshParamsResource");
+  factory BetaManagedAgentsMcpOauthRefreshParamsResource.fromJson(
+      Object? json) {
+    if (json is String) {
+      return BetaManagedAgentsMcpOauthRefreshParamsResourceString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsMcpOauthRefreshParamsResource");
   }
 }
 
 final class BetaManagedAgentsMcpOauthRefreshParamsResourceString
-  extends BetaManagedAgentsMcpOauthRefreshParamsResource {
+    extends BetaManagedAgentsMcpOauthRefreshParamsResource {
   final String value;
   const BetaManagedAgentsMcpOauthRefreshParamsResourceString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// OAuth refresh token parameters for creating a credential with refresh support.
 class BetaManagedAgentsMcpOauthRefreshParams implements SdkJsonModel {
   /// OAuth refresh token.
   final String refreshToken;
+
   /// Token endpoint URL used to refresh the access token.
   final String tokenEndpoint;
+
   /// OAuth client ID.
   final String clientId;
+
   /// OAuth scope for the refresh request.
   final String? scope;
+
   /// OAuth resource indicator.
   final String? resource;
-  final BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth tokenEndpointAuth;
+  final BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth
+      tokenEndpointAuth;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -74,42 +90,63 @@ class BetaManagedAgentsMcpOauthRefreshParams implements SdkJsonModel {
     Object? scope = sdkOmittedValue,
     Object? resource = sdkOmittedValue,
     Object? tokenEndpointAuth = sdkOmittedValue,
-  }) => BetaManagedAgentsMcpOauthRefreshParams(
-    refreshToken: identical(refreshToken, sdkOmittedValue) ? this.refreshToken : refreshToken as String,
-    tokenEndpoint: identical(tokenEndpoint, sdkOmittedValue) ? this.tokenEndpoint : tokenEndpoint as String,
-    clientId: identical(clientId, sdkOmittedValue) ? this.clientId : clientId as String,
-    scope: identical(scope, sdkOmittedValue) ? this.scope : scope as String?,
-    resource: identical(resource, sdkOmittedValue) ? this.resource : resource as String?,
-    tokenEndpointAuth: identical(
-      tokenEndpointAuth,
-      sdkOmittedValue,
-    ) ? this.tokenEndpointAuth : tokenEndpointAuth as BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth,
-    clear: clear,
-  );
+  }) =>
+      BetaManagedAgentsMcpOauthRefreshParams(
+        refreshToken: identical(refreshToken, sdkOmittedValue)
+            ? this.refreshToken
+            : refreshToken as String,
+        tokenEndpoint: identical(tokenEndpoint, sdkOmittedValue)
+            ? this.tokenEndpoint
+            : tokenEndpoint as String,
+        clientId: identical(clientId, sdkOmittedValue)
+            ? this.clientId
+            : clientId as String,
+        scope:
+            identical(scope, sdkOmittedValue) ? this.scope : scope as String?,
+        resource: identical(resource, sdkOmittedValue)
+            ? this.resource
+            : resource as String?,
+        tokenEndpointAuth: identical(
+          tokenEndpointAuth,
+          sdkOmittedValue,
+        )
+            ? this.tokenEndpointAuth
+            : tokenEndpointAuth
+                as BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth,
+        clear: clear,
+      );
 
-  factory BetaManagedAgentsMcpOauthRefreshParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsMcpOauthRefreshParams(
-    refreshToken: sdkRequired<String>(json['refresh_token'] as String?, 'refresh_token'),
-    tokenEndpoint: sdkRequired<String>(json['token_endpoint'] as String?, 'token_endpoint'),
-    clientId: sdkRequired<String>(json['client_id'] as String?, 'client_id'),
-    scope: json['scope'] as String?,
-    resource: json['resource'] as String?,
-    tokenEndpointAuth: sdkRequired<BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth>(
-      json['token_endpoint_auth'] != null
-        ? BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth.fromJson(json['token_endpoint_auth'])
-        : null,
-      'token_endpoint_auth',
-    ),
-  ), json);
+  factory BetaManagedAgentsMcpOauthRefreshParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsMcpOauthRefreshParams(
+            refreshToken: sdkRequired<String>(
+                json['refresh_token'] as String?, 'refresh_token'),
+            tokenEndpoint: sdkRequired<String>(
+                json['token_endpoint'] as String?, 'token_endpoint'),
+            clientId:
+                sdkRequired<String>(json['client_id'] as String?, 'client_id'),
+            scope: json['scope'] as String?,
+            resource: json['resource'] as String?,
+            tokenEndpointAuth: sdkRequired<
+                BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth>(
+              json['token_endpoint_auth'] != null
+                  ? BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth
+                      .fromJson(json['token_endpoint_auth'])
+                  : null,
+              'token_endpoint_auth',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'scope', 'resource'}),
-    'refresh_token': refreshToken,
-    'token_endpoint': tokenEndpoint,
-    'client_id': clientId,
-    if (scope case final value?) 'scope': value,
-    if (resource case final value?) 'resource': value,
-    'token_endpoint_auth': tokenEndpointAuth.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'scope', 'resource'}),
+        'refresh_token': refreshToken,
+        'token_endpoint': tokenEndpoint,
+        'client_id': clientId,
+        if (scope case final value?) 'scope': value,
+        if (resource case final value?) 'resource': value,
+        'token_endpoint_auth': tokenEndpointAuth.toJson(),
+      };
 }

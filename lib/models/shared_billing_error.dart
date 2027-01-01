@@ -9,24 +9,36 @@ class BillingError implements SdkJsonModel {
 
   const BillingError({required this.message, required this.type});
 
-  BillingError Function({String message, BillingErrorType type}) get copyWith => _copyWith;
+  BillingError Function({String message, BillingErrorType type}) get copyWith =>
+      _copyWith;
 
-  BillingError _copyWith({Object? message = sdkOmittedValue, Object? type = sdkOmittedValue}) => BillingError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BillingErrorType,
-  );
+  BillingError _copyWith(
+          {Object? message = sdkOmittedValue,
+          Object? type = sdkOmittedValue}) =>
+      BillingError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BillingErrorType,
+      );
 
-  factory BillingError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BillingError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    type: sdkRequired<BillingErrorType>(
-      json['type'] != null ? BillingErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BillingError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BillingError(
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+        type: sdkRequired<BillingErrorType>(
+          json['type'] != null
+              ? BillingErrorType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    'type': type.toJson(),
-  };
+        'message': message,
+        'type': type.toJson(),
+      };
 }

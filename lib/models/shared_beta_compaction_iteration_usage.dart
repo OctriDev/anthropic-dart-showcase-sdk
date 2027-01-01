@@ -7,14 +7,19 @@ part of 'shared_beta.dart';
 class BetaCompactionIterationUsage implements SdkJsonModel {
   /// Breakdown of cached tokens by TTL
   final BetaCacheCreation? cacheCreation;
+
   /// The number of input tokens used to create the cache entry.
   final int cacheCreationInputTokens;
+
   /// The number of input tokens read from the cache.
   final int cacheReadInputTokens;
+
   /// The number of input tokens which were used.
   final int inputTokens;
+
   /// The number of output tokens which were used.
   final int outputTokens;
+
   /// Usage for a compaction iteration
   final BetaCompactionIterationUsageType type;
 
@@ -43,49 +48,70 @@ class BetaCompactionIterationUsage implements SdkJsonModel {
     Object? inputTokens = sdkOmittedValue,
     Object? outputTokens = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaCompactionIterationUsage(
-    cacheCreation: identical(cacheCreation, sdkOmittedValue) ? this.cacheCreation : cacheCreation as BetaCacheCreation?,
-    cacheCreationInputTokens: identical(
-      cacheCreationInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheCreationInputTokens : cacheCreationInputTokens as int,
-    cacheReadInputTokens: identical(
-      cacheReadInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheReadInputTokens : cacheReadInputTokens as int,
-    inputTokens: identical(inputTokens, sdkOmittedValue) ? this.inputTokens : inputTokens as int,
-    outputTokens: identical(outputTokens, sdkOmittedValue) ? this.outputTokens : outputTokens as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaCompactionIterationUsageType,
-  );
+  }) =>
+      BetaCompactionIterationUsage(
+        cacheCreation: identical(cacheCreation, sdkOmittedValue)
+            ? this.cacheCreation
+            : cacheCreation as BetaCacheCreation?,
+        cacheCreationInputTokens: identical(
+          cacheCreationInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheCreationInputTokens
+            : cacheCreationInputTokens as int,
+        cacheReadInputTokens: identical(
+          cacheReadInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheReadInputTokens
+            : cacheReadInputTokens as int,
+        inputTokens: identical(inputTokens, sdkOmittedValue)
+            ? this.inputTokens
+            : inputTokens as int,
+        outputTokens: identical(outputTokens, sdkOmittedValue)
+            ? this.outputTokens
+            : outputTokens as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaCompactionIterationUsageType,
+      );
 
   factory BetaCompactionIterationUsage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaCompactionIterationUsage(
-    cacheCreation: json['cache_creation'] != null ? BetaCacheCreation.fromJson(
-      json['cache_creation'] as Map<String, dynamic>
-    ) : null,
-    cacheCreationInputTokens: sdkRequired<int>(
-      (json['cache_creation_input_tokens'] as num?)?.toInt(),
-      'cache_creation_input_tokens',
-    ),
-    cacheReadInputTokens: sdkRequired<int>(
-      (json['cache_read_input_tokens'] as num?)?.toInt(),
-      'cache_read_input_tokens',
-    ),
-    inputTokens: sdkRequired<int>((json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
-    outputTokens: sdkRequired<int>((json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
-    type: sdkRequired<BetaCompactionIterationUsageType>(
-      json['type'] != null ? BetaCompactionIterationUsageType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaCompactionIterationUsage(
+            cacheCreation: json['cache_creation'] != null
+                ? BetaCacheCreation.fromJson(
+                    json['cache_creation'] as Map<String, dynamic>)
+                : null,
+            cacheCreationInputTokens: sdkRequired<int>(
+              (json['cache_creation_input_tokens'] as num?)?.toInt(),
+              'cache_creation_input_tokens',
+            ),
+            cacheReadInputTokens: sdkRequired<int>(
+              (json['cache_read_input_tokens'] as num?)?.toInt(),
+              'cache_read_input_tokens',
+            ),
+            inputTokens: sdkRequired<int>(
+                (json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
+            outputTokens: sdkRequired<int>(
+                (json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
+            type: sdkRequired<BetaCompactionIterationUsageType>(
+              json['type'] != null
+                  ? BetaCompactionIterationUsageType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cache_creation': cacheCreation?.toJson(),
-    'cache_creation_input_tokens': cacheCreationInputTokens,
-    'cache_read_input_tokens': cacheReadInputTokens,
-    'input_tokens': inputTokens,
-    'output_tokens': outputTokens,
-    'type': type.toJson(),
-  };
+        'cache_creation': cacheCreation?.toJson(),
+        'cache_creation_input_tokens': cacheCreationInputTokens,
+        'cache_read_input_tokens': cacheReadInputTokens,
+        'input_tokens': inputTokens,
+        'output_tokens': outputTokens,
+        'type': type.toJson(),
+      };
 }

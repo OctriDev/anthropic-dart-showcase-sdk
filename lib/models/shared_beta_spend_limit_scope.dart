@@ -12,19 +12,22 @@ sealed class BetaSpendLimitScope extends SdkUnion {
         () => BetaSpendLimitScopeSeatTier(BetaSeatTierScope.fromJson(json)),
         () => BetaSpendLimitScopeRbacGroup(BetaRbacGroupScope.fromJson(json)),
         () => BetaSpendLimitScopeOrgService(BetaOrgServiceScope.fromJson(json)),
-        () => BetaSpendLimitScopeOrganization(BetaOrganizationScope.fromJson(json)),
+        () => BetaSpendLimitScopeOrganization(
+            BetaOrganizationScope.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "organization",
-        "organization_service",
-        "rbac_group",
-        "seat_tier",
-        "user",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "organization",
+          "organization_service",
+          "rbac_group",
+          "seat_tier",
+          "user",
+        }.contains(json["type"])) {
       return UnknownBetaSpendLimitScope(json);
     }
     throw FormatException("No variant matched for BetaSpendLimitScope");
@@ -34,37 +37,44 @@ sealed class BetaSpendLimitScope extends SdkUnion {
 final class BetaSpendLimitScopeUser extends BetaSpendLimitScope {
   final BetaUserScope value;
   const BetaSpendLimitScopeUser(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaSpendLimitScopeSeatTier extends BetaSpendLimitScope {
   final BetaSeatTierScope value;
   const BetaSpendLimitScopeSeatTier(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaSpendLimitScopeRbacGroup extends BetaSpendLimitScope {
   final BetaRbacGroupScope value;
   const BetaSpendLimitScopeRbacGroup(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaSpendLimitScopeOrgService extends BetaSpendLimitScope {
   final BetaOrgServiceScope value;
   const BetaSpendLimitScopeOrgService(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaSpendLimitScopeOrganization extends BetaSpendLimitScope {
   final BetaOrganizationScope value;
   const BetaSpendLimitScopeOrganization(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaSpendLimitScope] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaSpendLimitScope extends BetaSpendLimitScope {
   final Map<String, dynamic> raw;
   const UnknownBetaSpendLimitScope(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

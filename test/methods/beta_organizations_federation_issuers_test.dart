@@ -2,16 +2,20 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_organizations_federation_issuers.dart' as beta_organizations_federation_issuers_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_organizations_federation_issuers.dart'
+    as beta_organizations_federation_issuers_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
 void main() {
   groupMethodTests('beta_organizations_federation_issuers', (config) {
     test('archiveBetaOrganizationsFederationIssuers', () async {
-      final example = MethodExample('archiveBetaOrganizationsFederationIssuers');
-      final actual = await beta_organizations_federation_issuers_methods.archiveBetaOrganizationsFederationIssuers(
+      final example =
+          MethodExample('archiveBetaOrganizationsFederationIssuers');
+      final actual = await beta_organizations_federation_issuers_methods
+          .archiveBetaOrganizationsFederationIssuers(
         config,
         federationIssuerId: 'federation_issuer-1',
         anthropicBeta: ['anthropic-beta'],
@@ -19,11 +23,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('archiveBetaOrganizationsFederationIssuers answers 400 with its declared error body', () async {
-      final example = MethodExample('archiveBetaOrganizationsFederationIssuers', '400');
+    test(
+        'archiveBetaOrganizationsFederationIssuers answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('archiveBetaOrganizationsFederationIssuers', '400');
       await example.expectError(
         400,
-        () => beta_organizations_federation_issuers_methods.archiveBetaOrganizationsFederationIssuers(
+        () => beta_organizations_federation_issuers_methods
+            .archiveBetaOrganizationsFederationIssuers(
           config,
           federationIssuerId: 'federation_issuer-1',
           anthropicBeta: ['anthropic-beta'],
@@ -33,31 +41,36 @@ void main() {
 
     test('createBetaOrganizationsFederationIssuers', () async {
       final example = MethodExample('createBetaOrganizationsFederationIssuers');
-      final actual = await beta_organizations_federation_issuers_methods.createBetaOrganizationsFederationIssuers(
+      final actual = await beta_organizations_federation_issuers_methods
+          .createBetaOrganizationsFederationIssuers(
         config,
         issuerUrl: 'https://example.com',
         name: 'Example Name',
         anthropicBeta: ['anthropic-beta'],
         checkJti: false,
-        jwks: BetaFederationIssuerCreateParamsJwks.fromJson((example.argument('jwks') as Map).cast<String, dynamic>()),
+        jwks: BetaFederationIssuerCreateParamsJwks.fromJson(
+            (example.argument('jwks') as Map).cast<String, dynamic>()),
         maxJwtLifetimeSeconds: 1,
       );
       example.expectAnswer(actual);
     });
 
-    test('createBetaOrganizationsFederationIssuers answers 400 with its declared error body', () async {
-      final example = MethodExample('createBetaOrganizationsFederationIssuers', '400');
+    test(
+        'createBetaOrganizationsFederationIssuers answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('createBetaOrganizationsFederationIssuers', '400');
       await example.expectError(
         400,
-        () => beta_organizations_federation_issuers_methods.createBetaOrganizationsFederationIssuers(
+        () => beta_organizations_federation_issuers_methods
+            .createBetaOrganizationsFederationIssuers(
           config,
           issuerUrl: 'https://example.com',
           name: 'Example Name',
           anthropicBeta: ['anthropic-beta'],
           checkJti: false,
           jwks: BetaFederationIssuerCreateParamsJwks.fromJson(
-            (example.argument('jwks') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('jwks') as Map).cast<String, dynamic>()),
           maxJwtLifetimeSeconds: 1,
         ),
       );
@@ -65,7 +78,8 @@ void main() {
 
     test('listBetaOrganizationsFederationIssuers', () async {
       final example = MethodExample('listBetaOrganizationsFederationIssuers');
-      final actual = await beta_organizations_federation_issuers_methods.listBetaOrganizationsFederationIssuers(
+      final actual = await beta_organizations_federation_issuers_methods
+          .listBetaOrganizationsFederationIssuers(
         config,
         limit: 20,
         page: 'page',
@@ -75,11 +89,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaOrganizationsFederationIssuers answers 400 with its declared error body', () async {
-      final example = MethodExample('listBetaOrganizationsFederationIssuers', '400');
+    test(
+        'listBetaOrganizationsFederationIssuers answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('listBetaOrganizationsFederationIssuers', '400');
       await example.expectError(
         400,
-        () => beta_organizations_federation_issuers_methods.listBetaOrganizationsFederationIssuers(
+        () => beta_organizations_federation_issuers_methods
+            .listBetaOrganizationsFederationIssuers(
           config,
           limit: 20,
           page: 'page',
@@ -90,8 +108,10 @@ void main() {
     });
 
     test('retrieveBetaOrganizationsFederationIssuers', () async {
-      final example = MethodExample('retrieveBetaOrganizationsFederationIssuers');
-      final actual = await beta_organizations_federation_issuers_methods.retrieveBetaOrganizationsFederationIssuers(
+      final example =
+          MethodExample('retrieveBetaOrganizationsFederationIssuers');
+      final actual = await beta_organizations_federation_issuers_methods
+          .retrieveBetaOrganizationsFederationIssuers(
         config,
         federationIssuerId: 'federation_issuer-1',
         anthropicBeta: ['anthropic-beta'],
@@ -99,11 +119,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaOrganizationsFederationIssuers answers 400 with its declared error body', () async {
-      final example = MethodExample('retrieveBetaOrganizationsFederationIssuers', '400');
+    test(
+        'retrieveBetaOrganizationsFederationIssuers answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('retrieveBetaOrganizationsFederationIssuers', '400');
       await example.expectError(
         400,
-        () => beta_organizations_federation_issuers_methods.retrieveBetaOrganizationsFederationIssuers(
+        () => beta_organizations_federation_issuers_methods
+            .retrieveBetaOrganizationsFederationIssuers(
           config,
           federationIssuerId: 'federation_issuer-1',
           anthropicBeta: ['anthropic-beta'],
@@ -113,13 +137,15 @@ void main() {
 
     test('updateBetaOrganizationsFederationIssuers', () async {
       final example = MethodExample('updateBetaOrganizationsFederationIssuers');
-      final actual = await beta_organizations_federation_issuers_methods.updateBetaOrganizationsFederationIssuers(
+      final actual = await beta_organizations_federation_issuers_methods
+          .updateBetaOrganizationsFederationIssuers(
         config,
         federationIssuerId: 'federation_issuer-1',
         anthropicBeta: ['anthropic-beta'],
         checkJti: false,
         issuerUrl: 'https://example.com',
-        jwks: BetaFederationIssuerUpdateParamsJwks.fromJson((example.argument('jwks') as Map).cast<String, dynamic>()),
+        jwks: BetaFederationIssuerUpdateParamsJwks.fromJson(
+            (example.argument('jwks') as Map).cast<String, dynamic>()),
         jwksPollingDisabled: false,
         maxJwtLifetimeSeconds: 1,
         name: 'Example Name',
@@ -127,19 +153,22 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateBetaOrganizationsFederationIssuers answers 400 with its declared error body', () async {
-      final example = MethodExample('updateBetaOrganizationsFederationIssuers', '400');
+    test(
+        'updateBetaOrganizationsFederationIssuers answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('updateBetaOrganizationsFederationIssuers', '400');
       await example.expectError(
         400,
-        () => beta_organizations_federation_issuers_methods.updateBetaOrganizationsFederationIssuers(
+        () => beta_organizations_federation_issuers_methods
+            .updateBetaOrganizationsFederationIssuers(
           config,
           federationIssuerId: 'federation_issuer-1',
           anthropicBeta: ['anthropic-beta'],
           checkJti: false,
           issuerUrl: 'https://example.com',
           jwks: BetaFederationIssuerUpdateParamsJwks.fromJson(
-            (example.argument('jwks') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('jwks') as Map).cast<String, dynamic>()),
           jwksPollingDisabled: false,
           maxJwtLifetimeSeconds: 1,
           name: 'Example Name',

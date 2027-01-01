@@ -6,24 +6,32 @@ part of 'create_message_params.dart';
 sealed class CreateMessageParamsWithoutStreamSystem extends SdkUnion {
   const CreateMessageParamsWithoutStreamSystem();
   factory CreateMessageParamsWithoutStreamSystem.fromJson(Object? json) {
-    if (json is String) { return CreateMessageParamsWithoutStreamSystemString(json); }
-    if (json is List) {
-      return CreateMessageParamsWithoutStreamSystemList(
-        json.map((item) => RequestTextBlock.fromJson(item as Map<String, dynamic>)).toList()
-      );
+    if (json is String) {
+      return CreateMessageParamsWithoutStreamSystemString(json);
     }
-    throw FormatException("No variant matched for CreateMessageParamsWithoutStreamSystem");
+    if (json is List) {
+      return CreateMessageParamsWithoutStreamSystemList(json
+          .map(
+              (item) => RequestTextBlock.fromJson(item as Map<String, dynamic>))
+          .toList());
+    }
+    throw FormatException(
+        "No variant matched for CreateMessageParamsWithoutStreamSystem");
   }
 }
 
-final class CreateMessageParamsWithoutStreamSystemString extends CreateMessageParamsWithoutStreamSystem {
+final class CreateMessageParamsWithoutStreamSystemString
+    extends CreateMessageParamsWithoutStreamSystem {
   final String value;
   const CreateMessageParamsWithoutStreamSystemString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class CreateMessageParamsWithoutStreamSystemList extends CreateMessageParamsWithoutStreamSystem {
+final class CreateMessageParamsWithoutStreamSystemList
+    extends CreateMessageParamsWithoutStreamSystem {
   final List<RequestTextBlock> value;
   const CreateMessageParamsWithoutStreamSystemList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

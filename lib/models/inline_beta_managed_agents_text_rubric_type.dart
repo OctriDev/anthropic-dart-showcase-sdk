@@ -9,14 +9,17 @@ enum BetaManagedAgentsTextRubricType {
 
   static BetaManagedAgentsTextRubricType fromJson(String value) {
     switch (value) {
-      case 'text': return BetaManagedAgentsTextRubricType.text;
-      default: throw ArgumentError('Unknown BetaManagedAgentsTextRubricType: $value');
+      case 'text':
+        return BetaManagedAgentsTextRubricType.text;
+      default:
+        throw ArgumentError('Unknown BetaManagedAgentsTextRubricType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsTextRubricType.text: return 'text';
+      case BetaManagedAgentsTextRubricType.text:
+        return 'text';
     }
   }
 
@@ -29,14 +32,18 @@ enum BetaManagedAgentsTextRubricParamsType {
 
   static BetaManagedAgentsTextRubricParamsType fromJson(String value) {
     switch (value) {
-      case 'text': return BetaManagedAgentsTextRubricParamsType.text;
-      default: throw ArgumentError('Unknown BetaManagedAgentsTextRubricParamsType: $value');
+      case 'text':
+        return BetaManagedAgentsTextRubricParamsType.text;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsTextRubricParamsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsTextRubricParamsType.text: return 'text';
+      case BetaManagedAgentsTextRubricParamsType.text:
+        return 'text';
     }
   }
 
@@ -47,16 +54,22 @@ enum BetaManagedAgentsTextRubricParamsType {
 enum BetaManagedAgentsTokenEndpointAuthBasicParamType {
   clientSecretBasic;
 
-  static BetaManagedAgentsTokenEndpointAuthBasicParamType fromJson(String value) {
+  static BetaManagedAgentsTokenEndpointAuthBasicParamType fromJson(
+      String value) {
     switch (value) {
-      case 'client_secret_basic': return BetaManagedAgentsTokenEndpointAuthBasicParamType.clientSecretBasic;
-      default: throw ArgumentError('Unknown BetaManagedAgentsTokenEndpointAuthBasicParamType: $value');
+      case 'client_secret_basic':
+        return BetaManagedAgentsTokenEndpointAuthBasicParamType
+            .clientSecretBasic;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsTokenEndpointAuthBasicParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsTokenEndpointAuthBasicParamType.clientSecretBasic: return 'client_secret_basic';
+      case BetaManagedAgentsTokenEndpointAuthBasicParamType.clientSecretBasic:
+        return 'client_secret_basic';
     }
   }
 
@@ -67,16 +80,23 @@ enum BetaManagedAgentsTokenEndpointAuthBasicParamType {
 enum BetaManagedAgentsTokenEndpointAuthBasicResponseType {
   clientSecretBasic;
 
-  static BetaManagedAgentsTokenEndpointAuthBasicResponseType fromJson(String value) {
+  static BetaManagedAgentsTokenEndpointAuthBasicResponseType fromJson(
+      String value) {
     switch (value) {
-      case 'client_secret_basic': return BetaManagedAgentsTokenEndpointAuthBasicResponseType.clientSecretBasic;
-      default: throw ArgumentError('Unknown BetaManagedAgentsTokenEndpointAuthBasicResponseType: $value');
+      case 'client_secret_basic':
+        return BetaManagedAgentsTokenEndpointAuthBasicResponseType
+            .clientSecretBasic;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsTokenEndpointAuthBasicResponseType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsTokenEndpointAuthBasicResponseType.clientSecretBasic: return 'client_secret_basic';
+      case BetaManagedAgentsTokenEndpointAuthBasicResponseType
+            .clientSecretBasic:
+        return 'client_secret_basic';
     }
   }
 
@@ -87,16 +107,23 @@ enum BetaManagedAgentsTokenEndpointAuthBasicResponseType {
 enum BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType {
   clientSecretBasic;
 
-  static BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType fromJson(String value) {
+  static BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType fromJson(
+      String value) {
     switch (value) {
-      case 'client_secret_basic': return BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType.clientSecretBasic;
-      default: throw ArgumentError('Unknown BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType: $value');
+      case 'client_secret_basic':
+        return BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType
+            .clientSecretBasic;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType.clientSecretBasic: return 'client_secret_basic';
+      case BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType
+            .clientSecretBasic:
+        return 'client_secret_basic';
     }
   }
 
@@ -107,16 +134,21 @@ enum BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType {
 enum BetaManagedAgentsTokenEndpointAuthNoneParamType {
   none;
 
-  static BetaManagedAgentsTokenEndpointAuthNoneParamType fromJson(String value) {
+  static BetaManagedAgentsTokenEndpointAuthNoneParamType fromJson(
+      String value) {
     switch (value) {
-      case 'none': return BetaManagedAgentsTokenEndpointAuthNoneParamType.none;
-      default: throw ArgumentError('Unknown BetaManagedAgentsTokenEndpointAuthNoneParamType: $value');
+      case 'none':
+        return BetaManagedAgentsTokenEndpointAuthNoneParamType.none;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsTokenEndpointAuthNoneParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsTokenEndpointAuthNoneParamType.none: return 'none';
+      case BetaManagedAgentsTokenEndpointAuthNoneParamType.none:
+        return 'none';
     }
   }
 
@@ -127,16 +159,21 @@ enum BetaManagedAgentsTokenEndpointAuthNoneParamType {
 enum BetaManagedAgentsTokenEndpointAuthNoneResponseType {
   none;
 
-  static BetaManagedAgentsTokenEndpointAuthNoneResponseType fromJson(String value) {
+  static BetaManagedAgentsTokenEndpointAuthNoneResponseType fromJson(
+      String value) {
     switch (value) {
-      case 'none': return BetaManagedAgentsTokenEndpointAuthNoneResponseType.none;
-      default: throw ArgumentError('Unknown BetaManagedAgentsTokenEndpointAuthNoneResponseType: $value');
+      case 'none':
+        return BetaManagedAgentsTokenEndpointAuthNoneResponseType.none;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsTokenEndpointAuthNoneResponseType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsTokenEndpointAuthNoneResponseType.none: return 'none';
+      case BetaManagedAgentsTokenEndpointAuthNoneResponseType.none:
+        return 'none';
     }
   }
 
@@ -147,16 +184,21 @@ enum BetaManagedAgentsTokenEndpointAuthNoneResponseType {
 enum BetaManagedAgentsTokenEndpointAuthPostParamType {
   clientSecretPost;
 
-  static BetaManagedAgentsTokenEndpointAuthPostParamType fromJson(String value) {
+  static BetaManagedAgentsTokenEndpointAuthPostParamType fromJson(
+      String value) {
     switch (value) {
-      case 'client_secret_post': return BetaManagedAgentsTokenEndpointAuthPostParamType.clientSecretPost;
-      default: throw ArgumentError('Unknown BetaManagedAgentsTokenEndpointAuthPostParamType: $value');
+      case 'client_secret_post':
+        return BetaManagedAgentsTokenEndpointAuthPostParamType.clientSecretPost;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsTokenEndpointAuthPostParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsTokenEndpointAuthPostParamType.clientSecretPost: return 'client_secret_post';
+      case BetaManagedAgentsTokenEndpointAuthPostParamType.clientSecretPost:
+        return 'client_secret_post';
     }
   }
 
@@ -167,16 +209,22 @@ enum BetaManagedAgentsTokenEndpointAuthPostParamType {
 enum BetaManagedAgentsTokenEndpointAuthPostResponseType {
   clientSecretPost;
 
-  static BetaManagedAgentsTokenEndpointAuthPostResponseType fromJson(String value) {
+  static BetaManagedAgentsTokenEndpointAuthPostResponseType fromJson(
+      String value) {
     switch (value) {
-      case 'client_secret_post': return BetaManagedAgentsTokenEndpointAuthPostResponseType.clientSecretPost;
-      default: throw ArgumentError('Unknown BetaManagedAgentsTokenEndpointAuthPostResponseType: $value');
+      case 'client_secret_post':
+        return BetaManagedAgentsTokenEndpointAuthPostResponseType
+            .clientSecretPost;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsTokenEndpointAuthPostResponseType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsTokenEndpointAuthPostResponseType.clientSecretPost: return 'client_secret_post';
+      case BetaManagedAgentsTokenEndpointAuthPostResponseType.clientSecretPost:
+        return 'client_secret_post';
     }
   }
 
@@ -187,16 +235,23 @@ enum BetaManagedAgentsTokenEndpointAuthPostResponseType {
 enum BetaManagedAgentsTokenEndpointAuthPostUpdateParamType {
   clientSecretPost;
 
-  static BetaManagedAgentsTokenEndpointAuthPostUpdateParamType fromJson(String value) {
+  static BetaManagedAgentsTokenEndpointAuthPostUpdateParamType fromJson(
+      String value) {
     switch (value) {
-      case 'client_secret_post': return BetaManagedAgentsTokenEndpointAuthPostUpdateParamType.clientSecretPost;
-      default: throw ArgumentError('Unknown BetaManagedAgentsTokenEndpointAuthPostUpdateParamType: $value');
+      case 'client_secret_post':
+        return BetaManagedAgentsTokenEndpointAuthPostUpdateParamType
+            .clientSecretPost;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsTokenEndpointAuthPostUpdateParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsTokenEndpointAuthPostUpdateParamType.clientSecretPost: return 'client_secret_post';
+      case BetaManagedAgentsTokenEndpointAuthPostUpdateParamType
+            .clientSecretPost:
+        return 'client_secret_post';
     }
   }
 
@@ -207,16 +262,22 @@ enum BetaManagedAgentsTokenEndpointAuthPostUpdateParamType {
 enum BetaManagedAgentsUnknownDeploymentPausedReasonErrorType {
   unknownError;
 
-  static BetaManagedAgentsUnknownDeploymentPausedReasonErrorType fromJson(String value) {
+  static BetaManagedAgentsUnknownDeploymentPausedReasonErrorType fromJson(
+      String value) {
     switch (value) {
-      case 'unknown_error': return BetaManagedAgentsUnknownDeploymentPausedReasonErrorType.unknownError;
-      default: throw ArgumentError('Unknown BetaManagedAgentsUnknownDeploymentPausedReasonErrorType: $value');
+      case 'unknown_error':
+        return BetaManagedAgentsUnknownDeploymentPausedReasonErrorType
+            .unknownError;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsUnknownDeploymentPausedReasonErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsUnknownDeploymentPausedReasonErrorType.unknownError: return 'unknown_error';
+      case BetaManagedAgentsUnknownDeploymentPausedReasonErrorType.unknownError:
+        return 'unknown_error';
     }
   }
 
@@ -229,14 +290,18 @@ enum BetaManagedAgentsUnknownErrorType {
 
   static BetaManagedAgentsUnknownErrorType fromJson(String value) {
     switch (value) {
-      case 'unknown_error': return BetaManagedAgentsUnknownErrorType.unknownError;
-      default: throw ArgumentError('Unknown BetaManagedAgentsUnknownErrorType: $value');
+      case 'unknown_error':
+        return BetaManagedAgentsUnknownErrorType.unknownError;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsUnknownErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsUnknownErrorType.unknownError: return 'unknown_error';
+      case BetaManagedAgentsUnknownErrorType.unknownError:
+        return 'unknown_error';
     }
   }
 
@@ -249,14 +314,18 @@ enum BetaManagedAgentsUnknownRunErrorType {
 
   static BetaManagedAgentsUnknownRunErrorType fromJson(String value) {
     switch (value) {
-      case 'unknown_error': return BetaManagedAgentsUnknownRunErrorType.unknownError;
-      default: throw ArgumentError('Unknown BetaManagedAgentsUnknownRunErrorType: $value');
+      case 'unknown_error':
+        return BetaManagedAgentsUnknownRunErrorType.unknownError;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsUnknownRunErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsUnknownRunErrorType.unknownError: return 'unknown_error';
+      case BetaManagedAgentsUnknownRunErrorType.unknownError:
+        return 'unknown_error';
     }
   }
 
@@ -267,16 +336,23 @@ enum BetaManagedAgentsUnknownRunErrorType {
 enum BetaManagedAgentsUnrestrictedCredentialNetworkingParamsType {
   unrestricted;
 
-  static BetaManagedAgentsUnrestrictedCredentialNetworkingParamsType fromJson(String value) {
+  static BetaManagedAgentsUnrestrictedCredentialNetworkingParamsType fromJson(
+      String value) {
     switch (value) {
-      case 'unrestricted': return BetaManagedAgentsUnrestrictedCredentialNetworkingParamsType.unrestricted;
-      default: throw ArgumentError('Unknown BetaManagedAgentsUnrestrictedCredentialNetworkingParamsType: $value');
+      case 'unrestricted':
+        return BetaManagedAgentsUnrestrictedCredentialNetworkingParamsType
+            .unrestricted;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsUnrestrictedCredentialNetworkingParamsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsUnrestrictedCredentialNetworkingParamsType.unrestricted: return 'unrestricted';
+      case BetaManagedAgentsUnrestrictedCredentialNetworkingParamsType
+            .unrestricted:
+        return 'unrestricted';
     }
   }
 

@@ -5,17 +5,22 @@ part of 'shared_beta_request_web.dart';
 
 sealed class BetaRequestWebSearchResultLocationCitationTitle extends SdkUnion {
   const BetaRequestWebSearchResultLocationCitationTitle();
-  factory BetaRequestWebSearchResultLocationCitationTitle.fromJson(Object? json) {
-    if (json is String) { return BetaRequestWebSearchResultLocationCitationTitleString(json); }
-    throw FormatException("No variant matched for BetaRequestWebSearchResultLocationCitationTitle");
+  factory BetaRequestWebSearchResultLocationCitationTitle.fromJson(
+      Object? json) {
+    if (json is String) {
+      return BetaRequestWebSearchResultLocationCitationTitleString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaRequestWebSearchResultLocationCitationTitle");
   }
 }
 
 final class BetaRequestWebSearchResultLocationCitationTitleString
-  extends BetaRequestWebSearchResultLocationCitationTitle {
+    extends BetaRequestWebSearchResultLocationCitationTitle {
   final String value;
   const BetaRequestWebSearchResultLocationCitationTitleString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class BetaRequestWebSearchResultLocationCitation implements SdkJsonModel {
@@ -47,32 +52,48 @@ class BetaRequestWebSearchResultLocationCitation implements SdkJsonModel {
     Object? title = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => BetaRequestWebSearchResultLocationCitation(
-    citedText: identical(citedText, sdkOmittedValue) ? this.citedText : citedText as String,
-    encryptedIndex: identical(encryptedIndex, sdkOmittedValue) ? this.encryptedIndex : encryptedIndex as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestWebSearchResultLocationCitationType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      BetaRequestWebSearchResultLocationCitation(
+        citedText: identical(citedText, sdkOmittedValue)
+            ? this.citedText
+            : citedText as String,
+        encryptedIndex: identical(encryptedIndex, sdkOmittedValue)
+            ? this.encryptedIndex
+            : encryptedIndex as String,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestWebSearchResultLocationCitationType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory BetaRequestWebSearchResultLocationCitation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaRequestWebSearchResultLocationCitation(
-    citedText: sdkRequired<String>(json['cited_text'] as String?, 'cited_text'),
-    encryptedIndex: sdkRequired<String>(json['encrypted_index'] as String?, 'encrypted_index'),
-    title: json['title'] as String?,
-    type: sdkRequired<BetaRequestWebSearchResultLocationCitationType>(
-      json['type'] != null ? BetaRequestWebSearchResultLocationCitationType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory BetaRequestWebSearchResultLocationCitation.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestWebSearchResultLocationCitation(
+            citedText: sdkRequired<String>(
+                json['cited_text'] as String?, 'cited_text'),
+            encryptedIndex: sdkRequired<String>(
+                json['encrypted_index'] as String?, 'encrypted_index'),
+            title: json['title'] as String?,
+            type: sdkRequired<BetaRequestWebSearchResultLocationCitationType>(
+              json['type'] != null
+                  ? BetaRequestWebSearchResultLocationCitationType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cited_text': citedText,
-    'encrypted_index': encryptedIndex,
-    'title': title,
-    'type': type.toJson(),
-    'url': url,
-  };
+        'cited_text': citedText,
+        'encrypted_index': encryptedIndex,
+        'title': title,
+        'type': type.toJson(),
+        'url': url,
+      };
 }

@@ -9,27 +9,36 @@ class ContentBlockStopEvent implements SdkJsonModel {
 
   const ContentBlockStopEvent({required this.index, required this.type});
 
-  ContentBlockStopEvent Function({int index, ContentBlockStopEventType type}) get copyWith => _copyWith;
+  ContentBlockStopEvent Function({int index, ContentBlockStopEventType type})
+      get copyWith => _copyWith;
 
   ContentBlockStopEvent _copyWith({
     Object? index = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ContentBlockStopEvent(
-    index: identical(index, sdkOmittedValue) ? this.index : index as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContentBlockStopEventType,
-  );
+  }) =>
+      ContentBlockStopEvent(
+        index: identical(index, sdkOmittedValue) ? this.index : index as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContentBlockStopEventType,
+      );
 
-  factory ContentBlockStopEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContentBlockStopEvent(
-    index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
-    type: sdkRequired<ContentBlockStopEventType>(
-      json['type'] != null ? ContentBlockStopEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ContentBlockStopEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContentBlockStopEvent(
+            index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
+            type: sdkRequired<ContentBlockStopEventType>(
+              json['type'] != null
+                  ? ContentBlockStopEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'index': index,
-    'type': type.toJson(),
-  };
+        'index': index,
+        'type': type.toJson(),
+      };
 }

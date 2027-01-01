@@ -3,11 +3,13 @@
 
 part of 'shared_beta_response_text.dart';
 
-class BetaResponseTextEditorCodeExecutionCreateResultBlock implements SdkJsonModel {
+class BetaResponseTextEditorCodeExecutionCreateResultBlock
+    implements SdkJsonModel {
   final bool isFileUpdate;
   final BetaResponseTextEditorCodeExecutionCreateResultBlockType type;
 
-  const BetaResponseTextEditorCodeExecutionCreateResultBlock({required this.isFileUpdate, required this.type});
+  const BetaResponseTextEditorCodeExecutionCreateResultBlock(
+      {required this.isFileUpdate, required this.type});
 
   BetaResponseTextEditorCodeExecutionCreateResultBlock Function({
     bool isFileUpdate,
@@ -17,28 +19,39 @@ class BetaResponseTextEditorCodeExecutionCreateResultBlock implements SdkJsonMod
   BetaResponseTextEditorCodeExecutionCreateResultBlock _copyWith({
     Object? isFileUpdate = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseTextEditorCodeExecutionCreateResultBlock(
-    isFileUpdate: identical(isFileUpdate, sdkOmittedValue) ? this.isFileUpdate : isFileUpdate as bool,
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as BetaResponseTextEditorCodeExecutionCreateResultBlockType,
-  );
+  }) =>
+      BetaResponseTextEditorCodeExecutionCreateResultBlock(
+        isFileUpdate: identical(isFileUpdate, sdkOmittedValue)
+            ? this.isFileUpdate
+            : isFileUpdate as bool,
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type as BetaResponseTextEditorCodeExecutionCreateResultBlockType,
+      );
 
-  factory BetaResponseTextEditorCodeExecutionCreateResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseTextEditorCodeExecutionCreateResultBlock(
-    isFileUpdate: sdkRequired<bool>(json['is_file_update'] as bool?, 'is_file_update'),
-    type: sdkRequired<BetaResponseTextEditorCodeExecutionCreateResultBlockType>(
-      json['type'] != null
-        ? BetaResponseTextEditorCodeExecutionCreateResultBlockType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponseTextEditorCodeExecutionCreateResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseTextEditorCodeExecutionCreateResultBlock(
+            isFileUpdate: sdkRequired<bool>(
+                json['is_file_update'] as bool?, 'is_file_update'),
+            type: sdkRequired<
+                BetaResponseTextEditorCodeExecutionCreateResultBlockType>(
+              json['type'] != null
+                  ? BetaResponseTextEditorCodeExecutionCreateResultBlockType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'is_file_update': isFileUpdate,
-    'type': type.toJson(),
-  };
+        'is_file_update': isFileUpdate,
+        'type': type.toJson(),
+      };
 }

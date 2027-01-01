@@ -9,28 +9,38 @@ class BetaDeleteSpendLimitResponse implements SdkJsonModel {
 
   const BetaDeleteSpendLimitResponse({required this.id, required this.type});
 
-  BetaDeleteSpendLimitResponse Function({String id, BetaDeleteSpendLimitResponseType type}) get copyWith => _copyWith;
+  BetaDeleteSpendLimitResponse Function(
+      {String id,
+      BetaDeleteSpendLimitResponseType type}) get copyWith => _copyWith;
 
   BetaDeleteSpendLimitResponse _copyWith({
     Object? id = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaDeleteSpendLimitResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaDeleteSpendLimitResponseType,
-  );
+  }) =>
+      BetaDeleteSpendLimitResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaDeleteSpendLimitResponseType,
+      );
 
   factory BetaDeleteSpendLimitResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaDeleteSpendLimitResponse(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<BetaDeleteSpendLimitResponseType>(
-      json['type'] != null ? BetaDeleteSpendLimitResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaDeleteSpendLimitResponse(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            type: sdkRequired<BetaDeleteSpendLimitResponseType>(
+              json['type'] != null
+                  ? BetaDeleteSpendLimitResponseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'type': type.toJson(),
-  };
+        'id': id,
+        'type': type.toJson(),
+      };
 }

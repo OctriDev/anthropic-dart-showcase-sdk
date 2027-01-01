@@ -3,74 +3,91 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-sealed class BetaManagedAgentsSessionThreadStatusIdleEventStopReason extends SdkUnion {
+sealed class BetaManagedAgentsSessionThreadStatusIdleEventStopReason
+    extends SdkUnion {
   const BetaManagedAgentsSessionThreadStatusIdleEventStopReason();
-  factory BetaManagedAgentsSessionThreadStatusIdleEventStopReason.fromJson(Object? json) {
+  factory BetaManagedAgentsSessionThreadStatusIdleEventStopReason.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaManagedAgentsSessionThreadStatusIdleEventStopReason>(json, [
+      final closest = sdkClosestMember<
+          BetaManagedAgentsSessionThreadStatusIdleEventStopReason>(json, [
         () => BetaManagedAgentsSessionThreadStatusIdleEventStopReasonEndTurn(
-          BetaManagedAgentsSessionEndTurn.fromJson(json)
-        ),
-        () => BetaManagedAgentsSessionThreadStatusIdleEventStopReasonRequiresAction(
-          BetaManagedAgentsSessionRequiresAction.fromJson(json)
-        ),
-        () => BetaManagedAgentsSessionThreadStatusIdleEventStopReasonRetriesExhausted(
-          BetaManagedAgentsSessionRetriesExhausted.fromJson(json)
-        ),
-        () => BetaManagedAgentsSessionThreadStatusIdleEventStopReasonBudgetReached(
-          BetaManagedAgentsSessionBudgetReached.fromJson(json)
-        ),
+            BetaManagedAgentsSessionEndTurn.fromJson(json)),
+        () =>
+            BetaManagedAgentsSessionThreadStatusIdleEventStopReasonRequiresAction(
+                BetaManagedAgentsSessionRequiresAction.fromJson(json)),
+        () =>
+            BetaManagedAgentsSessionThreadStatusIdleEventStopReasonRetriesExhausted(
+                BetaManagedAgentsSessionRetriesExhausted.fromJson(json)),
+        () =>
+            BetaManagedAgentsSessionThreadStatusIdleEventStopReasonBudgetReached(
+                BetaManagedAgentsSessionBudgetReached.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "end_turn",
-        "requires_action",
-        "retries_exhausted",
-        "budget_reached",
-      }.contains(json["type"])
-    ) {
-      return UnknownBetaManagedAgentsSessionThreadStatusIdleEventStopReason(json);
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "end_turn",
+          "requires_action",
+          "retries_exhausted",
+          "budget_reached",
+        }.contains(json["type"])) {
+      return UnknownBetaManagedAgentsSessionThreadStatusIdleEventStopReason(
+          json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsSessionThreadStatusIdleEventStopReason");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsSessionThreadStatusIdleEventStopReason");
   }
 }
 
 final class BetaManagedAgentsSessionThreadStatusIdleEventStopReasonEndTurn
-  extends BetaManagedAgentsSessionThreadStatusIdleEventStopReason {
+    extends BetaManagedAgentsSessionThreadStatusIdleEventStopReason {
   final BetaManagedAgentsSessionEndTurn value;
-  const BetaManagedAgentsSessionThreadStatusIdleEventStopReasonEndTurn(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsSessionThreadStatusIdleEventStopReasonEndTurn(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsSessionThreadStatusIdleEventStopReasonRequiresAction
-  extends BetaManagedAgentsSessionThreadStatusIdleEventStopReason {
+    extends BetaManagedAgentsSessionThreadStatusIdleEventStopReason {
   final BetaManagedAgentsSessionRequiresAction value;
-  const BetaManagedAgentsSessionThreadStatusIdleEventStopReasonRequiresAction(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsSessionThreadStatusIdleEventStopReasonRequiresAction(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsSessionThreadStatusIdleEventStopReasonRetriesExhausted
-  extends BetaManagedAgentsSessionThreadStatusIdleEventStopReason {
+    extends BetaManagedAgentsSessionThreadStatusIdleEventStopReason {
   final BetaManagedAgentsSessionRetriesExhausted value;
-  const BetaManagedAgentsSessionThreadStatusIdleEventStopReasonRetriesExhausted(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsSessionThreadStatusIdleEventStopReasonRetriesExhausted(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsSessionThreadStatusIdleEventStopReasonBudgetReached
-  extends BetaManagedAgentsSessionThreadStatusIdleEventStopReason {
+    extends BetaManagedAgentsSessionThreadStatusIdleEventStopReason {
   final BetaManagedAgentsSessionBudgetReached value;
-  const BetaManagedAgentsSessionThreadStatusIdleEventStopReasonBudgetReached(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsSessionThreadStatusIdleEventStopReasonBudgetReached(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsSessionThreadStatusIdleEventStopReason] whose `type` names no branch this SDK knows, kept as
 /// received.
 final class UnknownBetaManagedAgentsSessionThreadStatusIdleEventStopReason
-  extends BetaManagedAgentsSessionThreadStatusIdleEventStopReason {
+    extends BetaManagedAgentsSessionThreadStatusIdleEventStopReason {
   final Map<String, dynamic> raw;
-  const UnknownBetaManagedAgentsSessionThreadStatusIdleEventStopReason(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  const UnknownBetaManagedAgentsSessionThreadStatusIdleEventStopReason(
+      this.raw);
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -7,6 +7,7 @@ class BetaMessageDeltaEvent implements SdkJsonModel {
   /// Information about context management strategies applied during the request
   final BetaResponseContextManagement? contextManagement;
   final BetaMessageDelta delta;
+
   /// Changes the API made to the request's input before showing it to the model:
   /// one entry per change, in request order. Today the only entry type is
   /// `thinking_dropped` — a `thinking`, `redacted_thinking` or `connector_text`
@@ -23,6 +24,7 @@ class BetaMessageDeltaEvent implements SdkJsonModel {
   /// entries and replaces the one in `message_start`.
   final List<BetaThinkingDroppedInputTransformation>? inputTransformations;
   final BetaMessageDeltaEventType type;
+
   /// Billing and rate-limit usage.
   /// Anthropic's API bills and rate-limits by token counts, as tokens represent the underlying cost to our systems.
   /// Under the hood, the API transforms requests into a format suitable for the model. The model's output then goes
@@ -55,47 +57,73 @@ class BetaMessageDeltaEvent implements SdkJsonModel {
     Object? inputTransformations = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
-  }) => BetaMessageDeltaEvent(
-    contextManagement: identical(
-      contextManagement,
-      sdkOmittedValue,
-    ) ? this.contextManagement : contextManagement as BetaResponseContextManagement?,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as BetaMessageDelta,
-    inputTransformations: identical(
-      inputTransformations,
-      sdkOmittedValue,
-    ) ? this.inputTransformations : inputTransformations as List<BetaThinkingDroppedInputTransformation>?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaMessageDeltaEventType,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as BetaMessageDeltaUsage,
-  );
+  }) =>
+      BetaMessageDeltaEvent(
+        contextManagement: identical(
+          contextManagement,
+          sdkOmittedValue,
+        )
+            ? this.contextManagement
+            : contextManagement as BetaResponseContextManagement?,
+        delta: identical(delta, sdkOmittedValue)
+            ? this.delta
+            : delta as BetaMessageDelta,
+        inputTransformations: identical(
+          inputTransformations,
+          sdkOmittedValue,
+        )
+            ? this.inputTransformations
+            : inputTransformations
+                as List<BetaThinkingDroppedInputTransformation>?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaMessageDeltaEventType,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as BetaMessageDeltaUsage,
+      );
 
-  factory BetaMessageDeltaEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaMessageDeltaEvent(
-    contextManagement: json['context_management'] != null ? BetaResponseContextManagement.fromJson(
-      json['context_management'] as Map<String, dynamic>
-    ) : null,
-    delta: sdkRequired<BetaMessageDelta>(
-      json['delta'] != null ? BetaMessageDelta.fromJson(json['delta'] as Map<String, dynamic>) : null,
-      'delta',
-    ),
-    inputTransformations: (json['input_transformations'] as List?)?.map(
-      (e) => BetaThinkingDroppedInputTransformation.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    type: sdkRequired<BetaMessageDeltaEventType>(
-      json['type'] != null ? BetaMessageDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    usage: sdkRequired<BetaMessageDeltaUsage>(
-      json['usage'] != null ? BetaMessageDeltaUsage.fromJson(json['usage'] as Map<String, dynamic>) : null,
-      'usage',
-    ),
-  ), json);
+  factory BetaMessageDeltaEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMessageDeltaEvent(
+            contextManagement: json['context_management'] != null
+                ? BetaResponseContextManagement.fromJson(
+                    json['context_management'] as Map<String, dynamic>)
+                : null,
+            delta: sdkRequired<BetaMessageDelta>(
+              json['delta'] != null
+                  ? BetaMessageDelta.fromJson(
+                      json['delta'] as Map<String, dynamic>)
+                  : null,
+              'delta',
+            ),
+            inputTransformations: (json['input_transformations'] as List?)
+                ?.map((e) => BetaThinkingDroppedInputTransformation.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            type: sdkRequired<BetaMessageDeltaEventType>(
+              json['type'] != null
+                  ? BetaMessageDeltaEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            usage: sdkRequired<BetaMessageDeltaUsage>(
+              json['usage'] != null
+                  ? BetaMessageDeltaUsage.fromJson(
+                      json['usage'] as Map<String, dynamic>)
+                  : null,
+              'usage',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'context_management': contextManagement?.toJson(),
-    'delta': delta.toJson(),
-    if (inputTransformations case final value?) 'input_transformations': value.map((item) => item.toJson()).toList(),
-    'type': type.toJson(),
-    'usage': usage.toJson(),
-  };
+        'context_management': contextManagement?.toJson(),
+        'delta': delta.toJson(),
+        if (inputTransformations case final value?)
+          'input_transformations': value.map((item) => item.toJson()).toList(),
+        'type': type.toJson(),
+        'usage': usage.toJson(),
+      };
 }

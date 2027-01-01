@@ -5,6 +5,7 @@ part of 'beta_webhook_beta_webhook_vault.dart';
 
 class BetaWebhookVaultArchivedEventData implements SdkJsonModel {
   final BetaWebhookVaultArchivedEventDataType type;
+
   /// ID of the vault that triggered the event.
   final String id;
   final String organizationId;
@@ -29,35 +30,51 @@ class BetaWebhookVaultArchivedEventData implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? organizationId = sdkOmittedValue,
     Object? workspaceId = sdkOmittedValue,
-  }) => BetaWebhookVaultArchivedEventData(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWebhookVaultArchivedEventDataType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    organizationId: identical(organizationId, sdkOmittedValue) ? this.organizationId : organizationId as String,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String,
-  );
+  }) =>
+      BetaWebhookVaultArchivedEventData(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWebhookVaultArchivedEventDataType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        organizationId: identical(organizationId, sdkOmittedValue)
+            ? this.organizationId
+            : organizationId as String,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String,
+      );
 
-  factory BetaWebhookVaultArchivedEventData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaWebhookVaultArchivedEventData(
-    type: sdkRequired<BetaWebhookVaultArchivedEventDataType>(
-      json['type'] != null ? BetaWebhookVaultArchivedEventDataType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    organizationId: sdkRequired<String>(json['organization_id'] as String?, 'organization_id'),
-    workspaceId: sdkRequired<String>(json['workspace_id'] as String?, 'workspace_id'),
-  ), json);
+  factory BetaWebhookVaultArchivedEventData.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebhookVaultArchivedEventData(
+            type: sdkRequired<BetaWebhookVaultArchivedEventDataType>(
+              json['type'] != null
+                  ? BetaWebhookVaultArchivedEventDataType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            organizationId: sdkRequired<String>(
+                json['organization_id'] as String?, 'organization_id'),
+            workspaceId: sdkRequired<String>(
+                json['workspace_id'] as String?, 'workspace_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'organization_id': organizationId,
-    'workspace_id': workspaceId,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'organization_id': organizationId,
+        'workspace_id': workspaceId,
+      };
 }
 
 class BetaWebhookVaultCreatedEventData implements SdkJsonModel {
   final BetaWebhookVaultCreatedEventDataType type;
+
   /// ID of the vault that triggered the event.
   final String id;
   final String organizationId;
@@ -82,39 +99,56 @@ class BetaWebhookVaultCreatedEventData implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? organizationId = sdkOmittedValue,
     Object? workspaceId = sdkOmittedValue,
-  }) => BetaWebhookVaultCreatedEventData(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWebhookVaultCreatedEventDataType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    organizationId: identical(organizationId, sdkOmittedValue) ? this.organizationId : organizationId as String,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String,
-  );
+  }) =>
+      BetaWebhookVaultCreatedEventData(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWebhookVaultCreatedEventDataType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        organizationId: identical(organizationId, sdkOmittedValue)
+            ? this.organizationId
+            : organizationId as String,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String,
+      );
 
-  factory BetaWebhookVaultCreatedEventData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaWebhookVaultCreatedEventData(
-    type: sdkRequired<BetaWebhookVaultCreatedEventDataType>(
-      json['type'] != null ? BetaWebhookVaultCreatedEventDataType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    organizationId: sdkRequired<String>(json['organization_id'] as String?, 'organization_id'),
-    workspaceId: sdkRequired<String>(json['workspace_id'] as String?, 'workspace_id'),
-  ), json);
+  factory BetaWebhookVaultCreatedEventData.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebhookVaultCreatedEventData(
+            type: sdkRequired<BetaWebhookVaultCreatedEventDataType>(
+              json['type'] != null
+                  ? BetaWebhookVaultCreatedEventDataType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            organizationId: sdkRequired<String>(
+                json['organization_id'] as String?, 'organization_id'),
+            workspaceId: sdkRequired<String>(
+                json['workspace_id'] as String?, 'workspace_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'organization_id': organizationId,
-    'workspace_id': workspaceId,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'organization_id': organizationId,
+        'workspace_id': workspaceId,
+      };
 }
 
 class BetaWebhookVaultCredentialArchivedEventData implements SdkJsonModel {
   final BetaWebhookVaultCredentialArchivedEventDataType type;
+
   /// ID of the vault credential that triggered the event.
   final String id;
   final String organizationId;
   final String workspaceId;
+
   /// ID of the vault that owns this credential.
   final String vaultId;
 
@@ -140,42 +174,62 @@ class BetaWebhookVaultCredentialArchivedEventData implements SdkJsonModel {
     Object? organizationId = sdkOmittedValue,
     Object? workspaceId = sdkOmittedValue,
     Object? vaultId = sdkOmittedValue,
-  }) => BetaWebhookVaultCredentialArchivedEventData(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWebhookVaultCredentialArchivedEventDataType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    organizationId: identical(organizationId, sdkOmittedValue) ? this.organizationId : organizationId as String,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String,
-    vaultId: identical(vaultId, sdkOmittedValue) ? this.vaultId : vaultId as String,
-  );
+  }) =>
+      BetaWebhookVaultCredentialArchivedEventData(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWebhookVaultCredentialArchivedEventDataType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        organizationId: identical(organizationId, sdkOmittedValue)
+            ? this.organizationId
+            : organizationId as String,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String,
+        vaultId: identical(vaultId, sdkOmittedValue)
+            ? this.vaultId
+            : vaultId as String,
+      );
 
-  factory BetaWebhookVaultCredentialArchivedEventData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaWebhookVaultCredentialArchivedEventData(
-    type: sdkRequired<BetaWebhookVaultCredentialArchivedEventDataType>(
-      json['type'] != null ? BetaWebhookVaultCredentialArchivedEventDataType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    organizationId: sdkRequired<String>(json['organization_id'] as String?, 'organization_id'),
-    workspaceId: sdkRequired<String>(json['workspace_id'] as String?, 'workspace_id'),
-    vaultId: sdkRequired<String>(json['vault_id'] as String?, 'vault_id'),
-  ), json);
+  factory BetaWebhookVaultCredentialArchivedEventData.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebhookVaultCredentialArchivedEventData(
+            type: sdkRequired<BetaWebhookVaultCredentialArchivedEventDataType>(
+              json['type'] != null
+                  ? BetaWebhookVaultCredentialArchivedEventDataType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            organizationId: sdkRequired<String>(
+                json['organization_id'] as String?, 'organization_id'),
+            workspaceId: sdkRequired<String>(
+                json['workspace_id'] as String?, 'workspace_id'),
+            vaultId:
+                sdkRequired<String>(json['vault_id'] as String?, 'vault_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'organization_id': organizationId,
-    'workspace_id': workspaceId,
-    'vault_id': vaultId,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'organization_id': organizationId,
+        'workspace_id': workspaceId,
+        'vault_id': vaultId,
+      };
 }
 
 class BetaWebhookVaultCredentialCreatedEventData implements SdkJsonModel {
   final BetaWebhookVaultCredentialCreatedEventDataType type;
+
   /// ID of the vault credential that triggered the event.
   final String id;
   final String organizationId;
   final String workspaceId;
+
   /// ID of the vault that owns this credential.
   final String vaultId;
 
@@ -201,42 +255,62 @@ class BetaWebhookVaultCredentialCreatedEventData implements SdkJsonModel {
     Object? organizationId = sdkOmittedValue,
     Object? workspaceId = sdkOmittedValue,
     Object? vaultId = sdkOmittedValue,
-  }) => BetaWebhookVaultCredentialCreatedEventData(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWebhookVaultCredentialCreatedEventDataType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    organizationId: identical(organizationId, sdkOmittedValue) ? this.organizationId : organizationId as String,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String,
-    vaultId: identical(vaultId, sdkOmittedValue) ? this.vaultId : vaultId as String,
-  );
+  }) =>
+      BetaWebhookVaultCredentialCreatedEventData(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWebhookVaultCredentialCreatedEventDataType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        organizationId: identical(organizationId, sdkOmittedValue)
+            ? this.organizationId
+            : organizationId as String,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String,
+        vaultId: identical(vaultId, sdkOmittedValue)
+            ? this.vaultId
+            : vaultId as String,
+      );
 
-  factory BetaWebhookVaultCredentialCreatedEventData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaWebhookVaultCredentialCreatedEventData(
-    type: sdkRequired<BetaWebhookVaultCredentialCreatedEventDataType>(
-      json['type'] != null ? BetaWebhookVaultCredentialCreatedEventDataType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    organizationId: sdkRequired<String>(json['organization_id'] as String?, 'organization_id'),
-    workspaceId: sdkRequired<String>(json['workspace_id'] as String?, 'workspace_id'),
-    vaultId: sdkRequired<String>(json['vault_id'] as String?, 'vault_id'),
-  ), json);
+  factory BetaWebhookVaultCredentialCreatedEventData.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebhookVaultCredentialCreatedEventData(
+            type: sdkRequired<BetaWebhookVaultCredentialCreatedEventDataType>(
+              json['type'] != null
+                  ? BetaWebhookVaultCredentialCreatedEventDataType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            organizationId: sdkRequired<String>(
+                json['organization_id'] as String?, 'organization_id'),
+            workspaceId: sdkRequired<String>(
+                json['workspace_id'] as String?, 'workspace_id'),
+            vaultId:
+                sdkRequired<String>(json['vault_id'] as String?, 'vault_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'organization_id': organizationId,
-    'workspace_id': workspaceId,
-    'vault_id': vaultId,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'organization_id': organizationId,
+        'workspace_id': workspaceId,
+        'vault_id': vaultId,
+      };
 }
 
 class BetaWebhookVaultCredentialDeletedEventData implements SdkJsonModel {
   final BetaWebhookVaultCredentialDeletedEventDataType type;
+
   /// ID of the vault credential that triggered the event.
   final String id;
   final String organizationId;
   final String workspaceId;
+
   /// ID of the vault that owns this credential.
   final String vaultId;
 
@@ -262,42 +336,62 @@ class BetaWebhookVaultCredentialDeletedEventData implements SdkJsonModel {
     Object? organizationId = sdkOmittedValue,
     Object? workspaceId = sdkOmittedValue,
     Object? vaultId = sdkOmittedValue,
-  }) => BetaWebhookVaultCredentialDeletedEventData(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWebhookVaultCredentialDeletedEventDataType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    organizationId: identical(organizationId, sdkOmittedValue) ? this.organizationId : organizationId as String,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String,
-    vaultId: identical(vaultId, sdkOmittedValue) ? this.vaultId : vaultId as String,
-  );
+  }) =>
+      BetaWebhookVaultCredentialDeletedEventData(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWebhookVaultCredentialDeletedEventDataType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        organizationId: identical(organizationId, sdkOmittedValue)
+            ? this.organizationId
+            : organizationId as String,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String,
+        vaultId: identical(vaultId, sdkOmittedValue)
+            ? this.vaultId
+            : vaultId as String,
+      );
 
-  factory BetaWebhookVaultCredentialDeletedEventData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaWebhookVaultCredentialDeletedEventData(
-    type: sdkRequired<BetaWebhookVaultCredentialDeletedEventDataType>(
-      json['type'] != null ? BetaWebhookVaultCredentialDeletedEventDataType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    organizationId: sdkRequired<String>(json['organization_id'] as String?, 'organization_id'),
-    workspaceId: sdkRequired<String>(json['workspace_id'] as String?, 'workspace_id'),
-    vaultId: sdkRequired<String>(json['vault_id'] as String?, 'vault_id'),
-  ), json);
+  factory BetaWebhookVaultCredentialDeletedEventData.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebhookVaultCredentialDeletedEventData(
+            type: sdkRequired<BetaWebhookVaultCredentialDeletedEventDataType>(
+              json['type'] != null
+                  ? BetaWebhookVaultCredentialDeletedEventDataType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            organizationId: sdkRequired<String>(
+                json['organization_id'] as String?, 'organization_id'),
+            workspaceId: sdkRequired<String>(
+                json['workspace_id'] as String?, 'workspace_id'),
+            vaultId:
+                sdkRequired<String>(json['vault_id'] as String?, 'vault_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'organization_id': organizationId,
-    'workspace_id': workspaceId,
-    'vault_id': vaultId,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'organization_id': organizationId,
+        'workspace_id': workspaceId,
+        'vault_id': vaultId,
+      };
 }
 
 class BetaWebhookVaultCredentialRefreshFailedEventData implements SdkJsonModel {
   final BetaWebhookVaultCredentialRefreshFailedEventDataType type;
+
   /// ID of the vault credential that triggered the event.
   final String id;
   final String organizationId;
   final String workspaceId;
+
   /// ID of the vault that owns this credential.
   final String vaultId;
 
@@ -323,40 +417,58 @@ class BetaWebhookVaultCredentialRefreshFailedEventData implements SdkJsonModel {
     Object? organizationId = sdkOmittedValue,
     Object? workspaceId = sdkOmittedValue,
     Object? vaultId = sdkOmittedValue,
-  }) => BetaWebhookVaultCredentialRefreshFailedEventData(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWebhookVaultCredentialRefreshFailedEventDataType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    organizationId: identical(organizationId, sdkOmittedValue) ? this.organizationId : organizationId as String,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String,
-    vaultId: identical(vaultId, sdkOmittedValue) ? this.vaultId : vaultId as String,
-  );
+  }) =>
+      BetaWebhookVaultCredentialRefreshFailedEventData(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWebhookVaultCredentialRefreshFailedEventDataType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        organizationId: identical(organizationId, sdkOmittedValue)
+            ? this.organizationId
+            : organizationId as String,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String,
+        vaultId: identical(vaultId, sdkOmittedValue)
+            ? this.vaultId
+            : vaultId as String,
+      );
 
-  factory BetaWebhookVaultCredentialRefreshFailedEventData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaWebhookVaultCredentialRefreshFailedEventData(
-    type: sdkRequired<BetaWebhookVaultCredentialRefreshFailedEventDataType>(
-      json['type'] != null
-        ? BetaWebhookVaultCredentialRefreshFailedEventDataType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    organizationId: sdkRequired<String>(json['organization_id'] as String?, 'organization_id'),
-    workspaceId: sdkRequired<String>(json['workspace_id'] as String?, 'workspace_id'),
-    vaultId: sdkRequired<String>(json['vault_id'] as String?, 'vault_id'),
-  ), json);
+  factory BetaWebhookVaultCredentialRefreshFailedEventData.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebhookVaultCredentialRefreshFailedEventData(
+            type: sdkRequired<
+                BetaWebhookVaultCredentialRefreshFailedEventDataType>(
+              json['type'] != null
+                  ? BetaWebhookVaultCredentialRefreshFailedEventDataType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            organizationId: sdkRequired<String>(
+                json['organization_id'] as String?, 'organization_id'),
+            workspaceId: sdkRequired<String>(
+                json['workspace_id'] as String?, 'workspace_id'),
+            vaultId:
+                sdkRequired<String>(json['vault_id'] as String?, 'vault_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'organization_id': organizationId,
-    'workspace_id': workspaceId,
-    'vault_id': vaultId,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'organization_id': organizationId,
+        'workspace_id': workspaceId,
+        'vault_id': vaultId,
+      };
 }
 
 class BetaWebhookVaultDeletedEventData implements SdkJsonModel {
   final BetaWebhookVaultDeletedEventDataType type;
+
   /// ID of the vault that triggered the event.
   final String id;
   final String organizationId;
@@ -381,29 +493,44 @@ class BetaWebhookVaultDeletedEventData implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? organizationId = sdkOmittedValue,
     Object? workspaceId = sdkOmittedValue,
-  }) => BetaWebhookVaultDeletedEventData(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWebhookVaultDeletedEventDataType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    organizationId: identical(organizationId, sdkOmittedValue) ? this.organizationId : organizationId as String,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String,
-  );
+  }) =>
+      BetaWebhookVaultDeletedEventData(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWebhookVaultDeletedEventDataType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        organizationId: identical(organizationId, sdkOmittedValue)
+            ? this.organizationId
+            : organizationId as String,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String,
+      );
 
-  factory BetaWebhookVaultDeletedEventData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaWebhookVaultDeletedEventData(
-    type: sdkRequired<BetaWebhookVaultDeletedEventDataType>(
-      json['type'] != null ? BetaWebhookVaultDeletedEventDataType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    organizationId: sdkRequired<String>(json['organization_id'] as String?, 'organization_id'),
-    workspaceId: sdkRequired<String>(json['workspace_id'] as String?, 'workspace_id'),
-  ), json);
+  factory BetaWebhookVaultDeletedEventData.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebhookVaultDeletedEventData(
+            type: sdkRequired<BetaWebhookVaultDeletedEventDataType>(
+              json['type'] != null
+                  ? BetaWebhookVaultDeletedEventDataType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            organizationId: sdkRequired<String>(
+                json['organization_id'] as String?, 'organization_id'),
+            workspaceId: sdkRequired<String>(
+                json['workspace_id'] as String?, 'workspace_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'organization_id': organizationId,
-    'workspace_id': workspaceId,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'organization_id': organizationId,
+        'workspace_id': workspaceId,
+      };
 }

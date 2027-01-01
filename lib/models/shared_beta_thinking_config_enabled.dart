@@ -7,16 +7,19 @@ class BetaThinkingConfigEnabled implements SdkJsonModel {
   /// Controls for block binding: what happens when a thinking block this request sends back fails the conversation
   /// check. `null`, absent or an empty object means every default.
   final BetaThinkingBlockBinding? blockBinding;
+
   /// Determines how many tokens Claude can use for its internal reasoning process. Larger budgets can enable more
   /// thorough analysis for complex problems, improving response quality.
   /// Must be ≥1024 and less than `max_tokens`.
   /// See [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) for details.
   final int budgetTokens;
+
   /// Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally.
   /// When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity.
   /// Defaults to `summarized`.
   final BetaThinkingDisplayMode? display;
   final BetaThinkingConfigEnabledType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -40,35 +43,54 @@ class BetaThinkingConfigEnabled implements SdkJsonModel {
     Object? budgetTokens = sdkOmittedValue,
     Object? display = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaThinkingConfigEnabled(
-    blockBinding: identical(
-      blockBinding,
-      sdkOmittedValue,
-    ) ? this.blockBinding : blockBinding as BetaThinkingBlockBinding?,
-    budgetTokens: identical(budgetTokens, sdkOmittedValue) ? this.budgetTokens : budgetTokens as int,
-    display: identical(display, sdkOmittedValue) ? this.display : display as BetaThinkingDisplayMode?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaThinkingConfigEnabledType,
-    clear: clear,
-  );
+  }) =>
+      BetaThinkingConfigEnabled(
+        blockBinding: identical(
+          blockBinding,
+          sdkOmittedValue,
+        )
+            ? this.blockBinding
+            : blockBinding as BetaThinkingBlockBinding?,
+        budgetTokens: identical(budgetTokens, sdkOmittedValue)
+            ? this.budgetTokens
+            : budgetTokens as int,
+        display: identical(display, sdkOmittedValue)
+            ? this.display
+            : display as BetaThinkingDisplayMode?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaThinkingConfigEnabledType,
+        clear: clear,
+      );
 
-  factory BetaThinkingConfigEnabled.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaThinkingConfigEnabled(
-    blockBinding: json['block_binding'] != null ? BetaThinkingBlockBinding.fromJson(
-      json['block_binding'] as Map<String, dynamic>
-    ) : null,
-    budgetTokens: sdkRequired<int>((json['budget_tokens'] as num?)?.toInt(), 'budget_tokens'),
-    display: json['display'] != null ? BetaThinkingDisplayMode.fromJson(json['display'] as String) : null,
-    type: sdkRequired<BetaThinkingConfigEnabledType>(
-      json['type'] != null ? BetaThinkingConfigEnabledType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaThinkingConfigEnabled.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaThinkingConfigEnabled(
+            blockBinding: json['block_binding'] != null
+                ? BetaThinkingBlockBinding.fromJson(
+                    json['block_binding'] as Map<String, dynamic>)
+                : null,
+            budgetTokens: sdkRequired<int>(
+                (json['budget_tokens'] as num?)?.toInt(), 'budget_tokens'),
+            display: json['display'] != null
+                ? BetaThinkingDisplayMode.fromJson(json['display'] as String)
+                : null,
+            type: sdkRequired<BetaThinkingConfigEnabledType>(
+              json['type'] != null
+                  ? BetaThinkingConfigEnabledType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'block_binding', 'display'}),
-    if (blockBinding case final value?) 'block_binding': value.toJson(),
-    'budget_tokens': budgetTokens,
-    if (display case final value?) 'display': value.toJson(),
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'block_binding', 'display'}),
+        if (blockBinding case final value?) 'block_binding': value.toJson(),
+        'budget_tokens': budgetTokens,
+        if (display case final value?) 'display': value.toJson(),
+        'type': type.toJson(),
+      };
 }

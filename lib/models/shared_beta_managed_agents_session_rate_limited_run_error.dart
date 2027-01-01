@@ -6,10 +6,12 @@ part of 'shared_beta_managed_agents.dart';
 /// Session creation was rejected due to rate limiting. The schedule keeps firing; subsequent runs may succeed.
 class BetaManagedAgentsSessionRateLimitedRunError implements SdkJsonModel {
   final BetaManagedAgentsSessionRateLimitedRunErrorType type;
+
   /// Human-readable error description.
   final String message;
 
-  const BetaManagedAgentsSessionRateLimitedRunError({required this.type, required this.message});
+  const BetaManagedAgentsSessionRateLimitedRunError(
+      {required this.type, required this.message});
 
   BetaManagedAgentsSessionRateLimitedRunError Function({
     BetaManagedAgentsSessionRateLimitedRunErrorType type,
@@ -19,23 +21,34 @@ class BetaManagedAgentsSessionRateLimitedRunError implements SdkJsonModel {
   BetaManagedAgentsSessionRateLimitedRunError _copyWith({
     Object? type = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => BetaManagedAgentsSessionRateLimitedRunError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSessionRateLimitedRunErrorType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  }) =>
+      BetaManagedAgentsSessionRateLimitedRunError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSessionRateLimitedRunErrorType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory BetaManagedAgentsSessionRateLimitedRunError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSessionRateLimitedRunError(
-    type: sdkRequired<BetaManagedAgentsSessionRateLimitedRunErrorType>(
-      json['type'] != null ? BetaManagedAgentsSessionRateLimitedRunErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory BetaManagedAgentsSessionRateLimitedRunError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSessionRateLimitedRunError(
+            type: sdkRequired<BetaManagedAgentsSessionRateLimitedRunErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSessionRateLimitedRunErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'message': message,
-  };
+        'type': type.toJson(),
+        'message': message,
+      };
 }

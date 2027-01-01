@@ -7,35 +7,52 @@ part of 'shared_beta_thinking.dart';
 class BetaThinkingTypes implements SdkJsonModel {
   /// Whether the model supports thinking with type 'adaptive' (auto).
   final BetaCapabilitySupport adaptive;
+
   /// Whether the model supports thinking with type 'enabled'.
   final BetaCapabilitySupport enabled;
 
   const BetaThinkingTypes({required this.adaptive, required this.enabled});
 
-  BetaThinkingTypes Function({BetaCapabilitySupport adaptive, BetaCapabilitySupport enabled}) get copyWith => _copyWith;
+  BetaThinkingTypes Function(
+      {BetaCapabilitySupport adaptive,
+      BetaCapabilitySupport enabled}) get copyWith => _copyWith;
 
   BetaThinkingTypes _copyWith({
     Object? adaptive = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
-  }) => BetaThinkingTypes(
-    adaptive: identical(adaptive, sdkOmittedValue) ? this.adaptive : adaptive as BetaCapabilitySupport,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as BetaCapabilitySupport,
-  );
+  }) =>
+      BetaThinkingTypes(
+        adaptive: identical(adaptive, sdkOmittedValue)
+            ? this.adaptive
+            : adaptive as BetaCapabilitySupport,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as BetaCapabilitySupport,
+      );
 
-  factory BetaThinkingTypes.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaThinkingTypes(
-    adaptive: sdkRequired<BetaCapabilitySupport>(
-      json['adaptive'] != null ? BetaCapabilitySupport.fromJson(json['adaptive'] as Map<String, dynamic>) : null,
-      'adaptive',
-    ),
-    enabled: sdkRequired<BetaCapabilitySupport>(
-      json['enabled'] != null ? BetaCapabilitySupport.fromJson(json['enabled'] as Map<String, dynamic>) : null,
-      'enabled',
-    ),
-  ), json);
+  factory BetaThinkingTypes.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaThinkingTypes(
+            adaptive: sdkRequired<BetaCapabilitySupport>(
+              json['adaptive'] != null
+                  ? BetaCapabilitySupport.fromJson(
+                      json['adaptive'] as Map<String, dynamic>)
+                  : null,
+              'adaptive',
+            ),
+            enabled: sdkRequired<BetaCapabilitySupport>(
+              json['enabled'] != null
+                  ? BetaCapabilitySupport.fromJson(
+                      json['enabled'] as Map<String, dynamic>)
+                  : null,
+              'enabled',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'adaptive': adaptive.toJson(),
-    'enabled': enabled.toJson(),
-  };
+        'adaptive': adaptive.toJson(),
+        'enabled': enabled.toJson(),
+      };
 }

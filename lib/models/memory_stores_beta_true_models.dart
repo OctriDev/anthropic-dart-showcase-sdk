@@ -9,14 +9,17 @@ class BetaManagedAgentsCreateMemoryStoreRequest implements SdkJsonModel {
   /// `/mnt/memory/` is derived from this name (lowercased, non-alphanumeric runs collapsed to a hyphen). Names need not
   /// be unique within a workspace.
   final String name;
+
   /// Free-text description of what the store contains, up to 1024 characters. Included in the agent's system prompt
   /// when the store is attached, so word it to be useful to the agent.
   final String? description;
+
   /// Arbitrary key-value tags for your own bookkeeping (such as the end user a store belongs to). Up to 16 pairs; keys
   /// 1–64 characters; values up to 512 characters. Not visible to the agent.
   final Map<String, String>? metadata;
 
-  const BetaManagedAgentsCreateMemoryStoreRequest({required this.name, this.description, this.metadata});
+  const BetaManagedAgentsCreateMemoryStoreRequest(
+      {required this.name, this.description, this.metadata});
 
   BetaManagedAgentsCreateMemoryStoreRequest Function({
     String name,
@@ -28,27 +31,36 @@ class BetaManagedAgentsCreateMemoryStoreRequest implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => BetaManagedAgentsCreateMemoryStoreRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String>?,
-  );
+  }) =>
+      BetaManagedAgentsCreateMemoryStoreRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String>?,
+      );
 
-  factory BetaManagedAgentsCreateMemoryStoreRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsCreateMemoryStoreRequest(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: json['description'] as String?,
-    metadata: json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory BetaManagedAgentsCreateMemoryStoreRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsCreateMemoryStoreRequest(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: json['description'] as String?,
+            metadata: json['metadata'] == null
+                ? null
+                : Map<String, dynamic>.from(json['metadata'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (description case final value?) 'description': value,
-    if (metadata case final value?) 'metadata': value,
-  };
+        'name': name,
+        if (description case final value?) 'description': value,
+        if (metadata case final value?) 'metadata': value,
+      };
 }
 
 sealed class BetaManagedAgentsCreateMemoryStoreResponse extends SdkUnion {
@@ -56,35 +68,43 @@ sealed class BetaManagedAgentsCreateMemoryStoreResponse extends SdkUnion {
   factory BetaManagedAgentsCreateMemoryStoreResponse.fromJson(Object? json) {
     try {
       return BetaManagedAgentsCreateMemoryStoreResponseBetaManagedAgentsMemoryStore(
-        BetaManagedAgentsMemoryStore.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsMemoryStore.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"memory_store"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"memory_store"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsCreateMemoryStoreResponse(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsCreateMemoryStoreResponse");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsCreateMemoryStoreResponse");
   }
 }
 
 final class BetaManagedAgentsCreateMemoryStoreResponseBetaManagedAgentsMemoryStore
-  extends BetaManagedAgentsCreateMemoryStoreResponse {
+    extends BetaManagedAgentsCreateMemoryStoreResponse {
   final BetaManagedAgentsMemoryStore value;
-  const BetaManagedAgentsCreateMemoryStoreResponseBetaManagedAgentsMemoryStore(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsCreateMemoryStoreResponseBetaManagedAgentsMemoryStore(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsCreateMemoryStoreResponse] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsCreateMemoryStoreResponse extends BetaManagedAgentsCreateMemoryStoreResponse {
+final class UnknownBetaManagedAgentsCreateMemoryStoreResponse
+    extends BetaManagedAgentsCreateMemoryStoreResponse {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsCreateMemoryStoreResponse(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// A page of `memory_store` results, ordered by `created_at` descending (newest first).
 class BetaManagedAgentsListMemoryStoresResponse implements SdkJsonModel {
   /// Memory stores on this page, newest first. Empty when there are no stores matching the filters.
   final List<BetaManagedAgentsMemoryStore>? data;
+
   /// Opaque cursor for the next page (a `page_...` value). Pass as `page` on the next request. `null` when there are no
   /// more results.
   final String? nextPage;
@@ -99,22 +119,32 @@ class BetaManagedAgentsListMemoryStoresResponse implements SdkJsonModel {
   BetaManagedAgentsListMemoryStoresResponse _copyWith({
     Object? data = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaManagedAgentsListMemoryStoresResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaManagedAgentsMemoryStore>?,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaManagedAgentsListMemoryStoresResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaManagedAgentsMemoryStore>?,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaManagedAgentsListMemoryStoresResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsListMemoryStoresResponse(
-    data: (json['data'] as List?)?.map(
-      (e) => BetaManagedAgentsMemoryStore.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaManagedAgentsListMemoryStoresResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsListMemoryStoresResponse(
+            data: (json['data'] as List?)
+                ?.map((e) => BetaManagedAgentsMemoryStore.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-    if (nextPage case final value?) 'next_page': value,
-  };
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+        if (nextPage case final value?) 'next_page': value,
+      };
 }

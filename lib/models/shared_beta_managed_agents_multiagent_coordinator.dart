@@ -6,10 +6,12 @@ part of 'shared_beta_managed_agents.dart';
 /// Resolved coordinator topology with a concrete agent roster.
 class BetaManagedAgentsMultiagentCoordinator implements SdkJsonModel {
   final BetaManagedAgentsMultiagentCoordinatorType type;
+
   /// Agents the coordinator may spawn as session threads, each resolved to a specific version.
   final List<BetaManagedAgentsMultiagentRosterEntry> agents;
 
-  const BetaManagedAgentsMultiagentCoordinator({required this.type, required this.agents});
+  const BetaManagedAgentsMultiagentCoordinator(
+      {required this.type, required this.agents});
 
   BetaManagedAgentsMultiagentCoordinator Function({
     BetaManagedAgentsMultiagentCoordinatorType type,
@@ -19,26 +21,40 @@ class BetaManagedAgentsMultiagentCoordinator implements SdkJsonModel {
   BetaManagedAgentsMultiagentCoordinator _copyWith({
     Object? type = sdkOmittedValue,
     Object? agents = sdkOmittedValue,
-  }) => BetaManagedAgentsMultiagentCoordinator(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsMultiagentCoordinatorType,
-    agents: identical(agents, sdkOmittedValue) ? this.agents : agents as List<BetaManagedAgentsMultiagentRosterEntry>,
-  );
+  }) =>
+      BetaManagedAgentsMultiagentCoordinator(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsMultiagentCoordinatorType,
+        agents: identical(agents, sdkOmittedValue)
+            ? this.agents
+            : agents as List<BetaManagedAgentsMultiagentRosterEntry>,
+      );
 
-  factory BetaManagedAgentsMultiagentCoordinator.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsMultiagentCoordinator(
-    type: sdkRequired<BetaManagedAgentsMultiagentCoordinatorType>(
-      json['type'] != null ? BetaManagedAgentsMultiagentCoordinatorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    agents: sdkRequired<List<BetaManagedAgentsMultiagentRosterEntry>>(
-      (json['agents'] as List?)?.map((e) => BetaManagedAgentsMultiagentRosterEntry.fromJson(e)).toList(),
-      'agents',
-    ),
-  ), json);
+  factory BetaManagedAgentsMultiagentCoordinator.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsMultiagentCoordinator(
+            type: sdkRequired<BetaManagedAgentsMultiagentCoordinatorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsMultiagentCoordinatorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            agents: sdkRequired<List<BetaManagedAgentsMultiagentRosterEntry>>(
+              (json['agents'] as List?)
+                  ?.map(
+                      (e) => BetaManagedAgentsMultiagentRosterEntry.fromJson(e))
+                  .toList(),
+              'agents',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'agents': agents.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        'agents': agents.map((item) => item.toJson()).toList(),
+      };
 }

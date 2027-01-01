@@ -45,25 +45,42 @@ Future<BetaListEffectiveSpendLimitsResponse>
             'page': page
           },
           operationId: 'retrieveBetaOrganizationsSpendLimitsEffective',
-          fromJsonRaw: (value) => BetaListEffectiveSpendLimitsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaListEffectiveSpendLimitsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -81,40 +98,36 @@ Future<BetaListEffectiveSpendLimitsResponse>
 ///   `20`.
 /// [page] Opaque cursor from a previous response's `next_page` field.
 Stream<BetaSpendSummary> retrieveBetaOrganizationsSpendLimitsEffectivePaginated(
-  ClientConfig config,
-  {
-    List<String>? userIds,
-    List<RetrieveBetaOrganizationsSpendLimitsEffectivePeriod>? period,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in retrieveBetaOrganizationsSpendLimitsEffectivePages(
-      config,
-      userIds: userIds,
-      period: period,
-      limit: limit,
-      page: page,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  List<String>? userIds,
+  List<RetrieveBetaOrganizationsSpendLimitsEffectivePeriod>? period,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage
+      in retrieveBetaOrganizationsSpendLimitsEffectivePages(
+    config,
+    userIds: userIds,
+    period: period,
+    limit: limit,
+    page: page,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [retrieveBetaOrganizationsSpendLimitsEffectivePaginated], each with the answer it came in.
-Stream<SdkPage<BetaListEffectiveSpendLimitsResponse, BetaSpendSummary>> retrieveBetaOrganizationsSpendLimitsEffectivePages(
-  ClientConfig config,
-  {
-    List<String>? userIds,
-    List<RetrieveBetaOrganizationsSpendLimitsEffectivePeriod>? period,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<BetaListEffectiveSpendLimitsResponse, BetaSpendSummary>>
+    retrieveBetaOrganizationsSpendLimitsEffectivePages(
+  ClientConfig config, {
+  List<String>? userIds,
+  List<RetrieveBetaOrganizationsSpendLimitsEffectivePeriod>? period,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await retrieveBetaOrganizationsSpendLimitsEffective(

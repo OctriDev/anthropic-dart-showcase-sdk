@@ -6,8 +6,10 @@ part of 'shared_beta_response_clear.dart';
 class BetaResponseClearThinking20251015Edit implements SdkJsonModel {
   /// Number of input tokens cleared by this edit.
   final int clearedInputTokens;
+
   /// Number of thinking turns that were cleared.
   final int clearedThinkingTurns;
+
   /// The type of context management edit applied.
   final BetaResponseClearThinking20251015EditType type;
 
@@ -27,41 +29,60 @@ class BetaResponseClearThinking20251015Edit implements SdkJsonModel {
     Object? clearedInputTokens = sdkOmittedValue,
     Object? clearedThinkingTurns = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseClearThinking20251015Edit(
-    clearedInputTokens: identical(
-      clearedInputTokens,
-      sdkOmittedValue,
-    ) ? this.clearedInputTokens : clearedInputTokens as int,
-    clearedThinkingTurns: identical(
-      clearedThinkingTurns,
-      sdkOmittedValue,
-    ) ? this.clearedThinkingTurns : clearedThinkingTurns as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseClearThinking20251015EditType,
-  );
+  }) =>
+      BetaResponseClearThinking20251015Edit(
+        clearedInputTokens: identical(
+          clearedInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.clearedInputTokens
+            : clearedInputTokens as int,
+        clearedThinkingTurns: identical(
+          clearedThinkingTurns,
+          sdkOmittedValue,
+        )
+            ? this.clearedThinkingTurns
+            : clearedThinkingTurns as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseClearThinking20251015EditType,
+      );
 
-  factory BetaResponseClearThinking20251015Edit.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseClearThinking20251015Edit(
-    clearedInputTokens: sdkRequired<int>((json['cleared_input_tokens'] as num?)?.toInt(), 'cleared_input_tokens'),
-    clearedThinkingTurns: sdkRequired<int>((json['cleared_thinking_turns'] as num?)?.toInt(), 'cleared_thinking_turns'),
-    type: sdkRequired<BetaResponseClearThinking20251015EditType>(
-      json['type'] != null ? BetaResponseClearThinking20251015EditType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponseClearThinking20251015Edit.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseClearThinking20251015Edit(
+            clearedInputTokens: sdkRequired<int>(
+                (json['cleared_input_tokens'] as num?)?.toInt(),
+                'cleared_input_tokens'),
+            clearedThinkingTurns: sdkRequired<int>(
+                (json['cleared_thinking_turns'] as num?)?.toInt(),
+                'cleared_thinking_turns'),
+            type: sdkRequired<BetaResponseClearThinking20251015EditType>(
+              json['type'] != null
+                  ? BetaResponseClearThinking20251015EditType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cleared_input_tokens': clearedInputTokens,
-    'cleared_thinking_turns': clearedThinkingTurns,
-    'type': type.toJson(),
-  };
+        'cleared_input_tokens': clearedInputTokens,
+        'cleared_thinking_turns': clearedThinkingTurns,
+        'type': type.toJson(),
+      };
 }
 
 class BetaResponseClearToolUses20250919Edit implements SdkJsonModel {
   /// Number of input tokens cleared by this edit.
   final int clearedInputTokens;
+
   /// Number of tool uses that were cleared.
   final int clearedToolUses;
+
   /// The type of context management edit applied.
   final BetaResponseClearToolUses20250919EditType type;
 
@@ -81,29 +102,46 @@ class BetaResponseClearToolUses20250919Edit implements SdkJsonModel {
     Object? clearedInputTokens = sdkOmittedValue,
     Object? clearedToolUses = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseClearToolUses20250919Edit(
-    clearedInputTokens: identical(
-      clearedInputTokens,
-      sdkOmittedValue,
-    ) ? this.clearedInputTokens : clearedInputTokens as int,
-    clearedToolUses: identical(clearedToolUses, sdkOmittedValue) ? this.clearedToolUses : clearedToolUses as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseClearToolUses20250919EditType,
-  );
+  }) =>
+      BetaResponseClearToolUses20250919Edit(
+        clearedInputTokens: identical(
+          clearedInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.clearedInputTokens
+            : clearedInputTokens as int,
+        clearedToolUses: identical(clearedToolUses, sdkOmittedValue)
+            ? this.clearedToolUses
+            : clearedToolUses as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseClearToolUses20250919EditType,
+      );
 
-  factory BetaResponseClearToolUses20250919Edit.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseClearToolUses20250919Edit(
-    clearedInputTokens: sdkRequired<int>((json['cleared_input_tokens'] as num?)?.toInt(), 'cleared_input_tokens'),
-    clearedToolUses: sdkRequired<int>((json['cleared_tool_uses'] as num?)?.toInt(), 'cleared_tool_uses'),
-    type: sdkRequired<BetaResponseClearToolUses20250919EditType>(
-      json['type'] != null ? BetaResponseClearToolUses20250919EditType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponseClearToolUses20250919Edit.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseClearToolUses20250919Edit(
+            clearedInputTokens: sdkRequired<int>(
+                (json['cleared_input_tokens'] as num?)?.toInt(),
+                'cleared_input_tokens'),
+            clearedToolUses: sdkRequired<int>(
+                (json['cleared_tool_uses'] as num?)?.toInt(),
+                'cleared_tool_uses'),
+            type: sdkRequired<BetaResponseClearToolUses20250919EditType>(
+              json['type'] != null
+                  ? BetaResponseClearToolUses20250919EditType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cleared_input_tokens': clearedInputTokens,
-    'cleared_tool_uses': clearedToolUses,
-    'type': type.toJson(),
-  };
+        'cleared_input_tokens': clearedInputTokens,
+        'cleared_tool_uses': clearedToolUses,
+        'type': type.toJson(),
+      };
 }

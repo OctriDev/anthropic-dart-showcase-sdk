@@ -7,39 +7,50 @@ sealed class BetaManagedAgentsDeploymentPausedReason extends SdkUnion {
   const BetaManagedAgentsDeploymentPausedReason();
   factory BetaManagedAgentsDeploymentPausedReason.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaManagedAgentsDeploymentPausedReason>(json, [
+      final closest =
+          sdkClosestMember<BetaManagedAgentsDeploymentPausedReason>(json, [
         () => BetaManagedAgentsDeploymentPausedReasonManual(
-          BetaManagedAgentsManualDeploymentPausedReason.fromJson(json)
-        ),
+            BetaManagedAgentsManualDeploymentPausedReason.fromJson(json)),
         () => BetaManagedAgentsDeploymentPausedReasonErrorModel(
-          BetaManagedAgentsErrorDeploymentPausedReason.fromJson(json)
-        ),
+            BetaManagedAgentsErrorDeploymentPausedReason.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"manual", "error"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"manual", "error"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsDeploymentPausedReason(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsDeploymentPausedReason");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsDeploymentPausedReason");
   }
 }
 
-final class BetaManagedAgentsDeploymentPausedReasonManual extends BetaManagedAgentsDeploymentPausedReason {
+final class BetaManagedAgentsDeploymentPausedReasonManual
+    extends BetaManagedAgentsDeploymentPausedReason {
   final BetaManagedAgentsManualDeploymentPausedReason value;
   const BetaManagedAgentsDeploymentPausedReasonManual(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsDeploymentPausedReasonErrorModel extends BetaManagedAgentsDeploymentPausedReason {
+final class BetaManagedAgentsDeploymentPausedReasonErrorModel
+    extends BetaManagedAgentsDeploymentPausedReason {
   final BetaManagedAgentsErrorDeploymentPausedReason value;
   const BetaManagedAgentsDeploymentPausedReasonErrorModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsDeploymentPausedReason] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsDeploymentPausedReason extends BetaManagedAgentsDeploymentPausedReason {
+final class UnknownBetaManagedAgentsDeploymentPausedReason
+    extends BetaManagedAgentsDeploymentPausedReason {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsDeploymentPausedReason(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

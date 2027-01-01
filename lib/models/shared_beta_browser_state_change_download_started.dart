@@ -8,10 +8,12 @@ class BetaBrowserStateChangeDownloadStarted implements SdkJsonModel {
   /// The caller-assigned identifier for this download, stable across the state changes reporting it.
   final String downloadId;
   final BetaBrowserStateChangeDownloadStartedType type;
+
   /// The final post-redirect URL the download was served from.
   final String url;
 
-  const BetaBrowserStateChangeDownloadStarted({required this.downloadId, required this.type, required this.url});
+  const BetaBrowserStateChangeDownloadStarted(
+      {required this.downloadId, required this.type, required this.url});
 
   BetaBrowserStateChangeDownloadStarted Function({
     String downloadId,
@@ -23,26 +25,38 @@ class BetaBrowserStateChangeDownloadStarted implements SdkJsonModel {
     Object? downloadId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => BetaBrowserStateChangeDownloadStarted(
-    downloadId: identical(downloadId, sdkOmittedValue) ? this.downloadId : downloadId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaBrowserStateChangeDownloadStartedType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      BetaBrowserStateChangeDownloadStarted(
+        downloadId: identical(downloadId, sdkOmittedValue)
+            ? this.downloadId
+            : downloadId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaBrowserStateChangeDownloadStartedType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory BetaBrowserStateChangeDownloadStarted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaBrowserStateChangeDownloadStarted(
-    downloadId: sdkRequired<String>(json['download_id'] as String?, 'download_id'),
-    type: sdkRequired<BetaBrowserStateChangeDownloadStartedType>(
-      json['type'] != null ? BetaBrowserStateChangeDownloadStartedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory BetaBrowserStateChangeDownloadStarted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaBrowserStateChangeDownloadStarted(
+            downloadId: sdkRequired<String>(
+                json['download_id'] as String?, 'download_id'),
+            type: sdkRequired<BetaBrowserStateChangeDownloadStartedType>(
+              json['type'] != null
+                  ? BetaBrowserStateChangeDownloadStartedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'download_id': downloadId,
-    'type': type.toJson(),
-    'url': url,
-  };
+        'download_id': downloadId,
+        'type': type.toJson(),
+        'url': url,
+      };
 }

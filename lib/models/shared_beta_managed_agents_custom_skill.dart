@@ -9,7 +9,8 @@ class BetaManagedAgentsCustomSkill implements SdkJsonModel {
   final String skillId;
   final String version;
 
-  const BetaManagedAgentsCustomSkill({required this.type, required this.skillId, required this.version});
+  const BetaManagedAgentsCustomSkill(
+      {required this.type, required this.skillId, required this.version});
 
   BetaManagedAgentsCustomSkill Function({
     BetaManagedAgentsCustomSkillType type,
@@ -21,26 +22,39 @@ class BetaManagedAgentsCustomSkill implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? skillId = sdkOmittedValue,
     Object? version = sdkOmittedValue,
-  }) => BetaManagedAgentsCustomSkill(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsCustomSkillType,
-    skillId: identical(skillId, sdkOmittedValue) ? this.skillId : skillId as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String,
-  );
+  }) =>
+      BetaManagedAgentsCustomSkill(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsCustomSkillType,
+        skillId: identical(skillId, sdkOmittedValue)
+            ? this.skillId
+            : skillId as String,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String,
+      );
 
   factory BetaManagedAgentsCustomSkill.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsCustomSkill(
-    type: sdkRequired<BetaManagedAgentsCustomSkillType>(
-      json['type'] != null ? BetaManagedAgentsCustomSkillType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    skillId: sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
-    version: sdkRequired<String>(json['version'] as String?, 'version'),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsCustomSkill(
+            type: sdkRequired<BetaManagedAgentsCustomSkillType>(
+              json['type'] != null
+                  ? BetaManagedAgentsCustomSkillType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            skillId:
+                sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
+            version: sdkRequired<String>(json['version'] as String?, 'version'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'skill_id': skillId,
-    'version': version,
-  };
+        'type': type.toJson(),
+        'skill_id': skillId,
+        'version': version,
+      };
 }

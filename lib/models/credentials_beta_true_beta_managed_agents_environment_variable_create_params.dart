@@ -6,12 +6,16 @@ part of 'credentials_beta_true.dart';
 /// Parameters for creating an environment variable credential.
 class BetaManagedAgentsEnvironmentVariableCreateParams implements SdkJsonModel {
   final BetaManagedAgentsEnvironmentVariableCreateParamsType type;
+
   /// Name of the environment variable. Immutable after create.
   final String secretName;
+
   /// Secret value. Write-only; never returned in responses.
   final String secretValue;
+
   /// Outbound hosts the secret value is substituted on.
   final BetaManagedAgentsCredentialNetworkingParams networking;
+
   /// Where in the outbound request the secret value may be substituted.
   final BetaManagedAgentsInjectionLocationParams? injectionLocation;
 
@@ -37,45 +41,69 @@ class BetaManagedAgentsEnvironmentVariableCreateParams implements SdkJsonModel {
     Object? secretValue = sdkOmittedValue,
     Object? networking = sdkOmittedValue,
     Object? injectionLocation = sdkOmittedValue,
-  }) => BetaManagedAgentsEnvironmentVariableCreateParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsEnvironmentVariableCreateParamsType,
-    secretName: identical(secretName, sdkOmittedValue) ? this.secretName : secretName as String,
-    secretValue: identical(secretValue, sdkOmittedValue) ? this.secretValue : secretValue as String,
-    networking: identical(
-      networking,
-      sdkOmittedValue,
-    ) ? this.networking : networking as BetaManagedAgentsCredentialNetworkingParams,
-    injectionLocation: identical(
-      injectionLocation,
-      sdkOmittedValue,
-    ) ? this.injectionLocation : injectionLocation as BetaManagedAgentsInjectionLocationParams?,
-  );
+  }) =>
+      BetaManagedAgentsEnvironmentVariableCreateParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsEnvironmentVariableCreateParamsType,
+        secretName: identical(secretName, sdkOmittedValue)
+            ? this.secretName
+            : secretName as String,
+        secretValue: identical(secretValue, sdkOmittedValue)
+            ? this.secretValue
+            : secretValue as String,
+        networking: identical(
+          networking,
+          sdkOmittedValue,
+        )
+            ? this.networking
+            : networking as BetaManagedAgentsCredentialNetworkingParams,
+        injectionLocation: identical(
+          injectionLocation,
+          sdkOmittedValue,
+        )
+            ? this.injectionLocation
+            : injectionLocation as BetaManagedAgentsInjectionLocationParams?,
+      );
 
-  factory BetaManagedAgentsEnvironmentVariableCreateParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsEnvironmentVariableCreateParams(
-    type: sdkRequired<BetaManagedAgentsEnvironmentVariableCreateParamsType>(
-      json['type'] != null
-        ? BetaManagedAgentsEnvironmentVariableCreateParamsType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    secretName: sdkRequired<String>(json['secret_name'] as String?, 'secret_name'),
-    secretValue: sdkRequired<String>(json['secret_value'] as String?, 'secret_value'),
-    networking: sdkRequired<BetaManagedAgentsCredentialNetworkingParams>(
-      json['networking'] != null ? BetaManagedAgentsCredentialNetworkingParams.fromJson(json['networking']) : null,
-      'networking',
-    ),
-    injectionLocation: json['injection_location'] != null ? BetaManagedAgentsInjectionLocationParams.fromJson(
-      json['injection_location'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory BetaManagedAgentsEnvironmentVariableCreateParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsEnvironmentVariableCreateParams(
+            type: sdkRequired<
+                BetaManagedAgentsEnvironmentVariableCreateParamsType>(
+              json['type'] != null
+                  ? BetaManagedAgentsEnvironmentVariableCreateParamsType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            secretName: sdkRequired<String>(
+                json['secret_name'] as String?, 'secret_name'),
+            secretValue: sdkRequired<String>(
+                json['secret_value'] as String?, 'secret_value'),
+            networking:
+                sdkRequired<BetaManagedAgentsCredentialNetworkingParams>(
+              json['networking'] != null
+                  ? BetaManagedAgentsCredentialNetworkingParams.fromJson(
+                      json['networking'])
+                  : null,
+              'networking',
+            ),
+            injectionLocation: json['injection_location'] != null
+                ? BetaManagedAgentsInjectionLocationParams.fromJson(
+                    json['injection_location'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'secret_name': secretName,
-    'secret_value': secretValue,
-    'networking': networking.toJson(),
-    if (injectionLocation case final value?) 'injection_location': value.toJson(),
-  };
+        'type': type.toJson(),
+        'secret_name': secretName,
+        'secret_value': secretValue,
+        'networking': networking.toJson(),
+        if (injectionLocation case final value?)
+          'injection_location': value.toJson(),
+      };
 }

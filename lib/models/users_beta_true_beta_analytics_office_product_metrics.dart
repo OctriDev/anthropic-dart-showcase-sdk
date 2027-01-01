@@ -7,17 +7,22 @@ part of 'users_beta_true.dart';
 class BetaAnalyticsOfficeProductMetrics implements SdkJsonModel {
   /// Number of MCP connector invocations
   final int connectorsUsedCount;
+
   /// Number of distinct MCP connectors used. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on
   /// aggregated rows where a distinct count cannot be computed.
   final int? distinctConnectorsUsedCount;
+
   /// Number of distinct Office Agent sessions. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on
   /// aggregated rows where a distinct count cannot be computed.
   final int? distinctSessionCount;
+
   /// Number of distinct skills used. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated
   /// rows where a distinct count cannot be computed.
   final int? distinctSkillsUsedCount;
+
   /// Number of messages sent
   final int messageCount;
+
   /// Number of skill invocations
   final int skillsUsedCount;
 
@@ -46,44 +51,68 @@ class BetaAnalyticsOfficeProductMetrics implements SdkJsonModel {
     Object? distinctSkillsUsedCount = sdkOmittedValue,
     Object? messageCount = sdkOmittedValue,
     Object? skillsUsedCount = sdkOmittedValue,
-  }) => BetaAnalyticsOfficeProductMetrics(
-    connectorsUsedCount: identical(
-      connectorsUsedCount,
-      sdkOmittedValue,
-    ) ? this.connectorsUsedCount : connectorsUsedCount as int,
-    distinctConnectorsUsedCount: identical(
-      distinctConnectorsUsedCount,
-      sdkOmittedValue,
-    ) ? this.distinctConnectorsUsedCount : distinctConnectorsUsedCount as int?,
-    distinctSessionCount: identical(
-      distinctSessionCount,
-      sdkOmittedValue,
-    ) ? this.distinctSessionCount : distinctSessionCount as int?,
-    distinctSkillsUsedCount: identical(
-      distinctSkillsUsedCount,
-      sdkOmittedValue,
-    ) ? this.distinctSkillsUsedCount : distinctSkillsUsedCount as int?,
-    messageCount: identical(messageCount, sdkOmittedValue) ? this.messageCount : messageCount as int,
-    skillsUsedCount: identical(skillsUsedCount, sdkOmittedValue) ? this.skillsUsedCount : skillsUsedCount as int,
-  );
+  }) =>
+      BetaAnalyticsOfficeProductMetrics(
+        connectorsUsedCount: identical(
+          connectorsUsedCount,
+          sdkOmittedValue,
+        )
+            ? this.connectorsUsedCount
+            : connectorsUsedCount as int,
+        distinctConnectorsUsedCount: identical(
+          distinctConnectorsUsedCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctConnectorsUsedCount
+            : distinctConnectorsUsedCount as int?,
+        distinctSessionCount: identical(
+          distinctSessionCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctSessionCount
+            : distinctSessionCount as int?,
+        distinctSkillsUsedCount: identical(
+          distinctSkillsUsedCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctSkillsUsedCount
+            : distinctSkillsUsedCount as int?,
+        messageCount: identical(messageCount, sdkOmittedValue)
+            ? this.messageCount
+            : messageCount as int,
+        skillsUsedCount: identical(skillsUsedCount, sdkOmittedValue)
+            ? this.skillsUsedCount
+            : skillsUsedCount as int,
+      );
 
-  factory BetaAnalyticsOfficeProductMetrics.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAnalyticsOfficeProductMetrics(
-    connectorsUsedCount: sdkRequired<int>((json['connectors_used_count'] as num?)?.toInt(), 'connectors_used_count'),
-    distinctConnectorsUsedCount: (json['distinct_connectors_used_count'] as num?)?.toInt(),
-    distinctSessionCount: (json['distinct_session_count'] as num?)?.toInt(),
-    distinctSkillsUsedCount: (json['distinct_skills_used_count'] as num?)?.toInt(),
-    messageCount: sdkRequired<int>((json['message_count'] as num?)?.toInt(), 'message_count'),
-    skillsUsedCount: sdkRequired<int>((json['skills_used_count'] as num?)?.toInt(), 'skills_used_count'),
-  ), json);
+  factory BetaAnalyticsOfficeProductMetrics.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAnalyticsOfficeProductMetrics(
+            connectorsUsedCount: sdkRequired<int>(
+                (json['connectors_used_count'] as num?)?.toInt(),
+                'connectors_used_count'),
+            distinctConnectorsUsedCount:
+                (json['distinct_connectors_used_count'] as num?)?.toInt(),
+            distinctSessionCount:
+                (json['distinct_session_count'] as num?)?.toInt(),
+            distinctSkillsUsedCount:
+                (json['distinct_skills_used_count'] as num?)?.toInt(),
+            messageCount: sdkRequired<int>(
+                (json['message_count'] as num?)?.toInt(), 'message_count'),
+            skillsUsedCount: sdkRequired<int>(
+                (json['skills_used_count'] as num?)?.toInt(),
+                'skills_used_count'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'connectors_used_count': connectorsUsedCount,
-    'distinct_connectors_used_count': distinctConnectorsUsedCount,
-    'distinct_session_count': distinctSessionCount,
-    'distinct_skills_used_count': distinctSkillsUsedCount,
-    'message_count': messageCount,
-    'skills_used_count': skillsUsedCount,
-  };
+        'connectors_used_count': connectorsUsedCount,
+        'distinct_connectors_used_count': distinctConnectorsUsedCount,
+        'distinct_session_count': distinctSessionCount,
+        'distinct_skills_used_count': distinctSkillsUsedCount,
+        'message_count': messageCount,
+        'skills_used_count': skillsUsedCount,
+      };
 }

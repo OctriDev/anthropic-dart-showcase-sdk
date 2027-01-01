@@ -5,27 +5,31 @@ part of 'shared_beta_refusal.dart';
 
 /// The policy category that triggered a refusal.
 final class BetaRefusalCategory {
-
   final String value;
 
   const BetaRefusalCategory._(this.value);
 
-  factory BetaRefusalCategory.fromJson(String value) => BetaRefusalCategory._(value);
+  factory BetaRefusalCategory.fromJson(String value) =>
+      BetaRefusalCategory._(value);
 
   static const cyber = BetaRefusalCategory._('cyber');
   static const bio = BetaRefusalCategory._('bio');
   static const frontierLlm = BetaRefusalCategory._('frontier_llm');
-  static const reasoningExtraction = BetaRefusalCategory._('reasoning_extraction');
+  static const reasoningExtraction =
+      BetaRefusalCategory._('reasoning_extraction');
   static const generalHarms = BetaRefusalCategory._('general_harms');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaRefusalCategory && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaRefusalCategory && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Structured information about a refusal.
@@ -33,9 +37,11 @@ class BetaRefusalStopDetails implements SdkJsonModel {
   /// The policy category that triggered the refusal.
   /// `null` when the refusal doesn't map to a named category.
   final BetaRefusalCategory? category;
+
   /// Human-readable explanation of the refusal.
   /// This text is not guaranteed to be stable. `null` when no explanation is available for the category.
   final String? explanation;
+
   /// Opaque code that refunds the cache-miss cost when retrying this refused
   /// request on the fallback model. Pass it as `fallback_credit_token` on the
   /// retry request. Expires 5 minutes after the refusal.
@@ -53,6 +59,7 @@ class BetaRefusalStopDetails implements SdkJsonModel {
   /// prefix is permitted but yields no additional credit.
   /// `null` when the refused model isn't eligible for a fallback credit.
   final String? fallbackCreditToken;
+
   /// Whether the accompanying `fallback_credit_token` may be redeemed with the
   /// appended-assistant retry form. Only set when `fallback_credit_token` is
   /// present.
@@ -73,6 +80,7 @@ class BetaRefusalStopDetails implements SdkJsonModel {
   /// Advisory: if an appended-assistant retry is rejected with a 400 despite
   /// `true`, fall back to resending the original request body with the token.
   final bool? fallbackHasPrefillClaim;
+
   /// The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the
   /// fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry
   /// directly. Null otherwise.
@@ -104,43 +112,64 @@ class BetaRefusalStopDetails implements SdkJsonModel {
     Object? fallbackHasPrefillClaim = sdkOmittedValue,
     Object? recommendedModel = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRefusalStopDetails(
-    category: identical(category, sdkOmittedValue) ? this.category : category as BetaRefusalCategory?,
-    explanation: identical(explanation, sdkOmittedValue) ? this.explanation : explanation as String?,
-    fallbackCreditToken: identical(
-      fallbackCreditToken,
-      sdkOmittedValue,
-    ) ? this.fallbackCreditToken : fallbackCreditToken as String?,
-    fallbackHasPrefillClaim: identical(
-      fallbackHasPrefillClaim,
-      sdkOmittedValue,
-    ) ? this.fallbackHasPrefillClaim : fallbackHasPrefillClaim as bool?,
-    recommendedModel: identical(
-      recommendedModel,
-      sdkOmittedValue,
-    ) ? this.recommendedModel : recommendedModel as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRefusalStopDetailsType,
-  );
+  }) =>
+      BetaRefusalStopDetails(
+        category: identical(category, sdkOmittedValue)
+            ? this.category
+            : category as BetaRefusalCategory?,
+        explanation: identical(explanation, sdkOmittedValue)
+            ? this.explanation
+            : explanation as String?,
+        fallbackCreditToken: identical(
+          fallbackCreditToken,
+          sdkOmittedValue,
+        )
+            ? this.fallbackCreditToken
+            : fallbackCreditToken as String?,
+        fallbackHasPrefillClaim: identical(
+          fallbackHasPrefillClaim,
+          sdkOmittedValue,
+        )
+            ? this.fallbackHasPrefillClaim
+            : fallbackHasPrefillClaim as bool?,
+        recommendedModel: identical(
+          recommendedModel,
+          sdkOmittedValue,
+        )
+            ? this.recommendedModel
+            : recommendedModel as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRefusalStopDetailsType,
+      );
 
-  factory BetaRefusalStopDetails.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRefusalStopDetails(
-    category: json['category'] != null ? BetaRefusalCategory.fromJson(json['category'] as String) : null,
-    explanation: json['explanation'] as String?,
-    fallbackCreditToken: json['fallback_credit_token'] as String?,
-    fallbackHasPrefillClaim: json['fallback_has_prefill_claim'] as bool?,
-    recommendedModel: json['recommended_model'] as String?,
-    type: sdkRequired<BetaRefusalStopDetailsType>(
-      json['type'] != null ? BetaRefusalStopDetailsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRefusalStopDetails.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRefusalStopDetails(
+            category: json['category'] != null
+                ? BetaRefusalCategory.fromJson(json['category'] as String)
+                : null,
+            explanation: json['explanation'] as String?,
+            fallbackCreditToken: json['fallback_credit_token'] as String?,
+            fallbackHasPrefillClaim:
+                json['fallback_has_prefill_claim'] as bool?,
+            recommendedModel: json['recommended_model'] as String?,
+            type: sdkRequired<BetaRefusalStopDetailsType>(
+              json['type'] != null
+                  ? BetaRefusalStopDetailsType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'category': category?.toJson(),
-    'explanation': explanation,
-    'fallback_credit_token': fallbackCreditToken,
-    'fallback_has_prefill_claim': fallbackHasPrefillClaim,
-    'recommended_model': recommendedModel,
-    'type': type.toJson(),
-  };
+        'category': category?.toJson(),
+        'explanation': explanation,
+        'fallback_credit_token': fallbackCreditToken,
+        'fallback_has_prefill_claim': fallbackHasPrefillClaim,
+        'recommended_model': recommendedModel,
+        'type': type.toJson(),
+      };
 }

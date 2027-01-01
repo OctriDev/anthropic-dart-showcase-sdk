@@ -9,12 +9,15 @@ class BetaAnalyticsDesignMetrics implements SdkJsonModel {
   /// day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in
   /// it.
   final int distinctProjectsCreatedCount;
+
   /// Number of distinct Claude Design projects the user worked in. Approximate (HLL, typical error &lt;2%) in
   /// date-range mode. Null on aggregated rows where a distinct count cannot be computed.
   final int? distinctProjectsUsedCount;
+
   /// Number of distinct Claude Design sessions. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on
   /// aggregated rows where a distinct count cannot be computed.
   final int? distinctSessionCount;
+
   /// Number of messages sent in Claude Design sessions
   final int messageCount;
 
@@ -37,37 +40,52 @@ class BetaAnalyticsDesignMetrics implements SdkJsonModel {
     Object? distinctProjectsUsedCount = sdkOmittedValue,
     Object? distinctSessionCount = sdkOmittedValue,
     Object? messageCount = sdkOmittedValue,
-  }) => BetaAnalyticsDesignMetrics(
-    distinctProjectsCreatedCount: identical(
-      distinctProjectsCreatedCount,
-      sdkOmittedValue,
-    ) ? this.distinctProjectsCreatedCount : distinctProjectsCreatedCount as int,
-    distinctProjectsUsedCount: identical(
-      distinctProjectsUsedCount,
-      sdkOmittedValue,
-    ) ? this.distinctProjectsUsedCount : distinctProjectsUsedCount as int?,
-    distinctSessionCount: identical(
-      distinctSessionCount,
-      sdkOmittedValue,
-    ) ? this.distinctSessionCount : distinctSessionCount as int?,
-    messageCount: identical(messageCount, sdkOmittedValue) ? this.messageCount : messageCount as int,
-  );
+  }) =>
+      BetaAnalyticsDesignMetrics(
+        distinctProjectsCreatedCount: identical(
+          distinctProjectsCreatedCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctProjectsCreatedCount
+            : distinctProjectsCreatedCount as int,
+        distinctProjectsUsedCount: identical(
+          distinctProjectsUsedCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctProjectsUsedCount
+            : distinctProjectsUsedCount as int?,
+        distinctSessionCount: identical(
+          distinctSessionCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctSessionCount
+            : distinctSessionCount as int?,
+        messageCount: identical(messageCount, sdkOmittedValue)
+            ? this.messageCount
+            : messageCount as int,
+      );
 
-  factory BetaAnalyticsDesignMetrics.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaAnalyticsDesignMetrics(
-    distinctProjectsCreatedCount: sdkRequired<int>(
-      (json['distinct_projects_created_count'] as num?)?.toInt(),
-      'distinct_projects_created_count',
-    ),
-    distinctProjectsUsedCount: (json['distinct_projects_used_count'] as num?)?.toInt(),
-    distinctSessionCount: (json['distinct_session_count'] as num?)?.toInt(),
-    messageCount: sdkRequired<int>((json['message_count'] as num?)?.toInt(), 'message_count'),
-  ), json);
+  factory BetaAnalyticsDesignMetrics.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAnalyticsDesignMetrics(
+            distinctProjectsCreatedCount: sdkRequired<int>(
+              (json['distinct_projects_created_count'] as num?)?.toInt(),
+              'distinct_projects_created_count',
+            ),
+            distinctProjectsUsedCount:
+                (json['distinct_projects_used_count'] as num?)?.toInt(),
+            distinctSessionCount:
+                (json['distinct_session_count'] as num?)?.toInt(),
+            messageCount: sdkRequired<int>(
+                (json['message_count'] as num?)?.toInt(), 'message_count'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'distinct_projects_created_count': distinctProjectsCreatedCount,
-    'distinct_projects_used_count': distinctProjectsUsedCount,
-    'distinct_session_count': distinctSessionCount,
-    'message_count': messageCount,
-  };
+        'distinct_projects_created_count': distinctProjectsCreatedCount,
+        'distinct_projects_used_count': distinctProjectsUsedCount,
+        'distinct_session_count': distinctSessionCount,
+        'message_count': messageCount,
+      };
 }

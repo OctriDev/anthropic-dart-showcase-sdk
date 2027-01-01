@@ -9,14 +9,17 @@ enum CanceledResultType {
 
   static CanceledResultType fromJson(String value) {
     switch (value) {
-      case 'canceled': return CanceledResultType.canceled;
-      default: throw ArgumentError('Unknown CanceledResultType: $value');
+      case 'canceled':
+        return CanceledResultType.canceled;
+      default:
+        throw ArgumentError('Unknown CanceledResultType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CanceledResultType.canceled: return 'canceled';
+      case CanceledResultType.canceled:
+        return 'canceled';
     }
   }
 
@@ -29,14 +32,17 @@ enum CitationsDeltaType {
 
   static CitationsDeltaType fromJson(String value) {
     switch (value) {
-      case 'citations_delta': return CitationsDeltaType.citationsDelta;
-      default: throw ArgumentError('Unknown CitationsDeltaType: $value');
+      case 'citations_delta':
+        return CitationsDeltaType.citationsDelta;
+      default:
+        throw ArgumentError('Unknown CitationsDeltaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CitationsDeltaType.citationsDelta: return 'citations_delta';
+      case CitationsDeltaType.citationsDelta:
+        return 'citations_delta';
     }
   }
 
@@ -51,14 +57,17 @@ enum CodeExecutionTool20250522Name {
 
   static CodeExecutionTool20250522Name fromJson(String value) {
     switch (value) {
-      case 'code_execution': return CodeExecutionTool20250522Name.codeExecution;
-      default: throw ArgumentError('Unknown CodeExecutionTool20250522Name: $value');
+      case 'code_execution':
+        return CodeExecutionTool20250522Name.codeExecution;
+      default:
+        throw ArgumentError('Unknown CodeExecutionTool20250522Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CodeExecutionTool20250522Name.codeExecution: return 'code_execution';
+      case CodeExecutionTool20250522Name.codeExecution:
+        return 'code_execution';
     }
   }
 
@@ -71,14 +80,17 @@ enum CodeExecutionTool20250522Type {
 
   static CodeExecutionTool20250522Type fromJson(String value) {
     switch (value) {
-      case 'code_execution_20250522': return CodeExecutionTool20250522Type.codeExecution20250522;
-      default: throw ArgumentError('Unknown CodeExecutionTool20250522Type: $value');
+      case 'code_execution_20250522':
+        return CodeExecutionTool20250522Type.codeExecution20250522;
+      default:
+        throw ArgumentError('Unknown CodeExecutionTool20250522Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CodeExecutionTool20250522Type.codeExecution20250522: return 'code_execution_20250522';
+      case CodeExecutionTool20250522Type.codeExecution20250522:
+        return 'code_execution_20250522';
     }
   }
 
@@ -93,14 +105,17 @@ enum CodeExecutionTool20250825Name {
 
   static CodeExecutionTool20250825Name fromJson(String value) {
     switch (value) {
-      case 'code_execution': return CodeExecutionTool20250825Name.codeExecution;
-      default: throw ArgumentError('Unknown CodeExecutionTool20250825Name: $value');
+      case 'code_execution':
+        return CodeExecutionTool20250825Name.codeExecution;
+      default:
+        throw ArgumentError('Unknown CodeExecutionTool20250825Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CodeExecutionTool20250825Name.codeExecution: return 'code_execution';
+      case CodeExecutionTool20250825Name.codeExecution:
+        return 'code_execution';
     }
   }
 
@@ -113,14 +128,17 @@ enum CodeExecutionTool20250825Type {
 
   static CodeExecutionTool20250825Type fromJson(String value) {
     switch (value) {
-      case 'code_execution_20250825': return CodeExecutionTool20250825Type.codeExecution20250825;
-      default: throw ArgumentError('Unknown CodeExecutionTool20250825Type: $value');
+      case 'code_execution_20250825':
+        return CodeExecutionTool20250825Type.codeExecution20250825;
+      default:
+        throw ArgumentError('Unknown CodeExecutionTool20250825Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CodeExecutionTool20250825Type.codeExecution20250825: return 'code_execution_20250825';
+      case CodeExecutionTool20250825Type.codeExecution20250825:
+        return 'code_execution_20250825';
     }
   }
 
@@ -135,14 +153,17 @@ enum CodeExecutionTool20260120Name {
 
   static CodeExecutionTool20260120Name fromJson(String value) {
     switch (value) {
-      case 'code_execution': return CodeExecutionTool20260120Name.codeExecution;
-      default: throw ArgumentError('Unknown CodeExecutionTool20260120Name: $value');
+      case 'code_execution':
+        return CodeExecutionTool20260120Name.codeExecution;
+      default:
+        throw ArgumentError('Unknown CodeExecutionTool20260120Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CodeExecutionTool20260120Name.codeExecution: return 'code_execution';
+      case CodeExecutionTool20260120Name.codeExecution:
+        return 'code_execution';
     }
   }
 
@@ -155,14 +176,17 @@ enum CodeExecutionTool20260120Type {
 
   static CodeExecutionTool20260120Type fromJson(String value) {
     switch (value) {
-      case 'code_execution_20260120': return CodeExecutionTool20260120Type.codeExecution20260120;
-      default: throw ArgumentError('Unknown CodeExecutionTool20260120Type: $value');
+      case 'code_execution_20260120':
+        return CodeExecutionTool20260120Type.codeExecution20260120;
+      default:
+        throw ArgumentError('Unknown CodeExecutionTool20260120Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CodeExecutionTool20260120Type.codeExecution20260120: return 'code_execution_20260120';
+      case CodeExecutionTool20260120Type.codeExecution20260120:
+        return 'code_execution_20260120';
     }
   }
 
@@ -177,14 +201,17 @@ enum CodeExecutionTool20260521Name {
 
   static CodeExecutionTool20260521Name fromJson(String value) {
     switch (value) {
-      case 'code_execution': return CodeExecutionTool20260521Name.codeExecution;
-      default: throw ArgumentError('Unknown CodeExecutionTool20260521Name: $value');
+      case 'code_execution':
+        return CodeExecutionTool20260521Name.codeExecution;
+      default:
+        throw ArgumentError('Unknown CodeExecutionTool20260521Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CodeExecutionTool20260521Name.codeExecution: return 'code_execution';
+      case CodeExecutionTool20260521Name.codeExecution:
+        return 'code_execution';
     }
   }
 
@@ -197,14 +224,17 @@ enum CodeExecutionTool20260521Type {
 
   static CodeExecutionTool20260521Type fromJson(String value) {
     switch (value) {
-      case 'code_execution_20260521': return CodeExecutionTool20260521Type.codeExecution20260521;
-      default: throw ArgumentError('Unknown CodeExecutionTool20260521Type: $value');
+      case 'code_execution_20260521':
+        return CodeExecutionTool20260521Type.codeExecution20260521;
+      default:
+        throw ArgumentError('Unknown CodeExecutionTool20260521Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CodeExecutionTool20260521Type.codeExecution20260521: return 'code_execution_20260521';
+      case CodeExecutionTool20260521Type.codeExecution20260521:
+        return 'code_execution_20260521';
     }
   }
 
@@ -219,14 +249,17 @@ enum CompletionResponseType {
 
   static CompletionResponseType fromJson(String value) {
     switch (value) {
-      case 'completion': return CompletionResponseType.completion;
-      default: throw ArgumentError('Unknown CompletionResponseType: $value');
+      case 'completion':
+        return CompletionResponseType.completion;
+      default:
+        throw ArgumentError('Unknown CompletionResponseType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CompletionResponseType.completion: return 'completion';
+      case CompletionResponseType.completion:
+        return 'completion';
     }
   }
 
@@ -239,14 +272,17 @@ enum ComputerToolset20260801Type {
 
   static ComputerToolset20260801Type fromJson(String value) {
     switch (value) {
-      case 'computer_toolset_20260801': return ComputerToolset20260801Type.computerToolset20260801;
-      default: throw ArgumentError('Unknown ComputerToolset20260801Type: $value');
+      case 'computer_toolset_20260801':
+        return ComputerToolset20260801Type.computerToolset20260801;
+      default:
+        throw ArgumentError('Unknown ComputerToolset20260801Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ComputerToolset20260801Type.computerToolset20260801: return 'computer_toolset_20260801';
+      case ComputerToolset20260801Type.computerToolset20260801:
+        return 'computer_toolset_20260801';
     }
   }
 
@@ -256,22 +292,25 @@ enum ComputerToolset20260801Type {
 
 /// Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined)
 final class ContainerSkillType {
-
   final String value;
 
   const ContainerSkillType._(this.value);
 
-  factory ContainerSkillType.fromJson(String value) => ContainerSkillType._(value);
+  factory ContainerSkillType.fromJson(String value) =>
+      ContainerSkillType._(value);
 
   static const anthropic = ContainerSkillType._('anthropic');
   static const custom = ContainerSkillType._('custom');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ContainerSkillType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ContainerSkillType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

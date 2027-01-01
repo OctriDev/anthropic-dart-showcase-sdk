@@ -6,28 +6,32 @@ part of 'inline.dart';
 // Inline operation models
 /// Current state of the work item (active/stopping/stopped)
 final class BetaSelfHostedWorkHeartbeatResponseState {
-
   final String value;
 
   const BetaSelfHostedWorkHeartbeatResponseState._(this.value);
 
   factory BetaSelfHostedWorkHeartbeatResponseState.fromJson(String value) =>
-    BetaSelfHostedWorkHeartbeatResponseState._(value);
+      BetaSelfHostedWorkHeartbeatResponseState._(value);
 
   static const queued = BetaSelfHostedWorkHeartbeatResponseState._('queued');
-  static const starting = BetaSelfHostedWorkHeartbeatResponseState._('starting');
+  static const starting =
+      BetaSelfHostedWorkHeartbeatResponseState._('starting');
   static const active = BetaSelfHostedWorkHeartbeatResponseState._('active');
-  static const stopping = BetaSelfHostedWorkHeartbeatResponseState._('stopping');
+  static const stopping =
+      BetaSelfHostedWorkHeartbeatResponseState._('stopping');
   static const stopped = BetaSelfHostedWorkHeartbeatResponseState._('stopped');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaSelfHostedWorkHeartbeatResponseState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaSelfHostedWorkHeartbeatResponseState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of response
@@ -36,14 +40,18 @@ enum BetaSelfHostedWorkHeartbeatResponseType {
 
   static BetaSelfHostedWorkHeartbeatResponseType fromJson(String value) {
     switch (value) {
-      case 'work_heartbeat': return BetaSelfHostedWorkHeartbeatResponseType.workHeartbeat;
-      default: throw ArgumentError('Unknown BetaSelfHostedWorkHeartbeatResponseType: $value');
+      case 'work_heartbeat':
+        return BetaSelfHostedWorkHeartbeatResponseType.workHeartbeat;
+      default:
+        throw ArgumentError(
+            'Unknown BetaSelfHostedWorkHeartbeatResponseType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaSelfHostedWorkHeartbeatResponseType.workHeartbeat: return 'work_heartbeat';
+      case BetaSelfHostedWorkHeartbeatResponseType.workHeartbeat:
+        return 'work_heartbeat';
     }
   }
 
@@ -57,14 +65,17 @@ enum BetaSelfHostedWorkQueueStatsType {
 
   static BetaSelfHostedWorkQueueStatsType fromJson(String value) {
     switch (value) {
-      case 'work_queue_stats': return BetaSelfHostedWorkQueueStatsType.workQueueStats;
-      default: throw ArgumentError('Unknown BetaSelfHostedWorkQueueStatsType: $value');
+      case 'work_queue_stats':
+        return BetaSelfHostedWorkQueueStatsType.workQueueStats;
+      default:
+        throw ArgumentError('Unknown BetaSelfHostedWorkQueueStatsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaSelfHostedWorkQueueStatsType.workQueueStats: return 'work_queue_stats';
+      case BetaSelfHostedWorkQueueStatsType.workQueueStats:
+        return 'work_queue_stats';
     }
   }
 
@@ -77,14 +88,17 @@ enum BetaServerToolCaller20260120Type {
 
   static BetaServerToolCaller20260120Type fromJson(String value) {
     switch (value) {
-      case 'code_execution_20260120': return BetaServerToolCaller20260120Type.codeExecution20260120;
-      default: throw ArgumentError('Unknown BetaServerToolCaller20260120Type: $value');
+      case 'code_execution_20260120':
+        return BetaServerToolCaller20260120Type.codeExecution20260120;
+      default:
+        throw ArgumentError('Unknown BetaServerToolCaller20260120Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaServerToolCaller20260120Type.codeExecution20260120: return 'code_execution_20260120';
+      case BetaServerToolCaller20260120Type.codeExecution20260120:
+        return 'code_execution_20260120';
     }
   }
 
@@ -97,14 +111,17 @@ enum BetaServerToolCallerType {
 
   static BetaServerToolCallerType fromJson(String value) {
     switch (value) {
-      case 'code_execution_20250825': return BetaServerToolCallerType.codeExecution20250825;
-      default: throw ArgumentError('Unknown BetaServerToolCallerType: $value');
+      case 'code_execution_20250825':
+        return BetaServerToolCallerType.codeExecution20250825;
+      default:
+        throw ArgumentError('Unknown BetaServerToolCallerType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaServerToolCallerType.codeExecution20250825: return 'code_execution_20250825';
+      case BetaServerToolCallerType.codeExecution20250825:
+        return 'code_execution_20250825';
     }
   }
 
@@ -116,24 +133,27 @@ enum BetaServerToolCallerType {
 /// A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules
 /// granting `org:admin` are managed in the Console.
 final class BetaServiceAccountOrganizationRole {
-
   final String value;
 
   const BetaServiceAccountOrganizationRole._(this.value);
 
-  factory BetaServiceAccountOrganizationRole.fromJson(String value) => BetaServiceAccountOrganizationRole._(value);
+  factory BetaServiceAccountOrganizationRole.fromJson(String value) =>
+      BetaServiceAccountOrganizationRole._(value);
 
   static const admin = BetaServiceAccountOrganizationRole._('admin');
   static const developer = BetaServiceAccountOrganizationRole._('developer');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaServiceAccountOrganizationRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaServiceAccountOrganizationRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum BetaServiceAccountType {
@@ -141,14 +161,17 @@ enum BetaServiceAccountType {
 
   static BetaServiceAccountType fromJson(String value) {
     switch (value) {
-      case 'service_account': return BetaServiceAccountType.serviceAccount;
-      default: throw ArgumentError('Unknown BetaServiceAccountType: $value');
+      case 'service_account':
+        return BetaServiceAccountType.serviceAccount;
+      default:
+        throw ArgumentError('Unknown BetaServiceAccountType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaServiceAccountType.serviceAccount: return 'service_account';
+      case BetaServiceAccountType.serviceAccount:
+        return 'service_account';
     }
   }
 
@@ -158,26 +181,31 @@ enum BetaServiceAccountType {
 
 /// Org-level role. Defaults to `developer`.
 final class BetaServiceAccountCreateParamsOrganizationRole {
-
   final String value;
 
   const BetaServiceAccountCreateParamsOrganizationRole._(this.value);
 
-  factory BetaServiceAccountCreateParamsOrganizationRole.fromJson(String value) =>
-    BetaServiceAccountCreateParamsOrganizationRole._(value);
+  factory BetaServiceAccountCreateParamsOrganizationRole.fromJson(
+          String value) =>
+      BetaServiceAccountCreateParamsOrganizationRole._(value);
 
-  static const admin = BetaServiceAccountCreateParamsOrganizationRole._('admin');
-  static const developer = BetaServiceAccountCreateParamsOrganizationRole._('developer');
+  static const admin =
+      BetaServiceAccountCreateParamsOrganizationRole._('admin');
+  static const developer =
+      BetaServiceAccountCreateParamsOrganizationRole._('developer');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is BetaServiceAccountCreateParamsOrganizationRole && other.value == value;
+  bool operator ==(Object other) =>
+      other is BetaServiceAccountCreateParamsOrganizationRole &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum BetaServiceAccountTargetType {
@@ -185,14 +213,17 @@ enum BetaServiceAccountTargetType {
 
   static BetaServiceAccountTargetType fromJson(String value) {
     switch (value) {
-      case 'service_account': return BetaServiceAccountTargetType.serviceAccount;
-      default: throw ArgumentError('Unknown BetaServiceAccountTargetType: $value');
+      case 'service_account':
+        return BetaServiceAccountTargetType.serviceAccount;
+      default:
+        throw ArgumentError('Unknown BetaServiceAccountTargetType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaServiceAccountTargetType.serviceAccount: return 'service_account';
+      case BetaServiceAccountTargetType.serviceAccount:
+        return 'service_account';
     }
   }
 
@@ -201,27 +232,31 @@ enum BetaServiceAccountTargetType {
 }
 
 final class BetaServiceAccountUpdateParamsOrganizationRolePreset {
-
   final String value;
 
   const BetaServiceAccountUpdateParamsOrganizationRolePreset._(this.value);
 
-  factory BetaServiceAccountUpdateParamsOrganizationRolePreset.fromJson(String value) =>
-    BetaServiceAccountUpdateParamsOrganizationRolePreset._(value);
+  factory BetaServiceAccountUpdateParamsOrganizationRolePreset.fromJson(
+          String value) =>
+      BetaServiceAccountUpdateParamsOrganizationRolePreset._(value);
 
-  static const admin = BetaServiceAccountUpdateParamsOrganizationRolePreset._('admin');
-  static const developer = BetaServiceAccountUpdateParamsOrganizationRolePreset._('developer');
+  static const admin =
+      BetaServiceAccountUpdateParamsOrganizationRolePreset._('admin');
+  static const developer =
+      BetaServiceAccountUpdateParamsOrganizationRolePreset._('developer');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is BetaServiceAccountUpdateParamsOrganizationRolePreset && other.value == value;
+      other is BetaServiceAccountUpdateParamsOrganizationRolePreset &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum BetaServiceAccountWorkspaceMemberType {
@@ -229,14 +264,19 @@ enum BetaServiceAccountWorkspaceMemberType {
 
   static BetaServiceAccountWorkspaceMemberType fromJson(String value) {
     switch (value) {
-      case 'service_account_workspace_member': return BetaServiceAccountWorkspaceMemberType.serviceAccountWorkspaceMember;
-      default: throw ArgumentError('Unknown BetaServiceAccountWorkspaceMemberType: $value');
+      case 'service_account_workspace_member':
+        return BetaServiceAccountWorkspaceMemberType
+            .serviceAccountWorkspaceMember;
+      default:
+        throw ArgumentError(
+            'Unknown BetaServiceAccountWorkspaceMemberType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaServiceAccountWorkspaceMemberType.serviceAccountWorkspaceMember: return 'service_account_workspace_member';
+      case BetaServiceAccountWorkspaceMemberType.serviceAccountWorkspaceMember:
+        return 'service_account_workspace_member';
     }
   }
 
@@ -247,16 +287,23 @@ enum BetaServiceAccountWorkspaceMemberType {
 enum BetaServiceAccountWorkspaceMemberDeleteResponseType {
   serviceAccountWorkspaceMemberDeleted;
 
-  static BetaServiceAccountWorkspaceMemberDeleteResponseType fromJson(String value) {
+  static BetaServiceAccountWorkspaceMemberDeleteResponseType fromJson(
+      String value) {
     switch (value) {
-      case 'service_account_workspace_member_deleted': return BetaServiceAccountWorkspaceMemberDeleteResponseType.serviceAccountWorkspaceMemberDeleted;
-      default: throw ArgumentError('Unknown BetaServiceAccountWorkspaceMemberDeleteResponseType: $value');
+      case 'service_account_workspace_member_deleted':
+        return BetaServiceAccountWorkspaceMemberDeleteResponseType
+            .serviceAccountWorkspaceMemberDeleted;
+      default:
+        throw ArgumentError(
+            'Unknown BetaServiceAccountWorkspaceMemberDeleteResponseType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaServiceAccountWorkspaceMemberDeleteResponseType.serviceAccountWorkspaceMemberDeleted: return 'service_account_workspace_member_deleted';
+      case BetaServiceAccountWorkspaceMemberDeleteResponseType
+            .serviceAccountWorkspaceMemberDeleted:
+        return 'service_account_workspace_member_deleted';
     }
   }
 
@@ -270,14 +317,17 @@ enum BetaSessionWorkDataType {
 
   static BetaSessionWorkDataType fromJson(String value) {
     switch (value) {
-      case 'session': return BetaSessionWorkDataType.session;
-      default: throw ArgumentError('Unknown BetaSessionWorkDataType: $value');
+      case 'session':
+        return BetaSessionWorkDataType.session;
+      default:
+        throw ArgumentError('Unknown BetaSessionWorkDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaSessionWorkDataType.session: return 'session';
+      case BetaSessionWorkDataType.session:
+        return 'session';
     }
   }
 

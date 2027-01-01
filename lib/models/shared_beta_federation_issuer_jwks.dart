@@ -8,19 +8,23 @@ sealed class BetaFederationIssuerJwks extends SdkUnion {
   factory BetaFederationIssuerJwks.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaFederationIssuerJwks>(json, [
-        () => BetaFederationIssuerJwksDiscovery(BetaJwksDiscovery.fromJson(json)),
-        () => BetaFederationIssuerJwksExplicitUrl(BetaJwksExplicitUrl.fromJson(json)),
+        () =>
+            BetaFederationIssuerJwksDiscovery(BetaJwksDiscovery.fromJson(json)),
+        () => BetaFederationIssuerJwksExplicitUrl(
+            BetaJwksExplicitUrl.fromJson(json)),
         () => BetaFederationIssuerJwksInline(BetaJwksInline.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "discovery",
-        "explicit_url",
-        "inline",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "discovery",
+          "explicit_url",
+          "inline",
+        }.contains(json["type"])) {
       return UnknownBetaFederationIssuerJwks(json);
     }
     throw FormatException("No variant matched for BetaFederationIssuerJwks");
@@ -30,25 +34,31 @@ sealed class BetaFederationIssuerJwks extends SdkUnion {
 final class BetaFederationIssuerJwksDiscovery extends BetaFederationIssuerJwks {
   final BetaJwksDiscovery value;
   const BetaFederationIssuerJwksDiscovery(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaFederationIssuerJwksExplicitUrl extends BetaFederationIssuerJwks {
+final class BetaFederationIssuerJwksExplicitUrl
+    extends BetaFederationIssuerJwks {
   final BetaJwksExplicitUrl value;
   const BetaFederationIssuerJwksExplicitUrl(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaFederationIssuerJwksInline extends BetaFederationIssuerJwks {
   final BetaJwksInline value;
   const BetaFederationIssuerJwksInline(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaFederationIssuerJwks] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaFederationIssuerJwks extends BetaFederationIssuerJwks {
   final Map<String, dynamic> raw;
   const UnknownBetaFederationIssuerJwks(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

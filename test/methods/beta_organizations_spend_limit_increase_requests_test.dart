@@ -2,16 +2,22 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_organizations_spend_limit_increase_requests.dart' as beta_organizations_spend_limit_increase_requests_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_organizations_spend_limit_increase_requests.dart'
+    as beta_organizations_spend_limit_increase_requests_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
 void main() {
-  groupMethodTests('beta_organizations_spend_limit_increase_requests', (config) {
+  groupMethodTests('beta_organizations_spend_limit_increase_requests',
+      (config) {
     test('approveBetaOrganizationsSpendLimitIncreaseRequests', () async {
-      final example = MethodExample('approveBetaOrganizationsSpendLimitIncreaseRequests');
-      final actual = await beta_organizations_spend_limit_increase_requests_methods.approveBetaOrganizationsSpendLimitIncreaseRequests(
+      final example =
+          MethodExample('approveBetaOrganizationsSpendLimitIncreaseRequests');
+      final actual =
+          await beta_organizations_spend_limit_increase_requests_methods
+              .approveBetaOrganizationsSpendLimitIncreaseRequests(
         config,
         spendLimitIncreaseRequestId: 'spend_limit_increase_request-1',
         amount: '50000',
@@ -21,11 +27,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('approveBetaOrganizationsSpendLimitIncreaseRequests answers 400 with its declared error body', () async {
-      final example = MethodExample('approveBetaOrganizationsSpendLimitIncreaseRequests', '400');
+    test(
+        'approveBetaOrganizationsSpendLimitIncreaseRequests answers 400 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'approveBetaOrganizationsSpendLimitIncreaseRequests', '400');
       await example.expectError(
         400,
-        () => beta_organizations_spend_limit_increase_requests_methods.approveBetaOrganizationsSpendLimitIncreaseRequests(
+        () => beta_organizations_spend_limit_increase_requests_methods
+            .approveBetaOrganizationsSpendLimitIncreaseRequests(
           config,
           spendLimitIncreaseRequestId: 'spend_limit_increase_request-1',
           amount: '50000',
@@ -36,8 +46,11 @@ void main() {
     });
 
     test('denyBetaOrganizationsSpendLimitIncreaseRequests', () async {
-      final example = MethodExample('denyBetaOrganizationsSpendLimitIncreaseRequests');
-      final actual = await beta_organizations_spend_limit_increase_requests_methods.denyBetaOrganizationsSpendLimitIncreaseRequests(
+      final example =
+          MethodExample('denyBetaOrganizationsSpendLimitIncreaseRequests');
+      final actual =
+          await beta_organizations_spend_limit_increase_requests_methods
+              .denyBetaOrganizationsSpendLimitIncreaseRequests(
         config,
         spendLimitIncreaseRequestId: 'spend_limit_increase_request-1',
         suppressNotification: false,
@@ -45,11 +58,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('denyBetaOrganizationsSpendLimitIncreaseRequests answers 400 with its declared error body', () async {
-      final example = MethodExample('denyBetaOrganizationsSpendLimitIncreaseRequests', '400');
+    test(
+        'denyBetaOrganizationsSpendLimitIncreaseRequests answers 400 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'denyBetaOrganizationsSpendLimitIncreaseRequests', '400');
       await example.expectError(
         400,
-        () => beta_organizations_spend_limit_increase_requests_methods.denyBetaOrganizationsSpendLimitIncreaseRequests(
+        () => beta_organizations_spend_limit_increase_requests_methods
+            .denyBetaOrganizationsSpendLimitIncreaseRequests(
           config,
           spendLimitIncreaseRequestId: 'spend_limit_increase_request-1',
           suppressNotification: false,
@@ -58,10 +75,16 @@ void main() {
     });
 
     test('listBetaOrganizationsSpendLimitIncreaseRequests', () async {
-      final example = MethodExample('listBetaOrganizationsSpendLimitIncreaseRequests');
-      final actual = await beta_organizations_spend_limit_increase_requests_methods.listBetaOrganizationsSpendLimitIncreaseRequests(
+      final example =
+          MethodExample('listBetaOrganizationsSpendLimitIncreaseRequests');
+      final actual =
+          await beta_organizations_spend_limit_increase_requests_methods
+              .listBetaOrganizationsSpendLimitIncreaseRequests(
         config,
-        status: [ListBetaOrganizationsSpendLimitIncreaseRequestsStatus.fromJson('approved')],
+        status: [
+          ListBetaOrganizationsSpendLimitIncreaseRequestsStatus.fromJson(
+              'approved')
+        ],
         actorIds: ['actor_ids[]'],
         page: 'page',
         limit: 20,
@@ -69,13 +92,20 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaOrganizationsSpendLimitIncreaseRequests answers 400 with its declared error body', () async {
-      final example = MethodExample('listBetaOrganizationsSpendLimitIncreaseRequests', '400');
+    test(
+        'listBetaOrganizationsSpendLimitIncreaseRequests answers 400 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'listBetaOrganizationsSpendLimitIncreaseRequests', '400');
       await example.expectError(
         400,
-        () => beta_organizations_spend_limit_increase_requests_methods.listBetaOrganizationsSpendLimitIncreaseRequests(
+        () => beta_organizations_spend_limit_increase_requests_methods
+            .listBetaOrganizationsSpendLimitIncreaseRequests(
           config,
-          status: [ListBetaOrganizationsSpendLimitIncreaseRequestsStatus.fromJson('approved')],
+          status: [
+            ListBetaOrganizationsSpendLimitIncreaseRequestsStatus.fromJson(
+                'approved')
+          ],
           actorIds: ['actor_ids[]'],
           page: 'page',
           limit: 20,
@@ -84,19 +114,26 @@ void main() {
     });
 
     test('retrieveBetaOrganizationsSpendLimitIncreaseRequests', () async {
-      final example = MethodExample('retrieveBetaOrganizationsSpendLimitIncreaseRequests');
-      final actual = await beta_organizations_spend_limit_increase_requests_methods.retrieveBetaOrganizationsSpendLimitIncreaseRequests(
+      final example =
+          MethodExample('retrieveBetaOrganizationsSpendLimitIncreaseRequests');
+      final actual =
+          await beta_organizations_spend_limit_increase_requests_methods
+              .retrieveBetaOrganizationsSpendLimitIncreaseRequests(
         config,
         spendLimitIncreaseRequestId: 'spend_limit_increase_request-1',
       );
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaOrganizationsSpendLimitIncreaseRequests answers 400 with its declared error body', () async {
-      final example = MethodExample('retrieveBetaOrganizationsSpendLimitIncreaseRequests', '400');
+    test(
+        'retrieveBetaOrganizationsSpendLimitIncreaseRequests answers 400 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'retrieveBetaOrganizationsSpendLimitIncreaseRequests', '400');
       await example.expectError(
         400,
-        () => beta_organizations_spend_limit_increase_requests_methods.retrieveBetaOrganizationsSpendLimitIncreaseRequests(
+        () => beta_organizations_spend_limit_increase_requests_methods
+            .retrieveBetaOrganizationsSpendLimitIncreaseRequests(
           config,
           spendLimitIncreaseRequestId: 'spend_limit_increase_request-1',
         ),

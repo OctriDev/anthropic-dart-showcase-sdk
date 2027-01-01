@@ -6,6 +6,7 @@ part of '../anthropic.dart';
 class FilesNamespace {
   final ClientConfig _config;
   FilesNamespace(ClientConfig config) : _config = config;
+
   /// Uploads a file for use through the Files API. Send the file as multipart form data and optionally set
   /// `expires_in_seconds` to control how long its bytes remain available. The response includes file metadata and the
   /// expiration time when one is set.
@@ -104,5 +105,4 @@ class FilesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

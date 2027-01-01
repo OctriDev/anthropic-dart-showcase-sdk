@@ -8,36 +8,48 @@ sealed class BetaManagedAgentsSkillParams extends SdkUnion {
   factory BetaManagedAgentsSkillParams.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaManagedAgentsSkillParams>(json, [
-        () => BetaManagedAgentsSkillParamsAnthropic(BetaManagedAgentsAnthropicSkillParams.fromJson(json)),
-        () => BetaManagedAgentsSkillParamsCustom(BetaManagedAgentsCustomSkillParams.fromJson(json)),
+        () => BetaManagedAgentsSkillParamsAnthropic(
+            BetaManagedAgentsAnthropicSkillParams.fromJson(json)),
+        () => BetaManagedAgentsSkillParamsCustom(
+            BetaManagedAgentsCustomSkillParams.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"anthropic", "custom"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"anthropic", "custom"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsSkillParams(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsSkillParams");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsSkillParams");
   }
 }
 
-final class BetaManagedAgentsSkillParamsAnthropic extends BetaManagedAgentsSkillParams {
+final class BetaManagedAgentsSkillParamsAnthropic
+    extends BetaManagedAgentsSkillParams {
   final BetaManagedAgentsAnthropicSkillParams value;
   const BetaManagedAgentsSkillParamsAnthropic(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsSkillParamsCustom extends BetaManagedAgentsSkillParams {
+final class BetaManagedAgentsSkillParamsCustom
+    extends BetaManagedAgentsSkillParams {
   final BetaManagedAgentsCustomSkillParams value;
   const BetaManagedAgentsSkillParamsCustom(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsSkillParams] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsSkillParams extends BetaManagedAgentsSkillParams {
+final class UnknownBetaManagedAgentsSkillParams
+    extends BetaManagedAgentsSkillParams {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsSkillParams(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

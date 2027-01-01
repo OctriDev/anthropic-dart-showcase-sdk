@@ -8,42 +8,54 @@ sealed class BetaRequestToolUseBlockCacheControl extends SdkUnion {
   factory BetaRequestToolUseBlockCacheControl.fromJson(Object? json) {
     try {
       return BetaRequestToolUseBlockCacheControlEphemeral(
-        BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownBetaRequestToolUseBlockCacheControl(json);
     }
-    throw FormatException("No variant matched for BetaRequestToolUseBlockCacheControl");
+    throw FormatException(
+        "No variant matched for BetaRequestToolUseBlockCacheControl");
   }
 }
 
-final class BetaRequestToolUseBlockCacheControlEphemeral extends BetaRequestToolUseBlockCacheControl {
+final class BetaRequestToolUseBlockCacheControlEphemeral
+    extends BetaRequestToolUseBlockCacheControl {
   final BetaCacheControlEphemeral value;
   const BetaRequestToolUseBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRequestToolUseBlockCacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaRequestToolUseBlockCacheControl extends BetaRequestToolUseBlockCacheControl {
+final class UnknownBetaRequestToolUseBlockCacheControl
+    extends BetaRequestToolUseBlockCacheControl {
   final Map<String, dynamic> raw;
   const UnknownBetaRequestToolUseBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 sealed class BetaRequestToolUseBlockToolsetName extends SdkUnion {
   const BetaRequestToolUseBlockToolsetName();
   factory BetaRequestToolUseBlockToolsetName.fromJson(Object? json) {
-    if (json is String) { return BetaRequestToolUseBlockToolsetNameString(json); }
-    throw FormatException("No variant matched for BetaRequestToolUseBlockToolsetName");
+    if (json is String) {
+      return BetaRequestToolUseBlockToolsetNameString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaRequestToolUseBlockToolsetName");
   }
 }
 
-final class BetaRequestToolUseBlockToolsetNameString extends BetaRequestToolUseBlockToolsetName {
+final class BetaRequestToolUseBlockToolsetNameString
+    extends BetaRequestToolUseBlockToolsetName {
   final String value;
   const BetaRequestToolUseBlockToolsetNameString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class BetaRequestToolUseBlock implements SdkJsonModel {
@@ -53,9 +65,11 @@ class BetaRequestToolUseBlock implements SdkJsonModel {
   final String id;
   final Map<String, Object?> input;
   final String name;
+
   /// For a toolset member tool_use, the toolset family this member belongs to.
   final String? toolsetName;
   final BetaRequestToolUseBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -88,49 +102,69 @@ class BetaRequestToolUseBlock implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? toolsetName = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestToolUseBlock(
-    cacheControl: identical(
-      cacheControl,
-      sdkOmittedValue,
-    ) ? this.cacheControl : cacheControl as BetaCacheControlEphemeral?,
-    caller: identical(caller, sdkOmittedValue) ? this.caller : caller as BetaRequestToolUseBlockCaller?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    input: identical(input, sdkOmittedValue) ? this.input : input as Map<String, Object?>,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    toolsetName: identical(toolsetName, sdkOmittedValue) ? this.toolsetName : toolsetName as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestToolUseBlockType,
-    clear: clear,
-  );
+  }) =>
+      BetaRequestToolUseBlock(
+        cacheControl: identical(
+          cacheControl,
+          sdkOmittedValue,
+        )
+            ? this.cacheControl
+            : cacheControl as BetaCacheControlEphemeral?,
+        caller: identical(caller, sdkOmittedValue)
+            ? this.caller
+            : caller as BetaRequestToolUseBlockCaller?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as Map<String, Object?>,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        toolsetName: identical(toolsetName, sdkOmittedValue)
+            ? this.toolsetName
+            : toolsetName as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestToolUseBlockType,
+        clear: clear,
+      );
 
-  factory BetaRequestToolUseBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRequestToolUseBlock(
-    cacheControl: json['cache_control'] != null ? BetaCacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    caller: json['caller'] != null ? BetaRequestToolUseBlockCaller.fromJson(json['caller']) : null,
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    input: sdkRequired<Map<String, Object?>>(
-      json['input'] == null
-        ? null
-        : Map<String, dynamic>.from(json['input'] as Map).map((key, value) => MapEntry(key, value)),
-      'input',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    toolsetName: json['toolset_name'] as String?,
-    type: sdkRequired<BetaRequestToolUseBlockType>(
-      json['type'] != null ? BetaRequestToolUseBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRequestToolUseBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestToolUseBlock(
+            cacheControl: json['cache_control'] != null
+                ? BetaCacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            caller: json['caller'] != null
+                ? BetaRequestToolUseBlockCaller.fromJson(json['caller'])
+                : null,
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            input: sdkRequired<Map<String, Object?>>(
+              json['input'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['input'] as Map)
+                      .map((key, value) => MapEntry(key, value)),
+              'input',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            toolsetName: json['toolset_name'] as String?,
+            type: sdkRequired<BetaRequestToolUseBlockType>(
+              json['type'] != null
+                  ? BetaRequestToolUseBlockType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control', 'toolset_name'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (caller case final value?) 'caller': value.toJson(),
-    'id': id,
-    'input': input,
-    'name': name,
-    if (toolsetName case final value?) 'toolset_name': value,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control', 'toolset_name'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (caller case final value?) 'caller': value.toJson(),
+        'id': id,
+        'input': input,
+        'name': name,
+        if (toolsetName case final value?) 'toolset_name': value,
+        'type': type.toJson(),
+      };
 }

@@ -6,12 +6,12 @@ part of 'shared_beta_managed_agents.dart';
 /// The model that will power your agent.
 /// See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 final class BetaManagedAgentsModel {
-
   final String value;
 
   const BetaManagedAgentsModel._(this.value);
 
-  factory BetaManagedAgentsModel.fromJson(String value) => BetaManagedAgentsModel._(value);
+  factory BetaManagedAgentsModel.fromJson(String value) =>
+      BetaManagedAgentsModel._(value);
 
   static const claudeFable51 = BetaManagedAgentsModel._('claude-fable-5-1');
   static const claudeSonnet5 = BetaManagedAgentsModel._('claude-sonnet-5');
@@ -22,18 +22,24 @@ final class BetaManagedAgentsModel {
   static const claudeOpus46 = BetaManagedAgentsModel._('claude-opus-4-6');
   static const claudeSonnet46 = BetaManagedAgentsModel._('claude-sonnet-4-6');
   static const claudeHaiku45 = BetaManagedAgentsModel._('claude-haiku-4-5');
-  static const claudeHaiku4520251001 = BetaManagedAgentsModel._('claude-haiku-4-5-20251001');
+  static const claudeHaiku4520251001 =
+      BetaManagedAgentsModel._('claude-haiku-4-5-20251001');
   static const claudeOpus45 = BetaManagedAgentsModel._('claude-opus-4-5');
-  static const claudeOpus4520251101 = BetaManagedAgentsModel._('claude-opus-4-5-20251101');
+  static const claudeOpus4520251101 =
+      BetaManagedAgentsModel._('claude-opus-4-5-20251101');
   static const claudeSonnet45 = BetaManagedAgentsModel._('claude-sonnet-4-5');
-  static const claudeSonnet4520250929 = BetaManagedAgentsModel._('claude-sonnet-4-5-20250929');
+  static const claudeSonnet4520250929 =
+      BetaManagedAgentsModel._('claude-sonnet-4-5-20250929');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaManagedAgentsModel && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaManagedAgentsModel && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

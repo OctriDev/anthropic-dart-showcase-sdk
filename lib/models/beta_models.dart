@@ -5,36 +5,45 @@ part of 'beta.dart';
 
 /// Organization role values for Claude Enterprise organizations.
 final class BetaClaudeEnterpriseOrganizationRole {
-
   final String value;
 
   const BetaClaudeEnterpriseOrganizationRole._(this.value);
 
-  factory BetaClaudeEnterpriseOrganizationRole.fromJson(String value) => BetaClaudeEnterpriseOrganizationRole._(value);
+  factory BetaClaudeEnterpriseOrganizationRole.fromJson(String value) =>
+      BetaClaudeEnterpriseOrganizationRole._(value);
 
   static const managed = BetaClaudeEnterpriseOrganizationRole._('managed');
-  static const membershipAdmin = BetaClaudeEnterpriseOrganizationRole._('membership_admin');
+  static const membershipAdmin =
+      BetaClaudeEnterpriseOrganizationRole._('membership_admin');
   static const owner = BetaClaudeEnterpriseOrganizationRole._('owner');
-  static const primaryOwner = BetaClaudeEnterpriseOrganizationRole._('primary_owner');
+  static const primaryOwner =
+      BetaClaudeEnterpriseOrganizationRole._('primary_owner');
   static const user = BetaClaudeEnterpriseOrganizationRole._('user');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaClaudeEnterpriseOrganizationRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaClaudeEnterpriseOrganizationRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 class BetaCompactionContentBlockDelta implements SdkJsonModel {
   final String? content;
+
   /// Opaque metadata from prior compaction, to be round-tripped verbatim
   final String? encryptedContent;
   final BetaCompactionContentBlockDeltaType type;
 
-  const BetaCompactionContentBlockDelta({required this.content, required this.encryptedContent, required this.type});
+  const BetaCompactionContentBlockDelta(
+      {required this.content,
+      required this.encryptedContent,
+      required this.type});
 
   BetaCompactionContentBlockDelta Function({
     String? content,
@@ -46,35 +55,46 @@ class BetaCompactionContentBlockDelta implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? encryptedContent = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaCompactionContentBlockDelta(
-    content: identical(content, sdkOmittedValue) ? this.content : content as String?,
-    encryptedContent: identical(
-      encryptedContent,
-      sdkOmittedValue,
-    ) ? this.encryptedContent : encryptedContent as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaCompactionContentBlockDeltaType,
-  );
+  }) =>
+      BetaCompactionContentBlockDelta(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String?,
+        encryptedContent: identical(
+          encryptedContent,
+          sdkOmittedValue,
+        )
+            ? this.encryptedContent
+            : encryptedContent as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaCompactionContentBlockDeltaType,
+      );
 
   factory BetaCompactionContentBlockDelta.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaCompactionContentBlockDelta(
-    content: json['content'] as String?,
-    encryptedContent: json['encrypted_content'] as String?,
-    type: sdkRequired<BetaCompactionContentBlockDeltaType>(
-      json['type'] != null ? BetaCompactionContentBlockDeltaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaCompactionContentBlockDelta(
+            content: json['content'] as String?,
+            encryptedContent: json['encrypted_content'] as String?,
+            type: sdkRequired<BetaCompactionContentBlockDeltaType>(
+              json['type'] != null
+                  ? BetaCompactionContentBlockDeltaType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content,
-    'encrypted_content': encryptedContent,
-    'type': type.toJson(),
-  };
+        'content': content,
+        'encrypted_content': encryptedContent,
+        'type': type.toJson(),
+      };
 }
 
 final class BetaErrorType {
-
   final String value;
 
   const BetaErrorType._(this.value);
@@ -93,19 +113,23 @@ final class BetaErrorType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaErrorType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaErrorType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 class BetaInputJsonContentBlockDelta implements SdkJsonModel {
   final String partialJson;
   final BetaInputJsonContentBlockDeltaType type;
 
-  const BetaInputJsonContentBlockDelta({required this.partialJson, required this.type});
+  const BetaInputJsonContentBlockDelta(
+      {required this.partialJson, required this.type});
 
   BetaInputJsonContentBlockDelta Function({
     String partialJson,
@@ -115,29 +139,39 @@ class BetaInputJsonContentBlockDelta implements SdkJsonModel {
   BetaInputJsonContentBlockDelta _copyWith({
     Object? partialJson = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaInputJsonContentBlockDelta(
-    partialJson: identical(partialJson, sdkOmittedValue) ? this.partialJson : partialJson as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaInputJsonContentBlockDeltaType,
-  );
+  }) =>
+      BetaInputJsonContentBlockDelta(
+        partialJson: identical(partialJson, sdkOmittedValue)
+            ? this.partialJson
+            : partialJson as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaInputJsonContentBlockDeltaType,
+      );
 
   factory BetaInputJsonContentBlockDelta.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaInputJsonContentBlockDelta(
-    partialJson: sdkRequired<String>(json['partial_json'] as String?, 'partial_json'),
-    type: sdkRequired<BetaInputJsonContentBlockDeltaType>(
-      json['type'] != null ? BetaInputJsonContentBlockDeltaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaInputJsonContentBlockDelta(
+            partialJson: sdkRequired<String>(
+                json['partial_json'] as String?, 'partial_json'),
+            type: sdkRequired<BetaInputJsonContentBlockDeltaType>(
+              json['type'] != null
+                  ? BetaInputJsonContentBlockDeltaType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'partial_json': partialJson,
-    'type': type.toJson(),
-  };
+        'partial_json': partialJson,
+        'type': type.toJson(),
+      };
 }
 
 final class BetaRoleSchema {
-
   final String value;
 
   const BetaRoleSchema._(this.value);
@@ -152,12 +186,15 @@ final class BetaRoleSchema {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaRoleSchema && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaRoleSchema && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 class BetaSignatureContentBlockDelta implements SdkJsonModel {
@@ -167,7 +204,8 @@ class BetaSignatureContentBlockDelta implements SdkJsonModel {
   final String signature;
   final BetaSignatureContentBlockDeltaType type;
 
-  const BetaSignatureContentBlockDelta({required this.signature, required this.type});
+  const BetaSignatureContentBlockDelta(
+      {required this.signature, required this.type});
 
   BetaSignatureContentBlockDelta Function({
     String signature,
@@ -177,25 +215,36 @@ class BetaSignatureContentBlockDelta implements SdkJsonModel {
   BetaSignatureContentBlockDelta _copyWith({
     Object? signature = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaSignatureContentBlockDelta(
-    signature: identical(signature, sdkOmittedValue) ? this.signature : signature as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaSignatureContentBlockDeltaType,
-  );
+  }) =>
+      BetaSignatureContentBlockDelta(
+        signature: identical(signature, sdkOmittedValue)
+            ? this.signature
+            : signature as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaSignatureContentBlockDeltaType,
+      );
 
   factory BetaSignatureContentBlockDelta.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaSignatureContentBlockDelta(
-    signature: sdkRequired<String>(json['signature'] as String?, 'signature'),
-    type: sdkRequired<BetaSignatureContentBlockDeltaType>(
-      json['type'] != null ? BetaSignatureContentBlockDeltaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaSignatureContentBlockDelta(
+            signature:
+                sdkRequired<String>(json['signature'] as String?, 'signature'),
+            type: sdkRequired<BetaSignatureContentBlockDeltaType>(
+              json['type'] != null
+                  ? BetaSignatureContentBlockDeltaType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'signature': signature,
-    'type': type.toJson(),
-  };
+        'signature': signature,
+        'type': type.toJson(),
+      };
 }
 
 class BetaTextContentBlockDelta implements SdkJsonModel {
@@ -204,29 +253,40 @@ class BetaTextContentBlockDelta implements SdkJsonModel {
 
   const BetaTextContentBlockDelta({required this.text, required this.type});
 
-  BetaTextContentBlockDelta Function({String text, BetaTextContentBlockDeltaType type}) get copyWith => _copyWith;
+  BetaTextContentBlockDelta Function(
+      {String text,
+      BetaTextContentBlockDeltaType type}) get copyWith => _copyWith;
 
   BetaTextContentBlockDelta _copyWith({
     Object? text = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaTextContentBlockDelta(
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaTextContentBlockDeltaType,
-  );
+  }) =>
+      BetaTextContentBlockDelta(
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaTextContentBlockDeltaType,
+      );
 
-  factory BetaTextContentBlockDelta.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaTextContentBlockDelta(
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    type: sdkRequired<BetaTextContentBlockDeltaType>(
-      json['type'] != null ? BetaTextContentBlockDeltaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaTextContentBlockDelta.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaTextContentBlockDelta(
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            type: sdkRequired<BetaTextContentBlockDeltaType>(
+              json['type'] != null
+                  ? BetaTextContentBlockDeltaType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'text': text,
-    'type': type.toJson(),
-  };
+        'text': text,
+        'type': type.toJson(),
+      };
 }
 
 class BetaThinkingContentBlockDelta implements SdkJsonModel {
@@ -236,12 +296,16 @@ class BetaThinkingContentBlockDelta implements SdkJsonModel {
   /// progress indicator. Each increment is a non-negative multiple of a fixed quantum and the cadence is rate-limited,
   /// so this is a deliberately lossy display hint, not a billable count; `usage.output_tokens` remains authoritative.
   final int? estimatedTokens;
+
   /// The incremental `thinking` text for this content block. Concatenate the `thinking` values of successive
   /// `thinking_delta` events to assemble the block's full `thinking` value.
   final String thinking;
   final BetaThinkingContentBlockDeltaType type;
 
-  const BetaThinkingContentBlockDelta({required this.estimatedTokens, required this.thinking, required this.type});
+  const BetaThinkingContentBlockDelta(
+      {required this.estimatedTokens,
+      required this.thinking,
+      required this.type});
 
   BetaThinkingContentBlockDelta Function({
     int? estimatedTokens,
@@ -253,26 +317,39 @@ class BetaThinkingContentBlockDelta implements SdkJsonModel {
     Object? estimatedTokens = sdkOmittedValue,
     Object? thinking = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaThinkingContentBlockDelta(
-    estimatedTokens: identical(estimatedTokens, sdkOmittedValue) ? this.estimatedTokens : estimatedTokens as int?,
-    thinking: identical(thinking, sdkOmittedValue) ? this.thinking : thinking as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaThinkingContentBlockDeltaType,
-  );
+  }) =>
+      BetaThinkingContentBlockDelta(
+        estimatedTokens: identical(estimatedTokens, sdkOmittedValue)
+            ? this.estimatedTokens
+            : estimatedTokens as int?,
+        thinking: identical(thinking, sdkOmittedValue)
+            ? this.thinking
+            : thinking as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaThinkingContentBlockDeltaType,
+      );
 
   factory BetaThinkingContentBlockDelta.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaThinkingContentBlockDelta(
-    estimatedTokens: (json['estimated_tokens'] as num?)?.toInt(),
-    thinking: sdkRequired<String>(json['thinking'] as String?, 'thinking'),
-    type: sdkRequired<BetaThinkingContentBlockDeltaType>(
-      json['type'] != null ? BetaThinkingContentBlockDeltaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaThinkingContentBlockDelta(
+            estimatedTokens: (json['estimated_tokens'] as num?)?.toInt(),
+            thinking:
+                sdkRequired<String>(json['thinking'] as String?, 'thinking'),
+            type: sdkRequired<BetaThinkingContentBlockDeltaType>(
+              json['type'] != null
+                  ? BetaThinkingContentBlockDeltaType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'estimated_tokens': estimatedTokens,
-    'thinking': thinking,
-    'type': type.toJson(),
-  };
+        'estimated_tokens': estimatedTokens,
+        'thinking': thinking,
+        'type': type.toJson(),
+      };
 }

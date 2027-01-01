@@ -6,9 +6,11 @@ part of '../anthropic.dart';
 class BetaOrganizationsFederationRulesNamespace {
   final ClientConfig _config;
   late final BetaOrganizationsFederationRulesWorkspacesNamespace workspaces;
-  BetaOrganizationsFederationRulesNamespace(ClientConfig config) : _config = config {
+  BetaOrganizationsFederationRulesNamespace(ClientConfig config)
+      : _config = config {
     workspaces = BetaOrganizationsFederationRulesWorkspacesNamespace(config);
   }
+
   /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
   /// workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Create a
   /// federation rule owned by your organization. The referenced issuer and the target service account must already
@@ -84,7 +86,8 @@ class BetaOrganizationsFederationRulesNamespace {
     List<String>? anthropicBeta,
     RequestOptions? requestOptions,
   }) async* {
-    yield* federation_rules_methods.listBetaOrganizationsFederationRulesPaginated(
+    yield* federation_rules_methods
+        .listBetaOrganizationsFederationRulesPaginated(
       _config,
       limit: limit,
       page: page,
@@ -170,5 +173,4 @@ class BetaOrganizationsFederationRulesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

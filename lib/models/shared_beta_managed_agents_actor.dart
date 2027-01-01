@@ -8,21 +8,27 @@ sealed class BetaManagedAgentsActor extends SdkUnion {
   factory BetaManagedAgentsActor.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaManagedAgentsActor>(json, [
-        () => BetaManagedAgentsActorSession(BetaManagedAgentsSessionActor.fromJson(json)),
-        () => BetaManagedAgentsActorApi(BetaManagedAgentsApiActor.fromJson(json)),
-        () => BetaManagedAgentsActorUser(BetaManagedAgentsUserActor.fromJson(json)),
-        () => BetaManagedAgentsActorServiceAccount(BetaManagedAgentsServiceAccountActor.fromJson(json)),
+        () => BetaManagedAgentsActorSession(
+            BetaManagedAgentsSessionActor.fromJson(json)),
+        () =>
+            BetaManagedAgentsActorApi(BetaManagedAgentsApiActor.fromJson(json)),
+        () => BetaManagedAgentsActorUser(
+            BetaManagedAgentsUserActor.fromJson(json)),
+        () => BetaManagedAgentsActorServiceAccount(
+            BetaManagedAgentsServiceAccountActor.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "session_actor",
-        "api_actor",
-        "user_actor",
-        "service_account_actor",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "session_actor",
+          "api_actor",
+          "user_actor",
+          "service_account_actor",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsActor(json);
     }
     throw FormatException("No variant matched for BetaManagedAgentsActor");
@@ -32,31 +38,38 @@ sealed class BetaManagedAgentsActor extends SdkUnion {
 final class BetaManagedAgentsActorSession extends BetaManagedAgentsActor {
   final BetaManagedAgentsSessionActor value;
   const BetaManagedAgentsActorSession(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsActorApi extends BetaManagedAgentsActor {
   final BetaManagedAgentsApiActor value;
   const BetaManagedAgentsActorApi(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsActorUser extends BetaManagedAgentsActor {
   final BetaManagedAgentsUserActor value;
   const BetaManagedAgentsActorUser(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsActorServiceAccount extends BetaManagedAgentsActor {
+final class BetaManagedAgentsActorServiceAccount
+    extends BetaManagedAgentsActor {
   final BetaManagedAgentsServiceAccountActor value;
   const BetaManagedAgentsActorServiceAccount(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsActor] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaManagedAgentsActor extends BetaManagedAgentsActor {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsActor(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

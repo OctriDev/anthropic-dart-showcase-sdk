@@ -4,36 +4,46 @@
 part of 'shared_beta_managed_agents.dart';
 
 /// The secret is substituted on any host the session's Environment network policy permits egress to.
-class BetaManagedAgentsUnrestrictedCredentialNetworkingResponse implements SdkJsonModel {
+class BetaManagedAgentsUnrestrictedCredentialNetworkingResponse
+    implements SdkJsonModel {
   final BetaManagedAgentsUnrestrictedCredentialNetworkingResponseType type;
 
-  const BetaManagedAgentsUnrestrictedCredentialNetworkingResponse({required this.type});
+  const BetaManagedAgentsUnrestrictedCredentialNetworkingResponse(
+      {required this.type});
 
-  BetaManagedAgentsUnrestrictedCredentialNetworkingResponse Function({
-    BetaManagedAgentsUnrestrictedCredentialNetworkingResponseType type
-  }) get copyWith => _copyWith;
+  BetaManagedAgentsUnrestrictedCredentialNetworkingResponse Function(
+          {BetaManagedAgentsUnrestrictedCredentialNetworkingResponseType type})
+      get copyWith => _copyWith;
 
   BetaManagedAgentsUnrestrictedCredentialNetworkingResponse _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaManagedAgentsUnrestrictedCredentialNetworkingResponse(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as BetaManagedAgentsUnrestrictedCredentialNetworkingResponseType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaManagedAgentsUnrestrictedCredentialNetworkingResponse(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as BetaManagedAgentsUnrestrictedCredentialNetworkingResponseType,
+      );
 
-  factory BetaManagedAgentsUnrestrictedCredentialNetworkingResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsUnrestrictedCredentialNetworkingResponse(
-    type: sdkRequired<BetaManagedAgentsUnrestrictedCredentialNetworkingResponseType>(
-      json['type'] != null
-        ? BetaManagedAgentsUnrestrictedCredentialNetworkingResponseType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-  ), json);
+  factory BetaManagedAgentsUnrestrictedCredentialNetworkingResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsUnrestrictedCredentialNetworkingResponse(
+            type: sdkRequired<
+                BetaManagedAgentsUnrestrictedCredentialNetworkingResponseType>(
+              json['type'] != null
+                  ? BetaManagedAgentsUnrestrictedCredentialNetworkingResponseType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

@@ -10,58 +10,75 @@ class BetaCreateTunnelCertificateParams implements SdkJsonModel {
 
   const BetaCreateTunnelCertificateParams({required this.caCertificatePem});
 
-  BetaCreateTunnelCertificateParams Function({String caCertificatePem}) get copyWith => _copyWith;
+  BetaCreateTunnelCertificateParams Function({String caCertificatePem})
+      get copyWith => _copyWith;
 
-  BetaCreateTunnelCertificateParams _copyWith({
-    Object? caCertificatePem = sdkOmittedValue
-  }) => BetaCreateTunnelCertificateParams(
-    caCertificatePem: identical(caCertificatePem, sdkOmittedValue) ? this.caCertificatePem : caCertificatePem as String,
-  );
+  BetaCreateTunnelCertificateParams _copyWith(
+          {Object? caCertificatePem = sdkOmittedValue}) =>
+      BetaCreateTunnelCertificateParams(
+        caCertificatePem: identical(caCertificatePem, sdkOmittedValue)
+            ? this.caCertificatePem
+            : caCertificatePem as String,
+      );
 
-  factory BetaCreateTunnelCertificateParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaCreateTunnelCertificateParams(
-    caCertificatePem: sdkRequired<String>(json['ca_certificate_pem'] as String?, 'ca_certificate_pem'),
-  ), json);
+  factory BetaCreateTunnelCertificateParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaCreateTunnelCertificateParams(
+            caCertificatePem: sdkRequired<String>(
+                json['ca_certificate_pem'] as String?, 'ca_certificate_pem'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ca_certificate_pem': caCertificatePem,
-  };
+        'ca_certificate_pem': caCertificatePem,
+      };
 }
 
 class BetaCreateTunnelCertificateRequestBody implements SdkJsonModel {
   /// PEM-encoded X.509 CA certificate. Must contain exactly one certificate and no private-key material. Maximum 8KB.
   final String caCertificatePem;
 
-  const BetaCreateTunnelCertificateRequestBody({required this.caCertificatePem});
+  const BetaCreateTunnelCertificateRequestBody(
+      {required this.caCertificatePem});
 
-  BetaCreateTunnelCertificateRequestBody Function({String caCertificatePem}) get copyWith => _copyWith;
+  BetaCreateTunnelCertificateRequestBody Function({String caCertificatePem})
+      get copyWith => _copyWith;
 
-  BetaCreateTunnelCertificateRequestBody _copyWith({
-    Object? caCertificatePem = sdkOmittedValue
-  }) => BetaCreateTunnelCertificateRequestBody(
-    caCertificatePem: identical(caCertificatePem, sdkOmittedValue) ? this.caCertificatePem : caCertificatePem as String,
-  );
+  BetaCreateTunnelCertificateRequestBody _copyWith(
+          {Object? caCertificatePem = sdkOmittedValue}) =>
+      BetaCreateTunnelCertificateRequestBody(
+        caCertificatePem: identical(caCertificatePem, sdkOmittedValue)
+            ? this.caCertificatePem
+            : caCertificatePem as String,
+      );
 
-  factory BetaCreateTunnelCertificateRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaCreateTunnelCertificateRequestBody(
-    caCertificatePem: sdkRequired<String>(json['ca_certificate_pem'] as String?, 'ca_certificate_pem'),
-  ), json);
+  factory BetaCreateTunnelCertificateRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaCreateTunnelCertificateRequestBody(
+            caCertificatePem: sdkRequired<String>(
+                json['ca_certificate_pem'] as String?, 'ca_certificate_pem'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ca_certificate_pem': caCertificatePem,
-  };
+        'ca_certificate_pem': caCertificatePem,
+      };
 }
 
 /// The tunnel's certificates.
 class BetaListTunnelCertificatesResponse implements SdkJsonModel {
   /// List of certificates, ordered by created_at descending.
   final List<BetaTunnelCertificate> data;
+
   /// Pagination cursor for the next page, or null if no more results.
   final String? nextPage;
 
-  const BetaListTunnelCertificatesResponse({required this.data, required this.nextPage});
+  const BetaListTunnelCertificatesResponse(
+      {required this.data, required this.nextPage});
 
   BetaListTunnelCertificatesResponse Function({
     List<BetaTunnelCertificate> data,
@@ -71,33 +88,46 @@ class BetaListTunnelCertificatesResponse implements SdkJsonModel {
   BetaListTunnelCertificatesResponse _copyWith({
     Object? data = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaListTunnelCertificatesResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaTunnelCertificate>,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaListTunnelCertificatesResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaTunnelCertificate>,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaListTunnelCertificatesResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaListTunnelCertificatesResponse(
-    data: sdkRequired<List<BetaTunnelCertificate>>(
-      (json['data'] as List?)?.map((e) => BetaTunnelCertificate.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaListTunnelCertificatesResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaListTunnelCertificatesResponse(
+            data: sdkRequired<List<BetaTunnelCertificate>>(
+              (json['data'] as List?)
+                  ?.map((e) =>
+                      BetaTunnelCertificate.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'next_page': nextPage,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'next_page': nextPage,
+      };
 }
 
 class BetaTunnelCertificateListResponse implements SdkJsonModel {
   final List<BetaOrganizationTunnelCertificate> data;
+
   /// Opaque cursor for the next page, or `null` if there are no more results.
   final String? nextPage;
 
-  const BetaTunnelCertificateListResponse({required this.data, required this.nextPage});
+  const BetaTunnelCertificateListResponse(
+      {required this.data, required this.nextPage});
 
   BetaTunnelCertificateListResponse Function({
     List<BetaOrganizationTunnelCertificate> data,
@@ -107,25 +137,34 @@ class BetaTunnelCertificateListResponse implements SdkJsonModel {
   BetaTunnelCertificateListResponse _copyWith({
     Object? data = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaTunnelCertificateListResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaOrganizationTunnelCertificate>,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaTunnelCertificateListResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaOrganizationTunnelCertificate>,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaTunnelCertificateListResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaTunnelCertificateListResponse(
-    data: sdkRequired<List<BetaOrganizationTunnelCertificate>>(
-      (json['data'] as List?)?.map(
-        (e) => BetaOrganizationTunnelCertificate.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'data',
-    ),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaTunnelCertificateListResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaTunnelCertificateListResponse(
+            data: sdkRequired<List<BetaOrganizationTunnelCertificate>>(
+              (json['data'] as List?)
+                  ?.map((e) => BetaOrganizationTunnelCertificate.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'next_page': nextPage,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'next_page': nextPage,
+      };
 }

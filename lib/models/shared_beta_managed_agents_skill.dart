@@ -8,14 +8,18 @@ sealed class BetaManagedAgentsSkill extends SdkUnion {
   factory BetaManagedAgentsSkill.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaManagedAgentsSkill>(json, [
-        () => BetaManagedAgentsSkillAnthropic(BetaManagedAgentsAnthropicSkill.fromJson(json)),
-        () => BetaManagedAgentsSkillCustom(BetaManagedAgentsCustomSkill.fromJson(json)),
+        () => BetaManagedAgentsSkillAnthropic(
+            BetaManagedAgentsAnthropicSkill.fromJson(json)),
+        () => BetaManagedAgentsSkillCustom(
+            BetaManagedAgentsCustomSkill.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"anthropic", "custom"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"anthropic", "custom"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsSkill(json);
     }
     throw FormatException("No variant matched for BetaManagedAgentsSkill");
@@ -25,19 +29,23 @@ sealed class BetaManagedAgentsSkill extends SdkUnion {
 final class BetaManagedAgentsSkillAnthropic extends BetaManagedAgentsSkill {
   final BetaManagedAgentsAnthropicSkill value;
   const BetaManagedAgentsSkillAnthropic(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsSkillCustom extends BetaManagedAgentsSkill {
   final BetaManagedAgentsCustomSkill value;
   const BetaManagedAgentsSkillCustom(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsSkill] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaManagedAgentsSkill extends BetaManagedAgentsSkill {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsSkill(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -108,25 +108,42 @@ Future<BetaAnalyticsUsageBucketedResponse>
             'group_by[]': groupBy
           },
           operationId: 'retrieveBetaOrganizationsAnalyticsUsageReport',
-          fromJsonRaw: (value) => BetaAnalyticsUsageBucketedResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaAnalyticsUsageBucketedResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -167,71 +184,70 @@ Future<BetaAnalyticsUsageBucketedResponse>
 ///   groups; a group beyond that cap has no row in that bucket (there is no
 ///   remainder row), so grouped buckets are not exhaustive when a dimension has
 ///   more than 100 distinct values.
-Stream<BetaAnalyticsUsageReportTimeBucket> retrieveBetaOrganizationsAnalyticsUsageReportPaginated(
-  ClientConfig config,
-  {
-    required String startingAt,
-    String? endingAt,
-    RetrieveBetaOrganizationsAnalyticsUsageReportBucketWidth? bucketWidth,
-    List<BetaAnalyticsProductFilter>? products,
-    List<String>? models,
-    List<BetaMessagesUsageReportContextWindow>? contextWindows,
-    List<BetaInferenceGeoFilter>? inferenceGeos,
-    List<RetrieveBetaOrganizationsAnalyticsUsageReportSpeeds>? speeds,
-    List<String>? slackChannelIds,
-    List<String>? rbacGroupIds,
-    List<String>? userIds,
-    int? limit,
-    String? page,
-    List<RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy>? groupBy,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in retrieveBetaOrganizationsAnalyticsUsageReportPages(
-      config,
-      startingAt: startingAt,
-      endingAt: endingAt,
-      bucketWidth: bucketWidth,
-      products: products,
-      models: models,
-      contextWindows: contextWindows,
-      inferenceGeos: inferenceGeos,
-      speeds: speeds,
-      slackChannelIds: slackChannelIds,
-      rbacGroupIds: rbacGroupIds,
-      userIds: userIds,
-      limit: limit,
-      page: page,
-      groupBy: groupBy,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<BetaAnalyticsUsageReportTimeBucket>
+    retrieveBetaOrganizationsAnalyticsUsageReportPaginated(
+  ClientConfig config, {
+  required String startingAt,
+  String? endingAt,
+  RetrieveBetaOrganizationsAnalyticsUsageReportBucketWidth? bucketWidth,
+  List<BetaAnalyticsProductFilter>? products,
+  List<String>? models,
+  List<BetaMessagesUsageReportContextWindow>? contextWindows,
+  List<BetaInferenceGeoFilter>? inferenceGeos,
+  List<RetrieveBetaOrganizationsAnalyticsUsageReportSpeeds>? speeds,
+  List<String>? slackChannelIds,
+  List<String>? rbacGroupIds,
+  List<String>? userIds,
+  int? limit,
+  String? page,
+  List<RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy>? groupBy,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage
+      in retrieveBetaOrganizationsAnalyticsUsageReportPages(
+    config,
+    startingAt: startingAt,
+    endingAt: endingAt,
+    bucketWidth: bucketWidth,
+    products: products,
+    models: models,
+    contextWindows: contextWindows,
+    inferenceGeos: inferenceGeos,
+    speeds: speeds,
+    slackChannelIds: slackChannelIds,
+    rbacGroupIds: rbacGroupIds,
+    userIds: userIds,
+    limit: limit,
+    page: page,
+    groupBy: groupBy,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [retrieveBetaOrganizationsAnalyticsUsageReportPaginated], each with the answer it came in.
-Stream<SdkPage<BetaAnalyticsUsageBucketedResponse, BetaAnalyticsUsageReportTimeBucket>> retrieveBetaOrganizationsAnalyticsUsageReportPages(
-  ClientConfig config,
-  {
-    required String startingAt,
-    String? endingAt,
-    RetrieveBetaOrganizationsAnalyticsUsageReportBucketWidth? bucketWidth,
-    List<BetaAnalyticsProductFilter>? products,
-    List<String>? models,
-    List<BetaMessagesUsageReportContextWindow>? contextWindows,
-    List<BetaInferenceGeoFilter>? inferenceGeos,
-    List<RetrieveBetaOrganizationsAnalyticsUsageReportSpeeds>? speeds,
-    List<String>? slackChannelIds,
-    List<String>? rbacGroupIds,
-    List<String>? userIds,
-    int? limit,
-    String? page,
-    List<RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy>? groupBy,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<
+        SdkPage<BetaAnalyticsUsageBucketedResponse,
+            BetaAnalyticsUsageReportTimeBucket>>
+    retrieveBetaOrganizationsAnalyticsUsageReportPages(
+  ClientConfig config, {
+  required String startingAt,
+  String? endingAt,
+  RetrieveBetaOrganizationsAnalyticsUsageReportBucketWidth? bucketWidth,
+  List<BetaAnalyticsProductFilter>? products,
+  List<String>? models,
+  List<BetaMessagesUsageReportContextWindow>? contextWindows,
+  List<BetaInferenceGeoFilter>? inferenceGeos,
+  List<RetrieveBetaOrganizationsAnalyticsUsageReportSpeeds>? speeds,
+  List<String>? slackChannelIds,
+  List<String>? rbacGroupIds,
+  List<String>? userIds,
+  int? limit,
+  String? page,
+  List<RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy>? groupBy,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await retrieveBetaOrganizationsAnalyticsUsageReport(

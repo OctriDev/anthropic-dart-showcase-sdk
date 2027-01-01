@@ -7,7 +7,8 @@ class BetaResponseWebFetchToolResultError implements SdkJsonModel {
   final BetaWebFetchToolResultErrorCode errorCode;
   final BetaResponseWebFetchToolResultErrorType type;
 
-  const BetaResponseWebFetchToolResultError({required this.errorCode, required this.type});
+  const BetaResponseWebFetchToolResultError(
+      {required this.errorCode, required this.type});
 
   BetaResponseWebFetchToolResultError Function({
     BetaWebFetchToolResultErrorCode errorCode,
@@ -17,26 +18,40 @@ class BetaResponseWebFetchToolResultError implements SdkJsonModel {
   BetaResponseWebFetchToolResultError _copyWith({
     Object? errorCode = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseWebFetchToolResultError(
-    errorCode: identical(errorCode, sdkOmittedValue) ? this.errorCode : errorCode as BetaWebFetchToolResultErrorCode,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseWebFetchToolResultErrorType,
-  );
+  }) =>
+      BetaResponseWebFetchToolResultError(
+        errorCode: identical(errorCode, sdkOmittedValue)
+            ? this.errorCode
+            : errorCode as BetaWebFetchToolResultErrorCode,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseWebFetchToolResultErrorType,
+      );
 
-  factory BetaResponseWebFetchToolResultError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseWebFetchToolResultError(
-    errorCode: sdkRequired<BetaWebFetchToolResultErrorCode>(
-      json['error_code'] != null ? BetaWebFetchToolResultErrorCode.fromJson(json['error_code'] as String) : null,
-      'error_code',
-    ),
-    type: sdkRequired<BetaResponseWebFetchToolResultErrorType>(
-      json['type'] != null ? BetaResponseWebFetchToolResultErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponseWebFetchToolResultError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseWebFetchToolResultError(
+            errorCode: sdkRequired<BetaWebFetchToolResultErrorCode>(
+              json['error_code'] != null
+                  ? BetaWebFetchToolResultErrorCode.fromJson(
+                      json['error_code'] as String)
+                  : null,
+              'error_code',
+            ),
+            type: sdkRequired<BetaResponseWebFetchToolResultErrorType>(
+              json['type'] != null
+                  ? BetaResponseWebFetchToolResultErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'error_code': errorCode.toJson(),
-    'type': type.toJson(),
-  };
+        'error_code': errorCode.toJson(),
+        'type': type.toJson(),
+      };
 }

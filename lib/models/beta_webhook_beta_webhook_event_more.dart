@@ -6,13 +6,19 @@ part of 'beta_webhook_beta_webhook_event.dart';
 class BetaWebhookEvent implements SdkJsonModel {
   /// Object type. Always `event` for webhook payloads.
   final BetaWebhookEventType type;
+
   /// Unique event identifier for idempotency.
   final String id;
+
   /// RFC 3339 timestamp when the event occurred.
   final String createdAt;
   final BetaWebhookEventData data;
 
-  const BetaWebhookEvent({required this.type, required this.id, required this.createdAt, required this.data});
+  const BetaWebhookEvent(
+      {required this.type,
+      required this.id,
+      required this.createdAt,
+      required this.data});
 
   BetaWebhookEvent Function({
     BetaWebhookEventType type,
@@ -26,31 +32,46 @@ class BetaWebhookEvent implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => BetaWebhookEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWebhookEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as BetaWebhookEventData,
-  );
+  }) =>
+      BetaWebhookEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWebhookEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as BetaWebhookEventData,
+      );
 
-  factory BetaWebhookEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaWebhookEvent(
-    type: sdkRequired<BetaWebhookEventType>(
-      json['type'] != null ? BetaWebhookEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    data: sdkRequired<BetaWebhookEventData>(
-      json['data'] != null ? BetaWebhookEventData.fromJson(json['data']) : null,
-      'data',
-    ),
-  ), json);
+  factory BetaWebhookEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebhookEvent(
+            type: sdkRequired<BetaWebhookEventType>(
+              json['type'] != null
+                  ? BetaWebhookEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            data: sdkRequired<BetaWebhookEventData>(
+              json['data'] != null
+                  ? BetaWebhookEventData.fromJson(json['data'])
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'created_at': createdAt,
-    'data': data.toJson(),
-  };
+        'type': type.toJson(),
+        'id': id,
+        'created_at': createdAt,
+        'data': data.toJson(),
+      };
 }

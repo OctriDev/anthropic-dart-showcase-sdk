@@ -8,7 +8,8 @@ class BetaResponseContainerUploadBlock implements SdkJsonModel {
   final String fileId;
   final BetaResponseContainerUploadBlockType type;
 
-  const BetaResponseContainerUploadBlock({required this.fileId, required this.type});
+  const BetaResponseContainerUploadBlock(
+      {required this.fileId, required this.type});
 
   BetaResponseContainerUploadBlock Function({
     String fileId,
@@ -18,23 +19,33 @@ class BetaResponseContainerUploadBlock implements SdkJsonModel {
   BetaResponseContainerUploadBlock _copyWith({
     Object? fileId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseContainerUploadBlock(
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseContainerUploadBlockType,
-  );
+  }) =>
+      BetaResponseContainerUploadBlock(
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseContainerUploadBlockType,
+      );
 
-  factory BetaResponseContainerUploadBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseContainerUploadBlock(
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-    type: sdkRequired<BetaResponseContainerUploadBlockType>(
-      json['type'] != null ? BetaResponseContainerUploadBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponseContainerUploadBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseContainerUploadBlock(
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+            type: sdkRequired<BetaResponseContainerUploadBlockType>(
+              json['type'] != null
+                  ? BetaResponseContainerUploadBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'file_id': fileId,
-    'type': type.toJson(),
-  };
+        'file_id': fileId,
+        'type': type.toJson(),
+      };
 }

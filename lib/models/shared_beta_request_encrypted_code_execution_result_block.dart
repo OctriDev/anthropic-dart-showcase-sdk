@@ -33,37 +33,56 @@ class BetaRequestEncryptedCodeExecutionResultBlock implements SdkJsonModel {
     Object? returnCode = sdkOmittedValue,
     Object? stderr = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestEncryptedCodeExecutionResultBlock(
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<BetaRequestCodeExecutionOutputBlock>,
-    encryptedStdout: identical(encryptedStdout, sdkOmittedValue) ? this.encryptedStdout : encryptedStdout as String,
-    returnCode: identical(returnCode, sdkOmittedValue) ? this.returnCode : returnCode as int,
-    stderr: identical(stderr, sdkOmittedValue) ? this.stderr : stderr as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestEncryptedCodeExecutionResultBlockType,
-  );
+  }) =>
+      BetaRequestEncryptedCodeExecutionResultBlock(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<BetaRequestCodeExecutionOutputBlock>,
+        encryptedStdout: identical(encryptedStdout, sdkOmittedValue)
+            ? this.encryptedStdout
+            : encryptedStdout as String,
+        returnCode: identical(returnCode, sdkOmittedValue)
+            ? this.returnCode
+            : returnCode as int,
+        stderr:
+            identical(stderr, sdkOmittedValue) ? this.stderr : stderr as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestEncryptedCodeExecutionResultBlockType,
+      );
 
-  factory BetaRequestEncryptedCodeExecutionResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaRequestEncryptedCodeExecutionResultBlock(
-    content: sdkRequired<List<BetaRequestCodeExecutionOutputBlock>>(
-      (json['content'] as List?)?.map(
-        (e) => BetaRequestCodeExecutionOutputBlock.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'content',
-    ),
-    encryptedStdout: sdkRequired<String>(json['encrypted_stdout'] as String?, 'encrypted_stdout'),
-    returnCode: sdkRequired<int>((json['return_code'] as num?)?.toInt(), 'return_code'),
-    stderr: sdkRequired<String>(json['stderr'] as String?, 'stderr'),
-    type: sdkRequired<BetaRequestEncryptedCodeExecutionResultBlockType>(
-      json['type'] != null ? BetaRequestEncryptedCodeExecutionResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRequestEncryptedCodeExecutionResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestEncryptedCodeExecutionResultBlock(
+            content: sdkRequired<List<BetaRequestCodeExecutionOutputBlock>>(
+              (json['content'] as List?)
+                  ?.map((e) => BetaRequestCodeExecutionOutputBlock.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'content',
+            ),
+            encryptedStdout: sdkRequired<String>(
+                json['encrypted_stdout'] as String?, 'encrypted_stdout'),
+            returnCode: sdkRequired<int>(
+                (json['return_code'] as num?)?.toInt(), 'return_code'),
+            stderr: sdkRequired<String>(json['stderr'] as String?, 'stderr'),
+            type: sdkRequired<BetaRequestEncryptedCodeExecutionResultBlockType>(
+              json['type'] != null
+                  ? BetaRequestEncryptedCodeExecutionResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content.map((item) => item.toJson()).toList(),
-    'encrypted_stdout': encryptedStdout,
-    'return_code': returnCode,
-    'stderr': stderr,
-    'type': type.toJson(),
-  };
+        'content': content.map((item) => item.toJson()).toList(),
+        'encrypted_stdout': encryptedStdout,
+        'return_code': returnCode,
+        'stderr': stderr,
+        'type': type.toJson(),
+      };
 }

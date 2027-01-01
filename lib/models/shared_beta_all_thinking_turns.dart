@@ -8,21 +8,30 @@ class BetaAllThinkingTurns implements SdkJsonModel {
 
   const BetaAllThinkingTurns({required this.type});
 
-  BetaAllThinkingTurns Function({BetaAllThinkingTurnsType type}) get copyWith => _copyWith;
+  BetaAllThinkingTurns Function({BetaAllThinkingTurnsType type}) get copyWith =>
+      _copyWith;
 
-  BetaAllThinkingTurns _copyWith({Object? type = sdkOmittedValue}) => BetaAllThinkingTurns(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaAllThinkingTurnsType,
-  );
+  BetaAllThinkingTurns _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaAllThinkingTurns(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaAllThinkingTurnsType,
+      );
 
-  factory BetaAllThinkingTurns.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaAllThinkingTurns(
-    type: sdkRequired<BetaAllThinkingTurnsType>(
-      json['type'] != null ? BetaAllThinkingTurnsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaAllThinkingTurns.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAllThinkingTurns(
+            type: sdkRequired<BetaAllThinkingTurnsType>(
+              json['type'] != null
+                  ? BetaAllThinkingTurnsType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

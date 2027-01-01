@@ -9,24 +9,34 @@ class BetaURLPDFSource implements SdkJsonModel {
 
   const BetaURLPDFSource({required this.type, required this.url});
 
-  BetaURLPDFSource Function({BetaURLPDFSourceType type, String url}) get copyWith => _copyWith;
+  BetaURLPDFSource Function({BetaURLPDFSourceType type, String url})
+      get copyWith => _copyWith;
 
-  BetaURLPDFSource _copyWith({Object? type = sdkOmittedValue, Object? url = sdkOmittedValue}) => BetaURLPDFSource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaURLPDFSourceType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  BetaURLPDFSource _copyWith(
+          {Object? type = sdkOmittedValue, Object? url = sdkOmittedValue}) =>
+      BetaURLPDFSource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaURLPDFSourceType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory BetaURLPDFSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaURLPDFSource(
-    type: sdkRequired<BetaURLPDFSourceType>(
-      json['type'] != null ? BetaURLPDFSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory BetaURLPDFSource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaURLPDFSource(
+            type: sdkRequired<BetaURLPDFSourceType>(
+              json['type'] != null
+                  ? BetaURLPDFSourceType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'url': url,
-  };
+        'type': type.toJson(),
+        'url': url,
+      };
 }

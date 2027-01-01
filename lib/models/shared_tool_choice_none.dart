@@ -12,18 +12,24 @@ class ToolChoiceNone implements SdkJsonModel {
   ToolChoiceNone Function({ToolChoiceNoneType type}) get copyWith => _copyWith;
 
   ToolChoiceNone _copyWith({Object? type = sdkOmittedValue}) => ToolChoiceNone(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ToolChoiceNoneType,
-  );
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ToolChoiceNoneType,
+      );
 
-  factory ToolChoiceNone.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToolChoiceNone(
-    type: sdkRequired<ToolChoiceNoneType>(
-      json['type'] != null ? ToolChoiceNoneType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ToolChoiceNone.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ToolChoiceNone(
+        type: sdkRequired<ToolChoiceNoneType>(
+          json['type'] != null
+              ? ToolChoiceNoneType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

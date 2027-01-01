@@ -8,24 +8,31 @@ class BetaDenySpendLimitIncreaseRequestParams implements SdkJsonModel {
 
   const BetaDenySpendLimitIncreaseRequestParams({this.suppressNotification});
 
-  BetaDenySpendLimitIncreaseRequestParams Function({bool? suppressNotification}) get copyWith => _copyWith;
+  BetaDenySpendLimitIncreaseRequestParams Function({bool? suppressNotification})
+      get copyWith => _copyWith;
 
-  BetaDenySpendLimitIncreaseRequestParams _copyWith({
-    Object? suppressNotification = sdkOmittedValue
-  }) => BetaDenySpendLimitIncreaseRequestParams(
-    suppressNotification: identical(
-      suppressNotification,
-      sdkOmittedValue,
-    ) ? this.suppressNotification : suppressNotification as bool?,
-  );
+  BetaDenySpendLimitIncreaseRequestParams _copyWith(
+          {Object? suppressNotification = sdkOmittedValue}) =>
+      BetaDenySpendLimitIncreaseRequestParams(
+        suppressNotification: identical(
+          suppressNotification,
+          sdkOmittedValue,
+        )
+            ? this.suppressNotification
+            : suppressNotification as bool?,
+      );
 
-  factory BetaDenySpendLimitIncreaseRequestParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaDenySpendLimitIncreaseRequestParams(
-    suppressNotification: json['suppress_notification'] as bool?,
-  ), json);
+  factory BetaDenySpendLimitIncreaseRequestParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaDenySpendLimitIncreaseRequestParams(
+            suppressNotification: json['suppress_notification'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (suppressNotification case final value?) 'suppress_notification': value,
-  };
+        if (suppressNotification case final value?)
+          'suppress_notification': value,
+      };
 }

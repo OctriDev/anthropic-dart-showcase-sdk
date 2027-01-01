@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_memory_stores_memory_versions.dart' as beta_memory_stores_memory_versions_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_memory_stores_memory_versions.dart'
+    as beta_memory_stores_memory_versions_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +13,8 @@ void main() {
   groupMethodTests('beta_memory_stores_memory_versions', (config) {
     test('listBetaMemoryStoresMemoryVersions', () async {
       final example = MethodExample('listBetaMemoryStoresMemoryVersions');
-      final actual = await beta_memory_stores_memory_versions_methods.listBetaMemoryStoresMemoryVersions(
+      final actual = await beta_memory_stores_memory_versions_methods
+          .listBetaMemoryStoresMemoryVersions(
         config,
         memoryStoreId: 'memory_store-1',
         memoryId: 'memory-1',
@@ -30,18 +33,23 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaMemoryStoresMemoryVersions answers 400 with its declared error body', () async {
-      final example = MethodExample('listBetaMemoryStoresMemoryVersions', '400');
+    test(
+        'listBetaMemoryStoresMemoryVersions answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('listBetaMemoryStoresMemoryVersions', '400');
       await example.expectError(
         400,
-        () => beta_memory_stores_memory_versions_methods.listBetaMemoryStoresMemoryVersions(
+        () => beta_memory_stores_memory_versions_methods
+            .listBetaMemoryStoresMemoryVersions(
           config,
           memoryStoreId: 'memory_store-1',
           memoryId: 'memory-1',
           sessionId: 'session-1',
           apiKeyId: 'api_key-1',
           serviceAccountId: 'service_account-1',
-          operation: BetaManagedAgentsMemoryVersionOperation.fromJson('created'),
+          operation:
+              BetaManagedAgentsMemoryVersionOperation.fromJson('created'),
           createdAtGte: '2024-01-01T00:00:00Z',
           createdAtLte: '2024-01-01T00:00:00Z',
           limit: 1,
@@ -55,7 +63,8 @@ void main() {
 
     test('redactBetaMemoryStoresMemoryVersions', () async {
       final example = MethodExample('redactBetaMemoryStoresMemoryVersions');
-      final actual = await beta_memory_stores_memory_versions_methods.redactBetaMemoryStoresMemoryVersions(
+      final actual = await beta_memory_stores_memory_versions_methods
+          .redactBetaMemoryStoresMemoryVersions(
         config,
         memoryStoreId: 'memory_store-1',
         memoryVersionId: 'memory_version-1',
@@ -65,11 +74,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('redactBetaMemoryStoresMemoryVersions answers 400 with its declared error body', () async {
-      final example = MethodExample('redactBetaMemoryStoresMemoryVersions', '400');
+    test(
+        'redactBetaMemoryStoresMemoryVersions answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('redactBetaMemoryStoresMemoryVersions', '400');
       await example.expectError(
         400,
-        () => beta_memory_stores_memory_versions_methods.redactBetaMemoryStoresMemoryVersions(
+        () => beta_memory_stores_memory_versions_methods
+            .redactBetaMemoryStoresMemoryVersions(
           config,
           memoryStoreId: 'memory_store-1',
           memoryVersionId: 'memory_version-1',
@@ -81,7 +94,8 @@ void main() {
 
     test('retrieveBetaMemoryStoresMemoryVersions', () async {
       final example = MethodExample('retrieveBetaMemoryStoresMemoryVersions');
-      final actual = await beta_memory_stores_memory_versions_methods.retrieveBetaMemoryStoresMemoryVersions(
+      final actual = await beta_memory_stores_memory_versions_methods
+          .retrieveBetaMemoryStoresMemoryVersions(
         config,
         memoryStoreId: 'memory_store-1',
         memoryVersionId: 'memory_version-1',
@@ -92,11 +106,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaMemoryStoresMemoryVersions answers 400 with its declared error body', () async {
-      final example = MethodExample('retrieveBetaMemoryStoresMemoryVersions', '400');
+    test(
+        'retrieveBetaMemoryStoresMemoryVersions answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('retrieveBetaMemoryStoresMemoryVersions', '400');
       await example.expectError(
         400,
-        () => beta_memory_stores_memory_versions_methods.retrieveBetaMemoryStoresMemoryVersions(
+        () => beta_memory_stores_memory_versions_methods
+            .retrieveBetaMemoryStoresMemoryVersions(
           config,
           memoryStoreId: 'memory_store-1',
           memoryVersionId: 'memory_version-1',

@@ -17,13 +17,19 @@ class BetaResponseFallbackBlock implements SdkJsonModel {
   /// requested model, its `model` echoes the top-level `model` string the caller sent (alias or canonical); when the
   /// declining hop is a fallback model, its `model` is that model's canonical id.
   final BetaResponseFallbackHopInfo from;
+
   /// The fallback model producing the content that follows this block. Its `model` is always the canonical id.
   final BetaResponseFallbackHopInfo to;
+
   /// What caused the `from` model to hand over at this hop.
   final BetaFallbackRefusalTrigger trigger;
   final BetaResponseFallbackBlockType type;
 
-  const BetaResponseFallbackBlock({required this.from, required this.to, required this.trigger, required this.type});
+  const BetaResponseFallbackBlock(
+      {required this.from,
+      required this.to,
+      required this.trigger,
+      required this.type});
 
   BetaResponseFallbackBlock Function({
     BetaResponseFallbackHopInfo from,
@@ -37,39 +43,63 @@ class BetaResponseFallbackBlock implements SdkJsonModel {
     Object? to = sdkOmittedValue,
     Object? trigger = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseFallbackBlock(
-    from: identical(from, sdkOmittedValue) ? this.from : from as BetaResponseFallbackHopInfo,
-    to: identical(to, sdkOmittedValue) ? this.to : to as BetaResponseFallbackHopInfo,
-    trigger: identical(trigger, sdkOmittedValue) ? this.trigger : trigger as BetaFallbackRefusalTrigger,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseFallbackBlockType,
-  );
+  }) =>
+      BetaResponseFallbackBlock(
+        from: identical(from, sdkOmittedValue)
+            ? this.from
+            : from as BetaResponseFallbackHopInfo,
+        to: identical(to, sdkOmittedValue)
+            ? this.to
+            : to as BetaResponseFallbackHopInfo,
+        trigger: identical(trigger, sdkOmittedValue)
+            ? this.trigger
+            : trigger as BetaFallbackRefusalTrigger,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseFallbackBlockType,
+      );
 
-  factory BetaResponseFallbackBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaResponseFallbackBlock(
-    from: sdkRequired<BetaResponseFallbackHopInfo>(
-      json['from'] != null ? BetaResponseFallbackHopInfo.fromJson(json['from'] as Map<String, dynamic>) : null,
-      'from',
-    ),
-    to: sdkRequired<BetaResponseFallbackHopInfo>(
-      json['to'] != null ? BetaResponseFallbackHopInfo.fromJson(json['to'] as Map<String, dynamic>) : null,
-      'to',
-    ),
-    trigger: sdkRequired<BetaFallbackRefusalTrigger>(
-      json['trigger'] != null ? BetaFallbackRefusalTrigger.fromJson(json['trigger'] as Map<String, dynamic>) : null,
-      'trigger',
-    ),
-    type: sdkRequired<BetaResponseFallbackBlockType>(
-      json['type'] != null ? BetaResponseFallbackBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponseFallbackBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseFallbackBlock(
+            from: sdkRequired<BetaResponseFallbackHopInfo>(
+              json['from'] != null
+                  ? BetaResponseFallbackHopInfo.fromJson(
+                      json['from'] as Map<String, dynamic>)
+                  : null,
+              'from',
+            ),
+            to: sdkRequired<BetaResponseFallbackHopInfo>(
+              json['to'] != null
+                  ? BetaResponseFallbackHopInfo.fromJson(
+                      json['to'] as Map<String, dynamic>)
+                  : null,
+              'to',
+            ),
+            trigger: sdkRequired<BetaFallbackRefusalTrigger>(
+              json['trigger'] != null
+                  ? BetaFallbackRefusalTrigger.fromJson(
+                      json['trigger'] as Map<String, dynamic>)
+                  : null,
+              'trigger',
+            ),
+            type: sdkRequired<BetaResponseFallbackBlockType>(
+              json['type'] != null
+                  ? BetaResponseFallbackBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from.toJson(),
-    'to': to.toJson(),
-    'trigger': trigger.toJson(),
-    'type': type.toJson(),
-  };
+        'from': from.toJson(),
+        'to': to.toJson(),
+        'trigger': trigger.toJson(),
+        'type': type.toJson(),
+      };
 }
 
 /// Identifies one hop of a fallback transition.
@@ -82,16 +112,24 @@ class BetaResponseFallbackHopInfo implements SdkJsonModel {
 
   BetaResponseFallbackHopInfo Function({Model model}) get copyWith => _copyWith;
 
-  BetaResponseFallbackHopInfo _copyWith({Object? model = sdkOmittedValue}) => BetaResponseFallbackHopInfo(
-    model: identical(model, sdkOmittedValue) ? this.model : model as Model,
-  );
+  BetaResponseFallbackHopInfo _copyWith({Object? model = sdkOmittedValue}) =>
+      BetaResponseFallbackHopInfo(
+        model: identical(model, sdkOmittedValue) ? this.model : model as Model,
+      );
 
-  factory BetaResponseFallbackHopInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaResponseFallbackHopInfo(
-    model: sdkRequired<Model>(json['model'] != null ? Model.fromJson(json['model'] as String) : null, 'model'),
-  ), json);
+  factory BetaResponseFallbackHopInfo.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseFallbackHopInfo(
+            model: sdkRequired<Model>(
+                json['model'] != null
+                    ? Model.fromJson(json['model'] as String)
+                    : null,
+                'model'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'model': model.toJson(),
-  };
+        'model': model.toJson(),
+      };
 }

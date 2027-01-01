@@ -6,35 +6,47 @@ part of 'shared_beta_invite.dart';
 sealed class BetaInviteSchemaAcceptedAt extends SdkUnion {
   const BetaInviteSchemaAcceptedAt();
   factory BetaInviteSchemaAcceptedAt.fromJson(Object? json) {
-    if (json is String) { return BetaInviteSchemaAcceptedAtString(json); }
+    if (json is String) {
+      return BetaInviteSchemaAcceptedAtString(json);
+    }
     throw FormatException("No variant matched for BetaInviteSchemaAcceptedAt");
   }
 }
 
-final class BetaInviteSchemaAcceptedAtString extends BetaInviteSchemaAcceptedAt {
+final class BetaInviteSchemaAcceptedAtString
+    extends BetaInviteSchemaAcceptedAt {
   final String value;
   const BetaInviteSchemaAcceptedAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class BetaInviteSchema implements SdkJsonModel {
   /// RFC 3339 datetime string indicating when the Invite was accepted, or null.
   final String? acceptedAt;
+
   /// Email of the User being invited.
   final String email;
+
   /// RFC 3339 datetime string indicating when the Invite expires.
   final String expiresAt;
+
   /// ID of the Invite.
   final String id;
+
   /// RFC 3339 datetime string indicating when the Invite was created.
   final String invitedAt;
+
   /// RBAC group IDs recorded on the Invite (Claude Enterprise organizations), to be assigned to the User when the
   /// Invite is accepted. `[]` when none.
   final List<String> rbacGroupIds;
+
   /// Organization role of the User.
   final BetaOrganizationRoleSchema role;
+
   /// Status of the Invite.
   final BetaInviteStatusSchema status;
+
   /// Object type.
   /// For Invites, this is always `"invite"`.
   final BetaInviteSchemaType type;
@@ -73,63 +85,91 @@ class BetaInviteSchema implements SdkJsonModel {
     Object? role = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaInviteSchema(
-    acceptedAt: identical(acceptedAt, sdkOmittedValue) ? this.acceptedAt : acceptedAt as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    invitedAt: identical(invitedAt, sdkOmittedValue) ? this.invitedAt : invitedAt as String,
-    rbacGroupIds: identical(rbacGroupIds, sdkOmittedValue) ? this.rbacGroupIds : rbacGroupIds as List<String>,
-    role: identical(role, sdkOmittedValue) ? this.role : role as BetaOrganizationRoleSchema,
-    status: identical(status, sdkOmittedValue) ? this.status : status as BetaInviteStatusSchema,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaInviteSchemaType,
-  );
+  }) =>
+      BetaInviteSchema(
+        acceptedAt: identical(acceptedAt, sdkOmittedValue)
+            ? this.acceptedAt
+            : acceptedAt as String?,
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        invitedAt: identical(invitedAt, sdkOmittedValue)
+            ? this.invitedAt
+            : invitedAt as String,
+        rbacGroupIds: identical(rbacGroupIds, sdkOmittedValue)
+            ? this.rbacGroupIds
+            : rbacGroupIds as List<String>,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as BetaOrganizationRoleSchema,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as BetaInviteStatusSchema,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaInviteSchemaType,
+      );
 
-  factory BetaInviteSchema.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaInviteSchema(
-    acceptedAt: json['accepted_at'] as String?,
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-    expiresAt: sdkRequired<String>(json['expires_at'] as String?, 'expires_at'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    invitedAt: sdkRequired<String>(json['invited_at'] as String?, 'invited_at'),
-    rbacGroupIds: sdkRequired<List<String>>(
-      (json['rbac_group_ids'] as List?)?.map((e) => e as String).toList(),
-      'rbac_group_ids',
-    ),
-    role: sdkRequired<BetaOrganizationRoleSchema>(
-      json['role'] != null ? BetaOrganizationRoleSchema.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    status: sdkRequired<BetaInviteStatusSchema>(
-      json['status'] != null ? BetaInviteStatusSchema.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    type: sdkRequired<BetaInviteSchemaType>(
-      json['type'] != null ? BetaInviteSchemaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaInviteSchema.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaInviteSchema(
+            acceptedAt: json['accepted_at'] as String?,
+            email: sdkRequired<String>(json['email'] as String?, 'email'),
+            expiresAt: sdkRequired<String>(
+                json['expires_at'] as String?, 'expires_at'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            invitedAt: sdkRequired<String>(
+                json['invited_at'] as String?, 'invited_at'),
+            rbacGroupIds: sdkRequired<List<String>>(
+              (json['rbac_group_ids'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'rbac_group_ids',
+            ),
+            role: sdkRequired<BetaOrganizationRoleSchema>(
+              json['role'] != null
+                  ? BetaOrganizationRoleSchema.fromJson(json['role'] as String)
+                  : null,
+              'role',
+            ),
+            status: sdkRequired<BetaInviteStatusSchema>(
+              json['status'] != null
+                  ? BetaInviteStatusSchema.fromJson(json['status'] as String)
+                  : null,
+              'status',
+            ),
+            type: sdkRequired<BetaInviteSchemaType>(
+              json['type'] != null
+                  ? BetaInviteSchemaType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'accepted_at': acceptedAt,
-    'email': email,
-    'expires_at': expiresAt,
-    'id': id,
-    'invited_at': invitedAt,
-    'rbac_group_ids': rbacGroupIds,
-    'role': role.toJson(),
-    'status': status.toJson(),
-    'type': type.toJson(),
-  };
+        'accepted_at': acceptedAt,
+        'email': email,
+        'expires_at': expiresAt,
+        'id': id,
+        'invited_at': invitedAt,
+        'rbac_group_ids': rbacGroupIds,
+        'role': role.toJson(),
+        'status': status.toJson(),
+        'type': type.toJson(),
+      };
 }
 
 final class BetaInviteStatusSchema {
-
   final String value;
 
   const BetaInviteStatusSchema._(this.value);
 
-  factory BetaInviteStatusSchema.fromJson(String value) => BetaInviteStatusSchema._(value);
+  factory BetaInviteStatusSchema.fromJson(String value) =>
+      BetaInviteStatusSchema._(value);
 
   static const accepted = BetaInviteStatusSchema._('accepted');
   static const deleted = BetaInviteStatusSchema._('deleted');
@@ -138,10 +178,13 @@ final class BetaInviteStatusSchema {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaInviteStatusSchema && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaInviteStatusSchema && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

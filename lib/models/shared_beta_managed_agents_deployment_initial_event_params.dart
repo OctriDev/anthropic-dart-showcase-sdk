@@ -7,57 +7,66 @@ sealed class BetaManagedAgentsDeploymentInitialEventParams extends SdkUnion {
   const BetaManagedAgentsDeploymentInitialEventParams();
   factory BetaManagedAgentsDeploymentInitialEventParams.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaManagedAgentsDeploymentInitialEventParams>(json, [
+      final closest =
+          sdkClosestMember<BetaManagedAgentsDeploymentInitialEventParams>(
+              json, [
         () => BetaManagedAgentsDeploymentInitialEventParamsUserMessage(
-          BetaManagedAgentsUserMessageEventParams.fromJson(json)
-        ),
+            BetaManagedAgentsUserMessageEventParams.fromJson(json)),
         () => BetaManagedAgentsDeploymentInitialEventParamsUserDefineOutcome(
-          BetaManagedAgentsUserDefineOutcomeEventParams.fromJson(json)
-        ),
+            BetaManagedAgentsUserDefineOutcomeEventParams.fromJson(json)),
         () => BetaManagedAgentsDeploymentInitialEventParamsSystemMessage(
-          BetaManagedAgentsSystemMessageEventParams.fromJson(json)
-        ),
+            BetaManagedAgentsSystemMessageEventParams.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "user.message",
-        "user.define_outcome",
-        "system.message",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "user.message",
+          "user.define_outcome",
+          "system.message",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsDeploymentInitialEventParams(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsDeploymentInitialEventParams");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsDeploymentInitialEventParams");
   }
 }
 
 final class BetaManagedAgentsDeploymentInitialEventParamsUserMessage
-  extends BetaManagedAgentsDeploymentInitialEventParams {
+    extends BetaManagedAgentsDeploymentInitialEventParams {
   final BetaManagedAgentsUserMessageEventParams value;
   const BetaManagedAgentsDeploymentInitialEventParamsUserMessage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsDeploymentInitialEventParamsUserDefineOutcome
-  extends BetaManagedAgentsDeploymentInitialEventParams {
+    extends BetaManagedAgentsDeploymentInitialEventParams {
   final BetaManagedAgentsUserDefineOutcomeEventParams value;
-  const BetaManagedAgentsDeploymentInitialEventParamsUserDefineOutcome(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaManagedAgentsDeploymentInitialEventParamsUserDefineOutcome(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsDeploymentInitialEventParamsSystemMessage
-  extends BetaManagedAgentsDeploymentInitialEventParams {
+    extends BetaManagedAgentsDeploymentInitialEventParams {
   final BetaManagedAgentsSystemMessageEventParams value;
   const BetaManagedAgentsDeploymentInitialEventParamsSystemMessage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsDeploymentInitialEventParams] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsDeploymentInitialEventParams extends BetaManagedAgentsDeploymentInitialEventParams {
+final class UnknownBetaManagedAgentsDeploymentInitialEventParams
+    extends BetaManagedAgentsDeploymentInitialEventParams {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsDeploymentInitialEventParams(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

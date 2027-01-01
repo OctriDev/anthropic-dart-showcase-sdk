@@ -6,10 +6,12 @@ part of 'shared_beta_managed_agents.dart';
 /// A user message sent to the session.
 class BetaManagedAgentsDeploymentUserMessageEvent implements SdkJsonModel {
   final BetaManagedAgentsDeploymentUserMessageEventType type;
+
   /// Array of content blocks for the user message.
   final List<BetaManagedAgentsUserContentBlock> content;
 
-  const BetaManagedAgentsDeploymentUserMessageEvent({required this.type, required this.content});
+  const BetaManagedAgentsDeploymentUserMessageEvent(
+      {required this.type, required this.content});
 
   BetaManagedAgentsDeploymentUserMessageEvent Function({
     BetaManagedAgentsDeploymentUserMessageEventType type,
@@ -19,26 +21,39 @@ class BetaManagedAgentsDeploymentUserMessageEvent implements SdkJsonModel {
   BetaManagedAgentsDeploymentUserMessageEvent _copyWith({
     Object? type = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => BetaManagedAgentsDeploymentUserMessageEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsDeploymentUserMessageEventType,
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<BetaManagedAgentsUserContentBlock>,
-  );
+  }) =>
+      BetaManagedAgentsDeploymentUserMessageEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsDeploymentUserMessageEventType,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<BetaManagedAgentsUserContentBlock>,
+      );
 
-  factory BetaManagedAgentsDeploymentUserMessageEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsDeploymentUserMessageEvent(
-    type: sdkRequired<BetaManagedAgentsDeploymentUserMessageEventType>(
-      json['type'] != null ? BetaManagedAgentsDeploymentUserMessageEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    content: sdkRequired<List<BetaManagedAgentsUserContentBlock>>(
-      (json['content'] as List?)?.map((e) => BetaManagedAgentsUserContentBlock.fromJson(e)).toList(),
-      'content',
-    ),
-  ), json);
+  factory BetaManagedAgentsDeploymentUserMessageEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsDeploymentUserMessageEvent(
+            type: sdkRequired<BetaManagedAgentsDeploymentUserMessageEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsDeploymentUserMessageEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            content: sdkRequired<List<BetaManagedAgentsUserContentBlock>>(
+              (json['content'] as List?)
+                  ?.map((e) => BetaManagedAgentsUserContentBlock.fromJson(e))
+                  .toList(),
+              'content',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'content': content.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        'content': content.map((item) => item.toJson()).toList(),
+      };
 }

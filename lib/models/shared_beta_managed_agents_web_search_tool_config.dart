@@ -8,6 +8,7 @@ class BetaManagedAgentsWebSearchToolConfig implements SdkJsonModel {
   final BetaManagedAgentsWebSearchToolConfigType type;
   final BetaManagedAgentsWebSearchToolConfigName name;
   final bool enabled;
+
   /// Permission policy for tool execution.
   final BetaManagedAgentsPermissionPolicy permissionPolicy;
   final List<String>? allowedDomains;
@@ -42,52 +43,84 @@ class BetaManagedAgentsWebSearchToolConfig implements SdkJsonModel {
     Object? allowedDomains = sdkOmittedValue,
     Object? blockedDomains = sdkOmittedValue,
     Object? userLocation = sdkOmittedValue,
-  }) => BetaManagedAgentsWebSearchToolConfig(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsWebSearchToolConfigType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as BetaManagedAgentsWebSearchToolConfigName,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-    permissionPolicy: identical(
-      permissionPolicy,
-      sdkOmittedValue,
-    ) ? this.permissionPolicy : permissionPolicy as BetaManagedAgentsPermissionPolicy,
-    allowedDomains: identical(allowedDomains, sdkOmittedValue) ? this.allowedDomains : allowedDomains as List<String>?,
-    blockedDomains: identical(blockedDomains, sdkOmittedValue) ? this.blockedDomains : blockedDomains as List<String>?,
-    userLocation: identical(
-      userLocation,
-      sdkOmittedValue,
-    ) ? this.userLocation : userLocation as BetaManagedAgentsUserLocation?,
-  );
+  }) =>
+      BetaManagedAgentsWebSearchToolConfig(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsWebSearchToolConfigType,
+        name: identical(name, sdkOmittedValue)
+            ? this.name
+            : name as BetaManagedAgentsWebSearchToolConfigName,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+        permissionPolicy: identical(
+          permissionPolicy,
+          sdkOmittedValue,
+        )
+            ? this.permissionPolicy
+            : permissionPolicy as BetaManagedAgentsPermissionPolicy,
+        allowedDomains: identical(allowedDomains, sdkOmittedValue)
+            ? this.allowedDomains
+            : allowedDomains as List<String>?,
+        blockedDomains: identical(blockedDomains, sdkOmittedValue)
+            ? this.blockedDomains
+            : blockedDomains as List<String>?,
+        userLocation: identical(
+          userLocation,
+          sdkOmittedValue,
+        )
+            ? this.userLocation
+            : userLocation as BetaManagedAgentsUserLocation?,
+      );
 
-  factory BetaManagedAgentsWebSearchToolConfig.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsWebSearchToolConfig(
-    type: sdkRequired<BetaManagedAgentsWebSearchToolConfigType>(
-      json['type'] != null ? BetaManagedAgentsWebSearchToolConfigType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<BetaManagedAgentsWebSearchToolConfigName>(
-      json['name'] != null ? BetaManagedAgentsWebSearchToolConfigName.fromJson(json['name'] as String) : null,
-      'name',
-    ),
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-    permissionPolicy: sdkRequired<BetaManagedAgentsPermissionPolicy>(
-      json['permission_policy'] != null ? BetaManagedAgentsPermissionPolicy.fromJson(json['permission_policy']) : null,
-      'permission_policy',
-    ),
-    allowedDomains: (json['allowed_domains'] as List?)?.map((e) => e as String).toList(),
-    blockedDomains: (json['blocked_domains'] as List?)?.map((e) => e as String).toList(),
-    userLocation: json['user_location'] != null ? BetaManagedAgentsUserLocation.fromJson(
-      json['user_location'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory BetaManagedAgentsWebSearchToolConfig.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsWebSearchToolConfig(
+            type: sdkRequired<BetaManagedAgentsWebSearchToolConfigType>(
+              json['type'] != null
+                  ? BetaManagedAgentsWebSearchToolConfigType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<BetaManagedAgentsWebSearchToolConfigName>(
+              json['name'] != null
+                  ? BetaManagedAgentsWebSearchToolConfigName.fromJson(
+                      json['name'] as String)
+                  : null,
+              'name',
+            ),
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+            permissionPolicy: sdkRequired<BetaManagedAgentsPermissionPolicy>(
+              json['permission_policy'] != null
+                  ? BetaManagedAgentsPermissionPolicy.fromJson(
+                      json['permission_policy'])
+                  : null,
+              'permission_policy',
+            ),
+            allowedDomains: (json['allowed_domains'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            blockedDomains: (json['blocked_domains'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            userLocation: json['user_location'] != null
+                ? BetaManagedAgentsUserLocation.fromJson(
+                    json['user_location'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name.toJson(),
-    'enabled': enabled,
-    'permission_policy': permissionPolicy.toJson(),
-    if (allowedDomains case final value?) 'allowed_domains': value,
-    if (blockedDomains case final value?) 'blocked_domains': value,
-    if (userLocation case final value?) 'user_location': value.toJson(),
-  };
+        'type': type.toJson(),
+        'name': name.toJson(),
+        'enabled': enabled,
+        'permission_policy': permissionPolicy.toJson(),
+        if (allowedDomains case final value?) 'allowed_domains': value,
+        if (blockedDomains case final value?) 'blocked_domains': value,
+        if (userLocation case final value?) 'user_location': value.toJson(),
+      };
 }

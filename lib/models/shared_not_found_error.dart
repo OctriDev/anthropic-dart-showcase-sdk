@@ -9,24 +9,36 @@ class NotFoundError implements SdkJsonModel {
 
   const NotFoundError({required this.message, required this.type});
 
-  NotFoundError Function({String message, NotFoundErrorType type}) get copyWith => _copyWith;
+  NotFoundError Function({String message, NotFoundErrorType type})
+      get copyWith => _copyWith;
 
-  NotFoundError _copyWith({Object? message = sdkOmittedValue, Object? type = sdkOmittedValue}) => NotFoundError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as NotFoundErrorType,
-  );
+  NotFoundError _copyWith(
+          {Object? message = sdkOmittedValue,
+          Object? type = sdkOmittedValue}) =>
+      NotFoundError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as NotFoundErrorType,
+      );
 
-  factory NotFoundError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NotFoundError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    type: sdkRequired<NotFoundErrorType>(
-      json['type'] != null ? NotFoundErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory NotFoundError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      NotFoundError(
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+        type: sdkRequired<NotFoundErrorType>(
+          json['type'] != null
+              ? NotFoundErrorType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    'type': type.toJson(),
-  };
+        'message': message,
+        'type': type.toJson(),
+      };
 }

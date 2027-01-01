@@ -5,15 +5,16 @@ part of '../anthropic.dart';
 
 class BetaOrganizationsUsageReportClaudeCodeNamespace {
   final ClientConfig _config;
-  BetaOrganizationsUsageReportClaudeCodeNamespace(ClientConfig config) : _config = config;
+  BetaOrganizationsUsageReportClaudeCodeNamespace(ClientConfig config)
+      : _config = config;
+
   /// Retrieve daily aggregated usage metrics for Claude Code users. Enables organizations to analyze developer
   /// productivity and build custom dashboards.
-  Future<BetaGetClaudeCodeUsageReportResponse>
-      retrieve(
-          {required String startingAt,
-          int? limit,
-          String? page,
-          RequestOptions? requestOptions}) async {
+  Future<BetaGetClaudeCodeUsageReportResponse> retrieve(
+      {required String startingAt,
+      int? limit,
+      String? page,
+      RequestOptions? requestOptions}) async {
     return claude_code_methods.retrieveBetaOrganizationsUsageReportClaudeCode(
       _config,
       startingAt: startingAt,
@@ -31,7 +32,8 @@ class BetaOrganizationsUsageReportClaudeCodeNamespace {
     String? page,
     RequestOptions? requestOptions,
   }) async* {
-    yield* claude_code_methods.retrieveBetaOrganizationsUsageReportClaudeCodePaginated(
+    yield* claude_code_methods
+        .retrieveBetaOrganizationsUsageReportClaudeCodePaginated(
       _config,
       startingAt: startingAt,
       limit: limit,
@@ -39,5 +41,4 @@ class BetaOrganizationsUsageReportClaudeCodeNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

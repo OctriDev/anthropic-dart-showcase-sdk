@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_sessions_resources.dart' as beta_sessions_resources_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_sessions_resources.dart'
+    as beta_sessions_resources_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,19 +13,20 @@ void main() {
   groupMethodTests('beta_sessions_resources', (config) {
     test('createBetaSessionsResources', () async {
       final example = MethodExample('createBetaSessionsResources');
-      final actual = await beta_sessions_resources_methods.createBetaSessionsResources(
+      final actual =
+          await beta_sessions_resources_methods.createBetaSessionsResources(
         config,
         sessionId: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
         body: BetaManagedAgentsAddSessionResourceParams.fromJson(
-          (example.argument('body') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('body') as Map).cast<String, dynamic>()),
         anthropicBeta: ['anthropic-beta'],
         anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
       );
       example.expectAnswer(actual);
     });
 
-    test('createBetaSessionsResources answers 400 with its declared error body', () async {
+    test('createBetaSessionsResources answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createBetaSessionsResources', '400');
       await example.expectError(
         400,
@@ -31,8 +34,7 @@ void main() {
           config,
           sessionId: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
           body: BetaManagedAgentsAddSessionResourceParams.fromJson(
-            (example.argument('body') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('body') as Map).cast<String, dynamic>()),
           anthropicBeta: ['anthropic-beta'],
           anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
         ),
@@ -41,7 +43,8 @@ void main() {
 
     test('deleteBetaSessionsResources', () async {
       final example = MethodExample('deleteBetaSessionsResources');
-      final actual = await beta_sessions_resources_methods.deleteBetaSessionsResources(
+      final actual =
+          await beta_sessions_resources_methods.deleteBetaSessionsResources(
         config,
         sessionId: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
         resourceId: 'sesrsc_011CZkZBJq5dWxk9fVLNcPht',
@@ -51,7 +54,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteBetaSessionsResources answers 400 with its declared error body', () async {
+    test('deleteBetaSessionsResources answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteBetaSessionsResources', '400');
       await example.expectError(
         400,
@@ -67,7 +71,8 @@ void main() {
 
     test('listBetaSessionsResources', () async {
       final example = MethodExample('listBetaSessionsResources');
-      final actual = await beta_sessions_resources_methods.listBetaSessionsResources(
+      final actual =
+          await beta_sessions_resources_methods.listBetaSessionsResources(
         config,
         sessionId: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
         limit: 1,
@@ -78,7 +83,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listBetaSessionsResources answers 400 with its declared error body', () async {
+    test('listBetaSessionsResources answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listBetaSessionsResources', '400');
       await example.expectError(
         400,
@@ -95,7 +101,8 @@ void main() {
 
     test('retrieveBetaSessionsResources', () async {
       final example = MethodExample('retrieveBetaSessionsResources');
-      final actual = await beta_sessions_resources_methods.retrieveBetaSessionsResources(
+      final actual =
+          await beta_sessions_resources_methods.retrieveBetaSessionsResources(
         config,
         sessionId: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
         resourceId: 'sesrsc_011CZkZBJq5dWxk9fVLNcPht',
@@ -105,7 +112,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaSessionsResources answers 400 with its declared error body', () async {
+    test(
+        'retrieveBetaSessionsResources answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveBetaSessionsResources', '400');
       await example.expectError(
         400,
@@ -121,7 +130,8 @@ void main() {
 
     test('updateBetaSessionsResources', () async {
       final example = MethodExample('updateBetaSessionsResources');
-      final actual = await beta_sessions_resources_methods.updateBetaSessionsResources(
+      final actual =
+          await beta_sessions_resources_methods.updateBetaSessionsResources(
         config,
         sessionId: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
         resourceId: 'sesrsc_011CZkZBJq5dWxk9fVLNcPht',
@@ -132,7 +142,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateBetaSessionsResources answers 400 with its declared error body', () async {
+    test('updateBetaSessionsResources answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateBetaSessionsResources', '400');
       await example.expectError(
         400,

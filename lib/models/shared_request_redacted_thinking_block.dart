@@ -11,28 +11,38 @@ class RequestRedactedThinkingBlock implements SdkJsonModel {
 
   const RequestRedactedThinkingBlock({required this.data, required this.type});
 
-  RequestRedactedThinkingBlock Function({String data, RequestRedactedThinkingBlockType type}) get copyWith => _copyWith;
+  RequestRedactedThinkingBlock Function(
+      {String data,
+      RequestRedactedThinkingBlockType type}) get copyWith => _copyWith;
 
   RequestRedactedThinkingBlock _copyWith({
     Object? data = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RequestRedactedThinkingBlock(
-    data: identical(data, sdkOmittedValue) ? this.data : data as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RequestRedactedThinkingBlockType,
-  );
+  }) =>
+      RequestRedactedThinkingBlock(
+        data: identical(data, sdkOmittedValue) ? this.data : data as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RequestRedactedThinkingBlockType,
+      );
 
   factory RequestRedactedThinkingBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RequestRedactedThinkingBlock(
-    data: sdkRequired<String>(json['data'] as String?, 'data'),
-    type: sdkRequired<RequestRedactedThinkingBlockType>(
-      json['type'] != null ? RequestRedactedThinkingBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          RequestRedactedThinkingBlock(
+            data: sdkRequired<String>(json['data'] as String?, 'data'),
+            type: sdkRequired<RequestRedactedThinkingBlockType>(
+              json['type'] != null
+                  ? RequestRedactedThinkingBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data,
-    'type': type.toJson(),
-  };
+        'data': data,
+        'type': type.toJson(),
+      };
 }

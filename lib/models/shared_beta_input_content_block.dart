@@ -8,65 +8,84 @@ sealed class BetaInputContentBlock extends SdkUnion {
   factory BetaInputContentBlock.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaInputContentBlock>(json, [
-        () => BetaInputContentBlockRequestText(BetaRequestTextBlock.fromJson(json)),
-        () => BetaInputContentBlockRequestImage(BetaRequestImageBlock.fromJson(json)),
-        () => BetaInputContentBlockRequestDocument(BetaRequestDocumentBlock.fromJson(json)),
-        () => BetaInputContentBlockRequestSearchResult(BetaRequestSearchResultBlock.fromJson(json)),
-        () => BetaInputContentBlockRequestThinking(BetaRequestThinkingBlock.fromJson(json)),
-        () => BetaInputContentBlockRequestRedactedThinking(BetaRequestRedactedThinkingBlock.fromJson(json)),
-        () => BetaInputContentBlockRequestToolUse(BetaRequestToolUseBlock.fromJson(json)),
-        () => BetaInputContentBlockRequestToolResult(BetaRequestToolResultBlock.fromJson(json)),
-        () => BetaInputContentBlockRequestServerToolUse(BetaRequestServerToolUseBlock.fromJson(json)),
-        () => BetaInputContentBlockRequestWebSearchToolResult(BetaRequestWebSearchToolResultBlock.fromJson(json)),
-        () => BetaInputContentBlockRequestWebFetchToolResult(BetaRequestWebFetchToolResultBlock.fromJson(json)),
-        () => BetaInputContentBlockRequestAdvisorToolResult(BetaRequestAdvisorToolResultBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestText(
+            BetaRequestTextBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestImage(
+            BetaRequestImageBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestDocument(
+            BetaRequestDocumentBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestSearchResult(
+            BetaRequestSearchResultBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestThinking(
+            BetaRequestThinkingBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestRedactedThinking(
+            BetaRequestRedactedThinkingBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestToolUse(
+            BetaRequestToolUseBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestToolResult(
+            BetaRequestToolResultBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestServerToolUse(
+            BetaRequestServerToolUseBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestWebSearchToolResult(
+            BetaRequestWebSearchToolResultBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestWebFetchToolResult(
+            BetaRequestWebFetchToolResultBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestAdvisorToolResult(
+            BetaRequestAdvisorToolResultBlock.fromJson(json)),
         () => BetaInputContentBlockRequestCodeExecutionToolResult(
-          BetaRequestCodeExecutionToolResultBlock.fromJson(json)
-        ),
+            BetaRequestCodeExecutionToolResultBlock.fromJson(json)),
         () => BetaInputContentBlockRequestBashCodeExecutionToolResult(
-          BetaRequestBashCodeExecutionToolResultBlock.fromJson(json)
-        ),
+            BetaRequestBashCodeExecutionToolResultBlock.fromJson(json)),
         () => BetaInputContentBlockRequestTextEditorCodeExecutionToolResult(
-          BetaRequestTextEditorCodeExecutionToolResultBlock.fromJson(json)
-        ),
-        () => BetaInputContentBlockRequestToolSearchToolResult(BetaRequestToolSearchToolResultBlock.fromJson(json)),
-        () => BetaInputContentBlockRequestMCPToolUse(BetaRequestMCPToolUseBlock.fromJson(json)),
-        () => BetaInputContentBlockRequestMCPToolResult(BetaRequestMCPToolResultBlock.fromJson(json)),
-        () => BetaInputContentBlockRequestContainerUpload(BetaRequestContainerUploadBlock.fromJson(json)),
-        () => BetaInputContentBlockRequestCompaction(BetaRequestCompactionBlock.fromJson(json)),
-        () => BetaInputContentBlockRequestToolAddition(BetaRequestToolAdditionBlock.fromJson(json)),
-        () => BetaInputContentBlockRequestToolRemoval(BetaRequestToolRemovalBlock.fromJson(json)),
-        () => BetaInputContentBlockRequestFallback(BetaRequestFallbackBlock.fromJson(json)),
+            BetaRequestTextEditorCodeExecutionToolResultBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestToolSearchToolResult(
+            BetaRequestToolSearchToolResultBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestMCPToolUse(
+            BetaRequestMCPToolUseBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestMCPToolResult(
+            BetaRequestMCPToolResultBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestContainerUpload(
+            BetaRequestContainerUploadBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestCompaction(
+            BetaRequestCompactionBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestToolAddition(
+            BetaRequestToolAdditionBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestToolRemoval(
+            BetaRequestToolRemovalBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestFallback(
+            BetaRequestFallbackBlock.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "advisor_tool_result",
-        "bash_code_execution_tool_result",
-        "code_execution_tool_result",
-        "compaction",
-        "container_upload",
-        "document",
-        "fallback",
-        "image",
-        "mcp_tool_result",
-        "mcp_tool_use",
-        "redacted_thinking",
-        "search_result",
-        "server_tool_use",
-        "text",
-        "text_editor_code_execution_tool_result",
-        "thinking",
-        "tool_addition",
-        "tool_removal",
-        "tool_result",
-        "tool_search_tool_result",
-        "tool_use",
-        "web_fetch_tool_result",
-        "web_search_tool_result",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "advisor_tool_result",
+          "bash_code_execution_tool_result",
+          "code_execution_tool_result",
+          "compaction",
+          "container_upload",
+          "document",
+          "fallback",
+          "image",
+          "mcp_tool_result",
+          "mcp_tool_use",
+          "redacted_thinking",
+          "search_result",
+          "server_tool_use",
+          "text",
+          "text_editor_code_execution_tool_result",
+          "thinking",
+          "tool_addition",
+          "tool_removal",
+          "tool_result",
+          "tool_search_tool_result",
+          "tool_use",
+          "web_fetch_tool_result",
+          "web_search_tool_result",
+        }.contains(json["type"])) {
       return UnknownBetaInputContentBlock(json);
     }
     throw FormatException("No variant matched for BetaInputContentBlock");
@@ -76,145 +95,188 @@ sealed class BetaInputContentBlock extends SdkUnion {
 final class BetaInputContentBlockRequestText extends BetaInputContentBlock {
   final BetaRequestTextBlock value;
   const BetaInputContentBlockRequestText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaInputContentBlockRequestImage extends BetaInputContentBlock {
   final BetaRequestImageBlock value;
   const BetaInputContentBlockRequestImage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaInputContentBlockRequestDocument extends BetaInputContentBlock {
   final BetaRequestDocumentBlock value;
   const BetaInputContentBlockRequestDocument(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaInputContentBlockRequestSearchResult extends BetaInputContentBlock {
+final class BetaInputContentBlockRequestSearchResult
+    extends BetaInputContentBlock {
   final BetaRequestSearchResultBlock value;
   const BetaInputContentBlockRequestSearchResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaInputContentBlockRequestThinking extends BetaInputContentBlock {
   final BetaRequestThinkingBlock value;
   const BetaInputContentBlockRequestThinking(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaInputContentBlockRequestRedactedThinking extends BetaInputContentBlock {
+final class BetaInputContentBlockRequestRedactedThinking
+    extends BetaInputContentBlock {
   final BetaRequestRedactedThinkingBlock value;
   const BetaInputContentBlockRequestRedactedThinking(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaInputContentBlockRequestToolUse extends BetaInputContentBlock {
   final BetaRequestToolUseBlock value;
   const BetaInputContentBlockRequestToolUse(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaInputContentBlockRequestToolResult extends BetaInputContentBlock {
+final class BetaInputContentBlockRequestToolResult
+    extends BetaInputContentBlock {
   final BetaRequestToolResultBlock value;
   const BetaInputContentBlockRequestToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaInputContentBlockRequestServerToolUse extends BetaInputContentBlock {
+final class BetaInputContentBlockRequestServerToolUse
+    extends BetaInputContentBlock {
   final BetaRequestServerToolUseBlock value;
   const BetaInputContentBlockRequestServerToolUse(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaInputContentBlockRequestWebSearchToolResult extends BetaInputContentBlock {
+final class BetaInputContentBlockRequestWebSearchToolResult
+    extends BetaInputContentBlock {
   final BetaRequestWebSearchToolResultBlock value;
   const BetaInputContentBlockRequestWebSearchToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaInputContentBlockRequestWebFetchToolResult extends BetaInputContentBlock {
+final class BetaInputContentBlockRequestWebFetchToolResult
+    extends BetaInputContentBlock {
   final BetaRequestWebFetchToolResultBlock value;
   const BetaInputContentBlockRequestWebFetchToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaInputContentBlockRequestAdvisorToolResult extends BetaInputContentBlock {
+final class BetaInputContentBlockRequestAdvisorToolResult
+    extends BetaInputContentBlock {
   final BetaRequestAdvisorToolResultBlock value;
   const BetaInputContentBlockRequestAdvisorToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaInputContentBlockRequestCodeExecutionToolResult extends BetaInputContentBlock {
+final class BetaInputContentBlockRequestCodeExecutionToolResult
+    extends BetaInputContentBlock {
   final BetaRequestCodeExecutionToolResultBlock value;
   const BetaInputContentBlockRequestCodeExecutionToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaInputContentBlockRequestBashCodeExecutionToolResult extends BetaInputContentBlock {
+final class BetaInputContentBlockRequestBashCodeExecutionToolResult
+    extends BetaInputContentBlock {
   final BetaRequestBashCodeExecutionToolResultBlock value;
   const BetaInputContentBlockRequestBashCodeExecutionToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaInputContentBlockRequestTextEditorCodeExecutionToolResult extends BetaInputContentBlock {
+final class BetaInputContentBlockRequestTextEditorCodeExecutionToolResult
+    extends BetaInputContentBlock {
   final BetaRequestTextEditorCodeExecutionToolResultBlock value;
-  const BetaInputContentBlockRequestTextEditorCodeExecutionToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaInputContentBlockRequestTextEditorCodeExecutionToolResult(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaInputContentBlockRequestToolSearchToolResult extends BetaInputContentBlock {
+final class BetaInputContentBlockRequestToolSearchToolResult
+    extends BetaInputContentBlock {
   final BetaRequestToolSearchToolResultBlock value;
   const BetaInputContentBlockRequestToolSearchToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaInputContentBlockRequestMCPToolUse extends BetaInputContentBlock {
+final class BetaInputContentBlockRequestMCPToolUse
+    extends BetaInputContentBlock {
   final BetaRequestMCPToolUseBlock value;
   const BetaInputContentBlockRequestMCPToolUse(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaInputContentBlockRequestMCPToolResult extends BetaInputContentBlock {
+final class BetaInputContentBlockRequestMCPToolResult
+    extends BetaInputContentBlock {
   final BetaRequestMCPToolResultBlock value;
   const BetaInputContentBlockRequestMCPToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaInputContentBlockRequestContainerUpload extends BetaInputContentBlock {
+final class BetaInputContentBlockRequestContainerUpload
+    extends BetaInputContentBlock {
   final BetaRequestContainerUploadBlock value;
   const BetaInputContentBlockRequestContainerUpload(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaInputContentBlockRequestCompaction extends BetaInputContentBlock {
+final class BetaInputContentBlockRequestCompaction
+    extends BetaInputContentBlock {
   final BetaRequestCompactionBlock value;
   const BetaInputContentBlockRequestCompaction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaInputContentBlockRequestToolAddition extends BetaInputContentBlock {
+final class BetaInputContentBlockRequestToolAddition
+    extends BetaInputContentBlock {
   final BetaRequestToolAdditionBlock value;
   const BetaInputContentBlockRequestToolAddition(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaInputContentBlockRequestToolRemoval extends BetaInputContentBlock {
+final class BetaInputContentBlockRequestToolRemoval
+    extends BetaInputContentBlock {
   final BetaRequestToolRemovalBlock value;
   const BetaInputContentBlockRequestToolRemoval(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaInputContentBlockRequestFallback extends BetaInputContentBlock {
   final BetaRequestFallbackBlock value;
   const BetaInputContentBlockRequestFallback(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaInputContentBlock] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaInputContentBlock extends BetaInputContentBlock {
   final Map<String, dynamic> raw;
   const UnknownBetaInputContentBlock(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

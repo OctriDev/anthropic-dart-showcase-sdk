@@ -28,66 +28,94 @@ class BetaResponseMCPToolResultBlock implements SdkJsonModel {
     Object? isError = sdkOmittedValue,
     Object? toolUseId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseMCPToolResultBlock(
-    content: identical(content, sdkOmittedValue) ? this.content : content as BetaResponseMCPToolResultBlockContent,
-    isError: identical(isError, sdkOmittedValue) ? this.isError : isError as bool,
-    toolUseId: identical(toolUseId, sdkOmittedValue) ? this.toolUseId : toolUseId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseMCPToolResultBlockType,
-  );
+  }) =>
+      BetaResponseMCPToolResultBlock(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as BetaResponseMCPToolResultBlockContent,
+        isError: identical(isError, sdkOmittedValue)
+            ? this.isError
+            : isError as bool,
+        toolUseId: identical(toolUseId, sdkOmittedValue)
+            ? this.toolUseId
+            : toolUseId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseMCPToolResultBlockType,
+      );
 
   factory BetaResponseMCPToolResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseMCPToolResultBlock(
-    content: sdkRequired<BetaResponseMCPToolResultBlockContent>(
-      json['content'] != null ? BetaResponseMCPToolResultBlockContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    isError: sdkRequired<bool>(json['is_error'] as bool?, 'is_error'),
-    toolUseId: sdkRequired<String>(json['tool_use_id'] as String?, 'tool_use_id'),
-    type: sdkRequired<BetaResponseMCPToolResultBlockType>(
-      json['type'] != null ? BetaResponseMCPToolResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaResponseMCPToolResultBlock(
+            content: sdkRequired<BetaResponseMCPToolResultBlockContent>(
+              json['content'] != null
+                  ? BetaResponseMCPToolResultBlockContent.fromJson(
+                      json['content'])
+                  : null,
+              'content',
+            ),
+            isError: sdkRequired<bool>(json['is_error'] as bool?, 'is_error'),
+            toolUseId: sdkRequired<String>(
+                json['tool_use_id'] as String?, 'tool_use_id'),
+            type: sdkRequired<BetaResponseMCPToolResultBlockType>(
+              json['type'] != null
+                  ? BetaResponseMCPToolResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content.toJson(),
-    'is_error': isError,
-    'tool_use_id': toolUseId,
-    'type': type.toJson(),
-  };
+        'content': content.toJson(),
+        'is_error': isError,
+        'tool_use_id': toolUseId,
+        'type': type.toJson(),
+      };
 }
 
 sealed class BetaResponseMCPToolResultBlockContent extends SdkUnion {
   const BetaResponseMCPToolResultBlockContent();
   factory BetaResponseMCPToolResultBlockContent.fromJson(Object? json) {
-    if (json is String) { return BetaResponseMCPToolResultBlockContentString(json); }
-    if (json is List) {
-      return BetaResponseMCPToolResultBlockContentList(
-        json.map((item) => BetaResponseTextBlock.fromJson(item as Map<String, dynamic>)).toList()
-      );
+    if (json is String) {
+      return BetaResponseMCPToolResultBlockContentString(json);
     }
-    throw FormatException("No variant matched for BetaResponseMCPToolResultBlockContent");
+    if (json is List) {
+      return BetaResponseMCPToolResultBlockContentList(json
+          .map((item) =>
+              BetaResponseTextBlock.fromJson(item as Map<String, dynamic>))
+          .toList());
+    }
+    throw FormatException(
+        "No variant matched for BetaResponseMCPToolResultBlockContent");
   }
 }
 
-final class BetaResponseMCPToolResultBlockContentString extends BetaResponseMCPToolResultBlockContent {
+final class BetaResponseMCPToolResultBlockContentString
+    extends BetaResponseMCPToolResultBlockContent {
   final String value;
   const BetaResponseMCPToolResultBlockContentString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class BetaResponseMCPToolResultBlockContentList extends BetaResponseMCPToolResultBlockContent {
+final class BetaResponseMCPToolResultBlockContentList
+    extends BetaResponseMCPToolResultBlockContent {
   final List<BetaResponseTextBlock> value;
   const BetaResponseMCPToolResultBlockContentList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
 class BetaResponseMCPToolUseBlock implements SdkJsonModel {
   final String id;
   final Map<String, Object?> input;
+
   /// The name of the MCP tool
   final String name;
+
   /// The name of the MCP server
   final String serverName;
   final BetaResponseMCPToolUseBlockType type;
@@ -114,36 +142,51 @@ class BetaResponseMCPToolUseBlock implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? serverName = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseMCPToolUseBlock(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    input: identical(input, sdkOmittedValue) ? this.input : input as Map<String, Object?>,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    serverName: identical(serverName, sdkOmittedValue) ? this.serverName : serverName as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseMCPToolUseBlockType,
-  );
+  }) =>
+      BetaResponseMCPToolUseBlock(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as Map<String, Object?>,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        serverName: identical(serverName, sdkOmittedValue)
+            ? this.serverName
+            : serverName as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseMCPToolUseBlockType,
+      );
 
-  factory BetaResponseMCPToolUseBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaResponseMCPToolUseBlock(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    input: sdkRequired<Map<String, Object?>>(
-      json['input'] == null
-        ? null
-        : Map<String, dynamic>.from(json['input'] as Map).map((key, value) => MapEntry(key, value)),
-      'input',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    serverName: sdkRequired<String>(json['server_name'] as String?, 'server_name'),
-    type: sdkRequired<BetaResponseMCPToolUseBlockType>(
-      json['type'] != null ? BetaResponseMCPToolUseBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponseMCPToolUseBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseMCPToolUseBlock(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            input: sdkRequired<Map<String, Object?>>(
+              json['input'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['input'] as Map)
+                      .map((key, value) => MapEntry(key, value)),
+              'input',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            serverName: sdkRequired<String>(
+                json['server_name'] as String?, 'server_name'),
+            type: sdkRequired<BetaResponseMCPToolUseBlockType>(
+              json['type'] != null
+                  ? BetaResponseMCPToolUseBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'input': input,
-    'name': name,
-    'server_name': serverName,
-    'type': type.toJson(),
-  };
+        'id': id,
+        'input': input,
+        'name': name,
+        'server_name': serverName,
+        'type': type.toJson(),
+      };
 }

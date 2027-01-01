@@ -17,14 +17,17 @@ part of 'shared_beta_request_fallback.dart';
 class BetaRequestFallbackBlock implements SdkJsonModel {
   /// Identifies one hop of a fallback transition.
   final BetaRequestFallbackHopInfo from;
+
   /// Identifies one hop of a fallback transition.
   final BetaRequestFallbackHopInfo to;
+
   /// The response block's `trigger`, echoed verbatim. Accepted and ignored by the server; any object or `null` is
   /// allowed.
   final dynamic trigger;
   final BetaRequestFallbackBlockType type;
 
-  const BetaRequestFallbackBlock({required this.from, required this.to, this.trigger, required this.type});
+  const BetaRequestFallbackBlock(
+      {required this.from, required this.to, this.trigger, required this.type});
 
   BetaRequestFallbackBlock Function({
     BetaRequestFallbackHopInfo from,
@@ -38,36 +41,57 @@ class BetaRequestFallbackBlock implements SdkJsonModel {
     Object? to = sdkOmittedValue,
     Object? trigger = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestFallbackBlock(
-    from: identical(from, sdkOmittedValue) ? this.from : from as BetaRequestFallbackHopInfo,
-    to: identical(to, sdkOmittedValue) ? this.to : to as BetaRequestFallbackHopInfo,
-    trigger: identical(trigger, sdkOmittedValue) ? this.trigger : trigger as dynamic,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestFallbackBlockType,
-  );
+  }) =>
+      BetaRequestFallbackBlock(
+        from: identical(from, sdkOmittedValue)
+            ? this.from
+            : from as BetaRequestFallbackHopInfo,
+        to: identical(to, sdkOmittedValue)
+            ? this.to
+            : to as BetaRequestFallbackHopInfo,
+        trigger: identical(trigger, sdkOmittedValue)
+            ? this.trigger
+            : trigger as dynamic,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestFallbackBlockType,
+      );
 
-  factory BetaRequestFallbackBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRequestFallbackBlock(
-    from: sdkRequired<BetaRequestFallbackHopInfo>(
-      json['from'] != null ? BetaRequestFallbackHopInfo.fromJson(json['from'] as Map<String, dynamic>) : null,
-      'from',
-    ),
-    to: sdkRequired<BetaRequestFallbackHopInfo>(
-      json['to'] != null ? BetaRequestFallbackHopInfo.fromJson(json['to'] as Map<String, dynamic>) : null,
-      'to',
-    ),
-    trigger: json['trigger'],
-    type: sdkRequired<BetaRequestFallbackBlockType>(
-      json['type'] != null ? BetaRequestFallbackBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRequestFallbackBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestFallbackBlock(
+            from: sdkRequired<BetaRequestFallbackHopInfo>(
+              json['from'] != null
+                  ? BetaRequestFallbackHopInfo.fromJson(
+                      json['from'] as Map<String, dynamic>)
+                  : null,
+              'from',
+            ),
+            to: sdkRequired<BetaRequestFallbackHopInfo>(
+              json['to'] != null
+                  ? BetaRequestFallbackHopInfo.fromJson(
+                      json['to'] as Map<String, dynamic>)
+                  : null,
+              'to',
+            ),
+            trigger: json['trigger'],
+            type: sdkRequired<BetaRequestFallbackBlockType>(
+              json['type'] != null
+                  ? BetaRequestFallbackBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from.toJson(),
-    'to': to.toJson(),
-    if (trigger case final value?) 'trigger': value,
-    'type': type.toJson(),
-  };
+        'from': from.toJson(),
+        'to': to.toJson(),
+        if (trigger case final value?) 'trigger': value,
+        'type': type.toJson(),
+      };
 }
 
 /// Identifies one hop of a fallback transition.
@@ -80,16 +104,24 @@ class BetaRequestFallbackHopInfo implements SdkJsonModel {
 
   BetaRequestFallbackHopInfo Function({Model model}) get copyWith => _copyWith;
 
-  BetaRequestFallbackHopInfo _copyWith({Object? model = sdkOmittedValue}) => BetaRequestFallbackHopInfo(
-    model: identical(model, sdkOmittedValue) ? this.model : model as Model,
-  );
+  BetaRequestFallbackHopInfo _copyWith({Object? model = sdkOmittedValue}) =>
+      BetaRequestFallbackHopInfo(
+        model: identical(model, sdkOmittedValue) ? this.model : model as Model,
+      );
 
-  factory BetaRequestFallbackHopInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRequestFallbackHopInfo(
-    model: sdkRequired<Model>(json['model'] != null ? Model.fromJson(json['model'] as String) : null, 'model'),
-  ), json);
+  factory BetaRequestFallbackHopInfo.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRequestFallbackHopInfo(
+            model: sdkRequired<Model>(
+                json['model'] != null
+                    ? Model.fromJson(json['model'] as String)
+                    : null,
+                'model'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'model': model.toJson(),
-  };
+        'model': model.toJson(),
+      };
 }

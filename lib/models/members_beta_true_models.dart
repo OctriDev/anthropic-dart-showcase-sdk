@@ -9,30 +9,37 @@ class BetaAddRbacGroupMemberParams implements SdkJsonModel {
 
   const BetaAddRbacGroupMemberParams({required this.userId});
 
-  BetaAddRbacGroupMemberParams Function({String userId}) get copyWith => _copyWith;
+  BetaAddRbacGroupMemberParams Function({String userId}) get copyWith =>
+      _copyWith;
 
-  BetaAddRbacGroupMemberParams _copyWith({Object? userId = sdkOmittedValue}) => BetaAddRbacGroupMemberParams(
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String,
-  );
+  BetaAddRbacGroupMemberParams _copyWith({Object? userId = sdkOmittedValue}) =>
+      BetaAddRbacGroupMemberParams(
+        userId:
+            identical(userId, sdkOmittedValue) ? this.userId : userId as String,
+      );
 
   factory BetaAddRbacGroupMemberParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAddRbacGroupMemberParams(
-    userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
-  ), json);
+      sdkKeepRawJson(
+          BetaAddRbacGroupMemberParams(
+            userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'user_id': userId,
-  };
+        'user_id': userId,
+      };
 }
 
 class BetaCreateWorkspaceMemberParams implements SdkJsonModel {
   /// ID of the User.
   final String userId;
+
   /// Role of the new Workspace Member. Cannot be `workspace_billing`.
   final BetaNoBillingWorkspaceRoleSchema workspaceRole;
 
-  const BetaCreateWorkspaceMemberParams({required this.userId, required this.workspaceRole});
+  const BetaCreateWorkspaceMemberParams(
+      {required this.userId, required this.workspaceRole});
 
   BetaCreateWorkspaceMemberParams Function({
     String userId,
@@ -42,38 +49,48 @@ class BetaCreateWorkspaceMemberParams implements SdkJsonModel {
   BetaCreateWorkspaceMemberParams _copyWith({
     Object? userId = sdkOmittedValue,
     Object? workspaceRole = sdkOmittedValue,
-  }) => BetaCreateWorkspaceMemberParams(
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String,
-    workspaceRole: identical(
-      workspaceRole,
-      sdkOmittedValue,
-    ) ? this.workspaceRole : workspaceRole as BetaNoBillingWorkspaceRoleSchema,
-  );
+  }) =>
+      BetaCreateWorkspaceMemberParams(
+        userId:
+            identical(userId, sdkOmittedValue) ? this.userId : userId as String,
+        workspaceRole: identical(
+          workspaceRole,
+          sdkOmittedValue,
+        )
+            ? this.workspaceRole
+            : workspaceRole as BetaNoBillingWorkspaceRoleSchema,
+      );
 
   factory BetaCreateWorkspaceMemberParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaCreateWorkspaceMemberParams(
-    userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
-    workspaceRole: sdkRequired<BetaNoBillingWorkspaceRoleSchema>(
-      json['workspace_role'] != null
-        ? BetaNoBillingWorkspaceRoleSchema.fromJson(json['workspace_role'] as String)
-        : null,
-      'workspace_role',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaCreateWorkspaceMemberParams(
+            userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
+            workspaceRole: sdkRequired<BetaNoBillingWorkspaceRoleSchema>(
+              json['workspace_role'] != null
+                  ? BetaNoBillingWorkspaceRoleSchema.fromJson(
+                      json['workspace_role'] as String)
+                  : null,
+              'workspace_role',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'user_id': userId,
-    'workspace_role': workspaceRole.toJson(),
-  };
+        'user_id': userId,
+        'workspace_role': workspaceRole.toJson(),
+      };
 }
 
 class BetaListResponseWorkspaceMemberSchema implements SdkJsonModel {
   final List<BetaWorkspaceMemberSchema> data;
+
   /// First ID in the `data` list. Can be used as the `before_id` for the previous page.
   final String? firstId;
+
   /// Indicates if there are more results in the requested page direction.
   final bool hasMore;
+
   /// Last ID in the `data` list. Can be used as the `after_id` for the next page.
   final String? lastId;
 
@@ -96,43 +113,62 @@ class BetaListResponseWorkspaceMemberSchema implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
-  }) => BetaListResponseWorkspaceMemberSchema(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaWorkspaceMemberSchema>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-  );
+  }) =>
+      BetaListResponseWorkspaceMemberSchema(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaWorkspaceMemberSchema>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+      );
 
-  factory BetaListResponseWorkspaceMemberSchema.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaListResponseWorkspaceMemberSchema(
-    data: sdkRequired<List<BetaWorkspaceMemberSchema>>(
-      (json['data'] as List?)?.map((e) => BetaWorkspaceMemberSchema.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: json['first_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-    lastId: json['last_id'] as String?,
-  ), json);
+  factory BetaListResponseWorkspaceMemberSchema.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaListResponseWorkspaceMemberSchema(
+            data: sdkRequired<List<BetaWorkspaceMemberSchema>>(
+              (json['data'] as List?)
+                  ?.map((e) => BetaWorkspaceMemberSchema.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId: json['first_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+            lastId: json['last_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'has_more': hasMore,
-    'last_id': lastId,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'has_more': hasMore,
+        'last_id': lastId,
+      };
 }
 
 class BetaRbacGroupMember implements SdkJsonModel {
   /// RFC 3339 timestamp of when the User was added to the RBAC Group.
   final String createdAt;
+
   /// Email of the User.
   final String email;
+
   /// ID of the RBAC Group.
   final String groupId;
+
   /// Object type.
   /// For RBAC Group Members, this is always `"rbac_group_member"`.
   final BetaRbacGroupMemberType type;
+
   /// ID of the User.
   final String userId;
 
@@ -158,43 +194,61 @@ class BetaRbacGroupMember implements SdkJsonModel {
     Object? groupId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? userId = sdkOmittedValue,
-  }) => BetaRbacGroupMember(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-    groupId: identical(groupId, sdkOmittedValue) ? this.groupId : groupId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRbacGroupMemberType,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String,
-  );
+  }) =>
+      BetaRbacGroupMember(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+        groupId: identical(groupId, sdkOmittedValue)
+            ? this.groupId
+            : groupId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRbacGroupMemberType,
+        userId:
+            identical(userId, sdkOmittedValue) ? this.userId : userId as String,
+      );
 
-  factory BetaRbacGroupMember.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRbacGroupMember(
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-    groupId: sdkRequired<String>(json['group_id'] as String?, 'group_id'),
-    type: sdkRequired<BetaRbacGroupMemberType>(
-      json['type'] != null ? BetaRbacGroupMemberType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
-  ), json);
+  factory BetaRbacGroupMember.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRbacGroupMember(
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            email: sdkRequired<String>(json['email'] as String?, 'email'),
+            groupId:
+                sdkRequired<String>(json['group_id'] as String?, 'group_id'),
+            type: sdkRequired<BetaRbacGroupMemberType>(
+              json['type'] != null
+                  ? BetaRbacGroupMemberType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'email': email,
-    'group_id': groupId,
-    'type': type.toJson(),
-    'user_id': userId,
-  };
+        'created_at': createdAt,
+        'email': email,
+        'group_id': groupId,
+        'type': type.toJson(),
+        'user_id': userId,
+      };
 }
 
 class BetaRbacGroupMemberList implements SdkJsonModel {
   final List<BetaRbacGroupMember> data;
+
   /// Indicates if there are more results in the requested page direction.
   final bool hasMore;
+
   /// Token to provide in as `page` in the subsequent request to retrieve the next page of data.
   final String? nextPage;
 
-  const BetaRbacGroupMemberList({required this.data, required this.hasMore, required this.nextPage});
+  const BetaRbacGroupMemberList(
+      {required this.data, required this.hasMore, required this.nextPage});
 
   BetaRbacGroupMemberList Function({
     List<BetaRbacGroupMember> data,
@@ -206,25 +260,38 @@ class BetaRbacGroupMemberList implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaRbacGroupMemberList(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaRbacGroupMember>,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaRbacGroupMemberList(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaRbacGroupMember>,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaRbacGroupMemberList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRbacGroupMemberList(
-    data: sdkRequired<List<BetaRbacGroupMember>>(
-      (json['data'] as List?)?.map((e) => BetaRbacGroupMember.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaRbacGroupMemberList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRbacGroupMemberList(
+            data: sdkRequired<List<BetaRbacGroupMember>>(
+              (json['data'] as List?)
+                  ?.map((e) =>
+                      BetaRbacGroupMember.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'has_more': hasMore,
-    'next_page': nextPage,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'has_more': hasMore,
+        'next_page': nextPage,
+      };
 }

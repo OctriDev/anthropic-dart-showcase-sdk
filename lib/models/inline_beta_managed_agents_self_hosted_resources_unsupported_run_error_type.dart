@@ -7,16 +7,23 @@ part of 'inline.dart';
 enum BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorType {
   selfHostedResourcesUnsupportedError;
 
-  static BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorType fromJson(String value) {
+  static BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorType fromJson(
+      String value) {
     switch (value) {
-      case 'self_hosted_resources_unsupported_error': return BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorType.selfHostedResourcesUnsupportedError;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorType: $value');
+      case 'self_hosted_resources_unsupported_error':
+        return BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorType
+            .selfHostedResourcesUnsupportedError;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorType.selfHostedResourcesUnsupportedError: return 'self_hosted_resources_unsupported_error';
+      case BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorType
+            .selfHostedResourcesUnsupportedError:
+        return 'self_hosted_resources_unsupported_error';
     }
   }
 
@@ -29,14 +36,18 @@ enum BetaManagedAgentsServiceAccountActorType {
 
   static BetaManagedAgentsServiceAccountActorType fromJson(String value) {
     switch (value) {
-      case 'service_account_actor': return BetaManagedAgentsServiceAccountActorType.serviceAccountActor;
-      default: throw ArgumentError('Unknown BetaManagedAgentsServiceAccountActorType: $value');
+      case 'service_account_actor':
+        return BetaManagedAgentsServiceAccountActorType.serviceAccountActor;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsServiceAccountActorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsServiceAccountActorType.serviceAccountActor: return 'service_account_actor';
+      case BetaManagedAgentsServiceAccountActorType.serviceAccountActor:
+        return 'service_account_actor';
     }
   }
 
@@ -45,23 +56,26 @@ enum BetaManagedAgentsServiceAccountActorType {
 }
 
 final class BetaManagedAgentsSessionType {
-
   final String value;
 
   const BetaManagedAgentsSessionType._(this.value);
 
-  factory BetaManagedAgentsSessionType.fromJson(String value) => BetaManagedAgentsSessionType._(value);
+  factory BetaManagedAgentsSessionType.fromJson(String value) =>
+      BetaManagedAgentsSessionType._(value);
 
   static const session = BetaManagedAgentsSessionType._('session');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaManagedAgentsSessionType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaManagedAgentsSessionType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum BetaManagedAgentsSessionActorType {
@@ -69,14 +83,18 @@ enum BetaManagedAgentsSessionActorType {
 
   static BetaManagedAgentsSessionActorType fromJson(String value) {
     switch (value) {
-      case 'session_actor': return BetaManagedAgentsSessionActorType.sessionActor;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSessionActorType: $value');
+      case 'session_actor':
+        return BetaManagedAgentsSessionActorType.sessionActor;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionActorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionActorType.sessionActor: return 'session_actor';
+      case BetaManagedAgentsSessionActorType.sessionActor:
+        return 'session_actor';
     }
   }
 
@@ -85,23 +103,26 @@ enum BetaManagedAgentsSessionActorType {
 }
 
 final class BetaManagedAgentsSessionAgentType {
-
   final String value;
 
   const BetaManagedAgentsSessionAgentType._(this.value);
 
-  factory BetaManagedAgentsSessionAgentType.fromJson(String value) => BetaManagedAgentsSessionAgentType._(value);
+  factory BetaManagedAgentsSessionAgentType.fromJson(String value) =>
+      BetaManagedAgentsSessionAgentType._(value);
 
   static const agent = BetaManagedAgentsSessionAgentType._('agent');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaManagedAgentsSessionAgentType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaManagedAgentsSessionAgentType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum BetaManagedAgentsSessionBudgetReachedType {
@@ -109,14 +130,18 @@ enum BetaManagedAgentsSessionBudgetReachedType {
 
   static BetaManagedAgentsSessionBudgetReachedType fromJson(String value) {
     switch (value) {
-      case 'budget_reached': return BetaManagedAgentsSessionBudgetReachedType.budgetReached;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSessionBudgetReachedType: $value');
+      case 'budget_reached':
+        return BetaManagedAgentsSessionBudgetReachedType.budgetReached;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionBudgetReachedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionBudgetReachedType.budgetReached: return 'budget_reached';
+      case BetaManagedAgentsSessionBudgetReachedType.budgetReached:
+        return 'budget_reached';
     }
   }
 
@@ -127,16 +152,23 @@ enum BetaManagedAgentsSessionBudgetReachedType {
 enum BetaManagedAgentsSessionCreationRejectedRunErrorType {
   sessionCreationRejectedError;
 
-  static BetaManagedAgentsSessionCreationRejectedRunErrorType fromJson(String value) {
+  static BetaManagedAgentsSessionCreationRejectedRunErrorType fromJson(
+      String value) {
     switch (value) {
-      case 'session_creation_rejected_error': return BetaManagedAgentsSessionCreationRejectedRunErrorType.sessionCreationRejectedError;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSessionCreationRejectedRunErrorType: $value');
+      case 'session_creation_rejected_error':
+        return BetaManagedAgentsSessionCreationRejectedRunErrorType
+            .sessionCreationRejectedError;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionCreationRejectedRunErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionCreationRejectedRunErrorType.sessionCreationRejectedError: return 'session_creation_rejected_error';
+      case BetaManagedAgentsSessionCreationRejectedRunErrorType
+            .sessionCreationRejectedError:
+        return 'session_creation_rejected_error';
     }
   }
 
@@ -149,14 +181,18 @@ enum BetaManagedAgentsSessionDeletedEventType {
 
   static BetaManagedAgentsSessionDeletedEventType fromJson(String value) {
     switch (value) {
-      case 'session.deleted': return BetaManagedAgentsSessionDeletedEventType.sessionDeleted;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSessionDeletedEventType: $value');
+      case 'session.deleted':
+        return BetaManagedAgentsSessionDeletedEventType.sessionDeleted;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionDeletedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionDeletedEventType.sessionDeleted: return 'session.deleted';
+      case BetaManagedAgentsSessionDeletedEventType.sessionDeleted:
+        return 'session.deleted';
     }
   }
 
@@ -169,14 +205,18 @@ enum BetaManagedAgentsSessionEndTurnType {
 
   static BetaManagedAgentsSessionEndTurnType fromJson(String value) {
     switch (value) {
-      case 'end_turn': return BetaManagedAgentsSessionEndTurnType.endTurn;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSessionEndTurnType: $value');
+      case 'end_turn':
+        return BetaManagedAgentsSessionEndTurnType.endTurn;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionEndTurnType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionEndTurnType.endTurn: return 'end_turn';
+      case BetaManagedAgentsSessionEndTurnType.endTurn:
+        return 'end_turn';
     }
   }
 
@@ -189,14 +229,18 @@ enum BetaManagedAgentsSessionErrorEventType {
 
   static BetaManagedAgentsSessionErrorEventType fromJson(String value) {
     switch (value) {
-      case 'session.error': return BetaManagedAgentsSessionErrorEventType.sessionError;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSessionErrorEventType: $value');
+      case 'session.error':
+        return BetaManagedAgentsSessionErrorEventType.sessionError;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionErrorEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionErrorEventType.sessionError: return 'session.error';
+      case BetaManagedAgentsSessionErrorEventType.sessionError:
+        return 'session.error';
     }
   }
 
@@ -207,16 +251,21 @@ enum BetaManagedAgentsSessionErrorEventType {
 enum BetaManagedAgentsSessionMultiagentCoordinatorType {
   coordinator;
 
-  static BetaManagedAgentsSessionMultiagentCoordinatorType fromJson(String value) {
+  static BetaManagedAgentsSessionMultiagentCoordinatorType fromJson(
+      String value) {
     switch (value) {
-      case 'coordinator': return BetaManagedAgentsSessionMultiagentCoordinatorType.coordinator;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSessionMultiagentCoordinatorType: $value');
+      case 'coordinator':
+        return BetaManagedAgentsSessionMultiagentCoordinatorType.coordinator;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionMultiagentCoordinatorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionMultiagentCoordinatorType.coordinator: return 'coordinator';
+      case BetaManagedAgentsSessionMultiagentCoordinatorType.coordinator:
+        return 'coordinator';
     }
   }
 
@@ -227,16 +276,23 @@ enum BetaManagedAgentsSessionMultiagentCoordinatorType {
 enum BetaManagedAgentsSessionRateLimitedRunErrorType {
   sessionRateLimitedError;
 
-  static BetaManagedAgentsSessionRateLimitedRunErrorType fromJson(String value) {
+  static BetaManagedAgentsSessionRateLimitedRunErrorType fromJson(
+      String value) {
     switch (value) {
-      case 'session_rate_limited_error': return BetaManagedAgentsSessionRateLimitedRunErrorType.sessionRateLimitedError;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSessionRateLimitedRunErrorType: $value');
+      case 'session_rate_limited_error':
+        return BetaManagedAgentsSessionRateLimitedRunErrorType
+            .sessionRateLimitedError;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionRateLimitedRunErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionRateLimitedRunErrorType.sessionRateLimitedError: return 'session_rate_limited_error';
+      case BetaManagedAgentsSessionRateLimitedRunErrorType
+            .sessionRateLimitedError:
+        return 'session_rate_limited_error';
     }
   }
 
@@ -249,14 +305,18 @@ enum BetaManagedAgentsSessionRequiresActionType {
 
   static BetaManagedAgentsSessionRequiresActionType fromJson(String value) {
     switch (value) {
-      case 'requires_action': return BetaManagedAgentsSessionRequiresActionType.requiresAction;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSessionRequiresActionType: $value');
+      case 'requires_action':
+        return BetaManagedAgentsSessionRequiresActionType.requiresAction;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionRequiresActionType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionRequiresActionType.requiresAction: return 'requires_action';
+      case BetaManagedAgentsSessionRequiresActionType.requiresAction:
+        return 'requires_action';
     }
   }
 
@@ -267,18 +327,23 @@ enum BetaManagedAgentsSessionRequiresActionType {
 enum BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorType {
   sessionResourceNotFoundError;
 
-  static BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorType fromJson(String value) {
+  static BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorType
+      fromJson(String value) {
     switch (value) {
-      case 'session_resource_not_found_error': return BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorType.sessionResourceNotFoundError;
-      default: throw ArgumentError(
-        'Unknown BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorType: $value'
-      );
+      case 'session_resource_not_found_error':
+        return BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorType
+            .sessionResourceNotFoundError;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorType.sessionResourceNotFoundError: return 'session_resource_not_found_error';
+      case BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorType
+            .sessionResourceNotFoundError:
+        return 'session_resource_not_found_error';
     }
   }
 

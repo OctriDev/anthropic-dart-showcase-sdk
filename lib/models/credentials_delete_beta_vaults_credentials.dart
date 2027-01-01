@@ -6,10 +6,12 @@ part of 'credentials.dart';
 /// Confirmation of a deleted credential.
 class BetaManagedAgentsDeletedCredential implements SdkJsonModel {
   final BetaManagedAgentsDeletedCredentialType type;
+
   /// Unique identifier of the deleted credential.
   final String id;
 
-  const BetaManagedAgentsDeletedCredential({required this.type, required this.id});
+  const BetaManagedAgentsDeletedCredential(
+      {required this.type, required this.id});
 
   BetaManagedAgentsDeletedCredential Function({
     BetaManagedAgentsDeletedCredentialType type,
@@ -19,23 +21,32 @@ class BetaManagedAgentsDeletedCredential implements SdkJsonModel {
   BetaManagedAgentsDeletedCredential _copyWith({
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => BetaManagedAgentsDeletedCredential(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsDeletedCredentialType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  }) =>
+      BetaManagedAgentsDeletedCredential(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsDeletedCredentialType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory BetaManagedAgentsDeletedCredential.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsDeletedCredential(
-    type: sdkRequired<BetaManagedAgentsDeletedCredentialType>(
-      json['type'] != null ? BetaManagedAgentsDeletedCredentialType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory BetaManagedAgentsDeletedCredential.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsDeletedCredential(
+            type: sdkRequired<BetaManagedAgentsDeletedCredentialType>(
+              json['type'] != null
+                  ? BetaManagedAgentsDeletedCredentialType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-  };
+        'type': type.toJson(),
+        'id': id,
+      };
 }

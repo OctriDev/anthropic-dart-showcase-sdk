@@ -11,14 +11,17 @@ enum FileDeleteResponseType {
 
   static FileDeleteResponseType fromJson(String value) {
     switch (value) {
-      case 'file_deleted': return FileDeleteResponseType.fileDeleted;
-      default: throw ArgumentError('Unknown FileDeleteResponseType: $value');
+      case 'file_deleted':
+        return FileDeleteResponseType.fileDeleted;
+      default:
+        throw ArgumentError('Unknown FileDeleteResponseType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case FileDeleteResponseType.fileDeleted: return 'file_deleted';
+      case FileDeleteResponseType.fileDeleted:
+        return 'file_deleted';
     }
   }
 
@@ -31,14 +34,17 @@ enum FileDocumentSourceType {
 
   static FileDocumentSourceType fromJson(String value) {
     switch (value) {
-      case 'file': return FileDocumentSourceType.file;
-      default: throw ArgumentError('Unknown FileDocumentSourceType: $value');
+      case 'file':
+        return FileDocumentSourceType.file;
+      default:
+        throw ArgumentError('Unknown FileDocumentSourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case FileDocumentSourceType.file: return 'file';
+      case FileDocumentSourceType.file:
+        return 'file';
     }
   }
 
@@ -51,14 +57,17 @@ enum FileImageSourceType {
 
   static FileImageSourceType fromJson(String value) {
     switch (value) {
-      case 'file': return FileImageSourceType.file;
-      default: throw ArgumentError('Unknown FileImageSourceType: $value');
+      case 'file':
+        return FileImageSourceType.file;
+      default:
+        throw ArgumentError('Unknown FileImageSourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case FileImageSourceType.file: return 'file';
+      case FileImageSourceType.file:
+        return 'file';
     }
   }
 
@@ -73,14 +82,17 @@ enum FileMetadataSchemaType {
 
   static FileMetadataSchemaType fromJson(String value) {
     switch (value) {
-      case 'file': return FileMetadataSchemaType.file;
-      default: throw ArgumentError('Unknown FileMetadataSchemaType: $value');
+      case 'file':
+        return FileMetadataSchemaType.file;
+      default:
+        throw ArgumentError('Unknown FileMetadataSchemaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case FileMetadataSchemaType.file: return 'file';
+      case FileMetadataSchemaType.file:
+        return 'file';
     }
   }
 
@@ -93,14 +105,17 @@ enum GatewayTimeoutErrorType {
 
   static GatewayTimeoutErrorType fromJson(String value) {
     switch (value) {
-      case 'timeout_error': return GatewayTimeoutErrorType.timeoutError;
-      default: throw ArgumentError('Unknown GatewayTimeoutErrorType: $value');
+      case 'timeout_error':
+        return GatewayTimeoutErrorType.timeoutError;
+      default:
+        throw ArgumentError('Unknown GatewayTimeoutErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case GatewayTimeoutErrorType.timeoutError: return 'timeout_error';
+      case GatewayTimeoutErrorType.timeoutError:
+        return 'timeout_error';
     }
   }
 
@@ -113,14 +128,17 @@ enum InputJsonContentBlockDeltaType {
 
   static InputJsonContentBlockDeltaType fromJson(String value) {
     switch (value) {
-      case 'input_json_delta': return InputJsonContentBlockDeltaType.inputJsonDelta;
-      default: throw ArgumentError('Unknown InputJsonContentBlockDeltaType: $value');
+      case 'input_json_delta':
+        return InputJsonContentBlockDeltaType.inputJsonDelta;
+      default:
+        throw ArgumentError('Unknown InputJsonContentBlockDeltaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case InputJsonContentBlockDeltaType.inputJsonDelta: return 'input_json_delta';
+      case InputJsonContentBlockDeltaType.inputJsonDelta:
+        return 'input_json_delta';
     }
   }
 
@@ -129,7 +147,6 @@ enum InputJsonContentBlockDeltaType {
 }
 
 final class InputMessageRole {
-
   final String value;
 
   const InputMessageRole._(this.value);
@@ -142,12 +159,15 @@ final class InputMessageRole {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is InputMessageRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is InputMessageRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum InputSchemaType {
@@ -155,14 +175,17 @@ enum InputSchemaType {
 
   static InputSchemaType fromJson(String value) {
     switch (value) {
-      case 'object': return InputSchemaType.object;
-      default: throw ArgumentError('Unknown InputSchemaType: $value');
+      case 'object':
+        return InputSchemaType.object;
+      default:
+        throw ArgumentError('Unknown InputSchemaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case InputSchemaType.object: return 'object';
+      case InputSchemaType.object:
+        return 'object';
     }
   }
 
@@ -175,14 +198,17 @@ enum InvalidRequestErrorType {
 
   static InvalidRequestErrorType fromJson(String value) {
     switch (value) {
-      case 'invalid_request_error': return InvalidRequestErrorType.invalidRequestError;
-      default: throw ArgumentError('Unknown InvalidRequestErrorType: $value');
+      case 'invalid_request_error':
+        return InvalidRequestErrorType.invalidRequestError;
+      default:
+        throw ArgumentError('Unknown InvalidRequestErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case InvalidRequestErrorType.invalidRequestError: return 'invalid_request_error';
+      case InvalidRequestErrorType.invalidRequestError:
+        return 'invalid_request_error';
     }
   }
 
@@ -195,14 +221,17 @@ enum JsonOutputFormatType {
 
   static JsonOutputFormatType fromJson(String value) {
     switch (value) {
-      case 'json_schema': return JsonOutputFormatType.jsonSchema;
-      default: throw ArgumentError('Unknown JsonOutputFormatType: $value');
+      case 'json_schema':
+        return JsonOutputFormatType.jsonSchema;
+      default:
+        throw ArgumentError('Unknown JsonOutputFormatType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case JsonOutputFormatType.jsonSchema: return 'json_schema';
+      case JsonOutputFormatType.jsonSchema:
+        return 'json_schema';
     }
   }
 
@@ -217,14 +246,17 @@ enum MemoryTool20250818Name {
 
   static MemoryTool20250818Name fromJson(String value) {
     switch (value) {
-      case 'memory': return MemoryTool20250818Name.memory;
-      default: throw ArgumentError('Unknown MemoryTool20250818Name: $value');
+      case 'memory':
+        return MemoryTool20250818Name.memory;
+      default:
+        throw ArgumentError('Unknown MemoryTool20250818Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MemoryTool20250818Name.memory: return 'memory';
+      case MemoryTool20250818Name.memory:
+        return 'memory';
     }
   }
 
@@ -237,14 +269,17 @@ enum MemoryTool20250818Type {
 
   static MemoryTool20250818Type fromJson(String value) {
     switch (value) {
-      case 'memory_20250818': return MemoryTool20250818Type.memory20250818;
-      default: throw ArgumentError('Unknown MemoryTool20250818Type: $value');
+      case 'memory_20250818':
+        return MemoryTool20250818Type.memory20250818;
+      default:
+        throw ArgumentError('Unknown MemoryTool20250818Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MemoryTool20250818Type.memory20250818: return 'memory_20250818';
+      case MemoryTool20250818Type.memory20250818:
+        return 'memory_20250818';
     }
   }
 
@@ -259,14 +294,17 @@ enum MessageRole {
 
   static MessageRole fromJson(String value) {
     switch (value) {
-      case 'assistant': return MessageRole.assistant;
-      default: throw ArgumentError('Unknown MessageRole: $value');
+      case 'assistant':
+        return MessageRole.assistant;
+      default:
+        throw ArgumentError('Unknown MessageRole: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MessageRole.assistant: return 'assistant';
+      case MessageRole.assistant:
+        return 'assistant';
     }
   }
 

@@ -7,10 +7,12 @@ part of 'deployment_runs_beta_true.dart';
 class BetaManagedAgentsListDeploymentRunsData implements SdkJsonModel {
   /// List of deployment runs.
   final List<BetaManagedAgentsDeploymentRun> data;
+
   /// Opaque cursor for the next page. Null when no more results.
   final String? nextPage;
 
-  const BetaManagedAgentsListDeploymentRunsData({required this.data, this.nextPage});
+  const BetaManagedAgentsListDeploymentRunsData(
+      {required this.data, this.nextPage});
 
   BetaManagedAgentsListDeploymentRunsData Function({
     List<BetaManagedAgentsDeploymentRun> data,
@@ -20,45 +22,59 @@ class BetaManagedAgentsListDeploymentRunsData implements SdkJsonModel {
   BetaManagedAgentsListDeploymentRunsData _copyWith({
     Object? data = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaManagedAgentsListDeploymentRunsData(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaManagedAgentsDeploymentRun>,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaManagedAgentsListDeploymentRunsData(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaManagedAgentsDeploymentRun>,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaManagedAgentsListDeploymentRunsData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsListDeploymentRunsData(
-    data: sdkRequired<List<BetaManagedAgentsDeploymentRun>>(
-      (json['data'] as List?)?.map((e) => BetaManagedAgentsDeploymentRun.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaManagedAgentsListDeploymentRunsData.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsListDeploymentRunsData(
+            data: sdkRequired<List<BetaManagedAgentsDeploymentRun>>(
+              (json['data'] as List?)
+                  ?.map((e) => BetaManagedAgentsDeploymentRun.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    if (nextPage case final value?) 'next_page': value,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        if (nextPage case final value?) 'next_page': value,
+      };
 }
 
 /// What triggered a deployment run.
 final class BetaManagedAgentsTriggerType {
-
   final String value;
 
   const BetaManagedAgentsTriggerType._(this.value);
 
-  factory BetaManagedAgentsTriggerType.fromJson(String value) => BetaManagedAgentsTriggerType._(value);
+  factory BetaManagedAgentsTriggerType.fromJson(String value) =>
+      BetaManagedAgentsTriggerType._(value);
 
   static const schedule = BetaManagedAgentsTriggerType._('schedule');
   static const manual = BetaManagedAgentsTriggerType._('manual');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaManagedAgentsTriggerType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaManagedAgentsTriggerType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

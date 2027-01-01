@@ -3,47 +3,63 @@
 
 part of 'deployments.dart';
 
-sealed class BetaManagedAgentsUpdateDeploymentParamsDescription extends SdkUnion {
+sealed class BetaManagedAgentsUpdateDeploymentParamsDescription
+    extends SdkUnion {
   const BetaManagedAgentsUpdateDeploymentParamsDescription();
-  factory BetaManagedAgentsUpdateDeploymentParamsDescription.fromJson(Object? json) {
-    if (json is String) { return BetaManagedAgentsUpdateDeploymentParamsDescriptionString(json); }
-    throw FormatException("No variant matched for BetaManagedAgentsUpdateDeploymentParamsDescription");
+  factory BetaManagedAgentsUpdateDeploymentParamsDescription.fromJson(
+      Object? json) {
+    if (json is String) {
+      return BetaManagedAgentsUpdateDeploymentParamsDescriptionString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsUpdateDeploymentParamsDescription");
   }
 }
 
 final class BetaManagedAgentsUpdateDeploymentParamsDescriptionString
-  extends BetaManagedAgentsUpdateDeploymentParamsDescription {
+    extends BetaManagedAgentsUpdateDeploymentParamsDescription {
   final String value;
   const BetaManagedAgentsUpdateDeploymentParamsDescriptionString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Request parameters for updating a `deployment`. Omit a field to preserve its current value.
 class BetaManagedAgentsUpdateDeploymentParams implements SdkJsonModel {
   /// Human-readable name. Must be non-empty. Omit to preserve. Cannot be cleared.
   final String? name;
+
   /// Description. Omit to preserve; send empty string or null to clear.
   final String? description;
+
   /// Agent to deploy. Accepts the `agent` ID string, which re-pins to the latest version, or an `agent` object with
   /// both id and version specified. Omit to preserve. Cannot be cleared.
   final BetaManagedAgentsAgentUnionParams? agent;
+
   /// ID of the `environment` where sessions run. Omit to preserve. Cannot be cleared.
   final String? environmentId;
+
   /// Vault IDs. Full replacement. Omit to preserve; send empty array or null to clear. Maximum 50.
   final List<String>? vaultIds;
+
   /// Initial events. Full replacement. Omit to preserve. Cannot be cleared. At least 1, maximum 50.
   final List<BetaManagedAgentsDeploymentInitialEventParams>? initialEvents;
+
   /// Session resources. Full replacement. Omit to preserve; send empty array or null to clear. Maximum 500.
   final List<BetaManagedAgentsSessionResourceParams>? resources;
+
   /// Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omit the field to preserve. The
   /// stored bag is limited to 16 keys (up to 64 chars each) with values up to 512 chars.
   final Map<String, String?>? metadata;
+
   /// Cron schedule. Full replacement. Omit to preserve; send null to clear (revert to manual-only).
   final BetaManagedAgentsScheduleParams? schedule;
+
   /// Spend ceiling for future sessions. Full replacement. Omit to preserve; send null to clear (sessions created
   /// afterwards are uncapped). The deployment agent's model must have a public list price, or the request is rejected;
   /// a multiagent roster is re-validated in full when each fire copies the cap, which fails closed the same way.
   final BetaManagedAgentsBudget? budget;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -85,56 +101,100 @@ class BetaManagedAgentsUpdateDeploymentParams implements SdkJsonModel {
     Object? metadata = sdkOmittedValue,
     Object? schedule = sdkOmittedValue,
     Object? budget = sdkOmittedValue,
-  }) => BetaManagedAgentsUpdateDeploymentParams(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaManagedAgentsAgentUnionParams?,
-    environmentId: identical(environmentId, sdkOmittedValue) ? this.environmentId : environmentId as String?,
-    vaultIds: identical(vaultIds, sdkOmittedValue) ? this.vaultIds : vaultIds as List<String>?,
-    initialEvents: identical(
-      initialEvents,
-      sdkOmittedValue,
-    ) ? this.initialEvents : initialEvents as List<BetaManagedAgentsDeploymentInitialEventParams>?,
-    resources: identical(
-      resources,
-      sdkOmittedValue,
-    ) ? this.resources : resources as List<BetaManagedAgentsSessionResourceParams>?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String?>?,
-    schedule: identical(schedule, sdkOmittedValue) ? this.schedule : schedule as BetaManagedAgentsScheduleParams?,
-    budget: identical(budget, sdkOmittedValue) ? this.budget : budget as BetaManagedAgentsBudget?,
-    clear: clear,
-  );
+  }) =>
+      BetaManagedAgentsUpdateDeploymentParams(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaManagedAgentsAgentUnionParams?,
+        environmentId: identical(environmentId, sdkOmittedValue)
+            ? this.environmentId
+            : environmentId as String?,
+        vaultIds: identical(vaultIds, sdkOmittedValue)
+            ? this.vaultIds
+            : vaultIds as List<String>?,
+        initialEvents: identical(
+          initialEvents,
+          sdkOmittedValue,
+        )
+            ? this.initialEvents
+            : initialEvents
+                as List<BetaManagedAgentsDeploymentInitialEventParams>?,
+        resources: identical(
+          resources,
+          sdkOmittedValue,
+        )
+            ? this.resources
+            : resources as List<BetaManagedAgentsSessionResourceParams>?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String?>?,
+        schedule: identical(schedule, sdkOmittedValue)
+            ? this.schedule
+            : schedule as BetaManagedAgentsScheduleParams?,
+        budget: identical(budget, sdkOmittedValue)
+            ? this.budget
+            : budget as BetaManagedAgentsBudget?,
+        clear: clear,
+      );
 
-  factory BetaManagedAgentsUpdateDeploymentParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsUpdateDeploymentParams(
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    agent: json['agent'] != null ? BetaManagedAgentsAgentUnionParams.fromJson(json['agent']) : null,
-    environmentId: json['environment_id'] as String?,
-    vaultIds: (json['vault_ids'] as List?)?.map((e) => e as String).toList(),
-    initialEvents: (json['initial_events'] as List?)?.map(
-      (e) => BetaManagedAgentsDeploymentInitialEventParams.fromJson(e)
-    ).toList(),
-    resources: (json['resources'] as List?)?.map((e) => BetaManagedAgentsSessionResourceParams.fromJson(e)).toList(),
-    metadata: json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-      (key, value) => MapEntry(key, value == null ? null : value as String)
-    ),
-    schedule: json['schedule'] != null ? BetaManagedAgentsScheduleParams.fromJson(json['schedule']) : null,
-    budget: json['budget'] != null ? BetaManagedAgentsBudget.fromJson(json['budget']) : null,
-  ), json);
+  factory BetaManagedAgentsUpdateDeploymentParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsUpdateDeploymentParams(
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            agent: json['agent'] != null
+                ? BetaManagedAgentsAgentUnionParams.fromJson(json['agent'])
+                : null,
+            environmentId: json['environment_id'] as String?,
+            vaultIds:
+                (json['vault_ids'] as List?)?.map((e) => e as String).toList(),
+            initialEvents: (json['initial_events'] as List?)
+                ?.map((e) =>
+                    BetaManagedAgentsDeploymentInitialEventParams.fromJson(e))
+                .toList(),
+            resources: (json['resources'] as List?)
+                ?.map((e) => BetaManagedAgentsSessionResourceParams.fromJson(e))
+                .toList(),
+            metadata: json['metadata'] == null
+                ? null
+                : Map<String, dynamic>.from(json['metadata'] as Map).map(
+                    (key, value) =>
+                        MapEntry(key, value == null ? null : value as String)),
+            schedule: json['schedule'] != null
+                ? BetaManagedAgentsScheduleParams.fromJson(json['schedule'])
+                : null,
+            budget: json['budget'] != null
+                ? BetaManagedAgentsBudget.fromJson(json['budget'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'description', 'vault_ids', 'resources', 'metadata', 'schedule', 'budget'}),
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (agent case final value?) 'agent': value.toJson(),
-    if (environmentId case final value?) 'environment_id': value,
-    if (vaultIds case final value?) 'vault_ids': value,
-    if (initialEvents case final value?) 'initial_events': value.map((item) => item.toJson()).toList(),
-    if (resources case final value?) 'resources': value.map((item) => item.toJson()).toList(),
-    if (metadata case final value?) 'metadata': value,
-    if (schedule case final value?) 'schedule': value.toJson(),
-    if (budget case final value?) 'budget': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {
+          'description',
+          'vault_ids',
+          'resources',
+          'metadata',
+          'schedule',
+          'budget'
+        }),
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (agent case final value?) 'agent': value.toJson(),
+        if (environmentId case final value?) 'environment_id': value,
+        if (vaultIds case final value?) 'vault_ids': value,
+        if (initialEvents case final value?)
+          'initial_events': value.map((item) => item.toJson()).toList(),
+        if (resources case final value?)
+          'resources': value.map((item) => item.toJson()).toList(),
+        if (metadata case final value?) 'metadata': value,
+        if (schedule case final value?) 'schedule': value.toJson(),
+        if (budget case final value?) 'budget': value.toJson(),
+      };
 }

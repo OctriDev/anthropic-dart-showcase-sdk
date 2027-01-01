@@ -6,14 +6,19 @@ part of 'shared_beta_managed_agents.dart';
 /// Emitted when a model request completes.
 class BetaManagedAgentsSpanModelRequestEndEvent implements SdkJsonModel {
   final BetaManagedAgentsSpanModelRequestEndEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// Timestamp when the model request completed.
   final String processedAt;
+
   /// Whether the model request resulted in an error.
   final bool? isError;
+
   /// Token usage for this model request.
   final BetaManagedAgentsSpanModelUsage modelUsage;
+
   /// The id of the corresponding `span.model_request_start` event.
   final String modelRequestStartId;
 
@@ -42,46 +47,67 @@ class BetaManagedAgentsSpanModelRequestEndEvent implements SdkJsonModel {
     Object? isError = sdkOmittedValue,
     Object? modelUsage = sdkOmittedValue,
     Object? modelRequestStartId = sdkOmittedValue,
-  }) => BetaManagedAgentsSpanModelRequestEndEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSpanModelRequestEndEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String,
-    isError: identical(isError, sdkOmittedValue) ? this.isError : isError as bool?,
-    modelUsage: identical(
-      modelUsage,
-      sdkOmittedValue,
-    ) ? this.modelUsage : modelUsage as BetaManagedAgentsSpanModelUsage,
-    modelRequestStartId: identical(
-      modelRequestStartId,
-      sdkOmittedValue,
-    ) ? this.modelRequestStartId : modelRequestStartId as String,
-  );
+  }) =>
+      BetaManagedAgentsSpanModelRequestEndEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSpanModelRequestEndEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String,
+        isError: identical(isError, sdkOmittedValue)
+            ? this.isError
+            : isError as bool?,
+        modelUsage: identical(
+          modelUsage,
+          sdkOmittedValue,
+        )
+            ? this.modelUsage
+            : modelUsage as BetaManagedAgentsSpanModelUsage,
+        modelRequestStartId: identical(
+          modelRequestStartId,
+          sdkOmittedValue,
+        )
+            ? this.modelRequestStartId
+            : modelRequestStartId as String,
+      );
 
-  factory BetaManagedAgentsSpanModelRequestEndEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSpanModelRequestEndEvent(
-    type: sdkRequired<BetaManagedAgentsSpanModelRequestEndEventType>(
-      json['type'] != null ? BetaManagedAgentsSpanModelRequestEndEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    processedAt: sdkRequired<String>(json['processed_at'] as String?, 'processed_at'),
-    isError: json['is_error'] as bool?,
-    modelUsage: sdkRequired<BetaManagedAgentsSpanModelUsage>(
-      json['model_usage'] != null ? BetaManagedAgentsSpanModelUsage.fromJson(
-        json['model_usage'] as Map<String, dynamic>
-      ) : null,
-      'model_usage',
-    ),
-    modelRequestStartId: sdkRequired<String>(json['model_request_start_id'] as String?, 'model_request_start_id'),
-  ), json);
+  factory BetaManagedAgentsSpanModelRequestEndEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSpanModelRequestEndEvent(
+            type: sdkRequired<BetaManagedAgentsSpanModelRequestEndEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSpanModelRequestEndEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            processedAt: sdkRequired<String>(
+                json['processed_at'] as String?, 'processed_at'),
+            isError: json['is_error'] as bool?,
+            modelUsage: sdkRequired<BetaManagedAgentsSpanModelUsage>(
+              json['model_usage'] != null
+                  ? BetaManagedAgentsSpanModelUsage.fromJson(
+                      json['model_usage'] as Map<String, dynamic>)
+                  : null,
+              'model_usage',
+            ),
+            modelRequestStartId: sdkRequired<String>(
+                json['model_request_start_id'] as String?,
+                'model_request_start_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'processed_at': processedAt,
-    'is_error': isError,
-    'model_usage': modelUsage.toJson(),
-    'model_request_start_id': modelRequestStartId,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'processed_at': processedAt,
+        'is_error': isError,
+        'model_usage': modelUsage.toJson(),
+        'model_request_start_id': modelRequestStartId,
+      };
 }

@@ -7,17 +7,23 @@ part of 'shared_beta_advisor.dart';
 class BetaAdvisorMessageIterationUsage implements SdkJsonModel {
   /// Breakdown of cached tokens by TTL
   final BetaCacheCreation? cacheCreation;
+
   /// The number of input tokens used to create the cache entry.
   final int cacheCreationInputTokens;
+
   /// The number of input tokens read from the cache.
   final int cacheReadInputTokens;
+
   /// The number of input tokens which were used.
   final int inputTokens;
+
   /// The model that will complete your prompt.
   /// See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
   final Model model;
+
   /// The number of output tokens which were used.
   final int outputTokens;
+
   /// Usage for an advisor sub-inference iteration
   final BetaAdvisorMessageIterationUsageType type;
 
@@ -49,54 +55,80 @@ class BetaAdvisorMessageIterationUsage implements SdkJsonModel {
     Object? model = sdkOmittedValue,
     Object? outputTokens = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaAdvisorMessageIterationUsage(
-    cacheCreation: identical(cacheCreation, sdkOmittedValue) ? this.cacheCreation : cacheCreation as BetaCacheCreation?,
-    cacheCreationInputTokens: identical(
-      cacheCreationInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheCreationInputTokens : cacheCreationInputTokens as int,
-    cacheReadInputTokens: identical(
-      cacheReadInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheReadInputTokens : cacheReadInputTokens as int,
-    inputTokens: identical(inputTokens, sdkOmittedValue) ? this.inputTokens : inputTokens as int,
-    model: identical(model, sdkOmittedValue) ? this.model : model as Model,
-    outputTokens: identical(outputTokens, sdkOmittedValue) ? this.outputTokens : outputTokens as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaAdvisorMessageIterationUsageType,
-  );
+  }) =>
+      BetaAdvisorMessageIterationUsage(
+        cacheCreation: identical(cacheCreation, sdkOmittedValue)
+            ? this.cacheCreation
+            : cacheCreation as BetaCacheCreation?,
+        cacheCreationInputTokens: identical(
+          cacheCreationInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheCreationInputTokens
+            : cacheCreationInputTokens as int,
+        cacheReadInputTokens: identical(
+          cacheReadInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheReadInputTokens
+            : cacheReadInputTokens as int,
+        inputTokens: identical(inputTokens, sdkOmittedValue)
+            ? this.inputTokens
+            : inputTokens as int,
+        model: identical(model, sdkOmittedValue) ? this.model : model as Model,
+        outputTokens: identical(outputTokens, sdkOmittedValue)
+            ? this.outputTokens
+            : outputTokens as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaAdvisorMessageIterationUsageType,
+      );
 
-  factory BetaAdvisorMessageIterationUsage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAdvisorMessageIterationUsage(
-    cacheCreation: json['cache_creation'] != null ? BetaCacheCreation.fromJson(
-      json['cache_creation'] as Map<String, dynamic>
-    ) : null,
-    cacheCreationInputTokens: sdkRequired<int>(
-      (json['cache_creation_input_tokens'] as num?)?.toInt(),
-      'cache_creation_input_tokens',
-    ),
-    cacheReadInputTokens: sdkRequired<int>(
-      (json['cache_read_input_tokens'] as num?)?.toInt(),
-      'cache_read_input_tokens',
-    ),
-    inputTokens: sdkRequired<int>((json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
-    model: sdkRequired<Model>(json['model'] != null ? Model.fromJson(json['model'] as String) : null, 'model'),
-    outputTokens: sdkRequired<int>((json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
-    type: sdkRequired<BetaAdvisorMessageIterationUsageType>(
-      json['type'] != null ? BetaAdvisorMessageIterationUsageType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaAdvisorMessageIterationUsage.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAdvisorMessageIterationUsage(
+            cacheCreation: json['cache_creation'] != null
+                ? BetaCacheCreation.fromJson(
+                    json['cache_creation'] as Map<String, dynamic>)
+                : null,
+            cacheCreationInputTokens: sdkRequired<int>(
+              (json['cache_creation_input_tokens'] as num?)?.toInt(),
+              'cache_creation_input_tokens',
+            ),
+            cacheReadInputTokens: sdkRequired<int>(
+              (json['cache_read_input_tokens'] as num?)?.toInt(),
+              'cache_read_input_tokens',
+            ),
+            inputTokens: sdkRequired<int>(
+                (json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
+            model: sdkRequired<Model>(
+                json['model'] != null
+                    ? Model.fromJson(json['model'] as String)
+                    : null,
+                'model'),
+            outputTokens: sdkRequired<int>(
+                (json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
+            type: sdkRequired<BetaAdvisorMessageIterationUsageType>(
+              json['type'] != null
+                  ? BetaAdvisorMessageIterationUsageType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cache_creation': cacheCreation?.toJson(),
-    'cache_creation_input_tokens': cacheCreationInputTokens,
-    'cache_read_input_tokens': cacheReadInputTokens,
-    'input_tokens': inputTokens,
-    'model': model.toJson(),
-    'output_tokens': outputTokens,
-    'type': type.toJson(),
-  };
+        'cache_creation': cacheCreation?.toJson(),
+        'cache_creation_input_tokens': cacheCreationInputTokens,
+        'cache_read_input_tokens': cacheReadInputTokens,
+        'input_tokens': inputTokens,
+        'model': model.toJson(),
+        'output_tokens': outputTokens,
+        'type': type.toJson(),
+      };
 }
 
 sealed class BetaAdvisorTool20260301CacheControl extends SdkUnion {
@@ -104,28 +136,35 @@ sealed class BetaAdvisorTool20260301CacheControl extends SdkUnion {
   factory BetaAdvisorTool20260301CacheControl.fromJson(Object? json) {
     try {
       return BetaAdvisorTool20260301CacheControlEphemeral(
-        BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownBetaAdvisorTool20260301CacheControl(json);
     }
-    throw FormatException("No variant matched for BetaAdvisorTool20260301CacheControl");
+    throw FormatException(
+        "No variant matched for BetaAdvisorTool20260301CacheControl");
   }
 }
 
-final class BetaAdvisorTool20260301CacheControlEphemeral extends BetaAdvisorTool20260301CacheControl {
+final class BetaAdvisorTool20260301CacheControlEphemeral
+    extends BetaAdvisorTool20260301CacheControl {
   final BetaCacheControlEphemeral value;
   const BetaAdvisorTool20260301CacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaAdvisorTool20260301CacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaAdvisorTool20260301CacheControl extends BetaAdvisorTool20260301CacheControl {
+final class UnknownBetaAdvisorTool20260301CacheControl
+    extends BetaAdvisorTool20260301CacheControl {
   final Map<String, dynamic> raw;
   const UnknownBetaAdvisorTool20260301CacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 sealed class BetaAdvisorTool20260301Caching extends SdkUnion {
@@ -133,85 +172,111 @@ sealed class BetaAdvisorTool20260301Caching extends SdkUnion {
   factory BetaAdvisorTool20260301Caching.fromJson(Object? json) {
     try {
       return BetaAdvisorTool20260301CachingCacheControlEphemeral(
-        BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownBetaAdvisorTool20260301Caching(json);
     }
-    throw FormatException("No variant matched for BetaAdvisorTool20260301Caching");
+    throw FormatException(
+        "No variant matched for BetaAdvisorTool20260301Caching");
   }
 }
 
-final class BetaAdvisorTool20260301CachingCacheControlEphemeral extends BetaAdvisorTool20260301Caching {
+final class BetaAdvisorTool20260301CachingCacheControlEphemeral
+    extends BetaAdvisorTool20260301Caching {
   final BetaCacheControlEphemeral value;
   const BetaAdvisorTool20260301CachingCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaAdvisorTool20260301Caching] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaAdvisorTool20260301Caching extends BetaAdvisorTool20260301Caching {
+final class UnknownBetaAdvisorTool20260301Caching
+    extends BetaAdvisorTool20260301Caching {
   final Map<String, dynamic> raw;
   const UnknownBetaAdvisorTool20260301Caching(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 sealed class BetaAdvisorTool20260301MaxTokens extends SdkUnion {
   const BetaAdvisorTool20260301MaxTokens();
   factory BetaAdvisorTool20260301MaxTokens.fromJson(Object? json) {
-    if (json is num) { return BetaAdvisorTool20260301MaxTokensInt(json.toInt()); }
-    throw FormatException("No variant matched for BetaAdvisorTool20260301MaxTokens");
+    if (json is num) {
+      return BetaAdvisorTool20260301MaxTokensInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for BetaAdvisorTool20260301MaxTokens");
   }
 }
 
-final class BetaAdvisorTool20260301MaxTokensInt extends BetaAdvisorTool20260301MaxTokens {
+final class BetaAdvisorTool20260301MaxTokensInt
+    extends BetaAdvisorTool20260301MaxTokens {
   final int value;
   const BetaAdvisorTool20260301MaxTokensInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaAdvisorTool20260301MaxUses extends SdkUnion {
   const BetaAdvisorTool20260301MaxUses();
   factory BetaAdvisorTool20260301MaxUses.fromJson(Object? json) {
-    if (json is num) { return BetaAdvisorTool20260301MaxUsesInt(json.toInt()); }
-    throw FormatException("No variant matched for BetaAdvisorTool20260301MaxUses");
+    if (json is num) {
+      return BetaAdvisorTool20260301MaxUsesInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for BetaAdvisorTool20260301MaxUses");
   }
 }
 
-final class BetaAdvisorTool20260301MaxUsesInt extends BetaAdvisorTool20260301MaxUses {
+final class BetaAdvisorTool20260301MaxUsesInt
+    extends BetaAdvisorTool20260301MaxUses {
   final int value;
   const BetaAdvisorTool20260301MaxUsesInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class BetaAdvisorTool20260301 implements SdkJsonModel {
   final List<BetaAllowedCaller>? allowedCallers;
+
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
+
   /// Caching for the advisor's own prompt. When set, each advisor call writes a cache entry at the given TTL so
   /// subsequent calls in the same conversation read the stable prefix. When omitted, the advisor prompt is not cached.
   final BetaCacheControlEphemeral? caching;
+
   /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
   /// tool search.
   final bool? deferLoading;
+
   /// Bounds the advisor's total output (thinking + text) per call. When the advisor hits this cap, the returned
   /// advisor_result or advisor_redacted_result block carries stop_reason='max_tokens', and a truncation note is
   /// appended to the advice text the worker model sees (inside the encrypted blob in redacted mode). When set, the
   /// server also emits a remaining-tokens budget block in the advisor's prompt so the advisor self-shapes toward the
   /// cap. When omitted, the advisor model's default output cap applies and no budget block is emitted.
   final int? maxTokens;
+
   /// Maximum number of times the tool can be used in the API request.
   final int? maxUses;
+
   /// The model that will complete your prompt.
   /// See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
   final Model model;
+
   /// Name of the tool.
   /// This is how the tool will be called by the model and in `tool_use` blocks.
   final BetaAdvisorTool20260301Name name;
+
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
   final BetaAdvisorTool20260301Type type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -253,87 +318,130 @@ class BetaAdvisorTool20260301 implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? strict = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaAdvisorTool20260301(
-    allowedCallers: identical(
-      allowedCallers,
-      sdkOmittedValue,
-    ) ? this.allowedCallers : allowedCallers as List<BetaAllowedCaller>?,
-    cacheControl: identical(
-      cacheControl,
-      sdkOmittedValue,
-    ) ? this.cacheControl : cacheControl as BetaCacheControlEphemeral?,
-    caching: identical(caching, sdkOmittedValue) ? this.caching : caching as BetaCacheControlEphemeral?,
-    deferLoading: identical(deferLoading, sdkOmittedValue) ? this.deferLoading : deferLoading as bool?,
-    maxTokens: identical(maxTokens, sdkOmittedValue) ? this.maxTokens : maxTokens as int?,
-    maxUses: identical(maxUses, sdkOmittedValue) ? this.maxUses : maxUses as int?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as Model,
-    name: identical(name, sdkOmittedValue) ? this.name : name as BetaAdvisorTool20260301Name,
-    strict: identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaAdvisorTool20260301Type,
-    clear: clear,
-  );
+  }) =>
+      BetaAdvisorTool20260301(
+        allowedCallers: identical(
+          allowedCallers,
+          sdkOmittedValue,
+        )
+            ? this.allowedCallers
+            : allowedCallers as List<BetaAllowedCaller>?,
+        cacheControl: identical(
+          cacheControl,
+          sdkOmittedValue,
+        )
+            ? this.cacheControl
+            : cacheControl as BetaCacheControlEphemeral?,
+        caching: identical(caching, sdkOmittedValue)
+            ? this.caching
+            : caching as BetaCacheControlEphemeral?,
+        deferLoading: identical(deferLoading, sdkOmittedValue)
+            ? this.deferLoading
+            : deferLoading as bool?,
+        maxTokens: identical(maxTokens, sdkOmittedValue)
+            ? this.maxTokens
+            : maxTokens as int?,
+        maxUses: identical(maxUses, sdkOmittedValue)
+            ? this.maxUses
+            : maxUses as int?,
+        model: identical(model, sdkOmittedValue) ? this.model : model as Model,
+        name: identical(name, sdkOmittedValue)
+            ? this.name
+            : name as BetaAdvisorTool20260301Name,
+        strict:
+            identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaAdvisorTool20260301Type,
+        clear: clear,
+      );
 
-  factory BetaAdvisorTool20260301.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaAdvisorTool20260301(
-    allowedCallers: (json['allowed_callers'] as List?)?.map((e) => BetaAllowedCaller.fromJson(e as String)).toList(),
-    cacheControl: json['cache_control'] != null ? BetaCacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    caching: json['caching'] != null
-      ? BetaCacheControlEphemeral.fromJson(json['caching'] as Map<String, dynamic>)
-      : null,
-    deferLoading: json['defer_loading'] as bool?,
-    maxTokens: (json['max_tokens'] as num?)?.toInt(),
-    maxUses: (json['max_uses'] as num?)?.toInt(),
-    model: sdkRequired<Model>(json['model'] != null ? Model.fromJson(json['model'] as String) : null, 'model'),
-    name: sdkRequired<BetaAdvisorTool20260301Name>(
-      json['name'] != null ? BetaAdvisorTool20260301Name.fromJson(json['name'] as String) : null,
-      'name',
-    ),
-    strict: json['strict'] as bool?,
-    type: sdkRequired<BetaAdvisorTool20260301Type>(
-      json['type'] != null ? BetaAdvisorTool20260301Type.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaAdvisorTool20260301.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAdvisorTool20260301(
+            allowedCallers: (json['allowed_callers'] as List?)
+                ?.map((e) => BetaAllowedCaller.fromJson(e as String))
+                .toList(),
+            cacheControl: json['cache_control'] != null
+                ? BetaCacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            caching: json['caching'] != null
+                ? BetaCacheControlEphemeral.fromJson(
+                    json['caching'] as Map<String, dynamic>)
+                : null,
+            deferLoading: json['defer_loading'] as bool?,
+            maxTokens: (json['max_tokens'] as num?)?.toInt(),
+            maxUses: (json['max_uses'] as num?)?.toInt(),
+            model: sdkRequired<Model>(
+                json['model'] != null
+                    ? Model.fromJson(json['model'] as String)
+                    : null,
+                'model'),
+            name: sdkRequired<BetaAdvisorTool20260301Name>(
+              json['name'] != null
+                  ? BetaAdvisorTool20260301Name.fromJson(json['name'] as String)
+                  : null,
+              'name',
+            ),
+            strict: json['strict'] as bool?,
+            type: sdkRequired<BetaAdvisorTool20260301Type>(
+              json['type'] != null
+                  ? BetaAdvisorTool20260301Type.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control', 'caching', 'max_tokens', 'max_uses'}),
-    if (allowedCallers case final value?) 'allowed_callers': value.map((item) => item.toJson()).toList(),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (caching case final value?) 'caching': value.toJson(),
-    if (deferLoading case final value?) 'defer_loading': value,
-    if (maxTokens case final value?) 'max_tokens': value,
-    if (maxUses case final value?) 'max_uses': value,
-    'model': model.toJson(),
-    'name': name.toJson(),
-    if (strict case final value?) 'strict': value,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear,
+            const {'cache_control', 'caching', 'max_tokens', 'max_uses'}),
+        if (allowedCallers case final value?)
+          'allowed_callers': value.map((item) => item.toJson()).toList(),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (caching case final value?) 'caching': value.toJson(),
+        if (deferLoading case final value?) 'defer_loading': value,
+        if (maxTokens case final value?) 'max_tokens': value,
+        if (maxUses case final value?) 'max_uses': value,
+        'model': model.toJson(),
+        'name': name.toJson(),
+        if (strict case final value?) 'strict': value,
+        'type': type.toJson(),
+      };
 }
 
 final class BetaAdvisorToolResultErrorCode {
-
   final String value;
 
   const BetaAdvisorToolResultErrorCode._(this.value);
 
-  factory BetaAdvisorToolResultErrorCode.fromJson(String value) => BetaAdvisorToolResultErrorCode._(value);
+  factory BetaAdvisorToolResultErrorCode.fromJson(String value) =>
+      BetaAdvisorToolResultErrorCode._(value);
 
-  static const maxUsesExceeded = BetaAdvisorToolResultErrorCode._('max_uses_exceeded');
-  static const promptTooLong = BetaAdvisorToolResultErrorCode._('prompt_too_long');
-  static const tooManyRequests = BetaAdvisorToolResultErrorCode._('too_many_requests');
+  static const maxUsesExceeded =
+      BetaAdvisorToolResultErrorCode._('max_uses_exceeded');
+  static const promptTooLong =
+      BetaAdvisorToolResultErrorCode._('prompt_too_long');
+  static const tooManyRequests =
+      BetaAdvisorToolResultErrorCode._('too_many_requests');
   static const overloaded = BetaAdvisorToolResultErrorCode._('overloaded');
   static const unavailable = BetaAdvisorToolResultErrorCode._('unavailable');
-  static const executionTimeExceeded = BetaAdvisorToolResultErrorCode._('execution_time_exceeded');
-  static const modelNotFound = BetaAdvisorToolResultErrorCode._('model_not_found');
+  static const executionTimeExceeded =
+      BetaAdvisorToolResultErrorCode._('execution_time_exceeded');
+  static const modelNotFound =
+      BetaAdvisorToolResultErrorCode._('model_not_found');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaAdvisorToolResultErrorCode && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaAdvisorToolResultErrorCode && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -7,16 +7,20 @@ sealed class BetaAnalyticsSkillActivityCurrency extends SdkUnion {
   const BetaAnalyticsSkillActivityCurrency();
   factory BetaAnalyticsSkillActivityCurrency.fromJson(Object? json) {
     try {
-      return BetaAnalyticsSkillActivityCurrencyUsdModel(BetaAnalyticsSkillActivityCurrencyUsd.fromJson(json as String));
+      return BetaAnalyticsSkillActivityCurrencyUsdModel(
+          BetaAnalyticsSkillActivityCurrencyUsd.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for BetaAnalyticsSkillActivityCurrency");
+    throw FormatException(
+        "No variant matched for BetaAnalyticsSkillActivityCurrency");
   }
 }
 
-final class BetaAnalyticsSkillActivityCurrencyUsdModel extends BetaAnalyticsSkillActivityCurrency {
+final class BetaAnalyticsSkillActivityCurrencyUsdModel
+    extends BetaAnalyticsSkillActivityCurrency {
   final BetaAnalyticsSkillActivityCurrencyUsd value;
   const BetaAnalyticsSkillActivityCurrencyUsdModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 sealed class BetaAnalyticsSkillActivityShareStatus extends SdkUnion {
@@ -24,17 +28,19 @@ sealed class BetaAnalyticsSkillActivityShareStatus extends SdkUnion {
   factory BetaAnalyticsSkillActivityShareStatus.fromJson(Object? json) {
     try {
       return BetaAnalyticsSkillActivityShareStatusPresetModel(
-        BetaAnalyticsSkillActivityShareStatusPreset.fromJson(json as String)
-      );
+          BetaAnalyticsSkillActivityShareStatusPreset.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for BetaAnalyticsSkillActivityShareStatus");
+    throw FormatException(
+        "No variant matched for BetaAnalyticsSkillActivityShareStatus");
   }
 }
 
-final class BetaAnalyticsSkillActivityShareStatusPresetModel extends BetaAnalyticsSkillActivityShareStatus {
+final class BetaAnalyticsSkillActivityShareStatusPresetModel
+    extends BetaAnalyticsSkillActivityShareStatus {
   final BetaAnalyticsSkillActivityShareStatusPreset value;
   const BetaAnalyticsSkillActivityShareStatusPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// Per-skill activity data for a given day.
@@ -53,15 +59,20 @@ class BetaAnalyticsSkillActivity implements SdkJsonModel {
   /// can total below the ungrouped value for the same skill over the same date or range: spend attributed to a
   /// member–skill pair with no counted usage on that day is excluded from those cuts.
   final String? attributedListPrice;
+
   /// Claude.ai activity metrics for a single skill on a given day.
   final BetaAnalyticsSkillChatMetrics chatMetrics;
+
   /// Claude Code activity metrics for a single skill on a given day.
   final BetaAnalyticsSkillClaudeCodeMetrics claudeCodeMetrics;
+
   /// Cowork activity metrics for a single skill on a given day.
   final BetaAnalyticsSkillCoworkMetrics coworkMetrics;
+
   /// Currency for this row's monetary fields (`estimated_overage_spend` and `attributed_list_price`), as an uppercase
   /// ISO-4217 code. Always "USD" when either amount is populated; null whenever both amounts are null.
   final BetaAnalyticsSkillActivityCurrencyUsd? currency;
+
   /// Number of distinct users who used the skill on the requested day, or, in date-range mode, over the requested
   /// window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day
   /// values. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's
@@ -69,6 +80,7 @@ class BetaAnalyticsSkillActivity implements SdkJsonModel {
   /// merely installed or listed as available, or whose content reaches the context without an activation (preloaded,
   /// hook-injected, or read as a plain file), are not counted.
   final int distinctUserCount;
+
   /// Distinct accounts that enabled this skill on the requested day (claude.ai only — the skill analog of plugin
   /// `install_count`). The count is org-wide: null when enable reporting is not enabled for this organization, or when
   /// the request scopes to `user_id` / `rbac_group_id` / `product` via `group_by[]` or `filter[]` (an org-wide count
@@ -76,6 +88,7 @@ class BetaAnalyticsSkillActivity implements SdkJsonModel {
   /// members who enable the skill on more than one day, so it is also null in date-range rollup mode
   /// (`starting_date`/`ending_date`).
   final int? enableCount;
+
   /// Estimated overage spend attributed to this skill, as a decimal string in the minor unit of `currency` (cents for
   /// USD; "1250" is $12.50, fractional cents possible) — an allocation of each member's daily post-discount, pre-credit
   /// metered overage spend (the same cost basis as the organization's spend reporting and the Cost & Usage API, so
@@ -93,6 +106,7 @@ class BetaAnalyticsSkillActivity implements SdkJsonModel {
   /// below the ungrouped value for the same skill over the same date or range: spend attributed to a member–skill pair
   /// with no counted usage on that day is excluded from those cuts.
   final String? estimatedOverageSpend;
+
   /// Total number of times this skill was invoked on the requested day (the skill analog of plugin `invocation_count`).
   /// Unlike `distinct_user_count` — which answers '# of users' — this is the true '# of uses'. A skill counts as used
   /// only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading
@@ -101,8 +115,10 @@ class BetaAnalyticsSkillActivity implements SdkJsonModel {
   /// are not counted. Null when invocation reporting is not enabled for this organization. Sum across a date range for
   /// total uses in the window — date-range rollup mode (`starting_date`/`ending_date`) returns this sum directly.
   final int? invocationCount;
+
   /// Office Agent activity metrics for a single skill on a given day, broken out by Office product.
   final BetaAnalyticsSkillOfficeMetrics officeMetrics;
+
   /// Product that produced this row's activity: one of `chat`, `claude_code`, `cowork`, or `office_agent` (the
   /// canonical Cost & Usage product naming; an `office_agent` row's per-surface breakdown is in its `office_metrics`).
   /// On `/plugins` only `cowork` and `claude_code` occur (the only surfaces with plugin attribution); on `/artifacts`
@@ -110,16 +126,20 @@ class BetaAnalyticsSkillActivity implements SdkJsonModel {
   /// not support the product dimension (a `product` entry in `group_by[]` or `filter[]` there is rejected). Present
   /// only when the request grouped by `product`.
   final String? product;
+
   /// Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API spelling. Present only when the
   /// request grouped by `rbac_group_id`.
   final String? rbacGroupId;
+
   /// Resolved RBAC group display name, alongside `rbac_group_id` when name resolution is available. Null if the group
   /// has been deleted or its name could not be resolved; `rbac_group_id` remains the stable key.
   final String? rbacGroupName;
+
   /// Skill share status (claude.ai only): one of `private`, `organization`, or `public`. Null for skills used only in
   /// Claude Code or Office (no per-skill share-status concept) and when share-status reporting is not yet available for
   /// the organization. Filterable via `filter[]=share_status:{value}`.
   final BetaAnalyticsSkillActivityShareStatusPreset? shareStatus;
+
   /// Human-readable display name for rows whose `skill_name` is an opaque skill id (user/organization skill types and
   /// plugin-delivered skills — user-defined names are withheld from the analytics pipeline). Organization-shared skills
   /// and skills delivered by the organization's own plugins (its plugin marketplaces and its library) resolve; plugin
@@ -129,8 +149,10 @@ class BetaAnalyticsSkillActivity implements SdkJsonModel {
   /// `skill_name` is already a display name, when the skill or plugin was deleted, or when display-name resolution is
   /// not enabled for this organization.
   final String? skillDisplayName;
+
   /// Name of the skill
   final String skillName;
+
   /// Tagged user identifier (e.g. `user_...`). Present only when the request grouped by `user_id`.
   final String? userId;
 
@@ -192,115 +214,164 @@ class BetaAnalyticsSkillActivity implements SdkJsonModel {
     Object? skillDisplayName = sdkOmittedValue,
     Object? skillName = sdkOmittedValue,
     Object? userId = sdkOmittedValue,
-  }) => BetaAnalyticsSkillActivity(
-    attributedListPrice: identical(
-      attributedListPrice,
-      sdkOmittedValue,
-    ) ? this.attributedListPrice : attributedListPrice as String?,
-    chatMetrics: identical(
-      chatMetrics,
-      sdkOmittedValue,
-    ) ? this.chatMetrics : chatMetrics as BetaAnalyticsSkillChatMetrics,
-    claudeCodeMetrics: identical(
-      claudeCodeMetrics,
-      sdkOmittedValue,
-    ) ? this.claudeCodeMetrics : claudeCodeMetrics as BetaAnalyticsSkillClaudeCodeMetrics,
-    coworkMetrics: identical(
-      coworkMetrics,
-      sdkOmittedValue,
-    ) ? this.coworkMetrics : coworkMetrics as BetaAnalyticsSkillCoworkMetrics,
-    currency: identical(currency, sdkOmittedValue) ? this.currency : currency as BetaAnalyticsSkillActivityCurrencyUsd?,
-    distinctUserCount: identical(
-      distinctUserCount,
-      sdkOmittedValue,
-    ) ? this.distinctUserCount : distinctUserCount as int,
-    enableCount: identical(enableCount, sdkOmittedValue) ? this.enableCount : enableCount as int?,
-    estimatedOverageSpend: identical(
-      estimatedOverageSpend,
-      sdkOmittedValue,
-    ) ? this.estimatedOverageSpend : estimatedOverageSpend as String?,
-    invocationCount: identical(invocationCount, sdkOmittedValue) ? this.invocationCount : invocationCount as int?,
-    officeMetrics: identical(
-      officeMetrics,
-      sdkOmittedValue,
-    ) ? this.officeMetrics : officeMetrics as BetaAnalyticsSkillOfficeMetrics,
-    product: identical(product, sdkOmittedValue) ? this.product : product as String?,
-    rbacGroupId: identical(rbacGroupId, sdkOmittedValue) ? this.rbacGroupId : rbacGroupId as String?,
-    rbacGroupName: identical(rbacGroupName, sdkOmittedValue) ? this.rbacGroupName : rbacGroupName as String?,
-    shareStatus: identical(
-      shareStatus,
-      sdkOmittedValue,
-    ) ? this.shareStatus : shareStatus as BetaAnalyticsSkillActivityShareStatusPreset?,
-    skillDisplayName: identical(
-      skillDisplayName,
-      sdkOmittedValue,
-    ) ? this.skillDisplayName : skillDisplayName as String?,
-    skillName: identical(skillName, sdkOmittedValue) ? this.skillName : skillName as String,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-  );
+  }) =>
+      BetaAnalyticsSkillActivity(
+        attributedListPrice: identical(
+          attributedListPrice,
+          sdkOmittedValue,
+        )
+            ? this.attributedListPrice
+            : attributedListPrice as String?,
+        chatMetrics: identical(
+          chatMetrics,
+          sdkOmittedValue,
+        )
+            ? this.chatMetrics
+            : chatMetrics as BetaAnalyticsSkillChatMetrics,
+        claudeCodeMetrics: identical(
+          claudeCodeMetrics,
+          sdkOmittedValue,
+        )
+            ? this.claudeCodeMetrics
+            : claudeCodeMetrics as BetaAnalyticsSkillClaudeCodeMetrics,
+        coworkMetrics: identical(
+          coworkMetrics,
+          sdkOmittedValue,
+        )
+            ? this.coworkMetrics
+            : coworkMetrics as BetaAnalyticsSkillCoworkMetrics,
+        currency: identical(currency, sdkOmittedValue)
+            ? this.currency
+            : currency as BetaAnalyticsSkillActivityCurrencyUsd?,
+        distinctUserCount: identical(
+          distinctUserCount,
+          sdkOmittedValue,
+        )
+            ? this.distinctUserCount
+            : distinctUserCount as int,
+        enableCount: identical(enableCount, sdkOmittedValue)
+            ? this.enableCount
+            : enableCount as int?,
+        estimatedOverageSpend: identical(
+          estimatedOverageSpend,
+          sdkOmittedValue,
+        )
+            ? this.estimatedOverageSpend
+            : estimatedOverageSpend as String?,
+        invocationCount: identical(invocationCount, sdkOmittedValue)
+            ? this.invocationCount
+            : invocationCount as int?,
+        officeMetrics: identical(
+          officeMetrics,
+          sdkOmittedValue,
+        )
+            ? this.officeMetrics
+            : officeMetrics as BetaAnalyticsSkillOfficeMetrics,
+        product: identical(product, sdkOmittedValue)
+            ? this.product
+            : product as String?,
+        rbacGroupId: identical(rbacGroupId, sdkOmittedValue)
+            ? this.rbacGroupId
+            : rbacGroupId as String?,
+        rbacGroupName: identical(rbacGroupName, sdkOmittedValue)
+            ? this.rbacGroupName
+            : rbacGroupName as String?,
+        shareStatus: identical(
+          shareStatus,
+          sdkOmittedValue,
+        )
+            ? this.shareStatus
+            : shareStatus as BetaAnalyticsSkillActivityShareStatusPreset?,
+        skillDisplayName: identical(
+          skillDisplayName,
+          sdkOmittedValue,
+        )
+            ? this.skillDisplayName
+            : skillDisplayName as String?,
+        skillName: identical(skillName, sdkOmittedValue)
+            ? this.skillName
+            : skillName as String,
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+      );
 
-  factory BetaAnalyticsSkillActivity.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaAnalyticsSkillActivity(
-    attributedListPrice: json['attributed_list_price'] as String?,
-    chatMetrics: sdkRequired<BetaAnalyticsSkillChatMetrics>(
-      json['chat_metrics'] != null ? BetaAnalyticsSkillChatMetrics.fromJson(
-        json['chat_metrics'] as Map<String, dynamic>
-      ) : null,
-      'chat_metrics',
-    ),
-    claudeCodeMetrics: sdkRequired<BetaAnalyticsSkillClaudeCodeMetrics>(
-      json['claude_code_metrics'] != null ? BetaAnalyticsSkillClaudeCodeMetrics.fromJson(
-        json['claude_code_metrics'] as Map<String, dynamic>
-      ) : null,
-      'claude_code_metrics',
-    ),
-    coworkMetrics: sdkRequired<BetaAnalyticsSkillCoworkMetrics>(
-      json['cowork_metrics'] != null ? BetaAnalyticsSkillCoworkMetrics.fromJson(
-        json['cowork_metrics'] as Map<String, dynamic>
-      ) : null,
-      'cowork_metrics',
-    ),
-    currency: json['currency'] != null
-      ? BetaAnalyticsSkillActivityCurrencyUsd.fromJson(json['currency'] as String)
-      : null,
-    distinctUserCount: sdkRequired<int>((json['distinct_user_count'] as num?)?.toInt(), 'distinct_user_count'),
-    enableCount: (json['enable_count'] as num?)?.toInt(),
-    estimatedOverageSpend: json['estimated_overage_spend'] as String?,
-    invocationCount: (json['invocation_count'] as num?)?.toInt(),
-    officeMetrics: sdkRequired<BetaAnalyticsSkillOfficeMetrics>(
-      json['office_metrics'] != null ? BetaAnalyticsSkillOfficeMetrics.fromJson(
-        json['office_metrics'] as Map<String, dynamic>
-      ) : null,
-      'office_metrics',
-    ),
-    product: json['product'] as String?,
-    rbacGroupId: json['rbac_group_id'] as String?,
-    rbacGroupName: json['rbac_group_name'] as String?,
-    shareStatus: json['share_status'] != null
-      ? BetaAnalyticsSkillActivityShareStatusPreset.fromJson(json['share_status'] as String)
-      : null,
-    skillDisplayName: json['skill_display_name'] as String?,
-    skillName: sdkRequired<String>(json['skill_name'] as String?, 'skill_name'),
-    userId: json['user_id'] as String?,
-  ), json);
+  factory BetaAnalyticsSkillActivity.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAnalyticsSkillActivity(
+            attributedListPrice: json['attributed_list_price'] as String?,
+            chatMetrics: sdkRequired<BetaAnalyticsSkillChatMetrics>(
+              json['chat_metrics'] != null
+                  ? BetaAnalyticsSkillChatMetrics.fromJson(
+                      json['chat_metrics'] as Map<String, dynamic>)
+                  : null,
+              'chat_metrics',
+            ),
+            claudeCodeMetrics: sdkRequired<BetaAnalyticsSkillClaudeCodeMetrics>(
+              json['claude_code_metrics'] != null
+                  ? BetaAnalyticsSkillClaudeCodeMetrics.fromJson(
+                      json['claude_code_metrics'] as Map<String, dynamic>)
+                  : null,
+              'claude_code_metrics',
+            ),
+            coworkMetrics: sdkRequired<BetaAnalyticsSkillCoworkMetrics>(
+              json['cowork_metrics'] != null
+                  ? BetaAnalyticsSkillCoworkMetrics.fromJson(
+                      json['cowork_metrics'] as Map<String, dynamic>)
+                  : null,
+              'cowork_metrics',
+            ),
+            currency: json['currency'] != null
+                ? BetaAnalyticsSkillActivityCurrencyUsd.fromJson(
+                    json['currency'] as String)
+                : null,
+            distinctUserCount: sdkRequired<int>(
+                (json['distinct_user_count'] as num?)?.toInt(),
+                'distinct_user_count'),
+            enableCount: (json['enable_count'] as num?)?.toInt(),
+            estimatedOverageSpend: json['estimated_overage_spend'] as String?,
+            invocationCount: (json['invocation_count'] as num?)?.toInt(),
+            officeMetrics: sdkRequired<BetaAnalyticsSkillOfficeMetrics>(
+              json['office_metrics'] != null
+                  ? BetaAnalyticsSkillOfficeMetrics.fromJson(
+                      json['office_metrics'] as Map<String, dynamic>)
+                  : null,
+              'office_metrics',
+            ),
+            product: json['product'] as String?,
+            rbacGroupId: json['rbac_group_id'] as String?,
+            rbacGroupName: json['rbac_group_name'] as String?,
+            shareStatus: json['share_status'] != null
+                ? BetaAnalyticsSkillActivityShareStatusPreset.fromJson(
+                    json['share_status'] as String)
+                : null,
+            skillDisplayName: json['skill_display_name'] as String?,
+            skillName: sdkRequired<String>(
+                json['skill_name'] as String?, 'skill_name'),
+            userId: json['user_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (attributedListPrice case final value?) 'attributed_list_price': value,
-    'chat_metrics': chatMetrics.toJson(),
-    'claude_code_metrics': claudeCodeMetrics.toJson(),
-    'cowork_metrics': coworkMetrics.toJson(),
-    if (currency case final value?) 'currency': value.toJson(),
-    'distinct_user_count': distinctUserCount,
-    if (enableCount case final value?) 'enable_count': value,
-    if (estimatedOverageSpend case final value?) 'estimated_overage_spend': value,
-    if (invocationCount case final value?) 'invocation_count': value,
-    'office_metrics': officeMetrics.toJson(),
-    if (product case final value?) 'product': value,
-    if (rbacGroupId case final value?) 'rbac_group_id': value,
-    if (rbacGroupName case final value?) 'rbac_group_name': value,
-    if (shareStatus case final value?) 'share_status': value.toJson(),
-    if (skillDisplayName case final value?) 'skill_display_name': value,
-    'skill_name': skillName,
-    if (userId case final value?) 'user_id': value,
-  };
+        if (attributedListPrice case final value?)
+          'attributed_list_price': value,
+        'chat_metrics': chatMetrics.toJson(),
+        'claude_code_metrics': claudeCodeMetrics.toJson(),
+        'cowork_metrics': coworkMetrics.toJson(),
+        if (currency case final value?) 'currency': value.toJson(),
+        'distinct_user_count': distinctUserCount,
+        if (enableCount case final value?) 'enable_count': value,
+        if (estimatedOverageSpend case final value?)
+          'estimated_overage_spend': value,
+        if (invocationCount case final value?) 'invocation_count': value,
+        'office_metrics': officeMetrics.toJson(),
+        if (product case final value?) 'product': value,
+        if (rbacGroupId case final value?) 'rbac_group_id': value,
+        if (rbacGroupName case final value?) 'rbac_group_name': value,
+        if (shareStatus case final value?) 'share_status': value.toJson(),
+        if (skillDisplayName case final value?) 'skill_display_name': value,
+        'skill_name': skillName,
+        if (userId case final value?) 'user_id': value,
+      };
 }

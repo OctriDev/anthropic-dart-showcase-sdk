@@ -8,7 +8,8 @@ class BetaManagedAgentsErrorResponse implements SdkJsonModel {
   final BetaManagedAgentsErrorResponseType type;
   final BetaManagedAgentsError error;
 
-  const BetaManagedAgentsErrorResponse({required this.type, required this.error});
+  const BetaManagedAgentsErrorResponse(
+      {required this.type, required this.error});
 
   BetaManagedAgentsErrorResponse Function({
     BetaManagedAgentsErrorResponseType type,
@@ -18,26 +19,38 @@ class BetaManagedAgentsErrorResponse implements SdkJsonModel {
   BetaManagedAgentsErrorResponse _copyWith({
     Object? type = sdkOmittedValue,
     Object? error = sdkOmittedValue,
-  }) => BetaManagedAgentsErrorResponse(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsErrorResponseType,
-    error: identical(error, sdkOmittedValue) ? this.error : error as BetaManagedAgentsError,
-  );
+  }) =>
+      BetaManagedAgentsErrorResponse(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsErrorResponseType,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as BetaManagedAgentsError,
+      );
 
   factory BetaManagedAgentsErrorResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsErrorResponse(
-    type: sdkRequired<BetaManagedAgentsErrorResponseType>(
-      json['type'] != null ? BetaManagedAgentsErrorResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    error: sdkRequired<BetaManagedAgentsError>(
-      json['error'] != null ? BetaManagedAgentsError.fromJson(json['error']) : null,
-      'error',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsErrorResponse(
+            type: sdkRequired<BetaManagedAgentsErrorResponseType>(
+              json['type'] != null
+                  ? BetaManagedAgentsErrorResponseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            error: sdkRequired<BetaManagedAgentsError>(
+              json['error'] != null
+                  ? BetaManagedAgentsError.fromJson(json['error'])
+                  : null,
+              'error',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'error': error.toJson(),
-  };
+        'type': type.toJson(),
+        'error': error.toJson(),
+      };
 }

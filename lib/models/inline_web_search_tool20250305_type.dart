@@ -9,14 +9,17 @@ enum WebSearchTool20250305Type {
 
   static WebSearchTool20250305Type fromJson(String value) {
     switch (value) {
-      case 'web_search_20250305': return WebSearchTool20250305Type.webSearch20250305;
-      default: throw ArgumentError('Unknown WebSearchTool20250305Type: $value');
+      case 'web_search_20250305':
+        return WebSearchTool20250305Type.webSearch20250305;
+      default:
+        throw ArgumentError('Unknown WebSearchTool20250305Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WebSearchTool20250305Type.webSearch20250305: return 'web_search_20250305';
+      case WebSearchTool20250305Type.webSearch20250305:
+        return 'web_search_20250305';
     }
   }
 
@@ -31,14 +34,17 @@ enum WebSearchTool20260209Name {
 
   static WebSearchTool20260209Name fromJson(String value) {
     switch (value) {
-      case 'web_search': return WebSearchTool20260209Name.webSearch;
-      default: throw ArgumentError('Unknown WebSearchTool20260209Name: $value');
+      case 'web_search':
+        return WebSearchTool20260209Name.webSearch;
+      default:
+        throw ArgumentError('Unknown WebSearchTool20260209Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WebSearchTool20260209Name.webSearch: return 'web_search';
+      case WebSearchTool20260209Name.webSearch:
+        return 'web_search';
     }
   }
 
@@ -51,14 +57,17 @@ enum WebSearchTool20260209Type {
 
   static WebSearchTool20260209Type fromJson(String value) {
     switch (value) {
-      case 'web_search_20260209': return WebSearchTool20260209Type.webSearch20260209;
-      default: throw ArgumentError('Unknown WebSearchTool20260209Type: $value');
+      case 'web_search_20260209':
+        return WebSearchTool20260209Type.webSearch20260209;
+      default:
+        throw ArgumentError('Unknown WebSearchTool20260209Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WebSearchTool20260209Type.webSearch20260209: return 'web_search_20260209';
+      case WebSearchTool20260209Type.webSearch20260209:
+        return 'web_search_20260209';
     }
   }
 
@@ -73,14 +82,17 @@ enum WebSearchTool20260318Name {
 
   static WebSearchTool20260318Name fromJson(String value) {
     switch (value) {
-      case 'web_search': return WebSearchTool20260318Name.webSearch;
-      default: throw ArgumentError('Unknown WebSearchTool20260318Name: $value');
+      case 'web_search':
+        return WebSearchTool20260318Name.webSearch;
+      default:
+        throw ArgumentError('Unknown WebSearchTool20260318Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WebSearchTool20260318Name.webSearch: return 'web_search';
+      case WebSearchTool20260318Name.webSearch:
+        return 'web_search';
     }
   }
 
@@ -93,25 +105,27 @@ enum WebSearchTool20260318Name {
 /// and result block pair entirely. Results from direct calls, or from code_execution calls that paused before
 /// completing, are always returned in full so they can be sent back on the next turn.
 final class WebSearchTool20260318ResponseInclusion {
-
   final String value;
 
   const WebSearchTool20260318ResponseInclusion._(this.value);
 
   factory WebSearchTool20260318ResponseInclusion.fromJson(String value) =>
-    WebSearchTool20260318ResponseInclusion._(value);
+      WebSearchTool20260318ResponseInclusion._(value);
 
   static const full = WebSearchTool20260318ResponseInclusion._('full');
   static const excluded = WebSearchTool20260318ResponseInclusion._('excluded');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebSearchTool20260318ResponseInclusion && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebSearchTool20260318ResponseInclusion && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum WebSearchTool20260318Type {
@@ -119,14 +133,17 @@ enum WebSearchTool20260318Type {
 
   static WebSearchTool20260318Type fromJson(String value) {
     switch (value) {
-      case 'web_search_20260318': return WebSearchTool20260318Type.webSearch20260318;
-      default: throw ArgumentError('Unknown WebSearchTool20260318Type: $value');
+      case 'web_search_20260318':
+        return WebSearchTool20260318Type.webSearch20260318;
+      default:
+        throw ArgumentError('Unknown WebSearchTool20260318Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WebSearchTool20260318Type.webSearch20260318: return 'web_search_20260318';
+      case WebSearchTool20260318Type.webSearch20260318:
+        return 'web_search_20260318';
     }
   }
 
@@ -135,168 +152,204 @@ enum WebSearchTool20260318Type {
 }
 
 final class ListBetaOrganizationsAnalyticsAppsChatProjectsOrderPreset {
-
   final String value;
 
   const ListBetaOrganizationsAnalyticsAppsChatProjectsOrderPreset._(this.value);
 
-  factory ListBetaOrganizationsAnalyticsAppsChatProjectsOrderPreset.fromJson(String value) =>
-    ListBetaOrganizationsAnalyticsAppsChatProjectsOrderPreset._(value);
+  factory ListBetaOrganizationsAnalyticsAppsChatProjectsOrderPreset.fromJson(
+          String value) =>
+      ListBetaOrganizationsAnalyticsAppsChatProjectsOrderPreset._(value);
 
-  static const asc = ListBetaOrganizationsAnalyticsAppsChatProjectsOrderPreset._('asc');
-  static const desc = ListBetaOrganizationsAnalyticsAppsChatProjectsOrderPreset._('desc');
+  static const asc =
+      ListBetaOrganizationsAnalyticsAppsChatProjectsOrderPreset._('asc');
+  static const desc =
+      ListBetaOrganizationsAnalyticsAppsChatProjectsOrderPreset._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ListBetaOrganizationsAnalyticsAppsChatProjectsOrderPreset && other.value == value;
+      other is ListBetaOrganizationsAnalyticsAppsChatProjectsOrderPreset &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ListBetaOrganizationsAnalyticsConnectorsOrderPreset {
-
   final String value;
 
   const ListBetaOrganizationsAnalyticsConnectorsOrderPreset._(this.value);
 
-  factory ListBetaOrganizationsAnalyticsConnectorsOrderPreset.fromJson(String value) =>
-    ListBetaOrganizationsAnalyticsConnectorsOrderPreset._(value);
+  factory ListBetaOrganizationsAnalyticsConnectorsOrderPreset.fromJson(
+          String value) =>
+      ListBetaOrganizationsAnalyticsConnectorsOrderPreset._(value);
 
-  static const asc = ListBetaOrganizationsAnalyticsConnectorsOrderPreset._('asc');
-  static const desc = ListBetaOrganizationsAnalyticsConnectorsOrderPreset._('desc');
+  static const asc =
+      ListBetaOrganizationsAnalyticsConnectorsOrderPreset._('asc');
+  static const desc =
+      ListBetaOrganizationsAnalyticsConnectorsOrderPreset._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ListBetaOrganizationsAnalyticsConnectorsOrderPreset && other.value == value;
+      other is ListBetaOrganizationsAnalyticsConnectorsOrderPreset &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ListBetaOrganizationAnalyticsPluginsOrderPreset {
-
   final String value;
 
   const ListBetaOrganizationAnalyticsPluginsOrderPreset._(this.value);
 
-  factory ListBetaOrganizationAnalyticsPluginsOrderPreset.fromJson(String value) =>
-    ListBetaOrganizationAnalyticsPluginsOrderPreset._(value);
+  factory ListBetaOrganizationAnalyticsPluginsOrderPreset.fromJson(
+          String value) =>
+      ListBetaOrganizationAnalyticsPluginsOrderPreset._(value);
 
   static const asc = ListBetaOrganizationAnalyticsPluginsOrderPreset._('asc');
   static const desc = ListBetaOrganizationAnalyticsPluginsOrderPreset._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ListBetaOrganizationAnalyticsPluginsOrderPreset && other.value == value;
+  bool operator ==(Object other) =>
+      other is ListBetaOrganizationAnalyticsPluginsOrderPreset &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ListBetaOrganizationsAnalyticsSkillsOrderPreset {
-
   final String value;
 
   const ListBetaOrganizationsAnalyticsSkillsOrderPreset._(this.value);
 
-  factory ListBetaOrganizationsAnalyticsSkillsOrderPreset.fromJson(String value) =>
-    ListBetaOrganizationsAnalyticsSkillsOrderPreset._(value);
+  factory ListBetaOrganizationsAnalyticsSkillsOrderPreset.fromJson(
+          String value) =>
+      ListBetaOrganizationsAnalyticsSkillsOrderPreset._(value);
 
   static const asc = ListBetaOrganizationsAnalyticsSkillsOrderPreset._('asc');
   static const desc = ListBetaOrganizationsAnalyticsSkillsOrderPreset._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ListBetaOrganizationsAnalyticsSkillsOrderPreset && other.value == value;
+  bool operator ==(Object other) =>
+      other is ListBetaOrganizationsAnalyticsSkillsOrderPreset &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset {
-
   final String value;
 
-  const RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset._(this.value);
+  const RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset._(
+      this.value);
 
-  factory RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset.fromJson(String value) =>
-    RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset._(value);
+  factory RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset.fromJson(
+          String value) =>
+      RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset._(
+          value);
 
-  static const v1d = RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset._('1d');
-  static const v1h = RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset._('1h');
-  static const v1m = RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset._('1m');
+  static const v1d =
+      RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset._('1d');
+  static const v1h =
+      RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset._('1h');
+  static const v1m =
+      RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset._('1m');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset && other.value == value;
+      other
+          is RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPreset &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset {
-
   final String value;
 
-  const RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset._(this.value);
+  const RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset._(
+      this.value);
 
-  factory RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset.fromJson(String value) =>
-    RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset._(value);
+  factory RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset.fromJson(
+          String value) =>
+      RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset._(
+          value);
 
-  static const v1d = RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset._('1d');
-  static const v1h = RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset._('1h');
-  static const v1m = RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset._('1m');
+  static const v1d =
+      RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset._(
+          '1d');
+  static const v1h =
+      RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset._(
+          '1h');
+  static const v1m =
+      RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset._(
+          '1m');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset && other.value == value;
+      other
+          is RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPreset &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ListBetaOrganizationsAnalyticsUsersOrderPreset {
-
   final String value;
 
   const ListBetaOrganizationsAnalyticsUsersOrderPreset._(this.value);
 
-  factory ListBetaOrganizationsAnalyticsUsersOrderPreset.fromJson(String value) =>
-    ListBetaOrganizationsAnalyticsUsersOrderPreset._(value);
+  factory ListBetaOrganizationsAnalyticsUsersOrderPreset.fromJson(
+          String value) =>
+      ListBetaOrganizationsAnalyticsUsersOrderPreset._(value);
 
   static const asc = ListBetaOrganizationsAnalyticsUsersOrderPreset._('asc');
   static const desc = ListBetaOrganizationsAnalyticsUsersOrderPreset._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ListBetaOrganizationsAnalyticsUsersOrderPreset && other.value == value;
+  bool operator ==(Object other) =>
+      other is ListBetaOrganizationsAnalyticsUsersOrderPreset &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

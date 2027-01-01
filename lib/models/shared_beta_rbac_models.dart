@@ -6,19 +6,25 @@ part of 'shared_beta_rbac.dart';
 class BetaRbacGroup implements SdkJsonModel {
   /// RFC 3339 timestamp of when the RBAC Group was created.
   final String createdAt;
+
   /// ID of the RBAC Group.
   final String id;
+
   /// Name of the RBAC Group. Not uniqueness-enforced.
   final String name;
+
   /// RBAC Role IDs attached to this RBAC Group. Role attachment is managed in the admin settings and is read-only on
   /// this API. `null` means role data was temporarily unavailable — retry to distinguish from an empty list.
   final List<String>? roles;
+
   /// How the RBAC Group was created: `"direct"` for groups created directly (for example, in the organization's admin
   /// settings), `"scim"` for groups provisioned by the identity provider.
   final BetaRbacGroupSourceType sourceType;
+
   /// Object type.
   /// For RBAC Groups, this is always `"rbac_group"`.
   final BetaRbacGroupType type;
+
   /// RFC 3339 timestamp of when the RBAC Group was last updated.
   final String updatedAt;
 
@@ -50,42 +56,61 @@ class BetaRbacGroup implements SdkJsonModel {
     Object? sourceType = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => BetaRbacGroup(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    roles: identical(roles, sdkOmittedValue) ? this.roles : roles as List<String>?,
-    sourceType: identical(sourceType, sdkOmittedValue) ? this.sourceType : sourceType as BetaRbacGroupSourceType,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRbacGroupType,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      BetaRbacGroup(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        roles: identical(roles, sdkOmittedValue)
+            ? this.roles
+            : roles as List<String>?,
+        sourceType: identical(sourceType, sdkOmittedValue)
+            ? this.sourceType
+            : sourceType as BetaRbacGroupSourceType,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRbacGroupType,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory BetaRbacGroup.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRbacGroup(
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    roles: (json['roles'] as List?)?.map((e) => e as String).toList(),
-    sourceType: sdkRequired<BetaRbacGroupSourceType>(
-      json['source_type'] != null ? BetaRbacGroupSourceType.fromJson(json['source_type'] as String) : null,
-      'source_type',
-    ),
-    type: sdkRequired<BetaRbacGroupType>(
-      json['type'] != null ? BetaRbacGroupType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory BetaRbacGroup.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaRbacGroup(
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        roles: (json['roles'] as List?)?.map((e) => e as String).toList(),
+        sourceType: sdkRequired<BetaRbacGroupSourceType>(
+          json['source_type'] != null
+              ? BetaRbacGroupSourceType.fromJson(json['source_type'] as String)
+              : null,
+          'source_type',
+        ),
+        type: sdkRequired<BetaRbacGroupType>(
+          json['type'] != null
+              ? BetaRbacGroupType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'id': id,
-    'name': name,
-    'roles': roles,
-    'source_type': sourceType.toJson(),
-    'type': type.toJson(),
-    'updated_at': updatedAt,
-  };
+        'created_at': createdAt,
+        'id': id,
+        'name': name,
+        'roles': roles,
+        'source_type': sourceType.toJson(),
+        'type': type.toJson(),
+        'updated_at': updatedAt,
+      };
 }
 
 class BetaRbacGroupScope implements SdkJsonModel {
@@ -94,41 +119,57 @@ class BetaRbacGroupScope implements SdkJsonModel {
 
   const BetaRbacGroupScope({required this.rbacGroupId, required this.type});
 
-  BetaRbacGroupScope Function({String rbacGroupId, BetaRbacGroupScopeType type}) get copyWith => _copyWith;
+  BetaRbacGroupScope Function({String rbacGroupId, BetaRbacGroupScopeType type})
+      get copyWith => _copyWith;
 
   BetaRbacGroupScope _copyWith({
     Object? rbacGroupId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRbacGroupScope(
-    rbacGroupId: identical(rbacGroupId, sdkOmittedValue) ? this.rbacGroupId : rbacGroupId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRbacGroupScopeType,
-  );
+  }) =>
+      BetaRbacGroupScope(
+        rbacGroupId: identical(rbacGroupId, sdkOmittedValue)
+            ? this.rbacGroupId
+            : rbacGroupId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRbacGroupScopeType,
+      );
 
-  factory BetaRbacGroupScope.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRbacGroupScope(
-    rbacGroupId: sdkRequired<String>(json['rbac_group_id'] as String?, 'rbac_group_id'),
-    type: sdkRequired<BetaRbacGroupScopeType>(
-      json['type'] != null ? BetaRbacGroupScopeType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaRbacGroupScope.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRbacGroupScope(
+            rbacGroupId: sdkRequired<String>(
+                json['rbac_group_id'] as String?, 'rbac_group_id'),
+            type: sdkRequired<BetaRbacGroupScopeType>(
+              json['type'] != null
+                  ? BetaRbacGroupScopeType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'rbac_group_id': rbacGroupId,
-    'type': type.toJson(),
-  };
+        'rbac_group_id': rbacGroupId,
+        'type': type.toJson(),
+      };
 }
 
 class BetaRbacRole implements SdkJsonModel {
   /// RFC 3339 datetime string indicating when the RBAC Role was created.
   final String createdAt;
+
   /// ID of the RBAC Role.
   final String id;
+
   /// Name of the RBAC Role.
   final String name;
+
   /// Object type.
   /// For RBAC Roles, this is always `"rbac_role"`.
   final BetaRbacRoleType type;
+
   /// RFC 3339 datetime string indicating when the RBAC Role was last updated.
   final String updatedAt;
 
@@ -154,31 +195,44 @@ class BetaRbacRole implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => BetaRbacRole(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRbacRoleType,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      BetaRbacRole(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRbacRoleType,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory BetaRbacRole.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRbacRole(
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    type: sdkRequired<BetaRbacRoleType>(
-      json['type'] != null ? BetaRbacRoleType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory BetaRbacRole.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaRbacRole(
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        type: sdkRequired<BetaRbacRoleType>(
+          json['type'] != null
+              ? BetaRbacRoleType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'id': id,
-    'name': name,
-    'type': type.toJson(),
-    'updated_at': updatedAt,
-  };
+        'created_at': createdAt,
+        'id': id,
+        'name': name,
+        'type': type.toJson(),
+        'updated_at': updatedAt,
+      };
 }

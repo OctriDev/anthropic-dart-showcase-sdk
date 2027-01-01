@@ -8,34 +8,42 @@ sealed class BetaCreateMessageParamsCacheControl extends SdkUnion {
   factory BetaCreateMessageParamsCacheControl.fromJson(Object? json) {
     try {
       return BetaCreateMessageParamsCacheControlEphemeral(
-        BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownBetaCreateMessageParamsCacheControl(json);
     }
-    throw FormatException("No variant matched for BetaCreateMessageParamsCacheControl");
+    throw FormatException(
+        "No variant matched for BetaCreateMessageParamsCacheControl");
   }
 }
 
-final class BetaCreateMessageParamsCacheControlEphemeral extends BetaCreateMessageParamsCacheControl {
+final class BetaCreateMessageParamsCacheControlEphemeral
+    extends BetaCreateMessageParamsCacheControl {
   final BetaCacheControlEphemeral value;
   const BetaCreateMessageParamsCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaCreateMessageParamsCacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaCreateMessageParamsCacheControl extends BetaCreateMessageParamsCacheControl {
+final class UnknownBetaCreateMessageParamsCacheControl
+    extends BetaCreateMessageParamsCacheControl {
   final Map<String, dynamic> raw;
   const UnknownBetaCreateMessageParamsCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class BetaCreateMessageParams implements SdkJsonModel {
   /// The model that will complete your prompt.
   /// See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
   final Model model;
+
   /// Input messages.
   /// Our models are trained to operate on alternating `user` and `assistant` conversational turns. When creating a new
   /// `Message`, you specify the prior conversational turns with the `messages` parameter, and the model then generates
@@ -79,17 +87,22 @@ class BetaCreateMessageParams implements SdkJsonModel {
   /// you can use the top-level `system` parameter — there is no `"system"` role for input messages in the Messages API.
   /// There is a limit of 100,000 messages in a single request.
   final List<BetaInputMessage> messages;
+
   /// Top-level cache control automatically applies a cache_control marker to the last cacheable block in the request.
   final BetaCacheControlEphemeral? cacheControl;
+
   /// Container identifier for reuse across requests.
   final BetaCreateMessageParamsContainer? container;
+
   /// Context management configuration.
   /// This allows you to control how Claude manages context across multiple requests, such as whether to clear function
   /// results or not.
   final BetaContextManagementConfig? contextManagement;
+
   /// Request-level diagnostics. Supply `previous_message_id` to have the response include
   /// `diagnostics.cache_miss_reason` explaining any prompt-cache divergence from that prior request.
   final BetaDiagnosticsParam? diagnostics;
+
   /// The `fallback_credit_token` from a prior refusal's `stop_details`.
   /// When a preceding request was refused and returned a `fallback_credit_token`,
   /// pass that code here on the retry to have the retry's cache-creation tokens
@@ -109,13 +122,16 @@ class BetaCreateMessageParams implements SdkJsonModel {
   /// When the appended-assistant form is used on a model that otherwise disallows
   /// assistant-turn prefill, this token also authorizes that one prefill.
   final BetaCreateMessageParamsFallbackCreditToken? fallbackCreditToken;
+
   /// Opt-in server-side retry on one or more substitute models when the requested model declines for policy reasons.
   /// Tried in order: if the first entry also declines, the second is tried, and so on. The string "default" requests
   /// the requested model's server-defined default fallback configuration.
   final BetaCreateMessageParamsFallbacks? fallbacks;
+
   /// Specifies the geographic region for inference processing. If not specified, the workspace's
   /// `default_inference_geo` is used.
   final String? inferenceGeo;
+
   /// The maximum number of tokens to generate before stopping.
   /// Note that our models may stop _before_ reaching this maximum. This parameter only specifies the absolute maximum
   /// number of tokens to generate.
@@ -125,22 +141,29 @@ class BetaCreateMessageParams implements SdkJsonModel {
   /// Different models have different maximum values for this parameter. See
   /// [models](https://platform.claude.com/docs/en/about-claude/models/overview) for details.
   final int maxTokens;
+
   /// MCP servers to be utilized in this request
   final List<BetaRequestMCPServerURLDefinition>? mcpServers;
+
   /// An object describing metadata about the request.
   final BetaMetadata? metadata;
+
   /// Configuration options for the model's output, such as the output format.
   final BetaOutputConfig? outputConfig;
+
   /// Deprecated: Use `output_config.format` instead. See [structured
   /// outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
   /// A schema to specify Claude's output format in responses. This parameter will be removed in a future release.
   final BetaJsonOutputFormat? outputFormat;
+
   /// Determines whether to use priority capacity (if available) or standard capacity for this request.
   /// Anthropic offers different levels of service for your API requests. See
   /// [service-tiers](https://platform.claude.com/docs/en/api/service-tiers) for details.
   final BetaCreateMessageParamsServiceTier? serviceTier;
+
   /// The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
   final BetaSpeed? speed;
+
   /// Custom text sequences that will cause the model to stop generating.
   /// Our models will normally stop when they have naturally completed their turn, which will result in a response
   /// `stop_reason` of `"end_turn"`.
@@ -148,27 +171,33 @@ class BetaCreateMessageParams implements SdkJsonModel {
   /// `stop_sequences` parameter. If the model encounters one of the custom sequences, the response `stop_reason` value
   /// will be `"stop_sequence"` and the response `stop_sequence` value will contain the matched stop sequence.
   final List<String>? stopSequences;
+
   /// Whether to incrementally stream the response using server-sent events.
   /// See [streaming](https://platform.claude.com/docs/en/build-with-claude/streaming) for details.
   final bool? stream;
+
   /// System prompt.
   /// A system prompt is a way of providing context and instructions to Claude, such as specifying a particular goal or
   /// role. See our [guide to system
   /// prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role).
   final BetaCreateMessageParamsSystem? system;
+
   /// Amount of randomness injected into the response.
   /// Defaults to `1.0`. Ranges from `0.0` to `1.0`. Use `temperature` closer to `0.0` for analytical / multiple choice,
   /// and closer to `1.0` for creative and generative tasks.
   /// Note that even with `temperature` of `0.0`, the results will not be fully deterministic.
   final double? temperature;
+
   /// Configuration for enabling Claude's extended thinking.
   /// When enabled, responses include `thinking` content blocks showing Claude's thinking process before the final
   /// answer. Requires a minimum budget of 1,024 tokens and counts towards your `max_tokens` limit.
   /// See [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) for details.
   final BetaThinkingConfigParam? thinking;
+
   /// How the model should use the provided tools. The model can use a specific tool, any available tool, decide by
   /// itself, or not use tools at all.
   final BetaToolChoice? toolChoice;
+
   /// Definitions of tools that the model may use.
   /// If you include `tools` in your API request, the model may return `tool_use` content blocks that represent the
   /// model's use of those tools. You can then run those tools using the tool input generated by the model and then
@@ -228,16 +257,19 @@ class BetaCreateMessageParams implements SdkJsonModel {
   /// you want the model to produce a particular JSON structure of output.
   /// See our [guide](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) for more details.
   final List<BetaCreateMessageParamsToolsItem>? tools;
+
   /// Only sample from the top K options for each subsequent token.
   /// Used to remove "long tail" low probability responses. [Learn more technical details
   /// here](https://towardsdatascience.com/how-to-sample-from-language-models-682bceb97277).
   /// Recommended for advanced use cases only.
   final int? topK;
+
   /// Use nucleus sampling.
   /// In nucleus sampling, we compute the cumulative distribution over all the options for each subsequent token in
   /// decreasing probability order and cut it off once it reaches a particular probability specified by `top_p`.
   /// Recommended for advanced use cases only.
   final double? topP;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -324,137 +356,224 @@ class BetaCreateMessageParams implements SdkJsonModel {
     Object? tools = sdkOmittedValue,
     Object? topK = sdkOmittedValue,
     Object? topP = sdkOmittedValue,
-  }) => BetaCreateMessageParams(
-    model: identical(model, sdkOmittedValue) ? this.model : model as Model,
-    messages: identical(messages, sdkOmittedValue) ? this.messages : messages as List<BetaInputMessage>,
-    cacheControl: identical(
-      cacheControl,
-      sdkOmittedValue,
-    ) ? this.cacheControl : cacheControl as BetaCacheControlEphemeral?,
-    container: identical(container, sdkOmittedValue) ? this.container : container as BetaCreateMessageParamsContainer?,
-    contextManagement: identical(
-      contextManagement,
-      sdkOmittedValue,
-    ) ? this.contextManagement : contextManagement as BetaContextManagementConfig?,
-    diagnostics: identical(diagnostics, sdkOmittedValue) ? this.diagnostics : diagnostics as BetaDiagnosticsParam?,
-    fallbackCreditToken: identical(
-      fallbackCreditToken,
-      sdkOmittedValue,
-    ) ? this.fallbackCreditToken : fallbackCreditToken as BetaCreateMessageParamsFallbackCreditToken?,
-    fallbacks: identical(fallbacks, sdkOmittedValue) ? this.fallbacks : fallbacks as BetaCreateMessageParamsFallbacks?,
-    inferenceGeo: identical(inferenceGeo, sdkOmittedValue) ? this.inferenceGeo : inferenceGeo as String?,
-    maxTokens: identical(maxTokens, sdkOmittedValue) ? this.maxTokens : maxTokens as int,
-    mcpServers: identical(
-      mcpServers,
-      sdkOmittedValue,
-    ) ? this.mcpServers : mcpServers as List<BetaRequestMCPServerURLDefinition>?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as BetaMetadata?,
-    outputConfig: identical(outputConfig, sdkOmittedValue) ? this.outputConfig : outputConfig as BetaOutputConfig?,
-    outputFormat: identical(outputFormat, sdkOmittedValue) ? this.outputFormat : outputFormat as BetaJsonOutputFormat?,
-    serviceTier: identical(
-      serviceTier,
-      sdkOmittedValue,
-    ) ? this.serviceTier : serviceTier as BetaCreateMessageParamsServiceTier?,
-    speed: identical(speed, sdkOmittedValue) ? this.speed : speed as BetaSpeed?,
-    stopSequences: identical(stopSequences, sdkOmittedValue) ? this.stopSequences : stopSequences as List<String>?,
-    stream: identical(stream, sdkOmittedValue) ? this.stream : stream as bool?,
-    system: identical(system, sdkOmittedValue) ? this.system : system as BetaCreateMessageParamsSystem?,
-    temperature: identical(temperature, sdkOmittedValue) ? this.temperature : temperature as double?,
-    thinking: identical(thinking, sdkOmittedValue) ? this.thinking : thinking as BetaThinkingConfigParam?,
-    toolChoice: identical(toolChoice, sdkOmittedValue) ? this.toolChoice : toolChoice as BetaToolChoice?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<BetaCreateMessageParamsToolsItem>?,
-    topK: identical(topK, sdkOmittedValue) ? this.topK : topK as int?,
-    topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
-    clear: clear,
-  );
+  }) =>
+      BetaCreateMessageParams(
+        model: identical(model, sdkOmittedValue) ? this.model : model as Model,
+        messages: identical(messages, sdkOmittedValue)
+            ? this.messages
+            : messages as List<BetaInputMessage>,
+        cacheControl: identical(
+          cacheControl,
+          sdkOmittedValue,
+        )
+            ? this.cacheControl
+            : cacheControl as BetaCacheControlEphemeral?,
+        container: identical(container, sdkOmittedValue)
+            ? this.container
+            : container as BetaCreateMessageParamsContainer?,
+        contextManagement: identical(
+          contextManagement,
+          sdkOmittedValue,
+        )
+            ? this.contextManagement
+            : contextManagement as BetaContextManagementConfig?,
+        diagnostics: identical(diagnostics, sdkOmittedValue)
+            ? this.diagnostics
+            : diagnostics as BetaDiagnosticsParam?,
+        fallbackCreditToken: identical(
+          fallbackCreditToken,
+          sdkOmittedValue,
+        )
+            ? this.fallbackCreditToken
+            : fallbackCreditToken
+                as BetaCreateMessageParamsFallbackCreditToken?,
+        fallbacks: identical(fallbacks, sdkOmittedValue)
+            ? this.fallbacks
+            : fallbacks as BetaCreateMessageParamsFallbacks?,
+        inferenceGeo: identical(inferenceGeo, sdkOmittedValue)
+            ? this.inferenceGeo
+            : inferenceGeo as String?,
+        maxTokens: identical(maxTokens, sdkOmittedValue)
+            ? this.maxTokens
+            : maxTokens as int,
+        mcpServers: identical(
+          mcpServers,
+          sdkOmittedValue,
+        )
+            ? this.mcpServers
+            : mcpServers as List<BetaRequestMCPServerURLDefinition>?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as BetaMetadata?,
+        outputConfig: identical(outputConfig, sdkOmittedValue)
+            ? this.outputConfig
+            : outputConfig as BetaOutputConfig?,
+        outputFormat: identical(outputFormat, sdkOmittedValue)
+            ? this.outputFormat
+            : outputFormat as BetaJsonOutputFormat?,
+        serviceTier: identical(
+          serviceTier,
+          sdkOmittedValue,
+        )
+            ? this.serviceTier
+            : serviceTier as BetaCreateMessageParamsServiceTier?,
+        speed: identical(speed, sdkOmittedValue)
+            ? this.speed
+            : speed as BetaSpeed?,
+        stopSequences: identical(stopSequences, sdkOmittedValue)
+            ? this.stopSequences
+            : stopSequences as List<String>?,
+        stream:
+            identical(stream, sdkOmittedValue) ? this.stream : stream as bool?,
+        system: identical(system, sdkOmittedValue)
+            ? this.system
+            : system as BetaCreateMessageParamsSystem?,
+        temperature: identical(temperature, sdkOmittedValue)
+            ? this.temperature
+            : temperature as double?,
+        thinking: identical(thinking, sdkOmittedValue)
+            ? this.thinking
+            : thinking as BetaThinkingConfigParam?,
+        toolChoice: identical(toolChoice, sdkOmittedValue)
+            ? this.toolChoice
+            : toolChoice as BetaToolChoice?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<BetaCreateMessageParamsToolsItem>?,
+        topK: identical(topK, sdkOmittedValue) ? this.topK : topK as int?,
+        topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
+        clear: clear,
+      );
 
-  factory BetaCreateMessageParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaCreateMessageParams(
-    model: sdkRequired<Model>(json['model'] != null ? Model.fromJson(json['model'] as String) : null, 'model'),
-    messages: sdkRequired<List<BetaInputMessage>>(
-      (json['messages'] as List?)?.map((e) => BetaInputMessage.fromJson(e as Map<String, dynamic>)).toList(),
-      'messages',
-    ),
-    cacheControl: json['cache_control'] != null ? BetaCacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    container: json['container'] != null ? BetaCreateMessageParamsContainer.fromJson(json['container']) : null,
-    contextManagement: json['context_management'] != null ? BetaContextManagementConfig.fromJson(
-      json['context_management'] as Map<String, dynamic>
-    ) : null,
-    diagnostics: json['diagnostics'] != null ? BetaDiagnosticsParam.fromJson(
-      json['diagnostics'] as Map<String, dynamic>
-    ) : null,
-    fallbackCreditToken: json['fallback_credit_token'] != null
-      ? BetaCreateMessageParamsFallbackCreditToken.fromJson(json['fallback_credit_token'])
-      : null,
-    fallbacks: json['fallbacks'] != null ? BetaCreateMessageParamsFallbacks.fromJson(json['fallbacks']) : null,
-    inferenceGeo: json['inference_geo'] as String?,
-    maxTokens: sdkRequired<int>((json['max_tokens'] as num?)?.toInt(), 'max_tokens'),
-    mcpServers: (json['mcp_servers'] as List?)?.map(
-      (e) => BetaRequestMCPServerURLDefinition.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    metadata: json['metadata'] != null ? BetaMetadata.fromJson(json['metadata'] as Map<String, dynamic>) : null,
-    outputConfig: json['output_config'] != null ? BetaOutputConfig.fromJson(
-      json['output_config'] as Map<String, dynamic>
-    ) : null,
-    outputFormat: json['output_format'] != null ? BetaJsonOutputFormat.fromJson(
-      json['output_format'] as Map<String, dynamic>
-    ) : null,
-    serviceTier: json['service_tier'] != null
-      ? BetaCreateMessageParamsServiceTier.fromJson(json['service_tier'] as String)
-      : null,
-    speed: json['speed'] != null ? BetaSpeed.fromJson(json['speed'] as String) : null,
-    stopSequences: (json['stop_sequences'] as List?)?.map((e) => e as String).toList(),
-    stream: json['stream'] as bool?,
-    system: json['system'] != null ? BetaCreateMessageParamsSystem.fromJson(json['system']) : null,
-    temperature: (json['temperature'] as num?)?.toDouble(),
-    thinking: json['thinking'] != null ? BetaThinkingConfigParam.fromJson(json['thinking']) : null,
-    toolChoice: json['tool_choice'] != null ? BetaToolChoice.fromJson(json['tool_choice']) : null,
-    tools: (json['tools'] as List?)?.map((e) => BetaCreateMessageParamsToolsItem.fromJson(e)).toList(),
-    topK: (json['top_k'] as num?)?.toInt(),
-    topP: (json['top_p'] as num?)?.toDouble(),
-  ), json);
+  factory BetaCreateMessageParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaCreateMessageParams(
+            model: sdkRequired<Model>(
+                json['model'] != null
+                    ? Model.fromJson(json['model'] as String)
+                    : null,
+                'model'),
+            messages: sdkRequired<List<BetaInputMessage>>(
+              (json['messages'] as List?)
+                  ?.map((e) =>
+                      BetaInputMessage.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'messages',
+            ),
+            cacheControl: json['cache_control'] != null
+                ? BetaCacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            container: json['container'] != null
+                ? BetaCreateMessageParamsContainer.fromJson(json['container'])
+                : null,
+            contextManagement: json['context_management'] != null
+                ? BetaContextManagementConfig.fromJson(
+                    json['context_management'] as Map<String, dynamic>)
+                : null,
+            diagnostics: json['diagnostics'] != null
+                ? BetaDiagnosticsParam.fromJson(
+                    json['diagnostics'] as Map<String, dynamic>)
+                : null,
+            fallbackCreditToken: json['fallback_credit_token'] != null
+                ? BetaCreateMessageParamsFallbackCreditToken.fromJson(
+                    json['fallback_credit_token'])
+                : null,
+            fallbacks: json['fallbacks'] != null
+                ? BetaCreateMessageParamsFallbacks.fromJson(json['fallbacks'])
+                : null,
+            inferenceGeo: json['inference_geo'] as String?,
+            maxTokens: sdkRequired<int>(
+                (json['max_tokens'] as num?)?.toInt(), 'max_tokens'),
+            mcpServers: (json['mcp_servers'] as List?)
+                ?.map((e) => BetaRequestMCPServerURLDefinition.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            metadata: json['metadata'] != null
+                ? BetaMetadata.fromJson(
+                    json['metadata'] as Map<String, dynamic>)
+                : null,
+            outputConfig: json['output_config'] != null
+                ? BetaOutputConfig.fromJson(
+                    json['output_config'] as Map<String, dynamic>)
+                : null,
+            outputFormat: json['output_format'] != null
+                ? BetaJsonOutputFormat.fromJson(
+                    json['output_format'] as Map<String, dynamic>)
+                : null,
+            serviceTier: json['service_tier'] != null
+                ? BetaCreateMessageParamsServiceTier.fromJson(
+                    json['service_tier'] as String)
+                : null,
+            speed: json['speed'] != null
+                ? BetaSpeed.fromJson(json['speed'] as String)
+                : null,
+            stopSequences: (json['stop_sequences'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            stream: json['stream'] as bool?,
+            system: json['system'] != null
+                ? BetaCreateMessageParamsSystem.fromJson(json['system'])
+                : null,
+            temperature: (json['temperature'] as num?)?.toDouble(),
+            thinking: json['thinking'] != null
+                ? BetaThinkingConfigParam.fromJson(json['thinking'])
+                : null,
+            toolChoice: json['tool_choice'] != null
+                ? BetaToolChoice.fromJson(json['tool_choice'])
+                : null,
+            tools: (json['tools'] as List?)
+                ?.map((e) => BetaCreateMessageParamsToolsItem.fromJson(e))
+                .toList(),
+            topK: (json['top_k'] as num?)?.toInt(),
+            topP: (json['top_p'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(
-      clear,
-      const {
-        'cache_control',
-        'container',
-        'context_management',
-        'diagnostics',
-        'fallback_credit_token',
-        'fallbacks',
-        'inference_geo',
-        'output_format',
-        'speed',
-      },
-    ),
-    'model': model.toJson(),
-    'messages': messages.map((item) => item.toJson()).toList(),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (container case final value?) 'container': value.toJson(),
-    if (contextManagement case final value?) 'context_management': value.toJson(),
-    if (diagnostics case final value?) 'diagnostics': value.toJson(),
-    if (fallbackCreditToken case final value?) 'fallback_credit_token': value.toJson(),
-    if (fallbacks case final value?) 'fallbacks': value.toJson(),
-    if (inferenceGeo case final value?) 'inference_geo': value,
-    'max_tokens': maxTokens,
-    if (mcpServers case final value?) 'mcp_servers': value.map((item) => item.toJson()).toList(),
-    if (metadata case final value?) 'metadata': value.toJson(),
-    if (outputConfig case final value?) 'output_config': value.toJson(),
-    if (outputFormat case final value?) 'output_format': value.toJson(),
-    if (serviceTier case final value?) 'service_tier': value.toJson(),
-    if (speed case final value?) 'speed': value.toJson(),
-    if (stopSequences case final value?) 'stop_sequences': value,
-    if (stream case final value?) 'stream': value,
-    if (system case final value?) 'system': value.toJson(),
-    if (temperature case final value?) 'temperature': value,
-    if (thinking case final value?) 'thinking': value.toJson(),
-    if (toolChoice case final value?) 'tool_choice': value.toJson(),
-    if (tools case final value?) 'tools': value.map((item) => item.toJson()).toList(),
-    if (topK case final value?) 'top_k': value,
-    if (topP case final value?) 'top_p': value,
-  };
+        ...sdkClearedFields(
+          clear,
+          const {
+            'cache_control',
+            'container',
+            'context_management',
+            'diagnostics',
+            'fallback_credit_token',
+            'fallbacks',
+            'inference_geo',
+            'output_format',
+            'speed',
+          },
+        ),
+        'model': model.toJson(),
+        'messages': messages.map((item) => item.toJson()).toList(),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (container case final value?) 'container': value.toJson(),
+        if (contextManagement case final value?)
+          'context_management': value.toJson(),
+        if (diagnostics case final value?) 'diagnostics': value.toJson(),
+        if (fallbackCreditToken case final value?)
+          'fallback_credit_token': value.toJson(),
+        if (fallbacks case final value?) 'fallbacks': value.toJson(),
+        if (inferenceGeo case final value?) 'inference_geo': value,
+        'max_tokens': maxTokens,
+        if (mcpServers case final value?)
+          'mcp_servers': value.map((item) => item.toJson()).toList(),
+        if (metadata case final value?) 'metadata': value.toJson(),
+        if (outputConfig case final value?) 'output_config': value.toJson(),
+        if (outputFormat case final value?) 'output_format': value.toJson(),
+        if (serviceTier case final value?) 'service_tier': value.toJson(),
+        if (speed case final value?) 'speed': value.toJson(),
+        if (stopSequences case final value?) 'stop_sequences': value,
+        if (stream case final value?) 'stream': value,
+        if (system case final value?) 'system': value.toJson(),
+        if (temperature case final value?) 'temperature': value,
+        if (thinking case final value?) 'thinking': value.toJson(),
+        if (toolChoice case final value?) 'tool_choice': value.toJson(),
+        if (tools case final value?)
+          'tools': value.map((item) => item.toJson()).toList(),
+        if (topK case final value?) 'top_k': value,
+        if (topP case final value?) 'top_p': value,
+      };
 }

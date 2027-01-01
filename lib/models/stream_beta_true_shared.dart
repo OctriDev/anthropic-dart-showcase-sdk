@@ -9,14 +9,17 @@ part of 'stream_beta_true.dart';
 /// on stream connections that opt in via event_deltas; never appears in event history.
 class BetaManagedAgentsEventDeltaEvent implements SdkJsonModel {
   final BetaManagedAgentsEventDeltaEventType type;
+
   /// The id of the event being previewed. Matches event.id on the corresponding event_start and the buffered event that
   /// reconciles the preview.
   final String eventId;
+
   /// One fragment of the previewed event. The delta type is named for the previewed event's field it streams into:
   /// agent.message events stream content_delta fragments, each a partial element of the content array.
   final BetaManagedAgentsEventDeltaEventDelta delta;
 
-  const BetaManagedAgentsEventDeltaEvent({required this.type, required this.eventId, required this.delta});
+  const BetaManagedAgentsEventDeltaEvent(
+      {required this.type, required this.eventId, required this.delta});
 
   BetaManagedAgentsEventDeltaEvent Function({
     BetaManagedAgentsEventDeltaEventType type,
@@ -28,43 +31,63 @@ class BetaManagedAgentsEventDeltaEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? eventId = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
-  }) => BetaManagedAgentsEventDeltaEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsEventDeltaEventType,
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as BetaManagedAgentsEventDeltaEventDelta,
-  );
+  }) =>
+      BetaManagedAgentsEventDeltaEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsEventDeltaEventType,
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        delta: identical(delta, sdkOmittedValue)
+            ? this.delta
+            : delta as BetaManagedAgentsEventDeltaEventDelta,
+      );
 
-  factory BetaManagedAgentsEventDeltaEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsEventDeltaEvent(
-    type: sdkRequired<BetaManagedAgentsEventDeltaEventType>(
-      json['type'] != null ? BetaManagedAgentsEventDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    delta: sdkRequired<BetaManagedAgentsEventDeltaEventDelta>(
-      json['delta'] != null ? BetaManagedAgentsEventDeltaEventDelta.fromJson(json['delta']) : null,
-      'delta',
-    ),
-  ), json);
+  factory BetaManagedAgentsEventDeltaEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsEventDeltaEvent(
+            type: sdkRequired<BetaManagedAgentsEventDeltaEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsEventDeltaEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            delta: sdkRequired<BetaManagedAgentsEventDeltaEventDelta>(
+              json['delta'] != null
+                  ? BetaManagedAgentsEventDeltaEventDelta.fromJson(
+                      json['delta'])
+                  : null,
+              'delta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'event_id': eventId,
-    'delta': delta.toJson(),
-  };
+        'type': type.toJson(),
+        'event_id': eventId,
+        'delta': delta.toJson(),
+      };
 }
 
 class BetaManagedAgentsEventDeltaEventContentDelta implements SdkJsonModel {
   final BetaManagedAgentsEventDeltaEventContentDeltaType type;
+
   /// Which entry in the previewed event's content array this fragment lands in. Insert content as that entry when the
   /// index is new; append to the existing entry otherwise.
   final int? index;
+
   /// A partial element of the content array at index, typed like the element itself — the same shape the buffered
   /// agent.message carries in content.
   final BetaManagedAgentsTextBlock content;
 
-  const BetaManagedAgentsEventDeltaEventContentDelta({required this.type, this.index, required this.content});
+  const BetaManagedAgentsEventDeltaEventContentDelta(
+      {required this.type, this.index, required this.content});
 
   BetaManagedAgentsEventDeltaEventContentDelta Function({
     BetaManagedAgentsEventDeltaEventContentDeltaType type,
@@ -76,31 +99,45 @@ class BetaManagedAgentsEventDeltaEventContentDelta implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? index = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => BetaManagedAgentsEventDeltaEventContentDelta(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsEventDeltaEventContentDeltaType,
-    index: identical(index, sdkOmittedValue) ? this.index : index as int?,
-    content: identical(content, sdkOmittedValue) ? this.content : content as BetaManagedAgentsTextBlock,
-  );
+  }) =>
+      BetaManagedAgentsEventDeltaEventContentDelta(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsEventDeltaEventContentDeltaType,
+        index: identical(index, sdkOmittedValue) ? this.index : index as int?,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as BetaManagedAgentsTextBlock,
+      );
 
-  factory BetaManagedAgentsEventDeltaEventContentDelta.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsEventDeltaEventContentDelta(
-    type: sdkRequired<BetaManagedAgentsEventDeltaEventContentDeltaType>(
-      json['type'] != null ? BetaManagedAgentsEventDeltaEventContentDeltaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    index: (json['index'] as num?)?.toInt(),
-    content: sdkRequired<BetaManagedAgentsTextBlock>(
-      json['content'] != null ? BetaManagedAgentsTextBlock.fromJson(json['content'] as Map<String, dynamic>) : null,
-      'content',
-    ),
-  ), json);
+  factory BetaManagedAgentsEventDeltaEventContentDelta.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsEventDeltaEventContentDelta(
+            type: sdkRequired<BetaManagedAgentsEventDeltaEventContentDeltaType>(
+              json['type'] != null
+                  ? BetaManagedAgentsEventDeltaEventContentDeltaType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            index: (json['index'] as num?)?.toInt(),
+            content: sdkRequired<BetaManagedAgentsTextBlock>(
+              json['content'] != null
+                  ? BetaManagedAgentsTextBlock.fromJson(
+                      json['content'] as Map<String, dynamic>)
+                  : null,
+              'content',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (index case final value?) 'index': value,
-    'content': content.toJson(),
-  };
+        'type': type.toJson(),
+        if (index case final value?) 'index': value,
+        'content': content.toJson(),
+      };
 }
 
 sealed class BetaManagedAgentsEventDeltaEventDelta extends SdkUnion {
@@ -108,50 +145,63 @@ sealed class BetaManagedAgentsEventDeltaEventDelta extends SdkUnion {
   factory BetaManagedAgentsEventDeltaEventDelta.fromJson(Object? json) {
     try {
       return BetaManagedAgentsEventDeltaEventDeltaContent(
-        BetaManagedAgentsEventDeltaEventContentDelta.fromJson(json as Map<String, dynamic>)
-      );
+          BetaManagedAgentsEventDeltaEventContentDelta.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"content_delta"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"content_delta"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsEventDeltaEventDelta(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsEventDeltaEventDelta");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsEventDeltaEventDelta");
   }
 }
 
-final class BetaManagedAgentsEventDeltaEventDeltaContent extends BetaManagedAgentsEventDeltaEventDelta {
+final class BetaManagedAgentsEventDeltaEventDeltaContent
+    extends BetaManagedAgentsEventDeltaEventDelta {
   final BetaManagedAgentsEventDeltaEventContentDelta value;
   const BetaManagedAgentsEventDeltaEventDeltaContent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsEventDeltaEventDelta] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsEventDeltaEventDelta extends BetaManagedAgentsEventDeltaEventDelta {
+final class UnknownBetaManagedAgentsEventDeltaEventDelta
+    extends BetaManagedAgentsEventDeltaEventDelta {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsEventDeltaEventDelta(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// EventDeltaType enum
 final class BetaManagedAgentsEventDeltaType {
-
   final String value;
 
   const BetaManagedAgentsEventDeltaType._(this.value);
 
-  factory BetaManagedAgentsEventDeltaType.fromJson(String value) => BetaManagedAgentsEventDeltaType._(value);
+  factory BetaManagedAgentsEventDeltaType.fromJson(String value) =>
+      BetaManagedAgentsEventDeltaType._(value);
 
-  static const agentMessage = BetaManagedAgentsEventDeltaType._('agent.message');
-  static const agentThinking = BetaManagedAgentsEventDeltaType._('agent.thinking');
+  static const agentMessage =
+      BetaManagedAgentsEventDeltaType._('agent.message');
+  static const agentThinking =
+      BetaManagedAgentsEventDeltaType._('agent.thinking');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaManagedAgentsEventDeltaType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaManagedAgentsEventDeltaType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Opens a preview of a buffered event. Carries the previewed event's type and id only. Followed by zero or more
@@ -161,12 +211,14 @@ final class BetaManagedAgentsEventDeltaType {
 /// appears in event history.
 class BetaManagedAgentsEventStartEvent implements SdkJsonModel {
   final BetaManagedAgentsEventStartEventType type;
+
   /// The previewed event's type and id. The event type determines which delta types the preview's event_delta events
   /// carry: agent.message events stream content_delta fragments; agent.thinking previews are start-only — no deltas
   /// follow, and the buffered agent.thinking with the same id concludes them.
   final BetaManagedAgentsEventStartEventEvent event;
 
-  const BetaManagedAgentsEventStartEvent({required this.type, required this.event});
+  const BetaManagedAgentsEventStartEvent(
+      {required this.type, required this.event});
 
   BetaManagedAgentsEventStartEvent Function({
     BetaManagedAgentsEventStartEventType type,
@@ -176,37 +228,54 @@ class BetaManagedAgentsEventStartEvent implements SdkJsonModel {
   BetaManagedAgentsEventStartEvent _copyWith({
     Object? type = sdkOmittedValue,
     Object? event = sdkOmittedValue,
-  }) => BetaManagedAgentsEventStartEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsEventStartEventType,
-    event: identical(event, sdkOmittedValue) ? this.event : event as BetaManagedAgentsEventStartEventEvent,
-  );
+  }) =>
+      BetaManagedAgentsEventStartEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsEventStartEventType,
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as BetaManagedAgentsEventStartEventEvent,
+      );
 
-  factory BetaManagedAgentsEventStartEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsEventStartEvent(
-    type: sdkRequired<BetaManagedAgentsEventStartEventType>(
-      json['type'] != null ? BetaManagedAgentsEventStartEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    event: sdkRequired<BetaManagedAgentsEventStartEventEvent>(
-      json['event'] != null ? BetaManagedAgentsEventStartEventEvent.fromJson(json['event']) : null,
-      'event',
-    ),
-  ), json);
+  factory BetaManagedAgentsEventStartEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsEventStartEvent(
+            type: sdkRequired<BetaManagedAgentsEventStartEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsEventStartEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            event: sdkRequired<BetaManagedAgentsEventStartEventEvent>(
+              json['event'] != null
+                  ? BetaManagedAgentsEventStartEventEvent.fromJson(
+                      json['event'])
+                  : null,
+              'event',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'event': event.toJson(),
-  };
+        'type': type.toJson(),
+        'event': event.toJson(),
+      };
 }
 
-class BetaManagedAgentsEventStartEventAgentMessagePreview implements SdkJsonModel {
+class BetaManagedAgentsEventStartEventAgentMessagePreview
+    implements SdkJsonModel {
   final BetaManagedAgentsEventStartEventAgentMessagePreviewType type;
+
   /// The id the buffered agent.message will carry if it is emitted. Matches the event_id on this preview's event_delta
   /// events.
   final String id;
 
-  const BetaManagedAgentsEventStartEventAgentMessagePreview({required this.type, required this.id});
+  const BetaManagedAgentsEventStartEventAgentMessagePreview(
+      {required this.type, required this.id});
 
   BetaManagedAgentsEventStartEventAgentMessagePreview Function({
     BetaManagedAgentsEventStartEventAgentMessagePreviewType type,
@@ -216,38 +285,49 @@ class BetaManagedAgentsEventStartEventAgentMessagePreview implements SdkJsonMode
   BetaManagedAgentsEventStartEventAgentMessagePreview _copyWith({
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => BetaManagedAgentsEventStartEventAgentMessagePreview(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as BetaManagedAgentsEventStartEventAgentMessagePreviewType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  }) =>
+      BetaManagedAgentsEventStartEventAgentMessagePreview(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type as BetaManagedAgentsEventStartEventAgentMessagePreviewType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory BetaManagedAgentsEventStartEventAgentMessagePreview.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsEventStartEventAgentMessagePreview(
-    type: sdkRequired<BetaManagedAgentsEventStartEventAgentMessagePreviewType>(
-      json['type'] != null
-        ? BetaManagedAgentsEventStartEventAgentMessagePreviewType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory BetaManagedAgentsEventStartEventAgentMessagePreview.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsEventStartEventAgentMessagePreview(
+            type: sdkRequired<
+                BetaManagedAgentsEventStartEventAgentMessagePreviewType>(
+              json['type'] != null
+                  ? BetaManagedAgentsEventStartEventAgentMessagePreviewType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-  };
+        'type': type.toJson(),
+        'id': id,
+      };
 }
 
-class BetaManagedAgentsEventStartEventAgentThinkingPreview implements SdkJsonModel {
+class BetaManagedAgentsEventStartEventAgentThinkingPreview
+    implements SdkJsonModel {
   final BetaManagedAgentsEventStartEventAgentThinkingPreviewType type;
+
   /// The id the buffered agent.thinking will carry if it is emitted. Start-only — no event_delta events follow.
   final String id;
 
-  const BetaManagedAgentsEventStartEventAgentThinkingPreview({required this.type, required this.id});
+  const BetaManagedAgentsEventStartEventAgentThinkingPreview(
+      {required this.type, required this.id});
 
   BetaManagedAgentsEventStartEventAgentThinkingPreview Function({
     BetaManagedAgentsEventStartEventAgentThinkingPreviewType type,
@@ -257,74 +337,92 @@ class BetaManagedAgentsEventStartEventAgentThinkingPreview implements SdkJsonMod
   BetaManagedAgentsEventStartEventAgentThinkingPreview _copyWith({
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => BetaManagedAgentsEventStartEventAgentThinkingPreview(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as BetaManagedAgentsEventStartEventAgentThinkingPreviewType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  }) =>
+      BetaManagedAgentsEventStartEventAgentThinkingPreview(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type as BetaManagedAgentsEventStartEventAgentThinkingPreviewType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory BetaManagedAgentsEventStartEventAgentThinkingPreview.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsEventStartEventAgentThinkingPreview(
-    type: sdkRequired<BetaManagedAgentsEventStartEventAgentThinkingPreviewType>(
-      json['type'] != null
-        ? BetaManagedAgentsEventStartEventAgentThinkingPreviewType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory BetaManagedAgentsEventStartEventAgentThinkingPreview.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsEventStartEventAgentThinkingPreview(
+            type: sdkRequired<
+                BetaManagedAgentsEventStartEventAgentThinkingPreviewType>(
+              json['type'] != null
+                  ? BetaManagedAgentsEventStartEventAgentThinkingPreviewType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-  };
+        'type': type.toJson(),
+        'id': id,
+      };
 }
 
 sealed class BetaManagedAgentsEventStartEventEvent extends SdkUnion {
   const BetaManagedAgentsEventStartEventEvent();
   factory BetaManagedAgentsEventStartEventEvent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaManagedAgentsEventStartEventEvent>(json, [
+      final closest =
+          sdkClosestMember<BetaManagedAgentsEventStartEventEvent>(json, [
         () => BetaManagedAgentsEventStartEventEventAgentMessagePreview(
-          BetaManagedAgentsEventStartEventAgentMessagePreview.fromJson(json)
-        ),
+            BetaManagedAgentsEventStartEventAgentMessagePreview.fromJson(json)),
         () => BetaManagedAgentsEventStartEventEventAgentThinkingPreview(
-          BetaManagedAgentsEventStartEventAgentThinkingPreview.fromJson(json)
-        ),
+            BetaManagedAgentsEventStartEventAgentThinkingPreview.fromJson(
+                json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "agent.message",
-        "agent.thinking",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "agent.message",
+          "agent.thinking",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsEventStartEventEvent(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsEventStartEventEvent");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsEventStartEventEvent");
   }
 }
 
-final class BetaManagedAgentsEventStartEventEventAgentMessagePreview extends BetaManagedAgentsEventStartEventEvent {
+final class BetaManagedAgentsEventStartEventEventAgentMessagePreview
+    extends BetaManagedAgentsEventStartEventEvent {
   final BetaManagedAgentsEventStartEventAgentMessagePreview value;
   const BetaManagedAgentsEventStartEventEventAgentMessagePreview(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsEventStartEventEventAgentThinkingPreview extends BetaManagedAgentsEventStartEventEvent {
+final class BetaManagedAgentsEventStartEventEventAgentThinkingPreview
+    extends BetaManagedAgentsEventStartEventEvent {
   final BetaManagedAgentsEventStartEventAgentThinkingPreview value;
   const BetaManagedAgentsEventStartEventEventAgentThinkingPreview(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsEventStartEventEvent] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsEventStartEventEvent extends BetaManagedAgentsEventStartEventEvent {
+final class UnknownBetaManagedAgentsEventStartEventEvent
+    extends BetaManagedAgentsEventStartEventEvent {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsEventStartEventEvent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

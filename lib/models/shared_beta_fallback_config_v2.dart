@@ -10,6 +10,7 @@ part of 'shared_beta_fallback.dart';
 /// Any other key is rejected at parse time.
 class BetaFallbackConfigV2 implements SdkJsonModel {
   final int? maxTokens;
+
   /// The model that will complete your prompt.
   /// See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
   final Model model;
@@ -17,6 +18,7 @@ class BetaFallbackConfigV2 implements SdkJsonModel {
   final BetaSpeed? speed;
   final BetaFallbackConfigV2Thinking? thinking;
   final Map<String, dynamic> additionalProperties;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -26,8 +28,7 @@ class BetaFallbackConfigV2 implements SdkJsonModel {
     this.outputConfig,
     this.speed,
     this.thinking,
-    this.additionalProperties = const <String,
-    dynamic>{},
+    this.additionalProperties = const <String, dynamic>{},
     this.clear = const {},
   });
 
@@ -45,37 +46,64 @@ class BetaFallbackConfigV2 implements SdkJsonModel {
     Object? outputConfig = sdkOmittedValue,
     Object? speed = sdkOmittedValue,
     Object? thinking = sdkOmittedValue,
-  }) => BetaFallbackConfigV2(
-    maxTokens: identical(maxTokens, sdkOmittedValue) ? this.maxTokens : maxTokens as int?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as Model,
-    outputConfig: identical(outputConfig, sdkOmittedValue) ? this.outputConfig : outputConfig as BetaOutputConfig?,
-    speed: identical(speed, sdkOmittedValue) ? this.speed : speed as BetaSpeed?,
-    thinking: identical(thinking, sdkOmittedValue) ? this.thinking : thinking as BetaFallbackConfigV2Thinking?,
-    additionalProperties: additionalProperties,
-    clear: clear,
-  );
+  }) =>
+      BetaFallbackConfigV2(
+        maxTokens: identical(maxTokens, sdkOmittedValue)
+            ? this.maxTokens
+            : maxTokens as int?,
+        model: identical(model, sdkOmittedValue) ? this.model : model as Model,
+        outputConfig: identical(outputConfig, sdkOmittedValue)
+            ? this.outputConfig
+            : outputConfig as BetaOutputConfig?,
+        speed: identical(speed, sdkOmittedValue)
+            ? this.speed
+            : speed as BetaSpeed?,
+        thinking: identical(thinking, sdkOmittedValue)
+            ? this.thinking
+            : thinking as BetaFallbackConfigV2Thinking?,
+        additionalProperties: additionalProperties,
+        clear: clear,
+      );
 
-  factory BetaFallbackConfigV2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaFallbackConfigV2(
-    maxTokens: (json['max_tokens'] as num?)?.toInt(),
-    model: sdkRequired<Model>(json['model'] != null ? Model.fromJson(json['model'] as String) : null, 'model'),
-    outputConfig: json['output_config'] != null ? BetaOutputConfig.fromJson(
-      json['output_config'] as Map<String, dynamic>
-    ) : null,
-    speed: json['speed'] != null ? BetaSpeed.fromJson(json['speed'] as String) : null,
-    thinking: json['thinking'] != null ? BetaFallbackConfigV2Thinking.fromJson(json['thinking']) : null,
-    additionalProperties: Map.of(json)..removeWhere(
-      (key, _) => const <String>{'max_tokens', 'model', 'output_config', 'speed', 'thinking'}.contains(key)
-    ),
-  ), json);
+  factory BetaFallbackConfigV2.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFallbackConfigV2(
+            maxTokens: (json['max_tokens'] as num?)?.toInt(),
+            model: sdkRequired<Model>(
+                json['model'] != null
+                    ? Model.fromJson(json['model'] as String)
+                    : null,
+                'model'),
+            outputConfig: json['output_config'] != null
+                ? BetaOutputConfig.fromJson(
+                    json['output_config'] as Map<String, dynamic>)
+                : null,
+            speed: json['speed'] != null
+                ? BetaSpeed.fromJson(json['speed'] as String)
+                : null,
+            thinking: json['thinking'] != null
+                ? BetaFallbackConfigV2Thinking.fromJson(json['thinking'])
+                : null,
+            additionalProperties: Map.of(json)
+              ..removeWhere((key, _) => const <String>{
+                    'max_tokens',
+                    'model',
+                    'output_config',
+                    'speed',
+                    'thinking'
+                  }.contains(key)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...additionalProperties,
-    ...sdkClearedFields(clear, const {'max_tokens', 'output_config', 'speed', 'thinking'}),
-    if (maxTokens case final value?) 'max_tokens': value,
-    'model': model.toJson(),
-    if (outputConfig case final value?) 'output_config': value.toJson(),
-    if (speed case final value?) 'speed': value.toJson(),
-    if (thinking case final value?) 'thinking': value.toJson(),
-  };
+        ...additionalProperties,
+        ...sdkClearedFields(
+            clear, const {'max_tokens', 'output_config', 'speed', 'thinking'}),
+        if (maxTokens case final value?) 'max_tokens': value,
+        'model': model.toJson(),
+        if (outputConfig case final value?) 'output_config': value.toJson(),
+        if (speed case final value?) 'speed': value.toJson(),
+        if (thinking case final value?) 'thinking': value.toJson(),
+      };
 }

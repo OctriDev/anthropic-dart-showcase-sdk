@@ -7,11 +7,14 @@ part of 'shared_beta.dart';
 class BetaCompact20260112 implements SdkJsonModel {
   /// Additional instructions for summarization.
   final String? instructions;
+
   /// Whether to pause after compaction and return the compaction block to the user.
   final bool? pauseAfterCompaction;
+
   /// When to trigger compaction. Defaults to 150000 input tokens.
   final BetaInputTokensTrigger? trigger;
   final BetaCompact20260112Type type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -35,33 +38,51 @@ class BetaCompact20260112 implements SdkJsonModel {
     Object? pauseAfterCompaction = sdkOmittedValue,
     Object? trigger = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaCompact20260112(
-    instructions: identical(instructions, sdkOmittedValue) ? this.instructions : instructions as String?,
-    pauseAfterCompaction: identical(
-      pauseAfterCompaction,
-      sdkOmittedValue,
-    ) ? this.pauseAfterCompaction : pauseAfterCompaction as bool?,
-    trigger: identical(trigger, sdkOmittedValue) ? this.trigger : trigger as BetaInputTokensTrigger?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaCompact20260112Type,
-    clear: clear,
-  );
+  }) =>
+      BetaCompact20260112(
+        instructions: identical(instructions, sdkOmittedValue)
+            ? this.instructions
+            : instructions as String?,
+        pauseAfterCompaction: identical(
+          pauseAfterCompaction,
+          sdkOmittedValue,
+        )
+            ? this.pauseAfterCompaction
+            : pauseAfterCompaction as bool?,
+        trigger: identical(trigger, sdkOmittedValue)
+            ? this.trigger
+            : trigger as BetaInputTokensTrigger?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaCompact20260112Type,
+        clear: clear,
+      );
 
-  factory BetaCompact20260112.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaCompact20260112(
-    instructions: json['instructions'] as String?,
-    pauseAfterCompaction: json['pause_after_compaction'] as bool?,
-    trigger: json['trigger'] != null ? BetaInputTokensTrigger.fromJson(json['trigger'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaCompact20260112Type>(
-      json['type'] != null ? BetaCompact20260112Type.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaCompact20260112.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaCompact20260112(
+            instructions: json['instructions'] as String?,
+            pauseAfterCompaction: json['pause_after_compaction'] as bool?,
+            trigger: json['trigger'] != null
+                ? BetaInputTokensTrigger.fromJson(
+                    json['trigger'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaCompact20260112Type>(
+              json['type'] != null
+                  ? BetaCompact20260112Type.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'instructions', 'trigger'}),
-    if (instructions case final value?) 'instructions': value,
-    if (pauseAfterCompaction case final value?) 'pause_after_compaction': value,
-    if (trigger case final value?) 'trigger': value.toJson(),
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'instructions', 'trigger'}),
+        if (instructions case final value?) 'instructions': value,
+        if (pauseAfterCompaction case final value?)
+          'pause_after_compaction': value,
+        if (trigger case final value?) 'trigger': value.toJson(),
+        'type': type.toJson(),
+      };
 }

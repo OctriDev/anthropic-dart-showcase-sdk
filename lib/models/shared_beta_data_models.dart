@@ -6,8 +6,10 @@ part of 'shared_beta_data.dart';
 class BetaDataResidency implements SdkJsonModel {
   /// Permitted inference geo values. 'unrestricted' means all geos are allowed.
   final BetaDataResidencyAllowedInferenceGeos allowedInferenceGeos;
+
   /// Default inference geo applied when requests omit the parameter.
   final String defaultInferenceGeo;
+
   /// Geographic region for workspace data storage. Immutable after creation.
   final String workspaceGeo;
 
@@ -27,56 +29,80 @@ class BetaDataResidency implements SdkJsonModel {
     Object? allowedInferenceGeos = sdkOmittedValue,
     Object? defaultInferenceGeo = sdkOmittedValue,
     Object? workspaceGeo = sdkOmittedValue,
-  }) => BetaDataResidency(
-    allowedInferenceGeos: identical(
-      allowedInferenceGeos,
-      sdkOmittedValue,
-    ) ? this.allowedInferenceGeos : allowedInferenceGeos as BetaDataResidencyAllowedInferenceGeos,
-    defaultInferenceGeo: identical(
-      defaultInferenceGeo,
-      sdkOmittedValue,
-    ) ? this.defaultInferenceGeo : defaultInferenceGeo as String,
-    workspaceGeo: identical(workspaceGeo, sdkOmittedValue) ? this.workspaceGeo : workspaceGeo as String,
-  );
+  }) =>
+      BetaDataResidency(
+        allowedInferenceGeos: identical(
+          allowedInferenceGeos,
+          sdkOmittedValue,
+        )
+            ? this.allowedInferenceGeos
+            : allowedInferenceGeos as BetaDataResidencyAllowedInferenceGeos,
+        defaultInferenceGeo: identical(
+          defaultInferenceGeo,
+          sdkOmittedValue,
+        )
+            ? this.defaultInferenceGeo
+            : defaultInferenceGeo as String,
+        workspaceGeo: identical(workspaceGeo, sdkOmittedValue)
+            ? this.workspaceGeo
+            : workspaceGeo as String,
+      );
 
-  factory BetaDataResidency.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaDataResidency(
-    allowedInferenceGeos: sdkRequired<BetaDataResidencyAllowedInferenceGeos>(
-      json['allowed_inference_geos'] != null
-        ? BetaDataResidencyAllowedInferenceGeos.fromJson(json['allowed_inference_geos'])
-        : null,
-      'allowed_inference_geos',
-    ),
-    defaultInferenceGeo: sdkRequired<String>(json['default_inference_geo'] as String?, 'default_inference_geo'),
-    workspaceGeo: sdkRequired<String>(json['workspace_geo'] as String?, 'workspace_geo'),
-  ), json);
+  factory BetaDataResidency.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaDataResidency(
+            allowedInferenceGeos:
+                sdkRequired<BetaDataResidencyAllowedInferenceGeos>(
+              json['allowed_inference_geos'] != null
+                  ? BetaDataResidencyAllowedInferenceGeos.fromJson(
+                      json['allowed_inference_geos'])
+                  : null,
+              'allowed_inference_geos',
+            ),
+            defaultInferenceGeo: sdkRequired<String>(
+                json['default_inference_geo'] as String?,
+                'default_inference_geo'),
+            workspaceGeo: sdkRequired<String>(
+                json['workspace_geo'] as String?, 'workspace_geo'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'allowed_inference_geos': allowedInferenceGeos.toJson(),
-    'default_inference_geo': defaultInferenceGeo,
-    'workspace_geo': workspaceGeo,
-  };
+        'allowed_inference_geos': allowedInferenceGeos.toJson(),
+        'default_inference_geo': defaultInferenceGeo,
+        'workspace_geo': workspaceGeo,
+      };
 }
 
 sealed class BetaDataResidencyAllowedInferenceGeos extends SdkUnion {
   const BetaDataResidencyAllowedInferenceGeos();
   factory BetaDataResidencyAllowedInferenceGeos.fromJson(Object? json) {
-    if (json is List) { return BetaDataResidencyAllowedInferenceGeosList(json.map((item) => item as String).toList()); }
+    if (json is List) {
+      return BetaDataResidencyAllowedInferenceGeosList(
+          json.map((item) => item as String).toList());
+    }
     try {
-      return BetaDataResidencyAllowedInferenceGeosUnrestricted(Unrestricted.fromJson(json as String));
+      return BetaDataResidencyAllowedInferenceGeosUnrestricted(
+          Unrestricted.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for BetaDataResidencyAllowedInferenceGeos");
+    throw FormatException(
+        "No variant matched for BetaDataResidencyAllowedInferenceGeos");
   }
 }
 
-final class BetaDataResidencyAllowedInferenceGeosList extends BetaDataResidencyAllowedInferenceGeos {
+final class BetaDataResidencyAllowedInferenceGeosList
+    extends BetaDataResidencyAllowedInferenceGeos {
   final List<String> value;
   const BetaDataResidencyAllowedInferenceGeosList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class BetaDataResidencyAllowedInferenceGeosUnrestricted extends BetaDataResidencyAllowedInferenceGeos {
+final class BetaDataResidencyAllowedInferenceGeosUnrestricted
+    extends BetaDataResidencyAllowedInferenceGeos {
   final Unrestricted value;
   const BetaDataResidencyAllowedInferenceGeosUnrestricted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

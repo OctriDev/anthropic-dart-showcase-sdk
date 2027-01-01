@@ -6,25 +6,30 @@ part of 'shared_beta_managed_agents.dart';
 sealed class BetaManagedAgentsMultiagentRosterEntryParams extends SdkUnion {
   const BetaManagedAgentsMultiagentRosterEntryParams();
   factory BetaManagedAgentsMultiagentRosterEntryParams.fromJson(Object? json) {
-    if (json is String) { return BetaManagedAgentsMultiagentRosterEntryParamsString(json); }
+    if (json is String) {
+      return BetaManagedAgentsMultiagentRosterEntryParamsString(json);
+    }
     try {
       return BetaManagedAgentsMultiagentRosterEntryParamsChoiceModel(
-        BetaManagedAgentsMultiagentRosterEntryParamsChoice.fromJson(json)
-      );
+          BetaManagedAgentsMultiagentRosterEntryParamsChoice.fromJson(json));
     } catch (_) {}
-    throw FormatException("No variant matched for BetaManagedAgentsMultiagentRosterEntryParams");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsMultiagentRosterEntryParams");
   }
 }
 
-final class BetaManagedAgentsMultiagentRosterEntryParamsString extends BetaManagedAgentsMultiagentRosterEntryParams {
+final class BetaManagedAgentsMultiagentRosterEntryParamsString
+    extends BetaManagedAgentsMultiagentRosterEntryParams {
   final String value;
   const BetaManagedAgentsMultiagentRosterEntryParamsString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class BetaManagedAgentsMultiagentRosterEntryParamsChoiceModel
-  extends BetaManagedAgentsMultiagentRosterEntryParams {
+    extends BetaManagedAgentsMultiagentRosterEntryParams {
   final BetaManagedAgentsMultiagentRosterEntryParamsChoice value;
   const BetaManagedAgentsMultiagentRosterEntryParamsChoiceModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

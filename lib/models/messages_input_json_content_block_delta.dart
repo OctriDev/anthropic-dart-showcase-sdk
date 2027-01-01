@@ -7,7 +7,8 @@ class InputJsonContentBlockDelta implements SdkJsonModel {
   final String partialJson;
   final InputJsonContentBlockDeltaType type;
 
-  const InputJsonContentBlockDelta({required this.partialJson, required this.type});
+  const InputJsonContentBlockDelta(
+      {required this.partialJson, required this.type});
 
   InputJsonContentBlockDelta Function({
     String partialJson,
@@ -17,22 +18,34 @@ class InputJsonContentBlockDelta implements SdkJsonModel {
   InputJsonContentBlockDelta _copyWith({
     Object? partialJson = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => InputJsonContentBlockDelta(
-    partialJson: identical(partialJson, sdkOmittedValue) ? this.partialJson : partialJson as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as InputJsonContentBlockDeltaType,
-  );
+  }) =>
+      InputJsonContentBlockDelta(
+        partialJson: identical(partialJson, sdkOmittedValue)
+            ? this.partialJson
+            : partialJson as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as InputJsonContentBlockDeltaType,
+      );
 
-  factory InputJsonContentBlockDelta.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InputJsonContentBlockDelta(
-    partialJson: sdkRequired<String>(json['partial_json'] as String?, 'partial_json'),
-    type: sdkRequired<InputJsonContentBlockDeltaType>(
-      json['type'] != null ? InputJsonContentBlockDeltaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory InputJsonContentBlockDelta.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InputJsonContentBlockDelta(
+            partialJson: sdkRequired<String>(
+                json['partial_json'] as String?, 'partial_json'),
+            type: sdkRequired<InputJsonContentBlockDeltaType>(
+              json['type'] != null
+                  ? InputJsonContentBlockDeltaType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'partial_json': partialJson,
-    'type': type.toJson(),
-  };
+        'partial_json': partialJson,
+        'type': type.toJson(),
+      };
 }

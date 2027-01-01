@@ -3,37 +3,49 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-sealed class BetaManagedAgentsUserToolConfirmationEventDenyMessage extends SdkUnion {
+sealed class BetaManagedAgentsUserToolConfirmationEventDenyMessage
+    extends SdkUnion {
   const BetaManagedAgentsUserToolConfirmationEventDenyMessage();
-  factory BetaManagedAgentsUserToolConfirmationEventDenyMessage.fromJson(Object? json) {
-    if (json is String) { return BetaManagedAgentsUserToolConfirmationEventDenyMessageString(json); }
-    throw FormatException("No variant matched for BetaManagedAgentsUserToolConfirmationEventDenyMessage");
+  factory BetaManagedAgentsUserToolConfirmationEventDenyMessage.fromJson(
+      Object? json) {
+    if (json is String) {
+      return BetaManagedAgentsUserToolConfirmationEventDenyMessageString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsUserToolConfirmationEventDenyMessage");
   }
 }
 
 final class BetaManagedAgentsUserToolConfirmationEventDenyMessageString
-  extends BetaManagedAgentsUserToolConfirmationEventDenyMessage {
+    extends BetaManagedAgentsUserToolConfirmationEventDenyMessage {
   final String value;
   const BetaManagedAgentsUserToolConfirmationEventDenyMessageString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// A tool confirmation event that approves or denies a pending tool execution.
 class BetaManagedAgentsUserToolConfirmationEvent implements SdkJsonModel {
   final BetaManagedAgentsUserToolConfirmationEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresponds to, which can be found in the
   /// last `session.status_idle`
   /// [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids)
   /// `stop_reason.event_ids` field.
   final String toolUseId;
+
   /// The confirmation result: 'allow' or 'deny'.
   final BetaManagedAgentsUserToolConfirmationResult result;
+
   /// Optional message providing context for a 'deny' decision. Only allowed when result is 'deny'.
   final String? denyMessage;
+
   /// Timestamp when the confirmation was processed.
   final String? processedAt;
+
   /// When set, the confirmation routes to this subagent's thread rather than the primary. Echo this from the
   /// `session_thread_id` on the `agent.tool_use` or `agent.mcp_tool_use` event that prompted the approval.
   final String? sessionThreadId;
@@ -66,41 +78,64 @@ class BetaManagedAgentsUserToolConfirmationEvent implements SdkJsonModel {
     Object? denyMessage = sdkOmittedValue,
     Object? processedAt = sdkOmittedValue,
     Object? sessionThreadId = sdkOmittedValue,
-  }) => BetaManagedAgentsUserToolConfirmationEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsUserToolConfirmationEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    toolUseId: identical(toolUseId, sdkOmittedValue) ? this.toolUseId : toolUseId as String,
-    result: identical(result, sdkOmittedValue) ? this.result : result as BetaManagedAgentsUserToolConfirmationResult,
-    denyMessage: identical(denyMessage, sdkOmittedValue) ? this.denyMessage : denyMessage as String?,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String?,
-    sessionThreadId: identical(sessionThreadId, sdkOmittedValue) ? this.sessionThreadId : sessionThreadId as String?,
-  );
+  }) =>
+      BetaManagedAgentsUserToolConfirmationEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsUserToolConfirmationEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        toolUseId: identical(toolUseId, sdkOmittedValue)
+            ? this.toolUseId
+            : toolUseId as String,
+        result: identical(result, sdkOmittedValue)
+            ? this.result
+            : result as BetaManagedAgentsUserToolConfirmationResult,
+        denyMessage: identical(denyMessage, sdkOmittedValue)
+            ? this.denyMessage
+            : denyMessage as String?,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String?,
+        sessionThreadId: identical(sessionThreadId, sdkOmittedValue)
+            ? this.sessionThreadId
+            : sessionThreadId as String?,
+      );
 
-  factory BetaManagedAgentsUserToolConfirmationEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsUserToolConfirmationEvent(
-    type: sdkRequired<BetaManagedAgentsUserToolConfirmationEventType>(
-      json['type'] != null ? BetaManagedAgentsUserToolConfirmationEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    toolUseId: sdkRequired<String>(json['tool_use_id'] as String?, 'tool_use_id'),
-    result: sdkRequired<BetaManagedAgentsUserToolConfirmationResult>(
-      json['result'] != null ? BetaManagedAgentsUserToolConfirmationResult.fromJson(json['result'] as String) : null,
-      'result',
-    ),
-    denyMessage: json['deny_message'] as String?,
-    processedAt: json['processed_at'] as String?,
-    sessionThreadId: json['session_thread_id'] as String?,
-  ), json);
+  factory BetaManagedAgentsUserToolConfirmationEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsUserToolConfirmationEvent(
+            type: sdkRequired<BetaManagedAgentsUserToolConfirmationEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsUserToolConfirmationEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            toolUseId: sdkRequired<String>(
+                json['tool_use_id'] as String?, 'tool_use_id'),
+            result: sdkRequired<BetaManagedAgentsUserToolConfirmationResult>(
+              json['result'] != null
+                  ? BetaManagedAgentsUserToolConfirmationResult.fromJson(
+                      json['result'] as String)
+                  : null,
+              'result',
+            ),
+            denyMessage: json['deny_message'] as String?,
+            processedAt: json['processed_at'] as String?,
+            sessionThreadId: json['session_thread_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'tool_use_id': toolUseId,
-    'result': result.toJson(),
-    if (denyMessage case final value?) 'deny_message': value,
-    if (processedAt case final value?) 'processed_at': value,
-    if (sessionThreadId case final value?) 'session_thread_id': value,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'tool_use_id': toolUseId,
+        'result': result.toJson(),
+        if (denyMessage case final value?) 'deny_message': value,
+        if (processedAt case final value?) 'processed_at': value,
+        if (sessionThreadId case final value?) 'session_thread_id': value,
+      };
 }

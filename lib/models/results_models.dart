@@ -11,20 +11,26 @@ class CanceledResult implements SdkJsonModel {
   CanceledResult Function({CanceledResultType type}) get copyWith => _copyWith;
 
   CanceledResult _copyWith({Object? type = sdkOmittedValue}) => CanceledResult(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CanceledResultType,
-  );
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CanceledResultType,
+      );
 
-  factory CanceledResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CanceledResult(
-    type: sdkRequired<CanceledResultType>(
-      json['type'] != null ? CanceledResultType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory CanceledResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CanceledResult(
+        type: sdkRequired<CanceledResultType>(
+          json['type'] != null
+              ? CanceledResultType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 class ErroredResult implements SdkJsonModel {
@@ -33,29 +39,42 @@ class ErroredResult implements SdkJsonModel {
 
   const ErroredResult({required this.error, required this.type});
 
-  ErroredResult Function({ErrorResponse error, ErroredResultType type}) get copyWith => _copyWith;
+  ErroredResult Function({ErrorResponse error, ErroredResultType type})
+      get copyWith => _copyWith;
 
-  ErroredResult _copyWith({Object? error = sdkOmittedValue, Object? type = sdkOmittedValue}) => ErroredResult(
-    error: identical(error, sdkOmittedValue) ? this.error : error as ErrorResponse,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ErroredResultType,
-  );
+  ErroredResult _copyWith(
+          {Object? error = sdkOmittedValue, Object? type = sdkOmittedValue}) =>
+      ErroredResult(
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as ErrorResponse,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ErroredResultType,
+      );
 
-  factory ErroredResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ErroredResult(
-    error: sdkRequired<ErrorResponse>(
-      json['error'] != null ? ErrorResponse.fromJson(json['error'] as Map<String, dynamic>) : null,
-      'error',
-    ),
-    type: sdkRequired<ErroredResultType>(
-      json['type'] != null ? ErroredResultType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ErroredResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ErroredResult(
+        error: sdkRequired<ErrorResponse>(
+          json['error'] != null
+              ? ErrorResponse.fromJson(json['error'] as Map<String, dynamic>)
+              : null,
+          'error',
+        ),
+        type: sdkRequired<ErroredResultType>(
+          json['type'] != null
+              ? ErroredResultType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'error': error.toJson(),
-    'type': type.toJson(),
-  };
+        'error': error.toJson(),
+        'type': type.toJson(),
+      };
 }
 
 class ExpiredResult implements SdkJsonModel {
@@ -66,20 +85,26 @@ class ExpiredResult implements SdkJsonModel {
   ExpiredResult Function({ExpiredResultType type}) get copyWith => _copyWith;
 
   ExpiredResult _copyWith({Object? type = sdkOmittedValue}) => ExpiredResult(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ExpiredResultType,
-  );
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ExpiredResultType,
+      );
 
-  factory ExpiredResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExpiredResult(
-    type: sdkRequired<ExpiredResultType>(
-      json['type'] != null ? ExpiredResultType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ExpiredResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ExpiredResult(
+        type: sdkRequired<ExpiredResultType>(
+          json['type'] != null
+              ? ExpiredResultType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// This is a single line in the response `.jsonl` file and does not represent the response as a whole.
@@ -88,12 +113,14 @@ class MessageBatchIndividualResponse implements SdkJsonModel {
   /// results may be given out of request order.
   /// Must be unique for each request within the Message Batch.
   final String customId;
+
   /// Processing result for this request.
   /// Contains a Message output if processing was successful, an error response if processing failed, or the reason why
   /// processing was not attempted, such as cancellation or expiration.
   final MessageBatchIndividualResponseResult result;
 
-  const MessageBatchIndividualResponse({required this.customId, required this.result});
+  const MessageBatchIndividualResponse(
+      {required this.customId, required this.result});
 
   MessageBatchIndividualResponse Function({
     String customId,
@@ -103,83 +130,113 @@ class MessageBatchIndividualResponse implements SdkJsonModel {
   MessageBatchIndividualResponse _copyWith({
     Object? customId = sdkOmittedValue,
     Object? result = sdkOmittedValue,
-  }) => MessageBatchIndividualResponse(
-    customId: identical(customId, sdkOmittedValue) ? this.customId : customId as String,
-    result: identical(result, sdkOmittedValue) ? this.result : result as MessageBatchIndividualResponseResult,
-  );
+  }) =>
+      MessageBatchIndividualResponse(
+        customId: identical(customId, sdkOmittedValue)
+            ? this.customId
+            : customId as String,
+        result: identical(result, sdkOmittedValue)
+            ? this.result
+            : result as MessageBatchIndividualResponseResult,
+      );
 
   factory MessageBatchIndividualResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageBatchIndividualResponse(
-    customId: sdkRequired<String>(json['custom_id'] as String?, 'custom_id'),
-    result: sdkRequired<MessageBatchIndividualResponseResult>(
-      json['result'] != null ? MessageBatchIndividualResponseResult.fromJson(json['result']) : null,
-      'result',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          MessageBatchIndividualResponse(
+            customId:
+                sdkRequired<String>(json['custom_id'] as String?, 'custom_id'),
+            result: sdkRequired<MessageBatchIndividualResponseResult>(
+              json['result'] != null
+                  ? MessageBatchIndividualResponseResult.fromJson(
+                      json['result'])
+                  : null,
+              'result',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'custom_id': customId,
-    'result': result.toJson(),
-  };
+        'custom_id': customId,
+        'result': result.toJson(),
+      };
 }
 
 sealed class MessageBatchIndividualResponseResult extends SdkUnion {
   const MessageBatchIndividualResponseResult();
   factory MessageBatchIndividualResponseResult.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<MessageBatchIndividualResponseResult>(json, [
-        () => MessageBatchIndividualResponseResultSucceeded(SucceededResult.fromJson(json)),
-        () => MessageBatchIndividualResponseResultErrored(ErroredResult.fromJson(json)),
-        () => MessageBatchIndividualResponseResultCanceled(CanceledResult.fromJson(json)),
-        () => MessageBatchIndividualResponseResultExpired(ExpiredResult.fromJson(json)),
+      final closest =
+          sdkClosestMember<MessageBatchIndividualResponseResult>(json, [
+        () => MessageBatchIndividualResponseResultSucceeded(
+            SucceededResult.fromJson(json)),
+        () => MessageBatchIndividualResponseResultErrored(
+            ErroredResult.fromJson(json)),
+        () => MessageBatchIndividualResponseResultCanceled(
+            CanceledResult.fromJson(json)),
+        () => MessageBatchIndividualResponseResultExpired(
+            ExpiredResult.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "canceled",
-        "errored",
-        "expired",
-        "succeeded",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "canceled",
+          "errored",
+          "expired",
+          "succeeded",
+        }.contains(json["type"])) {
       return UnknownMessageBatchIndividualResponseResult(json);
     }
-    throw FormatException("No variant matched for MessageBatchIndividualResponseResult");
+    throw FormatException(
+        "No variant matched for MessageBatchIndividualResponseResult");
   }
 }
 
-final class MessageBatchIndividualResponseResultSucceeded extends MessageBatchIndividualResponseResult {
+final class MessageBatchIndividualResponseResultSucceeded
+    extends MessageBatchIndividualResponseResult {
   final SucceededResult value;
   const MessageBatchIndividualResponseResultSucceeded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class MessageBatchIndividualResponseResultErrored extends MessageBatchIndividualResponseResult {
+final class MessageBatchIndividualResponseResultErrored
+    extends MessageBatchIndividualResponseResult {
   final ErroredResult value;
   const MessageBatchIndividualResponseResultErrored(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class MessageBatchIndividualResponseResultCanceled extends MessageBatchIndividualResponseResult {
+final class MessageBatchIndividualResponseResultCanceled
+    extends MessageBatchIndividualResponseResult {
   final CanceledResult value;
   const MessageBatchIndividualResponseResultCanceled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class MessageBatchIndividualResponseResultExpired extends MessageBatchIndividualResponseResult {
+final class MessageBatchIndividualResponseResultExpired
+    extends MessageBatchIndividualResponseResult {
   final ExpiredResult value;
   const MessageBatchIndividualResponseResultExpired(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [MessageBatchIndividualResponseResult] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownMessageBatchIndividualResponseResult extends MessageBatchIndividualResponseResult {
+final class UnknownMessageBatchIndividualResponseResult
+    extends MessageBatchIndividualResponseResult {
   final Map<String, dynamic> raw;
   const UnknownMessageBatchIndividualResponseResult(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class SucceededResult implements SdkJsonModel {
@@ -188,27 +245,41 @@ class SucceededResult implements SdkJsonModel {
 
   const SucceededResult({required this.message, required this.type});
 
-  SucceededResult Function({Message message, SucceededResultType type}) get copyWith => _copyWith;
+  SucceededResult Function({Message message, SucceededResultType type})
+      get copyWith => _copyWith;
 
-  SucceededResult _copyWith({Object? message = sdkOmittedValue, Object? type = sdkOmittedValue}) => SucceededResult(
-    message: identical(message, sdkOmittedValue) ? this.message : message as Message,
-    type: identical(type, sdkOmittedValue) ? this.type : type as SucceededResultType,
-  );
+  SucceededResult _copyWith(
+          {Object? message = sdkOmittedValue,
+          Object? type = sdkOmittedValue}) =>
+      SucceededResult(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as Message,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SucceededResultType,
+      );
 
-  factory SucceededResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SucceededResult(
-    message: sdkRequired<Message>(
-      json['message'] != null ? Message.fromJson(json['message'] as Map<String, dynamic>) : null,
-      'message',
-    ),
-    type: sdkRequired<SucceededResultType>(
-      json['type'] != null ? SucceededResultType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory SucceededResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SucceededResult(
+        message: sdkRequired<Message>(
+          json['message'] != null
+              ? Message.fromJson(json['message'] as Map<String, dynamic>)
+              : null,
+          'message',
+        ),
+        type: sdkRequired<SucceededResultType>(
+          json['type'] != null
+              ? SucceededResultType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message.toJson(),
-    'type': type.toJson(),
-  };
+        'message': message.toJson(),
+        'type': type.toJson(),
+      };
 }

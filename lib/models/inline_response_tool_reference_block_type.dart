@@ -9,14 +9,17 @@ enum ResponseToolReferenceBlockType {
 
   static ResponseToolReferenceBlockType fromJson(String value) {
     switch (value) {
-      case 'tool_reference': return ResponseToolReferenceBlockType.toolReference;
-      default: throw ArgumentError('Unknown ResponseToolReferenceBlockType: $value');
+      case 'tool_reference':
+        return ResponseToolReferenceBlockType.toolReference;
+      default:
+        throw ArgumentError('Unknown ResponseToolReferenceBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseToolReferenceBlockType.toolReference: return 'tool_reference';
+      case ResponseToolReferenceBlockType.toolReference:
+        return 'tool_reference';
     }
   }
 
@@ -29,14 +32,18 @@ enum ResponseToolSearchToolResultBlockType {
 
   static ResponseToolSearchToolResultBlockType fromJson(String value) {
     switch (value) {
-      case 'tool_search_tool_result': return ResponseToolSearchToolResultBlockType.toolSearchToolResult;
-      default: throw ArgumentError('Unknown ResponseToolSearchToolResultBlockType: $value');
+      case 'tool_search_tool_result':
+        return ResponseToolSearchToolResultBlockType.toolSearchToolResult;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseToolSearchToolResultBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseToolSearchToolResultBlockType.toolSearchToolResult: return 'tool_search_tool_result';
+      case ResponseToolSearchToolResultBlockType.toolSearchToolResult:
+        return 'tool_search_tool_result';
     }
   }
 
@@ -49,14 +56,18 @@ enum ResponseToolSearchToolResultErrorType {
 
   static ResponseToolSearchToolResultErrorType fromJson(String value) {
     switch (value) {
-      case 'tool_search_tool_result_error': return ResponseToolSearchToolResultErrorType.toolSearchToolResultError;
-      default: throw ArgumentError('Unknown ResponseToolSearchToolResultErrorType: $value');
+      case 'tool_search_tool_result_error':
+        return ResponseToolSearchToolResultErrorType.toolSearchToolResultError;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseToolSearchToolResultErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseToolSearchToolResultErrorType.toolSearchToolResultError: return 'tool_search_tool_result_error';
+      case ResponseToolSearchToolResultErrorType.toolSearchToolResultError:
+        return 'tool_search_tool_result_error';
     }
   }
 
@@ -69,14 +80,20 @@ enum ResponseToolSearchToolSearchResultBlockType {
 
   static ResponseToolSearchToolSearchResultBlockType fromJson(String value) {
     switch (value) {
-      case 'tool_search_tool_search_result': return ResponseToolSearchToolSearchResultBlockType.toolSearchToolSearchResult;
-      default: throw ArgumentError('Unknown ResponseToolSearchToolSearchResultBlockType: $value');
+      case 'tool_search_tool_search_result':
+        return ResponseToolSearchToolSearchResultBlockType
+            .toolSearchToolSearchResult;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseToolSearchToolSearchResultBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseToolSearchToolSearchResultBlockType.toolSearchToolSearchResult: return 'tool_search_tool_search_result';
+      case ResponseToolSearchToolSearchResultBlockType
+            .toolSearchToolSearchResult:
+        return 'tool_search_tool_search_result';
     }
   }
 
@@ -89,14 +106,17 @@ enum ResponseToolUseBlockType {
 
   static ResponseToolUseBlockType fromJson(String value) {
     switch (value) {
-      case 'tool_use': return ResponseToolUseBlockType.toolUse;
-      default: throw ArgumentError('Unknown ResponseToolUseBlockType: $value');
+      case 'tool_use':
+        return ResponseToolUseBlockType.toolUse;
+      default:
+        throw ArgumentError('Unknown ResponseToolUseBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseToolUseBlockType.toolUse: return 'tool_use';
+      case ResponseToolUseBlockType.toolUse:
+        return 'tool_use';
     }
   }
 
@@ -109,14 +129,17 @@ enum ResponseWebFetchResultBlockType {
 
   static ResponseWebFetchResultBlockType fromJson(String value) {
     switch (value) {
-      case 'web_fetch_result': return ResponseWebFetchResultBlockType.webFetchResult;
-      default: throw ArgumentError('Unknown ResponseWebFetchResultBlockType: $value');
+      case 'web_fetch_result':
+        return ResponseWebFetchResultBlockType.webFetchResult;
+      default:
+        throw ArgumentError('Unknown ResponseWebFetchResultBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseWebFetchResultBlockType.webFetchResult: return 'web_fetch_result';
+      case ResponseWebFetchResultBlockType.webFetchResult:
+        return 'web_fetch_result';
     }
   }
 
@@ -129,14 +152,18 @@ enum ResponseWebFetchToolResultBlockType {
 
   static ResponseWebFetchToolResultBlockType fromJson(String value) {
     switch (value) {
-      case 'web_fetch_tool_result': return ResponseWebFetchToolResultBlockType.webFetchToolResult;
-      default: throw ArgumentError('Unknown ResponseWebFetchToolResultBlockType: $value');
+      case 'web_fetch_tool_result':
+        return ResponseWebFetchToolResultBlockType.webFetchToolResult;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseWebFetchToolResultBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseWebFetchToolResultBlockType.webFetchToolResult: return 'web_fetch_tool_result';
+      case ResponseWebFetchToolResultBlockType.webFetchToolResult:
+        return 'web_fetch_tool_result';
     }
   }
 
@@ -149,14 +176,18 @@ enum ResponseWebFetchToolResultErrorType {
 
   static ResponseWebFetchToolResultErrorType fromJson(String value) {
     switch (value) {
-      case 'web_fetch_tool_result_error': return ResponseWebFetchToolResultErrorType.webFetchToolResultError;
-      default: throw ArgumentError('Unknown ResponseWebFetchToolResultErrorType: $value');
+      case 'web_fetch_tool_result_error':
+        return ResponseWebFetchToolResultErrorType.webFetchToolResultError;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseWebFetchToolResultErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseWebFetchToolResultErrorType.webFetchToolResultError: return 'web_fetch_tool_result_error';
+      case ResponseWebFetchToolResultErrorType.webFetchToolResultError:
+        return 'web_fetch_tool_result_error';
     }
   }
 
@@ -169,14 +200,17 @@ enum ResponseWebSearchResultBlockType {
 
   static ResponseWebSearchResultBlockType fromJson(String value) {
     switch (value) {
-      case 'web_search_result': return ResponseWebSearchResultBlockType.webSearchResult;
-      default: throw ArgumentError('Unknown ResponseWebSearchResultBlockType: $value');
+      case 'web_search_result':
+        return ResponseWebSearchResultBlockType.webSearchResult;
+      default:
+        throw ArgumentError('Unknown ResponseWebSearchResultBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseWebSearchResultBlockType.webSearchResult: return 'web_search_result';
+      case ResponseWebSearchResultBlockType.webSearchResult:
+        return 'web_search_result';
     }
   }
 
@@ -189,14 +223,19 @@ enum ResponseWebSearchResultLocationCitationType {
 
   static ResponseWebSearchResultLocationCitationType fromJson(String value) {
     switch (value) {
-      case 'web_search_result_location': return ResponseWebSearchResultLocationCitationType.webSearchResultLocation;
-      default: throw ArgumentError('Unknown ResponseWebSearchResultLocationCitationType: $value');
+      case 'web_search_result_location':
+        return ResponseWebSearchResultLocationCitationType
+            .webSearchResultLocation;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseWebSearchResultLocationCitationType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseWebSearchResultLocationCitationType.webSearchResultLocation: return 'web_search_result_location';
+      case ResponseWebSearchResultLocationCitationType.webSearchResultLocation:
+        return 'web_search_result_location';
     }
   }
 
@@ -209,14 +248,18 @@ enum ResponseWebSearchToolResultBlockType {
 
   static ResponseWebSearchToolResultBlockType fromJson(String value) {
     switch (value) {
-      case 'web_search_tool_result': return ResponseWebSearchToolResultBlockType.webSearchToolResult;
-      default: throw ArgumentError('Unknown ResponseWebSearchToolResultBlockType: $value');
+      case 'web_search_tool_result':
+        return ResponseWebSearchToolResultBlockType.webSearchToolResult;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseWebSearchToolResultBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseWebSearchToolResultBlockType.webSearchToolResult: return 'web_search_tool_result';
+      case ResponseWebSearchToolResultBlockType.webSearchToolResult:
+        return 'web_search_tool_result';
     }
   }
 
@@ -229,14 +272,18 @@ enum ResponseWebSearchToolResultErrorType {
 
   static ResponseWebSearchToolResultErrorType fromJson(String value) {
     switch (value) {
-      case 'web_search_tool_result_error': return ResponseWebSearchToolResultErrorType.webSearchToolResultError;
-      default: throw ArgumentError('Unknown ResponseWebSearchToolResultErrorType: $value');
+      case 'web_search_tool_result_error':
+        return ResponseWebSearchToolResultErrorType.webSearchToolResultError;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseWebSearchToolResultErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseWebSearchToolResultErrorType.webSearchToolResultError: return 'web_search_tool_result_error';
+      case ResponseWebSearchToolResultErrorType.webSearchToolResultError:
+        return 'web_search_tool_result_error';
     }
   }
 
@@ -249,14 +296,17 @@ enum ServerToolCaller20260120Type {
 
   static ServerToolCaller20260120Type fromJson(String value) {
     switch (value) {
-      case 'code_execution_20260120': return ServerToolCaller20260120Type.codeExecution20260120;
-      default: throw ArgumentError('Unknown ServerToolCaller20260120Type: $value');
+      case 'code_execution_20260120':
+        return ServerToolCaller20260120Type.codeExecution20260120;
+      default:
+        throw ArgumentError('Unknown ServerToolCaller20260120Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ServerToolCaller20260120Type.codeExecution20260120: return 'code_execution_20260120';
+      case ServerToolCaller20260120Type.codeExecution20260120:
+        return 'code_execution_20260120';
     }
   }
 
@@ -269,14 +319,17 @@ enum ServerToolCallerType {
 
   static ServerToolCallerType fromJson(String value) {
     switch (value) {
-      case 'code_execution_20250825': return ServerToolCallerType.codeExecution20250825;
-      default: throw ArgumentError('Unknown ServerToolCallerType: $value');
+      case 'code_execution_20250825':
+        return ServerToolCallerType.codeExecution20250825;
+      default:
+        throw ArgumentError('Unknown ServerToolCallerType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ServerToolCallerType.codeExecution20250825: return 'code_execution_20250825';
+      case ServerToolCallerType.codeExecution20250825:
+        return 'code_execution_20250825';
     }
   }
 

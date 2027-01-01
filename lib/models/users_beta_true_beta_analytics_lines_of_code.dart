@@ -7,29 +7,42 @@ part of 'users_beta_true.dart';
 class BetaAnalyticsLinesOfCode implements SdkJsonModel {
   /// Lines of code added
   final int addedCount;
+
   /// Lines of code removed
   final int removedCount;
 
-  const BetaAnalyticsLinesOfCode({required this.addedCount, required this.removedCount});
+  const BetaAnalyticsLinesOfCode(
+      {required this.addedCount, required this.removedCount});
 
-  BetaAnalyticsLinesOfCode Function({int addedCount, int removedCount}) get copyWith => _copyWith;
+  BetaAnalyticsLinesOfCode Function({int addedCount, int removedCount})
+      get copyWith => _copyWith;
 
   BetaAnalyticsLinesOfCode _copyWith({
     Object? addedCount = sdkOmittedValue,
     Object? removedCount = sdkOmittedValue,
-  }) => BetaAnalyticsLinesOfCode(
-    addedCount: identical(addedCount, sdkOmittedValue) ? this.addedCount : addedCount as int,
-    removedCount: identical(removedCount, sdkOmittedValue) ? this.removedCount : removedCount as int,
-  );
+  }) =>
+      BetaAnalyticsLinesOfCode(
+        addedCount: identical(addedCount, sdkOmittedValue)
+            ? this.addedCount
+            : addedCount as int,
+        removedCount: identical(removedCount, sdkOmittedValue)
+            ? this.removedCount
+            : removedCount as int,
+      );
 
-  factory BetaAnalyticsLinesOfCode.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaAnalyticsLinesOfCode(
-    addedCount: sdkRequired<int>((json['added_count'] as num?)?.toInt(), 'added_count'),
-    removedCount: sdkRequired<int>((json['removed_count'] as num?)?.toInt(), 'removed_count'),
-  ), json);
+  factory BetaAnalyticsLinesOfCode.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAnalyticsLinesOfCode(
+            addedCount: sdkRequired<int>(
+                (json['added_count'] as num?)?.toInt(), 'added_count'),
+            removedCount: sdkRequired<int>(
+                (json['removed_count'] as num?)?.toInt(), 'removed_count'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'added_count': addedCount,
-    'removed_count': removedCount,
-  };
+        'added_count': addedCount,
+        'removed_count': removedCount,
+      };
 }

@@ -8,55 +8,73 @@ sealed class BetaManagedAgentsDocumentSource extends SdkUnion {
   factory BetaManagedAgentsDocumentSource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaManagedAgentsDocumentSource>(json, [
-        () => BetaManagedAgentsDocumentSourceBase64(BetaManagedAgentsBase64DocumentSource.fromJson(json)),
-        () => BetaManagedAgentsDocumentSourcePlainText(BetaManagedAgentsPlainTextDocumentSource.fromJson(json)),
-        () => BetaManagedAgentsDocumentSourceURL(BetaManagedAgentsURLDocumentSource.fromJson(json)),
-        () => BetaManagedAgentsDocumentSourceFile(BetaManagedAgentsFileDocumentSource.fromJson(json)),
+        () => BetaManagedAgentsDocumentSourceBase64(
+            BetaManagedAgentsBase64DocumentSource.fromJson(json)),
+        () => BetaManagedAgentsDocumentSourcePlainText(
+            BetaManagedAgentsPlainTextDocumentSource.fromJson(json)),
+        () => BetaManagedAgentsDocumentSourceURL(
+            BetaManagedAgentsURLDocumentSource.fromJson(json)),
+        () => BetaManagedAgentsDocumentSourceFile(
+            BetaManagedAgentsFileDocumentSource.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "base64",
-        "text",
-        "url",
-        "file",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "base64",
+          "text",
+          "url",
+          "file",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsDocumentSource(json);
     }
-    throw FormatException("No variant matched for BetaManagedAgentsDocumentSource");
+    throw FormatException(
+        "No variant matched for BetaManagedAgentsDocumentSource");
   }
 }
 
-final class BetaManagedAgentsDocumentSourceBase64 extends BetaManagedAgentsDocumentSource {
+final class BetaManagedAgentsDocumentSourceBase64
+    extends BetaManagedAgentsDocumentSource {
   final BetaManagedAgentsBase64DocumentSource value;
   const BetaManagedAgentsDocumentSourceBase64(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsDocumentSourcePlainText extends BetaManagedAgentsDocumentSource {
+final class BetaManagedAgentsDocumentSourcePlainText
+    extends BetaManagedAgentsDocumentSource {
   final BetaManagedAgentsPlainTextDocumentSource value;
   const BetaManagedAgentsDocumentSourcePlainText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsDocumentSourceURL extends BetaManagedAgentsDocumentSource {
+final class BetaManagedAgentsDocumentSourceURL
+    extends BetaManagedAgentsDocumentSource {
   final BetaManagedAgentsURLDocumentSource value;
   const BetaManagedAgentsDocumentSourceURL(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsDocumentSourceFile extends BetaManagedAgentsDocumentSource {
+final class BetaManagedAgentsDocumentSourceFile
+    extends BetaManagedAgentsDocumentSource {
   final BetaManagedAgentsFileDocumentSource value;
   const BetaManagedAgentsDocumentSourceFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsDocumentSource] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaManagedAgentsDocumentSource extends BetaManagedAgentsDocumentSource {
+final class UnknownBetaManagedAgentsDocumentSource
+    extends BetaManagedAgentsDocumentSource {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsDocumentSource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

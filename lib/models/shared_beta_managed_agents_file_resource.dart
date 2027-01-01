@@ -8,8 +8,10 @@ class BetaManagedAgentsFileResource implements SdkJsonModel {
   final String id;
   final String fileId;
   final String mountPath;
+
   /// A timestamp in RFC 3339 format
   final String createdAt;
+
   /// A timestamp in RFC 3339 format
   final String updatedAt;
 
@@ -38,35 +40,53 @@ class BetaManagedAgentsFileResource implements SdkJsonModel {
     Object? mountPath = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => BetaManagedAgentsFileResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsFileResourceType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-    mountPath: identical(mountPath, sdkOmittedValue) ? this.mountPath : mountPath as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      BetaManagedAgentsFileResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsFileResourceType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+        mountPath: identical(mountPath, sdkOmittedValue)
+            ? this.mountPath
+            : mountPath as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
   factory BetaManagedAgentsFileResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsFileResource(
-    type: sdkRequired<BetaManagedAgentsFileResourceType>(
-      json['type'] != null ? BetaManagedAgentsFileResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-    mountPath: sdkRequired<String>(json['mount_path'] as String?, 'mount_path'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsFileResource(
+            type: sdkRequired<BetaManagedAgentsFileResourceType>(
+              json['type'] != null
+                  ? BetaManagedAgentsFileResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+            mountPath: sdkRequired<String>(
+                json['mount_path'] as String?, 'mount_path'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'file_id': fileId,
-    'mount_path': mountPath,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'file_id': fileId,
+        'mount_path': mountPath,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+      };
 }

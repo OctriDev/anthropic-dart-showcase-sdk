@@ -9,14 +9,19 @@ enum BetaWebhookDeploymentRunStartedEventDataType {
 
   static BetaWebhookDeploymentRunStartedEventDataType fromJson(String value) {
     switch (value) {
-      case 'deployment_run.started': return BetaWebhookDeploymentRunStartedEventDataType.deploymentRunStarted;
-      default: throw ArgumentError('Unknown BetaWebhookDeploymentRunStartedEventDataType: $value');
+      case 'deployment_run.started':
+        return BetaWebhookDeploymentRunStartedEventDataType
+            .deploymentRunStarted;
+      default:
+        throw ArgumentError(
+            'Unknown BetaWebhookDeploymentRunStartedEventDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebhookDeploymentRunStartedEventDataType.deploymentRunStarted: return 'deployment_run.started';
+      case BetaWebhookDeploymentRunStartedEventDataType.deploymentRunStarted:
+        return 'deployment_run.started';
     }
   }
 
@@ -29,14 +34,20 @@ enum BetaWebhookDeploymentRunSucceededEventDataType {
 
   static BetaWebhookDeploymentRunSucceededEventDataType fromJson(String value) {
     switch (value) {
-      case 'deployment_run.succeeded': return BetaWebhookDeploymentRunSucceededEventDataType.deploymentRunSucceeded;
-      default: throw ArgumentError('Unknown BetaWebhookDeploymentRunSucceededEventDataType: $value');
+      case 'deployment_run.succeeded':
+        return BetaWebhookDeploymentRunSucceededEventDataType
+            .deploymentRunSucceeded;
+      default:
+        throw ArgumentError(
+            'Unknown BetaWebhookDeploymentRunSucceededEventDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebhookDeploymentRunSucceededEventDataType.deploymentRunSucceeded: return 'deployment_run.succeeded';
+      case BetaWebhookDeploymentRunSucceededEventDataType
+            .deploymentRunSucceeded:
+        return 'deployment_run.succeeded';
     }
   }
 
@@ -49,14 +60,18 @@ enum BetaWebhookDeploymentUnpausedEventDataType {
 
   static BetaWebhookDeploymentUnpausedEventDataType fromJson(String value) {
     switch (value) {
-      case 'deployment.unpaused': return BetaWebhookDeploymentUnpausedEventDataType.deploymentUnpaused;
-      default: throw ArgumentError('Unknown BetaWebhookDeploymentUnpausedEventDataType: $value');
+      case 'deployment.unpaused':
+        return BetaWebhookDeploymentUnpausedEventDataType.deploymentUnpaused;
+      default:
+        throw ArgumentError(
+            'Unknown BetaWebhookDeploymentUnpausedEventDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebhookDeploymentUnpausedEventDataType.deploymentUnpaused: return 'deployment.unpaused';
+      case BetaWebhookDeploymentUnpausedEventDataType.deploymentUnpaused:
+        return 'deployment.unpaused';
     }
   }
 
@@ -69,14 +84,18 @@ enum BetaWebhookDeploymentUpdatedEventDataType {
 
   static BetaWebhookDeploymentUpdatedEventDataType fromJson(String value) {
     switch (value) {
-      case 'deployment.updated': return BetaWebhookDeploymentUpdatedEventDataType.deploymentUpdated;
-      default: throw ArgumentError('Unknown BetaWebhookDeploymentUpdatedEventDataType: $value');
+      case 'deployment.updated':
+        return BetaWebhookDeploymentUpdatedEventDataType.deploymentUpdated;
+      default:
+        throw ArgumentError(
+            'Unknown BetaWebhookDeploymentUpdatedEventDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebhookDeploymentUpdatedEventDataType.deploymentUpdated: return 'deployment.updated';
+      case BetaWebhookDeploymentUpdatedEventDataType.deploymentUpdated:
+        return 'deployment.updated';
     }
   }
 
@@ -89,14 +108,18 @@ enum BetaWebhookEnvironmentArchivedEventDataType {
 
   static BetaWebhookEnvironmentArchivedEventDataType fromJson(String value) {
     switch (value) {
-      case 'environment.archived': return BetaWebhookEnvironmentArchivedEventDataType.environmentArchived;
-      default: throw ArgumentError('Unknown BetaWebhookEnvironmentArchivedEventDataType: $value');
+      case 'environment.archived':
+        return BetaWebhookEnvironmentArchivedEventDataType.environmentArchived;
+      default:
+        throw ArgumentError(
+            'Unknown BetaWebhookEnvironmentArchivedEventDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebhookEnvironmentArchivedEventDataType.environmentArchived: return 'environment.archived';
+      case BetaWebhookEnvironmentArchivedEventDataType.environmentArchived:
+        return 'environment.archived';
     }
   }
 
@@ -109,14 +132,18 @@ enum BetaWebhookEnvironmentCreatedEventDataType {
 
   static BetaWebhookEnvironmentCreatedEventDataType fromJson(String value) {
     switch (value) {
-      case 'environment.created': return BetaWebhookEnvironmentCreatedEventDataType.environmentCreated;
-      default: throw ArgumentError('Unknown BetaWebhookEnvironmentCreatedEventDataType: $value');
+      case 'environment.created':
+        return BetaWebhookEnvironmentCreatedEventDataType.environmentCreated;
+      default:
+        throw ArgumentError(
+            'Unknown BetaWebhookEnvironmentCreatedEventDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebhookEnvironmentCreatedEventDataType.environmentCreated: return 'environment.created';
+      case BetaWebhookEnvironmentCreatedEventDataType.environmentCreated:
+        return 'environment.created';
     }
   }
 
@@ -129,14 +156,18 @@ enum BetaWebhookEnvironmentDeletedEventDataType {
 
   static BetaWebhookEnvironmentDeletedEventDataType fromJson(String value) {
     switch (value) {
-      case 'environment.deleted': return BetaWebhookEnvironmentDeletedEventDataType.environmentDeleted;
-      default: throw ArgumentError('Unknown BetaWebhookEnvironmentDeletedEventDataType: $value');
+      case 'environment.deleted':
+        return BetaWebhookEnvironmentDeletedEventDataType.environmentDeleted;
+      default:
+        throw ArgumentError(
+            'Unknown BetaWebhookEnvironmentDeletedEventDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebhookEnvironmentDeletedEventDataType.environmentDeleted: return 'environment.deleted';
+      case BetaWebhookEnvironmentDeletedEventDataType.environmentDeleted:
+        return 'environment.deleted';
     }
   }
 
@@ -149,14 +180,18 @@ enum BetaWebhookEnvironmentUpdatedEventDataType {
 
   static BetaWebhookEnvironmentUpdatedEventDataType fromJson(String value) {
     switch (value) {
-      case 'environment.updated': return BetaWebhookEnvironmentUpdatedEventDataType.environmentUpdated;
-      default: throw ArgumentError('Unknown BetaWebhookEnvironmentUpdatedEventDataType: $value');
+      case 'environment.updated':
+        return BetaWebhookEnvironmentUpdatedEventDataType.environmentUpdated;
+      default:
+        throw ArgumentError(
+            'Unknown BetaWebhookEnvironmentUpdatedEventDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebhookEnvironmentUpdatedEventDataType.environmentUpdated: return 'environment.updated';
+      case BetaWebhookEnvironmentUpdatedEventDataType.environmentUpdated:
+        return 'environment.updated';
     }
   }
 
@@ -170,14 +205,17 @@ enum BetaWebhookEventType {
 
   static BetaWebhookEventType fromJson(String value) {
     switch (value) {
-      case 'event': return BetaWebhookEventType.event;
-      default: throw ArgumentError('Unknown BetaWebhookEventType: $value');
+      case 'event':
+        return BetaWebhookEventType.event;
+      default:
+        throw ArgumentError('Unknown BetaWebhookEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebhookEventType.event: return 'event';
+      case BetaWebhookEventType.event:
+        return 'event';
     }
   }
 
@@ -190,14 +228,18 @@ enum BetaWebhookMemoryStoreArchivedEventDataType {
 
   static BetaWebhookMemoryStoreArchivedEventDataType fromJson(String value) {
     switch (value) {
-      case 'memory_store.archived': return BetaWebhookMemoryStoreArchivedEventDataType.memoryStoreArchived;
-      default: throw ArgumentError('Unknown BetaWebhookMemoryStoreArchivedEventDataType: $value');
+      case 'memory_store.archived':
+        return BetaWebhookMemoryStoreArchivedEventDataType.memoryStoreArchived;
+      default:
+        throw ArgumentError(
+            'Unknown BetaWebhookMemoryStoreArchivedEventDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebhookMemoryStoreArchivedEventDataType.memoryStoreArchived: return 'memory_store.archived';
+      case BetaWebhookMemoryStoreArchivedEventDataType.memoryStoreArchived:
+        return 'memory_store.archived';
     }
   }
 
@@ -210,14 +252,18 @@ enum BetaWebhookMemoryStoreCreatedEventDataType {
 
   static BetaWebhookMemoryStoreCreatedEventDataType fromJson(String value) {
     switch (value) {
-      case 'memory_store.created': return BetaWebhookMemoryStoreCreatedEventDataType.memoryStoreCreated;
-      default: throw ArgumentError('Unknown BetaWebhookMemoryStoreCreatedEventDataType: $value');
+      case 'memory_store.created':
+        return BetaWebhookMemoryStoreCreatedEventDataType.memoryStoreCreated;
+      default:
+        throw ArgumentError(
+            'Unknown BetaWebhookMemoryStoreCreatedEventDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebhookMemoryStoreCreatedEventDataType.memoryStoreCreated: return 'memory_store.created';
+      case BetaWebhookMemoryStoreCreatedEventDataType.memoryStoreCreated:
+        return 'memory_store.created';
     }
   }
 
@@ -230,14 +276,18 @@ enum BetaWebhookMemoryStoreDeletedEventDataType {
 
   static BetaWebhookMemoryStoreDeletedEventDataType fromJson(String value) {
     switch (value) {
-      case 'memory_store.deleted': return BetaWebhookMemoryStoreDeletedEventDataType.memoryStoreDeleted;
-      default: throw ArgumentError('Unknown BetaWebhookMemoryStoreDeletedEventDataType: $value');
+      case 'memory_store.deleted':
+        return BetaWebhookMemoryStoreDeletedEventDataType.memoryStoreDeleted;
+      default:
+        throw ArgumentError(
+            'Unknown BetaWebhookMemoryStoreDeletedEventDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebhookMemoryStoreDeletedEventDataType.memoryStoreDeleted: return 'memory_store.deleted';
+      case BetaWebhookMemoryStoreDeletedEventDataType.memoryStoreDeleted:
+        return 'memory_store.deleted';
     }
   }
 
@@ -250,14 +300,18 @@ enum BetaWebhookSessionArchivedEventDataType {
 
   static BetaWebhookSessionArchivedEventDataType fromJson(String value) {
     switch (value) {
-      case 'session.archived': return BetaWebhookSessionArchivedEventDataType.sessionArchived;
-      default: throw ArgumentError('Unknown BetaWebhookSessionArchivedEventDataType: $value');
+      case 'session.archived':
+        return BetaWebhookSessionArchivedEventDataType.sessionArchived;
+      default:
+        throw ArgumentError(
+            'Unknown BetaWebhookSessionArchivedEventDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebhookSessionArchivedEventDataType.sessionArchived: return 'session.archived';
+      case BetaWebhookSessionArchivedEventDataType.sessionArchived:
+        return 'session.archived';
     }
   }
 
@@ -270,14 +324,19 @@ enum BetaWebhookSessionBudgetReachedEventDataType {
 
   static BetaWebhookSessionBudgetReachedEventDataType fromJson(String value) {
     switch (value) {
-      case 'session.budget_reached': return BetaWebhookSessionBudgetReachedEventDataType.sessionBudgetReached;
-      default: throw ArgumentError('Unknown BetaWebhookSessionBudgetReachedEventDataType: $value');
+      case 'session.budget_reached':
+        return BetaWebhookSessionBudgetReachedEventDataType
+            .sessionBudgetReached;
+      default:
+        throw ArgumentError(
+            'Unknown BetaWebhookSessionBudgetReachedEventDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaWebhookSessionBudgetReachedEventDataType.sessionBudgetReached: return 'session.budget_reached';
+      case BetaWebhookSessionBudgetReachedEventDataType.sessionBudgetReached:
+        return 'session.budget_reached';
     }
   }
 

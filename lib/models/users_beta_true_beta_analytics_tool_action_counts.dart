@@ -7,30 +7,42 @@ part of 'users_beta_true.dart';
 class BetaAnalyticsToolActionCounts implements SdkJsonModel {
   /// Number of tool proposals accepted
   final int acceptedCount;
+
   /// Number of tool proposals rejected
   final int rejectedCount;
 
-  const BetaAnalyticsToolActionCounts({required this.acceptedCount, required this.rejectedCount});
+  const BetaAnalyticsToolActionCounts(
+      {required this.acceptedCount, required this.rejectedCount});
 
-  BetaAnalyticsToolActionCounts Function({int acceptedCount, int rejectedCount}) get copyWith => _copyWith;
+  BetaAnalyticsToolActionCounts Function({int acceptedCount, int rejectedCount})
+      get copyWith => _copyWith;
 
   BetaAnalyticsToolActionCounts _copyWith({
     Object? acceptedCount = sdkOmittedValue,
     Object? rejectedCount = sdkOmittedValue,
-  }) => BetaAnalyticsToolActionCounts(
-    acceptedCount: identical(acceptedCount, sdkOmittedValue) ? this.acceptedCount : acceptedCount as int,
-    rejectedCount: identical(rejectedCount, sdkOmittedValue) ? this.rejectedCount : rejectedCount as int,
-  );
+  }) =>
+      BetaAnalyticsToolActionCounts(
+        acceptedCount: identical(acceptedCount, sdkOmittedValue)
+            ? this.acceptedCount
+            : acceptedCount as int,
+        rejectedCount: identical(rejectedCount, sdkOmittedValue)
+            ? this.rejectedCount
+            : rejectedCount as int,
+      );
 
   factory BetaAnalyticsToolActionCounts.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAnalyticsToolActionCounts(
-    acceptedCount: sdkRequired<int>((json['accepted_count'] as num?)?.toInt(), 'accepted_count'),
-    rejectedCount: sdkRequired<int>((json['rejected_count'] as num?)?.toInt(), 'rejected_count'),
-  ), json);
+      sdkKeepRawJson(
+          BetaAnalyticsToolActionCounts(
+            acceptedCount: sdkRequired<int>(
+                (json['accepted_count'] as num?)?.toInt(), 'accepted_count'),
+            rejectedCount: sdkRequired<int>(
+                (json['rejected_count'] as num?)?.toInt(), 'rejected_count'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'accepted_count': acceptedCount,
-    'rejected_count': rejectedCount,
-  };
+        'accepted_count': acceptedCount,
+        'rejected_count': rejectedCount,
+      };
 }

@@ -8,66 +8,87 @@ sealed class BetaComputerUseTool20251124CacheControl extends SdkUnion {
   factory BetaComputerUseTool20251124CacheControl.fromJson(Object? json) {
     try {
       return BetaComputerUseTool20251124CacheControlEphemeral(
-        BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownBetaComputerUseTool20251124CacheControl(json);
     }
-    throw FormatException("No variant matched for BetaComputerUseTool20251124CacheControl");
+    throw FormatException(
+        "No variant matched for BetaComputerUseTool20251124CacheControl");
   }
 }
 
-final class BetaComputerUseTool20251124CacheControlEphemeral extends BetaComputerUseTool20251124CacheControl {
+final class BetaComputerUseTool20251124CacheControlEphemeral
+    extends BetaComputerUseTool20251124CacheControl {
   final BetaCacheControlEphemeral value;
   const BetaComputerUseTool20251124CacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaComputerUseTool20251124CacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaComputerUseTool20251124CacheControl extends BetaComputerUseTool20251124CacheControl {
+final class UnknownBetaComputerUseTool20251124CacheControl
+    extends BetaComputerUseTool20251124CacheControl {
   final Map<String, dynamic> raw;
   const UnknownBetaComputerUseTool20251124CacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 sealed class BetaComputerUseTool20251124DisplayNumber extends SdkUnion {
   const BetaComputerUseTool20251124DisplayNumber();
   factory BetaComputerUseTool20251124DisplayNumber.fromJson(Object? json) {
-    if (json is num) { return BetaComputerUseTool20251124DisplayNumberInt(json.toInt()); }
-    throw FormatException("No variant matched for BetaComputerUseTool20251124DisplayNumber");
+    if (json is num) {
+      return BetaComputerUseTool20251124DisplayNumberInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for BetaComputerUseTool20251124DisplayNumber");
   }
 }
 
-final class BetaComputerUseTool20251124DisplayNumberInt extends BetaComputerUseTool20251124DisplayNumber {
+final class BetaComputerUseTool20251124DisplayNumberInt
+    extends BetaComputerUseTool20251124DisplayNumber {
   final int value;
   const BetaComputerUseTool20251124DisplayNumberInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class BetaComputerUseTool20251124 implements SdkJsonModel {
   final List<BetaAllowedCaller>? allowedCallers;
+
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
+
   /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
   /// tool search.
   final bool? deferLoading;
+
   /// The height of the display in pixels.
   final int displayHeightPx;
+
   /// The X11 display number (e.g. 0, 1) for the display.
   final int? displayNumber;
+
   /// The width of the display in pixels.
   final int displayWidthPx;
+
   /// Whether to enable an action to take a zoomed-in screenshot of the screen.
   final bool? enableZoom;
   final List<Map<String, dynamic>>? inputExamples;
+
   /// Name of the tool.
   /// This is how the tool will be called by the model and in `tool_use` blocks.
   final BetaComputerUseTool20251124Name name;
+
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
   final BetaComputerUseTool20251124Type type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -112,65 +133,106 @@ class BetaComputerUseTool20251124 implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? strict = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaComputerUseTool20251124(
-    allowedCallers: identical(
-      allowedCallers,
-      sdkOmittedValue,
-    ) ? this.allowedCallers : allowedCallers as List<BetaAllowedCaller>?,
-    cacheControl: identical(
-      cacheControl,
-      sdkOmittedValue,
-    ) ? this.cacheControl : cacheControl as BetaCacheControlEphemeral?,
-    deferLoading: identical(deferLoading, sdkOmittedValue) ? this.deferLoading : deferLoading as bool?,
-    displayHeightPx: identical(displayHeightPx, sdkOmittedValue) ? this.displayHeightPx : displayHeightPx as int,
-    displayNumber: identical(displayNumber, sdkOmittedValue) ? this.displayNumber : displayNumber as int?,
-    displayWidthPx: identical(displayWidthPx, sdkOmittedValue) ? this.displayWidthPx : displayWidthPx as int,
-    enableZoom: identical(enableZoom, sdkOmittedValue) ? this.enableZoom : enableZoom as bool?,
-    inputExamples: identical(
-      inputExamples,
-      sdkOmittedValue,
-    ) ? this.inputExamples : inputExamples as List<Map<String, dynamic>>?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as BetaComputerUseTool20251124Name,
-    strict: identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaComputerUseTool20251124Type,
-    clear: clear,
-  );
+  }) =>
+      BetaComputerUseTool20251124(
+        allowedCallers: identical(
+          allowedCallers,
+          sdkOmittedValue,
+        )
+            ? this.allowedCallers
+            : allowedCallers as List<BetaAllowedCaller>?,
+        cacheControl: identical(
+          cacheControl,
+          sdkOmittedValue,
+        )
+            ? this.cacheControl
+            : cacheControl as BetaCacheControlEphemeral?,
+        deferLoading: identical(deferLoading, sdkOmittedValue)
+            ? this.deferLoading
+            : deferLoading as bool?,
+        displayHeightPx: identical(displayHeightPx, sdkOmittedValue)
+            ? this.displayHeightPx
+            : displayHeightPx as int,
+        displayNumber: identical(displayNumber, sdkOmittedValue)
+            ? this.displayNumber
+            : displayNumber as int?,
+        displayWidthPx: identical(displayWidthPx, sdkOmittedValue)
+            ? this.displayWidthPx
+            : displayWidthPx as int,
+        enableZoom: identical(enableZoom, sdkOmittedValue)
+            ? this.enableZoom
+            : enableZoom as bool?,
+        inputExamples: identical(
+          inputExamples,
+          sdkOmittedValue,
+        )
+            ? this.inputExamples
+            : inputExamples as List<Map<String, dynamic>>?,
+        name: identical(name, sdkOmittedValue)
+            ? this.name
+            : name as BetaComputerUseTool20251124Name,
+        strict:
+            identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaComputerUseTool20251124Type,
+        clear: clear,
+      );
 
-  factory BetaComputerUseTool20251124.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaComputerUseTool20251124(
-    allowedCallers: (json['allowed_callers'] as List?)?.map((e) => BetaAllowedCaller.fromJson(e as String)).toList(),
-    cacheControl: json['cache_control'] != null ? BetaCacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    deferLoading: json['defer_loading'] as bool?,
-    displayHeightPx: sdkRequired<int>((json['display_height_px'] as num?)?.toInt(), 'display_height_px'),
-    displayNumber: (json['display_number'] as num?)?.toInt(),
-    displayWidthPx: sdkRequired<int>((json['display_width_px'] as num?)?.toInt(), 'display_width_px'),
-    enableZoom: json['enable_zoom'] as bool?,
-    inputExamples: (json['input_examples'] as List?)?.map((e) => e as Map<String, dynamic>).toList(),
-    name: sdkRequired<BetaComputerUseTool20251124Name>(
-      json['name'] != null ? BetaComputerUseTool20251124Name.fromJson(json['name'] as String) : null,
-      'name',
-    ),
-    strict: json['strict'] as bool?,
-    type: sdkRequired<BetaComputerUseTool20251124Type>(
-      json['type'] != null ? BetaComputerUseTool20251124Type.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaComputerUseTool20251124.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaComputerUseTool20251124(
+            allowedCallers: (json['allowed_callers'] as List?)
+                ?.map((e) => BetaAllowedCaller.fromJson(e as String))
+                .toList(),
+            cacheControl: json['cache_control'] != null
+                ? BetaCacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            deferLoading: json['defer_loading'] as bool?,
+            displayHeightPx: sdkRequired<int>(
+                (json['display_height_px'] as num?)?.toInt(),
+                'display_height_px'),
+            displayNumber: (json['display_number'] as num?)?.toInt(),
+            displayWidthPx: sdkRequired<int>(
+                (json['display_width_px'] as num?)?.toInt(),
+                'display_width_px'),
+            enableZoom: json['enable_zoom'] as bool?,
+            inputExamples: (json['input_examples'] as List?)
+                ?.map((e) => e as Map<String, dynamic>)
+                .toList(),
+            name: sdkRequired<BetaComputerUseTool20251124Name>(
+              json['name'] != null
+                  ? BetaComputerUseTool20251124Name.fromJson(
+                      json['name'] as String)
+                  : null,
+              'name',
+            ),
+            strict: json['strict'] as bool?,
+            type: sdkRequired<BetaComputerUseTool20251124Type>(
+              json['type'] != null
+                  ? BetaComputerUseTool20251124Type.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control', 'display_number'}),
-    if (allowedCallers case final value?) 'allowed_callers': value.map((item) => item.toJson()).toList(),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (deferLoading case final value?) 'defer_loading': value,
-    'display_height_px': displayHeightPx,
-    if (displayNumber case final value?) 'display_number': value,
-    'display_width_px': displayWidthPx,
-    if (enableZoom case final value?) 'enable_zoom': value,
-    if (inputExamples case final value?) 'input_examples': value,
-    'name': name.toJson(),
-    if (strict case final value?) 'strict': value,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control', 'display_number'}),
+        if (allowedCallers case final value?)
+          'allowed_callers': value.map((item) => item.toJson()).toList(),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (deferLoading case final value?) 'defer_loading': value,
+        'display_height_px': displayHeightPx,
+        if (displayNumber case final value?) 'display_number': value,
+        'display_width_px': displayWidthPx,
+        if (enableZoom case final value?) 'enable_zoom': value,
+        if (inputExamples case final value?) 'input_examples': value,
+        'name': name.toJson(),
+        if (strict case final value?) 'strict': value,
+        'type': type.toJson(),
+      };
 }

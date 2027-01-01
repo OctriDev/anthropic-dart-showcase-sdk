@@ -10,19 +10,22 @@ sealed class BetaToolChoice extends SdkUnion {
       final closest = sdkClosestMember<BetaToolChoice>(json, [
         () => BetaToolChoiceAutoModel(BetaToolChoiceAuto.fromJson(json)),
         () => BetaToolChoiceAnyModel(BetaToolChoiceAny.fromJson(json)),
-        () => BetaToolChoiceBetaToolChoiceTool(BetaToolChoiceTool.fromJson(json)),
+        () =>
+            BetaToolChoiceBetaToolChoiceTool(BetaToolChoiceTool.fromJson(json)),
         () => BetaToolChoiceNoneModel(BetaToolChoiceNone.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "any",
-        "auto",
-        "none",
-        "tool",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "any",
+          "auto",
+          "none",
+          "tool",
+        }.contains(json["type"])) {
       return UnknownBetaToolChoice(json);
     }
     throw FormatException("No variant matched for BetaToolChoice");
@@ -32,31 +35,37 @@ sealed class BetaToolChoice extends SdkUnion {
 final class BetaToolChoiceAutoModel extends BetaToolChoice {
   final BetaToolChoiceAuto value;
   const BetaToolChoiceAutoModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaToolChoiceAnyModel extends BetaToolChoice {
   final BetaToolChoiceAny value;
   const BetaToolChoiceAnyModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaToolChoiceBetaToolChoiceTool extends BetaToolChoice {
   final BetaToolChoiceTool value;
   const BetaToolChoiceBetaToolChoiceTool(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaToolChoiceNoneModel extends BetaToolChoice {
   final BetaToolChoiceNone value;
   const BetaToolChoiceNoneModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaToolChoice] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaToolChoice extends BetaToolChoice {
   final Map<String, dynamic> raw;
   const UnknownBetaToolChoice(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -4,70 +4,92 @@
 part of 'shared_bash.dart';
 
 final class BashCodeExecutionToolResultErrorCode {
-
   final String value;
 
   const BashCodeExecutionToolResultErrorCode._(this.value);
 
-  factory BashCodeExecutionToolResultErrorCode.fromJson(String value) => BashCodeExecutionToolResultErrorCode._(value);
+  factory BashCodeExecutionToolResultErrorCode.fromJson(String value) =>
+      BashCodeExecutionToolResultErrorCode._(value);
 
-  static const invalidToolInput = BashCodeExecutionToolResultErrorCode._('invalid_tool_input');
-  static const unavailable = BashCodeExecutionToolResultErrorCode._('unavailable');
-  static const tooManyRequests = BashCodeExecutionToolResultErrorCode._('too_many_requests');
-  static const executionTimeExceeded = BashCodeExecutionToolResultErrorCode._('execution_time_exceeded');
-  static const outputFileTooLarge = BashCodeExecutionToolResultErrorCode._('output_file_too_large');
+  static const invalidToolInput =
+      BashCodeExecutionToolResultErrorCode._('invalid_tool_input');
+  static const unavailable =
+      BashCodeExecutionToolResultErrorCode._('unavailable');
+  static const tooManyRequests =
+      BashCodeExecutionToolResultErrorCode._('too_many_requests');
+  static const executionTimeExceeded =
+      BashCodeExecutionToolResultErrorCode._('execution_time_exceeded');
+  static const outputFileTooLarge =
+      BashCodeExecutionToolResultErrorCode._('output_file_too_large');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BashCodeExecutionToolResultErrorCode && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BashCodeExecutionToolResultErrorCode && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 sealed class BashTool20250124CacheControl extends SdkUnion {
   const BashTool20250124CacheControl();
   factory BashTool20250124CacheControl.fromJson(Object? json) {
     try {
-      return BashTool20250124CacheControlEphemeral(CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
+      return BashTool20250124CacheControlEphemeral(
+          CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownBashTool20250124CacheControl(json);
     }
-    throw FormatException("No variant matched for BashTool20250124CacheControl");
+    throw FormatException(
+        "No variant matched for BashTool20250124CacheControl");
   }
 }
 
-final class BashTool20250124CacheControlEphemeral extends BashTool20250124CacheControl {
+final class BashTool20250124CacheControlEphemeral
+    extends BashTool20250124CacheControl {
   final CacheControlEphemeral value;
   const BashTool20250124CacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BashTool20250124CacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBashTool20250124CacheControl extends BashTool20250124CacheControl {
+final class UnknownBashTool20250124CacheControl
+    extends BashTool20250124CacheControl {
   final Map<String, dynamic> raw;
   const UnknownBashTool20250124CacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class BashTool20250124 implements SdkJsonModel {
   final List<AllowedCaller>? allowedCallers;
+
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
+
   /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
   /// tool search.
   final bool? deferLoading;
   final List<Map<String, dynamic>>? inputExamples;
+
   /// Name of the tool.
   /// This is how the tool will be called by the model and in `tool_use` blocks.
   final BashTool20250124Name name;
+
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
   final BashTool20250124Type type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -100,50 +122,77 @@ class BashTool20250124 implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? strict = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BashTool20250124(
-    allowedCallers: identical(
-      allowedCallers,
-      sdkOmittedValue,
-    ) ? this.allowedCallers : allowedCallers as List<AllowedCaller>?,
-    cacheControl: identical(cacheControl, sdkOmittedValue) ? this.cacheControl : cacheControl as CacheControlEphemeral?,
-    deferLoading: identical(deferLoading, sdkOmittedValue) ? this.deferLoading : deferLoading as bool?,
-    inputExamples: identical(
-      inputExamples,
-      sdkOmittedValue,
-    ) ? this.inputExamples : inputExamples as List<Map<String, dynamic>>?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as BashTool20250124Name,
-    strict: identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BashTool20250124Type,
-    clear: clear,
-  );
+  }) =>
+      BashTool20250124(
+        allowedCallers: identical(
+          allowedCallers,
+          sdkOmittedValue,
+        )
+            ? this.allowedCallers
+            : allowedCallers as List<AllowedCaller>?,
+        cacheControl: identical(cacheControl, sdkOmittedValue)
+            ? this.cacheControl
+            : cacheControl as CacheControlEphemeral?,
+        deferLoading: identical(deferLoading, sdkOmittedValue)
+            ? this.deferLoading
+            : deferLoading as bool?,
+        inputExamples: identical(
+          inputExamples,
+          sdkOmittedValue,
+        )
+            ? this.inputExamples
+            : inputExamples as List<Map<String, dynamic>>?,
+        name: identical(name, sdkOmittedValue)
+            ? this.name
+            : name as BashTool20250124Name,
+        strict:
+            identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BashTool20250124Type,
+        clear: clear,
+      );
 
-  factory BashTool20250124.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BashTool20250124(
-    allowedCallers: (json['allowed_callers'] as List?)?.map((e) => AllowedCaller.fromJson(e as String)).toList(),
-    cacheControl: json['cache_control'] != null ? CacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    deferLoading: json['defer_loading'] as bool?,
-    inputExamples: (json['input_examples'] as List?)?.map((e) => e as Map<String, dynamic>).toList(),
-    name: sdkRequired<BashTool20250124Name>(
-      json['name'] != null ? BashTool20250124Name.fromJson(json['name'] as String) : null,
-      'name',
-    ),
-    strict: json['strict'] as bool?,
-    type: sdkRequired<BashTool20250124Type>(
-      json['type'] != null ? BashTool20250124Type.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BashTool20250124.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BashTool20250124(
+            allowedCallers: (json['allowed_callers'] as List?)
+                ?.map((e) => AllowedCaller.fromJson(e as String))
+                .toList(),
+            cacheControl: json['cache_control'] != null
+                ? CacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            deferLoading: json['defer_loading'] as bool?,
+            inputExamples: (json['input_examples'] as List?)
+                ?.map((e) => e as Map<String, dynamic>)
+                .toList(),
+            name: sdkRequired<BashTool20250124Name>(
+              json['name'] != null
+                  ? BashTool20250124Name.fromJson(json['name'] as String)
+                  : null,
+              'name',
+            ),
+            strict: json['strict'] as bool?,
+            type: sdkRequired<BashTool20250124Type>(
+              json['type'] != null
+                  ? BashTool20250124Type.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control'}),
-    if (allowedCallers case final value?) 'allowed_callers': value.map((item) => item.toJson()).toList(),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (deferLoading case final value?) 'defer_loading': value,
-    if (inputExamples case final value?) 'input_examples': value,
-    'name': name.toJson(),
-    if (strict case final value?) 'strict': value,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control'}),
+        if (allowedCallers case final value?)
+          'allowed_callers': value.map((item) => item.toJson()).toList(),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (deferLoading case final value?) 'defer_loading': value,
+        if (inputExamples case final value?) 'input_examples': value,
+        'name': name.toJson(),
+        if (strict case final value?) 'strict': value,
+        'type': type.toJson(),
+      };
 }

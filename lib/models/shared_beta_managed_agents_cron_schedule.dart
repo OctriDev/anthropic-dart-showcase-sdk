@@ -6,15 +6,19 @@ part of 'shared_beta_managed_agents.dart';
 /// 5-field POSIX cron schedule with computed runtime timestamps.
 class BetaManagedAgentsCronSchedule implements SdkJsonModel {
   final BetaManagedAgentsCronScheduleType type;
+
   /// 5-field POSIX cron expression: minute hour day-of-month month day-of-week (e.g., "0 9 * * 1-5" for weekdays at
   /// 9am). Day-of-week is 0-7 where 0 and 7 both mean Sunday. Extended cron syntax - seconds or year fields, and the
   /// special characters L, W, #, and ? - is not supported, nor are predefined shortcuts (@daily).
   final String expression;
+
   /// IANA timezone identifier (e.g., "America/Los_Angeles", "UTC").
   final String timezone;
+
   /// Time the most recent scheduled run actually started. Null until one completes; preserved after the deployment is
   /// archived. Manual runs do not update this.
   final String? lastRunAt;
+
   /// Up to 5 timestamps of upcoming cron occurrences. Non-empty for active and paused deployments (reflects what the
   /// schedule would do if unpaused); empty once the deployment is archived (`archived_at` set). Each fire is offset by
   /// a small per-schedule jitter, so a run will actually start at or shortly after its listed time.
@@ -42,32 +46,52 @@ class BetaManagedAgentsCronSchedule implements SdkJsonModel {
     Object? timezone = sdkOmittedValue,
     Object? lastRunAt = sdkOmittedValue,
     Object? upcomingRunsAt = sdkOmittedValue,
-  }) => BetaManagedAgentsCronSchedule(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsCronScheduleType,
-    expression: identical(expression, sdkOmittedValue) ? this.expression : expression as String,
-    timezone: identical(timezone, sdkOmittedValue) ? this.timezone : timezone as String,
-    lastRunAt: identical(lastRunAt, sdkOmittedValue) ? this.lastRunAt : lastRunAt as String?,
-    upcomingRunsAt: identical(upcomingRunsAt, sdkOmittedValue) ? this.upcomingRunsAt : upcomingRunsAt as List<String>?,
-  );
+  }) =>
+      BetaManagedAgentsCronSchedule(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsCronScheduleType,
+        expression: identical(expression, sdkOmittedValue)
+            ? this.expression
+            : expression as String,
+        timezone: identical(timezone, sdkOmittedValue)
+            ? this.timezone
+            : timezone as String,
+        lastRunAt: identical(lastRunAt, sdkOmittedValue)
+            ? this.lastRunAt
+            : lastRunAt as String?,
+        upcomingRunsAt: identical(upcomingRunsAt, sdkOmittedValue)
+            ? this.upcomingRunsAt
+            : upcomingRunsAt as List<String>?,
+      );
 
   factory BetaManagedAgentsCronSchedule.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsCronSchedule(
-    type: sdkRequired<BetaManagedAgentsCronScheduleType>(
-      json['type'] != null ? BetaManagedAgentsCronScheduleType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    expression: sdkRequired<String>(json['expression'] as String?, 'expression'),
-    timezone: sdkRequired<String>(json['timezone'] as String?, 'timezone'),
-    lastRunAt: json['last_run_at'] as String?,
-    upcomingRunsAt: (json['upcoming_runs_at'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsCronSchedule(
+            type: sdkRequired<BetaManagedAgentsCronScheduleType>(
+              json['type'] != null
+                  ? BetaManagedAgentsCronScheduleType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            expression: sdkRequired<String>(
+                json['expression'] as String?, 'expression'),
+            timezone:
+                sdkRequired<String>(json['timezone'] as String?, 'timezone'),
+            lastRunAt: json['last_run_at'] as String?,
+            upcomingRunsAt: (json['upcoming_runs_at'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'expression': expression,
-    'timezone': timezone,
-    if (lastRunAt case final value?) 'last_run_at': value,
-    if (upcomingRunsAt case final value?) 'upcoming_runs_at': value,
-  };
+        'type': type.toJson(),
+        'expression': expression,
+        'timezone': timezone,
+        if (lastRunAt case final value?) 'last_run_at': value,
+        if (upcomingRunsAt case final value?) 'upcoming_runs_at': value,
+      };
 }

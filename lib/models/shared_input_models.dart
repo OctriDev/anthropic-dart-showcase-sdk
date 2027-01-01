@@ -10,47 +10,59 @@ sealed class InputContentBlock extends SdkUnion {
       final closest = sdkClosestMember<InputContentBlock>(json, [
         () => InputContentBlockRequestText(RequestTextBlock.fromJson(json)),
         () => InputContentBlockRequestImage(RequestImageBlock.fromJson(json)),
-        () => InputContentBlockRequestDocument(RequestDocumentBlock.fromJson(json)),
-        () => InputContentBlockRequestSearchResult(RequestSearchResultBlock.fromJson(json)),
-        () => InputContentBlockRequestThinking(RequestThinkingBlock.fromJson(json)),
-        () => InputContentBlockRequestRedactedThinking(RequestRedactedThinkingBlock.fromJson(json)),
-        () => InputContentBlockRequestToolUse(RequestToolUseBlock.fromJson(json)),
-        () => InputContentBlockRequestToolResult(RequestToolResultBlock.fromJson(json)),
-        () => InputContentBlockRequestServerToolUse(RequestServerToolUseBlock.fromJson(json)),
-        () => InputContentBlockRequestWebSearchToolResult(RequestWebSearchToolResultBlock.fromJson(json)),
-        () => InputContentBlockRequestWebFetchToolResult(RequestWebFetchToolResultBlock.fromJson(json)),
-        () => InputContentBlockRequestCodeExecutionToolResult(RequestCodeExecutionToolResultBlock.fromJson(json)),
+        () => InputContentBlockRequestDocument(
+            RequestDocumentBlock.fromJson(json)),
+        () => InputContentBlockRequestSearchResult(
+            RequestSearchResultBlock.fromJson(json)),
+        () => InputContentBlockRequestThinking(
+            RequestThinkingBlock.fromJson(json)),
+        () => InputContentBlockRequestRedactedThinking(
+            RequestRedactedThinkingBlock.fromJson(json)),
+        () =>
+            InputContentBlockRequestToolUse(RequestToolUseBlock.fromJson(json)),
+        () => InputContentBlockRequestToolResult(
+            RequestToolResultBlock.fromJson(json)),
+        () => InputContentBlockRequestServerToolUse(
+            RequestServerToolUseBlock.fromJson(json)),
+        () => InputContentBlockRequestWebSearchToolResult(
+            RequestWebSearchToolResultBlock.fromJson(json)),
+        () => InputContentBlockRequestWebFetchToolResult(
+            RequestWebFetchToolResultBlock.fromJson(json)),
+        () => InputContentBlockRequestCodeExecutionToolResult(
+            RequestCodeExecutionToolResultBlock.fromJson(json)),
         () => InputContentBlockRequestBashCodeExecutionToolResult(
-          RequestBashCodeExecutionToolResultBlock.fromJson(json)
-        ),
+            RequestBashCodeExecutionToolResultBlock.fromJson(json)),
         () => InputContentBlockRequestTextEditorCodeExecutionToolResult(
-          RequestTextEditorCodeExecutionToolResultBlock.fromJson(json)
-        ),
-        () => InputContentBlockRequestToolSearchToolResult(RequestToolSearchToolResultBlock.fromJson(json)),
-        () => InputContentBlockRequestContainerUpload(RequestContainerUploadBlock.fromJson(json)),
+            RequestTextEditorCodeExecutionToolResultBlock.fromJson(json)),
+        () => InputContentBlockRequestToolSearchToolResult(
+            RequestToolSearchToolResultBlock.fromJson(json)),
+        () => InputContentBlockRequestContainerUpload(
+            RequestContainerUploadBlock.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "bash_code_execution_tool_result",
-        "code_execution_tool_result",
-        "container_upload",
-        "document",
-        "image",
-        "redacted_thinking",
-        "search_result",
-        "server_tool_use",
-        "text",
-        "text_editor_code_execution_tool_result",
-        "thinking",
-        "tool_result",
-        "tool_search_tool_result",
-        "tool_use",
-        "web_fetch_tool_result",
-        "web_search_tool_result",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "bash_code_execution_tool_result",
+          "code_execution_tool_result",
+          "container_upload",
+          "document",
+          "image",
+          "redacted_thinking",
+          "search_result",
+          "server_tool_use",
+          "text",
+          "text_editor_code_execution_tool_result",
+          "thinking",
+          "tool_result",
+          "tool_search_tool_result",
+          "tool_use",
+          "web_fetch_tool_result",
+          "web_search_tool_result",
+        }.contains(json["type"])) {
       return UnknownInputContentBlock(json);
     }
     throw FormatException("No variant matched for InputContentBlock");
@@ -60,105 +72,129 @@ sealed class InputContentBlock extends SdkUnion {
 final class InputContentBlockRequestText extends InputContentBlock {
   final RequestTextBlock value;
   const InputContentBlockRequestText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class InputContentBlockRequestImage extends InputContentBlock {
   final RequestImageBlock value;
   const InputContentBlockRequestImage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class InputContentBlockRequestDocument extends InputContentBlock {
   final RequestDocumentBlock value;
   const InputContentBlockRequestDocument(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class InputContentBlockRequestSearchResult extends InputContentBlock {
   final RequestSearchResultBlock value;
   const InputContentBlockRequestSearchResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class InputContentBlockRequestThinking extends InputContentBlock {
   final RequestThinkingBlock value;
   const InputContentBlockRequestThinking(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class InputContentBlockRequestRedactedThinking extends InputContentBlock {
   final RequestRedactedThinkingBlock value;
   const InputContentBlockRequestRedactedThinking(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class InputContentBlockRequestToolUse extends InputContentBlock {
   final RequestToolUseBlock value;
   const InputContentBlockRequestToolUse(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class InputContentBlockRequestToolResult extends InputContentBlock {
   final RequestToolResultBlock value;
   const InputContentBlockRequestToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class InputContentBlockRequestServerToolUse extends InputContentBlock {
   final RequestServerToolUseBlock value;
   const InputContentBlockRequestServerToolUse(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class InputContentBlockRequestWebSearchToolResult extends InputContentBlock {
+final class InputContentBlockRequestWebSearchToolResult
+    extends InputContentBlock {
   final RequestWebSearchToolResultBlock value;
   const InputContentBlockRequestWebSearchToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class InputContentBlockRequestWebFetchToolResult extends InputContentBlock {
+final class InputContentBlockRequestWebFetchToolResult
+    extends InputContentBlock {
   final RequestWebFetchToolResultBlock value;
   const InputContentBlockRequestWebFetchToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class InputContentBlockRequestCodeExecutionToolResult extends InputContentBlock {
+final class InputContentBlockRequestCodeExecutionToolResult
+    extends InputContentBlock {
   final RequestCodeExecutionToolResultBlock value;
   const InputContentBlockRequestCodeExecutionToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class InputContentBlockRequestBashCodeExecutionToolResult extends InputContentBlock {
+final class InputContentBlockRequestBashCodeExecutionToolResult
+    extends InputContentBlock {
   final RequestBashCodeExecutionToolResultBlock value;
   const InputContentBlockRequestBashCodeExecutionToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class InputContentBlockRequestTextEditorCodeExecutionToolResult extends InputContentBlock {
+final class InputContentBlockRequestTextEditorCodeExecutionToolResult
+    extends InputContentBlock {
   final RequestTextEditorCodeExecutionToolResultBlock value;
   const InputContentBlockRequestTextEditorCodeExecutionToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class InputContentBlockRequestToolSearchToolResult extends InputContentBlock {
+final class InputContentBlockRequestToolSearchToolResult
+    extends InputContentBlock {
   final RequestToolSearchToolResultBlock value;
   const InputContentBlockRequestToolSearchToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class InputContentBlockRequestContainerUpload extends InputContentBlock {
   final RequestContainerUploadBlock value;
   const InputContentBlockRequestContainerUpload(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [InputContentBlock] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownInputContentBlock extends InputContentBlock {
   final Map<String, dynamic> raw;
   const UnknownInputContentBlock(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class InputMessage implements SdkJsonModel {
@@ -167,36 +203,55 @@ class InputMessage implements SdkJsonModel {
 
   const InputMessage({required this.content, required this.role});
 
-  InputMessage Function({InputMessageContent content, InputMessageRole role}) get copyWith => _copyWith;
+  InputMessage Function({InputMessageContent content, InputMessageRole role})
+      get copyWith => _copyWith;
 
-  InputMessage _copyWith({Object? content = sdkOmittedValue, Object? role = sdkOmittedValue}) => InputMessage(
-    content: identical(content, sdkOmittedValue) ? this.content : content as InputMessageContent,
-    role: identical(role, sdkOmittedValue) ? this.role : role as InputMessageRole,
-  );
+  InputMessage _copyWith(
+          {Object? content = sdkOmittedValue,
+          Object? role = sdkOmittedValue}) =>
+      InputMessage(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as InputMessageContent,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as InputMessageRole,
+      );
 
-  factory InputMessage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InputMessage(
-    content: sdkRequired<InputMessageContent>(
-      json['content'] != null ? InputMessageContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    role: sdkRequired<InputMessageRole>(
-      json['role'] != null ? InputMessageRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-  ), json);
+  factory InputMessage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      InputMessage(
+        content: sdkRequired<InputMessageContent>(
+          json['content'] != null
+              ? InputMessageContent.fromJson(json['content'])
+              : null,
+          'content',
+        ),
+        role: sdkRequired<InputMessageRole>(
+          json['role'] != null
+              ? InputMessageRole.fromJson(json['role'] as String)
+              : null,
+          'role',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content.toJson(),
-    'role': role.toJson(),
-  };
+        'content': content.toJson(),
+        'role': role.toJson(),
+      };
 }
 
 sealed class InputMessageContent extends SdkUnion {
   const InputMessageContent();
   factory InputMessageContent.fromJson(Object? json) {
-    if (json is String) { return InputMessageContentString(json); }
-    if (json is List) { return InputMessageContentList(json.map((item) => InputContentBlock.fromJson(item)).toList()); }
+    if (json is String) {
+      return InputMessageContentString(json);
+    }
+    if (json is List) {
+      return InputMessageContentList(
+          json.map((item) => InputContentBlock.fromJson(item)).toList());
+    }
     throw FormatException("No variant matched for InputMessageContent");
   }
 }
@@ -204,13 +259,15 @@ sealed class InputMessageContent extends SdkUnion {
 final class InputMessageContentString extends InputMessageContent {
   final String value;
   const InputMessageContentString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class InputMessageContentList extends InputMessageContent {
   final List<InputContentBlock> value;
   const InputMessageContentList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
 class InputSchema implements SdkJsonModel {
@@ -218,6 +275,7 @@ class InputSchema implements SdkJsonModel {
   final List<String>? required_;
   final InputSchemaType type;
   final Map<String, dynamic> additionalProperties;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -225,8 +283,7 @@ class InputSchema implements SdkJsonModel {
     this.properties,
     this.required_,
     required this.type,
-    this.additionalProperties = const <String,
-    dynamic>{},
+    this.additionalProperties = const <String, dynamic>{},
     this.clear = const {},
   });
 
@@ -240,34 +297,47 @@ class InputSchema implements SdkJsonModel {
     Object? properties = sdkOmittedValue,
     Object? required_ = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => InputSchema(
-    properties: identical(properties, sdkOmittedValue) ? this.properties : properties as Map<String, Object?>?,
-    required_: identical(required_, sdkOmittedValue) ? this.required_ : required_ as List<String>?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as InputSchemaType,
-    additionalProperties: additionalProperties,
-    clear: clear,
-  );
+  }) =>
+      InputSchema(
+        properties: identical(properties, sdkOmittedValue)
+            ? this.properties
+            : properties as Map<String, Object?>?,
+        required_: identical(required_, sdkOmittedValue)
+            ? this.required_
+            : required_ as List<String>?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as InputSchemaType,
+        additionalProperties: additionalProperties,
+        clear: clear,
+      );
 
-  factory InputSchema.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InputSchema(
-    properties: json['properties'] == null
-      ? null
-      : Map<String, dynamic>.from(json['properties'] as Map).map((key, value) => MapEntry(key, value)),
-    required_: (json['required'] as List?)?.map((e) => e as String).toList(),
-    type: sdkRequired<InputSchemaType>(
-      json['type'] != null ? InputSchemaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    additionalProperties: Map.of(json)..removeWhere(
-      (key, _) => const <String>{'properties', 'required', 'type'}.contains(key)
-    ),
-  ), json);
+  factory InputSchema.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      InputSchema(
+        properties: json['properties'] == null
+            ? null
+            : Map<String, dynamic>.from(json['properties'] as Map)
+                .map((key, value) => MapEntry(key, value)),
+        required_:
+            (json['required'] as List?)?.map((e) => e as String).toList(),
+        type: sdkRequired<InputSchemaType>(
+          json['type'] != null
+              ? InputSchemaType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        additionalProperties: Map.of(json)
+          ..removeWhere((key, _) =>
+              const <String>{'properties', 'required', 'type'}.contains(key)),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...additionalProperties,
-    ...sdkClearedFields(clear, const {'properties', 'required'}),
-    if (properties case final value?) 'properties': value,
-    if (required_ case final value?) 'required': value,
-    'type': type.toJson(),
-  };
+        ...additionalProperties,
+        ...sdkClearedFields(clear, const {'properties', 'required'}),
+        if (properties case final value?) 'properties': value,
+        if (required_ case final value?) 'required': value,
+        'type': type.toJson(),
+      };
 }

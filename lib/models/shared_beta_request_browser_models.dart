@@ -8,28 +8,35 @@ sealed class BetaRequestBrowserStateBlockCacheControl extends SdkUnion {
   factory BetaRequestBrowserStateBlockCacheControl.fromJson(Object? json) {
     try {
       return BetaRequestBrowserStateBlockCacheControlEphemeral(
-        BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownBetaRequestBrowserStateBlockCacheControl(json);
     }
-    throw FormatException("No variant matched for BetaRequestBrowserStateBlockCacheControl");
+    throw FormatException(
+        "No variant matched for BetaRequestBrowserStateBlockCacheControl");
   }
 }
 
-final class BetaRequestBrowserStateBlockCacheControlEphemeral extends BetaRequestBrowserStateBlockCacheControl {
+final class BetaRequestBrowserStateBlockCacheControlEphemeral
+    extends BetaRequestBrowserStateBlockCacheControl {
   final BetaCacheControlEphemeral value;
   const BetaRequestBrowserStateBlockCacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRequestBrowserStateBlockCacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaRequestBrowserStateBlockCacheControl extends BetaRequestBrowserStateBlockCacheControl {
+final class UnknownBetaRequestBrowserStateBlockCacheControl
+    extends BetaRequestBrowserStateBlockCacheControl {
   final Map<String, dynamic> raw;
   const UnknownBetaRequestBrowserStateBlockCacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// The caller's browser state after a browser toolset member call —
@@ -41,13 +48,16 @@ final class UnknownBetaRequestBrowserStateBlockCacheControl extends BetaRequestB
 class BetaRequestBrowserStateBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
+
   /// Tabs opened and download state changes during this call. "Nothing to report" is expressed by omitting the field,
   /// never by an empty list.
   final List<BetaRequestBrowserStateBlockStateChangesItem>? stateChanges;
+
   /// All tabs open in the browser after this call — the full inventory, not a delta. May be empty. Whenever non-empty,
   /// exactly one entry carries `active: true`.
   final List<BetaBrowserStateTabEntry> tabs;
   final BetaRequestBrowserStateBlockType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -71,114 +81,146 @@ class BetaRequestBrowserStateBlock implements SdkJsonModel {
     Object? stateChanges = sdkOmittedValue,
     Object? tabs = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaRequestBrowserStateBlock(
-    cacheControl: identical(
-      cacheControl,
-      sdkOmittedValue,
-    ) ? this.cacheControl : cacheControl as BetaCacheControlEphemeral?,
-    stateChanges: identical(
-      stateChanges,
-      sdkOmittedValue,
-    ) ? this.stateChanges : stateChanges as List<BetaRequestBrowserStateBlockStateChangesItem>?,
-    tabs: identical(tabs, sdkOmittedValue) ? this.tabs : tabs as List<BetaBrowserStateTabEntry>,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRequestBrowserStateBlockType,
-    clear: clear,
-  );
+  }) =>
+      BetaRequestBrowserStateBlock(
+        cacheControl: identical(
+          cacheControl,
+          sdkOmittedValue,
+        )
+            ? this.cacheControl
+            : cacheControl as BetaCacheControlEphemeral?,
+        stateChanges: identical(
+          stateChanges,
+          sdkOmittedValue,
+        )
+            ? this.stateChanges
+            : stateChanges
+                as List<BetaRequestBrowserStateBlockStateChangesItem>?,
+        tabs: identical(tabs, sdkOmittedValue)
+            ? this.tabs
+            : tabs as List<BetaBrowserStateTabEntry>,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRequestBrowserStateBlockType,
+        clear: clear,
+      );
 
   factory BetaRequestBrowserStateBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaRequestBrowserStateBlock(
-    cacheControl: json['cache_control'] != null ? BetaCacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    stateChanges: (json['state_changes'] as List?)?.map(
-      (e) => BetaRequestBrowserStateBlockStateChangesItem.fromJson(e)
-    ).toList(),
-    tabs: sdkRequired<List<BetaBrowserStateTabEntry>>(
-      (json['tabs'] as List?)?.map((e) => BetaBrowserStateTabEntry.fromJson(e as Map<String, dynamic>)).toList(),
-      'tabs',
-    ),
-    type: sdkRequired<BetaRequestBrowserStateBlockType>(
-      json['type'] != null ? BetaRequestBrowserStateBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaRequestBrowserStateBlock(
+            cacheControl: json['cache_control'] != null
+                ? BetaCacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            stateChanges: (json['state_changes'] as List?)
+                ?.map((e) =>
+                    BetaRequestBrowserStateBlockStateChangesItem.fromJson(e))
+                .toList(),
+            tabs: sdkRequired<List<BetaBrowserStateTabEntry>>(
+              (json['tabs'] as List?)
+                  ?.map((e) => BetaBrowserStateTabEntry.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'tabs',
+            ),
+            type: sdkRequired<BetaRequestBrowserStateBlockType>(
+              json['type'] != null
+                  ? BetaRequestBrowserStateBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control', 'state_changes'}),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (stateChanges case final value?) 'state_changes': value.map((item) => item.toJson()).toList(),
-    'tabs': tabs.map((item) => item.toJson()).toList(),
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control', 'state_changes'}),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (stateChanges case final value?)
+          'state_changes': value.map((item) => item.toJson()).toList(),
+        'tabs': tabs.map((item) => item.toJson()).toList(),
+        'type': type.toJson(),
+      };
 }
 
 sealed class BetaRequestBrowserStateBlockStateChangesItem extends SdkUnion {
   const BetaRequestBrowserStateBlockStateChangesItem();
   factory BetaRequestBrowserStateBlockStateChangesItem.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaRequestBrowserStateBlockStateChangesItem>(json, [
+      final closest =
+          sdkClosestMember<BetaRequestBrowserStateBlockStateChangesItem>(json, [
         () => BetaRequestBrowserStateBlockStateChangesItemChangeTabOpened(
-          BetaBrowserStateChangeTabOpened.fromJson(json)
-        ),
+            BetaBrowserStateChangeTabOpened.fromJson(json)),
         () => BetaRequestBrowserStateBlockStateChangesItemChangeDownloadStarted(
-          BetaBrowserStateChangeDownloadStarted.fromJson(json)
-        ),
-        () => BetaRequestBrowserStateBlockStateChangesItemChangeDownloadCompleted(
-          BetaBrowserStateChangeDownloadCompleted.fromJson(json)
-        ),
+            BetaBrowserStateChangeDownloadStarted.fromJson(json)),
+        () =>
+            BetaRequestBrowserStateBlockStateChangesItemChangeDownloadCompleted(
+                BetaBrowserStateChangeDownloadCompleted.fromJson(json)),
         () => BetaRequestBrowserStateBlockStateChangesItemChangeDownloadFailed(
-          BetaBrowserStateChangeDownloadFailed.fromJson(json)
-        ),
+            BetaBrowserStateChangeDownloadFailed.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "download_completed",
-        "download_failed",
-        "download_started",
-        "tab_opened",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "download_completed",
+          "download_failed",
+          "download_started",
+          "tab_opened",
+        }.contains(json["type"])) {
       return UnknownBetaRequestBrowserStateBlockStateChangesItem(json);
     }
-    throw FormatException("No variant matched for BetaRequestBrowserStateBlockStateChangesItem");
+    throw FormatException(
+        "No variant matched for BetaRequestBrowserStateBlockStateChangesItem");
   }
 }
 
 final class BetaRequestBrowserStateBlockStateChangesItemChangeTabOpened
-  extends BetaRequestBrowserStateBlockStateChangesItem {
+    extends BetaRequestBrowserStateBlockStateChangesItem {
   final BetaBrowserStateChangeTabOpened value;
   const BetaRequestBrowserStateBlockStateChangesItemChangeTabOpened(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaRequestBrowserStateBlockStateChangesItemChangeDownloadStarted
-  extends BetaRequestBrowserStateBlockStateChangesItem {
+    extends BetaRequestBrowserStateBlockStateChangesItem {
   final BetaBrowserStateChangeDownloadStarted value;
-  const BetaRequestBrowserStateBlockStateChangesItemChangeDownloadStarted(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaRequestBrowserStateBlockStateChangesItemChangeDownloadStarted(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaRequestBrowserStateBlockStateChangesItemChangeDownloadCompleted
-  extends BetaRequestBrowserStateBlockStateChangesItem {
+    extends BetaRequestBrowserStateBlockStateChangesItem {
   final BetaBrowserStateChangeDownloadCompleted value;
-  const BetaRequestBrowserStateBlockStateChangesItemChangeDownloadCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaRequestBrowserStateBlockStateChangesItemChangeDownloadCompleted(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaRequestBrowserStateBlockStateChangesItemChangeDownloadFailed
-  extends BetaRequestBrowserStateBlockStateChangesItem {
+    extends BetaRequestBrowserStateBlockStateChangesItem {
   final BetaBrowserStateChangeDownloadFailed value;
-  const BetaRequestBrowserStateBlockStateChangesItemChangeDownloadFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaRequestBrowserStateBlockStateChangesItemChangeDownloadFailed(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaRequestBrowserStateBlockStateChangesItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaRequestBrowserStateBlockStateChangesItem extends BetaRequestBrowserStateBlockStateChangesItem {
+final class UnknownBetaRequestBrowserStateBlockStateChangesItem
+    extends BetaRequestBrowserStateBlockStateChangesItem {
   final Map<String, dynamic> raw;
   const UnknownBetaRequestBrowserStateBlockStateChangesItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

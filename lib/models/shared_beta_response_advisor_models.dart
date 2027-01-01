@@ -6,6 +6,7 @@ part of 'shared_beta_response_advisor.dart';
 class BetaResponseAdvisorRedactedResultBlock implements SdkJsonModel {
   /// Opaque blob containing the advisor's output. Round-trip verbatim; do not inspect or modify.
   final String encryptedContent;
+
   /// The advisor sub-inference's stop reason (same values as the top-level message `stop_reason`).
   final String? stopReason;
   final BetaResponseAdvisorRedactedResultBlockType type;
@@ -26,28 +27,42 @@ class BetaResponseAdvisorRedactedResultBlock implements SdkJsonModel {
     Object? encryptedContent = sdkOmittedValue,
     Object? stopReason = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseAdvisorRedactedResultBlock(
-    encryptedContent: identical(encryptedContent, sdkOmittedValue) ? this.encryptedContent : encryptedContent as String,
-    stopReason: identical(stopReason, sdkOmittedValue) ? this.stopReason : stopReason as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseAdvisorRedactedResultBlockType,
-  );
+  }) =>
+      BetaResponseAdvisorRedactedResultBlock(
+        encryptedContent: identical(encryptedContent, sdkOmittedValue)
+            ? this.encryptedContent
+            : encryptedContent as String,
+        stopReason: identical(stopReason, sdkOmittedValue)
+            ? this.stopReason
+            : stopReason as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseAdvisorRedactedResultBlockType,
+      );
 
-  factory BetaResponseAdvisorRedactedResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseAdvisorRedactedResultBlock(
-    encryptedContent: sdkRequired<String>(json['encrypted_content'] as String?, 'encrypted_content'),
-    stopReason: json['stop_reason'] as String?,
-    type: sdkRequired<BetaResponseAdvisorRedactedResultBlockType>(
-      json['type'] != null ? BetaResponseAdvisorRedactedResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponseAdvisorRedactedResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseAdvisorRedactedResultBlock(
+            encryptedContent: sdkRequired<String>(
+                json['encrypted_content'] as String?, 'encrypted_content'),
+            stopReason: json['stop_reason'] as String?,
+            type: sdkRequired<BetaResponseAdvisorRedactedResultBlockType>(
+              json['type'] != null
+                  ? BetaResponseAdvisorRedactedResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'encrypted_content': encryptedContent,
-    'stop_reason': stopReason,
-    'type': type.toJson(),
-  };
+        'encrypted_content': encryptedContent,
+        'stop_reason': stopReason,
+        'type': type.toJson(),
+      };
 }
 
 class BetaResponseAdvisorResultBlock implements SdkJsonModel {
@@ -57,7 +72,8 @@ class BetaResponseAdvisorResultBlock implements SdkJsonModel {
   final String text;
   final BetaResponseAdvisorResultBlockType type;
 
-  const BetaResponseAdvisorResultBlock({required this.stopReason, required this.text, required this.type});
+  const BetaResponseAdvisorResultBlock(
+      {required this.stopReason, required this.text, required this.type});
 
   BetaResponseAdvisorResultBlock Function({
     String? stopReason,
@@ -69,28 +85,38 @@ class BetaResponseAdvisorResultBlock implements SdkJsonModel {
     Object? stopReason = sdkOmittedValue,
     Object? text = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseAdvisorResultBlock(
-    stopReason: identical(stopReason, sdkOmittedValue) ? this.stopReason : stopReason as String?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseAdvisorResultBlockType,
-  );
+  }) =>
+      BetaResponseAdvisorResultBlock(
+        stopReason: identical(stopReason, sdkOmittedValue)
+            ? this.stopReason
+            : stopReason as String?,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseAdvisorResultBlockType,
+      );
 
   factory BetaResponseAdvisorResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseAdvisorResultBlock(
-    stopReason: json['stop_reason'] as String?,
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    type: sdkRequired<BetaResponseAdvisorResultBlockType>(
-      json['type'] != null ? BetaResponseAdvisorResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaResponseAdvisorResultBlock(
+            stopReason: json['stop_reason'] as String?,
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            type: sdkRequired<BetaResponseAdvisorResultBlockType>(
+              json['type'] != null
+                  ? BetaResponseAdvisorResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'stop_reason': stopReason,
-    'text': text,
-    'type': type.toJson(),
-  };
+        'stop_reason': stopReason,
+        'text': text,
+        'type': type.toJson(),
+      };
 }
 
 class BetaResponseAdvisorToolResultBlock implements SdkJsonModel {
@@ -98,7 +124,8 @@ class BetaResponseAdvisorToolResultBlock implements SdkJsonModel {
   final String toolUseId;
   final BetaResponseAdvisorToolResultBlockType type;
 
-  const BetaResponseAdvisorToolResultBlock({required this.content, required this.toolUseId, required this.type});
+  const BetaResponseAdvisorToolResultBlock(
+      {required this.content, required this.toolUseId, required this.type});
 
   BetaResponseAdvisorToolResultBlock Function({
     BetaResponseAdvisorToolResultBlockContent content,
@@ -110,91 +137,124 @@ class BetaResponseAdvisorToolResultBlock implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? toolUseId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseAdvisorToolResultBlock(
-    content: identical(content, sdkOmittedValue) ? this.content : content as BetaResponseAdvisorToolResultBlockContent,
-    toolUseId: identical(toolUseId, sdkOmittedValue) ? this.toolUseId : toolUseId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseAdvisorToolResultBlockType,
-  );
+  }) =>
+      BetaResponseAdvisorToolResultBlock(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as BetaResponseAdvisorToolResultBlockContent,
+        toolUseId: identical(toolUseId, sdkOmittedValue)
+            ? this.toolUseId
+            : toolUseId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseAdvisorToolResultBlockType,
+      );
 
-  factory BetaResponseAdvisorToolResultBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseAdvisorToolResultBlock(
-    content: sdkRequired<BetaResponseAdvisorToolResultBlockContent>(
-      json['content'] != null ? BetaResponseAdvisorToolResultBlockContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    toolUseId: sdkRequired<String>(json['tool_use_id'] as String?, 'tool_use_id'),
-    type: sdkRequired<BetaResponseAdvisorToolResultBlockType>(
-      json['type'] != null ? BetaResponseAdvisorToolResultBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponseAdvisorToolResultBlock.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseAdvisorToolResultBlock(
+            content: sdkRequired<BetaResponseAdvisorToolResultBlockContent>(
+              json['content'] != null
+                  ? BetaResponseAdvisorToolResultBlockContent.fromJson(
+                      json['content'])
+                  : null,
+              'content',
+            ),
+            toolUseId: sdkRequired<String>(
+                json['tool_use_id'] as String?, 'tool_use_id'),
+            type: sdkRequired<BetaResponseAdvisorToolResultBlockType>(
+              json['type'] != null
+                  ? BetaResponseAdvisorToolResultBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content.toJson(),
-    'tool_use_id': toolUseId,
-    'type': type.toJson(),
-  };
+        'content': content.toJson(),
+        'tool_use_id': toolUseId,
+        'type': type.toJson(),
+      };
 }
 
 sealed class BetaResponseAdvisorToolResultBlockContent extends SdkUnion {
   const BetaResponseAdvisorToolResultBlockContent();
   factory BetaResponseAdvisorToolResultBlockContent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<BetaResponseAdvisorToolResultBlockContent>(json, [
-        () => BetaResponseAdvisorToolResultBlockContentError(BetaResponseAdvisorToolResultError.fromJson(json)),
-        () => BetaResponseAdvisorToolResultBlockContentBetaResponseAdvisorResultBlock(
-          BetaResponseAdvisorResultBlock.fromJson(json)
-        ),
-        () => BetaResponseAdvisorToolResultBlockContentRedacted(BetaResponseAdvisorRedactedResultBlock.fromJson(json)),
+      final closest =
+          sdkClosestMember<BetaResponseAdvisorToolResultBlockContent>(json, [
+        () => BetaResponseAdvisorToolResultBlockContentError(
+            BetaResponseAdvisorToolResultError.fromJson(json)),
+        () =>
+            BetaResponseAdvisorToolResultBlockContentBetaResponseAdvisorResultBlock(
+                BetaResponseAdvisorResultBlock.fromJson(json)),
+        () => BetaResponseAdvisorToolResultBlockContentRedacted(
+            BetaResponseAdvisorRedactedResultBlock.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "advisor_tool_result_error",
-        "advisor_result",
-        "advisor_redacted_result",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "advisor_tool_result_error",
+          "advisor_result",
+          "advisor_redacted_result",
+        }.contains(json["type"])) {
       return UnknownBetaResponseAdvisorToolResultBlockContent(json);
     }
-    throw FormatException("No variant matched for BetaResponseAdvisorToolResultBlockContent");
+    throw FormatException(
+        "No variant matched for BetaResponseAdvisorToolResultBlockContent");
   }
 }
 
-final class BetaResponseAdvisorToolResultBlockContentError extends BetaResponseAdvisorToolResultBlockContent {
+final class BetaResponseAdvisorToolResultBlockContentError
+    extends BetaResponseAdvisorToolResultBlockContent {
   final BetaResponseAdvisorToolResultError value;
   const BetaResponseAdvisorToolResultBlockContentError(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponseAdvisorToolResultBlockContentBetaResponseAdvisorResultBlock
-  extends BetaResponseAdvisorToolResultBlockContent {
+    extends BetaResponseAdvisorToolResultBlockContent {
   final BetaResponseAdvisorResultBlock value;
-  const BetaResponseAdvisorToolResultBlockContentBetaResponseAdvisorResultBlock(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponseAdvisorToolResultBlockContentBetaResponseAdvisorResultBlock(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseAdvisorToolResultBlockContentRedacted extends BetaResponseAdvisorToolResultBlockContent {
+final class BetaResponseAdvisorToolResultBlockContentRedacted
+    extends BetaResponseAdvisorToolResultBlockContent {
   final BetaResponseAdvisorRedactedResultBlock value;
   const BetaResponseAdvisorToolResultBlockContentRedacted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaResponseAdvisorToolResultBlockContent] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaResponseAdvisorToolResultBlockContent extends BetaResponseAdvisorToolResultBlockContent {
+final class UnknownBetaResponseAdvisorToolResultBlockContent
+    extends BetaResponseAdvisorToolResultBlockContent {
   final Map<String, dynamic> raw;
   const UnknownBetaResponseAdvisorToolResultBlockContent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class BetaResponseAdvisorToolResultError implements SdkJsonModel {
   final BetaAdvisorToolResultErrorCode errorCode;
   final BetaResponseAdvisorToolResultErrorType type;
 
-  const BetaResponseAdvisorToolResultError({required this.errorCode, required this.type});
+  const BetaResponseAdvisorToolResultError(
+      {required this.errorCode, required this.type});
 
   BetaResponseAdvisorToolResultError Function({
     BetaAdvisorToolResultErrorCode errorCode,
@@ -204,26 +264,40 @@ class BetaResponseAdvisorToolResultError implements SdkJsonModel {
   BetaResponseAdvisorToolResultError _copyWith({
     Object? errorCode = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaResponseAdvisorToolResultError(
-    errorCode: identical(errorCode, sdkOmittedValue) ? this.errorCode : errorCode as BetaAdvisorToolResultErrorCode,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseAdvisorToolResultErrorType,
-  );
+  }) =>
+      BetaResponseAdvisorToolResultError(
+        errorCode: identical(errorCode, sdkOmittedValue)
+            ? this.errorCode
+            : errorCode as BetaAdvisorToolResultErrorCode,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseAdvisorToolResultErrorType,
+      );
 
-  factory BetaResponseAdvisorToolResultError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseAdvisorToolResultError(
-    errorCode: sdkRequired<BetaAdvisorToolResultErrorCode>(
-      json['error_code'] != null ? BetaAdvisorToolResultErrorCode.fromJson(json['error_code'] as String) : null,
-      'error_code',
-    ),
-    type: sdkRequired<BetaResponseAdvisorToolResultErrorType>(
-      json['type'] != null ? BetaResponseAdvisorToolResultErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponseAdvisorToolResultError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseAdvisorToolResultError(
+            errorCode: sdkRequired<BetaAdvisorToolResultErrorCode>(
+              json['error_code'] != null
+                  ? BetaAdvisorToolResultErrorCode.fromJson(
+                      json['error_code'] as String)
+                  : null,
+              'error_code',
+            ),
+            type: sdkRequired<BetaResponseAdvisorToolResultErrorType>(
+              json['type'] != null
+                  ? BetaResponseAdvisorToolResultErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'error_code': errorCode.toJson(),
-    'type': type.toJson(),
-  };
+        'error_code': errorCode.toJson(),
+        'type': type.toJson(),
+      };
 }

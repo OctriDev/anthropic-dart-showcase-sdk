@@ -10,26 +10,34 @@ class BetaManagedAgentsMultiagentSelfParams implements SdkJsonModel {
 
   const BetaManagedAgentsMultiagentSelfParams({required this.type});
 
-  BetaManagedAgentsMultiagentSelfParams Function({
-    BetaManagedAgentsMultiagentSelfParamsType type
-  }) get copyWith => _copyWith;
+  BetaManagedAgentsMultiagentSelfParams Function(
+          {BetaManagedAgentsMultiagentSelfParamsType type})
+      get copyWith => _copyWith;
 
   BetaManagedAgentsMultiagentSelfParams _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaManagedAgentsMultiagentSelfParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsMultiagentSelfParamsType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaManagedAgentsMultiagentSelfParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsMultiagentSelfParamsType,
+      );
 
-  factory BetaManagedAgentsMultiagentSelfParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsMultiagentSelfParams(
-    type: sdkRequired<BetaManagedAgentsMultiagentSelfParamsType>(
-      json['type'] != null ? BetaManagedAgentsMultiagentSelfParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaManagedAgentsMultiagentSelfParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsMultiagentSelfParams(
+            type: sdkRequired<BetaManagedAgentsMultiagentSelfParamsType>(
+              json['type'] != null
+                  ? BetaManagedAgentsMultiagentSelfParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

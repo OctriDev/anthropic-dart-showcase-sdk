@@ -8,65 +8,82 @@ sealed class CitationsDeltaCitation extends SdkUnion {
   factory CitationsDeltaCitation.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<CitationsDeltaCitation>(json, [
-        () => CitationsDeltaCitationResponseCharLocation(ResponseCharLocationCitation.fromJson(json)),
-        () => CitationsDeltaCitationResponsePageLocation(ResponsePageLocationCitation.fromJson(json)),
-        () => CitationsDeltaCitationResponseContentBlockLocation(ResponseContentBlockLocationCitation.fromJson(json)),
+        () => CitationsDeltaCitationResponseCharLocation(
+            ResponseCharLocationCitation.fromJson(json)),
+        () => CitationsDeltaCitationResponsePageLocation(
+            ResponsePageLocationCitation.fromJson(json)),
+        () => CitationsDeltaCitationResponseContentBlockLocation(
+            ResponseContentBlockLocationCitation.fromJson(json)),
         () => CitationsDeltaCitationResponseWebSearchResultLocation(
-          ResponseWebSearchResultLocationCitation.fromJson(json)
-        ),
-        () => CitationsDeltaCitationResponseSearchResultLocation(ResponseSearchResultLocationCitation.fromJson(json)),
+            ResponseWebSearchResultLocationCitation.fromJson(json)),
+        () => CitationsDeltaCitationResponseSearchResultLocation(
+            ResponseSearchResultLocationCitation.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "char_location",
-        "content_block_location",
-        "page_location",
-        "search_result_location",
-        "web_search_result_location",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "char_location",
+          "content_block_location",
+          "page_location",
+          "search_result_location",
+          "web_search_result_location",
+        }.contains(json["type"])) {
       return UnknownCitationsDeltaCitation(json);
     }
     throw FormatException("No variant matched for CitationsDeltaCitation");
   }
 }
 
-final class CitationsDeltaCitationResponseCharLocation extends CitationsDeltaCitation {
+final class CitationsDeltaCitationResponseCharLocation
+    extends CitationsDeltaCitation {
   final ResponseCharLocationCitation value;
   const CitationsDeltaCitationResponseCharLocation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CitationsDeltaCitationResponsePageLocation extends CitationsDeltaCitation {
+final class CitationsDeltaCitationResponsePageLocation
+    extends CitationsDeltaCitation {
   final ResponsePageLocationCitation value;
   const CitationsDeltaCitationResponsePageLocation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CitationsDeltaCitationResponseContentBlockLocation extends CitationsDeltaCitation {
+final class CitationsDeltaCitationResponseContentBlockLocation
+    extends CitationsDeltaCitation {
   final ResponseContentBlockLocationCitation value;
   const CitationsDeltaCitationResponseContentBlockLocation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CitationsDeltaCitationResponseWebSearchResultLocation extends CitationsDeltaCitation {
+final class CitationsDeltaCitationResponseWebSearchResultLocation
+    extends CitationsDeltaCitation {
   final ResponseWebSearchResultLocationCitation value;
   const CitationsDeltaCitationResponseWebSearchResultLocation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CitationsDeltaCitationResponseSearchResultLocation extends CitationsDeltaCitation {
+final class CitationsDeltaCitationResponseSearchResultLocation
+    extends CitationsDeltaCitation {
   final ResponseSearchResultLocationCitation value;
   const CitationsDeltaCitationResponseSearchResultLocation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CitationsDeltaCitation] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownCitationsDeltaCitation extends CitationsDeltaCitation {
   final Map<String, dynamic> raw;
   const UnknownCitationsDeltaCitation(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

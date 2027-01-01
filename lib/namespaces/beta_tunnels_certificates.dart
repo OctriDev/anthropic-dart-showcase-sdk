@@ -6,6 +6,7 @@ part of '../anthropic.dart';
 class BetaTunnelsCertificatesNamespace {
   final ClientConfig _config;
   BetaTunnelsCertificatesNamespace(ClientConfig config) : _config = config;
+
   /// Creates a tunnel certificate by registering a public CA certificate that Anthropic uses to verify the gateway's
   /// server certificate during the inner TLS session. Supply one PEM-encoded X.509 CA certificate without private-key
   /// material; each tunnel can have at most two non-archived certificates. Send the `anthropic-beta` header with the
@@ -136,5 +137,4 @@ class BetaTunnelsCertificatesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

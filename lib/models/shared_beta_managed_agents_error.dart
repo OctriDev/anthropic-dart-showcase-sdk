@@ -8,121 +8,149 @@ sealed class BetaManagedAgentsError extends SdkUnion {
   factory BetaManagedAgentsError.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaManagedAgentsError>(json, [
-        () => BetaManagedAgentsErrorInvalidRequest(BetaInvalidRequestError.fromJson(json)),
-        () => BetaManagedAgentsErrorAuthentication(BetaAuthenticationError.fromJson(json)),
+        () => BetaManagedAgentsErrorInvalidRequest(
+            BetaInvalidRequestError.fromJson(json)),
+        () => BetaManagedAgentsErrorAuthentication(
+            BetaAuthenticationError.fromJson(json)),
         () => BetaManagedAgentsErrorBilling(BetaBillingError.fromJson(json)),
-        () => BetaManagedAgentsErrorPermission(BetaPermissionError.fromJson(json)),
+        () => BetaManagedAgentsErrorPermission(
+            BetaPermissionError.fromJson(json)),
         () => BetaManagedAgentsErrorNotFound(BetaNotFoundError.fromJson(json)),
-        () => BetaManagedAgentsErrorRateLimit(BetaRateLimitError.fromJson(json)),
-        () => BetaManagedAgentsErrorGatewayTimeout(BetaGatewayTimeoutError.fromJson(json)),
+        () =>
+            BetaManagedAgentsErrorRateLimit(BetaRateLimitError.fromJson(json)),
+        () => BetaManagedAgentsErrorGatewayTimeout(
+            BetaGatewayTimeoutError.fromJson(json)),
         () => BetaManagedAgentsErrorAPI(BetaAPIError.fromJson(json)),
-        () => BetaManagedAgentsErrorOverloaded(BetaOverloadedError.fromJson(json)),
+        () => BetaManagedAgentsErrorOverloaded(
+            BetaOverloadedError.fromJson(json)),
         () => BetaManagedAgentsErrorMemoryPreconditionFailed(
-          BetaManagedAgentsMemoryPreconditionFailedError.fromJson(json)
-        ),
-        () => BetaManagedAgentsErrorMemoryPathConflict(BetaManagedAgentsMemoryPathConflictError.fromJson(json)),
-        () => BetaManagedAgentsErrorConflict(BetaManagedAgentsConflictError.fromJson(json)),
+            BetaManagedAgentsMemoryPreconditionFailedError.fromJson(json)),
+        () => BetaManagedAgentsErrorMemoryPathConflict(
+            BetaManagedAgentsMemoryPathConflictError.fromJson(json)),
+        () => BetaManagedAgentsErrorConflict(
+            BetaManagedAgentsConflictError.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "invalid_request_error",
-        "authentication_error",
-        "billing_error",
-        "permission_error",
-        "not_found_error",
-        "rate_limit_error",
-        "timeout_error",
-        "api_error",
-        "overloaded_error",
-        "memory_precondition_failed_error",
-        "memory_path_conflict_error",
-        "conflict_error",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "invalid_request_error",
+          "authentication_error",
+          "billing_error",
+          "permission_error",
+          "not_found_error",
+          "rate_limit_error",
+          "timeout_error",
+          "api_error",
+          "overloaded_error",
+          "memory_precondition_failed_error",
+          "memory_path_conflict_error",
+          "conflict_error",
+        }.contains(json["type"])) {
       return UnknownBetaManagedAgentsError(json);
     }
     throw FormatException("No variant matched for BetaManagedAgentsError");
   }
 }
 
-final class BetaManagedAgentsErrorInvalidRequest extends BetaManagedAgentsError {
+final class BetaManagedAgentsErrorInvalidRequest
+    extends BetaManagedAgentsError {
   final BetaInvalidRequestError value;
   const BetaManagedAgentsErrorInvalidRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsErrorAuthentication extends BetaManagedAgentsError {
+final class BetaManagedAgentsErrorAuthentication
+    extends BetaManagedAgentsError {
   final BetaAuthenticationError value;
   const BetaManagedAgentsErrorAuthentication(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsErrorBilling extends BetaManagedAgentsError {
   final BetaBillingError value;
   const BetaManagedAgentsErrorBilling(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsErrorPermission extends BetaManagedAgentsError {
   final BetaPermissionError value;
   const BetaManagedAgentsErrorPermission(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsErrorNotFound extends BetaManagedAgentsError {
   final BetaNotFoundError value;
   const BetaManagedAgentsErrorNotFound(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsErrorRateLimit extends BetaManagedAgentsError {
   final BetaRateLimitError value;
   const BetaManagedAgentsErrorRateLimit(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsErrorGatewayTimeout extends BetaManagedAgentsError {
+final class BetaManagedAgentsErrorGatewayTimeout
+    extends BetaManagedAgentsError {
   final BetaGatewayTimeoutError value;
   const BetaManagedAgentsErrorGatewayTimeout(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsErrorAPI extends BetaManagedAgentsError {
   final BetaAPIError value;
   const BetaManagedAgentsErrorAPI(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsErrorOverloaded extends BetaManagedAgentsError {
   final BetaOverloadedError value;
   const BetaManagedAgentsErrorOverloaded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsErrorMemoryPreconditionFailed extends BetaManagedAgentsError {
+final class BetaManagedAgentsErrorMemoryPreconditionFailed
+    extends BetaManagedAgentsError {
   final BetaManagedAgentsMemoryPreconditionFailedError value;
   const BetaManagedAgentsErrorMemoryPreconditionFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaManagedAgentsErrorMemoryPathConflict extends BetaManagedAgentsError {
+final class BetaManagedAgentsErrorMemoryPathConflict
+    extends BetaManagedAgentsError {
   final BetaManagedAgentsMemoryPathConflictError value;
   const BetaManagedAgentsErrorMemoryPathConflict(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaManagedAgentsErrorConflict extends BetaManagedAgentsError {
   final BetaManagedAgentsConflictError value;
   const BetaManagedAgentsErrorConflict(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaManagedAgentsError] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaManagedAgentsError extends BetaManagedAgentsError {
   final Map<String, dynamic> raw;
   const UnknownBetaManagedAgentsError(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

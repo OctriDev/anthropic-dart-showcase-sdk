@@ -5,24 +5,29 @@ part of 'inline.dart';
 
 // Inline operation models
 final class BetaToolSearchToolBM2520251119Type {
-
   final String value;
 
   const BetaToolSearchToolBM2520251119Type._(this.value);
 
-  factory BetaToolSearchToolBM2520251119Type.fromJson(String value) => BetaToolSearchToolBM2520251119Type._(value);
+  factory BetaToolSearchToolBM2520251119Type.fromJson(String value) =>
+      BetaToolSearchToolBM2520251119Type._(value);
 
-  static const toolSearchToolBm2520251119 = BetaToolSearchToolBM2520251119Type._('tool_search_tool_bm25_20251119');
-  static const toolSearchToolBm25 = BetaToolSearchToolBM2520251119Type._('tool_search_tool_bm25');
+  static const toolSearchToolBm2520251119 =
+      BetaToolSearchToolBM2520251119Type._('tool_search_tool_bm25_20251119');
+  static const toolSearchToolBm25 =
+      BetaToolSearchToolBM2520251119Type._('tool_search_tool_bm25');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaToolSearchToolBM2520251119Type && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaToolSearchToolBM2520251119Type && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Name of the tool.
@@ -32,14 +37,18 @@ enum BetaToolSearchToolRegex20251119Name {
 
   static BetaToolSearchToolRegex20251119Name fromJson(String value) {
     switch (value) {
-      case 'tool_search_tool_regex': return BetaToolSearchToolRegex20251119Name.toolSearchToolRegex;
-      default: throw ArgumentError('Unknown BetaToolSearchToolRegex20251119Name: $value');
+      case 'tool_search_tool_regex':
+        return BetaToolSearchToolRegex20251119Name.toolSearchToolRegex;
+      default:
+        throw ArgumentError(
+            'Unknown BetaToolSearchToolRegex20251119Name: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaToolSearchToolRegex20251119Name.toolSearchToolRegex: return 'tool_search_tool_regex';
+      case BetaToolSearchToolRegex20251119Name.toolSearchToolRegex:
+        return 'tool_search_tool_regex';
     }
   }
 
@@ -48,24 +57,29 @@ enum BetaToolSearchToolRegex20251119Name {
 }
 
 final class BetaToolSearchToolRegex20251119Type {
-
   final String value;
 
   const BetaToolSearchToolRegex20251119Type._(this.value);
 
-  factory BetaToolSearchToolRegex20251119Type.fromJson(String value) => BetaToolSearchToolRegex20251119Type._(value);
+  factory BetaToolSearchToolRegex20251119Type.fromJson(String value) =>
+      BetaToolSearchToolRegex20251119Type._(value);
 
-  static const toolSearchToolRegex20251119 = BetaToolSearchToolRegex20251119Type._('tool_search_tool_regex_20251119');
-  static const toolSearchToolRegex = BetaToolSearchToolRegex20251119Type._('tool_search_tool_regex');
+  static const toolSearchToolRegex20251119 =
+      BetaToolSearchToolRegex20251119Type._('tool_search_tool_regex_20251119');
+  static const toolSearchToolRegex =
+      BetaToolSearchToolRegex20251119Type._('tool_search_tool_regex');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaToolSearchToolRegex20251119Type && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaToolSearchToolRegex20251119Type && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum BetaToolUsesKeepType {
@@ -73,14 +87,17 @@ enum BetaToolUsesKeepType {
 
   static BetaToolUsesKeepType fromJson(String value) {
     switch (value) {
-      case 'tool_uses': return BetaToolUsesKeepType.toolUses;
-      default: throw ArgumentError('Unknown BetaToolUsesKeepType: $value');
+      case 'tool_uses':
+        return BetaToolUsesKeepType.toolUses;
+      default:
+        throw ArgumentError('Unknown BetaToolUsesKeepType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaToolUsesKeepType.toolUses: return 'tool_uses';
+      case BetaToolUsesKeepType.toolUses:
+        return 'tool_uses';
     }
   }
 
@@ -93,14 +110,17 @@ enum BetaToolUsesTriggerType {
 
   static BetaToolUsesTriggerType fromJson(String value) {
     switch (value) {
-      case 'tool_uses': return BetaToolUsesTriggerType.toolUses;
-      default: throw ArgumentError('Unknown BetaToolUsesTriggerType: $value');
+      case 'tool_uses':
+        return BetaToolUsesTriggerType.toolUses;
+      default:
+        throw ArgumentError('Unknown BetaToolUsesTriggerType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaToolUsesTriggerType.toolUses: return 'tool_uses';
+      case BetaToolUsesTriggerType.toolUses:
+        return 'tool_uses';
     }
   }
 
@@ -113,14 +133,17 @@ enum BetaTunnelType {
 
   static BetaTunnelType fromJson(String value) {
     switch (value) {
-      case 'tunnel': return BetaTunnelType.tunnel;
-      default: throw ArgumentError('Unknown BetaTunnelType: $value');
+      case 'tunnel':
+        return BetaTunnelType.tunnel;
+      default:
+        throw ArgumentError('Unknown BetaTunnelType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaTunnelType.tunnel: return 'tunnel';
+      case BetaTunnelType.tunnel:
+        return 'tunnel';
     }
   }
 
@@ -133,14 +156,17 @@ enum BetaTunnelCertificateType {
 
   static BetaTunnelCertificateType fromJson(String value) {
     switch (value) {
-      case 'tunnel_certificate': return BetaTunnelCertificateType.tunnelCertificate;
-      default: throw ArgumentError('Unknown BetaTunnelCertificateType: $value');
+      case 'tunnel_certificate':
+        return BetaTunnelCertificateType.tunnelCertificate;
+      default:
+        throw ArgumentError('Unknown BetaTunnelCertificateType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaTunnelCertificateType.tunnelCertificate: return 'tunnel_certificate';
+      case BetaTunnelCertificateType.tunnelCertificate:
+        return 'tunnel_certificate';
     }
   }
 
@@ -153,14 +179,17 @@ enum BetaTunnelTokenType {
 
   static BetaTunnelTokenType fromJson(String value) {
     switch (value) {
-      case 'tunnel_token': return BetaTunnelTokenType.tunnelToken;
-      default: throw ArgumentError('Unknown BetaTunnelTokenType: $value');
+      case 'tunnel_token':
+        return BetaTunnelTokenType.tunnelToken;
+      default:
+        throw ArgumentError('Unknown BetaTunnelTokenType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaTunnelTokenType.tunnelToken: return 'tunnel_token';
+      case BetaTunnelTokenType.tunnelToken:
+        return 'tunnel_token';
     }
   }
 
@@ -173,14 +202,17 @@ enum BetaUnattachedAttachmentType {
 
   static BetaUnattachedAttachmentType fromJson(String value) {
     switch (value) {
-      case 'unattached': return BetaUnattachedAttachmentType.unattached;
-      default: throw ArgumentError('Unknown BetaUnattachedAttachmentType: $value');
+      case 'unattached':
+        return BetaUnattachedAttachmentType.unattached;
+      default:
+        throw ArgumentError('Unknown BetaUnattachedAttachmentType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaUnattachedAttachmentType.unattached: return 'unattached';
+      case BetaUnattachedAttachmentType.unattached:
+        return 'unattached';
     }
   }
 
@@ -194,14 +226,17 @@ enum BetaUnrestrictedNetworkType {
 
   static BetaUnrestrictedNetworkType fromJson(String value) {
     switch (value) {
-      case 'unrestricted': return BetaUnrestrictedNetworkType.unrestricted;
-      default: throw ArgumentError('Unknown BetaUnrestrictedNetworkType: $value');
+      case 'unrestricted':
+        return BetaUnrestrictedNetworkType.unrestricted;
+      default:
+        throw ArgumentError('Unknown BetaUnrestrictedNetworkType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaUnrestrictedNetworkType.unrestricted: return 'unrestricted';
+      case BetaUnrestrictedNetworkType.unrestricted:
+        return 'unrestricted';
     }
   }
 
@@ -214,12 +249,12 @@ enum BetaUnrestrictedNetworkType {
 /// `billing`, and `claude_code_user`; `admin` cannot be assigned through the API. Claude Enterprise organizations
 /// accept `user` and `managed`.
 final class BetaUpdateUserParamsRole {
-
   final String value;
 
   const BetaUpdateUserParamsRole._(this.value);
 
-  factory BetaUpdateUserParamsRole.fromJson(String value) => BetaUpdateUserParamsRole._(value);
+  factory BetaUpdateUserParamsRole.fromJson(String value) =>
+      BetaUpdateUserParamsRole._(value);
 
   static const billing = BetaUpdateUserParamsRole._('billing');
   static const claudeCodeUser = BetaUpdateUserParamsRole._('claude_code_user');
@@ -229,12 +264,15 @@ final class BetaUpdateUserParamsRole {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaUpdateUserParamsRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaUpdateUserParamsRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum BetaURLImageSourceType {
@@ -242,14 +280,17 @@ enum BetaURLImageSourceType {
 
   static BetaURLImageSourceType fromJson(String value) {
     switch (value) {
-      case 'url': return BetaURLImageSourceType.url;
-      default: throw ArgumentError('Unknown BetaURLImageSourceType: $value');
+      case 'url':
+        return BetaURLImageSourceType.url;
+      default:
+        throw ArgumentError('Unknown BetaURLImageSourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaURLImageSourceType.url: return 'url';
+      case BetaURLImageSourceType.url:
+        return 'url';
     }
   }
 
@@ -262,14 +303,17 @@ enum BetaURLPDFSourceType {
 
   static BetaURLPDFSourceType fromJson(String value) {
     switch (value) {
-      case 'url': return BetaURLPDFSourceType.url;
-      default: throw ArgumentError('Unknown BetaURLPDFSourceType: $value');
+      case 'url':
+        return BetaURLPDFSourceType.url;
+      default:
+        throw ArgumentError('Unknown BetaURLPDFSourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaURLPDFSourceType.url: return 'url';
+      case BetaURLPDFSourceType.url:
+        return 'url';
     }
   }
 

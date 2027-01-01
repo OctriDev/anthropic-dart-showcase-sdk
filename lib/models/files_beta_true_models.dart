@@ -6,32 +6,46 @@ part of 'files_beta_true.dart';
 class BetaFileListResponse implements SdkJsonModel {
   /// List of file metadata objects.
   final List<BetaFileMetadataSchema> data;
+
   /// Opaque cursor for the next page. Supply as `?page=` to fetch the next page; null when there are no more results.
   final String? nextPage;
 
   const BetaFileListResponse({required this.data, this.nextPage});
 
-  BetaFileListResponse Function({List<BetaFileMetadataSchema> data, String? nextPage}) get copyWith => _copyWith;
+  BetaFileListResponse Function(
+      {List<BetaFileMetadataSchema> data,
+      String? nextPage}) get copyWith => _copyWith;
 
   BetaFileListResponse _copyWith({
     Object? data = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => BetaFileListResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BetaFileMetadataSchema>,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      BetaFileListResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BetaFileMetadataSchema>,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory BetaFileListResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaFileListResponse(
-    data: sdkRequired<List<BetaFileMetadataSchema>>(
-      (json['data'] as List?)?.map((e) => BetaFileMetadataSchema.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory BetaFileListResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFileListResponse(
+            data: sdkRequired<List<BetaFileMetadataSchema>>(
+              (json['data'] as List?)
+                  ?.map((e) => BetaFileMetadataSchema.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            nextPage: json['next_page'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    if (nextPage case final value?) 'next_page': value,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        if (nextPage case final value?) 'next_page': value,
+      };
 }

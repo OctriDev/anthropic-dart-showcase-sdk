@@ -9,38 +9,48 @@ sealed class ContentBlock extends SdkUnion {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<ContentBlock>(json, [
         () => ContentBlockResponseText(ResponseTextBlock.fromJson(json)),
-        () => ContentBlockResponseThinking(ResponseThinkingBlock.fromJson(json)),
-        () => ContentBlockResponseRedactedThinking(ResponseRedactedThinkingBlock.fromJson(json)),
+        () =>
+            ContentBlockResponseThinking(ResponseThinkingBlock.fromJson(json)),
+        () => ContentBlockResponseRedactedThinking(
+            ResponseRedactedThinkingBlock.fromJson(json)),
         () => ContentBlockResponseToolUse(ResponseToolUseBlock.fromJson(json)),
-        () => ContentBlockResponseServerToolUse(ResponseServerToolUseBlock.fromJson(json)),
-        () => ContentBlockResponseWebSearchToolResult(ResponseWebSearchToolResultBlock.fromJson(json)),
-        () => ContentBlockResponseWebFetchToolResult(ResponseWebFetchToolResultBlock.fromJson(json)),
-        () => ContentBlockResponseCodeExecutionToolResult(ResponseCodeExecutionToolResultBlock.fromJson(json)),
-        () => ContentBlockResponseBashCodeExecutionToolResult(ResponseBashCodeExecutionToolResultBlock.fromJson(json)),
+        () => ContentBlockResponseServerToolUse(
+            ResponseServerToolUseBlock.fromJson(json)),
+        () => ContentBlockResponseWebSearchToolResult(
+            ResponseWebSearchToolResultBlock.fromJson(json)),
+        () => ContentBlockResponseWebFetchToolResult(
+            ResponseWebFetchToolResultBlock.fromJson(json)),
+        () => ContentBlockResponseCodeExecutionToolResult(
+            ResponseCodeExecutionToolResultBlock.fromJson(json)),
+        () => ContentBlockResponseBashCodeExecutionToolResult(
+            ResponseBashCodeExecutionToolResultBlock.fromJson(json)),
         () => ContentBlockResponseTextEditorCodeExecutionToolResult(
-          ResponseTextEditorCodeExecutionToolResultBlock.fromJson(json)
-        ),
-        () => ContentBlockResponseToolSearchToolResult(ResponseToolSearchToolResultBlock.fromJson(json)),
-        () => ContentBlockResponseContainerUpload(ResponseContainerUploadBlock.fromJson(json)),
+            ResponseTextEditorCodeExecutionToolResultBlock.fromJson(json)),
+        () => ContentBlockResponseToolSearchToolResult(
+            ResponseToolSearchToolResultBlock.fromJson(json)),
+        () => ContentBlockResponseContainerUpload(
+            ResponseContainerUploadBlock.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "bash_code_execution_tool_result",
-        "code_execution_tool_result",
-        "container_upload",
-        "redacted_thinking",
-        "server_tool_use",
-        "text",
-        "text_editor_code_execution_tool_result",
-        "thinking",
-        "tool_search_tool_result",
-        "tool_use",
-        "web_fetch_tool_result",
-        "web_search_tool_result",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "bash_code_execution_tool_result",
+          "code_execution_tool_result",
+          "container_upload",
+          "redacted_thinking",
+          "server_tool_use",
+          "text",
+          "text_editor_code_execution_tool_result",
+          "thinking",
+          "tool_search_tool_result",
+          "tool_use",
+          "web_fetch_tool_result",
+          "web_search_tool_result",
+        }.contains(json["type"])) {
       return UnknownContentBlock(json);
     }
     throw FormatException("No variant matched for ContentBlock");
@@ -50,81 +60,97 @@ sealed class ContentBlock extends SdkUnion {
 final class ContentBlockResponseText extends ContentBlock {
   final ResponseTextBlock value;
   const ContentBlockResponseText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ContentBlockResponseThinking extends ContentBlock {
   final ResponseThinkingBlock value;
   const ContentBlockResponseThinking(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ContentBlockResponseRedactedThinking extends ContentBlock {
   final ResponseRedactedThinkingBlock value;
   const ContentBlockResponseRedactedThinking(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ContentBlockResponseToolUse extends ContentBlock {
   final ResponseToolUseBlock value;
   const ContentBlockResponseToolUse(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ContentBlockResponseServerToolUse extends ContentBlock {
   final ResponseServerToolUseBlock value;
   const ContentBlockResponseServerToolUse(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ContentBlockResponseWebSearchToolResult extends ContentBlock {
   final ResponseWebSearchToolResultBlock value;
   const ContentBlockResponseWebSearchToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ContentBlockResponseWebFetchToolResult extends ContentBlock {
   final ResponseWebFetchToolResultBlock value;
   const ContentBlockResponseWebFetchToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ContentBlockResponseCodeExecutionToolResult extends ContentBlock {
   final ResponseCodeExecutionToolResultBlock value;
   const ContentBlockResponseCodeExecutionToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ContentBlockResponseBashCodeExecutionToolResult extends ContentBlock {
+final class ContentBlockResponseBashCodeExecutionToolResult
+    extends ContentBlock {
   final ResponseBashCodeExecutionToolResultBlock value;
   const ContentBlockResponseBashCodeExecutionToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ContentBlockResponseTextEditorCodeExecutionToolResult extends ContentBlock {
+final class ContentBlockResponseTextEditorCodeExecutionToolResult
+    extends ContentBlock {
   final ResponseTextEditorCodeExecutionToolResultBlock value;
   const ContentBlockResponseTextEditorCodeExecutionToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ContentBlockResponseToolSearchToolResult extends ContentBlock {
   final ResponseToolSearchToolResultBlock value;
   const ContentBlockResponseToolSearchToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ContentBlockResponseContainerUpload extends ContentBlock {
   final ResponseContainerUploadBlock value;
   const ContentBlockResponseContainerUpload(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ContentBlock] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownContentBlock extends ContentBlock {
   final Map<String, dynamic> raw;
   const UnknownContentBlock(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class ContentBlockSource implements SdkJsonModel {
@@ -141,35 +167,51 @@ class ContentBlockSource implements SdkJsonModel {
   ContentBlockSource _copyWith({
     Object? content = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ContentBlockSource(
-    content: identical(content, sdkOmittedValue) ? this.content : content as ContentBlockSourceContent,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContentBlockSourceType,
-  );
+  }) =>
+      ContentBlockSource(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as ContentBlockSourceContent,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContentBlockSourceType,
+      );
 
-  factory ContentBlockSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContentBlockSource(
-    content: sdkRequired<ContentBlockSourceContent>(
-      json['content'] != null ? ContentBlockSourceContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    type: sdkRequired<ContentBlockSourceType>(
-      json['type'] != null ? ContentBlockSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ContentBlockSource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContentBlockSource(
+            content: sdkRequired<ContentBlockSourceContent>(
+              json['content'] != null
+                  ? ContentBlockSourceContent.fromJson(json['content'])
+                  : null,
+              'content',
+            ),
+            type: sdkRequired<ContentBlockSourceType>(
+              json['type'] != null
+                  ? ContentBlockSourceType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content.toJson(),
-    'type': type.toJson(),
-  };
+        'content': content.toJson(),
+        'type': type.toJson(),
+      };
 }
 
 sealed class ContentBlockSourceContent extends SdkUnion {
   const ContentBlockSourceContent();
   factory ContentBlockSourceContent.fromJson(Object? json) {
-    if (json is String) { return ContentBlockSourceContentString(json); }
+    if (json is String) {
+      return ContentBlockSourceContentString(json);
+    }
     if (json is List) {
-      return ContentBlockSourceContentList(json.map((item) => ContentBlockSourceContentItem.fromJson(item)).toList());
+      return ContentBlockSourceContentList(json
+          .map((item) => ContentBlockSourceContentItem.fromJson(item))
+          .toList());
     }
     throw FormatException("No variant matched for ContentBlockSourceContent");
   }
@@ -178,13 +220,15 @@ sealed class ContentBlockSourceContent extends SdkUnion {
 final class ContentBlockSourceContentString extends ContentBlockSourceContent {
   final String value;
   const ContentBlockSourceContentString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class ContentBlockSourceContentList extends ContentBlockSourceContent {
   final List<ContentBlockSourceContentItem> value;
   const ContentBlockSourceContentList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
 sealed class ContentBlockSourceContentItem extends SdkUnion {
@@ -192,34 +236,48 @@ sealed class ContentBlockSourceContentItem extends SdkUnion {
   factory ContentBlockSourceContentItem.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<ContentBlockSourceContentItem>(json, [
-        () => ContentBlockSourceContentItemRequestText(RequestTextBlock.fromJson(json)),
-        () => ContentBlockSourceContentItemRequestImage(RequestImageBlock.fromJson(json)),
+        () => ContentBlockSourceContentItemRequestText(
+            RequestTextBlock.fromJson(json)),
+        () => ContentBlockSourceContentItemRequestImage(
+            RequestImageBlock.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"image", "text"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"image", "text"}.contains(json["type"])) {
       return UnknownContentBlockSourceContentItem(json);
     }
-    throw FormatException("No variant matched for ContentBlockSourceContentItem");
+    throw FormatException(
+        "No variant matched for ContentBlockSourceContentItem");
   }
 }
 
-final class ContentBlockSourceContentItemRequestText extends ContentBlockSourceContentItem {
+final class ContentBlockSourceContentItemRequestText
+    extends ContentBlockSourceContentItem {
   final RequestTextBlock value;
   const ContentBlockSourceContentItemRequestText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ContentBlockSourceContentItemRequestImage extends ContentBlockSourceContentItem {
+final class ContentBlockSourceContentItemRequestImage
+    extends ContentBlockSourceContentItem {
   final RequestImageBlock value;
   const ContentBlockSourceContentItemRequestImage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ContentBlockSourceContentItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownContentBlockSourceContentItem extends ContentBlockSourceContentItem {
+final class UnknownContentBlockSourceContentItem
+    extends ContentBlockSourceContentItem {
   final Map<String, dynamic> raw;
   const UnknownContentBlockSourceContentItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

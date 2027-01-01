@@ -8,17 +8,20 @@ sealed class BetaDreamInput extends SdkUnion {
   factory BetaDreamInput.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaDreamInput>(json, [
-        () => BetaDreamInputMemoryStore(BetaDreamMemoryStoreInput.fromJson(json)),
+        () =>
+            BetaDreamInputMemoryStore(BetaDreamMemoryStoreInput.fromJson(json)),
         () => BetaDreamInputSessions(BetaDreamSessionsInput.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "memory_store",
-        "sessions",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "memory_store",
+          "sessions",
+        }.contains(json["type"])) {
       return UnknownBetaDreamInput(json);
     }
     throw FormatException("No variant matched for BetaDreamInput");
@@ -28,19 +31,23 @@ sealed class BetaDreamInput extends SdkUnion {
 final class BetaDreamInputMemoryStore extends BetaDreamInput {
   final BetaDreamMemoryStoreInput value;
   const BetaDreamInputMemoryStore(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaDreamInputSessions extends BetaDreamInput {
   final BetaDreamSessionsInput value;
   const BetaDreamInputSessions(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaDreamInput] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaDreamInput extends BetaDreamInput {
   final Map<String, dynamic> raw;
   const UnknownBetaDreamInput(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

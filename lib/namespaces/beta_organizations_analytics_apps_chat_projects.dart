@@ -5,23 +5,24 @@ part of '../anthropic.dart';
 
 class BetaOrganizationsAnalyticsAppsChatProjectsNamespace {
   final ClientConfig _config;
-  BetaOrganizationsAnalyticsAppsChatProjectsNamespace(ClientConfig config) : _config = config;
+  BetaOrganizationsAnalyticsAppsChatProjectsNamespace(ClientConfig config)
+      : _config = config;
+
   /// Get per-project activity for a given day, with cursor-based pagination. Returns activity metrics for each project
   /// in the organization, sorted by project ID. Use `group_by[]` to break projects out per member or per RBAC group,
   /// and `filter[]` to scope results; the parameter descriptions list the supported dimensions. Available to
   /// organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
-  Future<BetaAnalyticsProjectsResponse>
-      list(
-          {String? date,
-          String? startingDate,
-          String? endingDate,
-          int? limit,
-          String? page,
-          List<ListBetaOrganizationsAnalyticsAppsChatProjectsGroupBy>? groupBy,
-          List<String>? filter,
-          String? orderBy,
-          String? order,
-          RequestOptions? requestOptions}) async {
+  Future<BetaAnalyticsProjectsResponse> list(
+      {String? date,
+      String? startingDate,
+      String? endingDate,
+      int? limit,
+      String? page,
+      List<ListBetaOrganizationsAnalyticsAppsChatProjectsGroupBy>? groupBy,
+      List<String>? filter,
+      String? orderBy,
+      String? order,
+      RequestOptions? requestOptions}) async {
     return projects_methods.listBetaOrganizationsAnalyticsAppsChatProjects(
       _config,
       date: date,
@@ -53,7 +54,8 @@ class BetaOrganizationsAnalyticsAppsChatProjectsNamespace {
     String? order,
     RequestOptions? requestOptions,
   }) async* {
-    yield* projects_methods.listBetaOrganizationsAnalyticsAppsChatProjectsPaginated(
+    yield* projects_methods
+        .listBetaOrganizationsAnalyticsAppsChatProjectsPaginated(
       _config,
       date: date,
       startingDate: startingDate,
@@ -67,5 +69,4 @@ class BetaOrganizationsAnalyticsAppsChatProjectsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

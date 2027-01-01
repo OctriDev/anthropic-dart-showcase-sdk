@@ -8,43 +8,55 @@ sealed class CodeExecutionTool20250825CacheControl extends SdkUnion {
   factory CodeExecutionTool20250825CacheControl.fromJson(Object? json) {
     try {
       return CodeExecutionTool20250825CacheControlEphemeral(
-        CacheControlEphemeral.fromJson(json as Map<String, dynamic>)
-      );
+          CacheControlEphemeral.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"ephemeral"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"ephemeral"}.contains(json["type"])) {
       return UnknownCodeExecutionTool20250825CacheControl(json);
     }
-    throw FormatException("No variant matched for CodeExecutionTool20250825CacheControl");
+    throw FormatException(
+        "No variant matched for CodeExecutionTool20250825CacheControl");
   }
 }
 
-final class CodeExecutionTool20250825CacheControlEphemeral extends CodeExecutionTool20250825CacheControl {
+final class CodeExecutionTool20250825CacheControlEphemeral
+    extends CodeExecutionTool20250825CacheControl {
   final CacheControlEphemeral value;
   const CodeExecutionTool20250825CacheControlEphemeral(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CodeExecutionTool20250825CacheControl] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownCodeExecutionTool20250825CacheControl extends CodeExecutionTool20250825CacheControl {
+final class UnknownCodeExecutionTool20250825CacheControl
+    extends CodeExecutionTool20250825CacheControl {
   final Map<String, dynamic> raw;
   const UnknownCodeExecutionTool20250825CacheControl(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class CodeExecutionTool20250825 implements SdkJsonModel {
   final List<AllowedCaller>? allowedCallers;
+
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
+
   /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
   /// tool search.
   final bool? deferLoading;
+
   /// Name of the tool.
   /// This is how the tool will be called by the model and in `tool_use` blocks.
   final CodeExecutionTool20250825Name name;
+
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
   final CodeExecutionTool20250825Type type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -74,44 +86,69 @@ class CodeExecutionTool20250825 implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? strict = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => CodeExecutionTool20250825(
-    allowedCallers: identical(
-      allowedCallers,
-      sdkOmittedValue,
-    ) ? this.allowedCallers : allowedCallers as List<AllowedCaller>?,
-    cacheControl: identical(cacheControl, sdkOmittedValue) ? this.cacheControl : cacheControl as CacheControlEphemeral?,
-    deferLoading: identical(deferLoading, sdkOmittedValue) ? this.deferLoading : deferLoading as bool?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as CodeExecutionTool20250825Name,
-    strict: identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as CodeExecutionTool20250825Type,
-    clear: clear,
-  );
+  }) =>
+      CodeExecutionTool20250825(
+        allowedCallers: identical(
+          allowedCallers,
+          sdkOmittedValue,
+        )
+            ? this.allowedCallers
+            : allowedCallers as List<AllowedCaller>?,
+        cacheControl: identical(cacheControl, sdkOmittedValue)
+            ? this.cacheControl
+            : cacheControl as CacheControlEphemeral?,
+        deferLoading: identical(deferLoading, sdkOmittedValue)
+            ? this.deferLoading
+            : deferLoading as bool?,
+        name: identical(name, sdkOmittedValue)
+            ? this.name
+            : name as CodeExecutionTool20250825Name,
+        strict:
+            identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CodeExecutionTool20250825Type,
+        clear: clear,
+      );
 
-  factory CodeExecutionTool20250825.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeExecutionTool20250825(
-    allowedCallers: (json['allowed_callers'] as List?)?.map((e) => AllowedCaller.fromJson(e as String)).toList(),
-    cacheControl: json['cache_control'] != null ? CacheControlEphemeral.fromJson(
-      json['cache_control'] as Map<String, dynamic>
-    ) : null,
-    deferLoading: json['defer_loading'] as bool?,
-    name: sdkRequired<CodeExecutionTool20250825Name>(
-      json['name'] != null ? CodeExecutionTool20250825Name.fromJson(json['name'] as String) : null,
-      'name',
-    ),
-    strict: json['strict'] as bool?,
-    type: sdkRequired<CodeExecutionTool20250825Type>(
-      json['type'] != null ? CodeExecutionTool20250825Type.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory CodeExecutionTool20250825.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeExecutionTool20250825(
+            allowedCallers: (json['allowed_callers'] as List?)
+                ?.map((e) => AllowedCaller.fromJson(e as String))
+                .toList(),
+            cacheControl: json['cache_control'] != null
+                ? CacheControlEphemeral.fromJson(
+                    json['cache_control'] as Map<String, dynamic>)
+                : null,
+            deferLoading: json['defer_loading'] as bool?,
+            name: sdkRequired<CodeExecutionTool20250825Name>(
+              json['name'] != null
+                  ? CodeExecutionTool20250825Name.fromJson(
+                      json['name'] as String)
+                  : null,
+              'name',
+            ),
+            strict: json['strict'] as bool?,
+            type: sdkRequired<CodeExecutionTool20250825Type>(
+              json['type'] != null
+                  ? CodeExecutionTool20250825Type.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cache_control'}),
-    if (allowedCallers case final value?) 'allowed_callers': value.map((item) => item.toJson()).toList(),
-    if (cacheControl case final value?) 'cache_control': value.toJson(),
-    if (deferLoading case final value?) 'defer_loading': value,
-    'name': name.toJson(),
-    if (strict case final value?) 'strict': value,
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cache_control'}),
+        if (allowedCallers case final value?)
+          'allowed_callers': value.map((item) => item.toJson()).toList(),
+        if (cacheControl case final value?) 'cache_control': value.toJson(),
+        if (deferLoading case final value?) 'defer_loading': value,
+        'name': name.toJson(),
+        if (strict case final value?) 'strict': value,
+        'type': type.toJson(),
+      };
 }

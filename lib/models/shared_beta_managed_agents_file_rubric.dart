@@ -6,32 +6,45 @@ part of 'shared_beta_managed_agents.dart';
 /// Rubric referenced by a file uploaded via the Files API.
 class BetaManagedAgentsFileRubric implements SdkJsonModel {
   final BetaManagedAgentsFileRubricType type;
+
   /// ID of the rubric file.
   final String fileId;
 
   const BetaManagedAgentsFileRubric({required this.type, required this.fileId});
 
-  BetaManagedAgentsFileRubric Function({BetaManagedAgentsFileRubricType type, String fileId}) get copyWith => _copyWith;
+  BetaManagedAgentsFileRubric Function(
+      {BetaManagedAgentsFileRubricType type,
+      String fileId}) get copyWith => _copyWith;
 
   BetaManagedAgentsFileRubric _copyWith({
     Object? type = sdkOmittedValue,
     Object? fileId = sdkOmittedValue,
-  }) => BetaManagedAgentsFileRubric(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsFileRubricType,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-  );
+  }) =>
+      BetaManagedAgentsFileRubric(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsFileRubricType,
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+      );
 
-  factory BetaManagedAgentsFileRubric.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaManagedAgentsFileRubric(
-    type: sdkRequired<BetaManagedAgentsFileRubricType>(
-      json['type'] != null ? BetaManagedAgentsFileRubricType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-  ), json);
+  factory BetaManagedAgentsFileRubric.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsFileRubric(
+            type: sdkRequired<BetaManagedAgentsFileRubricType>(
+              json['type'] != null
+                  ? BetaManagedAgentsFileRubricType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'file_id': fileId,
-  };
+        'type': type.toJson(),
+        'file_id': fileId,
+      };
 }

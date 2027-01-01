@@ -10,12 +10,14 @@ class BetaManagedAgentsSessionAgent implements SdkJsonModel {
   final int version;
   final String name;
   final String? description;
+
   /// Model identifier and configuration.
   final BetaManagedAgentsModelConfig model;
   final String? system;
   final List<BetaManagedAgentsAgentTool> tools;
   final List<BetaManagedAgentsMCPServer> mcpServers;
   final List<BetaManagedAgentsSkill> skills;
+
   /// Resolved multiagent orchestration configuration. Null when the agent is single-threaded.
   final BetaManagedAgentsSessionMultiagent? multiagent;
 
@@ -59,68 +61,104 @@ class BetaManagedAgentsSessionAgent implements SdkJsonModel {
     Object? mcpServers = sdkOmittedValue,
     Object? skills = sdkOmittedValue,
     Object? multiagent = sdkOmittedValue,
-  }) => BetaManagedAgentsSessionAgent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSessionAgentType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as BetaManagedAgentsModelConfig,
-    system: identical(system, sdkOmittedValue) ? this.system : system as String?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<BetaManagedAgentsAgentTool>,
-    mcpServers: identical(
-      mcpServers,
-      sdkOmittedValue,
-    ) ? this.mcpServers : mcpServers as List<BetaManagedAgentsMCPServer>,
-    skills: identical(skills, sdkOmittedValue) ? this.skills : skills as List<BetaManagedAgentsSkill>,
-    multiagent: identical(
-      multiagent,
-      sdkOmittedValue,
-    ) ? this.multiagent : multiagent as BetaManagedAgentsSessionMultiagent?,
-  );
+  }) =>
+      BetaManagedAgentsSessionAgent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSessionAgentType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        version:
+            identical(version, sdkOmittedValue) ? this.version : version as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        model: identical(model, sdkOmittedValue)
+            ? this.model
+            : model as BetaManagedAgentsModelConfig,
+        system: identical(system, sdkOmittedValue)
+            ? this.system
+            : system as String?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<BetaManagedAgentsAgentTool>,
+        mcpServers: identical(
+          mcpServers,
+          sdkOmittedValue,
+        )
+            ? this.mcpServers
+            : mcpServers as List<BetaManagedAgentsMCPServer>,
+        skills: identical(skills, sdkOmittedValue)
+            ? this.skills
+            : skills as List<BetaManagedAgentsSkill>,
+        multiagent: identical(
+          multiagent,
+          sdkOmittedValue,
+        )
+            ? this.multiagent
+            : multiagent as BetaManagedAgentsSessionMultiagent?,
+      );
 
   factory BetaManagedAgentsSessionAgent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSessionAgent(
-    type: sdkRequired<BetaManagedAgentsSessionAgentType>(
-      json['type'] != null ? BetaManagedAgentsSessionAgentType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    version: sdkRequired<int>((json['version'] as num?)?.toInt(), 'version'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: json['description'] as String?,
-    model: sdkRequired<BetaManagedAgentsModelConfig>(
-      json['model'] != null ? BetaManagedAgentsModelConfig.fromJson(json['model'] as Map<String, dynamic>) : null,
-      'model',
-    ),
-    system: json['system'] as String?,
-    tools: sdkRequired<List<BetaManagedAgentsAgentTool>>(
-      (json['tools'] as List?)?.map((e) => BetaManagedAgentsAgentTool.fromJson(e)).toList(),
-      'tools',
-    ),
-    mcpServers: sdkRequired<List<BetaManagedAgentsMCPServer>>(
-      (json['mcp_servers'] as List?)?.map((e) => BetaManagedAgentsMCPServer.fromJson(e)).toList(),
-      'mcp_servers',
-    ),
-    skills: sdkRequired<List<BetaManagedAgentsSkill>>(
-      (json['skills'] as List?)?.map((e) => BetaManagedAgentsSkill.fromJson(e)).toList(),
-      'skills',
-    ),
-    multiagent: json['multiagent'] != null ? BetaManagedAgentsSessionMultiagent.fromJson(json['multiagent']) : null,
-  ), json);
+      sdkKeepRawJson(
+          BetaManagedAgentsSessionAgent(
+            type: sdkRequired<BetaManagedAgentsSessionAgentType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSessionAgentType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            version:
+                sdkRequired<int>((json['version'] as num?)?.toInt(), 'version'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: json['description'] as String?,
+            model: sdkRequired<BetaManagedAgentsModelConfig>(
+              json['model'] != null
+                  ? BetaManagedAgentsModelConfig.fromJson(
+                      json['model'] as Map<String, dynamic>)
+                  : null,
+              'model',
+            ),
+            system: json['system'] as String?,
+            tools: sdkRequired<List<BetaManagedAgentsAgentTool>>(
+              (json['tools'] as List?)
+                  ?.map((e) => BetaManagedAgentsAgentTool.fromJson(e))
+                  .toList(),
+              'tools',
+            ),
+            mcpServers: sdkRequired<List<BetaManagedAgentsMCPServer>>(
+              (json['mcp_servers'] as List?)
+                  ?.map((e) => BetaManagedAgentsMCPServer.fromJson(e))
+                  .toList(),
+              'mcp_servers',
+            ),
+            skills: sdkRequired<List<BetaManagedAgentsSkill>>(
+              (json['skills'] as List?)
+                  ?.map((e) => BetaManagedAgentsSkill.fromJson(e))
+                  .toList(),
+              'skills',
+            ),
+            multiagent: json['multiagent'] != null
+                ? BetaManagedAgentsSessionMultiagent.fromJson(
+                    json['multiagent'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'version': version,
-    'name': name,
-    'description': description,
-    'model': model.toJson(),
-    'system': system,
-    'tools': tools.map((item) => item.toJson()).toList(),
-    'mcp_servers': mcpServers.map((item) => item.toJson()).toList(),
-    'skills': skills.map((item) => item.toJson()).toList(),
-    'multiagent': multiagent?.toJson(),
-  };
+        'type': type.toJson(),
+        'id': id,
+        'version': version,
+        'name': name,
+        'description': description,
+        'model': model.toJson(),
+        'system': system,
+        'tools': tools.map((item) => item.toJson()).toList(),
+        'mcp_servers': mcpServers.map((item) => item.toJson()).toList(),
+        'skills': skills.map((item) => item.toJson()).toList(),
+        'multiagent': multiagent?.toJson(),
+      };
 }

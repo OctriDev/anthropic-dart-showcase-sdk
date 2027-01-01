@@ -9,6 +9,7 @@ class BetaOrganizationsTunnelsNamespace {
   BetaOrganizationsTunnelsNamespace(ClientConfig config) : _config = config {
     certificates = BetaOrganizationsTunnelsCertificatesNamespace(config);
   }
+
   /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed after
   /// a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta: mcp-tunnels-2026-06-22`
   /// header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing integrations continue to work with
@@ -17,7 +18,8 @@ class BetaOrganizationsTunnelsNamespace {
   /// `workspace_id` to filter to a single workspace; archived tunnels are excluded unless `include_archived` is set.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<BetaTunnelListResponse> list(
       {required List<String> anthropicBeta,
       String? page,
@@ -44,7 +46,8 @@ class BetaOrganizationsTunnelsNamespace {
   /// `workspace_id` to filter to a single workspace; archived tunnels are excluded unless `include_archived` is set.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Stream<BetaOrganizationTunnel> listPaginated({
     required List<String> anthropicBeta,
     String? page,
@@ -71,7 +74,8 @@ class BetaOrganizationsTunnelsNamespace {
   /// tunnel in the caller's organization by ID.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<BetaOrganizationTunnel> retrieve(
       {required String tunnelId,
       required List<String> anthropicBeta,
@@ -93,7 +97,8 @@ class BetaOrganizationsTunnelsNamespace {
   /// already-archived tunnel returns the existing record unchanged.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<BetaOrganizationTunnel> archive(
       {required String tunnelId,
       required List<String> anthropicBeta,
@@ -115,7 +120,8 @@ class BetaOrganizationsTunnelsNamespace {
   /// intermediary access logs.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<BetaOrganizationTunnelToken> revealToken(
       {required String tunnelId,
       required List<String> anthropicBeta,
@@ -143,7 +149,8 @@ class BetaOrganizationsTunnelsNamespace {
   /// operational context.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<BetaOrganizationTunnelToken> rotateToken(
       {required String tunnelId,
       required List<String> anthropicBeta,
@@ -157,5 +164,4 @@ class BetaOrganizationsTunnelsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

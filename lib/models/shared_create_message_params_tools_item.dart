@@ -9,155 +9,220 @@ sealed class CreateMessageParamsToolsItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<CreateMessageParamsToolsItem>(json, [
         () => CreateMessageParamsToolsItemTool(Tool.fromJson(json)),
-        () => CreateMessageParamsToolsItemBashTool20250124(BashTool20250124.fromJson(json)),
-        () => CreateMessageParamsToolsItemCodeExecutionTool20250522(CodeExecutionTool20250522.fromJson(json)),
-        () => CreateMessageParamsToolsItemCodeExecutionTool20250825(CodeExecutionTool20250825.fromJson(json)),
-        () => CreateMessageParamsToolsItemCodeExecutionTool20260120(CodeExecutionTool20260120.fromJson(json)),
-        () => CreateMessageParamsToolsItemCodeExecutionTool20260521(CodeExecutionTool20260521.fromJson(json)),
-        () => CreateMessageParamsToolsItemBrowserToolset20260801(BrowserToolset20260801.fromJson(json)),
-        () => CreateMessageParamsToolsItemMemoryTool20250818(MemoryTool20250818.fromJson(json)),
-        () => CreateMessageParamsToolsItemComputerToolset20260801(ComputerToolset20260801.fromJson(json)),
-        () => CreateMessageParamsToolsItemTextEditor20250124(TextEditor20250124.fromJson(json)),
-        () => CreateMessageParamsToolsItemTextEditor20250429(TextEditor20250429.fromJson(json)),
-        () => CreateMessageParamsToolsItemTextEditor20250728(TextEditor20250728.fromJson(json)),
-        () => CreateMessageParamsToolsItemWebSearchTool20250305(WebSearchTool20250305.fromJson(json)),
-        () => CreateMessageParamsToolsItemWebFetchTool20250910(WebFetchTool20250910.fromJson(json)),
-        () => CreateMessageParamsToolsItemWebSearchTool20260209(WebSearchTool20260209.fromJson(json)),
-        () => CreateMessageParamsToolsItemWebFetchTool20260209(WebFetchTool20260209.fromJson(json)),
-        () => CreateMessageParamsToolsItemWebFetchTool20260309(WebFetchTool20260309.fromJson(json)),
-        () => CreateMessageParamsToolsItemWebSearchTool20260318(WebSearchTool20260318.fromJson(json)),
-        () => CreateMessageParamsToolsItemWebFetchTool20260318(WebFetchTool20260318.fromJson(json)),
-        () => CreateMessageParamsToolsItemToolSearchToolBM2520251119(ToolSearchToolBM2520251119.fromJson(json)),
-        () => CreateMessageParamsToolsItemToolSearchToolRegex20251119(ToolSearchToolRegex20251119.fromJson(json)),
+        () => CreateMessageParamsToolsItemBashTool20250124(
+            BashTool20250124.fromJson(json)),
+        () => CreateMessageParamsToolsItemCodeExecutionTool20250522(
+            CodeExecutionTool20250522.fromJson(json)),
+        () => CreateMessageParamsToolsItemCodeExecutionTool20250825(
+            CodeExecutionTool20250825.fromJson(json)),
+        () => CreateMessageParamsToolsItemCodeExecutionTool20260120(
+            CodeExecutionTool20260120.fromJson(json)),
+        () => CreateMessageParamsToolsItemCodeExecutionTool20260521(
+            CodeExecutionTool20260521.fromJson(json)),
+        () => CreateMessageParamsToolsItemBrowserToolset20260801(
+            BrowserToolset20260801.fromJson(json)),
+        () => CreateMessageParamsToolsItemMemoryTool20250818(
+            MemoryTool20250818.fromJson(json)),
+        () => CreateMessageParamsToolsItemComputerToolset20260801(
+            ComputerToolset20260801.fromJson(json)),
+        () => CreateMessageParamsToolsItemTextEditor20250124(
+            TextEditor20250124.fromJson(json)),
+        () => CreateMessageParamsToolsItemTextEditor20250429(
+            TextEditor20250429.fromJson(json)),
+        () => CreateMessageParamsToolsItemTextEditor20250728(
+            TextEditor20250728.fromJson(json)),
+        () => CreateMessageParamsToolsItemWebSearchTool20250305(
+            WebSearchTool20250305.fromJson(json)),
+        () => CreateMessageParamsToolsItemWebFetchTool20250910(
+            WebFetchTool20250910.fromJson(json)),
+        () => CreateMessageParamsToolsItemWebSearchTool20260209(
+            WebSearchTool20260209.fromJson(json)),
+        () => CreateMessageParamsToolsItemWebFetchTool20260209(
+            WebFetchTool20260209.fromJson(json)),
+        () => CreateMessageParamsToolsItemWebFetchTool20260309(
+            WebFetchTool20260309.fromJson(json)),
+        () => CreateMessageParamsToolsItemWebSearchTool20260318(
+            WebSearchTool20260318.fromJson(json)),
+        () => CreateMessageParamsToolsItemWebFetchTool20260318(
+            WebFetchTool20260318.fromJson(json)),
+        () => CreateMessageParamsToolsItemToolSearchToolBM2520251119(
+            ToolSearchToolBM2520251119.fromJson(json)),
+        () => CreateMessageParamsToolsItemToolSearchToolRegex20251119(
+            ToolSearchToolRegex20251119.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    throw FormatException("No variant matched for CreateMessageParamsToolsItem");
+    throw FormatException(
+        "No variant matched for CreateMessageParamsToolsItem");
   }
 }
 
-final class CreateMessageParamsToolsItemTool extends CreateMessageParamsToolsItem {
+final class CreateMessageParamsToolsItemTool
+    extends CreateMessageParamsToolsItem {
   final Tool value;
   const CreateMessageParamsToolsItemTool(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageParamsToolsItemBashTool20250124 extends CreateMessageParamsToolsItem {
+final class CreateMessageParamsToolsItemBashTool20250124
+    extends CreateMessageParamsToolsItem {
   final BashTool20250124 value;
   const CreateMessageParamsToolsItemBashTool20250124(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageParamsToolsItemCodeExecutionTool20250522 extends CreateMessageParamsToolsItem {
+final class CreateMessageParamsToolsItemCodeExecutionTool20250522
+    extends CreateMessageParamsToolsItem {
   final CodeExecutionTool20250522 value;
   const CreateMessageParamsToolsItemCodeExecutionTool20250522(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageParamsToolsItemCodeExecutionTool20250825 extends CreateMessageParamsToolsItem {
+final class CreateMessageParamsToolsItemCodeExecutionTool20250825
+    extends CreateMessageParamsToolsItem {
   final CodeExecutionTool20250825 value;
   const CreateMessageParamsToolsItemCodeExecutionTool20250825(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageParamsToolsItemCodeExecutionTool20260120 extends CreateMessageParamsToolsItem {
+final class CreateMessageParamsToolsItemCodeExecutionTool20260120
+    extends CreateMessageParamsToolsItem {
   final CodeExecutionTool20260120 value;
   const CreateMessageParamsToolsItemCodeExecutionTool20260120(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageParamsToolsItemCodeExecutionTool20260521 extends CreateMessageParamsToolsItem {
+final class CreateMessageParamsToolsItemCodeExecutionTool20260521
+    extends CreateMessageParamsToolsItem {
   final CodeExecutionTool20260521 value;
   const CreateMessageParamsToolsItemCodeExecutionTool20260521(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageParamsToolsItemBrowserToolset20260801 extends CreateMessageParamsToolsItem {
+final class CreateMessageParamsToolsItemBrowserToolset20260801
+    extends CreateMessageParamsToolsItem {
   final BrowserToolset20260801 value;
   const CreateMessageParamsToolsItemBrowserToolset20260801(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageParamsToolsItemMemoryTool20250818 extends CreateMessageParamsToolsItem {
+final class CreateMessageParamsToolsItemMemoryTool20250818
+    extends CreateMessageParamsToolsItem {
   final MemoryTool20250818 value;
   const CreateMessageParamsToolsItemMemoryTool20250818(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageParamsToolsItemComputerToolset20260801 extends CreateMessageParamsToolsItem {
+final class CreateMessageParamsToolsItemComputerToolset20260801
+    extends CreateMessageParamsToolsItem {
   final ComputerToolset20260801 value;
   const CreateMessageParamsToolsItemComputerToolset20260801(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageParamsToolsItemTextEditor20250124 extends CreateMessageParamsToolsItem {
+final class CreateMessageParamsToolsItemTextEditor20250124
+    extends CreateMessageParamsToolsItem {
   final TextEditor20250124 value;
   const CreateMessageParamsToolsItemTextEditor20250124(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageParamsToolsItemTextEditor20250429 extends CreateMessageParamsToolsItem {
+final class CreateMessageParamsToolsItemTextEditor20250429
+    extends CreateMessageParamsToolsItem {
   final TextEditor20250429 value;
   const CreateMessageParamsToolsItemTextEditor20250429(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageParamsToolsItemTextEditor20250728 extends CreateMessageParamsToolsItem {
+final class CreateMessageParamsToolsItemTextEditor20250728
+    extends CreateMessageParamsToolsItem {
   final TextEditor20250728 value;
   const CreateMessageParamsToolsItemTextEditor20250728(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageParamsToolsItemWebSearchTool20250305 extends CreateMessageParamsToolsItem {
+final class CreateMessageParamsToolsItemWebSearchTool20250305
+    extends CreateMessageParamsToolsItem {
   final WebSearchTool20250305 value;
   const CreateMessageParamsToolsItemWebSearchTool20250305(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageParamsToolsItemWebFetchTool20250910 extends CreateMessageParamsToolsItem {
+final class CreateMessageParamsToolsItemWebFetchTool20250910
+    extends CreateMessageParamsToolsItem {
   final WebFetchTool20250910 value;
   const CreateMessageParamsToolsItemWebFetchTool20250910(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageParamsToolsItemWebSearchTool20260209 extends CreateMessageParamsToolsItem {
+final class CreateMessageParamsToolsItemWebSearchTool20260209
+    extends CreateMessageParamsToolsItem {
   final WebSearchTool20260209 value;
   const CreateMessageParamsToolsItemWebSearchTool20260209(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageParamsToolsItemWebFetchTool20260209 extends CreateMessageParamsToolsItem {
+final class CreateMessageParamsToolsItemWebFetchTool20260209
+    extends CreateMessageParamsToolsItem {
   final WebFetchTool20260209 value;
   const CreateMessageParamsToolsItemWebFetchTool20260209(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageParamsToolsItemWebFetchTool20260309 extends CreateMessageParamsToolsItem {
+final class CreateMessageParamsToolsItemWebFetchTool20260309
+    extends CreateMessageParamsToolsItem {
   final WebFetchTool20260309 value;
   const CreateMessageParamsToolsItemWebFetchTool20260309(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageParamsToolsItemWebSearchTool20260318 extends CreateMessageParamsToolsItem {
+final class CreateMessageParamsToolsItemWebSearchTool20260318
+    extends CreateMessageParamsToolsItem {
   final WebSearchTool20260318 value;
   const CreateMessageParamsToolsItemWebSearchTool20260318(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageParamsToolsItemWebFetchTool20260318 extends CreateMessageParamsToolsItem {
+final class CreateMessageParamsToolsItemWebFetchTool20260318
+    extends CreateMessageParamsToolsItem {
   final WebFetchTool20260318 value;
   const CreateMessageParamsToolsItemWebFetchTool20260318(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageParamsToolsItemToolSearchToolBM2520251119 extends CreateMessageParamsToolsItem {
+final class CreateMessageParamsToolsItemToolSearchToolBM2520251119
+    extends CreateMessageParamsToolsItem {
   final ToolSearchToolBM2520251119 value;
   const CreateMessageParamsToolsItemToolSearchToolBM2520251119(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageParamsToolsItemToolSearchToolRegex20251119 extends CreateMessageParamsToolsItem {
+final class CreateMessageParamsToolsItemToolSearchToolRegex20251119
+    extends CreateMessageParamsToolsItem {
   final ToolSearchToolRegex20251119 value;
   const CreateMessageParamsToolsItemToolSearchToolRegex20251119(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

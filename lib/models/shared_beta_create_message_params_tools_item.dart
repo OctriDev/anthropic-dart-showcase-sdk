@@ -9,206 +9,290 @@ sealed class BetaCreateMessageParamsToolsItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<BetaCreateMessageParamsToolsItem>(json, [
         () => BetaCreateMessageParamsToolsItemTool(BetaTool.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemBashTool20241022(BetaBashTool20241022.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemBashTool20250124(BetaBashTool20250124.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemCodeExecutionTool20250522(BetaCodeExecutionTool20250522.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemCodeExecutionTool20250825(BetaCodeExecutionTool20250825.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemCodeExecutionTool20260120(BetaCodeExecutionTool20260120.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemCodeExecutionTool20260521(BetaCodeExecutionTool20260521.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemBrowserToolset20260801(BetaBrowserToolset20260801.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemComputerUseTool20241022(BetaComputerUseTool20241022.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemMemoryTool20250818(BetaMemoryTool20250818.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemComputerUseTool20250124(BetaComputerUseTool20250124.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemTextEditor20241022(BetaTextEditor20241022.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemComputerUseTool20251124(BetaComputerUseTool20251124.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemComputerToolset20260801(BetaComputerToolset20260801.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemTextEditor20250124(BetaTextEditor20250124.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemTextEditor20250429(BetaTextEditor20250429.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemTextEditor20250728(BetaTextEditor20250728.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemWebSearchTool20250305(BetaWebSearchTool20250305.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemWebFetchTool20250910(BetaWebFetchTool20250910.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemWebSearchTool20260209(BetaWebSearchTool20260209.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemWebFetchTool20260209(BetaWebFetchTool20260209.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemWebFetchTool20260309(BetaWebFetchTool20260309.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemWebSearchTool20260318(BetaWebSearchTool20260318.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemWebFetchTool20260318(BetaWebFetchTool20260318.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemAdvisorTool20260301(BetaAdvisorTool20260301.fromJson(json)),
-        () => BetaCreateMessageParamsToolsItemToolSearchToolBM2520251119(BetaToolSearchToolBM2520251119.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemBashTool20241022(
+            BetaBashTool20241022.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemBashTool20250124(
+            BetaBashTool20250124.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemCodeExecutionTool20250522(
+            BetaCodeExecutionTool20250522.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemCodeExecutionTool20250825(
+            BetaCodeExecutionTool20250825.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemCodeExecutionTool20260120(
+            BetaCodeExecutionTool20260120.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemCodeExecutionTool20260521(
+            BetaCodeExecutionTool20260521.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemBrowserToolset20260801(
+            BetaBrowserToolset20260801.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemComputerUseTool20241022(
+            BetaComputerUseTool20241022.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemMemoryTool20250818(
+            BetaMemoryTool20250818.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemComputerUseTool20250124(
+            BetaComputerUseTool20250124.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemTextEditor20241022(
+            BetaTextEditor20241022.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemComputerUseTool20251124(
+            BetaComputerUseTool20251124.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemComputerToolset20260801(
+            BetaComputerToolset20260801.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemTextEditor20250124(
+            BetaTextEditor20250124.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemTextEditor20250429(
+            BetaTextEditor20250429.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemTextEditor20250728(
+            BetaTextEditor20250728.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemWebSearchTool20250305(
+            BetaWebSearchTool20250305.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemWebFetchTool20250910(
+            BetaWebFetchTool20250910.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemWebSearchTool20260209(
+            BetaWebSearchTool20260209.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemWebFetchTool20260209(
+            BetaWebFetchTool20260209.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemWebFetchTool20260309(
+            BetaWebFetchTool20260309.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemWebSearchTool20260318(
+            BetaWebSearchTool20260318.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemWebFetchTool20260318(
+            BetaWebFetchTool20260318.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemAdvisorTool20260301(
+            BetaAdvisorTool20260301.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemToolSearchToolBM2520251119(
+            BetaToolSearchToolBM2520251119.fromJson(json)),
         () => BetaCreateMessageParamsToolsItemToolSearchToolRegex20251119(
-          BetaToolSearchToolRegex20251119.fromJson(json)
-        ),
-        () => BetaCreateMessageParamsToolsItemMCPToolset(BetaMCPToolset.fromJson(json)),
+            BetaToolSearchToolRegex20251119.fromJson(json)),
+        () => BetaCreateMessageParamsToolsItemMCPToolset(
+            BetaMCPToolset.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    throw FormatException("No variant matched for BetaCreateMessageParamsToolsItem");
+    throw FormatException(
+        "No variant matched for BetaCreateMessageParamsToolsItem");
   }
 }
 
-final class BetaCreateMessageParamsToolsItemTool extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemTool
+    extends BetaCreateMessageParamsToolsItem {
   final BetaTool value;
   const BetaCreateMessageParamsToolsItemTool(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemBashTool20241022 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemBashTool20241022
+    extends BetaCreateMessageParamsToolsItem {
   final BetaBashTool20241022 value;
   const BetaCreateMessageParamsToolsItemBashTool20241022(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemBashTool20250124 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemBashTool20250124
+    extends BetaCreateMessageParamsToolsItem {
   final BetaBashTool20250124 value;
   const BetaCreateMessageParamsToolsItemBashTool20250124(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemCodeExecutionTool20250522 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemCodeExecutionTool20250522
+    extends BetaCreateMessageParamsToolsItem {
   final BetaCodeExecutionTool20250522 value;
   const BetaCreateMessageParamsToolsItemCodeExecutionTool20250522(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemCodeExecutionTool20250825 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemCodeExecutionTool20250825
+    extends BetaCreateMessageParamsToolsItem {
   final BetaCodeExecutionTool20250825 value;
   const BetaCreateMessageParamsToolsItemCodeExecutionTool20250825(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemCodeExecutionTool20260120 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemCodeExecutionTool20260120
+    extends BetaCreateMessageParamsToolsItem {
   final BetaCodeExecutionTool20260120 value;
   const BetaCreateMessageParamsToolsItemCodeExecutionTool20260120(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemCodeExecutionTool20260521 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemCodeExecutionTool20260521
+    extends BetaCreateMessageParamsToolsItem {
   final BetaCodeExecutionTool20260521 value;
   const BetaCreateMessageParamsToolsItemCodeExecutionTool20260521(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemBrowserToolset20260801 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemBrowserToolset20260801
+    extends BetaCreateMessageParamsToolsItem {
   final BetaBrowserToolset20260801 value;
   const BetaCreateMessageParamsToolsItemBrowserToolset20260801(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemComputerUseTool20241022 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemComputerUseTool20241022
+    extends BetaCreateMessageParamsToolsItem {
   final BetaComputerUseTool20241022 value;
   const BetaCreateMessageParamsToolsItemComputerUseTool20241022(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemMemoryTool20250818 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemMemoryTool20250818
+    extends BetaCreateMessageParamsToolsItem {
   final BetaMemoryTool20250818 value;
   const BetaCreateMessageParamsToolsItemMemoryTool20250818(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemComputerUseTool20250124 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemComputerUseTool20250124
+    extends BetaCreateMessageParamsToolsItem {
   final BetaComputerUseTool20250124 value;
   const BetaCreateMessageParamsToolsItemComputerUseTool20250124(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemTextEditor20241022 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemTextEditor20241022
+    extends BetaCreateMessageParamsToolsItem {
   final BetaTextEditor20241022 value;
   const BetaCreateMessageParamsToolsItemTextEditor20241022(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemComputerUseTool20251124 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemComputerUseTool20251124
+    extends BetaCreateMessageParamsToolsItem {
   final BetaComputerUseTool20251124 value;
   const BetaCreateMessageParamsToolsItemComputerUseTool20251124(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemComputerToolset20260801 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemComputerToolset20260801
+    extends BetaCreateMessageParamsToolsItem {
   final BetaComputerToolset20260801 value;
   const BetaCreateMessageParamsToolsItemComputerToolset20260801(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemTextEditor20250124 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemTextEditor20250124
+    extends BetaCreateMessageParamsToolsItem {
   final BetaTextEditor20250124 value;
   const BetaCreateMessageParamsToolsItemTextEditor20250124(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemTextEditor20250429 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemTextEditor20250429
+    extends BetaCreateMessageParamsToolsItem {
   final BetaTextEditor20250429 value;
   const BetaCreateMessageParamsToolsItemTextEditor20250429(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemTextEditor20250728 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemTextEditor20250728
+    extends BetaCreateMessageParamsToolsItem {
   final BetaTextEditor20250728 value;
   const BetaCreateMessageParamsToolsItemTextEditor20250728(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemWebSearchTool20250305 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemWebSearchTool20250305
+    extends BetaCreateMessageParamsToolsItem {
   final BetaWebSearchTool20250305 value;
   const BetaCreateMessageParamsToolsItemWebSearchTool20250305(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemWebFetchTool20250910 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemWebFetchTool20250910
+    extends BetaCreateMessageParamsToolsItem {
   final BetaWebFetchTool20250910 value;
   const BetaCreateMessageParamsToolsItemWebFetchTool20250910(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemWebSearchTool20260209 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemWebSearchTool20260209
+    extends BetaCreateMessageParamsToolsItem {
   final BetaWebSearchTool20260209 value;
   const BetaCreateMessageParamsToolsItemWebSearchTool20260209(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemWebFetchTool20260209 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemWebFetchTool20260209
+    extends BetaCreateMessageParamsToolsItem {
   final BetaWebFetchTool20260209 value;
   const BetaCreateMessageParamsToolsItemWebFetchTool20260209(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemWebFetchTool20260309 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemWebFetchTool20260309
+    extends BetaCreateMessageParamsToolsItem {
   final BetaWebFetchTool20260309 value;
   const BetaCreateMessageParamsToolsItemWebFetchTool20260309(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemWebSearchTool20260318 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemWebSearchTool20260318
+    extends BetaCreateMessageParamsToolsItem {
   final BetaWebSearchTool20260318 value;
   const BetaCreateMessageParamsToolsItemWebSearchTool20260318(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemWebFetchTool20260318 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemWebFetchTool20260318
+    extends BetaCreateMessageParamsToolsItem {
   final BetaWebFetchTool20260318 value;
   const BetaCreateMessageParamsToolsItemWebFetchTool20260318(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemAdvisorTool20260301 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemAdvisorTool20260301
+    extends BetaCreateMessageParamsToolsItem {
   final BetaAdvisorTool20260301 value;
   const BetaCreateMessageParamsToolsItemAdvisorTool20260301(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemToolSearchToolBM2520251119 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemToolSearchToolBM2520251119
+    extends BetaCreateMessageParamsToolsItem {
   final BetaToolSearchToolBM2520251119 value;
   const BetaCreateMessageParamsToolsItemToolSearchToolBM2520251119(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemToolSearchToolRegex20251119 extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemToolSearchToolRegex20251119
+    extends BetaCreateMessageParamsToolsItem {
   final BetaToolSearchToolRegex20251119 value;
   const BetaCreateMessageParamsToolsItemToolSearchToolRegex20251119(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCreateMessageParamsToolsItemMCPToolset extends BetaCreateMessageParamsToolsItem {
+final class BetaCreateMessageParamsToolsItemMCPToolset
+    extends BetaCreateMessageParamsToolsItem {
   final BetaMCPToolset value;
   const BetaCreateMessageParamsToolsItemMCPToolset(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

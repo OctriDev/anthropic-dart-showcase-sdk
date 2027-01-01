@@ -12,30 +12,41 @@ class ToolChoiceAny implements SdkJsonModel {
 
   const ToolChoiceAny({this.disableParallelToolUse, required this.type});
 
-  ToolChoiceAny Function({bool? disableParallelToolUse, ToolChoiceAnyType type}) get copyWith => _copyWith;
+  ToolChoiceAny Function({bool? disableParallelToolUse, ToolChoiceAnyType type})
+      get copyWith => _copyWith;
 
   ToolChoiceAny _copyWith({
     Object? disableParallelToolUse = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ToolChoiceAny(
-    disableParallelToolUse: identical(
-      disableParallelToolUse,
-      sdkOmittedValue,
-    ) ? this.disableParallelToolUse : disableParallelToolUse as bool?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ToolChoiceAnyType,
-  );
+  }) =>
+      ToolChoiceAny(
+        disableParallelToolUse: identical(
+          disableParallelToolUse,
+          sdkOmittedValue,
+        )
+            ? this.disableParallelToolUse
+            : disableParallelToolUse as bool?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ToolChoiceAnyType,
+      );
 
-  factory ToolChoiceAny.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToolChoiceAny(
-    disableParallelToolUse: json['disable_parallel_tool_use'] as bool?,
-    type: sdkRequired<ToolChoiceAnyType>(
-      json['type'] != null ? ToolChoiceAnyType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ToolChoiceAny.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ToolChoiceAny(
+        disableParallelToolUse: json['disable_parallel_tool_use'] as bool?,
+        type: sdkRequired<ToolChoiceAnyType>(
+          json['type'] != null
+              ? ToolChoiceAnyType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (disableParallelToolUse case final value?) 'disable_parallel_tool_use': value,
-    'type': type.toJson(),
-  };
+        if (disableParallelToolUse case final value?)
+          'disable_parallel_tool_use': value,
+        'type': type.toJson(),
+      };
 }

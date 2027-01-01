@@ -6,17 +6,23 @@ part of 'shared_beta_managed_agents.dart';
 /// Evaluation state for a single outcome defined via a `define_outcome` event.
 class BetaManagedAgentsOutcomeEvaluationResource implements SdkJsonModel {
   final BetaManagedAgentsOutcomeEvaluationResourceType type;
+
   /// Server-generated outc_ ID for this outcome.
   final String outcomeId;
+
   /// What the agent should produce.
   final String description;
+
   /// Current evaluation state. `pending` before the agent begins work; `running` while producing or revising;
   /// `evaluating` while the grader scores; `satisfied`/`max_iterations_reached`/`failed`/`interrupted` are terminal.
   final String result;
+
   /// 0-indexed revision cycle the outcome is currently on.
   final int iteration;
+
   /// When the outcome reached a terminal result. Null while `pending`/`running`/`evaluating`.
   final String? completedAt;
+
   /// Grader's verdict text from the most recent evaluation. For `satisfied`, explains why criteria are met; for
   /// `needs_revision` (intermediate), what's missing; for `failed`, why unrecoverable.
   final String? explanation;
@@ -49,38 +55,61 @@ class BetaManagedAgentsOutcomeEvaluationResource implements SdkJsonModel {
     Object? iteration = sdkOmittedValue,
     Object? completedAt = sdkOmittedValue,
     Object? explanation = sdkOmittedValue,
-  }) => BetaManagedAgentsOutcomeEvaluationResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsOutcomeEvaluationResourceType,
-    outcomeId: identical(outcomeId, sdkOmittedValue) ? this.outcomeId : outcomeId as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    result: identical(result, sdkOmittedValue) ? this.result : result as String,
-    iteration: identical(iteration, sdkOmittedValue) ? this.iteration : iteration as int,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String?,
-    explanation: identical(explanation, sdkOmittedValue) ? this.explanation : explanation as String?,
-  );
+  }) =>
+      BetaManagedAgentsOutcomeEvaluationResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsOutcomeEvaluationResourceType,
+        outcomeId: identical(outcomeId, sdkOmittedValue)
+            ? this.outcomeId
+            : outcomeId as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        result:
+            identical(result, sdkOmittedValue) ? this.result : result as String,
+        iteration: identical(iteration, sdkOmittedValue)
+            ? this.iteration
+            : iteration as int,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String?,
+        explanation: identical(explanation, sdkOmittedValue)
+            ? this.explanation
+            : explanation as String?,
+      );
 
-  factory BetaManagedAgentsOutcomeEvaluationResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsOutcomeEvaluationResource(
-    type: sdkRequired<BetaManagedAgentsOutcomeEvaluationResourceType>(
-      json['type'] != null ? BetaManagedAgentsOutcomeEvaluationResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outcomeId: sdkRequired<String>(json['outcome_id'] as String?, 'outcome_id'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    result: sdkRequired<String>(json['result'] as String?, 'result'),
-    iteration: sdkRequired<int>((json['iteration'] as num?)?.toInt(), 'iteration'),
-    completedAt: json['completed_at'] as String?,
-    explanation: json['explanation'] as String?,
-  ), json);
+  factory BetaManagedAgentsOutcomeEvaluationResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsOutcomeEvaluationResource(
+            type: sdkRequired<BetaManagedAgentsOutcomeEvaluationResourceType>(
+              json['type'] != null
+                  ? BetaManagedAgentsOutcomeEvaluationResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outcomeId: sdkRequired<String>(
+                json['outcome_id'] as String?, 'outcome_id'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            result: sdkRequired<String>(json['result'] as String?, 'result'),
+            iteration: sdkRequired<int>(
+                (json['iteration'] as num?)?.toInt(), 'iteration'),
+            completedAt: json['completed_at'] as String?,
+            explanation: json['explanation'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'outcome_id': outcomeId,
-    'description': description,
-    'result': result,
-    'iteration': iteration,
-    'completed_at': completedAt,
-    'explanation': explanation,
-  };
+        'type': type.toJson(),
+        'outcome_id': outcomeId,
+        'description': description,
+        'result': result,
+        'iteration': iteration,
+        'completed_at': completedAt,
+        'explanation': explanation,
+      };
 }

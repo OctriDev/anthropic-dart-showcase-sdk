@@ -7,12 +7,16 @@ part of 'shared_beta_managed_agents.dart';
 /// policy does not permit.
 class BetaManagedAgentsCredentialHostUnreachableError implements SdkJsonModel {
   final BetaManagedAgentsCredentialHostUnreachableErrorType type;
+
   /// Human-readable error description.
   final String message;
+
   /// What the client should do next.
   final BetaManagedAgentsRetryStatus retryStatus;
+
   /// ID of the vault containing the affected credential.
   final String vaultId;
+
   /// ID of the affected credential.
   final String credentialId;
 
@@ -38,40 +42,60 @@ class BetaManagedAgentsCredentialHostUnreachableError implements SdkJsonModel {
     Object? retryStatus = sdkOmittedValue,
     Object? vaultId = sdkOmittedValue,
     Object? credentialId = sdkOmittedValue,
-  }) => BetaManagedAgentsCredentialHostUnreachableError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsCredentialHostUnreachableErrorType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    retryStatus: identical(
-      retryStatus,
-      sdkOmittedValue,
-    ) ? this.retryStatus : retryStatus as BetaManagedAgentsRetryStatus,
-    vaultId: identical(vaultId, sdkOmittedValue) ? this.vaultId : vaultId as String,
-    credentialId: identical(credentialId, sdkOmittedValue) ? this.credentialId : credentialId as String,
-  );
+  }) =>
+      BetaManagedAgentsCredentialHostUnreachableError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsCredentialHostUnreachableErrorType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        retryStatus: identical(
+          retryStatus,
+          sdkOmittedValue,
+        )
+            ? this.retryStatus
+            : retryStatus as BetaManagedAgentsRetryStatus,
+        vaultId: identical(vaultId, sdkOmittedValue)
+            ? this.vaultId
+            : vaultId as String,
+        credentialId: identical(credentialId, sdkOmittedValue)
+            ? this.credentialId
+            : credentialId as String,
+      );
 
-  factory BetaManagedAgentsCredentialHostUnreachableError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsCredentialHostUnreachableError(
-    type: sdkRequired<BetaManagedAgentsCredentialHostUnreachableErrorType>(
-      json['type'] != null
-        ? BetaManagedAgentsCredentialHostUnreachableErrorType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    retryStatus: sdkRequired<BetaManagedAgentsRetryStatus>(
-      json['retry_status'] != null ? BetaManagedAgentsRetryStatus.fromJson(json['retry_status']) : null,
-      'retry_status',
-    ),
-    vaultId: sdkRequired<String>(json['vault_id'] as String?, 'vault_id'),
-    credentialId: sdkRequired<String>(json['credential_id'] as String?, 'credential_id'),
-  ), json);
+  factory BetaManagedAgentsCredentialHostUnreachableError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsCredentialHostUnreachableError(
+            type: sdkRequired<
+                BetaManagedAgentsCredentialHostUnreachableErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsCredentialHostUnreachableErrorType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            retryStatus: sdkRequired<BetaManagedAgentsRetryStatus>(
+              json['retry_status'] != null
+                  ? BetaManagedAgentsRetryStatus.fromJson(json['retry_status'])
+                  : null,
+              'retry_status',
+            ),
+            vaultId:
+                sdkRequired<String>(json['vault_id'] as String?, 'vault_id'),
+            credentialId: sdkRequired<String>(
+                json['credential_id'] as String?, 'credential_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'message': message,
-    'retry_status': retryStatus.toJson(),
-    'vault_id': vaultId,
-    'credential_id': credentialId,
-  };
+        'type': type.toJson(),
+        'message': message,
+        'retry_status': retryStatus.toJson(),
+        'vault_id': vaultId,
+        'credential_id': credentialId,
+      };
 }

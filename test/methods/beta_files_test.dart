@@ -4,8 +4,10 @@
 import 'dart:convert';
 
 import 'package:octridev_anthropic/octridev_anthropic.dart';
-import 'package:octridev_anthropic/methods/beta_files.dart' as beta_files_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_anthropic/methods/beta_files.dart'
+    as beta_files_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -86,7 +88,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveBetaFiles answers 400 with its declared error body', () async {
+    test('retrieveBetaFiles answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveBetaFiles', '400');
       await example.expectError(
         400,
@@ -103,7 +106,8 @@ void main() {
       final example = MethodExample('uploadBetaFiles');
       final actual = await beta_files_methods.uploadBetaFiles(
         config,
-        file: SdkUploadFile(utf8.encode(example.argument('file') as String), filename: 'mock.bin'),
+        file: SdkUploadFile(utf8.encode(example.argument('file') as String),
+            filename: 'mock.bin'),
         anthropicBeta: ['anthropic-beta'],
         anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
         expiresInSeconds: 3600,
@@ -117,7 +121,8 @@ void main() {
         400,
         () => beta_files_methods.uploadBetaFiles(
           config,
-          file: SdkUploadFile(utf8.encode(example.argument('file') as String), filename: 'mock.bin'),
+          file: SdkUploadFile(utf8.encode(example.argument('file') as String),
+              filename: 'mock.bin'),
           anthropicBeta: ['anthropic-beta'],
           anthropicWorkspaceId: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
           expiresInSeconds: 3600,

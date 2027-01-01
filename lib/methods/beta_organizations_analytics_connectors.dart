@@ -99,25 +99,42 @@ Future<BetaAnalyticsConnectorsResponse>
             'order': order
           },
           operationId: 'listBetaOrganizationsAnalyticsConnectors',
-          fromJsonRaw: (value) => BetaAnalyticsConnectorsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaAnalyticsConnectorsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '408': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '431': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '499': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '501': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '529': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '408': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '431': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '499': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '501': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '529': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -181,56 +198,52 @@ Future<BetaAnalyticsConnectorsResponse>
 ///   endpoint's sort column and to `desc` when `order_by` names a metric (a top-N
 ///   ranking). Applies to `order_by`, or to the endpoint's default sort field
 ///   when `order_by` is omitted.
-Stream<BetaAnalyticsConnectorActivity> listBetaOrganizationsAnalyticsConnectorsPaginated(
-  ClientConfig config,
-  {
-    String? date,
-    String? startingDate,
-    String? endingDate,
-    int? limit,
-    String? page,
-    List<ListBetaOrganizationsAnalyticsConnectorsGroupBy>? groupBy,
-    List<String>? filter,
-    String? orderBy,
-    String? order,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listBetaOrganizationsAnalyticsConnectorsPages(
-      config,
-      date: date,
-      startingDate: startingDate,
-      endingDate: endingDate,
-      limit: limit,
-      page: page,
-      groupBy: groupBy,
-      filter: filter,
-      orderBy: orderBy,
-      order: order,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<BetaAnalyticsConnectorActivity>
+    listBetaOrganizationsAnalyticsConnectorsPaginated(
+  ClientConfig config, {
+  String? date,
+  String? startingDate,
+  String? endingDate,
+  int? limit,
+  String? page,
+  List<ListBetaOrganizationsAnalyticsConnectorsGroupBy>? groupBy,
+  List<String>? filter,
+  String? orderBy,
+  String? order,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listBetaOrganizationsAnalyticsConnectorsPages(
+    config,
+    date: date,
+    startingDate: startingDate,
+    endingDate: endingDate,
+    limit: limit,
+    page: page,
+    groupBy: groupBy,
+    filter: filter,
+    orderBy: orderBy,
+    order: order,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listBetaOrganizationsAnalyticsConnectorsPaginated], each with the answer it came in.
-Stream<SdkPage<BetaAnalyticsConnectorsResponse, BetaAnalyticsConnectorActivity>> listBetaOrganizationsAnalyticsConnectorsPages(
-  ClientConfig config,
-  {
-    String? date,
-    String? startingDate,
-    String? endingDate,
-    int? limit,
-    String? page,
-    List<ListBetaOrganizationsAnalyticsConnectorsGroupBy>? groupBy,
-    List<String>? filter,
-    String? orderBy,
-    String? order,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<BetaAnalyticsConnectorsResponse, BetaAnalyticsConnectorActivity>>
+    listBetaOrganizationsAnalyticsConnectorsPages(
+  ClientConfig config, {
+  String? date,
+  String? startingDate,
+  String? endingDate,
+  int? limit,
+  String? page,
+  List<ListBetaOrganizationsAnalyticsConnectorsGroupBy>? groupBy,
+  List<String>? filter,
+  String? orderBy,
+  String? order,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await listBetaOrganizationsAnalyticsConnectors(

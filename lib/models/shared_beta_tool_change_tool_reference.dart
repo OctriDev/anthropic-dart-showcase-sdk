@@ -13,27 +13,38 @@ class BetaToolChangeToolReference implements SdkJsonModel {
 
   const BetaToolChangeToolReference({required this.name, required this.type});
 
-  BetaToolChangeToolReference Function({String name, BetaToolChangeToolReferenceType type}) get copyWith => _copyWith;
+  BetaToolChangeToolReference Function(
+      {String name,
+      BetaToolChangeToolReferenceType type}) get copyWith => _copyWith;
 
   BetaToolChangeToolReference _copyWith({
     Object? name = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaToolChangeToolReference(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaToolChangeToolReferenceType,
-  );
+  }) =>
+      BetaToolChangeToolReference(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaToolChangeToolReferenceType,
+      );
 
-  factory BetaToolChangeToolReference.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaToolChangeToolReference(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    type: sdkRequired<BetaToolChangeToolReferenceType>(
-      json['type'] != null ? BetaToolChangeToolReferenceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaToolChangeToolReference.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaToolChangeToolReference(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            type: sdkRequired<BetaToolChangeToolReferenceType>(
+              json['type'] != null
+                  ? BetaToolChangeToolReferenceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'type': type.toJson(),
-  };
+        'name': name,
+        'type': type.toJson(),
+      };
 }

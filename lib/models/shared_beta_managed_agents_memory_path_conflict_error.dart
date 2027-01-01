@@ -28,32 +28,48 @@ class BetaManagedAgentsMemoryPathConflictError implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? conflictingPath = sdkOmittedValue,
     Object? conflictingMemoryId = sdkOmittedValue,
-  }) => BetaManagedAgentsMemoryPathConflictError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsMemoryPathConflictErrorType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    conflictingPath: identical(conflictingPath, sdkOmittedValue) ? this.conflictingPath : conflictingPath as String?,
-    conflictingMemoryId: identical(
-      conflictingMemoryId,
-      sdkOmittedValue,
-    ) ? this.conflictingMemoryId : conflictingMemoryId as String?,
-  );
+  }) =>
+      BetaManagedAgentsMemoryPathConflictError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsMemoryPathConflictErrorType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        conflictingPath: identical(conflictingPath, sdkOmittedValue)
+            ? this.conflictingPath
+            : conflictingPath as String?,
+        conflictingMemoryId: identical(
+          conflictingMemoryId,
+          sdkOmittedValue,
+        )
+            ? this.conflictingMemoryId
+            : conflictingMemoryId as String?,
+      );
 
-  factory BetaManagedAgentsMemoryPathConflictError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsMemoryPathConflictError(
-    type: sdkRequired<BetaManagedAgentsMemoryPathConflictErrorType>(
-      json['type'] != null ? BetaManagedAgentsMemoryPathConflictErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    message: json['message'] as String?,
-    conflictingPath: json['conflicting_path'] as String?,
-    conflictingMemoryId: json['conflicting_memory_id'] as String?,
-  ), json);
+  factory BetaManagedAgentsMemoryPathConflictError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsMemoryPathConflictError(
+            type: sdkRequired<BetaManagedAgentsMemoryPathConflictErrorType>(
+              json['type'] != null
+                  ? BetaManagedAgentsMemoryPathConflictErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: json['message'] as String?,
+            conflictingPath: json['conflicting_path'] as String?,
+            conflictingMemoryId: json['conflicting_memory_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (message case final value?) 'message': value,
-    if (conflictingPath case final value?) 'conflicting_path': value,
-    if (conflictingMemoryId case final value?) 'conflicting_memory_id': value,
-  };
+        'type': type.toJson(),
+        if (message case final value?) 'message': value,
+        if (conflictingPath case final value?) 'conflicting_path': value,
+        if (conflictingMemoryId case final value?)
+          'conflicting_memory_id': value,
+      };
 }

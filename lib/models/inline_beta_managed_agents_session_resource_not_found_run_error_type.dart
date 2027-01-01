@@ -7,16 +7,23 @@ part of 'inline.dart';
 enum BetaManagedAgentsSessionResourceNotFoundRunErrorType {
   sessionResourceNotFoundError;
 
-  static BetaManagedAgentsSessionResourceNotFoundRunErrorType fromJson(String value) {
+  static BetaManagedAgentsSessionResourceNotFoundRunErrorType fromJson(
+      String value) {
     switch (value) {
-      case 'session_resource_not_found_error': return BetaManagedAgentsSessionResourceNotFoundRunErrorType.sessionResourceNotFoundError;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSessionResourceNotFoundRunErrorType: $value');
+      case 'session_resource_not_found_error':
+        return BetaManagedAgentsSessionResourceNotFoundRunErrorType
+            .sessionResourceNotFoundError;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionResourceNotFoundRunErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionResourceNotFoundRunErrorType.sessionResourceNotFoundError: return 'session_resource_not_found_error';
+      case BetaManagedAgentsSessionResourceNotFoundRunErrorType
+            .sessionResourceNotFoundError:
+        return 'session_resource_not_found_error';
     }
   }
 
@@ -29,14 +36,18 @@ enum BetaManagedAgentsSessionRetriesExhaustedType {
 
   static BetaManagedAgentsSessionRetriesExhaustedType fromJson(String value) {
     switch (value) {
-      case 'retries_exhausted': return BetaManagedAgentsSessionRetriesExhaustedType.retriesExhausted;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSessionRetriesExhaustedType: $value');
+      case 'retries_exhausted':
+        return BetaManagedAgentsSessionRetriesExhaustedType.retriesExhausted;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionRetriesExhaustedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionRetriesExhaustedType.retriesExhausted: return 'retries_exhausted';
+      case BetaManagedAgentsSessionRetriesExhaustedType.retriesExhausted:
+        return 'retries_exhausted';
     }
   }
 
@@ -49,14 +60,18 @@ enum BetaManagedAgentsSessionStatusIdleEventType {
 
   static BetaManagedAgentsSessionStatusIdleEventType fromJson(String value) {
     switch (value) {
-      case 'session.status_idle': return BetaManagedAgentsSessionStatusIdleEventType.sessionStatusIdle;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSessionStatusIdleEventType: $value');
+      case 'session.status_idle':
+        return BetaManagedAgentsSessionStatusIdleEventType.sessionStatusIdle;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionStatusIdleEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionStatusIdleEventType.sessionStatusIdle: return 'session.status_idle';
+      case BetaManagedAgentsSessionStatusIdleEventType.sessionStatusIdle:
+        return 'session.status_idle';
     }
   }
 
@@ -67,16 +82,23 @@ enum BetaManagedAgentsSessionStatusIdleEventType {
 enum BetaManagedAgentsSessionStatusRescheduledEventType {
   sessionStatusRescheduled;
 
-  static BetaManagedAgentsSessionStatusRescheduledEventType fromJson(String value) {
+  static BetaManagedAgentsSessionStatusRescheduledEventType fromJson(
+      String value) {
     switch (value) {
-      case 'session.status_rescheduled': return BetaManagedAgentsSessionStatusRescheduledEventType.sessionStatusRescheduled;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSessionStatusRescheduledEventType: $value');
+      case 'session.status_rescheduled':
+        return BetaManagedAgentsSessionStatusRescheduledEventType
+            .sessionStatusRescheduled;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionStatusRescheduledEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionStatusRescheduledEventType.sessionStatusRescheduled: return 'session.status_rescheduled';
+      case BetaManagedAgentsSessionStatusRescheduledEventType
+            .sessionStatusRescheduled:
+        return 'session.status_rescheduled';
     }
   }
 
@@ -89,14 +111,19 @@ enum BetaManagedAgentsSessionStatusRunningEventType {
 
   static BetaManagedAgentsSessionStatusRunningEventType fromJson(String value) {
     switch (value) {
-      case 'session.status_running': return BetaManagedAgentsSessionStatusRunningEventType.sessionStatusRunning;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSessionStatusRunningEventType: $value');
+      case 'session.status_running':
+        return BetaManagedAgentsSessionStatusRunningEventType
+            .sessionStatusRunning;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionStatusRunningEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionStatusRunningEventType.sessionStatusRunning: return 'session.status_running';
+      case BetaManagedAgentsSessionStatusRunningEventType.sessionStatusRunning:
+        return 'session.status_running';
     }
   }
 
@@ -107,16 +134,23 @@ enum BetaManagedAgentsSessionStatusRunningEventType {
 enum BetaManagedAgentsSessionStatusTerminatedEventType {
   sessionStatusTerminated;
 
-  static BetaManagedAgentsSessionStatusTerminatedEventType fromJson(String value) {
+  static BetaManagedAgentsSessionStatusTerminatedEventType fromJson(
+      String value) {
     switch (value) {
-      case 'session.status_terminated': return BetaManagedAgentsSessionStatusTerminatedEventType.sessionStatusTerminated;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSessionStatusTerminatedEventType: $value');
+      case 'session.status_terminated':
+        return BetaManagedAgentsSessionStatusTerminatedEventType
+            .sessionStatusTerminated;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionStatusTerminatedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionStatusTerminatedEventType.sessionStatusTerminated: return 'session.status_terminated';
+      case BetaManagedAgentsSessionStatusTerminatedEventType
+            .sessionStatusTerminated:
+        return 'session.status_terminated';
     }
   }
 
@@ -125,23 +159,27 @@ enum BetaManagedAgentsSessionStatusTerminatedEventType {
 }
 
 final class BetaManagedAgentsSessionThreadType {
-
   final String value;
 
   const BetaManagedAgentsSessionThreadType._(this.value);
 
-  factory BetaManagedAgentsSessionThreadType.fromJson(String value) => BetaManagedAgentsSessionThreadType._(value);
+  factory BetaManagedAgentsSessionThreadType.fromJson(String value) =>
+      BetaManagedAgentsSessionThreadType._(value);
 
-  static const sessionThread = BetaManagedAgentsSessionThreadType._('session_thread');
+  static const sessionThread =
+      BetaManagedAgentsSessionThreadType._('session_thread');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaManagedAgentsSessionThreadType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaManagedAgentsSessionThreadType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum BetaManagedAgentsSessionThreadAgentType {
@@ -149,14 +187,18 @@ enum BetaManagedAgentsSessionThreadAgentType {
 
   static BetaManagedAgentsSessionThreadAgentType fromJson(String value) {
     switch (value) {
-      case 'agent': return BetaManagedAgentsSessionThreadAgentType.agent;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSessionThreadAgentType: $value');
+      case 'agent':
+        return BetaManagedAgentsSessionThreadAgentType.agent;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionThreadAgentType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionThreadAgentType.agent: return 'agent';
+      case BetaManagedAgentsSessionThreadAgentType.agent:
+        return 'agent';
     }
   }
 
@@ -169,14 +211,19 @@ enum BetaManagedAgentsSessionThreadCreatedEventType {
 
   static BetaManagedAgentsSessionThreadCreatedEventType fromJson(String value) {
     switch (value) {
-      case 'session.thread_created': return BetaManagedAgentsSessionThreadCreatedEventType.sessionThreadCreated;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSessionThreadCreatedEventType: $value');
+      case 'session.thread_created':
+        return BetaManagedAgentsSessionThreadCreatedEventType
+            .sessionThreadCreated;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionThreadCreatedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionThreadCreatedEventType.sessionThreadCreated: return 'session.thread_created';
+      case BetaManagedAgentsSessionThreadCreatedEventType.sessionThreadCreated:
+        return 'session.thread_created';
     }
   }
 
@@ -187,16 +234,23 @@ enum BetaManagedAgentsSessionThreadCreatedEventType {
 enum BetaManagedAgentsSessionThreadStatusIdleEventType {
   sessionThreadStatusIdle;
 
-  static BetaManagedAgentsSessionThreadStatusIdleEventType fromJson(String value) {
+  static BetaManagedAgentsSessionThreadStatusIdleEventType fromJson(
+      String value) {
     switch (value) {
-      case 'session.thread_status_idle': return BetaManagedAgentsSessionThreadStatusIdleEventType.sessionThreadStatusIdle;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSessionThreadStatusIdleEventType: $value');
+      case 'session.thread_status_idle':
+        return BetaManagedAgentsSessionThreadStatusIdleEventType
+            .sessionThreadStatusIdle;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionThreadStatusIdleEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionThreadStatusIdleEventType.sessionThreadStatusIdle: return 'session.thread_status_idle';
+      case BetaManagedAgentsSessionThreadStatusIdleEventType
+            .sessionThreadStatusIdle:
+        return 'session.thread_status_idle';
     }
   }
 
@@ -207,16 +261,23 @@ enum BetaManagedAgentsSessionThreadStatusIdleEventType {
 enum BetaManagedAgentsSessionThreadStatusRescheduledEventType {
   sessionThreadStatusRescheduled;
 
-  static BetaManagedAgentsSessionThreadStatusRescheduledEventType fromJson(String value) {
+  static BetaManagedAgentsSessionThreadStatusRescheduledEventType fromJson(
+      String value) {
     switch (value) {
-      case 'session.thread_status_rescheduled': return BetaManagedAgentsSessionThreadStatusRescheduledEventType.sessionThreadStatusRescheduled;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSessionThreadStatusRescheduledEventType: $value');
+      case 'session.thread_status_rescheduled':
+        return BetaManagedAgentsSessionThreadStatusRescheduledEventType
+            .sessionThreadStatusRescheduled;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionThreadStatusRescheduledEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionThreadStatusRescheduledEventType.sessionThreadStatusRescheduled: return 'session.thread_status_rescheduled';
+      case BetaManagedAgentsSessionThreadStatusRescheduledEventType
+            .sessionThreadStatusRescheduled:
+        return 'session.thread_status_rescheduled';
     }
   }
 
@@ -227,16 +288,23 @@ enum BetaManagedAgentsSessionThreadStatusRescheduledEventType {
 enum BetaManagedAgentsSessionThreadStatusRunningEventType {
   sessionThreadStatusRunning;
 
-  static BetaManagedAgentsSessionThreadStatusRunningEventType fromJson(String value) {
+  static BetaManagedAgentsSessionThreadStatusRunningEventType fromJson(
+      String value) {
     switch (value) {
-      case 'session.thread_status_running': return BetaManagedAgentsSessionThreadStatusRunningEventType.sessionThreadStatusRunning;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSessionThreadStatusRunningEventType: $value');
+      case 'session.thread_status_running':
+        return BetaManagedAgentsSessionThreadStatusRunningEventType
+            .sessionThreadStatusRunning;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionThreadStatusRunningEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionThreadStatusRunningEventType.sessionThreadStatusRunning: return 'session.thread_status_running';
+      case BetaManagedAgentsSessionThreadStatusRunningEventType
+            .sessionThreadStatusRunning:
+        return 'session.thread_status_running';
     }
   }
 
@@ -247,16 +315,23 @@ enum BetaManagedAgentsSessionThreadStatusRunningEventType {
 enum BetaManagedAgentsSessionThreadStatusTerminatedEventType {
   sessionThreadStatusTerminated;
 
-  static BetaManagedAgentsSessionThreadStatusTerminatedEventType fromJson(String value) {
+  static BetaManagedAgentsSessionThreadStatusTerminatedEventType fromJson(
+      String value) {
     switch (value) {
-      case 'session.thread_status_terminated': return BetaManagedAgentsSessionThreadStatusTerminatedEventType.sessionThreadStatusTerminated;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSessionThreadStatusTerminatedEventType: $value');
+      case 'session.thread_status_terminated':
+        return BetaManagedAgentsSessionThreadStatusTerminatedEventType
+            .sessionThreadStatusTerminated;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionThreadStatusTerminatedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionThreadStatusTerminatedEventType.sessionThreadStatusTerminated: return 'session.thread_status_terminated';
+      case BetaManagedAgentsSessionThreadStatusTerminatedEventType
+            .sessionThreadStatusTerminated:
+        return 'session.thread_status_terminated';
     }
   }
 
@@ -269,14 +344,18 @@ enum BetaManagedAgentsSessionUpdatedEventType {
 
   static BetaManagedAgentsSessionUpdatedEventType fromJson(String value) {
     switch (value) {
-      case 'session.updated': return BetaManagedAgentsSessionUpdatedEventType.sessionUpdated;
-      default: throw ArgumentError('Unknown BetaManagedAgentsSessionUpdatedEventType: $value');
+      case 'session.updated':
+        return BetaManagedAgentsSessionUpdatedEventType.sessionUpdated;
+      default:
+        throw ArgumentError(
+            'Unknown BetaManagedAgentsSessionUpdatedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaManagedAgentsSessionUpdatedEventType.sessionUpdated: return 'session.updated';
+      case BetaManagedAgentsSessionUpdatedEventType.sessionUpdated:
+        return 'session.updated';
     }
   }
 

@@ -6,11 +6,14 @@ part of 'shared_create.dart';
 sealed class CreateMessageParamsSystem extends SdkUnion {
   const CreateMessageParamsSystem();
   factory CreateMessageParamsSystem.fromJson(Object? json) {
-    if (json is String) { return CreateMessageParamsSystemString(json); }
+    if (json is String) {
+      return CreateMessageParamsSystemString(json);
+    }
     if (json is List) {
-      return CreateMessageParamsSystemList(
-        json.map((item) => RequestTextBlock.fromJson(item as Map<String, dynamic>)).toList()
-      );
+      return CreateMessageParamsSystemList(json
+          .map(
+              (item) => RequestTextBlock.fromJson(item as Map<String, dynamic>))
+          .toList());
     }
     throw FormatException("No variant matched for CreateMessageParamsSystem");
   }
@@ -19,11 +22,13 @@ sealed class CreateMessageParamsSystem extends SdkUnion {
 final class CreateMessageParamsSystemString extends CreateMessageParamsSystem {
   final String value;
   const CreateMessageParamsSystemString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class CreateMessageParamsSystemList extends CreateMessageParamsSystem {
   final List<RequestTextBlock> value;
   const CreateMessageParamsSystemList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

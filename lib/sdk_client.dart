@@ -25,7 +25,8 @@ const _operationServers = <String, String>{};
 
 // Paths start with `/`, so a base URL's trailing slash is trimmed rather than doubled.
 String _requestBaseUrl(ClientConfig cfg, String operationId) =>
-    (cfg.baseUrl ?? _operationServers[operationId] ?? SdkConfig.defaultBaseUrl).replaceFirst(RegExp(r'/+$'), '');
+    (cfg.baseUrl ?? _operationServers[operationId] ?? SdkConfig.defaultBaseUrl)
+        .replaceFirst(RegExp(r'/+$'), '');
 
 // The body flag that switches an operation's response to a stream: the stream
 // method sends it, the plain method drops it (its decoder cannot read events).
@@ -47,7 +48,8 @@ const _bracketFormFields = <String, Set<String>>{};
 Object? _withNulls(Object? body, RequestOptions? options) {
   final names = options?.nullFields ?? const <String>{};
   if (names.isEmpty) return body;
-  final fields = body is Map ? body.cast<String, Object?>() : const <String, Object?>{};
+  final fields =
+      body is Map ? body.cast<String, Object?>() : const <String, Object?>{};
   for (final name in names) {
     if (!identical(fields[name], sdkOmittedValue)) {
       throw SdkValidationError(
@@ -61,14 +63,20 @@ Object? _withNulls(Object? body, RequestOptions? options) {
 }
 
 /// [body] with its stream flag set for a stream call, or dropped for a plain one.
-Object? _withStreamSelector(Object? body, String operationId, String contentType) {
+Object? _withStreamSelector(
+    Object? body, String operationId, String contentType) {
   final selector = _streamSelectors[operationId];
-  if (selector == null || body == null || identical(body, sdkOmittedValue) || body is List<int>) {
+  if (selector == null ||
+      body == null ||
+      identical(body, sdkOmittedValue) ||
+      body is List<int>) {
     return body;
   }
   final (name, value, streaming) = selector;
   final wire = _formFields(body) ??
-      (contentType.contains('json') ? jsonDecode(SdkUtils.encodeJson(body)) : null);
+      (contentType.contains('json')
+          ? jsonDecode(SdkUtils.encodeJson(body))
+          : null);
   if (wire is! Map<String, Object?>) return body;
   final fields = Map<String, Object?>.of(wire);
   if (streaming) {
@@ -78,6 +86,7 @@ Object? _withStreamSelector(Object? body, String operationId, String contentType
   }
   return fields;
 }
+
 const _jsonSequenceMediaTypes = {
   'application/x-ndjson',
   'application/ndjson',
@@ -94,8 +103,9 @@ const _jsonSequenceMediaTypes = {
 String _encodeJsonBody(Object body, String contentType, String operationId) {
   final mediaType = contentType.split(';').first.trim().toLowerCase();
   if (body is String && !mediaType.contains('json')) return body;
-  final fields =
-      mediaType == 'application/x-www-form-urlencoded' ? _formFields(body) : null;
+  final fields = mediaType == 'application/x-www-form-urlencoded'
+      ? _formFields(body)
+      : null;
   if (fields != null) {
     return _encodeFormBody(fields, _bracketFormFields[operationId] ?? const {});
   }
@@ -109,13 +119,15 @@ String _encodeJsonBody(Object body, String contentType, String operationId) {
       .join();
 }
 
-String _encodeFormBody(Map<Object?, Object?> fields, Set<String> bracketFields) {
+String _encodeFormBody(
+    Map<Object?, Object?> fields, Set<String> bracketFields) {
   final pairs = <String>[];
   fields.forEach((key, value) {
     if (identical(value, sdkOmittedValue)) return;
     if (bracketFields.contains(key)) {
       for (final (name, text) in SdkUtils.bracketPairs('$key', value)) {
-        pairs.add('${Uri.encodeQueryComponent(name)}=${Uri.encodeQueryComponent(text)}');
+        pairs.add(
+            '${Uri.encodeQueryComponent(name)}=${Uri.encodeQueryComponent(text)}');
       }
       return;
     }
@@ -188,17 +200,18 @@ Future<SdkResponse<T>> sdkRequest<T>(
   final cfg = config ?? SdkConfig.getConfig();
   final retry = options?.retry ?? cfg.retry ?? RetryConfig();
   final idem = cfg.idempotency ?? IdempotencyConfig();
-  final timeout = options?.timeout ?? cfg.timeout ?? const Duration(seconds: 30);
+  final timeout =
+      options?.timeout ?? cfg.timeout ?? const Duration(seconds: 30);
   final rng = Random();
   final upperMethod = method.toUpperCase();
 
   var (url, foreign) = _requestTarget(cfg, operationId, path);
 
   // Pre-resolve auth (OAuth2 fetch happens here, once per request).
-  final authResolved = foreign ? _AuthResolved({}, {}) : await _resolveAuth(cfg, operationId);
-  final mergedQuery = authResolved.query.isEmpty
-      ? query
-      : {...?query, ...authResolved.query};
+  final authResolved =
+      foreign ? _AuthResolved({}, {}) : await _resolveAuth(cfg, operationId);
+  final mergedQuery =
+      authResolved.query.isEmpty ? query : {...?query, ...authResolved.query};
   url = _withQuery(url, mergedQuery);
 
   // Raw binary bodies (e.g. application/octet-stream) are sent verbatim;
@@ -206,7 +219,8 @@ Future<SdkResponse<T>> sdkRequest<T>(
   // else is JSON-encoded.
   List<int>? bodyBytes;
   String? bodyString;
-  body = _withStreamSelector(_withNulls(body, options), operationId, contentType);
+  body =
+      _withStreamSelector(_withNulls(body, options), operationId, contentType);
   if (identical(body, sdkOmittedValue)) {
     // No request body.
   } else if (_formFields(body) case final fields?
@@ -222,7 +236,8 @@ Future<SdkResponse<T>> sdkRequest<T>(
   }
 
   // One idempotency key per logical request — reused across retries.
-  final idempotencyKey = _resolveIdempotencyKey(options, extraHeaders, idem, upperMethod, rng);
+  final idempotencyKey =
+      _resolveIdempotencyKey(options, extraHeaders, idem, upperMethod, rng);
 
   // Compose middleware around the terminal HTTP handler.
   SdkNext dispatch = _composeMiddleware(cfg.middleware, (req) async {
@@ -242,7 +257,8 @@ Future<SdkResponse<T>> sdkRequest<T>(
       headers['content-type'] = contentType;
     }
     if (idempotencyKey != null) {
-      headers.removeWhere((name, _) => name.toLowerCase() == idem.headerName.toLowerCase());
+      headers.removeWhere(
+          (name, _) => name.toLowerCase() == idem.headerName.toLowerCase());
       headers[idem.headerName] = idempotencyKey;
     }
 
@@ -327,7 +343,8 @@ Future<SdkResponse<T>> sdkRequest<T>(
   }
 
   if (lastError != null) {
-    throw _logError(cfg, upperMethod, path, operationId, SdkNetworkError(lastError));
+    throw _logError(
+        cfg, upperMethod, path, operationId, SdkNetworkError(lastError));
   }
   throw _logError(
     cfg,
@@ -376,7 +393,8 @@ T _decodeSdkResponse<T>(
   }
 }
 
-void _raiseErrorEnvelope(SdkRawResponse raw, Object? decoded, String operationId) {
+void _raiseErrorEnvelope(
+    SdkRawResponse raw, Object? decoded, String operationId) {
   final envelope = _errorEnvelopes[operationId];
   if (envelope == null || decoded is! Map) return;
   final (field, equals, code) = envelope;
@@ -396,7 +414,8 @@ T sdkDecode<T>(T Function() decode) {
   try {
     return decode();
   } on SdkValidationError catch (error) {
-    throw SdkResponseDecodeError(error.message, statusCode: 200, field: error.field);
+    throw SdkResponseDecodeError(error.message,
+        statusCode: 200, field: error.field);
   } on SdkError {
     rethrow;
   } catch (error) {
@@ -610,7 +629,9 @@ List<int> _encodeMultipart(Map<String, Object?> fields, String boundary) {
       value = SdkUploadFile(value.value, filename: key);
     } else if (value is SdkUnion) {
       value = value.toJson();
-      if (value is! Map && value is! Iterable && contentType == 'application/json') {
+      if (value is! Map &&
+          value is! Iterable &&
+          contentType == 'application/json') {
         contentType = null;
       }
     }
@@ -635,7 +656,9 @@ List<int> _encodeMultipart(Map<String, Object?> fields, String boundary) {
     } else {
       final wireValue = SdkUtils.toJsonValue(value);
       payload = utf8.encode(
-        wireValue is bool ? (wireValue ? 'true' : 'false') : wireValue.toString(),
+        wireValue is bool
+            ? (wireValue ? 'true' : 'false')
+            : wireValue.toString(),
       );
     }
     out.add(utf8.encode('$disposition\r\n'));
@@ -646,6 +669,7 @@ List<int> _encodeMultipart(Map<String, Object?> fields, String boundary) {
     out.add(payload);
     out.add(utf8.encode('\r\n'));
   }
+
   fields.forEach(append);
   out.add(utf8.encode('--$boundary--\r\n'));
   return out.takeBytes();
@@ -663,7 +687,8 @@ Future<List<int>> _readBytes(Stream<List<int>> source) async {
 /// Writes [source] to [file], which appears once it is complete and not at all
 /// when that fails.
 Future<void> _saveBytes(Stream<List<int>> source, File file) async {
-  final partial = File('${file.path}.part-${DateTime.now().microsecondsSinceEpoch}');
+  final partial =
+      File('${file.path}.part-${DateTime.now().microsecondsSinceEpoch}');
   try {
     final sink = partial.openWrite();
     try {
@@ -680,7 +705,8 @@ Future<void> _saveBytes(Stream<List<int>> source, File file) async {
   }
 }
 
-Future<SdkRawResponse> _coreTransport(SdkRequest req, Duration timeout, File? file) async {
+Future<SdkRawResponse> _coreTransport(
+    SdkRequest req, Duration timeout, File? file) async {
   final stopwatch = Stopwatch()..start();
   final client = HttpClient();
   client.connectionTimeout = timeout;
@@ -693,12 +719,14 @@ Future<SdkRawResponse> _coreTransport(SdkRequest req, Duration timeout, File? fi
       req.bodyBytes ?? (req.body != null ? utf8.encode(req.body!) : null),
       timeout,
     );
-    final saves = file != null && resp.statusCode >= 200 && resp.statusCode < 300;
+    final saves =
+        file != null && resp.statusCode >= 200 && resp.statusCode < 300;
     // A download to a file may take longer than one answer; its silence is limited.
     if (saves) {
       await _saveBytes(resp.timeout(timeout), file);
     }
-    final respBody = saves ? const <int>[] : await _readBytes(resp).timeout(timeout);
+    final respBody =
+        saves ? const <int>[] : await _readBytes(resp).timeout(timeout);
     stopwatch.stop();
     final respHeaders = _flatHeaders(resp);
     return SdkRawResponse(
@@ -726,17 +754,26 @@ const _maxRedirects = 5;
 // The headers and query parameters the API's security schemes send a credential
 // in. They go to the API's own origin (scheme, host and port) and to no other,
 // also when a redirect or a next-page link names one.
-const _credentialHeaders = {'authorization', 'proxy-authorization', 'cookie', 'x-api-key'};
+const _credentialHeaders = {
+  'authorization',
+  'proxy-authorization',
+  'cookie',
+  'x-api-key'
+};
 const _credentialQuery = <String>{};
 
 bool _sameOrigin(
   Uri left,
   Uri right,
-) => left.scheme == right.scheme && left.host == right.host && left.port == right.port;
+) =>
+    left.scheme == right.scheme &&
+    left.host == right.host &&
+    left.port == right.port;
 
 Map<String, String> _withoutCredentialHeaders(Map<String, String> headers) => {
       for (final entry in headers.entries)
-        if (!_credentialHeaders.contains(entry.key.toLowerCase())) entry.key: entry.value,
+        if (!_credentialHeaders.contains(entry.key.toLowerCase()))
+          entry.key: entry.value,
     };
 
 /// [url] with [query] behind the one its path may have. Values that are null are
@@ -751,16 +788,19 @@ String _withQuery(String url, Map<String, dynamic>? query) {
 String _withoutCredentialQuery(String url) {
   final start = url.indexOf('?');
   if (start < 0) return url;
-  final kept = url
-      .substring(start + 1)
-      .split('&')
-      .where((pair) => pair.isNotEmpty && !_credentialQuery.contains(Uri.decodeQueryComponent(pair.split('=').first)));
-  return kept.isEmpty ? url.substring(0, start) : '${url.substring(0, start)}?${kept.join('&')}';
+  final kept = url.substring(start + 1).split('&').where((pair) =>
+      pair.isNotEmpty &&
+      !_credentialQuery
+          .contains(Uri.decodeQueryComponent(pair.split('=').first)));
+  return kept.isEmpty
+      ? url.substring(0, start)
+      : '${url.substring(0, start)}?${kept.join('&')}';
 }
 
 /// The URL of [path], and whether it is a link the API returned (a next page)
 /// that leaves its origin, which gets no credential.
-(String, bool) _requestTarget(ClientConfig cfg, String operationId, String path) {
+(String, bool) _requestTarget(
+    ClientConfig cfg, String operationId, String path) {
   final baseUrl = _requestBaseUrl(cfg, operationId);
   // Absolute URLs (url-style pagination follow links) bypass baseUrl.
   if (!path.startsWith('http://') && !path.startsWith('https://')) {
@@ -784,7 +824,9 @@ Future<(HttpClientResponse, Uri)> _sendFollowing(
   var resp = await _send(client, method, url, headers, body, timeout);
   for (var hops = 0; hops < _maxRedirects; hops++) {
     final location = resp.headers.value(HttpHeaders.locationHeader);
-    if (!_redirectStatuses.contains(resp.statusCode) || location == null || location.isEmpty) {
+    if (!_redirectStatuses.contains(resp.statusCode) ||
+        location == null ||
+        location.isEmpty) {
       break;
     }
     var target = url.resolve(location);
@@ -797,12 +839,15 @@ Future<(HttpClientResponse, Uri)> _sendFollowing(
     }
     // A 303 asks for a GET; a 301 or 302 turns only a POST into one.
     if ((resp.statusCode == 303 && method != 'GET' && method != 'HEAD') ||
-        ((resp.statusCode == 301 || resp.statusCode == 302) && method == 'POST')) {
+        ((resp.statusCode == 301 || resp.statusCode == 302) &&
+            method == 'POST')) {
       method = 'GET';
       body = null;
       headers = {
         for (final entry in headers.entries)
-          if (!const {'content-type', 'content-length'}.contains(entry.key.toLowerCase())) entry.key: entry.value,
+          if (!const {'content-type', 'content-length'}
+              .contains(entry.key.toLowerCase()))
+            entry.key: entry.value,
       };
     }
     await resp.drain<void>();
@@ -825,7 +870,8 @@ Future<HttpClientResponse> _send(
   httpReq.followRedirects = false;
   headers.forEach((name, value) => _setHeader(httpReq.headers, name, value));
   if (body != null) {
-    httpReq.headers.set(HttpHeaders.contentLengthHeader, body.length.toString());
+    httpReq.headers
+        .set(HttpHeaders.contentLengthHeader, body.length.toString());
     httpReq.add(body);
   }
   return httpReq.close().timeout(timeout);
@@ -887,7 +933,8 @@ void _applyDefaultHeaders(Map<String, String> headers) {
   }
 }
 
-Map<String, String> _authHeadersFor(ClientConfig cfg, Map<String, String> resolved) {
+Map<String, String> _authHeadersFor(
+    ClientConfig cfg, Map<String, String> resolved) {
   final headers = <String, String>{};
   cfg.auth?.headers?.forEach((k, v) => headers[k] = v);
   resolved.forEach((k, v) => headers[k] = v);
@@ -911,252 +958,743 @@ class _AuthResolved {
   final Map<String, dynamic> query;
   _AuthResolved(this.headers, this.query);
 }
+
 const _selectedOperationSecurity = <String, List<List<String>>>{
-  "createMessages": [<String>["ApiKeyAuth"]],
-  "createMessagesStream": [<String>["ApiKeyAuth"]],
-  "createCompletions": [<String>["ApiKeyAuth"]],
-  "listModels": [<String>["ApiKeyAuth"]],
-  "retrieveModels": [<String>["ApiKeyAuth"]],
-  "createMessagesBatches": [<String>["ApiKeyAuth"]],
-  "listMessagesBatches": [<String>["ApiKeyAuth"]],
-  "retrieveMessagesBatches": [<String>["ApiKeyAuth"]],
-  "deleteMessagesBatches": [<String>["ApiKeyAuth"]],
-  "cancelMessagesBatches": [<String>["ApiKeyAuth"]],
-  "resultsMessagesBatches": [<String>["ApiKeyAuth"]],
-  "countMessagesTokens": [<String>["ApiKeyAuth"]],
-  "uploadFiles": [<String>["ApiKeyAuth"]],
-  "listFiles": [<String>["ApiKeyAuth"]],
-  "retrieveFiles": [<String>["ApiKeyAuth"]],
-  "deleteFiles": [<String>["ApiKeyAuth"]],
-  "downloadFiles": [<String>["ApiKeyAuth"]],
-  "createSkills": [<String>["ApiKeyAuth"]],
-  "listSkills": [<String>["ApiKeyAuth"]],
-  "retrieveSkills": [<String>["ApiKeyAuth"]],
-  "deleteSkills": [<String>["ApiKeyAuth"]],
-  "createSkillsVersions": [<String>["ApiKeyAuth"]],
-  "listSkillsVersions": [<String>["ApiKeyAuth"]],
-  "retrieveSkillsVersions": [<String>["ApiKeyAuth"]],
-  "deleteSkillsVersions": [<String>["ApiKeyAuth"]],
-  "createBetaMessages": [<String>["ApiKeyAuth"]],
-  "listBetaModels": [<String>["ApiKeyAuth"]],
-  "retrieveBetaModels": [<String>["ApiKeyAuth"]],
-  "createBetaMessagesBatches": [<String>["ApiKeyAuth"]],
-  "listBetaMessagesBatches": [<String>["ApiKeyAuth"]],
-  "retrieveBetaMessagesBatches": [<String>["ApiKeyAuth"]],
-  "deleteBetaMessagesBatches": [<String>["ApiKeyAuth"]],
-  "cancelBetaMessagesBatches": [<String>["ApiKeyAuth"]],
-  "resultsBetaMessagesBatches": [<String>["ApiKeyAuth"]],
-  "countBetaMessagesTokens": [<String>["ApiKeyAuth"]],
-  "uploadBetaFiles": [<String>["ApiKeyAuth"]],
-  "listBetaFiles": [<String>["ApiKeyAuth"]],
-  "retrieveBetaFiles": [<String>["ApiKeyAuth"]],
-  "deleteBetaFiles": [<String>["ApiKeyAuth"]],
-  "downloadBetaFiles": [<String>["ApiKeyAuth"]],
-  "createBetaSkills": [<String>["ApiKeyAuth"]],
-  "listBetaSkills": [<String>["ApiKeyAuth"]],
-  "retrieveBetaSkills": [<String>["ApiKeyAuth"]],
-  "deleteBetaSkills": [<String>["ApiKeyAuth"]],
-  "createBetaSkillsVersions": [<String>["ApiKeyAuth"]],
-  "listBetaSkillsVersions": [<String>["ApiKeyAuth"]],
-  "retrieveBetaSkillsVersions": [<String>["ApiKeyAuth"]],
-  "deleteBetaSkillsVersions": [<String>["ApiKeyAuth"]],
-  "downloadBetaSkillsVersions": [<String>["ApiKeyAuth"]],
-  "createBetaEnvironments": [<String>["ApiKeyAuth"]],
-  "listBetaEnvironments": [<String>["ApiKeyAuth"]],
-  "retrieveBetaEnvironments": [<String>["ApiKeyAuth"]],
-  "updateBetaEnvironments": [<String>["ApiKeyAuth"]],
-  "deleteBetaEnvironments": [<String>["ApiKeyAuth"]],
-  "archiveBetaEnvironments": [<String>["ApiKeyAuth"]],
-  "retrieveBetaEnvironmentsWorkStats": [<String>["ApiKeyAuth"]],
-  "pollBetaEnvironmentsWork": [<String>["ApiKeyAuth"]],
-  "ackBetaEnvironmentsWork": [<String>["ApiKeyAuth"]],
-  "heartbeatBetaEnvironmentsWork": [<String>["ApiKeyAuth"]],
-  "stopBetaEnvironmentsWork": [<String>["ApiKeyAuth"]],
-  "retrieveBetaEnvironmentsWork": [<String>["ApiKeyAuth"]],
-  "updateBetaEnvironmentsWork": [<String>["ApiKeyAuth"]],
-  "listBetaEnvironmentsWork": [<String>["ApiKeyAuth"]],
-  "createBetaSessions": [<String>["ApiKeyAuth"]],
-  "listBetaSessions": [<String>["ApiKeyAuth"]],
-  "retrieveBetaSessions": [<String>["ApiKeyAuth"]],
-  "updateBetaSessions": [<String>["ApiKeyAuth"]],
-  "deleteBetaSessions": [<String>["ApiKeyAuth"]],
-  "listBetaSessionsEvents": [<String>["ApiKeyAuth"]],
-  "createBetaSessionsEvents": [<String>["ApiKeyAuth"]],
-  "streamBetaSessionsEvents": [<String>["ApiKeyAuth"]],
-  "archiveBetaSessions": [<String>["ApiKeyAuth"]],
-  "listBetaSessionsThreads": [<String>["ApiKeyAuth"]],
-  "retrieveBetaSessionsThreads": [<String>["ApiKeyAuth"]],
-  "listBetaSessionsThreadsEvents": [<String>["ApiKeyAuth"]],
-  "streamBetaSessionsThreads": [<String>["ApiKeyAuth"]],
-  "archiveBetaSessionsThreads": [<String>["ApiKeyAuth"]],
-  "listBetaSessionsResources": [<String>["ApiKeyAuth"]],
-  "createBetaSessionsResources": [<String>["ApiKeyAuth"]],
-  "retrieveBetaSessionsResources": [<String>["ApiKeyAuth"]],
-  "deleteBetaSessionsResources": [<String>["ApiKeyAuth"]],
-  "updateBetaSessionsResources": [<String>["ApiKeyAuth"]],
-  "createBetaAgents": [<String>["ApiKeyAuth"]],
-  "listBetaAgents": [<String>["ApiKeyAuth"]],
-  "retrieveBetaAgents": [<String>["ApiKeyAuth"]],
-  "updateBetaAgents": [<String>["ApiKeyAuth"]],
-  "archiveBetaAgents": [<String>["ApiKeyAuth"]],
-  "listBetaAgentsVersions": [<String>["ApiKeyAuth"]],
-  "createBetaDeployments": [<String>["ApiKeyAuth"]],
-  "listBetaDeployments": [<String>["ApiKeyAuth"]],
-  "retrieveBetaDeployments": [<String>["ApiKeyAuth"]],
-  "updateBetaDeployments": [<String>["ApiKeyAuth"]],
-  "archiveBetaDeployments": [<String>["ApiKeyAuth"]],
-  "pauseBetaDeployments": [<String>["ApiKeyAuth"]],
-  "unpauseBetaDeployments": [<String>["ApiKeyAuth"]],
-  "runBetaDeployments": [<String>["ApiKeyAuth"]],
-  "listBetaDeploymentRuns": [<String>["ApiKeyAuth"]],
-  "retrieveBetaDeploymentRuns": [<String>["ApiKeyAuth"]],
-  "createBetaVaults": [<String>["ApiKeyAuth"]],
-  "listBetaVaults": [<String>["ApiKeyAuth"]],
-  "retrieveBetaVaults": [<String>["ApiKeyAuth"]],
-  "updateBetaVaults": [<String>["ApiKeyAuth"]],
-  "deleteBetaVaults": [<String>["ApiKeyAuth"]],
-  "archiveBetaVaults": [<String>["ApiKeyAuth"]],
-  "createBetaVaultsCredentials": [<String>["ApiKeyAuth"]],
-  "listBetaVaultsCredentials": [<String>["ApiKeyAuth"]],
-  "retrieveBetaVaultsCredentials": [<String>["ApiKeyAuth"]],
-  "updateBetaVaultsCredentials": [<String>["ApiKeyAuth"]],
-  "deleteBetaVaultsCredentials": [<String>["ApiKeyAuth"]],
-  "archiveBetaVaultsCredentials": [<String>["ApiKeyAuth"]],
-  "validateBetaVaultsCredentialsMcpOauth": [<String>["ApiKeyAuth"]],
-  "createBetaMemoryStoresMemories": [<String>["ApiKeyAuth"]],
-  "listBetaMemoryStoresMemories": [<String>["ApiKeyAuth"]],
-  "retrieveBetaMemoryStoresMemories": [<String>["ApiKeyAuth"]],
-  "updateBetaMemoryStoresMemories": [<String>["ApiKeyAuth"]],
-  "deleteBetaMemoryStoresMemories": [<String>["ApiKeyAuth"]],
-  "listBetaMemoryStoresMemoryVersions": [<String>["ApiKeyAuth"]],
-  "retrieveBetaMemoryStoresMemoryVersions": [<String>["ApiKeyAuth"]],
-  "redactBetaMemoryStoresMemoryVersions": [<String>["ApiKeyAuth"]],
-  "createBetaMemoryStores": [<String>["ApiKeyAuth"]],
-  "listBetaMemoryStores": [<String>["ApiKeyAuth"]],
-  "retrieveBetaMemoryStores": [<String>["ApiKeyAuth"]],
-  "updateBetaMemoryStores": [<String>["ApiKeyAuth"]],
-  "deleteBetaMemoryStores": [<String>["ApiKeyAuth"]],
-  "archiveBetaMemoryStores": [<String>["ApiKeyAuth"]],
-  "createBetaUserProfiles": [<String>["ApiKeyAuth"]],
-  "listBetaUserProfiles": [<String>["ApiKeyAuth"]],
-  "retrieveBetaUserProfiles": [<String>["ApiKeyAuth"]],
-  "updateBetaUserProfiles": [<String>["ApiKeyAuth"]],
-  "createBetaUserProfilesEnrollmentUrl": [<String>["ApiKeyAuth"]],
-  "createBetaTunnels": [<String>["ApiKeyAuth"]],
-  "listBetaTunnels": [<String>["ApiKeyAuth"]],
-  "retrieveBetaTunnels": [<String>["ApiKeyAuth"]],
-  "archiveBetaTunnels": [<String>["ApiKeyAuth"]],
-  "revealBetaTunnelsToken": [<String>["ApiKeyAuth"]],
-  "rotateBetaTunnelsToken": [<String>["ApiKeyAuth"]],
-  "createBetaTunnelsCertificates": [<String>["ApiKeyAuth"]],
-  "listBetaTunnelsCertificates": [<String>["ApiKeyAuth"]],
-  "retrieveBetaTunnelsCertificates": [<String>["ApiKeyAuth"]],
-  "archiveBetaTunnelsCertificates": [<String>["ApiKeyAuth"]],
-  "createBetaDreams": [<String>["ApiKeyAuth"]],
-  "listBetaDreams": [<String>["ApiKeyAuth"]],
-  "retrieveBetaDreams": [<String>["ApiKeyAuth"]],
-  "cancelBetaDreams": [<String>["ApiKeyAuth"]],
-  "archiveBetaDreams": [<String>["ApiKeyAuth"]],
-  "createBetaOrganizationsInvites": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsInvites": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsInvites": [<String>["ApiKeyAuth"]],
-  "deleteBetaOrganizationsInvites": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsUsers": [<String>["ApiKeyAuth"]],
-  "updateBetaOrganizationsUsers": [<String>["ApiKeyAuth"]],
-  "deleteBetaOrganizationsUsers": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsUsers": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsWorkspaces": [<String>["ApiKeyAuth"]],
-  "updateBetaOrganizationsWorkspaces": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsWorkspaces": [<String>["ApiKeyAuth"]],
-  "createBetaOrganizationsWorkspaces": [<String>["ApiKeyAuth"]],
-  "archiveBetaOrganizationsWorkspaces": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsWorkspacesMembers": [<String>["ApiKeyAuth"]],
-  "updateBetaOrganizationsWorkspacesMembers": [<String>["ApiKeyAuth"]],
-  "deleteBetaOrganizationsWorkspacesMembers": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsWorkspacesMembers": [<String>["ApiKeyAuth"]],
-  "createBetaOrganizationsWorkspacesMembers": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsApiKeys": [<String>["ApiKeyAuth"]],
-  "updateBetaOrganizationsApiKeys": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsApiKeys": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsUsageReportMessages": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsUsageReportClaudeCode": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsCostReport": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsMe": [<String>["ApiKeyAuth"]],
-  "createBetaOrganizationsExternalKeys": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsExternalKeys": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsExternalKeys": [<String>["ApiKeyAuth"]],
-  "updateBetaOrganizationsExternalKeys": [<String>["ApiKeyAuth"]],
-  "deleteBetaOrganizationsExternalKeys": [<String>["ApiKeyAuth"]],
-  "validateBetaOrganizationsExternalKeys": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsComplianceSettings": [<String>["ApiKeyAuth"]],
-  "createBetaOrganizationsComplianceSettings": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsRateLimits": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsWorkspacesRateLimits": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsSpendLimitsEffective": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsSpendLimits": [<String>["ApiKeyAuth"]],
-  "deleteBetaOrganizationsSpendLimits": [<String>["ApiKeyAuth"]],
-  "createBetaOrganizationsSpendLimits": [<String>["ApiKeyAuth"]],
-  "createBetaOrganizationsServiceAccounts": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsServiceAccounts": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsServiceAccounts": [<String>["ApiKeyAuth"]],
-  "updateBetaOrganizationsServiceAccounts": [<String>["ApiKeyAuth"]],
-  "archiveBetaOrganizationsServiceAccounts": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsWorkspacesServiceAccounts": [<String>["ApiKeyAuth"]],
-  "createBetaOrganizationsWorkspacesServiceAccounts": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsWorkspacesServiceAccounts": [<String>["ApiKeyAuth"]],
-  "updateBetaOrganizationsWorkspacesServiceAccounts": [<String>["ApiKeyAuth"]],
-  "deleteBetaOrganizationsWorkspacesServiceAccounts": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsServiceAccountsWorkspaces": [<String>["ApiKeyAuth"]],
-  "createBetaOrganizationsServiceAccountsWorkspaces": [<String>["ApiKeyAuth"]],
-  "deleteBetaOrganizationsServiceAccountsWorkspaces": [<String>["ApiKeyAuth"]],
-  "createBetaOrganizationsFederationIssuers": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsFederationIssuers": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsFederationIssuers": [<String>["ApiKeyAuth"]],
-  "updateBetaOrganizationsFederationIssuers": [<String>["ApiKeyAuth"]],
-  "archiveBetaOrganizationsFederationIssuers": [<String>["ApiKeyAuth"]],
-  "createBetaOrganizationsFederationRules": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsFederationRules": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsFederationRules": [<String>["ApiKeyAuth"]],
-  "updateBetaOrganizationsFederationRules": [<String>["ApiKeyAuth"]],
-  "archiveBetaOrganizationsFederationRules": [<String>["ApiKeyAuth"]],
-  "createBetaOrganizationsFederationRulesWorkspaces": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsFederationRulesWorkspaces": [<String>["ApiKeyAuth"]],
-  "deleteBetaOrganizationsFederationRulesWorkspaces": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsSpendLimitIncreaseRequests": [<String>["ApiKeyAuth"]],
-  "denyBetaOrganizationsSpendLimitIncreaseRequests": [<String>["ApiKeyAuth"]],
-  "approveBetaOrganizationsSpendLimitIncreaseRequests": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsSpendLimitIncreaseRequests": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsTunnels": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsTunnels": [<String>["ApiKeyAuth"]],
-  "archiveBetaOrganizationsTunnels": [<String>["ApiKeyAuth"]],
-  "revealBetaOrganizationsTunnelsToken": [<String>["ApiKeyAuth"]],
-  "rotateBetaOrganizationsTunnelsToken": [<String>["ApiKeyAuth"]],
-  "createBetaOrganizationsTunnelsCertificates": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsTunnelsCertificates": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsTunnelsCertificates": [<String>["ApiKeyAuth"]],
-  "archiveBetaOrganizationsTunnelsCertificates": [<String>["ApiKeyAuth"]],
-  "createBetaOrganizationsRbacGroups": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsRbacGroups": [<String>["ApiKeyAuth"]],
-  "updateBetaOrganizationsRbacGroups": [<String>["ApiKeyAuth"]],
-  "deleteBetaOrganizationsRbacGroups": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsRbacGroups": [<String>["ApiKeyAuth"]],
-  "deleteBetaOrganizationsRbacGroupsMembers": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsRbacGroupsMembers": [<String>["ApiKeyAuth"]],
-  "createBetaOrganizationsRbacGroupsMembers": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsRbacRoles": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsRbacRoles": [<String>["ApiKeyAuth"]],
-  "permissionsBetaOrganizationsRbacRoles": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsAnalyticsUserUsageReport": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsAnalyticsUserCostReport": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsAnalyticsUsageReport": [<String>["ApiKeyAuth"]],
-  "retrieveBetaOrganizationsAnalyticsCostReport": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsAnalyticsSummaries": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsAnalyticsUsers": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsAnalyticsAppsChatProjects": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsAnalyticsSkills": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsAnalyticsConnectors": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationAnalyticsPlugins": [<String>["ApiKeyAuth"]],
-  "listBetaOrganizationsAnalyticsArtifacts": [<String>["ApiKeyAuth"]],
+  "createMessages": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createMessagesStream": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createCompletions": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listModels": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveModels": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createMessagesBatches": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listMessagesBatches": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveMessagesBatches": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteMessagesBatches": [
+    <String>["ApiKeyAuth"]
+  ],
+  "cancelMessagesBatches": [
+    <String>["ApiKeyAuth"]
+  ],
+  "resultsMessagesBatches": [
+    <String>["ApiKeyAuth"]
+  ],
+  "countMessagesTokens": [
+    <String>["ApiKeyAuth"]
+  ],
+  "uploadFiles": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listFiles": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveFiles": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteFiles": [
+    <String>["ApiKeyAuth"]
+  ],
+  "downloadFiles": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createSkills": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listSkills": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveSkills": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteSkills": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createSkillsVersions": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listSkillsVersions": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveSkillsVersions": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteSkillsVersions": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaMessages": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaModels": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaModels": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaMessagesBatches": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaMessagesBatches": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaMessagesBatches": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteBetaMessagesBatches": [
+    <String>["ApiKeyAuth"]
+  ],
+  "cancelBetaMessagesBatches": [
+    <String>["ApiKeyAuth"]
+  ],
+  "resultsBetaMessagesBatches": [
+    <String>["ApiKeyAuth"]
+  ],
+  "countBetaMessagesTokens": [
+    <String>["ApiKeyAuth"]
+  ],
+  "uploadBetaFiles": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaFiles": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaFiles": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteBetaFiles": [
+    <String>["ApiKeyAuth"]
+  ],
+  "downloadBetaFiles": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaSkills": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaSkills": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaSkills": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteBetaSkills": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaSkillsVersions": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaSkillsVersions": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaSkillsVersions": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteBetaSkillsVersions": [
+    <String>["ApiKeyAuth"]
+  ],
+  "downloadBetaSkillsVersions": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaEnvironments": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaEnvironments": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaEnvironments": [
+    <String>["ApiKeyAuth"]
+  ],
+  "updateBetaEnvironments": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteBetaEnvironments": [
+    <String>["ApiKeyAuth"]
+  ],
+  "archiveBetaEnvironments": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaEnvironmentsWorkStats": [
+    <String>["ApiKeyAuth"]
+  ],
+  "pollBetaEnvironmentsWork": [
+    <String>["ApiKeyAuth"]
+  ],
+  "ackBetaEnvironmentsWork": [
+    <String>["ApiKeyAuth"]
+  ],
+  "heartbeatBetaEnvironmentsWork": [
+    <String>["ApiKeyAuth"]
+  ],
+  "stopBetaEnvironmentsWork": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaEnvironmentsWork": [
+    <String>["ApiKeyAuth"]
+  ],
+  "updateBetaEnvironmentsWork": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaEnvironmentsWork": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaSessions": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaSessions": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaSessions": [
+    <String>["ApiKeyAuth"]
+  ],
+  "updateBetaSessions": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteBetaSessions": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaSessionsEvents": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaSessionsEvents": [
+    <String>["ApiKeyAuth"]
+  ],
+  "streamBetaSessionsEvents": [
+    <String>["ApiKeyAuth"]
+  ],
+  "archiveBetaSessions": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaSessionsThreads": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaSessionsThreads": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaSessionsThreadsEvents": [
+    <String>["ApiKeyAuth"]
+  ],
+  "streamBetaSessionsThreads": [
+    <String>["ApiKeyAuth"]
+  ],
+  "archiveBetaSessionsThreads": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaSessionsResources": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaSessionsResources": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaSessionsResources": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteBetaSessionsResources": [
+    <String>["ApiKeyAuth"]
+  ],
+  "updateBetaSessionsResources": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaAgents": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaAgents": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaAgents": [
+    <String>["ApiKeyAuth"]
+  ],
+  "updateBetaAgents": [
+    <String>["ApiKeyAuth"]
+  ],
+  "archiveBetaAgents": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaAgentsVersions": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaDeployments": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaDeployments": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaDeployments": [
+    <String>["ApiKeyAuth"]
+  ],
+  "updateBetaDeployments": [
+    <String>["ApiKeyAuth"]
+  ],
+  "archiveBetaDeployments": [
+    <String>["ApiKeyAuth"]
+  ],
+  "pauseBetaDeployments": [
+    <String>["ApiKeyAuth"]
+  ],
+  "unpauseBetaDeployments": [
+    <String>["ApiKeyAuth"]
+  ],
+  "runBetaDeployments": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaDeploymentRuns": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaDeploymentRuns": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaVaults": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaVaults": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaVaults": [
+    <String>["ApiKeyAuth"]
+  ],
+  "updateBetaVaults": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteBetaVaults": [
+    <String>["ApiKeyAuth"]
+  ],
+  "archiveBetaVaults": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaVaultsCredentials": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaVaultsCredentials": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaVaultsCredentials": [
+    <String>["ApiKeyAuth"]
+  ],
+  "updateBetaVaultsCredentials": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteBetaVaultsCredentials": [
+    <String>["ApiKeyAuth"]
+  ],
+  "archiveBetaVaultsCredentials": [
+    <String>["ApiKeyAuth"]
+  ],
+  "validateBetaVaultsCredentialsMcpOauth": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaMemoryStoresMemories": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaMemoryStoresMemories": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaMemoryStoresMemories": [
+    <String>["ApiKeyAuth"]
+  ],
+  "updateBetaMemoryStoresMemories": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteBetaMemoryStoresMemories": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaMemoryStoresMemoryVersions": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaMemoryStoresMemoryVersions": [
+    <String>["ApiKeyAuth"]
+  ],
+  "redactBetaMemoryStoresMemoryVersions": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaMemoryStores": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaMemoryStores": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaMemoryStores": [
+    <String>["ApiKeyAuth"]
+  ],
+  "updateBetaMemoryStores": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteBetaMemoryStores": [
+    <String>["ApiKeyAuth"]
+  ],
+  "archiveBetaMemoryStores": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaUserProfiles": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaUserProfiles": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaUserProfiles": [
+    <String>["ApiKeyAuth"]
+  ],
+  "updateBetaUserProfiles": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaUserProfilesEnrollmentUrl": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaTunnels": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaTunnels": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaTunnels": [
+    <String>["ApiKeyAuth"]
+  ],
+  "archiveBetaTunnels": [
+    <String>["ApiKeyAuth"]
+  ],
+  "revealBetaTunnelsToken": [
+    <String>["ApiKeyAuth"]
+  ],
+  "rotateBetaTunnelsToken": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaTunnelsCertificates": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaTunnelsCertificates": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaTunnelsCertificates": [
+    <String>["ApiKeyAuth"]
+  ],
+  "archiveBetaTunnelsCertificates": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaDreams": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaDreams": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaDreams": [
+    <String>["ApiKeyAuth"]
+  ],
+  "cancelBetaDreams": [
+    <String>["ApiKeyAuth"]
+  ],
+  "archiveBetaDreams": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaOrganizationsInvites": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsInvites": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsInvites": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteBetaOrganizationsInvites": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsUsers": [
+    <String>["ApiKeyAuth"]
+  ],
+  "updateBetaOrganizationsUsers": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteBetaOrganizationsUsers": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsUsers": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsWorkspaces": [
+    <String>["ApiKeyAuth"]
+  ],
+  "updateBetaOrganizationsWorkspaces": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsWorkspaces": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaOrganizationsWorkspaces": [
+    <String>["ApiKeyAuth"]
+  ],
+  "archiveBetaOrganizationsWorkspaces": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsWorkspacesMembers": [
+    <String>["ApiKeyAuth"]
+  ],
+  "updateBetaOrganizationsWorkspacesMembers": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteBetaOrganizationsWorkspacesMembers": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsWorkspacesMembers": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaOrganizationsWorkspacesMembers": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsApiKeys": [
+    <String>["ApiKeyAuth"]
+  ],
+  "updateBetaOrganizationsApiKeys": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsApiKeys": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsUsageReportMessages": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsUsageReportClaudeCode": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsCostReport": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsMe": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaOrganizationsExternalKeys": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsExternalKeys": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsExternalKeys": [
+    <String>["ApiKeyAuth"]
+  ],
+  "updateBetaOrganizationsExternalKeys": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteBetaOrganizationsExternalKeys": [
+    <String>["ApiKeyAuth"]
+  ],
+  "validateBetaOrganizationsExternalKeys": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsComplianceSettings": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaOrganizationsComplianceSettings": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsRateLimits": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsWorkspacesRateLimits": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsSpendLimitsEffective": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsSpendLimits": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteBetaOrganizationsSpendLimits": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaOrganizationsSpendLimits": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaOrganizationsServiceAccounts": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsServiceAccounts": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsServiceAccounts": [
+    <String>["ApiKeyAuth"]
+  ],
+  "updateBetaOrganizationsServiceAccounts": [
+    <String>["ApiKeyAuth"]
+  ],
+  "archiveBetaOrganizationsServiceAccounts": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsWorkspacesServiceAccounts": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaOrganizationsWorkspacesServiceAccounts": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsWorkspacesServiceAccounts": [
+    <String>["ApiKeyAuth"]
+  ],
+  "updateBetaOrganizationsWorkspacesServiceAccounts": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteBetaOrganizationsWorkspacesServiceAccounts": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsServiceAccountsWorkspaces": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaOrganizationsServiceAccountsWorkspaces": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteBetaOrganizationsServiceAccountsWorkspaces": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaOrganizationsFederationIssuers": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsFederationIssuers": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsFederationIssuers": [
+    <String>["ApiKeyAuth"]
+  ],
+  "updateBetaOrganizationsFederationIssuers": [
+    <String>["ApiKeyAuth"]
+  ],
+  "archiveBetaOrganizationsFederationIssuers": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaOrganizationsFederationRules": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsFederationRules": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsFederationRules": [
+    <String>["ApiKeyAuth"]
+  ],
+  "updateBetaOrganizationsFederationRules": [
+    <String>["ApiKeyAuth"]
+  ],
+  "archiveBetaOrganizationsFederationRules": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaOrganizationsFederationRulesWorkspaces": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsFederationRulesWorkspaces": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteBetaOrganizationsFederationRulesWorkspaces": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsSpendLimitIncreaseRequests": [
+    <String>["ApiKeyAuth"]
+  ],
+  "denyBetaOrganizationsSpendLimitIncreaseRequests": [
+    <String>["ApiKeyAuth"]
+  ],
+  "approveBetaOrganizationsSpendLimitIncreaseRequests": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsSpendLimitIncreaseRequests": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsTunnels": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsTunnels": [
+    <String>["ApiKeyAuth"]
+  ],
+  "archiveBetaOrganizationsTunnels": [
+    <String>["ApiKeyAuth"]
+  ],
+  "revealBetaOrganizationsTunnelsToken": [
+    <String>["ApiKeyAuth"]
+  ],
+  "rotateBetaOrganizationsTunnelsToken": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaOrganizationsTunnelsCertificates": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsTunnelsCertificates": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsTunnelsCertificates": [
+    <String>["ApiKeyAuth"]
+  ],
+  "archiveBetaOrganizationsTunnelsCertificates": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaOrganizationsRbacGroups": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsRbacGroups": [
+    <String>["ApiKeyAuth"]
+  ],
+  "updateBetaOrganizationsRbacGroups": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteBetaOrganizationsRbacGroups": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsRbacGroups": [
+    <String>["ApiKeyAuth"]
+  ],
+  "deleteBetaOrganizationsRbacGroupsMembers": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsRbacGroupsMembers": [
+    <String>["ApiKeyAuth"]
+  ],
+  "createBetaOrganizationsRbacGroupsMembers": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsRbacRoles": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsRbacRoles": [
+    <String>["ApiKeyAuth"]
+  ],
+  "permissionsBetaOrganizationsRbacRoles": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsAnalyticsUserUsageReport": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsAnalyticsUserCostReport": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsAnalyticsUsageReport": [
+    <String>["ApiKeyAuth"]
+  ],
+  "retrieveBetaOrganizationsAnalyticsCostReport": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsAnalyticsSummaries": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsAnalyticsUsers": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsAnalyticsAppsChatProjects": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsAnalyticsSkills": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsAnalyticsConnectors": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationAnalyticsPlugins": [
+    <String>["ApiKeyAuth"]
+  ],
+  "listBetaOrganizationsAnalyticsArtifacts": [
+    <String>["ApiKeyAuth"]
+  ],
 };
 
 bool _isSelectedScheme(String name) {
@@ -1288,7 +1826,8 @@ class SdkStreamEvent {
   final String? id;
   final int? retry;
 
-  const SdkStreamEvent({required this.event, required this.data, this.id, this.retry});
+  const SdkStreamEvent(
+      {required this.event, required this.data, this.id, this.retry});
 }
 
 /// The text of an SSE event declared as a plain string. A JSON string literal
@@ -1328,19 +1867,21 @@ Stream<SdkStreamEvent> sdkStream(
   Map<String, Object? Function(Object?)> errors = const {},
 }) async* {
   final cfg = config ?? SdkConfig.getConfig();
-  final timeout = options?.timeout ?? cfg.timeout ?? const Duration(seconds: 30);
+  final timeout =
+      options?.timeout ?? cfg.timeout ?? const Duration(seconds: 30);
   var (url, foreign) = _requestTarget(cfg, operationId, path);
 
-  final authResolved = foreign ? _AuthResolved({}, {}) : await _resolveAuth(cfg, operationId);
-  final mergedQuery = authResolved.query.isEmpty
-      ? query
-      : {...?query, ...authResolved.query};
+  final authResolved =
+      foreign ? _AuthResolved({}, {}) : await _resolveAuth(cfg, operationId);
+  final mergedQuery =
+      authResolved.query.isEmpty ? query : {...?query, ...authResolved.query};
   url = _withQuery(url, mergedQuery);
 
   // Use the same body encoder as unary requests so multipart streams receive a
   // real boundary and binary bodies remain byte-faithful.
   List<int>? outBytes;
-  body = _withStreamSelector(_withNulls(body, options), operationId, contentType);
+  body =
+      _withStreamSelector(_withNulls(body, options), operationId, contentType);
   if (identical(body, sdkOmittedValue)) {
     // No request body.
   } else if (_formFields(body) case final fields?
@@ -1370,7 +1911,8 @@ Stream<SdkStreamEvent> sdkStream(
   client.connectionTimeout = timeout;
   try {
     // The timeout limits the wait for the answer to start, not a silence in it.
-    final (resp, _) = await _sendFollowing(client, method, Uri.parse(url), headers, outBytes, timeout);
+    final (resp, _) = await _sendFollowing(
+        client, method, Uri.parse(url), headers, outBytes, timeout);
     if (resp.statusCode < 200 || resp.statusCode >= 300) {
       final body = await _readBytes(resp);
       final respHeaders = _flatHeaders(resp);
@@ -1386,7 +1928,8 @@ Stream<SdkStreamEvent> sdkStream(
     // event parser would read as no events at all.
     final answerType = resp.headers.value(HttpHeaders.contentTypeHeader) ?? '';
     final mediaType = answerType.split(';').first.trim().toLowerCase();
-    if (streamFormat == 'sse' && (mediaType == 'application/json' || mediaType.endsWith('+json'))) {
+    if (streamFormat == 'sse' &&
+        (mediaType == 'application/json' || mediaType.endsWith('+json'))) {
       final body = await _readBytes(resp);
       final respHeaders = _flatHeaders(resp);
       throw SdkResponseDecodeError(
@@ -1409,7 +1952,8 @@ Stream<SdkStreamEvent> sdkStream(
     }
 
     if (streamFormat == 'ndjson') {
-      await for (final line in resp.transform(utf8.decoder).transform(const LineSplitter())) {
+      await for (final line
+          in resp.transform(utf8.decoder).transform(const LineSplitter())) {
         if (line.trim().isNotEmpty) {
           // A JSON text sequence record also starts with RS.
           yield SdkStreamEvent(
@@ -1458,13 +2002,15 @@ Stream<SdkStreamEvent> sdkStream(
 
 /// What [event] holds. An event named `error` ends the stream, unless the API
 /// declares a model for it. With [errorFrames], so does one that holds an `error` object.
-T sdkEventValue<T>(SdkStreamEvent event, T Function() read, {bool errorFrames = false}) {
+T sdkEventValue<T>(SdkStreamEvent event, T Function() read,
+    {bool errorFrames = false}) {
   final data = event.data;
   if (!errorFrames || data is! Map || data['error'] is! Map) {
     if (event.event != 'error') return read();
     try {
       final declared = read();
-      if (declared is SdkJsonModel || (declared is SdkUnion && !declared.isUnknown)) {
+      if (declared is SdkJsonModel ||
+          (declared is SdkUnion && !declared.isUnknown)) {
         return declared;
       }
     } on SdkResponseDecodeError {

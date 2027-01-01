@@ -10,36 +10,47 @@ class BetaServerToolCaller implements SdkJsonModel {
 
   const BetaServerToolCaller({required this.toolId, required this.type});
 
-  BetaServerToolCaller Function({String toolId, BetaServerToolCallerType type}) get copyWith => _copyWith;
+  BetaServerToolCaller Function({String toolId, BetaServerToolCallerType type})
+      get copyWith => _copyWith;
 
   BetaServerToolCaller _copyWith({
     Object? toolId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaServerToolCaller(
-    toolId: identical(toolId, sdkOmittedValue) ? this.toolId : toolId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaServerToolCallerType,
-  );
+  }) =>
+      BetaServerToolCaller(
+        toolId:
+            identical(toolId, sdkOmittedValue) ? this.toolId : toolId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaServerToolCallerType,
+      );
 
-  factory BetaServerToolCaller.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaServerToolCaller(
-    toolId: sdkRequired<String>(json['tool_id'] as String?, 'tool_id'),
-    type: sdkRequired<BetaServerToolCallerType>(
-      json['type'] != null ? BetaServerToolCallerType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaServerToolCaller.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaServerToolCaller(
+            toolId: sdkRequired<String>(json['tool_id'] as String?, 'tool_id'),
+            type: sdkRequired<BetaServerToolCallerType>(
+              json['type'] != null
+                  ? BetaServerToolCallerType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'tool_id': toolId,
-    'type': type.toJson(),
-  };
+        'tool_id': toolId,
+        'type': type.toJson(),
+      };
 }
 
 class BetaServerToolCaller20260120 implements SdkJsonModel {
   final String toolId;
   final BetaServerToolCaller20260120Type type;
 
-  const BetaServerToolCaller20260120({required this.toolId, required this.type});
+  const BetaServerToolCaller20260120(
+      {required this.toolId, required this.type});
 
   BetaServerToolCaller20260120 Function({
     String toolId,
@@ -49,58 +60,82 @@ class BetaServerToolCaller20260120 implements SdkJsonModel {
   BetaServerToolCaller20260120 _copyWith({
     Object? toolId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaServerToolCaller20260120(
-    toolId: identical(toolId, sdkOmittedValue) ? this.toolId : toolId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaServerToolCaller20260120Type,
-  );
+  }) =>
+      BetaServerToolCaller20260120(
+        toolId:
+            identical(toolId, sdkOmittedValue) ? this.toolId : toolId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaServerToolCaller20260120Type,
+      );
 
   factory BetaServerToolCaller20260120.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaServerToolCaller20260120(
-    toolId: sdkRequired<String>(json['tool_id'] as String?, 'tool_id'),
-    type: sdkRequired<BetaServerToolCaller20260120Type>(
-      json['type'] != null ? BetaServerToolCaller20260120Type.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaServerToolCaller20260120(
+            toolId: sdkRequired<String>(json['tool_id'] as String?, 'tool_id'),
+            type: sdkRequired<BetaServerToolCaller20260120Type>(
+              json['type'] != null
+                  ? BetaServerToolCaller20260120Type.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'tool_id': toolId,
-    'type': type.toJson(),
-  };
+        'tool_id': toolId,
+        'type': type.toJson(),
+      };
 }
 
 class BetaServerToolUsage implements SdkJsonModel {
   /// The number of web fetch tool requests.
   final int webFetchRequests;
+
   /// The number of web search tool requests.
   final int webSearchRequests;
 
-  const BetaServerToolUsage({required this.webFetchRequests, required this.webSearchRequests});
+  const BetaServerToolUsage(
+      {required this.webFetchRequests, required this.webSearchRequests});
 
-  BetaServerToolUsage Function({int webFetchRequests, int webSearchRequests}) get copyWith => _copyWith;
+  BetaServerToolUsage Function({int webFetchRequests, int webSearchRequests})
+      get copyWith => _copyWith;
 
   BetaServerToolUsage _copyWith({
     Object? webFetchRequests = sdkOmittedValue,
     Object? webSearchRequests = sdkOmittedValue,
-  }) => BetaServerToolUsage(
-    webFetchRequests: identical(webFetchRequests, sdkOmittedValue) ? this.webFetchRequests : webFetchRequests as int,
-    webSearchRequests: identical(
-      webSearchRequests,
-      sdkOmittedValue,
-    ) ? this.webSearchRequests : webSearchRequests as int,
-  );
+  }) =>
+      BetaServerToolUsage(
+        webFetchRequests: identical(webFetchRequests, sdkOmittedValue)
+            ? this.webFetchRequests
+            : webFetchRequests as int,
+        webSearchRequests: identical(
+          webSearchRequests,
+          sdkOmittedValue,
+        )
+            ? this.webSearchRequests
+            : webSearchRequests as int,
+      );
 
-  factory BetaServerToolUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaServerToolUsage(
-    webFetchRequests: sdkRequired<int>((json['web_fetch_requests'] as num?)?.toInt(), 'web_fetch_requests'),
-    webSearchRequests: sdkRequired<int>((json['web_search_requests'] as num?)?.toInt(), 'web_search_requests'),
-  ), json);
+  factory BetaServerToolUsage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaServerToolUsage(
+            webFetchRequests: sdkRequired<int>(
+                (json['web_fetch_requests'] as num?)?.toInt(),
+                'web_fetch_requests'),
+            webSearchRequests: sdkRequired<int>(
+                (json['web_search_requests'] as num?)?.toInt(),
+                'web_search_requests'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'web_fetch_requests': webFetchRequests,
-    'web_search_requests': webSearchRequests,
-  };
+        'web_fetch_requests': webFetchRequests,
+        'web_search_requests': webSearchRequests,
+      };
 }
 
 class BetaServerToolUse implements SdkJsonModel {
@@ -111,19 +146,27 @@ class BetaServerToolUse implements SdkJsonModel {
 
   BetaServerToolUse Function({int webSearchRequests}) get copyWith => _copyWith;
 
-  BetaServerToolUse _copyWith({Object? webSearchRequests = sdkOmittedValue}) => BetaServerToolUse(
-    webSearchRequests: identical(
-      webSearchRequests,
-      sdkOmittedValue,
-    ) ? this.webSearchRequests : webSearchRequests as int,
-  );
+  BetaServerToolUse _copyWith({Object? webSearchRequests = sdkOmittedValue}) =>
+      BetaServerToolUse(
+        webSearchRequests: identical(
+          webSearchRequests,
+          sdkOmittedValue,
+        )
+            ? this.webSearchRequests
+            : webSearchRequests as int,
+      );
 
-  factory BetaServerToolUse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaServerToolUse(
-    webSearchRequests: sdkRequired<int>((json['web_search_requests'] as num?)?.toInt(), 'web_search_requests'),
-  ), json);
+  factory BetaServerToolUse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaServerToolUse(
+            webSearchRequests: sdkRequired<int>(
+                (json['web_search_requests'] as num?)?.toInt(),
+                'web_search_requests'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'web_search_requests': webSearchRequests,
-  };
+        'web_search_requests': webSearchRequests,
+      };
 }

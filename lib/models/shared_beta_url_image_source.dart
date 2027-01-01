@@ -9,24 +9,34 @@ class BetaURLImageSource implements SdkJsonModel {
 
   const BetaURLImageSource({required this.type, required this.url});
 
-  BetaURLImageSource Function({BetaURLImageSourceType type, String url}) get copyWith => _copyWith;
+  BetaURLImageSource Function({BetaURLImageSourceType type, String url})
+      get copyWith => _copyWith;
 
-  BetaURLImageSource _copyWith({Object? type = sdkOmittedValue, Object? url = sdkOmittedValue}) => BetaURLImageSource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaURLImageSourceType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  BetaURLImageSource _copyWith(
+          {Object? type = sdkOmittedValue, Object? url = sdkOmittedValue}) =>
+      BetaURLImageSource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaURLImageSourceType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory BetaURLImageSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaURLImageSource(
-    type: sdkRequired<BetaURLImageSourceType>(
-      json['type'] != null ? BetaURLImageSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory BetaURLImageSource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaURLImageSource(
+            type: sdkRequired<BetaURLImageSourceType>(
+              json['type'] != null
+                  ? BetaURLImageSourceType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'url': url,
-  };
+        'type': type.toJson(),
+        'url': url,
+      };
 }

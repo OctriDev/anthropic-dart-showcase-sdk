@@ -6,12 +6,16 @@ part of 'shared_beta_managed_agents.dart';
 /// Emitted when an outcome evaluation cycle begins.
 class BetaManagedAgentsSpanOutcomeEvaluationStartEvent implements SdkJsonModel {
   final BetaManagedAgentsSpanOutcomeEvaluationStartEventType type;
+
   /// Unique identifier for this event.
   final String id;
+
   /// Timestamp when outcome evaluation started.
   final String processedAt;
+
   /// 0-indexed revision cycle. 0 is the first evaluation; 1 is the re-evaluation after the first revision; etc.
   final int iteration;
+
   /// The `outc_` ID of the outcome being evaluated.
   final String outcomeId;
 
@@ -37,34 +41,51 @@ class BetaManagedAgentsSpanOutcomeEvaluationStartEvent implements SdkJsonModel {
     Object? processedAt = sdkOmittedValue,
     Object? iteration = sdkOmittedValue,
     Object? outcomeId = sdkOmittedValue,
-  }) => BetaManagedAgentsSpanOutcomeEvaluationStartEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaManagedAgentsSpanOutcomeEvaluationStartEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    processedAt: identical(processedAt, sdkOmittedValue) ? this.processedAt : processedAt as String,
-    iteration: identical(iteration, sdkOmittedValue) ? this.iteration : iteration as int,
-    outcomeId: identical(outcomeId, sdkOmittedValue) ? this.outcomeId : outcomeId as String,
-  );
+  }) =>
+      BetaManagedAgentsSpanOutcomeEvaluationStartEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaManagedAgentsSpanOutcomeEvaluationStartEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        processedAt: identical(processedAt, sdkOmittedValue)
+            ? this.processedAt
+            : processedAt as String,
+        iteration: identical(iteration, sdkOmittedValue)
+            ? this.iteration
+            : iteration as int,
+        outcomeId: identical(outcomeId, sdkOmittedValue)
+            ? this.outcomeId
+            : outcomeId as String,
+      );
 
-  factory BetaManagedAgentsSpanOutcomeEvaluationStartEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaManagedAgentsSpanOutcomeEvaluationStartEvent(
-    type: sdkRequired<BetaManagedAgentsSpanOutcomeEvaluationStartEventType>(
-      json['type'] != null
-        ? BetaManagedAgentsSpanOutcomeEvaluationStartEventType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    processedAt: sdkRequired<String>(json['processed_at'] as String?, 'processed_at'),
-    iteration: sdkRequired<int>((json['iteration'] as num?)?.toInt(), 'iteration'),
-    outcomeId: sdkRequired<String>(json['outcome_id'] as String?, 'outcome_id'),
-  ), json);
+  factory BetaManagedAgentsSpanOutcomeEvaluationStartEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaManagedAgentsSpanOutcomeEvaluationStartEvent(
+            type: sdkRequired<
+                BetaManagedAgentsSpanOutcomeEvaluationStartEventType>(
+              json['type'] != null
+                  ? BetaManagedAgentsSpanOutcomeEvaluationStartEventType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            processedAt: sdkRequired<String>(
+                json['processed_at'] as String?, 'processed_at'),
+            iteration: sdkRequired<int>(
+                (json['iteration'] as num?)?.toInt(), 'iteration'),
+            outcomeId: sdkRequired<String>(
+                json['outcome_id'] as String?, 'outcome_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'processed_at': processedAt,
-    'iteration': iteration,
-    'outcome_id': outcomeId,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'processed_at': processedAt,
+        'iteration': iteration,
+        'outcome_id': outcomeId,
+      };
 }
