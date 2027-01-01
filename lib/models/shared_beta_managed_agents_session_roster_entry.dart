@@ -3,30 +3,16 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsSessionRosterEntry extends SdkUnion {
   const BetaManagedAgentsSessionRosterEntry();
   factory BetaManagedAgentsSessionRosterEntry.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsSessionThreadAgent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsSessionRosterEntryThreadAgent(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsAdvisor.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsSessionRosterEntryAdvisor(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsSessionRosterEntry>(json, [
+        () => BetaManagedAgentsSessionRosterEntryThreadAgent(BetaManagedAgentsSessionThreadAgent.fromJson(json)),
+        () => BetaManagedAgentsSessionRosterEntryAdvisor(BetaManagedAgentsAdvisor.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsSessionRosterEntryThreadAgent(
-        BetaManagedAgentsSessionThreadAgent.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsSessionRosterEntryAdvisor(
-        BetaManagedAgentsAdvisor.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (json is Map<String, dynamic> && json["type"] is String && !const {"agent", "advisor"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsSessionRosterEntry(json);
     }

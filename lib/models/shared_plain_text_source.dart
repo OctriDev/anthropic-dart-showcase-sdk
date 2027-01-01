@@ -3,14 +3,9 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Typed representation of the `PlainTextSource` API schema.
 class PlainTextSource implements SdkJsonModel {
-  /// Required `string` value serialized in the `data` wire field.
   final String data;
-  /// Required `string` value serialized in the `media_type` wire field.
   final PlainTextSourceMediaType mediaType;
-  /// Required `string` value serialized in the `type` wire field.
   final PlainTextSourceType type;
 
   const PlainTextSource({required this.data, required this.mediaType, required this.type});

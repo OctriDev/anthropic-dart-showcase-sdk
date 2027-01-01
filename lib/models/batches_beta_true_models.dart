@@ -3,8 +3,6 @@
 
 part of 'batches_beta_true.dart';
 
-// batches_beta_true domain models
-/// Typed representation of the `BetaCreateMessageBatchParams` API schema.
 class BetaCreateMessageBatchParams implements SdkJsonModel {
   /// List of requests for prompt completion. Each is an individual request to create a Message.
   final List<BetaMessageBatchIndividualRequestParams> requests;
@@ -38,9 +36,7 @@ class BetaCreateMessageBatchParams implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaListResponse_MessageBatch_` API schema.
 class BetaListResponseMessageBatch implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaMessageBatch> data;
   /// First ID in the `data` list. Can be used as the `before_id` for the previous page.
   final String? firstId;
@@ -95,7 +91,6 @@ class BetaListResponseMessageBatch implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaMessageBatchIndividualRequestParams` API schema.
 class BetaMessageBatchIndividualRequestParams implements SdkJsonModel {
   /// Developer-provided ID created for each request in a Message Batch. Useful for matching results to requests, as
   /// results may be given out of request order.

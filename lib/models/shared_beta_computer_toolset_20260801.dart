@@ -3,7 +3,6 @@
 
 part of 'shared_beta_computer.dart';
 
-// shared_beta_computer domain models
 sealed class BetaComputerToolset20260801CacheControl extends SdkUnion {
   const BetaComputerToolset20260801CacheControl();
   factory BetaComputerToolset20260801CacheControl.fromJson(Object? json) {
@@ -47,7 +46,6 @@ class BetaComputerToolset20260801 implements SdkJsonModel {
   /// Sparse per-member overrides, keyed by member name. Absent, null, and {} are equivalent; a member's defaults apply
   /// wherever its key is absent.
   final BetaComputerToolsetConfigs? configs;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaComputerToolset20260801Type type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

@@ -3,7 +3,6 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
 /// Token usage for a compaction iteration.
 class BetaCompactionIterationUsage implements SdkJsonModel {
   /// Breakdown of cached tokens by TTL

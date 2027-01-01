@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// The run was started manually by creating a session directly against the deployment.
 class BetaManagedAgentsManualTriggerContext implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsManualTriggerContextType type;
 
   const BetaManagedAgentsManualTriggerContext({required this.type});

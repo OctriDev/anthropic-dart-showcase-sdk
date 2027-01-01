@@ -3,7 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
 sealed class MetadataUserId extends SdkUnion {
   const MetadataUserId();
   factory MetadataUserId.fromJson(Object? json) {
@@ -18,7 +17,6 @@ final class MetadataUserIdString extends MetadataUserId {
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `Metadata` API schema.
 class Metadata implements SdkJsonModel {
   /// An external identifier for the user who is associated with the request.
   /// This should be a uuid, hash value, or other opaque identifier. Anthropic may use this id to help detect abuse. Do

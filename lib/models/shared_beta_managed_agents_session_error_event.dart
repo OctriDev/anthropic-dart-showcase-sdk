@@ -3,16 +3,13 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// An error event indicating a problem occurred during session execution.
 class BetaManagedAgentsSessionErrorEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionErrorEventType type;
   /// Unique identifier for this event.
   final String id;
   /// Timestamp when the error occurred.
   final String processedAt;
-  /// Required object value serialized in the `error` wire field.
   final BetaManagedAgentsSessionErrorEventError error;
 
   const BetaManagedAgentsSessionErrorEvent({

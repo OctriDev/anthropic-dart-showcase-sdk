@@ -3,7 +3,6 @@
 
 part of 'shared_request_web.dart';
 
-// shared_request_web domain models
 sealed class RequestWebSearchToolResultBlockContent extends SdkUnion {
   const RequestWebSearchToolResultBlockContent();
   factory RequestWebSearchToolResultBlockContent.fromJson(Object? json) {

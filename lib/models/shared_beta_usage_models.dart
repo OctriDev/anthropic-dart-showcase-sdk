@@ -3,7 +3,6 @@
 
 part of 'shared_beta_usage.dart';
 
-// shared_beta_usage domain models
 sealed class BetaUsageCacheCreationInputTokens extends SdkUnion {
   const BetaUsageCacheCreationInputTokens();
   factory BetaUsageCacheCreationInputTokens.fromJson(Object? json) {
@@ -46,7 +45,6 @@ final class BetaUsageServiceTierPresetModel extends BetaUsageServiceTier {
   @override Object? toJson() => value.toJson();
 }
 
-/// Typed representation of the `BetaUsage` API schema.
 class BetaUsage implements SdkJsonModel {
   /// Breakdown of cached tokens by TTL
   final BetaCacheCreation? cacheCreation;
@@ -216,41 +214,14 @@ sealed class BetaUsageIterationsItem extends SdkUnion {
   const BetaUsageIterationsItem();
   factory BetaUsageIterationsItem.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaMessageIterationUsage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaUsageIterationsItemMessageIteration(value); }
-      } catch (_) {}
-      try {
-        final value = BetaCompactionIterationUsage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaUsageIterationsItemCompactionIteration(value); }
-      } catch (_) {}
-      try {
-        final value = BetaAdvisorMessageIterationUsage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaUsageIterationsItemAdvisorMessageIteration(value); }
-      } catch (_) {}
-      try {
-        final value = BetaFallbackMessageIterationUsage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaUsageIterationsItemFallbackMessageIteration(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaUsageIterationsItem>(json, [
+        () => BetaUsageIterationsItemMessageIteration(BetaMessageIterationUsage.fromJson(json)),
+        () => BetaUsageIterationsItemCompactionIteration(BetaCompactionIterationUsage.fromJson(json)),
+        () => BetaUsageIterationsItemAdvisorMessageIteration(BetaAdvisorMessageIterationUsage.fromJson(json)),
+        () => BetaUsageIterationsItemFallbackMessageIteration(BetaFallbackMessageIterationUsage.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaUsageIterationsItemMessageIteration(BetaMessageIterationUsage.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaUsageIterationsItemCompactionIteration(
-        BetaCompactionIterationUsage.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaUsageIterationsItemAdvisorMessageIteration(
-        BetaAdvisorMessageIterationUsage.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaUsageIterationsItemFallbackMessageIteration(
-        BetaFallbackMessageIterationUsage.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "advisor_message",

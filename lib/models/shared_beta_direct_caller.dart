@@ -3,10 +3,8 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
 /// Tool invocation directly from the model.
 class BetaDirectCaller implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaDirectCallerType type;
 
   const BetaDirectCaller({required this.type});

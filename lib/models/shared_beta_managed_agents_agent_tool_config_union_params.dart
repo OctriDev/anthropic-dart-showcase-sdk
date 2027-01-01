@@ -3,88 +3,26 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsAgentToolConfigUnionParams extends SdkUnion {
   const BetaManagedAgentsAgentToolConfigUnionParams();
   factory BetaManagedAgentsAgentToolConfigUnionParams.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsBashToolConfigParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolConfigUnionParamsBash(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsEditToolConfigParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolConfigUnionParamsEdit(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsReadToolConfigParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolConfigUnionParamsRead(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsWriteToolConfigParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolConfigUnionParamsWrite(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsGlobToolConfigParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolConfigUnionParamsGlob(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsGrepToolConfigParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolConfigUnionParamsGrep(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsWebFetchToolConfigParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsAgentToolConfigUnionParamsWebFetch(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsWebSearchToolConfigParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsAgentToolConfigUnionParamsWebSearch(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsAgentToolConfigUnionParams>(json, [
+        () => BetaManagedAgentsAgentToolConfigUnionParamsBash(BetaManagedAgentsBashToolConfigParams.fromJson(json)),
+        () => BetaManagedAgentsAgentToolConfigUnionParamsEdit(BetaManagedAgentsEditToolConfigParams.fromJson(json)),
+        () => BetaManagedAgentsAgentToolConfigUnionParamsRead(BetaManagedAgentsReadToolConfigParams.fromJson(json)),
+        () => BetaManagedAgentsAgentToolConfigUnionParamsWrite(BetaManagedAgentsWriteToolConfigParams.fromJson(json)),
+        () => BetaManagedAgentsAgentToolConfigUnionParamsGlob(BetaManagedAgentsGlobToolConfigParams.fromJson(json)),
+        () => BetaManagedAgentsAgentToolConfigUnionParamsGrep(BetaManagedAgentsGrepToolConfigParams.fromJson(json)),
+        () => BetaManagedAgentsAgentToolConfigUnionParamsWebFetch(
+          BetaManagedAgentsWebFetchToolConfigParams.fromJson(json)
+        ),
+        () => BetaManagedAgentsAgentToolConfigUnionParamsWebSearch(
+          BetaManagedAgentsWebSearchToolConfigParams.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsAgentToolConfigUnionParamsBash(
-        BetaManagedAgentsBashToolConfigParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsAgentToolConfigUnionParamsEdit(
-        BetaManagedAgentsEditToolConfigParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsAgentToolConfigUnionParamsRead(
-        BetaManagedAgentsReadToolConfigParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsAgentToolConfigUnionParamsWrite(
-        BetaManagedAgentsWriteToolConfigParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsAgentToolConfigUnionParamsGlob(
-        BetaManagedAgentsGlobToolConfigParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsAgentToolConfigUnionParamsGrep(
-        BetaManagedAgentsGrepToolConfigParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsAgentToolConfigUnionParamsWebFetch(
-        BetaManagedAgentsWebFetchToolConfigParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsAgentToolConfigUnionParamsWebSearch(
-        BetaManagedAgentsWebSearchToolConfigParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "bash",

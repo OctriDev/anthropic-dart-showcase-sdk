@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A hard spend ceiling. The session stops issuing new model requests once the tracked list cost reaches
 /// `max_list_cost`.
 class BetaManagedAgentsBudgetLimit implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsBudgetLimitType type;
   /// Maximum list cost the session may accrue. List price is used regardless of any negotiated discount, so the cap
   /// fires at or before the actual charge.

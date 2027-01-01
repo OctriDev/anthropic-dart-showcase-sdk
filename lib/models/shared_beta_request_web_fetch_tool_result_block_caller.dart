@@ -3,39 +3,17 @@
 
 part of 'shared_beta_request_web.dart';
 
-// shared_beta_request_web domain models
 sealed class BetaRequestWebFetchToolResultBlockCaller extends SdkUnion {
   const BetaRequestWebFetchToolResultBlockCaller();
   factory BetaRequestWebFetchToolResultBlockCaller.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaDirectCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestWebFetchToolResultBlockCallerDirect(value); }
-      } catch (_) {}
-      try {
-        final value = BetaServerToolCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestWebFetchToolResultBlockCallerServer(value); }
-      } catch (_) {}
-      try {
-        final value = BetaServerToolCaller20260120.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaRequestWebFetchToolResultBlockCallerServerCaller20260120(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaRequestWebFetchToolResultBlockCaller>(json, [
+        () => BetaRequestWebFetchToolResultBlockCallerDirect(BetaDirectCaller.fromJson(json)),
+        () => BetaRequestWebFetchToolResultBlockCallerServer(BetaServerToolCaller.fromJson(json)),
+        () => BetaRequestWebFetchToolResultBlockCallerServerCaller20260120(BetaServerToolCaller20260120.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaRequestWebFetchToolResultBlockCallerDirect(BetaDirectCaller.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaRequestWebFetchToolResultBlockCallerServer(
-        BetaServerToolCaller.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaRequestWebFetchToolResultBlockCallerServerCaller20260120(
-        BetaServerToolCaller20260120.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "code_execution_20250825",

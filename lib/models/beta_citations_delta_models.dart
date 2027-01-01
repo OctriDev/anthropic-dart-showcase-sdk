@@ -3,12 +3,8 @@
 
 part of 'beta_citations_delta.dart';
 
-// beta_citations_delta domain models
-/// Typed representation of the `BetaCitationsDelta` API schema.
 class BetaCitationsDelta implements SdkJsonModel {
-  /// Required API value serialized in the `citation` wire field.
   final BetaCitationsDeltaCitation citation;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaCitationsDeltaType type;
 
   const BetaCitationsDelta({required this.citation, required this.type});
@@ -48,58 +44,21 @@ sealed class BetaCitationsDeltaCitation extends SdkUnion {
   const BetaCitationsDeltaCitation();
   factory BetaCitationsDeltaCitation.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaResponseCharLocationCitation.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaCitationsDeltaCitationResponseCharLocation(value); }
-      } catch (_) {}
-      try {
-        final value = BetaResponsePageLocationCitation.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaCitationsDeltaCitationResponsePageLocation(value); }
-      } catch (_) {}
-      try {
-        final value = BetaResponseContentBlockLocationCitation.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCitationsDeltaCitationResponseContentBlockLocation(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaResponseWebSearchResultLocationCitation.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCitationsDeltaCitationResponseWebSearchResultLocation(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaResponseSearchResultLocationCitation.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCitationsDeltaCitationResponseSearchResultLocation(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaCitationsDeltaCitation>(json, [
+        () => BetaCitationsDeltaCitationResponseCharLocation(BetaResponseCharLocationCitation.fromJson(json)),
+        () => BetaCitationsDeltaCitationResponsePageLocation(BetaResponsePageLocationCitation.fromJson(json)),
+        () => BetaCitationsDeltaCitationResponseContentBlockLocation(
+          BetaResponseContentBlockLocationCitation.fromJson(json)
+        ),
+        () => BetaCitationsDeltaCitationResponseWebSearchResultLocation(
+          BetaResponseWebSearchResultLocationCitation.fromJson(json)
+        ),
+        () => BetaCitationsDeltaCitationResponseSearchResultLocation(
+          BetaResponseSearchResultLocationCitation.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaCitationsDeltaCitationResponseCharLocation(
-        BetaResponseCharLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCitationsDeltaCitationResponsePageLocation(
-        BetaResponsePageLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCitationsDeltaCitationResponseContentBlockLocation(
-        BetaResponseContentBlockLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCitationsDeltaCitationResponseWebSearchResultLocation(
-        BetaResponseWebSearchResultLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCitationsDeltaCitationResponseSearchResultLocation(
-        BetaResponseSearchResultLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "char_location",

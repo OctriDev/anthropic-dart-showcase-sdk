@@ -3,12 +3,8 @@
 
 part of 'shared_beta_request_web.dart';
 
-// shared_beta_request_web domain models
-/// Typed representation of the `BetaRequestWebSearchToolResultError` API schema.
 class BetaRequestWebSearchToolResultError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `error_code` wire field.
   final BetaWebSearchToolResultErrorCode errorCode;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestWebSearchToolResultErrorType type;
 
   const BetaRequestWebSearchToolResultError({required this.errorCode, required this.type});

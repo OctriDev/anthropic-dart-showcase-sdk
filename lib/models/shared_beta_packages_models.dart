@@ -3,7 +3,6 @@
 
 part of 'shared_beta_packages.dart';
 
-// shared_beta_packages domain models
 /// Packages (and their versions) available in this environment.
 class BetaPackages implements SdkJsonModel {
   /// Ubuntu/Debian packages to install

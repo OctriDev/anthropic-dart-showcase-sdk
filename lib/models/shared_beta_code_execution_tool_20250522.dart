@@ -3,7 +3,6 @@
 
 part of 'shared_beta_code.dart';
 
-// shared_beta_code domain models
 sealed class BetaCodeExecutionTool20250522CacheControl extends SdkUnion {
   const BetaCodeExecutionTool20250522CacheControl();
   factory BetaCodeExecutionTool20250522CacheControl.fromJson(Object? json) {
@@ -33,9 +32,7 @@ final class UnknownBetaCodeExecutionTool20250522CacheControl extends BetaCodeExe
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaCodeExecutionTool_20250522` API schema.
 class BetaCodeExecutionTool20250522 implements SdkJsonModel {
-  /// Optional array value serialized in the `allowed_callers` wire field.
   final List<BetaAllowedCaller>? allowedCallers;
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
@@ -47,7 +44,6 @@ class BetaCodeExecutionTool20250522 implements SdkJsonModel {
   final BetaCodeExecutionTool20250522Name name;
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaCodeExecutionTool20250522Type type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

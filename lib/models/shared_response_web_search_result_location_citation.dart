@@ -3,7 +3,6 @@
 
 part of 'shared_response_web.dart';
 
-// shared_response_web domain models
 sealed class ResponseWebSearchResultLocationCitationTitle extends SdkUnion {
   const ResponseWebSearchResultLocationCitationTitle();
   factory ResponseWebSearchResultLocationCitationTitle.fromJson(Object? json) {
@@ -18,17 +17,11 @@ final class ResponseWebSearchResultLocationCitationTitleString extends ResponseW
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `ResponseWebSearchResultLocationCitation` API schema.
 class ResponseWebSearchResultLocationCitation implements SdkJsonModel {
-  /// Required `string` value serialized in the `cited_text` wire field.
   final String citedText;
-  /// Required `string` value serialized in the `encrypted_index` wire field.
   final String encryptedIndex;
-  /// Required API value serialized in the `title` wire field.
   final String? title;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseWebSearchResultLocationCitationType type;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
 
   const ResponseWebSearchResultLocationCitation({

@@ -3,7 +3,6 @@
 
 part of 'api_keys.dart';
 
-// api_keys domain models
 sealed class BetaApiKeyUpdateParamsName extends SdkUnion {
   const BetaApiKeyUpdateParamsName();
   factory BetaApiKeyUpdateParamsName.fromJson(Object? json) {
@@ -34,7 +33,6 @@ final class BetaApiKeyUpdateParamsStatusPresetModel extends BetaApiKeyUpdatePara
   @override Object? toJson() => value.toJson();
 }
 
-/// Typed representation of the `BetaApiKeyUpdateParams` API schema.
 class BetaApiKeyUpdateParams implements SdkJsonModel {
   /// Name of the API key.
   final String? name;

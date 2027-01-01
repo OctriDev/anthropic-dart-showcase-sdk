@@ -3,7 +3,6 @@
 
 part of 'federation_rules.dart';
 
-// federation_rules domain models
 sealed class BetaFederationRuleUpdateParamsDescription extends SdkUnion {
   const BetaFederationRuleUpdateParamsDescription();
   factory BetaFederationRuleUpdateParamsDescription.fromJson(Object? json) {

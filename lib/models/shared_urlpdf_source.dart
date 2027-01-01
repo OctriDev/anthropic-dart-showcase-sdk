@@ -3,12 +3,8 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Typed representation of the `URLPDFSource` API schema.
 class URLPDFSource implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final URLPDFSourceType type;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
 
   const URLPDFSource({required this.type, required this.url});

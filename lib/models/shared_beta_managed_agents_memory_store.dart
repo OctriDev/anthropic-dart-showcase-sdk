@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A `memory_store`: a named container for agent memories, scoped to a workspace. Attach a store to a session via
 /// `resources[]` to mount it as a directory the agent can read and write.
 class BetaManagedAgentsMemoryStore implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMemoryStoreType type;
   /// Unique identifier for the memory store (a `memstore_...` tagged ID). Use this when attaching the store to a
   /// session, or in the `{memory_store_id}` path parameter of subsequent calls.

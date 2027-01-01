@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsUserDefineOutcomeEventMaxIterations extends SdkUnion {
   const BetaManagedAgentsUserDefineOutcomeEventMaxIterations();
   factory BetaManagedAgentsUserDefineOutcomeEventMaxIterations.fromJson(Object? json) {
@@ -22,7 +21,6 @@ final class BetaManagedAgentsUserDefineOutcomeEventMaxIterationsInt
 /// Echo of a `user.define_outcome` input event. Carries the server-generated `outcome_id` that subsequent
 /// `span.outcome_evaluation_*` events reference.
 class BetaManagedAgentsUserDefineOutcomeEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsUserDefineOutcomeEventType type;
   /// Unique identifier for this event.
   final String id;

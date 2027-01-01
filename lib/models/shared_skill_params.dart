@@ -3,7 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
 /// Specification for a skill to be loaded in a container (request model).
 class SkillParams implements SdkJsonModel {
   /// Skill ID

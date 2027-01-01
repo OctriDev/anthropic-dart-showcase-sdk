@@ -3,8 +3,6 @@
 
 part of 'shared_beta_thinking.dart';
 
-// shared_beta_thinking domain models
-/// Typed representation of the `BetaThinkingDroppedInputTransformation` API schema.
 class BetaThinkingDroppedInputTransformation implements SdkJsonModel {
   /// Where the removed block was in your request, as `messages.{i}.content.{j}`:
   /// `i` indexes the `messages` array you sent and `j` that message's `content`

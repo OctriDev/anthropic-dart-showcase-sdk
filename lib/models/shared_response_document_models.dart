@@ -3,16 +3,12 @@
 
 part of 'shared_response_document.dart';
 
-// shared_response_document domain models
-/// Typed representation of the `ResponseDocumentBlock` API schema.
 class ResponseDocumentBlock implements SdkJsonModel {
   /// Citation configuration for the document
   final ResponseCitationsConfig? citations;
-  /// Required API value serialized in the `source` wire field.
   final ResponseDocumentBlockSource source;
   /// The title of the document
   final String? title;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseDocumentBlockType type;
 
   const ResponseDocumentBlock({required this.citations, required this.source, required this.title, required this.type});
@@ -64,21 +60,12 @@ sealed class ResponseDocumentBlockSource extends SdkUnion {
   const ResponseDocumentBlockSource();
   factory ResponseDocumentBlockSource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = Base64PDFSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponseDocumentBlockSourceBase64PDF(value); }
-      } catch (_) {}
-      try {
-        final value = PlainTextSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponseDocumentBlockSourcePlainText(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<ResponseDocumentBlockSource>(json, [
+        () => ResponseDocumentBlockSourceBase64PDF(Base64PDFSource.fromJson(json)),
+        () => ResponseDocumentBlockSourcePlainText(PlainTextSource.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return ResponseDocumentBlockSourceBase64PDF(Base64PDFSource.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return ResponseDocumentBlockSourcePlainText(PlainTextSource.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (json is Map<String, dynamic> && json["type"] is String && !const {"base64", "text"}.contains(json["type"])) {
       return UnknownResponseDocumentBlockSource(json);
     }

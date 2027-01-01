@@ -3,13 +3,10 @@
 
 part of 'shared_beta_clear.dart';
 
-// shared_beta_clear domain models
-/// Typed representation of the `BetaClearThinking20251015` API schema.
 class BetaClearThinking20251015 implements SdkJsonModel {
   /// Number of most recent assistant turns to keep thinking blocks for. Older turns will have their thinking blocks
   /// removed.
   final BetaClearThinking20251015Keep? keep;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaClearThinking20251015Type type;
 
   const BetaClearThinking20251015({this.keep, required this.type});
@@ -71,25 +68,12 @@ sealed class BetaClearThinking20251015KeepChoice extends SdkUnion {
   const BetaClearThinking20251015KeepChoice();
   factory BetaClearThinking20251015KeepChoice.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaThinkingTurns.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaClearThinking20251015KeepChoiceThinkingTurns(value); }
-      } catch (_) {}
-      try {
-        final value = BetaAllThinkingTurns.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaClearThinking20251015KeepChoiceAllThinkingTurns(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaClearThinking20251015KeepChoice>(json, [
+        () => BetaClearThinking20251015KeepChoiceThinkingTurns(BetaThinkingTurns.fromJson(json)),
+        () => BetaClearThinking20251015KeepChoiceAllThinkingTurns(BetaAllThinkingTurns.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaClearThinking20251015KeepChoiceThinkingTurns(BetaThinkingTurns.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaClearThinking20251015KeepChoiceAllThinkingTurns(
-        BetaAllThinkingTurns.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {"all", "thinking_turns"}.contains(json["type"])
     ) {
@@ -146,7 +130,6 @@ final class UnknownBetaClearToolUses20250919Keep extends BetaClearToolUses202509
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaClearToolUses20250919` API schema.
 class BetaClearToolUses20250919 implements SdkJsonModel {
   /// Minimum number of tokens that must be cleared when triggered. Context will only be modified if at least this many
   /// tokens can be removed.
@@ -159,7 +142,6 @@ class BetaClearToolUses20250919 implements SdkJsonModel {
   final BetaToolUsesKeep? keep;
   /// Condition that triggers the context management strategy
   final BetaClearToolUses20250919Trigger? trigger;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaClearToolUses20250919Type type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -261,21 +243,12 @@ sealed class BetaClearToolUses20250919Trigger extends SdkUnion {
   const BetaClearToolUses20250919Trigger();
   factory BetaClearToolUses20250919Trigger.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaInputTokensTrigger.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaClearToolUses20250919TriggerInputTokens(value); }
-      } catch (_) {}
-      try {
-        final value = BetaToolUsesTrigger.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaClearToolUses20250919TriggerUses(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaClearToolUses20250919Trigger>(json, [
+        () => BetaClearToolUses20250919TriggerInputTokens(BetaInputTokensTrigger.fromJson(json)),
+        () => BetaClearToolUses20250919TriggerUses(BetaToolUsesTrigger.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaClearToolUses20250919TriggerInputTokens(BetaInputTokensTrigger.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaClearToolUses20250919TriggerUses(BetaToolUsesTrigger.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "input_tokens",

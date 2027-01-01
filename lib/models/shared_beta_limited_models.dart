@@ -3,7 +3,6 @@
 
 part of 'shared_beta_limited.dart';
 
-// shared_beta_limited domain models
 /// Limited network access.
 class BetaLimitedNetwork implements SdkJsonModel {
   /// Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the

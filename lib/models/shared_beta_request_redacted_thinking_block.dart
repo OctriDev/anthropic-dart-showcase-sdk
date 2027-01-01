@@ -3,13 +3,10 @@
 
 part of 'shared_beta_request.dart';
 
-// shared_beta_request domain models
-/// Typed representation of the `BetaRequestRedactedThinkingBlock` API schema.
 class BetaRequestRedactedThinkingBlock implements SdkJsonModel {
   /// The `data` value of this redacted thinking block, exactly as returned by the API in a previous response. Opaque
   /// and encrypted; pass it back unchanged.
   final String data;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestRedactedThinkingBlockType type;
 
   const BetaRequestRedactedThinkingBlock({required this.data, required this.type});

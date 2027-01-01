@@ -3,8 +3,6 @@
 
 part of 'skills_beta_true.dart';
 
-// skills_beta_true domain models
-/// Typed representation of the `BetaListSkillsResponse` API schema.
 class BetaListSkillsResponse implements SdkJsonModel {
   /// List of skills.
   final List<BetaSkill> data;

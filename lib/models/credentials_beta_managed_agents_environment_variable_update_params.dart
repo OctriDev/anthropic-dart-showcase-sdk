@@ -3,7 +3,6 @@
 
 part of 'credentials.dart';
 
-// credentials domain models
 sealed class BetaManagedAgentsEnvironmentVariableUpdateParamsSecretValue extends SdkUnion {
   const BetaManagedAgentsEnvironmentVariableUpdateParamsSecretValue();
   factory BetaManagedAgentsEnvironmentVariableUpdateParamsSecretValue.fromJson(Object? json) {
@@ -21,7 +20,6 @@ final class BetaManagedAgentsEnvironmentVariableUpdateParamsSecretValueString
 
 /// Parameters for updating an environment variable credential. `secret_name` is immutable.
 class BetaManagedAgentsEnvironmentVariableUpdateParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsEnvironmentVariableUpdateParamsType type;
   /// Updated secret value.
   final String? secretValue;

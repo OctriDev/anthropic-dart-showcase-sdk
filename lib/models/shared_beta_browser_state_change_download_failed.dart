@@ -3,7 +3,6 @@
 
 part of 'shared_beta_browser.dart';
 
-// shared_beta_browser domain models
 sealed class BetaBrowserStateChangeDownloadFailedError extends SdkUnion {
   const BetaBrowserStateChangeDownloadFailedError();
   factory BetaBrowserStateChangeDownloadFailedError.fromJson(Object? json) {
@@ -24,7 +23,6 @@ class BetaBrowserStateChangeDownloadFailed implements SdkJsonModel {
   final String downloadId;
   /// The failure or cancellation detail, when known.
   final String? error;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaBrowserStateChangeDownloadFailedType type;
   /// The final post-redirect URL the download was served from.
   final String url;

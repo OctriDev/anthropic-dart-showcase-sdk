@@ -3,7 +3,6 @@
 
 part of 'shared_browser.dart';
 
-// shared_browser domain models
 /// ``scroll_to``'s config overrides.
 class BrowserScrollToConfig implements SdkJsonModel {
   /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.

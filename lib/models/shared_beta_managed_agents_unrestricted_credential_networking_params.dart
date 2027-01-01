@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Substitute the secret on any host the session's Environment network policy permits egress to. The Environment's
 /// network policy is the only boundary on where the secret can reach.
 class BetaManagedAgentsUnrestrictedCredentialNetworkingParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsUnrestrictedCredentialNetworkingParamsType type;
 
   const BetaManagedAgentsUnrestrictedCredentialNetworkingParams({required this.type});

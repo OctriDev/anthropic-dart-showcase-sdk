@@ -3,32 +3,18 @@
 
 part of 'shared_beta_request_tool.dart';
 
-// shared_beta_request_tool domain models
 sealed class BetaRequestToolSearchToolResultBlockContent extends SdkUnion {
   const BetaRequestToolSearchToolResultBlockContent();
   factory BetaRequestToolSearchToolResultBlockContent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaRequestToolSearchToolResultError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestToolSearchToolResultBlockContentError(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestToolSearchToolSearchResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaRequestToolSearchToolResultBlockContentBetaRequestToolSearchToolSearchResultBlock(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaRequestToolSearchToolResultBlockContent>(json, [
+        () => BetaRequestToolSearchToolResultBlockContentError(BetaRequestToolSearchToolResultError.fromJson(json)),
+        () => BetaRequestToolSearchToolResultBlockContentBetaRequestToolSearchToolSearchResultBlock(
+          BetaRequestToolSearchToolSearchResultBlock.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaRequestToolSearchToolResultBlockContentError(
-        BetaRequestToolSearchToolResultError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaRequestToolSearchToolResultBlockContentBetaRequestToolSearchToolSearchResultBlock(
-        BetaRequestToolSearchToolSearchResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "tool_search_tool_result_error",

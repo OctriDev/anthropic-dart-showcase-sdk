@@ -3,8 +3,6 @@
 
 part of 'claude_code_beta_true.dart';
 
-// claude_code_beta_true domain models
-/// Typed representation of the `BetaCustomerType` API schema.
 final class BetaCustomerType {
 
   final String value;

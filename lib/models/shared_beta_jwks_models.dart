@@ -3,7 +3,6 @@
 
 part of 'shared_beta_jwks.dart';
 
-// shared_beta_jwks domain models
 sealed class BetaJwksDiscoveryCaCertPem extends SdkUnion {
   const BetaJwksDiscoveryCaCertPem();
   factory BetaJwksDiscoveryCaCertPem.fromJson(Object? json) {
@@ -24,7 +23,6 @@ class BetaJwksDiscovery implements SdkJsonModel {
   final String? caCertPem;
   /// Set when the discovery URL differs from `issuer_url`.
   final String? discoveryBase;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaJwksDiscoveryType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -84,7 +82,6 @@ final class BetaJwksExplicitUrlCaCertPemString extends BetaJwksExplicitUrlCaCert
 class BetaJwksExplicitUrl implements SdkJsonModel {
   /// Optional custom CA (PEM) for TLS verification of the JWKS fetch.
   final String? caCertPem;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaJwksExplicitUrlType type;
   /// JWKS endpoint.
   final String url;
@@ -128,7 +125,6 @@ class BetaJwksExplicitUrl implements SdkJsonModel {
 class BetaJwksInline implements SdkJsonModel {
   /// Inline JWK objects.
   final List<Map<String, Object?>> keys;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaJwksInlineType type;
 
   const BetaJwksInline({required this.keys, required this.type});

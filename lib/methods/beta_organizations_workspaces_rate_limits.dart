@@ -26,8 +26,8 @@ Future<BetaWorkspaceRateLimitListResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaWorkspaceRateLimitListResponse>('GET',
           '/v1/organizations/workspaces'
-'/${SdkUtils.pathSegment('workspace_id', workspaceId)}'
-'/rate_limits?beta=true',
+              '/${SdkUtils.pathSegment('workspace_id', workspaceId)}'
+              '/rate_limits?beta=true',
           config: config,
           query: {'group_type': groupType, 'limit': limit, 'page': page},
           operationId: 'listBetaOrganizationsWorkspacesRateLimits',
@@ -53,8 +53,6 @@ Future<BetaWorkspaceRateLimitListResponse>
           }))
       .data;
 }
-
-
 
 /// List rate-limit overrides configured for a workspace. Returns only the groups and limiter types that have a
 /// workspace-level override. Groups without overrides inherit the organization limits and are not listed; use `GET

@@ -3,7 +3,6 @@
 
 part of 'credentials.dart';
 
-// credentials domain models
 sealed class BetaManagedAgentsMcpOauthRefreshUpdateParamsRefreshToken extends SdkUnion {
   const BetaManagedAgentsMcpOauthRefreshUpdateParamsRefreshToken();
   factory BetaManagedAgentsMcpOauthRefreshUpdateParamsRefreshToken.fromJson(Object? json) {
@@ -40,7 +39,6 @@ class BetaManagedAgentsMcpOauthRefreshUpdateParams implements SdkJsonModel {
   final String? refreshToken;
   /// Updated OAuth scope for the refresh request.
   final String? scope;
-  /// Optional object value serialized in the `token_endpoint_auth` wire field.
   final BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth? tokenEndpointAuth;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

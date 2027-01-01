@@ -3,7 +3,6 @@
 
 part of 'work.dart';
 
-// work domain models
 /// Request to update work item metadata.
 class BetaSelfHostedWorkUpdateRequest implements SdkJsonModel {
   /// Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omit the field to preserve existing

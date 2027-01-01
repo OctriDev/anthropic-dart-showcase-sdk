@@ -3,37 +3,19 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsSessionResource extends SdkUnion {
   const BetaManagedAgentsSessionResource();
   factory BetaManagedAgentsSessionResource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsGitHubRepositoryResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsSessionResourceGitHubRepository(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsFileResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsSessionResourceFile(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsMemoryStoreResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsSessionResourceMemoryStore(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsSessionResource>(json, [
+        () => BetaManagedAgentsSessionResourceGitHubRepository(
+          BetaManagedAgentsGitHubRepositoryResource.fromJson(json)
+        ),
+        () => BetaManagedAgentsSessionResourceFile(BetaManagedAgentsFileResource.fromJson(json)),
+        () => BetaManagedAgentsSessionResourceMemoryStore(BetaManagedAgentsMemoryStoreResource.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsSessionResourceGitHubRepository(
-        BetaManagedAgentsGitHubRepositoryResource.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsSessionResourceFile(BetaManagedAgentsFileResource.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsSessionResourceMemoryStore(
-        BetaManagedAgentsMemoryStoreResource.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "github_repository",

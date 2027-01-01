@@ -152,8 +152,6 @@ Future<BetaAnalyticsUsageUsersResponse>
       .data;
 }
 
-
-
 /// Get per-user token usage across a date range. Returns one row per user, ranked by the chosen token metric. Use this
 /// to see which users consume the most tokens. Only usage attributable to a seat user is included; for
 /// organization-wide totals including direct API-key and automation traffic, use the bucketed

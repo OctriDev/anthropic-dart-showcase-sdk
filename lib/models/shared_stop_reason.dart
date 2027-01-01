@@ -3,8 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Typed representation of the `StopReason` API schema.
 final class StopReason {
 
   final String value;

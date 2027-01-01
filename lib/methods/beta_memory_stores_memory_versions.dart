@@ -52,8 +52,8 @@ Future<BetaManagedAgentsListMemoryVersionsResult>
 
   return (await sdkRequest<BetaManagedAgentsListMemoryVersionsResult>('GET',
           '/v1/memory_stores'
-'/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}'
-'/memory_versions?beta=true',
+              '/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}'
+              '/memory_versions?beta=true',
           config: config,
           query: {
             'memory_id': memoryId,
@@ -93,8 +93,6 @@ Future<BetaManagedAgentsListMemoryVersionsResult>
           }))
       .data;
 }
-
-
 
 /// Lists a memory store's version history, with optional filters for memory, actor, operation, and creation time.
 /// Results are ordered newest first; use `page` with the response's `next_page` cursor to continue through the history.
@@ -207,7 +205,6 @@ Stream<SdkPage<BetaManagedAgentsListMemoryVersionsResult, BetaManagedAgentsMemor
   }
 }
 
-
 /// Retrieves a specific immutable memory-version record from a memory store. Use `view` to choose whether the response
 /// includes the version's content; deleted or redacted versions can have content and related fields set to null.
 ///
@@ -229,9 +226,9 @@ Future<BetaManagedAgentsMemoryVersion>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsMemoryVersion>('GET',
           '/v1/memory_stores'
-'/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}'
-'/memory_versions'
-'/${SdkUtils.pathSegment('memory_version_id', memoryVersionId)}?beta=true',
+              '/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}'
+              '/memory_versions'
+              '/${SdkUtils.pathSegment('memory_version_id', memoryVersionId)}?beta=true',
           config: config,
           query: {'view': view},
           extraHeaders: SdkUtils.serializeHeaders({
@@ -261,7 +258,6 @@ Future<BetaManagedAgentsMemoryVersion>
       .data;
 }
 
-
 /// Redacts a memory version in a memory store, removing its content and path-related data from the version record. Use
 /// this operation when you need to redact a specific historical version; the response returns the updated version
 /// record with redaction details.
@@ -282,10 +278,10 @@ Future<BetaManagedAgentsMemoryVersion>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsMemoryVersion>('POST',
           '/v1/memory_stores'
-'/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}'
-'/memory_versions'
-'/${SdkUtils.pathSegment('memory_version_id', memoryVersionId)}'
-'/redact?beta=true',
+              '/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}'
+              '/memory_versions'
+              '/${SdkUtils.pathSegment('memory_version_id', memoryVersionId)}'
+              '/redact?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,

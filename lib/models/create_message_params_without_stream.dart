@@ -3,7 +3,6 @@
 
 part of 'create_message_params.dart';
 
-// create_message_params domain models
 sealed class CreateMessageParamsWithoutStreamCacheControl extends SdkUnion {
   const CreateMessageParamsWithoutStreamCacheControl();
   factory CreateMessageParamsWithoutStreamCacheControl.fromJson(Object? json) {
@@ -33,7 +32,6 @@ final class UnknownCreateMessageParamsWithoutStreamCacheControl extends CreateMe
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `CreateMessageParamsWithoutStream` API schema.
 class CreateMessageParamsWithoutStream implements SdkJsonModel {
   /// The model that will complete your prompt.
   /// See [models](https://platform.claude.com/docs/en/about-claude/models/overview) for additional details and options.

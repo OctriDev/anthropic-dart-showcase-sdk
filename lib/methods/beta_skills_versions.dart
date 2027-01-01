@@ -30,7 +30,7 @@ Future<BetaSkillVersion> createBetaSkillsVersions(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaSkillVersion>('POST',
           '/v1/skills/${SdkUtils.pathSegment('skill_id', skillId)}'
-'/versions?beta=true',
+              '/versions?beta=true',
           config: config,
           body: {'files': files},
           contentType: 'multipart/form-data',
@@ -62,7 +62,6 @@ Future<BetaSkillVersion> createBetaSkillsVersions(ClientConfig config,
       .data;
 }
 
-
 /// Lists versions for a specific skill, with cursor-based pagination. Use `skill_id` to select the skill and pass a
 /// previous response's `next_page` token in `page` to continue through its versions.
 ///
@@ -89,7 +88,7 @@ Future<BetaListSkillVersionsResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaListSkillVersionsResponse>('GET',
           '/v1/skills/${SdkUtils.pathSegment('skill_id', skillId)}'
-'/versions?beta=true',
+              '/versions?beta=true',
           config: config,
           query: {'page': page, 'limit': limit},
           extraHeaders: SdkUtils.serializeHeaders({
@@ -119,8 +118,6 @@ Future<BetaListSkillVersionsResponse>
           }))
       .data;
 }
-
-
 
 /// Lists versions for a specific skill, with cursor-based pagination. Use `skill_id` to select the skill and pass a
 /// previous response's `next_page` token in `page` to continue through its versions.
@@ -197,7 +194,6 @@ Stream<SdkPage<BetaListSkillVersionsResponse, BetaSkillVersion>> listBetaSkillsV
   }
 }
 
-
 /// Retrieves a specific version of a skill. Use `skill_id` to select the skill and `version` to identify a version, or
 /// use `latest` to retrieve the most recent version.
 ///
@@ -223,7 +219,7 @@ Future<BetaSkillVersion> retrieveBetaSkillsVersions(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaSkillVersion>('GET',
           '/v1/skills/${SdkUtils.pathSegment('skill_id', skillId)}/versions'
-'/${SdkUtils.pathSegment('version', version)}?beta=true',
+              '/${SdkUtils.pathSegment('version', version)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -253,7 +249,6 @@ Future<BetaSkillVersion> retrieveBetaSkillsVersions(ClientConfig config,
       .data;
 }
 
-
 /// Deletes a specific version of a skill. Supply `skill_id` and the version's identifier, or its Unix epoch timestamp
 /// when using the `skills-2025-10-02` beta.
 ///
@@ -278,7 +273,7 @@ Future<BetaDeletedSkillVersion> deleteBetaSkillsVersions(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaDeletedSkillVersion>('DELETE',
           '/v1/skills/${SdkUtils.pathSegment('skill_id', skillId)}/versions'
-'/${SdkUtils.pathSegment('version', version)}?beta=true',
+              '/${SdkUtils.pathSegment('version', version)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -308,7 +303,6 @@ Future<BetaDeletedSkillVersion> deleteBetaSkillsVersions(ClientConfig config,
       .data;
 }
 
-
 /// Download a skill version's content as a zip archive.
 ///
 /// [skillId] Unique identifier for the skill. The format and length of IDs may
@@ -332,7 +326,7 @@ Future<List<int>> downloadBetaSkillsVersions(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<int>>('GET',
           '/v1/skills/${SdkUtils.pathSegment('skill_id', skillId)}/versions'
-'/${SdkUtils.pathSegment('version', version)}/content?beta=true',
+              '/${SdkUtils.pathSegment('version', version)}/content?beta=true',
           config: config,
           decoder: SdkResponseDecoder.bytes,
           extraHeaders: SdkUtils.serializeHeaders({

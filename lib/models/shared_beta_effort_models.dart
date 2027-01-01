@@ -3,7 +3,6 @@
 
 part of 'shared_beta_effort.dart';
 
-// shared_beta_effort domain models
 /// Effort (reasoning_effort) capability details.
 class BetaEffortCapability implements SdkJsonModel {
   /// Whether the model supports high effort level.

@@ -3,239 +3,47 @@
 
 part of 'create_message_params.dart';
 
-// create_message_params domain models
 sealed class CreateMessageParamsWithoutStreamToolsItem extends SdkUnion {
   const CreateMessageParamsWithoutStreamToolsItem();
   factory CreateMessageParamsWithoutStreamToolsItem.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = Tool.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateMessageParamsWithoutStreamToolsItemTool(value); }
-      } catch (_) {}
-      try {
-        final value = BashTool20250124.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMessageParamsWithoutStreamToolsItemBashTool20250124(value);
-        }
-      } catch (_) {}
-      try {
-        final value = CodeExecutionTool20250522.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMessageParamsWithoutStreamToolsItemCodeExecutionTool20250522(value);
-        }
-      } catch (_) {}
-      try {
-        final value = CodeExecutionTool20250825.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMessageParamsWithoutStreamToolsItemCodeExecutionTool20250825(value);
-        }
-      } catch (_) {}
-      try {
-        final value = CodeExecutionTool20260120.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMessageParamsWithoutStreamToolsItemCodeExecutionTool20260120(value);
-        }
-      } catch (_) {}
-      try {
-        final value = CodeExecutionTool20260521.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMessageParamsWithoutStreamToolsItemCodeExecutionTool20260521(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BrowserToolset20260801.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMessageParamsWithoutStreamToolsItemBrowserToolset20260801(value);
-        }
-      } catch (_) {}
-      try {
-        final value = MemoryTool20250818.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMessageParamsWithoutStreamToolsItemMemoryTool20250818(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ComputerToolset20260801.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMessageParamsWithoutStreamToolsItemComputerToolset20260801(value);
-        }
-      } catch (_) {}
-      try {
-        final value = TextEditor20250124.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMessageParamsWithoutStreamToolsItemTextEditor20250124(value);
-        }
-      } catch (_) {}
-      try {
-        final value = TextEditor20250429.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMessageParamsWithoutStreamToolsItemTextEditor20250429(value);
-        }
-      } catch (_) {}
-      try {
-        final value = TextEditor20250728.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMessageParamsWithoutStreamToolsItemTextEditor20250728(value);
-        }
-      } catch (_) {}
-      try {
-        final value = WebSearchTool20250305.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMessageParamsWithoutStreamToolsItemWebSearchTool20250305(value);
-        }
-      } catch (_) {}
-      try {
-        final value = WebFetchTool20250910.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMessageParamsWithoutStreamToolsItemWebFetchTool20250910(value);
-        }
-      } catch (_) {}
-      try {
-        final value = WebSearchTool20260209.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMessageParamsWithoutStreamToolsItemWebSearchTool20260209(value);
-        }
-      } catch (_) {}
-      try {
-        final value = WebFetchTool20260209.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMessageParamsWithoutStreamToolsItemWebFetchTool20260209(value);
-        }
-      } catch (_) {}
-      try {
-        final value = WebFetchTool20260309.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMessageParamsWithoutStreamToolsItemWebFetchTool20260309(value);
-        }
-      } catch (_) {}
-      try {
-        final value = WebSearchTool20260318.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMessageParamsWithoutStreamToolsItemWebSearchTool20260318(value);
-        }
-      } catch (_) {}
-      try {
-        final value = WebFetchTool20260318.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMessageParamsWithoutStreamToolsItemWebFetchTool20260318(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ToolSearchToolBM2520251119.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMessageParamsWithoutStreamToolsItemToolSearchToolBM2520251119(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ToolSearchToolRegex20251119.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMessageParamsWithoutStreamToolsItemToolSearchToolRegex20251119(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<CreateMessageParamsWithoutStreamToolsItem>(json, [
+        () => CreateMessageParamsWithoutStreamToolsItemTool(Tool.fromJson(json)),
+        () => CreateMessageParamsWithoutStreamToolsItemBashTool20250124(BashTool20250124.fromJson(json)),
+        () => CreateMessageParamsWithoutStreamToolsItemCodeExecutionTool20250522(
+          CodeExecutionTool20250522.fromJson(json)
+        ),
+        () => CreateMessageParamsWithoutStreamToolsItemCodeExecutionTool20250825(
+          CodeExecutionTool20250825.fromJson(json)
+        ),
+        () => CreateMessageParamsWithoutStreamToolsItemCodeExecutionTool20260120(
+          CodeExecutionTool20260120.fromJson(json)
+        ),
+        () => CreateMessageParamsWithoutStreamToolsItemCodeExecutionTool20260521(
+          CodeExecutionTool20260521.fromJson(json)
+        ),
+        () => CreateMessageParamsWithoutStreamToolsItemBrowserToolset20260801(BrowserToolset20260801.fromJson(json)),
+        () => CreateMessageParamsWithoutStreamToolsItemMemoryTool20250818(MemoryTool20250818.fromJson(json)),
+        () => CreateMessageParamsWithoutStreamToolsItemComputerToolset20260801(ComputerToolset20260801.fromJson(json)),
+        () => CreateMessageParamsWithoutStreamToolsItemTextEditor20250124(TextEditor20250124.fromJson(json)),
+        () => CreateMessageParamsWithoutStreamToolsItemTextEditor20250429(TextEditor20250429.fromJson(json)),
+        () => CreateMessageParamsWithoutStreamToolsItemTextEditor20250728(TextEditor20250728.fromJson(json)),
+        () => CreateMessageParamsWithoutStreamToolsItemWebSearchTool20250305(WebSearchTool20250305.fromJson(json)),
+        () => CreateMessageParamsWithoutStreamToolsItemWebFetchTool20250910(WebFetchTool20250910.fromJson(json)),
+        () => CreateMessageParamsWithoutStreamToolsItemWebSearchTool20260209(WebSearchTool20260209.fromJson(json)),
+        () => CreateMessageParamsWithoutStreamToolsItemWebFetchTool20260209(WebFetchTool20260209.fromJson(json)),
+        () => CreateMessageParamsWithoutStreamToolsItemWebFetchTool20260309(WebFetchTool20260309.fromJson(json)),
+        () => CreateMessageParamsWithoutStreamToolsItemWebSearchTool20260318(WebSearchTool20260318.fromJson(json)),
+        () => CreateMessageParamsWithoutStreamToolsItemWebFetchTool20260318(WebFetchTool20260318.fromJson(json)),
+        () => CreateMessageParamsWithoutStreamToolsItemToolSearchToolBM2520251119(
+          ToolSearchToolBM2520251119.fromJson(json)
+        ),
+        () => CreateMessageParamsWithoutStreamToolsItemToolSearchToolRegex20251119(
+          ToolSearchToolRegex20251119.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return CreateMessageParamsWithoutStreamToolsItemTool(Tool.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return CreateMessageParamsWithoutStreamToolsItemBashTool20250124(
-        BashTool20250124.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CreateMessageParamsWithoutStreamToolsItemCodeExecutionTool20250522(
-        CodeExecutionTool20250522.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CreateMessageParamsWithoutStreamToolsItemCodeExecutionTool20250825(
-        CodeExecutionTool20250825.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CreateMessageParamsWithoutStreamToolsItemCodeExecutionTool20260120(
-        CodeExecutionTool20260120.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CreateMessageParamsWithoutStreamToolsItemCodeExecutionTool20260521(
-        CodeExecutionTool20260521.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CreateMessageParamsWithoutStreamToolsItemBrowserToolset20260801(
-        BrowserToolset20260801.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CreateMessageParamsWithoutStreamToolsItemMemoryTool20250818(
-        MemoryTool20250818.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CreateMessageParamsWithoutStreamToolsItemComputerToolset20260801(
-        ComputerToolset20260801.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CreateMessageParamsWithoutStreamToolsItemTextEditor20250124(
-        TextEditor20250124.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CreateMessageParamsWithoutStreamToolsItemTextEditor20250429(
-        TextEditor20250429.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CreateMessageParamsWithoutStreamToolsItemTextEditor20250728(
-        TextEditor20250728.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CreateMessageParamsWithoutStreamToolsItemWebSearchTool20250305(
-        WebSearchTool20250305.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CreateMessageParamsWithoutStreamToolsItemWebFetchTool20250910(
-        WebFetchTool20250910.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CreateMessageParamsWithoutStreamToolsItemWebSearchTool20260209(
-        WebSearchTool20260209.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CreateMessageParamsWithoutStreamToolsItemWebFetchTool20260209(
-        WebFetchTool20260209.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CreateMessageParamsWithoutStreamToolsItemWebFetchTool20260309(
-        WebFetchTool20260309.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CreateMessageParamsWithoutStreamToolsItemWebSearchTool20260318(
-        WebSearchTool20260318.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CreateMessageParamsWithoutStreamToolsItemWebFetchTool20260318(
-        WebFetchTool20260318.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CreateMessageParamsWithoutStreamToolsItemToolSearchToolBM2520251119(
-        ToolSearchToolBM2520251119.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CreateMessageParamsWithoutStreamToolsItemToolSearchToolRegex20251119(
-        ToolSearchToolRegex20251119.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for CreateMessageParamsWithoutStreamToolsItem");
   }
 }

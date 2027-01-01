@@ -3,7 +3,6 @@
 
 part of 'shared_beta_input.dart';
 
-// shared_beta_input domain models
 sealed class BetaInputMessageContent extends SdkUnion {
   const BetaInputMessageContent();
   factory BetaInputMessageContent.fromJson(Object? json) {

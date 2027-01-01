@@ -3,7 +3,6 @@
 
 part of 'shared_browser.dart';
 
-// shared_browser domain models
 /// A tab this call's execution opened that remains open at its end —
 /// the creation delta of the `tabs` inventory, not an event log.
 /// Carries only the `tab_id`; the tab's `title` and `url` live on its
@@ -13,7 +12,6 @@ part of 'shared_browser.dart';
 class BrowserStateChangeTabOpened implements SdkJsonModel {
   /// The `tab_id` of the opened tab, present in `tabs`.
   final String tabId;
-  /// Required `string` value serialized in the `type` wire field.
   final BrowserStateChangeTabOpenedType type;
 
   const BrowserStateChangeTabOpened({required this.tabId, required this.type});

@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Prompt-cache creation token usage broken down by cache lifetime.
 class BetaManagedAgentsCacheCreationUsage implements SdkJsonModel {
   /// Tokens used to create 1-hour ephemeral cache entries.

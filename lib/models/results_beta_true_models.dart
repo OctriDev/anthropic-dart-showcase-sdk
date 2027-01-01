@@ -3,10 +3,7 @@
 
 part of 'results_beta_true.dart';
 
-// results_beta_true domain models
-/// Typed representation of the `BetaCanceledResult` API schema.
 class BetaCanceledResult implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaCanceledResultType type;
 
   const BetaCanceledResult({required this.type});
@@ -30,11 +27,8 @@ class BetaCanceledResult implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaErroredResult` API schema.
 class BetaErroredResult implements SdkJsonModel {
-  /// Required object value serialized in the `error` wire field.
   final BetaErrorResponse error;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaErroredResultType type;
 
   const BetaErroredResult({required this.error, required this.type});
@@ -64,9 +58,7 @@ class BetaErroredResult implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaExpiredResult` API schema.
 class BetaExpiredResult implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaExpiredResultType type;
 
   const BetaExpiredResult({required this.type});
@@ -136,39 +128,14 @@ sealed class BetaMessageBatchIndividualResponseResult extends SdkUnion {
   const BetaMessageBatchIndividualResponseResult();
   factory BetaMessageBatchIndividualResponseResult.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaSucceededResult.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMessageBatchIndividualResponseResultSucceeded(value); }
-      } catch (_) {}
-      try {
-        final value = BetaErroredResult.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMessageBatchIndividualResponseResultErrored(value); }
-      } catch (_) {}
-      try {
-        final value = BetaCanceledResult.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMessageBatchIndividualResponseResultCanceled(value); }
-      } catch (_) {}
-      try {
-        final value = BetaExpiredResult.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMessageBatchIndividualResponseResultExpired(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaMessageBatchIndividualResponseResult>(json, [
+        () => BetaMessageBatchIndividualResponseResultSucceeded(BetaSucceededResult.fromJson(json)),
+        () => BetaMessageBatchIndividualResponseResultErrored(BetaErroredResult.fromJson(json)),
+        () => BetaMessageBatchIndividualResponseResultCanceled(BetaCanceledResult.fromJson(json)),
+        () => BetaMessageBatchIndividualResponseResultExpired(BetaExpiredResult.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaMessageBatchIndividualResponseResultSucceeded(
-        BetaSucceededResult.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaMessageBatchIndividualResponseResultErrored(BetaErroredResult.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaMessageBatchIndividualResponseResultCanceled(
-        BetaCanceledResult.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaMessageBatchIndividualResponseResultExpired(BetaExpiredResult.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "canceled",
@@ -215,11 +182,8 @@ final class UnknownBetaMessageBatchIndividualResponseResult extends BetaMessageB
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaSucceededResult` API schema.
 class BetaSucceededResult implements SdkJsonModel {
-  /// Required object value serialized in the `message` wire field.
   final BetaMessage message;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaSucceededResultType type;
 
   const BetaSucceededResult({required this.message, required this.type});

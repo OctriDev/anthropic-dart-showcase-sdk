@@ -3,7 +3,6 @@
 
 part of 'user_profiles.dart';
 
-// user_profiles domain models
 sealed class BetaUpdateUserProfileRequestBodyExternalId extends SdkUnion {
   const BetaUpdateUserProfileRequestBodyExternalId();
   factory BetaUpdateUserProfileRequestBodyExternalId.fromJson(Object? json) {
@@ -32,7 +31,6 @@ final class BetaUpdateUserProfileRequestBodyNameString extends BetaUpdateUserPro
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaUpdateUserProfileRequestBody` API schema.
 class BetaUpdateUserProfileRequestBody implements SdkJsonModel {
   /// If present, replaces the stored external_id. Omit to leave unchanged. Maximum 255 characters.
   final String? externalId;

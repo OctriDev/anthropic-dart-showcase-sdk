@@ -3,8 +3,6 @@
 
 part of 'shared_beta_azure.dart';
 
-// shared_beta_azure domain models
-/// Typed representation of the `BetaAzureExternalKeyConfig` API schema.
 class BetaAzureExternalKeyConfig implements SdkJsonModel {
   /// Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provide only if using a single-tenant
   /// app registration in the customer's directory.
@@ -13,7 +11,6 @@ class BetaAzureExternalKeyConfig implements SdkJsonModel {
   final String keyName;
   /// Azure AD tenant ID.
   final String tenantId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaAzureExternalKeyConfigType type;
   /// Key Vault data-plane URI — `https://{vault-name}.vault.azure.net` or `https://{hsm-name}.managedhsm.azure.net`.
   final String vaultUri;
@@ -78,7 +75,6 @@ class BetaAzureExternalKeyConfigParams implements SdkJsonModel {
   final String keyName;
   /// Azure AD tenant ID.
   final String tenantId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaAzureExternalKeyConfigParamsType type;
   /// Key Vault data-plane URI — `https://{vault-name}.vault.azure.net` or `https://{hsm-name}.managedhsm.azure.net`.
   final String vaultUri;

@@ -98,7 +98,6 @@ Future<BetaManagedAgentsDeployment> createBetaDeployments(ClientConfig config,
       .data;
 }
 
-
 /// Lists deployments in the selected Workspace, with optional filters for agent, lifecycle status, creation time, and
 /// archived status. Use `page` to paginate and `limit` to control page size; do not combine `status` with
 /// `include_archived`.
@@ -176,8 +175,6 @@ Future<BetaManagedAgentsListDeploymentsData>
           }))
       .data;
 }
-
-
 
 /// Lists deployments in the selected Workspace, with optional filters for agent, lifecycle status, creation time, and
 /// archived status. Use `page` to paginate and `limit` to control page size; do not combine `status` with
@@ -274,7 +271,6 @@ Stream<SdkPage<BetaManagedAgentsListDeploymentsData, BetaManagedAgentsDeployment
   }
 }
 
-
 /// Retrieves a deployment by its identifier, including its agent and environment references, configuration, schedule,
 /// and current status. Use this operation to inspect a deployment's settings and whether it is active or paused.
 ///
@@ -291,7 +287,7 @@ Future<BetaManagedAgentsDeployment> retrieveBetaDeployments(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsDeployment>('GET',
           '/v1/deployments'
-'/${SdkUtils.pathSegment('deployment_id', deploymentId)}?beta=true',
+              '/${SdkUtils.pathSegment('deployment_id', deploymentId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -319,7 +315,6 @@ Future<BetaManagedAgentsDeployment> retrieveBetaDeployments(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Updates a deployment's configuration while preserving any fields you omit. Use the body to change the agent,
 /// environment, events, resources, metadata, schedule, or budget; fields such as `vault_ids` and `initial_events` are
@@ -380,7 +375,7 @@ Future<BetaManagedAgentsDeployment> updateBetaDeployments(ClientConfig config,
 
   return (await sdkRequest<BetaManagedAgentsDeployment>('POST',
           '/v1/deployments'
-'/${SdkUtils.pathSegment('deployment_id', deploymentId)}?beta=true',
+              '/${SdkUtils.pathSegment('deployment_id', deploymentId)}?beta=true',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
@@ -421,7 +416,6 @@ Future<BetaManagedAgentsDeployment> updateBetaDeployments(ClientConfig config,
       .data;
 }
 
-
 /// Archives a deployment so you can remove it from active management while retaining its record. Use `deployment_id` to
 /// select the deployment to archive. The response returns the deployment object, whose archived state is indicated by
 /// `archived_at`.
@@ -439,8 +433,8 @@ Future<BetaManagedAgentsDeployment> archiveBetaDeployments(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsDeployment>('POST',
           '/v1/deployments'
-'/${SdkUtils.pathSegment('deployment_id', deploymentId)}'
-'/archive?beta=true',
+              '/${SdkUtils.pathSegment('deployment_id', deploymentId)}'
+              '/archive?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -469,7 +463,6 @@ Future<BetaManagedAgentsDeployment> archiveBetaDeployments(ClientConfig config,
       .data;
 }
 
-
 /// Pauses a deployment to stop it from running until it is unpaused. Use `deployment_id` to select the deployment whose
 /// execution you want to pause. The response returns the deployment object with its computed status and pause reason.
 ///
@@ -486,8 +479,8 @@ Future<BetaManagedAgentsDeployment> pauseBetaDeployments(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsDeployment>('POST',
           '/v1/deployments'
-'/${SdkUtils.pathSegment('deployment_id', deploymentId)}'
-'/pause?beta=true',
+              '/${SdkUtils.pathSegment('deployment_id', deploymentId)}'
+              '/pause?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -516,7 +509,6 @@ Future<BetaManagedAgentsDeployment> pauseBetaDeployments(ClientConfig config,
       .data;
 }
 
-
 /// Unpauses a deployment so it can run again. Use `deployment_id` to select the deployment whose execution you want to
 /// resume. The response returns the deployment object with its computed status.
 ///
@@ -533,8 +525,8 @@ Future<BetaManagedAgentsDeployment> unpauseBetaDeployments(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsDeployment>('POST',
           '/v1/deployments'
-'/${SdkUtils.pathSegment('deployment_id', deploymentId)}'
-'/unpause?beta=true',
+              '/${SdkUtils.pathSegment('deployment_id', deploymentId)}'
+              '/unpause?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -563,7 +555,6 @@ Future<BetaManagedAgentsDeployment> unpauseBetaDeployments(ClientConfig config,
       .data;
 }
 
-
 /// Triggers an immediate run of a deployment and records the attempt as an append-only deployment run. Use
 /// `deployment_id` to choose which deployment to run; the response records whether session creation succeeded or
 /// failed. Use the returned run record's `session_id` or `error` to inspect the outcome.
@@ -581,8 +572,8 @@ Future<BetaManagedAgentsDeploymentRun> runBetaDeployments(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsDeploymentRun>('POST',
           '/v1/deployments'
-'/${SdkUtils.pathSegment('deployment_id', deploymentId)}'
-'/run?beta=true',
+              '/${SdkUtils.pathSegment('deployment_id', deploymentId)}'
+              '/run?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,

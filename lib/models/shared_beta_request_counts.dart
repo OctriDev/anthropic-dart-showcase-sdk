@@ -3,8 +3,6 @@
 
 part of 'shared_beta_request.dart';
 
-// shared_beta_request domain models
-/// Typed representation of the `BetaRequestCounts` API schema.
 class BetaRequestCounts implements SdkJsonModel {
   /// Number of requests in the Message Batch that have been canceled.
   /// This is zero until processing of the entire Message Batch has ended.

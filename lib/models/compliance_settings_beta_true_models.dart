@@ -3,12 +3,9 @@
 
 part of 'compliance_settings_beta_true.dart';
 
-// compliance_settings_beta_true domain models
-/// Typed representation of the `BetaComplianceSettings` API schema.
 class BetaComplianceSettings implements SdkJsonModel {
   /// Whether the Compliance API is enabled for this organization.
   final BetaComplianceSettingsState state;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaComplianceSettingsType type;
 
   const BetaComplianceSettings({required this.state, required this.type});
@@ -48,25 +45,12 @@ sealed class BetaComplianceSettingsState extends SdkUnion {
   const BetaComplianceSettingsState();
   factory BetaComplianceSettingsState.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaComplianceSettingsStateEnabled.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaComplianceSettingsStateEnabledModel(value); }
-      } catch (_) {}
-      try {
-        final value = BetaComplianceSettingsStateDisabled.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaComplianceSettingsStateDisabledModel(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaComplianceSettingsState>(json, [
+        () => BetaComplianceSettingsStateEnabledModel(BetaComplianceSettingsStateEnabled.fromJson(json)),
+        () => BetaComplianceSettingsStateDisabledModel(BetaComplianceSettingsStateDisabled.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaComplianceSettingsStateEnabledModel(
-        BetaComplianceSettingsStateEnabled.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaComplianceSettingsStateDisabledModel(
-        BetaComplianceSettingsStateDisabled.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {"disabled", "enabled"}.contains(json["type"])
     ) {
@@ -96,9 +80,7 @@ final class UnknownBetaComplianceSettingsState extends BetaComplianceSettingsSta
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaComplianceSettingsStateDisabled` API schema.
 class BetaComplianceSettingsStateDisabled implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaComplianceSettingsStateDisabledType type;
 
   const BetaComplianceSettingsStateDisabled({required this.type});
@@ -127,9 +109,7 @@ class BetaComplianceSettingsStateDisabled implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaComplianceSettingsStateDisabledParams` API schema.
 class BetaComplianceSettingsStateDisabledParams implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaComplianceSettingsStateDisabledParamsType type;
 
   const BetaComplianceSettingsStateDisabledParams({required this.type});
@@ -158,9 +138,7 @@ class BetaComplianceSettingsStateDisabledParams implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaComplianceSettingsStateEnabled` API schema.
 class BetaComplianceSettingsStateEnabled implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaComplianceSettingsStateEnabledType type;
 
   const BetaComplianceSettingsStateEnabled({required this.type});
@@ -185,9 +163,7 @@ class BetaComplianceSettingsStateEnabled implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaComplianceSettingsStateEnabledParams` API schema.
 class BetaComplianceSettingsStateEnabledParams implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaComplianceSettingsStateEnabledParamsType type;
 
   const BetaComplianceSettingsStateEnabledParams({required this.type});
@@ -216,7 +192,6 @@ class BetaComplianceSettingsStateEnabledParams implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaComplianceSettingsUpdateParams` API schema.
 class BetaComplianceSettingsUpdateParams implements SdkJsonModel {
   /// Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response
   /// always returns the canonical object form.
@@ -250,25 +225,12 @@ sealed class BetaComplianceSettingsUpdateParamsState extends SdkUnion {
   const BetaComplianceSettingsUpdateParamsState();
   factory BetaComplianceSettingsUpdateParamsState.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaComplianceSettingsStateEnabledParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaComplianceSettingsUpdateParamsStateEnabled(value); }
-      } catch (_) {}
-      try {
-        final value = BetaComplianceSettingsStateDisabledParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaComplianceSettingsUpdateParamsStateDisabled(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaComplianceSettingsUpdateParamsState>(json, [
+        () => BetaComplianceSettingsUpdateParamsStateEnabled(BetaComplianceSettingsStateEnabledParams.fromJson(json)),
+        () => BetaComplianceSettingsUpdateParamsStateDisabled(BetaComplianceSettingsStateDisabledParams.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaComplianceSettingsUpdateParamsStateEnabled(
-        BetaComplianceSettingsStateEnabledParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaComplianceSettingsUpdateParamsStateDisabled(
-        BetaComplianceSettingsStateDisabledParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {"disabled", "enabled"}.contains(json["type"])
     ) {

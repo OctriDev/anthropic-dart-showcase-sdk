@@ -3,7 +3,6 @@
 
 part of 'deployment_runs_beta_true.dart';
 
-// deployment_runs_beta_true domain models
 /// Paginated list of deployment runs. Sorted by `created_at` descending (most recent first).
 class BetaManagedAgentsListDeploymentRunsData implements SdkJsonModel {
   /// List of deployment runs.

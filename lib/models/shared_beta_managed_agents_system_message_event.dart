@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A mid-conversation system message event. Carries system-role content that is appended to the session as a `role:
 /// "system"` turn.
 class BetaManagedAgentsSystemMessageEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSystemMessageEventType type;
   /// Unique identifier for this event.
   final String id;

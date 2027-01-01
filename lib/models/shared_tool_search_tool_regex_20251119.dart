@@ -3,7 +3,6 @@
 
 part of 'shared_tool.dart';
 
-// shared_tool domain models
 sealed class ToolSearchToolRegex20251119CacheControl extends SdkUnion {
   const ToolSearchToolRegex20251119CacheControl();
   factory ToolSearchToolRegex20251119CacheControl.fromJson(Object? json) {
@@ -33,9 +32,7 @@ final class UnknownToolSearchToolRegex20251119CacheControl extends ToolSearchToo
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `ToolSearchToolRegex_20251119` API schema.
 class ToolSearchToolRegex20251119 implements SdkJsonModel {
-  /// Optional array value serialized in the `allowed_callers` wire field.
   final List<AllowedCaller>? allowedCallers;
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
@@ -47,7 +44,6 @@ class ToolSearchToolRegex20251119 implements SdkJsonModel {
   final ToolSearchToolRegex20251119Name name;
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
-  /// Required enumerated value serialized in the `type` wire field.
   final ToolSearchToolRegex20251119Type type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

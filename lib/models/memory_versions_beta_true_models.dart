@@ -3,7 +3,6 @@
 
 part of 'memory_versions_beta_true.dart';
 
-// memory_versions_beta_true domain models
 /// Response payload for List memory versions.
 class BetaManagedAgentsListMemoryVersionsResult implements SdkJsonModel {
   /// One page of `memory_version` objects, ordered by `created_at` descending (newest first), with `id` as tiebreak.

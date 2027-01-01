@@ -3,56 +3,26 @@
 
 part of 'shared_beta_response_text.dart';
 
-// shared_beta_response_text domain models
 sealed class BetaResponseTextEditorCodeExecutionToolResultBlockContent extends SdkUnion {
   const BetaResponseTextEditorCodeExecutionToolResultBlockContent();
   factory BetaResponseTextEditorCodeExecutionToolResultBlockContent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaResponseTextEditorCodeExecutionToolResultError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaResponseTextEditorCodeExecutionToolResultBlockContentError(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaResponseTextEditorCodeExecutionViewResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaResponseTextEditorCodeExecutionToolResultBlockContentView(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaResponseTextEditorCodeExecutionCreateResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaResponseTextEditorCodeExecutionToolResultBlockContentCreate(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaResponseTextEditorCodeExecutionStrReplaceResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaResponseTextEditorCodeExecutionToolResultBlockContentStrReplace(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaResponseTextEditorCodeExecutionToolResultBlockContent>(json, [
+        () => BetaResponseTextEditorCodeExecutionToolResultBlockContentError(
+          BetaResponseTextEditorCodeExecutionToolResultError.fromJson(json)
+        ),
+        () => BetaResponseTextEditorCodeExecutionToolResultBlockContentView(
+          BetaResponseTextEditorCodeExecutionViewResultBlock.fromJson(json)
+        ),
+        () => BetaResponseTextEditorCodeExecutionToolResultBlockContentCreate(
+          BetaResponseTextEditorCodeExecutionCreateResultBlock.fromJson(json)
+        ),
+        () => BetaResponseTextEditorCodeExecutionToolResultBlockContentStrReplace(
+          BetaResponseTextEditorCodeExecutionStrReplaceResultBlock.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaResponseTextEditorCodeExecutionToolResultBlockContentError(
-        BetaResponseTextEditorCodeExecutionToolResultError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaResponseTextEditorCodeExecutionToolResultBlockContentView(
-        BetaResponseTextEditorCodeExecutionViewResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaResponseTextEditorCodeExecutionToolResultBlockContentCreate(
-        BetaResponseTextEditorCodeExecutionCreateResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaResponseTextEditorCodeExecutionToolResultBlockContentStrReplace(
-        BetaResponseTextEditorCodeExecutionStrReplaceResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "text_editor_code_execution_tool_result_error",

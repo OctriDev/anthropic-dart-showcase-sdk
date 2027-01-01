@@ -3,7 +3,6 @@
 
 part of 'shared_request_tool.dart';
 
-// shared_request_tool domain models
 sealed class RequestToolResultBlockContent extends SdkUnion {
   const RequestToolResultBlockContent();
   factory RequestToolResultBlockContent.fromJson(Object? json) {

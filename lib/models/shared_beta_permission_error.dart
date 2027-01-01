@@ -3,12 +3,8 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
-/// Typed representation of the `BetaPermissionError` API schema.
 class BetaPermissionError implements SdkJsonModel {
-  /// Required `string` value serialized in the `message` wire field.
   final String message;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaPermissionErrorType type;
 
   const BetaPermissionError({required this.message, required this.type});

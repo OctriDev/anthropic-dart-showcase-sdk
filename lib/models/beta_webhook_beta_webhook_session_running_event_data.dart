@@ -3,16 +3,11 @@
 
 part of 'beta_webhook_beta_webhook_session.dart';
 
-// beta_webhook_beta_webhook_session domain models
-/// Typed representation of the `BetaWebhookSessionRunningEventData` API schema.
 class BetaWebhookSessionRunningEventData implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaWebhookSessionRunningEventDataType type;
   /// ID of the session that triggered the event.
   final String id;
-  /// Required `string` value serialized in the `organization_id` wire field.
   final String organizationId;
-  /// Required `string` value serialized in the `workspace_id` wire field.
   final String workspaceId;
 
   const BetaWebhookSessionRunningEventData({

@@ -3,7 +3,6 @@
 
 part of 'shared_beta_create.dart';
 
-// shared_beta_create domain models
 sealed class BetaCreateMessageParamsFallbacks extends SdkUnion {
   const BetaCreateMessageParamsFallbacks();
   factory BetaCreateMessageParamsFallbacks.fromJson(Object? json) {

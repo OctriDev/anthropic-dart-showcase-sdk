@@ -3,7 +3,6 @@
 
 part of 'external_keys_beta_true.dart';
 
-// external_keys_beta_true domain models
 sealed class BetaExternalKeyCreateParamsDisplayName extends SdkUnion {
   const BetaExternalKeyCreateParamsDisplayName();
   factory BetaExternalKeyCreateParamsDisplayName.fromJson(Object? json) {
@@ -18,7 +17,6 @@ final class BetaExternalKeyCreateParamsDisplayNameString extends BetaExternalKey
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaExternalKeyCreateParams` API schema.
 class BetaExternalKeyCreateParams implements SdkJsonModel {
   /// Human-friendly display name.
   final String? displayName;
@@ -75,34 +73,13 @@ sealed class BetaExternalKeyCreateParamsProviderConfig extends SdkUnion {
   const BetaExternalKeyCreateParamsProviderConfig();
   factory BetaExternalKeyCreateParamsProviderConfig.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaAwsExternalKeyConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaExternalKeyCreateParamsProviderConfigAws(value); }
-      } catch (_) {}
-      try {
-        final value = BetaGcpExternalKeyConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaExternalKeyCreateParamsProviderConfigGcp(value); }
-      } catch (_) {}
-      try {
-        final value = BetaAzureExternalKeyConfigParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaExternalKeyCreateParamsProviderConfigAzure(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaExternalKeyCreateParamsProviderConfig>(json, [
+        () => BetaExternalKeyCreateParamsProviderConfigAws(BetaAwsExternalKeyConfig.fromJson(json)),
+        () => BetaExternalKeyCreateParamsProviderConfigGcp(BetaGcpExternalKeyConfig.fromJson(json)),
+        () => BetaExternalKeyCreateParamsProviderConfigAzure(BetaAzureExternalKeyConfigParams.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaExternalKeyCreateParamsProviderConfigAws(
-        BetaAwsExternalKeyConfig.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaExternalKeyCreateParamsProviderConfigGcp(
-        BetaGcpExternalKeyConfig.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaExternalKeyCreateParamsProviderConfigAzure(
-        BetaAzureExternalKeyConfigParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {"aws", "azure", "gcp"}.contains(json["type"])
     ) {
@@ -140,7 +117,6 @@ final class UnknownBetaExternalKeyCreateParamsProviderConfig extends BetaExterna
 
 /// Opaque-cursor page of external keys, ordered by creation time (newest first).
 class BetaExternalKeyListResponse implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaExternalKey> data;
   /// Opaque cursor for the next page, or null if no more results. Pass as `?page=` to fetch the next page.
   final String? nextPage;

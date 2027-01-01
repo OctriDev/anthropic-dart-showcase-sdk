@@ -3,7 +3,6 @@
 
 part of 'shared_request_browser.dart';
 
-// shared_request_browser domain models
 sealed class RequestBrowserStateBlockCacheControl extends SdkUnion {
   const RequestBrowserStateBlockCacheControl();
   factory RequestBrowserStateBlockCacheControl.fromJson(Object? json) {
@@ -48,7 +47,6 @@ class RequestBrowserStateBlock implements SdkJsonModel {
   /// All tabs open in the browser after this call — the full inventory, not a delta. May be empty. Whenever non-empty,
   /// exactly one entry carries `active: true`.
   final List<BrowserStateTabEntry> tabs;
-  /// Required `string` value serialized in the `type` wire field.
   final RequestBrowserStateBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -115,51 +113,20 @@ sealed class RequestBrowserStateBlockStateChangesItem extends SdkUnion {
   const RequestBrowserStateBlockStateChangesItem();
   factory RequestBrowserStateBlockStateChangesItem.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BrowserStateChangeTabOpened.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RequestBrowserStateBlockStateChangesItemChangeTabOpened(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BrowserStateChangeDownloadStarted.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RequestBrowserStateBlockStateChangesItemChangeDownloadStarted(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BrowserStateChangeDownloadCompleted.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RequestBrowserStateBlockStateChangesItemChangeDownloadCompleted(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BrowserStateChangeDownloadFailed.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RequestBrowserStateBlockStateChangesItemChangeDownloadFailed(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<RequestBrowserStateBlockStateChangesItem>(json, [
+        () => RequestBrowserStateBlockStateChangesItemChangeTabOpened(BrowserStateChangeTabOpened.fromJson(json)),
+        () => RequestBrowserStateBlockStateChangesItemChangeDownloadStarted(
+          BrowserStateChangeDownloadStarted.fromJson(json)
+        ),
+        () => RequestBrowserStateBlockStateChangesItemChangeDownloadCompleted(
+          BrowserStateChangeDownloadCompleted.fromJson(json)
+        ),
+        () => RequestBrowserStateBlockStateChangesItemChangeDownloadFailed(
+          BrowserStateChangeDownloadFailed.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return RequestBrowserStateBlockStateChangesItemChangeTabOpened(
-        BrowserStateChangeTabOpened.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RequestBrowserStateBlockStateChangesItemChangeDownloadStarted(
-        BrowserStateChangeDownloadStarted.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RequestBrowserStateBlockStateChangesItemChangeDownloadCompleted(
-        BrowserStateChangeDownloadCompleted.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RequestBrowserStateBlockStateChangesItemChangeDownloadFailed(
-        BrowserStateChangeDownloadFailed.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "download_completed",

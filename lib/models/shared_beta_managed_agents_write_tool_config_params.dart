@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Configuration override for the write tool.
 class BetaManagedAgentsWriteToolConfigParams implements SdkJsonModel {
-  /// Optional `string` value serialized in the `type` wire field.
   final BetaManagedAgentsWriteToolConfigParamsType? type;
   /// Must be "write".
   final BetaManagedAgentsWriteToolConfigParamsName name;

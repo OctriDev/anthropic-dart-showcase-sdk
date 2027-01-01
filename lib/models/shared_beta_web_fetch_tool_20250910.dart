@@ -3,7 +3,6 @@
 
 part of 'shared_beta_web.dart';
 
-// shared_beta_web domain models
 sealed class BetaWebFetchTool20250910CacheControl extends SdkUnion {
   const BetaWebFetchTool20250910CacheControl();
   factory BetaWebFetchTool20250910CacheControl.fromJson(Object? json) {
@@ -61,9 +60,7 @@ final class BetaWebFetchTool20250910MaxUsesInt extends BetaWebFetchTool20250910M
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaWebFetchTool_20250910` API schema.
 class BetaWebFetchTool20250910 implements SdkJsonModel {
-  /// Optional array value serialized in the `allowed_callers` wire field.
   final List<BetaAllowedCaller>? allowedCallers;
   /// List of domains to allow fetching from
   final List<String>? allowedDomains;
@@ -86,7 +83,6 @@ class BetaWebFetchTool20250910 implements SdkJsonModel {
   final BetaWebFetchTool20250910Name name;
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaWebFetchTool20250910Type type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

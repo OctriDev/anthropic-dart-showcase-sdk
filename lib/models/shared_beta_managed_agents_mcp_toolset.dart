@@ -3,16 +3,11 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
-/// Typed representation of the `BetaManagedAgentsMCPToolset` API schema.
 class BetaManagedAgentsMCPToolset implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMCPToolsetType type;
-  /// Required `string` value serialized in the `mcp_server_name` wire field.
   final String mcpServerName;
   /// Resolved default configuration for all tools from an MCP server.
   final BetaManagedAgentsMCPToolsetDefaultConfig defaultConfig;
-  /// Required array value serialized in the `configs` wire field.
   final List<BetaManagedAgentsMCPToolConfig> configs;
 
   const BetaManagedAgentsMCPToolset({

@@ -3,7 +3,6 @@
 
 part of 'threads_beta_true.dart';
 
-// threads_beta_true domain models
 /// Paginated list of threads within a `session`.
 class BetaManagedAgentsListSessionThreads implements SdkJsonModel {
   /// Threads in the session, primary first then children in spawn order.

@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Image referenced by URL.
 class BetaManagedAgentsURLImageSource implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsURLImageSourceType type;
   /// URL of the image to fetch.
   final String url;

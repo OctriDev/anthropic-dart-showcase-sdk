@@ -3,14 +3,9 @@
 
 part of 'beta_content_block.dart';
 
-// beta_content_block domain models
-/// Typed representation of the `BetaContentBlockStartEvent` API schema.
 class BetaContentBlockStartEvent implements SdkJsonModel {
-  /// Required API value serialized in the `content_block` wire field.
   final BetaContentBlockStartEventContentBlock contentBlock;
-  /// Required `integer` value serialized in the `index` wire field.
   final int index;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaContentBlockStartEventType type;
 
   const BetaContentBlockStartEvent({required this.contentBlock, required this.index, required this.type});

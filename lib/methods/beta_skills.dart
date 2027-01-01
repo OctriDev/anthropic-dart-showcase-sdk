@@ -66,7 +66,6 @@ Future<BetaSkill> createBetaSkills(ClientConfig config,
       .data;
 }
 
-
 /// Lists skills available in the selected workspace, with cursor-based pagination and optional filtering by source.
 /// Pass `page` from a previous response to continue, and use `source` to return only custom or Anthropic-created
 /// skills.
@@ -129,8 +128,6 @@ Future<BetaListSkillsResponse> listBetaSkills(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// Lists skills available in the selected workspace, with cursor-based pagination and optional filtering by source.
 /// Pass `page` from a previous response to continue, and use `source` to return only custom or Anthropic-created
@@ -211,7 +208,6 @@ Stream<SdkPage<BetaListSkillsResponse, BetaSkill>> listBetaSkillsPages(
   }
 }
 
-
 /// Retrieves a skill by its unique identifier. Use `skill_id` to select the skill; the response includes its display
 /// name, source, latest version identifier, and timestamps.
 ///
@@ -260,7 +256,6 @@ Future<BetaSkill> retrieveBetaSkills(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Deletes a skill from the workspace. Supply the skill's `skill_id` to identify the skill to remove; the response
 /// confirms deletion with the deleted skill's identifier.

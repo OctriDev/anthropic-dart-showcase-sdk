@@ -3,7 +3,6 @@
 
 part of 'shared_beta_context.dart';
 
-// shared_beta_context domain models
 /// Context management capability details.
 class BetaContextManagementCapability implements SdkJsonModel {
   /// Whether the clear_thinking_20251015 strategy is supported.
@@ -73,7 +72,6 @@ class BetaContextManagementCapability implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaContextManagementConfig` API schema.
 class BetaContextManagementConfig implements SdkJsonModel {
   /// List of context management edits to apply
   final List<BetaContextManagementConfigEditsItem>? edits;
@@ -100,40 +98,13 @@ sealed class BetaContextManagementConfigEditsItem extends SdkUnion {
   const BetaContextManagementConfigEditsItem();
   factory BetaContextManagementConfigEditsItem.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaClearToolUses20250919.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaContextManagementConfigEditsItemClearToolUses20250919(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaClearThinking20251015.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaContextManagementConfigEditsItemClearThinking20251015(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaCompact20260112.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaContextManagementConfigEditsItemCompact20260112(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaContextManagementConfigEditsItem>(json, [
+        () => BetaContextManagementConfigEditsItemClearToolUses20250919(BetaClearToolUses20250919.fromJson(json)),
+        () => BetaContextManagementConfigEditsItemClearThinking20251015(BetaClearThinking20251015.fromJson(json)),
+        () => BetaContextManagementConfigEditsItemCompact20260112(BetaCompact20260112.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaContextManagementConfigEditsItemClearToolUses20250919(
-        BetaClearToolUses20250919.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaContextManagementConfigEditsItemClearThinking20251015(
-        BetaClearThinking20251015.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaContextManagementConfigEditsItemCompact20260112(
-        BetaCompact20260112.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "clear_thinking_20251015",

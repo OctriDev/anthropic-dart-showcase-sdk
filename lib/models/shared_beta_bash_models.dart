@@ -3,8 +3,6 @@
 
 part of 'shared_beta_bash.dart';
 
-// shared_beta_bash domain models
-/// Typed representation of the `BetaBashCodeExecutionToolResultErrorCode` API schema.
 final class BetaBashCodeExecutionToolResultErrorCode {
 
   final String value;
@@ -59,23 +57,19 @@ final class UnknownBetaBashTool20241022CacheControl extends BetaBashTool20241022
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaBashTool_20241022` API schema.
 class BetaBashTool20241022 implements SdkJsonModel {
-  /// Optional array value serialized in the `allowed_callers` wire field.
   final List<BetaAllowedCaller>? allowedCallers;
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
   /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
   /// tool search.
   final bool? deferLoading;
-  /// Optional array value serialized in the `input_examples` wire field.
   final List<Map<String, dynamic>>? inputExamples;
   /// Name of the tool.
   /// This is how the tool will be called by the model and in `tool_use` blocks.
   final BetaBashTool20241022Name name;
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaBashTool20241022Type type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -189,23 +183,19 @@ final class UnknownBetaBashTool20250124CacheControl extends BetaBashTool20250124
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaBashTool_20250124` API schema.
 class BetaBashTool20250124 implements SdkJsonModel {
-  /// Optional array value serialized in the `allowed_callers` wire field.
   final List<BetaAllowedCaller>? allowedCallers;
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
   /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
   /// tool search.
   final bool? deferLoading;
-  /// Optional array value serialized in the `input_examples` wire field.
   final List<Map<String, dynamic>>? inputExamples;
   /// Name of the tool.
   /// This is how the tool will be called by the model and in `tool_use` blocks.
   final BetaBashTool20250124Name name;
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaBashTool20250124Type type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

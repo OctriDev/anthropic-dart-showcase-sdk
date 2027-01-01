@@ -3,7 +3,6 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
 sealed class BetaMCPToolsetCacheControl extends SdkUnion {
   const BetaMCPToolsetCacheControl();
   factory BetaMCPToolsetCacheControl.fromJson(Object? json) {
@@ -43,7 +42,6 @@ class BetaMCPToolset implements SdkJsonModel {
   final BetaMCPToolDefaultConfig? defaultConfig;
   /// Name of the MCP server to configure tools for
   final String mcpServerName;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaMCPToolsetType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

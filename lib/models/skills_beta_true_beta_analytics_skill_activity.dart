@@ -3,7 +3,6 @@
 
 part of 'skills_beta_true.dart';
 
-// skills_beta_true domain models
 sealed class BetaAnalyticsSkillActivityCurrency extends SdkUnion {
   const BetaAnalyticsSkillActivityCurrency();
   factory BetaAnalyticsSkillActivityCurrency.fromJson(Object? json) {

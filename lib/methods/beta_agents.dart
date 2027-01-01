@@ -13,9 +13,9 @@ import '../types.dart';
 ///
 /// [name] Human-readable name for the agent.
 /// [model] Model identifier. Accepts the [model
-///   string](https://platform.claude.com/docs/en/about-claude/models/overview#lat
-///   est-models-comparison), e.g. `claude-opus-5`, or a `model_config` object for
-///   additional configuration control
+///   string](https://platform.claude.com/docs/en/about-claude/models/overview#latest-models-comparison),
+///   e.g. `claude-opus-5`, or a `model_config` object for additional
+///   configuration control
 /// [anthropicWorkspaceId] Optional header to select the Workspace for this
 ///   request. The value is a Workspace ID (for example,
 ///   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
@@ -90,7 +90,6 @@ Future<BetaManagedAgentsAgent> createBetaAgents(ClientConfig config,
       .data;
 }
 
-
 /// Lists agents in the selected Workspace, with optional filters for creation time and archived status. Use `page` to
 /// continue from a previous response and `limit` to set the page size; archived agents are excluded by default.
 ///
@@ -156,8 +155,6 @@ Future<BetaManagedAgentsListAgents> listBetaAgents(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// Lists agents in the selected Workspace, with optional filters for creation time and archived status. Use `page` to
 /// continue from a previous response and `limit` to set the page size; archived agents are excluded by default.
@@ -239,7 +236,6 @@ Stream<SdkPage<BetaManagedAgentsListAgents, BetaManagedAgentsAgent>> listBetaAge
   }
 }
 
-
 /// Retrieves an agent by its identifier, with the option to retrieve a specific version. Omit `version` to retrieve the
 /// most recent version; provide a value of at least 1 to select a version.
 ///
@@ -288,7 +284,6 @@ Future<BetaManagedAgentsAgent> retrieveBetaAgents(ClientConfig config,
       .data;
 }
 
-
 /// Updates an agent by replacing only the configuration fields you include in the request. Omitted fields retain their
 /// current values; use an empty value or `null` to clear fields where supported, and send the current `version` to
 /// guard against concurrent changes.
@@ -308,9 +303,9 @@ Future<BetaManagedAgentsAgent> retrieveBetaAgents(ClientConfig config,
 /// [description] Description. Omit to preserve; send empty string or null to
 ///   clear.
 /// [model] Model identifier. Accepts the [model
-///   string](https://platform.claude.com/docs/en/about-claude/models/overview#lat
-///   est-models-comparison), e.g. `claude-opus-5`, or a `model_config` object for
-///   additional configuration control. Omit to preserve. Cannot be cleared.
+///   string](https://platform.claude.com/docs/en/about-claude/models/overview#latest-models-comparison),
+///   e.g. `claude-opus-5`, or a `model_config` object for additional
+///   configuration control. Omit to preserve. Cannot be cleared.
 /// [system] System prompt. Omit to preserve; send empty string or null to
 ///   clear.
 /// [tools] Tool configurations available to the agent. Full replacement. Omit
@@ -389,7 +384,6 @@ Future<BetaManagedAgentsAgent> updateBetaAgents(ClientConfig config,
       .data;
 }
 
-
 /// Archives an agent so it is marked as archived rather than removed from the API. Use the agent identifier to select
 /// the agent; the response contains the agent record with its archived state.
 ///
@@ -406,7 +400,7 @@ Future<BetaManagedAgentsAgent> archiveBetaAgents(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsAgent>('POST',
           '/v1/agents/${SdkUtils.pathSegment('agent_id', agentId)}'
-'/archive?beta=true',
+              '/archive?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,

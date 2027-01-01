@@ -3,58 +3,20 @@
 
 part of 'shared_request_tool.dart';
 
-// shared_request_tool domain models
 sealed class RequestToolResultBlockContentItem extends SdkUnion {
   const RequestToolResultBlockContentItem();
   factory RequestToolResultBlockContentItem.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = RequestTextBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestToolResultBlockContentItemText(value); }
-      } catch (_) {}
-      try {
-        final value = RequestImageBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestToolResultBlockContentItemImage(value); }
-      } catch (_) {}
-      try {
-        final value = RequestSearchResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestToolResultBlockContentItemSearch(value); }
-      } catch (_) {}
-      try {
-        final value = RequestDocumentBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestToolResultBlockContentItemDocument(value); }
-      } catch (_) {}
-      try {
-        final value = RequestToolReferenceBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestToolResultBlockContentItemReference(value); }
-      } catch (_) {}
-      try {
-        final value = RequestBrowserStateBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestToolResultBlockContentItemBrowserState(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<RequestToolResultBlockContentItem>(json, [
+        () => RequestToolResultBlockContentItemText(RequestTextBlock.fromJson(json)),
+        () => RequestToolResultBlockContentItemImage(RequestImageBlock.fromJson(json)),
+        () => RequestToolResultBlockContentItemSearch(RequestSearchResultBlock.fromJson(json)),
+        () => RequestToolResultBlockContentItemDocument(RequestDocumentBlock.fromJson(json)),
+        () => RequestToolResultBlockContentItemReference(RequestToolReferenceBlock.fromJson(json)),
+        () => RequestToolResultBlockContentItemBrowserState(RequestBrowserStateBlock.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return RequestToolResultBlockContentItemText(RequestTextBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return RequestToolResultBlockContentItemImage(RequestImageBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return RequestToolResultBlockContentItemSearch(RequestSearchResultBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return RequestToolResultBlockContentItemDocument(RequestDocumentBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return RequestToolResultBlockContentItemReference(
-        RequestToolReferenceBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RequestToolResultBlockContentItemBrowserState(
-        RequestBrowserStateBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "browser_state",

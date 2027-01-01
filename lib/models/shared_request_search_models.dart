@@ -3,7 +3,6 @@
 
 part of 'shared_request_search.dart';
 
-// shared_request_search domain models
 sealed class RequestSearchResultBlockCacheControl extends SdkUnion {
   const RequestSearchResultBlockCacheControl();
   factory RequestSearchResultBlockCacheControl.fromJson(Object? json) {
@@ -33,19 +32,13 @@ final class UnknownRequestSearchResultBlockCacheControl extends RequestSearchRes
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `RequestSearchResultBlock` API schema.
 class RequestSearchResultBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
-  /// Optional object value serialized in the `citations` wire field.
   final RequestCitationsConfig? citations;
-  /// Required array value serialized in the `content` wire field.
   final List<RequestTextBlock> content;
-  /// Required `string` value serialized in the `source` wire field.
   final String source;
-  /// Required `string` value serialized in the `title` wire field.
   final String title;
-  /// Required `string` value serialized in the `type` wire field.
   final RequestSearchResultBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -117,7 +110,6 @@ class RequestSearchResultBlock implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `RequestSearchResultLocationCitation` API schema.
 class RequestSearchResultLocationCitation implements SdkJsonModel {
   /// The full text of the cited block range, concatenated.
   /// Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the
@@ -131,13 +123,10 @@ class RequestSearchResultLocationCitation implements SdkJsonModel {
   /// they appear across messages and tool results.
   /// Counted separately from `document_index`; server-side web search results are not included in this count.
   final int searchResultIndex;
-  /// Required `string` value serialized in the `source` wire field.
   final String source;
   /// 0-based index of the first cited block in the source's `content` array.
   final int startBlockIndex;
-  /// Required `string` value serialized in the `title` wire field.
   final String? title;
-  /// Required `string` value serialized in the `type` wire field.
   final RequestSearchResultLocationCitationType type;
 
   const RequestSearchResultLocationCitation({

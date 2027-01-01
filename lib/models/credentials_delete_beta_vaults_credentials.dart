@@ -3,10 +3,8 @@
 
 part of 'credentials.dart';
 
-// credentials domain models
 /// Confirmation of a deleted credential.
 class BetaManagedAgentsDeletedCredential implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsDeletedCredentialType type;
   /// Unique identifier of the deleted credential.
   final String id;

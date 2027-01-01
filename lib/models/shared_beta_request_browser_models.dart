@@ -3,7 +3,6 @@
 
 part of 'shared_beta_request_browser.dart';
 
-// shared_beta_request_browser domain models
 sealed class BetaRequestBrowserStateBlockCacheControl extends SdkUnion {
   const BetaRequestBrowserStateBlockCacheControl();
   factory BetaRequestBrowserStateBlockCacheControl.fromJson(Object? json) {
@@ -48,7 +47,6 @@ class BetaRequestBrowserStateBlock implements SdkJsonModel {
   /// All tabs open in the browser after this call — the full inventory, not a delta. May be empty. Whenever non-empty,
   /// exactly one entry carries `active: true`.
   final List<BetaBrowserStateTabEntry> tabs;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestBrowserStateBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -119,51 +117,22 @@ sealed class BetaRequestBrowserStateBlockStateChangesItem extends SdkUnion {
   const BetaRequestBrowserStateBlockStateChangesItem();
   factory BetaRequestBrowserStateBlockStateChangesItem.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaBrowserStateChangeTabOpened.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaRequestBrowserStateBlockStateChangesItemChangeTabOpened(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaBrowserStateChangeDownloadStarted.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaRequestBrowserStateBlockStateChangesItemChangeDownloadStarted(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaBrowserStateChangeDownloadCompleted.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaRequestBrowserStateBlockStateChangesItemChangeDownloadCompleted(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaBrowserStateChangeDownloadFailed.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaRequestBrowserStateBlockStateChangesItemChangeDownloadFailed(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaRequestBrowserStateBlockStateChangesItem>(json, [
+        () => BetaRequestBrowserStateBlockStateChangesItemChangeTabOpened(
+          BetaBrowserStateChangeTabOpened.fromJson(json)
+        ),
+        () => BetaRequestBrowserStateBlockStateChangesItemChangeDownloadStarted(
+          BetaBrowserStateChangeDownloadStarted.fromJson(json)
+        ),
+        () => BetaRequestBrowserStateBlockStateChangesItemChangeDownloadCompleted(
+          BetaBrowserStateChangeDownloadCompleted.fromJson(json)
+        ),
+        () => BetaRequestBrowserStateBlockStateChangesItemChangeDownloadFailed(
+          BetaBrowserStateChangeDownloadFailed.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaRequestBrowserStateBlockStateChangesItemChangeTabOpened(
-        BetaBrowserStateChangeTabOpened.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaRequestBrowserStateBlockStateChangesItemChangeDownloadStarted(
-        BetaBrowserStateChangeDownloadStarted.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaRequestBrowserStateBlockStateChangesItemChangeDownloadCompleted(
-        BetaBrowserStateChangeDownloadCompleted.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaRequestBrowserStateBlockStateChangesItemChangeDownloadFailed(
-        BetaBrowserStateChangeDownloadFailed.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "download_completed",

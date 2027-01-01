@@ -3,7 +3,6 @@
 
 part of 'shared_beta_web.dart';
 
-// shared_beta_web domain models
 sealed class BetaWebFetchTool20260318CacheControl extends SdkUnion {
   const BetaWebFetchTool20260318CacheControl();
   factory BetaWebFetchTool20260318CacheControl.fromJson(Object? json) {
@@ -61,9 +60,7 @@ final class BetaWebFetchTool20260318MaxUsesInt extends BetaWebFetchTool20260318M
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaWebFetchTool_20260318` API schema.
 class BetaWebFetchTool20260318 implements SdkJsonModel {
-  /// Optional array value serialized in the `allowed_callers` wire field.
   final List<BetaAllowedCaller>? allowedCallers;
   /// List of domains to allow fetching from
   final List<String>? allowedDomains;
@@ -91,7 +88,6 @@ class BetaWebFetchTool20260318 implements SdkJsonModel {
   final BetaWebFetchTool20260318ResponseInclusion? responseInclusion;
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaWebFetchTool20260318Type type;
   /// Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when
   /// the user explicitly requests fresh content or when fetching rapidly-changing sources.

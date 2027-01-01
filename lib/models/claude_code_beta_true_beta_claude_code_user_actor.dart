@@ -3,8 +3,6 @@
 
 part of 'claude_code_beta_true.dart';
 
-// claude_code_beta_true domain models
-/// Typed representation of the `BetaClaudeCodeUserActor` API schema.
 class BetaClaudeCodeUserActor implements SdkJsonModel {
   /// Email address of the user who performed Claude Code actions.
   final String emailAddress;

@@ -3,7 +3,6 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
 sealed class BetaIssuerPollStatusLastFetchedAt extends SdkUnion {
   const BetaIssuerPollStatusLastFetchedAt();
   factory BetaIssuerPollStatusLastFetchedAt.fromJson(Object? json) {

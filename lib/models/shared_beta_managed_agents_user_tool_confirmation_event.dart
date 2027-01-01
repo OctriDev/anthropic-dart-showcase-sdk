@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsUserToolConfirmationEventDenyMessage extends SdkUnion {
   const BetaManagedAgentsUserToolConfirmationEventDenyMessage();
   factory BetaManagedAgentsUserToolConfirmationEventDenyMessage.fromJson(Object? json) {
@@ -21,7 +20,6 @@ final class BetaManagedAgentsUserToolConfirmationEventDenyMessageString
 
 /// A tool confirmation event that approves or denies a pending tool execution.
 class BetaManagedAgentsUserToolConfirmationEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsUserToolConfirmationEventType type;
   /// Unique identifier for this event.
   final String id;

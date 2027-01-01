@@ -3,48 +3,18 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsDocumentSource extends SdkUnion {
   const BetaManagedAgentsDocumentSource();
   factory BetaManagedAgentsDocumentSource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsBase64DocumentSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsDocumentSourceBase64(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsPlainTextDocumentSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsDocumentSourcePlainText(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsURLDocumentSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsDocumentSourceURL(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsFileDocumentSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsDocumentSourceFile(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsDocumentSource>(json, [
+        () => BetaManagedAgentsDocumentSourceBase64(BetaManagedAgentsBase64DocumentSource.fromJson(json)),
+        () => BetaManagedAgentsDocumentSourcePlainText(BetaManagedAgentsPlainTextDocumentSource.fromJson(json)),
+        () => BetaManagedAgentsDocumentSourceURL(BetaManagedAgentsURLDocumentSource.fromJson(json)),
+        () => BetaManagedAgentsDocumentSourceFile(BetaManagedAgentsFileDocumentSource.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsDocumentSourceBase64(
-        BetaManagedAgentsBase64DocumentSource.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsDocumentSourcePlainText(
-        BetaManagedAgentsPlainTextDocumentSource.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsDocumentSourceURL(
-        BetaManagedAgentsURLDocumentSource.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsDocumentSourceFile(
-        BetaManagedAgentsFileDocumentSource.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "base64",

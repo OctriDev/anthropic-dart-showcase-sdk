@@ -3,96 +3,34 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsSessionErrorEventError extends SdkUnion {
   const BetaManagedAgentsSessionErrorEventError();
   factory BetaManagedAgentsSessionErrorEventError.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsUnknownError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsSessionErrorEventErrorUnknown(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsModelOverloadedError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsSessionErrorEventErrorModelOverloaded(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsModelRateLimitedError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsSessionErrorEventErrorModelRateLimited(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsModelRequestFailedError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsSessionErrorEventErrorModelRequestFailed(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsMcpConnectionFailedError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsSessionErrorEventErrorMcpConnectionFailed(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsMcpAuthenticationFailedError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsSessionErrorEventErrorMcpAuthenticationFailed(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsBillingError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsSessionErrorEventErrorBilling(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsCredentialHostUnreachableError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsSessionErrorEventErrorCredentialHostUnreachable(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsSessionErrorEventError>(json, [
+        () => BetaManagedAgentsSessionErrorEventErrorUnknown(BetaManagedAgentsUnknownError.fromJson(json)),
+        () => BetaManagedAgentsSessionErrorEventErrorModelOverloaded(
+          BetaManagedAgentsModelOverloadedError.fromJson(json)
+        ),
+        () => BetaManagedAgentsSessionErrorEventErrorModelRateLimited(
+          BetaManagedAgentsModelRateLimitedError.fromJson(json)
+        ),
+        () => BetaManagedAgentsSessionErrorEventErrorModelRequestFailed(
+          BetaManagedAgentsModelRequestFailedError.fromJson(json)
+        ),
+        () => BetaManagedAgentsSessionErrorEventErrorMcpConnectionFailed(
+          BetaManagedAgentsMcpConnectionFailedError.fromJson(json)
+        ),
+        () => BetaManagedAgentsSessionErrorEventErrorMcpAuthenticationFailed(
+          BetaManagedAgentsMcpAuthenticationFailedError.fromJson(json)
+        ),
+        () => BetaManagedAgentsSessionErrorEventErrorBilling(BetaManagedAgentsBillingError.fromJson(json)),
+        () => BetaManagedAgentsSessionErrorEventErrorCredentialHostUnreachable(
+          BetaManagedAgentsCredentialHostUnreachableError.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsSessionErrorEventErrorUnknown(
-        BetaManagedAgentsUnknownError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsSessionErrorEventErrorModelOverloaded(
-        BetaManagedAgentsModelOverloadedError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsSessionErrorEventErrorModelRateLimited(
-        BetaManagedAgentsModelRateLimitedError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsSessionErrorEventErrorModelRequestFailed(
-        BetaManagedAgentsModelRequestFailedError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsSessionErrorEventErrorMcpConnectionFailed(
-        BetaManagedAgentsMcpConnectionFailedError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsSessionErrorEventErrorMcpAuthenticationFailed(
-        BetaManagedAgentsMcpAuthenticationFailedError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsSessionErrorEventErrorBilling(
-        BetaManagedAgentsBillingError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsSessionErrorEventErrorCredentialHostUnreachable(
-        BetaManagedAgentsCredentialHostUnreachableError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "unknown_error",

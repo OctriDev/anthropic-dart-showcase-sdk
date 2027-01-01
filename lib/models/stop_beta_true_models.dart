@@ -3,7 +3,6 @@
 
 part of 'stop_beta_true.dart';
 
-// stop_beta_true domain models
 /// Request to stop a work item.
 class BetaSelfHostedWorkStopRequest implements SdkJsonModel {
   /// If true, immediately stop work without graceful shutdown

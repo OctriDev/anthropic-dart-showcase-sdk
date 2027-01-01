@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A GitHub repository mounted into each session's container. The authorization token is write-only and never returned.
 class BetaManagedAgentsGitHubRepositoryResourceConfig implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsGitHubRepositoryResourceConfigType type;
   /// Github URL of the repository
   final String url;

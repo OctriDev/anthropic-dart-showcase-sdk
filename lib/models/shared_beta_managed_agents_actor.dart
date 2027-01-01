@@ -3,42 +3,18 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsActor extends SdkUnion {
   const BetaManagedAgentsActor();
   factory BetaManagedAgentsActor.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsSessionActor.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsActorSession(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsApiActor.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsActorApi(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsUserActor.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsActorUser(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsServiceAccountActor.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsActorServiceAccount(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsActor>(json, [
+        () => BetaManagedAgentsActorSession(BetaManagedAgentsSessionActor.fromJson(json)),
+        () => BetaManagedAgentsActorApi(BetaManagedAgentsApiActor.fromJson(json)),
+        () => BetaManagedAgentsActorUser(BetaManagedAgentsUserActor.fromJson(json)),
+        () => BetaManagedAgentsActorServiceAccount(BetaManagedAgentsServiceAccountActor.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsActorSession(BetaManagedAgentsSessionActor.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsActorApi(BetaManagedAgentsApiActor.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsActorUser(BetaManagedAgentsUserActor.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsActorServiceAccount(
-        BetaManagedAgentsServiceAccountActor.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "session_actor",

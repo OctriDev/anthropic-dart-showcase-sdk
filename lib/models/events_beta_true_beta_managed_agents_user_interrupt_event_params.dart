@@ -3,10 +3,8 @@
 
 part of 'events_beta_true.dart';
 
-// events_beta_true domain models
 /// Parameters for sending an interrupt to pause the agent.
 class BetaManagedAgentsUserInterruptEventParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsUserInterruptEventParamsType type;
   /// If absent, interrupts every non-archived thread in a multiagent session (or the primary alone in a single-agent
   /// session). If present, interrupts only the named thread.

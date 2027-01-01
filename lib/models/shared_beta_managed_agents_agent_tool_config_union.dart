@@ -3,84 +3,22 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsAgentToolConfigUnion extends SdkUnion {
   const BetaManagedAgentsAgentToolConfigUnion();
   factory BetaManagedAgentsAgentToolConfigUnion.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsBashToolConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolConfigUnionBash(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsEditToolConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolConfigUnionEdit(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsReadToolConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolConfigUnionRead(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsWriteToolConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolConfigUnionWrite(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsGlobToolConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolConfigUnionGlob(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsGrepToolConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolConfigUnionGrep(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsWebFetchToolConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolConfigUnionWebFetch(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsWebSearchToolConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolConfigUnionWebSearch(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsAgentToolConfigUnion>(json, [
+        () => BetaManagedAgentsAgentToolConfigUnionBash(BetaManagedAgentsBashToolConfig.fromJson(json)),
+        () => BetaManagedAgentsAgentToolConfigUnionEdit(BetaManagedAgentsEditToolConfig.fromJson(json)),
+        () => BetaManagedAgentsAgentToolConfigUnionRead(BetaManagedAgentsReadToolConfig.fromJson(json)),
+        () => BetaManagedAgentsAgentToolConfigUnionWrite(BetaManagedAgentsWriteToolConfig.fromJson(json)),
+        () => BetaManagedAgentsAgentToolConfigUnionGlob(BetaManagedAgentsGlobToolConfig.fromJson(json)),
+        () => BetaManagedAgentsAgentToolConfigUnionGrep(BetaManagedAgentsGrepToolConfig.fromJson(json)),
+        () => BetaManagedAgentsAgentToolConfigUnionWebFetch(BetaManagedAgentsWebFetchToolConfig.fromJson(json)),
+        () => BetaManagedAgentsAgentToolConfigUnionWebSearch(BetaManagedAgentsWebSearchToolConfig.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsAgentToolConfigUnionBash(
-        BetaManagedAgentsBashToolConfig.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsAgentToolConfigUnionEdit(
-        BetaManagedAgentsEditToolConfig.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsAgentToolConfigUnionRead(
-        BetaManagedAgentsReadToolConfig.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsAgentToolConfigUnionWrite(
-        BetaManagedAgentsWriteToolConfig.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsAgentToolConfigUnionGlob(
-        BetaManagedAgentsGlobToolConfig.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsAgentToolConfigUnionGrep(
-        BetaManagedAgentsGrepToolConfig.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsAgentToolConfigUnionWebFetch(
-        BetaManagedAgentsWebFetchToolConfig.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsAgentToolConfigUnionWebSearch(
-        BetaManagedAgentsWebSearchToolConfig.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "bash",

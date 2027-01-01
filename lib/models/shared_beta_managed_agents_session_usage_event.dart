@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Periodic snapshot of the session's cumulative usage and tracked list cost.
 class BetaManagedAgentsSessionUsageEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionUsageEventType type;
   /// Unique identifier for this event.
   final String id;

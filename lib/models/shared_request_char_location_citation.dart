@@ -3,7 +3,6 @@
 
 part of 'shared_request.dart';
 
-// shared_request domain models
 sealed class RequestCharLocationCitationDocumentTitle extends SdkUnion {
   const RequestCharLocationCitationDocumentTitle();
   factory RequestCharLocationCitationDocumentTitle.fromJson(Object? json) {
@@ -18,19 +17,12 @@ final class RequestCharLocationCitationDocumentTitleString extends RequestCharLo
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `RequestCharLocationCitation` API schema.
 class RequestCharLocationCitation implements SdkJsonModel {
-  /// Required `string` value serialized in the `cited_text` wire field.
   final String citedText;
-  /// Required `integer` value serialized in the `document_index` wire field.
   final int documentIndex;
-  /// Required API value serialized in the `document_title` wire field.
   final String? documentTitle;
-  /// Required `integer` value serialized in the `end_char_index` wire field.
   final int endCharIndex;
-  /// Required `integer` value serialized in the `start_char_index` wire field.
   final int startCharIndex;
-  /// Required `string` value serialized in the `type` wire field.
   final RequestCharLocationCitationType type;
 
   const RequestCharLocationCitation({

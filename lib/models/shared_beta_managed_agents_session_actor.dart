@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Attribution for a write made by an agent during a session, through the mounted filesystem at `/mnt/memory/`.
 class BetaManagedAgentsSessionActor implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionActorType type;
   /// ID of the session that performed the write (a `sesn_...` value). Look up the session via Retrieve a session for
   /// further provenance.

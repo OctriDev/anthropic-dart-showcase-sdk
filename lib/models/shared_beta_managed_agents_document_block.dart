@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Document content, either specified directly as base64 data, as text, or as a reference via a URL.
 class BetaManagedAgentsDocumentBlock implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsDocumentBlockType type;
   /// The source of the document data.
   final BetaManagedAgentsDocumentSource source;

@@ -3,12 +3,8 @@
 
 part of 'effective_beta_true.dart';
 
-// effective_beta_true domain models
-/// Typed representation of the `BetaListEffectiveSpendLimitsResponse` API schema.
 class BetaListEffectiveSpendLimitsResponse implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaSpendSummary> data;
-  /// Required `string` value serialized in the `next_page` wire field.
   final String? nextPage;
 
   const BetaListEffectiveSpendLimitsResponse({required this.data, required this.nextPage});

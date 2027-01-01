@@ -3,7 +3,6 @@
 
 part of 'shared_beta_computer.dart';
 
-// shared_beta_computer domain models
 /// ``left_mouse_down``'s config overrides.
 class BetaComputerLeftMouseDownConfig implements SdkJsonModel {
   /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.

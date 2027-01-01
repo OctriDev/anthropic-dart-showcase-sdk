@@ -3,10 +3,8 @@
 
 part of 'vaults.dart';
 
-// vaults domain models
 /// Confirmation of a deleted vault.
 class BetaManagedAgentsDeletedVault implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsDeletedVaultType type;
   /// Unique identifier of the deleted vault.
   final String id;
@@ -54,7 +52,6 @@ final class BetaManagedAgentsUpdateVaultRequestBodyDisplayNameString
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaManagedAgentsUpdateVaultRequestBody` API schema.
 class BetaManagedAgentsUpdateVaultRequestBody implements SdkJsonModel {
   /// Updated human-readable name for the vault. 1-255 characters.
   final String? displayName;

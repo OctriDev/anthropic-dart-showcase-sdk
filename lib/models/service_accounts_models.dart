@@ -3,7 +3,6 @@
 
 part of 'service_accounts.dart';
 
-// service_accounts domain models
 sealed class BetaServiceAccountUpdateParamsDescription extends SdkUnion {
   const BetaServiceAccountUpdateParamsDescription();
   factory BetaServiceAccountUpdateParamsDescription.fromJson(Object? json) {
@@ -81,7 +80,6 @@ class BetaServiceAccountUpdateParams implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaServiceAccountWorkspaceMemberUpdateParams` API schema.
 class BetaServiceAccountWorkspaceMemberUpdateParams implements SdkJsonModel {
   /// New role for the service account in this workspace.
   final BetaNoBillingWorkspaceRoleSchema workspaceRole;

@@ -3,12 +3,8 @@
 
 part of 'shared_response_code.dart';
 
-// shared_response_code domain models
-/// Typed representation of the `ResponseCodeExecutionOutputBlock` API schema.
 class ResponseCodeExecutionOutputBlock implements SdkJsonModel {
-  /// Required `string` value serialized in the `file_id` wire field.
   final String fileId;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseCodeExecutionOutputBlockType type;
 
   const ResponseCodeExecutionOutputBlock({required this.fileId, required this.type});
@@ -42,17 +38,11 @@ class ResponseCodeExecutionOutputBlock implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ResponseCodeExecutionResultBlock` API schema.
 class ResponseCodeExecutionResultBlock implements SdkJsonModel {
-  /// Required array value serialized in the `content` wire field.
   final List<ResponseCodeExecutionOutputBlock> content;
-  /// Required `integer` value serialized in the `return_code` wire field.
   final int returnCode;
-  /// Required `string` value serialized in the `stderr` wire field.
   final String stderr;
-  /// Required `string` value serialized in the `stdout` wire field.
   final String stdout;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseCodeExecutionResultBlockType type;
 
   const ResponseCodeExecutionResultBlock({
@@ -112,13 +102,9 @@ class ResponseCodeExecutionResultBlock implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ResponseCodeExecutionToolResultBlock` API schema.
 class ResponseCodeExecutionToolResultBlock implements SdkJsonModel {
-  /// Required API value serialized in the `content` wire field.
   final ResponseCodeExecutionToolResultBlockContent content;
-  /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseCodeExecutionToolResultBlockType type;
 
   const ResponseCodeExecutionToolResultBlock({required this.content, required this.toolUseId, required this.type});
@@ -167,38 +153,17 @@ sealed class ResponseCodeExecutionToolResultBlockContent extends SdkUnion {
   const ResponseCodeExecutionToolResultBlockContent();
   factory ResponseCodeExecutionToolResultBlockContent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ResponseCodeExecutionToolResultError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponseCodeExecutionToolResultBlockContentError(value); }
-      } catch (_) {}
-      try {
-        final value = ResponseCodeExecutionResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponseCodeExecutionToolResultBlockContentResponseCodeExecutionResultBlock(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ResponseEncryptedCodeExecutionResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponseCodeExecutionToolResultBlockContentEncrypted(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<ResponseCodeExecutionToolResultBlockContent>(json, [
+        () => ResponseCodeExecutionToolResultBlockContentError(ResponseCodeExecutionToolResultError.fromJson(json)),
+        () => ResponseCodeExecutionToolResultBlockContentResponseCodeExecutionResultBlock(
+          ResponseCodeExecutionResultBlock.fromJson(json)
+        ),
+        () => ResponseCodeExecutionToolResultBlockContentEncrypted(
+          ResponseEncryptedCodeExecutionResultBlock.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return ResponseCodeExecutionToolResultBlockContentError(
-        ResponseCodeExecutionToolResultError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ResponseCodeExecutionToolResultBlockContentResponseCodeExecutionResultBlock(
-        ResponseCodeExecutionResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ResponseCodeExecutionToolResultBlockContentEncrypted(
-        ResponseEncryptedCodeExecutionResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "code_execution_tool_result_error",
@@ -239,11 +204,8 @@ final class UnknownResponseCodeExecutionToolResultBlockContent extends ResponseC
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `ResponseCodeExecutionToolResultError` API schema.
 class ResponseCodeExecutionToolResultError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `error_code` wire field.
   final CodeExecutionToolResultErrorCode errorCode;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseCodeExecutionToolResultErrorType type;
 
   const ResponseCodeExecutionToolResultError({required this.errorCode, required this.type});

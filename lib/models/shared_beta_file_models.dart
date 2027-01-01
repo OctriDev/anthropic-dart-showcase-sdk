@@ -3,12 +3,8 @@
 
 part of 'shared_beta_file.dart';
 
-// shared_beta_file domain models
-/// Typed representation of the `BetaFileDocumentSource` API schema.
 class BetaFileDocumentSource implements SdkJsonModel {
-  /// Required `string` value serialized in the `file_id` wire field.
   final String fileId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaFileDocumentSourceType type;
 
   const BetaFileDocumentSource({required this.fileId, required this.type});
@@ -38,11 +34,8 @@ class BetaFileDocumentSource implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaFileImageSource` API schema.
 class BetaFileImageSource implements SdkJsonModel {
-  /// Required `string` value serialized in the `file_id` wire field.
   final String fileId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaFileImageSourceType type;
 
   const BetaFileImageSource({required this.fileId, required this.type});
@@ -86,7 +79,6 @@ final class BetaFileMetadataSchemaExpiresAtString extends BetaFileMetadataSchema
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaFileMetadataSchema` API schema.
 class BetaFileMetadataSchema implements SdkJsonModel {
   /// RFC 3339 datetime string representing when the file was created.
   final String createdAt;
@@ -185,7 +177,6 @@ class BetaFileMetadataSchema implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaFileScope` API schema.
 class BetaFileScope implements SdkJsonModel {
   /// The ID of the scoping resource (e.g., the session ID).
   final String id;

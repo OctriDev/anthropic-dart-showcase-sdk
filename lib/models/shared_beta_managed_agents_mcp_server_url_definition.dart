@@ -3,14 +3,10 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// URL-based MCP server connection as returned in API responses.
 class BetaManagedAgentsMCPServerURLDefinition implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMCPServerURLDefinitionType type;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
 
   const BetaManagedAgentsMCPServerURLDefinition({required this.type, required this.name, required this.url});

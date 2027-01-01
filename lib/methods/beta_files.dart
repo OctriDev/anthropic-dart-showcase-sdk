@@ -71,7 +71,6 @@ Future<BetaFileMetadataSchema> uploadBetaFiles(ClientConfig config,
       .data;
 }
 
-
 /// Lists file metadata, with optional filtering by file IDs or scope. Use the `page` cursor and `limit` to paginate, or
 /// use `ids[]` to retrieve a single page of selected files; `ids[]` cannot be combined with `page` or `limit`.
 ///
@@ -141,8 +140,6 @@ Future<BetaFileListResponse> listBetaFiles(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// Lists file metadata, with optional filtering by file IDs or scope. Use the `page` cursor and `limit` to paginate, or
 /// use `ids[]` to retrieve a single page of selected files; `ids[]` cannot be combined with `page` or `limit`.
@@ -229,7 +226,6 @@ Stream<SdkPage<BetaFileListResponse, BetaFileMetadataSchema>> listBetaFilesPages
   }
 }
 
-
 /// Retrieves metadata for a specific file. Use `file_id` to identify the file whose metadata you need. The response
 /// includes file details such as its filename, MIME type, size, and expiration time.
 ///
@@ -277,7 +273,6 @@ Future<BetaFileMetadataSchema> retrieveBetaFiles(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Deletes a file from the Files API. Supply `file_id` to identify the file to delete. A successful response confirms
 /// deletion by returning the deleted file's ID.
@@ -327,7 +322,6 @@ Future<BetaFileDeleteResponse> deleteBetaFiles(ClientConfig config,
       .data;
 }
 
-
 /// Downloads the contents of a specific file. Supply `file_id` to identify which file's bytes to retrieve. The
 /// successful response contains the file data as an octet stream.
 ///
@@ -347,7 +341,7 @@ Future<List<int>> downloadBetaFiles(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<int>>('GET',
           '/v1/files/${SdkUtils.pathSegment('file_id', fileId)}'
-'/content?beta=true',
+              '/content?beta=true',
           config: config,
           decoder: SdkResponseDecoder.bytes,
           extraHeaders: SdkUtils.serializeHeaders({

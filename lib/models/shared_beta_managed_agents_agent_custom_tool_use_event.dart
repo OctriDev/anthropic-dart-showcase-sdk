@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Event emitted when the agent calls a custom tool. The session goes idle until the client sends a
 /// `user.custom_tool_result` event with the result.
 class BetaManagedAgentsAgentCustomToolUseEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsAgentCustomToolUseEventType type;
   /// Unique identifier for this event.
   final String id;

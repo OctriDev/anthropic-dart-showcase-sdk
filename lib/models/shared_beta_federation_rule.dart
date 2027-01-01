@@ -3,7 +3,6 @@
 
 part of 'shared_beta_federation.dart';
 
-// shared_beta_federation domain models
 sealed class BetaFederationRuleArchivedAt extends SdkUnion {
   const BetaFederationRuleArchivedAt();
   factory BetaFederationRuleArchivedAt.fromJson(Object? json) {
@@ -60,7 +59,6 @@ class BetaFederationRule implements SdkJsonModel {
   /// Lifetime in seconds of access tokens minted via this rule. Minted tokens are capped at `max(60, min(this value, 2
   /// × remaining assertion validity))` seconds.
   final int tokenLifetimeSeconds;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaFederationRuleType type;
   /// When this rule was last updated.
   final String updatedAt;

@@ -3,8 +3,6 @@
 
 part of 'shared_beta_user.dart';
 
-// shared_beta_user domain models
-/// Typed representation of the `BetaUserProfileTrustGrant` API schema.
 class BetaUserProfileTrustGrant implements SdkJsonModel {
   /// Status of the trust grant.
   final BetaUserProfileTrustGrantStatus status;

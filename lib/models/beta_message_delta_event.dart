@@ -3,12 +3,9 @@
 
 part of 'beta_message.dart';
 
-// beta_message domain models
-/// Typed representation of the `BetaMessageDeltaEvent` API schema.
 class BetaMessageDeltaEvent implements SdkJsonModel {
   /// Information about context management strategies applied during the request
   final BetaResponseContextManagement? contextManagement;
-  /// Required object value serialized in the `delta` wire field.
   final BetaMessageDelta delta;
   /// Changes the API made to the request's input before showing it to the model:
   /// one entry per change, in request order. Today the only entry type is
@@ -25,7 +22,6 @@ class BetaMessageDeltaEvent implements SdkJsonModel {
   /// fallback happened mid-stream, in which case it holds the serving model's
   /// entries and replaces the one in `message_start`.
   final List<BetaThinkingDroppedInputTransformation>? inputTransformations;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaMessageDeltaEventType type;
   /// Billing and rate-limit usage.
   /// Anthropic's API bills and rate-limits by token counts, as tokens represent the underlying cost to our systems.

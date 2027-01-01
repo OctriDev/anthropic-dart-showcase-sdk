@@ -3,23 +3,18 @@
 
 part of 'shared_beta_fallback.dart';
 
-// shared_beta_fallback domain models
 /// One entry in the `fallbacks` chain on a `/v1/messages` request.
 /// `model` is required. The override fields (`max_tokens`, `thinking`,
 /// `output_config`, and `speed`) set the corresponding parameter for this
 /// attempt only and are validated as if the request were made to `model`.
 /// Any other key is rejected at parse time.
 class BetaFallbackConfigV2 implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `max_tokens` wire field.
   final int? maxTokens;
   /// The model that will complete your prompt.
   /// See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
   final Model model;
-  /// Optional API value serialized in the `output_config` wire field.
   final BetaOutputConfig? outputConfig;
-  /// Optional API value serialized in the `speed` wire field.
   final BetaSpeed? speed;
-  /// Optional API value serialized in the `thinking` wire field.
   final BetaFallbackConfigV2Thinking? thinking;
   final Map<String, dynamic> additionalProperties;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.

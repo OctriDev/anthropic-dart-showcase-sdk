@@ -3,7 +3,6 @@
 
 part of 'shared_beta_request_text.dart';
 
-// shared_beta_request_text domain models
 sealed class BetaRequestTextBlockCacheControl extends SdkUnion {
   const BetaRequestTextBlockCacheControl();
   factory BetaRequestTextBlockCacheControl.fromJson(Object? json) {
@@ -33,15 +32,11 @@ final class UnknownBetaRequestTextBlockCacheControl extends BetaRequestTextBlock
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaRequestTextBlock` API schema.
 class BetaRequestTextBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
-  /// Optional array value serialized in the `citations` wire field.
   final List<BetaRequestTextBlockCitationsItem>? citations;
-  /// Required `string` value serialized in the `text` wire field.
   final String text;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestTextBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

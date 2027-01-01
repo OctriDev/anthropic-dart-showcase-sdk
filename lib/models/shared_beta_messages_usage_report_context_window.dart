@@ -3,8 +3,6 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
-/// Typed representation of the `BetaMessagesUsageReportContextWindow` API schema.
 final class BetaMessagesUsageReportContextWindow {
 
   final String value;

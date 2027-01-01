@@ -3,10 +3,7 @@
 
 part of 'beta_message.dart';
 
-// beta_message domain models
-/// Typed representation of the `BetaMessageStopEvent` API schema.
 class BetaMessageStopEvent implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaMessageStopEventType type;
 
   const BetaMessageStopEvent({required this.type});

@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Static bearer token credential details for an MCP server.
 class BetaManagedAgentsStaticBearerAuthResponse implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsStaticBearerAuthResponseType type;
   /// URL of the MCP server this credential authenticates against.
   final String mcpServerUrl;

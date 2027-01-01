@@ -3,41 +3,21 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsSessionResourceConfig extends SdkUnion {
   const BetaManagedAgentsSessionResourceConfig();
   factory BetaManagedAgentsSessionResourceConfig.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsGitHubRepositoryResourceConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsSessionResourceConfigGitHubRepository(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsFileResourceConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsSessionResourceConfigFile(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsMemoryStoreResourceConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsSessionResourceConfigMemoryStore(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsSessionResourceConfig>(json, [
+        () => BetaManagedAgentsSessionResourceConfigGitHubRepository(
+          BetaManagedAgentsGitHubRepositoryResourceConfig.fromJson(json)
+        ),
+        () => BetaManagedAgentsSessionResourceConfigFile(BetaManagedAgentsFileResourceConfig.fromJson(json)),
+        () => BetaManagedAgentsSessionResourceConfigMemoryStore(
+          BetaManagedAgentsMemoryStoreResourceConfig.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsSessionResourceConfigGitHubRepository(
-        BetaManagedAgentsGitHubRepositoryResourceConfig.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsSessionResourceConfigFile(
-        BetaManagedAgentsFileResourceConfig.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsSessionResourceConfigMemoryStore(
-        BetaManagedAgentsMemoryStoreResourceConfig.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "github_repository",

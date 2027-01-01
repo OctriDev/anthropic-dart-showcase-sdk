@@ -3,7 +3,6 @@
 
 part of 'users_beta_true.dart';
 
-// users_beta_true domain models
 /// Cowork activity metrics for a single user on a given day.
 class BetaAnalyticsCoworkMetrics implements SdkJsonModel {
   /// Number of tool actions completed in Cowork sessions

@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Timing statistics for a session.
 class BetaManagedAgentsSessionStats implements SdkJsonModel {
   /// Elapsed time since session creation in seconds. For terminated sessions, frozen at the final update.

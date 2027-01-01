@@ -3,20 +3,12 @@
 
 part of 'shared_request_text.dart';
 
-// shared_request_text domain models
-/// Typed representation of the `RequestTextEditorCodeExecutionViewResultBlock` API schema.
 class RequestTextEditorCodeExecutionViewResultBlock implements SdkJsonModel {
-  /// Required `string` value serialized in the `content` wire field.
   final String content;
-  /// Required enumerated value serialized in the `file_type` wire field.
   final RequestTextEditorCodeExecutionViewResultBlockFileType fileType;
-  /// Optional `integer` value serialized in the `num_lines` wire field.
   final int? numLines;
-  /// Optional `integer` value serialized in the `start_line` wire field.
   final int? startLine;
-  /// Optional `integer` value serialized in the `total_lines` wire field.
   final int? totalLines;
-  /// Required `string` value serialized in the `type` wire field.
   final RequestTextEditorCodeExecutionViewResultBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

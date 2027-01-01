@@ -63,7 +63,6 @@ Future<BetaServiceAccount>
       .data;
 }
 
-
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List service accounts
 /// in the caller's organization. Results are ordered by creation time, newest first. Use `limit` and the `next_page`
@@ -119,8 +118,6 @@ Future<BetaServiceAccountListResponse>
       .data;
 }
 
-
-
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List service accounts
 /// in the caller's organization. Results are ordered by creation time, newest first. Use `limit` and the `next_page`
@@ -175,7 +172,6 @@ Stream<SdkPage<BetaServiceAccountListResponse, BetaServiceAccount>> listBetaOrga
   }
 }
 
-
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Retrieve a service
 /// account by its ID (`svac_...`).
@@ -191,7 +187,7 @@ Future<BetaServiceAccount>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaServiceAccount>('GET',
           '/v1/organizations/service_accounts'
-'/${SdkUtils.pathSegment('service_account_id', serviceAccountId)}?beta=true',
+              '/${SdkUtils.pathSegment('service_account_id', serviceAccountId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'retrieveBetaOrganizationsServiceAccounts',
@@ -218,7 +214,6 @@ Future<BetaServiceAccount>
       .data;
 }
 
-
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Update a service
 /// account. Only `description` and `organization_role` are mutable; `name` cannot be changed. Archived service accounts
@@ -242,7 +237,7 @@ Future<BetaServiceAccount>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaServiceAccount>('POST',
           '/v1/organizations/service_accounts'
-'/${SdkUtils.pathSegment('service_account_id', serviceAccountId)}?beta=true',
+              '/${SdkUtils.pathSegment('service_account_id', serviceAccountId)}?beta=true',
           config: config,
           body: {
             'description': SdkUtils.optional(description),
@@ -273,7 +268,6 @@ Future<BetaServiceAccount>
       .data;
 }
 
-
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Archive a service
 /// account. Idempotent; re-archiving returns the service account with its original `archived_at`. Rejected with 400 if
@@ -291,8 +285,8 @@ Future<BetaServiceAccount>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaServiceAccount>('POST',
           '/v1/organizations/service_accounts'
-'/${SdkUtils.pathSegment('service_account_id', serviceAccountId)}'
-'/archive?beta=true',
+              '/${SdkUtils.pathSegment('service_account_id', serviceAccountId)}'
+              '/archive?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'archiveBetaOrganizationsServiceAccounts',

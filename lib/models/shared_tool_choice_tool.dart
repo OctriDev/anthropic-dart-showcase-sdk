@@ -3,7 +3,6 @@
 
 part of 'shared_tool.dart';
 
-// shared_tool domain models
 /// The model will use the specified tool with `tool_choice.name`.
 class ToolChoiceTool implements SdkJsonModel {
   /// Whether to disable parallel tool use.
@@ -11,7 +10,6 @@ class ToolChoiceTool implements SdkJsonModel {
   final bool? disableParallelToolUse;
   /// The name of the tool to use.
   final String name;
-  /// Required `string` value serialized in the `type` wire field.
   final ToolChoiceToolType type;
 
   const ToolChoiceTool({this.disableParallelToolUse, required this.name, required this.type});

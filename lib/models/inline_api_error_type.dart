@@ -4,7 +4,6 @@
 part of 'inline.dart';
 
 // Inline operation models
-/// Required `string` value serialized in the `type` wire field.
 enum APIErrorType {
   apiError;
 
@@ -25,7 +24,6 @@ enum APIErrorType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum AuthenticationErrorType {
   authenticationError;
 
@@ -46,7 +44,6 @@ enum AuthenticationErrorType {
   String toString() => toJson();
 }
 
-/// Required enumerated value serialized in the `media_type` wire field.
 final class Base64ImageSourceMediaType {
 
   final String value;
@@ -70,7 +67,6 @@ final class Base64ImageSourceMediaType {
 
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum Base64ImageSourceType {
   base64;
 
@@ -91,7 +87,6 @@ enum Base64ImageSourceType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `media_type` wire field.
 enum Base64PDFSourceMediaType {
   applicationPdf;
 
@@ -112,7 +107,6 @@ enum Base64PDFSourceMediaType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum Base64PDFSourceType {
   base64;
 
@@ -155,7 +149,6 @@ enum BashTool20250124Name {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BashTool20250124Type {
   bash20250124;
 
@@ -219,7 +212,6 @@ enum BetaAdvisorTool20260301Name {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaAdvisorTool20260301Type {
   advisor20260301;
 
@@ -261,7 +253,6 @@ enum BetaAllConnectorsPermissionResourceType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaAllThinkingTurnsType {
   all;
 

@@ -3,12 +3,8 @@
 
 part of 'shared_response_tool.dart';
 
-// shared_response_tool domain models
-/// Typed representation of the `ResponseToolReferenceBlock` API schema.
 class ResponseToolReferenceBlock implements SdkJsonModel {
-  /// Required `string` value serialized in the `tool_name` wire field.
   final String toolName;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseToolReferenceBlockType type;
 
   const ResponseToolReferenceBlock({required this.toolName, required this.type});
@@ -38,13 +34,9 @@ class ResponseToolReferenceBlock implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ResponseToolSearchToolResultBlock` API schema.
 class ResponseToolSearchToolResultBlock implements SdkJsonModel {
-  /// Required API value serialized in the `content` wire field.
   final ResponseToolSearchToolResultBlockContent content;
-  /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseToolSearchToolResultBlockType type;
 
   const ResponseToolSearchToolResultBlock({required this.content, required this.toolUseId, required this.type});
@@ -90,27 +82,14 @@ sealed class ResponseToolSearchToolResultBlockContent extends SdkUnion {
   const ResponseToolSearchToolResultBlockContent();
   factory ResponseToolSearchToolResultBlockContent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ResponseToolSearchToolResultError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponseToolSearchToolResultBlockContentError(value); }
-      } catch (_) {}
-      try {
-        final value = ResponseToolSearchToolSearchResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponseToolSearchToolResultBlockContentResponseToolSearchToolSearchResultBlock(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<ResponseToolSearchToolResultBlockContent>(json, [
+        () => ResponseToolSearchToolResultBlockContentError(ResponseToolSearchToolResultError.fromJson(json)),
+        () => ResponseToolSearchToolResultBlockContentResponseToolSearchToolSearchResultBlock(
+          ResponseToolSearchToolSearchResultBlock.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return ResponseToolSearchToolResultBlockContentError(
-        ResponseToolSearchToolResultError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ResponseToolSearchToolResultBlockContentResponseToolSearchToolSearchResultBlock(
-        ResponseToolSearchToolSearchResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "tool_search_tool_result_error",
@@ -144,13 +123,9 @@ final class UnknownResponseToolSearchToolResultBlockContent extends ResponseTool
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `ResponseToolSearchToolResultError` API schema.
 class ResponseToolSearchToolResultError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `error_code` wire field.
   final ToolSearchToolResultErrorCode errorCode;
-  /// Required `string` value serialized in the `error_message` wire field.
   final String? errorMessage;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseToolSearchToolResultErrorType type;
 
   const ResponseToolSearchToolResultError({required this.errorCode, required this.errorMessage, required this.type});
@@ -192,11 +167,8 @@ class ResponseToolSearchToolResultError implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ResponseToolSearchToolSearchResultBlock` API schema.
 class ResponseToolSearchToolSearchResultBlock implements SdkJsonModel {
-  /// Required array value serialized in the `tool_references` wire field.
   final List<ResponseToolReferenceBlock> toolReferences;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseToolSearchToolSearchResultBlockType type;
 
   const ResponseToolSearchToolSearchResultBlock({required this.toolReferences, required this.type});
@@ -252,19 +224,13 @@ final class ResponseToolUseBlockToolsetNameString extends ResponseToolUseBlockTo
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `ResponseToolUseBlock` API schema.
 class ResponseToolUseBlock implements SdkJsonModel {
-  /// Required API value serialized in the `caller` wire field.
   final ResponseToolUseBlockCaller caller;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
-  /// Required object value serialized in the `input` wire field.
   final Map<String, Object?> input;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
   /// For a toolset member tool_use, the toolset family.
   final String? toolsetName;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseToolUseBlockType type;
 
   const ResponseToolUseBlock({
@@ -336,28 +302,13 @@ sealed class ResponseToolUseBlockCaller extends SdkUnion {
   const ResponseToolUseBlockCaller();
   factory ResponseToolUseBlockCaller.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = DirectCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponseToolUseBlockCallerDirect(value); }
-      } catch (_) {}
-      try {
-        final value = ServerToolCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponseToolUseBlockCallerServer(value); }
-      } catch (_) {}
-      try {
-        final value = ServerToolCaller20260120.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponseToolUseBlockCallerServerCaller20260120(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<ResponseToolUseBlockCaller>(json, [
+        () => ResponseToolUseBlockCallerDirect(DirectCaller.fromJson(json)),
+        () => ResponseToolUseBlockCallerServer(ServerToolCaller.fromJson(json)),
+        () => ResponseToolUseBlockCallerServerCaller20260120(ServerToolCaller20260120.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return ResponseToolUseBlockCallerDirect(DirectCaller.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return ResponseToolUseBlockCallerServer(ServerToolCaller.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return ResponseToolUseBlockCallerServerCaller20260120(
-        ServerToolCaller20260120.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "code_execution_20250825",

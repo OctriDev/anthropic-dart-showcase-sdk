@@ -3,30 +3,20 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsDeploymentPausedReason extends SdkUnion {
   const BetaManagedAgentsDeploymentPausedReason();
   factory BetaManagedAgentsDeploymentPausedReason.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsManualDeploymentPausedReason.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsDeploymentPausedReasonManual(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsErrorDeploymentPausedReason.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsDeploymentPausedReasonErrorModel(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsDeploymentPausedReason>(json, [
+        () => BetaManagedAgentsDeploymentPausedReasonManual(
+          BetaManagedAgentsManualDeploymentPausedReason.fromJson(json)
+        ),
+        () => BetaManagedAgentsDeploymentPausedReasonErrorModel(
+          BetaManagedAgentsErrorDeploymentPausedReason.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsDeploymentPausedReasonManual(
-        BetaManagedAgentsManualDeploymentPausedReason.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsDeploymentPausedReasonErrorModel(
-        BetaManagedAgentsErrorDeploymentPausedReason.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (json is Map<String, dynamic> && json["type"] is String && !const {"manual", "error"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsDeploymentPausedReason(json);
     }

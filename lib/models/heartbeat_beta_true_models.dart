@@ -3,7 +3,6 @@
 
 part of 'heartbeat_beta_true.dart';
 
-// heartbeat_beta_true domain models
 /// Response after recording a heartbeat for a work item.
 class BetaSelfHostedWorkHeartbeatResponse implements SdkJsonModel {
   /// RFC 3339 timestamp of the actual heartbeat from DB

@@ -3,140 +3,34 @@
 
 part of 'shared_input.dart';
 
-// shared_input domain models
 sealed class InputContentBlock extends SdkUnion {
   const InputContentBlock();
   factory InputContentBlock.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = RequestTextBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InputContentBlockRequestText(value); }
-      } catch (_) {}
-      try {
-        final value = RequestImageBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InputContentBlockRequestImage(value); }
-      } catch (_) {}
-      try {
-        final value = RequestDocumentBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InputContentBlockRequestDocument(value); }
-      } catch (_) {}
-      try {
-        final value = RequestSearchResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InputContentBlockRequestSearchResult(value); }
-      } catch (_) {}
-      try {
-        final value = RequestThinkingBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InputContentBlockRequestThinking(value); }
-      } catch (_) {}
-      try {
-        final value = RequestRedactedThinkingBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InputContentBlockRequestRedactedThinking(value); }
-      } catch (_) {}
-      try {
-        final value = RequestToolUseBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InputContentBlockRequestToolUse(value); }
-      } catch (_) {}
-      try {
-        final value = RequestToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InputContentBlockRequestToolResult(value); }
-      } catch (_) {}
-      try {
-        final value = RequestServerToolUseBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InputContentBlockRequestServerToolUse(value); }
-      } catch (_) {}
-      try {
-        final value = RequestWebSearchToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InputContentBlockRequestWebSearchToolResult(value); }
-      } catch (_) {}
-      try {
-        final value = RequestWebFetchToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InputContentBlockRequestWebFetchToolResult(value); }
-      } catch (_) {}
-      try {
-        final value = RequestCodeExecutionToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InputContentBlockRequestCodeExecutionToolResult(value); }
-      } catch (_) {}
-      try {
-        final value = RequestBashCodeExecutionToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return InputContentBlockRequestBashCodeExecutionToolResult(value);
-        }
-      } catch (_) {}
-      try {
-        final value = RequestTextEditorCodeExecutionToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return InputContentBlockRequestTextEditorCodeExecutionToolResult(value);
-        }
-      } catch (_) {}
-      try {
-        final value = RequestToolSearchToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InputContentBlockRequestToolSearchToolResult(value); }
-      } catch (_) {}
-      try {
-        final value = RequestContainerUploadBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InputContentBlockRequestContainerUpload(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<InputContentBlock>(json, [
+        () => InputContentBlockRequestText(RequestTextBlock.fromJson(json)),
+        () => InputContentBlockRequestImage(RequestImageBlock.fromJson(json)),
+        () => InputContentBlockRequestDocument(RequestDocumentBlock.fromJson(json)),
+        () => InputContentBlockRequestSearchResult(RequestSearchResultBlock.fromJson(json)),
+        () => InputContentBlockRequestThinking(RequestThinkingBlock.fromJson(json)),
+        () => InputContentBlockRequestRedactedThinking(RequestRedactedThinkingBlock.fromJson(json)),
+        () => InputContentBlockRequestToolUse(RequestToolUseBlock.fromJson(json)),
+        () => InputContentBlockRequestToolResult(RequestToolResultBlock.fromJson(json)),
+        () => InputContentBlockRequestServerToolUse(RequestServerToolUseBlock.fromJson(json)),
+        () => InputContentBlockRequestWebSearchToolResult(RequestWebSearchToolResultBlock.fromJson(json)),
+        () => InputContentBlockRequestWebFetchToolResult(RequestWebFetchToolResultBlock.fromJson(json)),
+        () => InputContentBlockRequestCodeExecutionToolResult(RequestCodeExecutionToolResultBlock.fromJson(json)),
+        () => InputContentBlockRequestBashCodeExecutionToolResult(
+          RequestBashCodeExecutionToolResultBlock.fromJson(json)
+        ),
+        () => InputContentBlockRequestTextEditorCodeExecutionToolResult(
+          RequestTextEditorCodeExecutionToolResultBlock.fromJson(json)
+        ),
+        () => InputContentBlockRequestToolSearchToolResult(RequestToolSearchToolResultBlock.fromJson(json)),
+        () => InputContentBlockRequestContainerUpload(RequestContainerUploadBlock.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return InputContentBlockRequestText(RequestTextBlock.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return InputContentBlockRequestImage(RequestImageBlock.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return InputContentBlockRequestDocument(RequestDocumentBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return InputContentBlockRequestSearchResult(RequestSearchResultBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return InputContentBlockRequestThinking(RequestThinkingBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return InputContentBlockRequestRedactedThinking(
-        RequestRedactedThinkingBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return InputContentBlockRequestToolUse(RequestToolUseBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return InputContentBlockRequestToolResult(RequestToolResultBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return InputContentBlockRequestServerToolUse(RequestServerToolUseBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return InputContentBlockRequestWebSearchToolResult(
-        RequestWebSearchToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return InputContentBlockRequestWebFetchToolResult(
-        RequestWebFetchToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return InputContentBlockRequestCodeExecutionToolResult(
-        RequestCodeExecutionToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return InputContentBlockRequestBashCodeExecutionToolResult(
-        RequestBashCodeExecutionToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return InputContentBlockRequestTextEditorCodeExecutionToolResult(
-        RequestTextEditorCodeExecutionToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return InputContentBlockRequestToolSearchToolResult(
-        RequestToolSearchToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return InputContentBlockRequestContainerUpload(
-        RequestContainerUploadBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "bash_code_execution_tool_result",
@@ -267,11 +161,8 @@ final class UnknownInputContentBlock extends InputContentBlock {
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `InputMessage` API schema.
 class InputMessage implements SdkJsonModel {
-  /// Required API value serialized in the `content` wire field.
   final InputMessageContent content;
-  /// Required enumerated value serialized in the `role` wire field.
   final InputMessageRole role;
 
   const InputMessage({required this.content, required this.role});
@@ -322,13 +213,9 @@ final class InputMessageContentList extends InputMessageContent {
   @override Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
-/// Typed representation of the `InputSchema` API schema.
 class InputSchema implements SdkJsonModel {
-  /// Optional object value serialized in the `properties` wire field.
   final Map<String, Object?>? properties;
-  /// Optional array value serialized in the `required` wire field.
   final List<String>? required_;
-  /// Required `string` value serialized in the `type` wire field.
   final InputSchemaType type;
   final Map<String, dynamic> additionalProperties;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.

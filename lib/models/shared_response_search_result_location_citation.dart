@@ -3,8 +3,6 @@
 
 part of 'shared_response.dart';
 
-// shared_response domain models
-/// Typed representation of the `ResponseSearchResultLocationCitation` API schema.
 class ResponseSearchResultLocationCitation implements SdkJsonModel {
   /// The full text of the cited block range, concatenated.
   /// Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the
@@ -18,13 +16,10 @@ class ResponseSearchResultLocationCitation implements SdkJsonModel {
   /// they appear across messages and tool results.
   /// Counted separately from `document_index`; server-side web search results are not included in this count.
   final int searchResultIndex;
-  /// Required `string` value serialized in the `source` wire field.
   final String source;
   /// 0-based index of the first cited block in the source's `content` array.
   final int startBlockIndex;
-  /// Required `string` value serialized in the `title` wire field.
   final String? title;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseSearchResultLocationCitationType type;
 
   const ResponseSearchResultLocationCitation({

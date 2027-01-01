@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Observability event emitted to the sender's output stream when an agent-to-agent message is sent.
 class BetaManagedAgentsAgentThreadMessageSentEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsAgentThreadMessageSentEventType type;
   /// Unique identifier for this event.
   final String id;

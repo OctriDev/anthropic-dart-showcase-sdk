@@ -29,8 +29,8 @@ Future<BetaSelfHostedWorkQueueStats>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaSelfHostedWorkQueueStats>('GET',
           '/v1/environments'
-'/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
-'/stats?beta=true',
+              '/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
+              '/stats?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -61,7 +61,6 @@ Future<BetaSelfHostedWorkQueueStats>
       .data;
 }
 
-
 /// Retrieves the next available work item from an environment's queue, optionally waiting for work to arrive. The SDK
 /// and CLI environment workers call this operation automatically; you generally do not need to invoke it directly.
 ///
@@ -89,8 +88,8 @@ Future<BetaSelfHostedWork> pollBetaEnvironmentsWork(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaSelfHostedWork>('GET',
           '/v1/environments'
-'/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
-'/poll?beta=true',
+              '/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
+              '/poll?beta=true',
           config: config,
           query: {
             'block_ms': blockMs,
@@ -125,7 +124,6 @@ Future<BetaSelfHostedWork> pollBetaEnvironmentsWork(ClientConfig config,
       .data;
 }
 
-
 /// Acknowledges receipt of a work item, moving it from the queue into the starting state. The SDK and CLI environment
 /// workers call this operation automatically as part of handling work in self-hosted environments.
 ///
@@ -145,8 +143,8 @@ Future<BetaSelfHostedWork> ackBetaEnvironmentsWork(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaSelfHostedWork>('POST',
           '/v1/environments'
-'/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
-'/${SdkUtils.pathSegment('work_id', workId)}/ack?beta=true',
+              '/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
+              '/${SdkUtils.pathSegment('work_id', workId)}/ack?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta, 'authorization': authorization}),
           operationId: 'ackBetaEnvironmentsWork',
@@ -172,7 +170,6 @@ Future<BetaSelfHostedWork> ackBetaEnvironmentsWork(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Records a heartbeat for a work item to maintain its lease in a self-hosted environment. The SDK and CLI environment
 /// workers call this operation automatically; send the previous heartbeat value for conditional updates.
@@ -201,8 +198,8 @@ Future<BetaSelfHostedWorkHeartbeatResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaSelfHostedWorkHeartbeatResponse>('POST',
           '/v1/environments'
-'/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
-'/${SdkUtils.pathSegment('work_id', workId)}/heartbeat?beta=true',
+              '/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
+              '/${SdkUtils.pathSegment('work_id', workId)}/heartbeat?beta=true',
           config: config,
           query: {
             'desired_ttl_seconds': desiredTtlSeconds,
@@ -233,7 +230,6 @@ Future<BetaSelfHostedWorkHeartbeatResponse>
       .data;
 }
 
-
 /// Stops a work item in a self-hosted environment, initiating a graceful shutdown or an immediate stop. The SDK and CLI
 /// environment workers call this operation automatically; set `force` to true only when you want to skip graceful
 /// shutdown.
@@ -261,8 +257,8 @@ Future<BetaSelfHostedWork> stopBetaEnvironmentsWork(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaSelfHostedWork>('POST',
           '/v1/environments'
-'/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
-'/${SdkUtils.pathSegment('work_id', workId)}/stop?beta=true',
+              '/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
+              '/${SdkUtils.pathSegment('work_id', workId)}/stop?beta=true',
           config: config,
           body: {'force': SdkUtils.optional(force)},
           extraHeaders: SdkUtils.serializeHeaders({
@@ -294,7 +290,6 @@ Future<BetaSelfHostedWork> stopBetaEnvironmentsWork(ClientConfig config,
       .data;
 }
 
-
 /// Retrieves detailed information about a specific work item in an environment. The SDK and CLI environment workers
 /// call this operation automatically as part of managing work in self-hosted environments.
 ///
@@ -318,8 +313,8 @@ Future<BetaSelfHostedWork> retrieveBetaEnvironmentsWork(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaSelfHostedWork>('GET',
           '/v1/environments'
-'/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
-'/${SdkUtils.pathSegment('work_id', workId)}?beta=true',
+              '/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
+              '/${SdkUtils.pathSegment('work_id', workId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -349,7 +344,6 @@ Future<BetaSelfHostedWork> retrieveBetaEnvironmentsWork(ClientConfig config,
       .data;
 }
 
-
 /// Updates metadata on a work item in a self-hosted environment using merge semantics. Set metadata keys to strings to
 /// add or replace values, or to null to delete them; omitting the `metadata` field is not supported. The SDK and CLI
 /// environment workers call this operation automatically, so you do not need to invoke it directly.
@@ -377,8 +371,8 @@ Future<BetaSelfHostedWork> updateBetaEnvironmentsWork(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaSelfHostedWork>('POST',
           '/v1/environments'
-'/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
-'/${SdkUtils.pathSegment('work_id', workId)}?beta=true',
+              '/${SdkUtils.pathSegment('environment_id', environmentId)}/work'
+              '/${SdkUtils.pathSegment('work_id', workId)}?beta=true',
           config: config,
           body: {'metadata': metadata},
           extraHeaders: SdkUtils.serializeHeaders({
@@ -409,7 +403,6 @@ Future<BetaSelfHostedWork> updateBetaEnvironmentsWork(ClientConfig config,
       .data;
 }
 
-
 /// Lists work items in a self-hosted environment for the environment worker to execute. Use `limit` to set the page
 /// size and pass the opaque `page` cursor from a previous response to continue through results. The SDK and CLI
 /// environment workers call this operation automatically, so you do not need to invoke it directly.
@@ -437,8 +430,8 @@ Future<BetaSelfHostedWorkListResponse>
 
   return (await sdkRequest<BetaSelfHostedWorkListResponse>('GET',
           '/v1/environments'
-'/${SdkUtils.pathSegment('environment_id', environmentId)}'
-'/work?beta=true',
+              '/${SdkUtils.pathSegment('environment_id', environmentId)}'
+              '/work?beta=true',
           config: config,
           query: {'limit': limit, 'page': page},
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta, 'authorization': authorization}),
@@ -465,8 +458,6 @@ Future<BetaSelfHostedWorkListResponse>
           }))
       .data;
 }
-
-
 
 /// Lists work items in a self-hosted environment for the environment worker to execute. Use `limit` to set the page
 /// size and pass the opaque `page` cursor from a previous response to continue through results. The SDK and CLI

@@ -3,7 +3,6 @@
 
 part of 'count_tokens.dart';
 
-// count_tokens domain models
 sealed class CountMessageTokensParamsSystem extends SdkUnion {
   const CountMessageTokensParamsSystem();
   factory CountMessageTokensParamsSystem.fromJson(Object? json) {

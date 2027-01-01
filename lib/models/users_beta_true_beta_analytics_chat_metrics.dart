@@ -3,7 +3,6 @@
 
 part of 'users_beta_true.dart';
 
-// users_beta_true domain models
 /// Claude.ai activity metrics for a single user on a given day.
 class BetaAnalyticsChatMetrics implements SdkJsonModel {
   /// Number of MCP connector invocations.

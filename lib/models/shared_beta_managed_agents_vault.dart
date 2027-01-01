@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A vault that stores credentials for use by agents during sessions.
 class BetaManagedAgentsVault implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsVaultType type;
   /// Unique identifier for the vault.
   final String id;

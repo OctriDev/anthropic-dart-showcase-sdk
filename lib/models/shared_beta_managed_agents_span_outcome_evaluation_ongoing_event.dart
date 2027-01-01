@@ -3,12 +3,10 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Periodic heartbeat emitted while an outcome evaluation cycle is in progress. Distinguishes 'evaluation is actively
 /// running' from 'evaluation is stuck' between the corresponding `span.outcome_evaluation_start` and
 /// `span.outcome_evaluation_end` events.
 class BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSpanOutcomeEvaluationOngoingEventType type;
   /// Unique identifier for this event.
   final String id;

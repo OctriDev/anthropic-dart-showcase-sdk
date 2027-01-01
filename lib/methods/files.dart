@@ -63,7 +63,6 @@ Future<FileMetadataSchema> uploadFiles(ClientConfig config,
       .data;
 }
 
-
 /// Lists file metadata for the authenticated user in the selected Workspace. Use `page` and `limit` to paginate the
 /// results, or use `ids[]` to request specific files; `ids[]` cannot be combined with either parameter and returns a
 /// single page. IDs that do not resolve to visible files are omitted.
@@ -119,8 +118,6 @@ Future<FileListResponse> listFiles(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// Lists file metadata for the authenticated user in the selected Workspace. Use `page` and `limit` to paginate the
 /// results, or use `ids[]` to request specific files; `ids[]` cannot be combined with either parameter and returns a
@@ -183,7 +180,6 @@ Stream<SdkPage<FileListResponse, FileMetadataSchema>> listFilesPages(
   }
 }
 
-
 /// Retrieves metadata for a specific file. Use `file_id` to identify the file whose metadata you need, including its
 /// filename, MIME type, size, and availability. The response also includes the file's expiration time when applicable.
 ///
@@ -225,7 +221,6 @@ Future<FileMetadataSchema> retrieveFiles(ClientConfig config,
       .data;
 }
 
-
 /// Deletes a specific file. Supply the file's `file_id` to remove it from the Files API. A successful response
 /// identifies the deleted file.
 ///
@@ -266,7 +261,6 @@ Future<FileDeleteResponse> deleteFiles(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Retrieves the file bytes for a specific file. Supply `file_id` for the file whose content you want to download. The
 /// response contains the file content as an octet stream.

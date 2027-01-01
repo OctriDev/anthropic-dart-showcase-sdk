@@ -3,24 +3,16 @@
 
 part of 'shared_beta_dream.dart';
 
-// shared_beta_dream domain models
 sealed class BetaDreamInput extends SdkUnion {
   const BetaDreamInput();
   factory BetaDreamInput.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaDreamMemoryStoreInput.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDreamInputMemoryStore(value); }
-      } catch (_) {}
-      try {
-        final value = BetaDreamSessionsInput.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDreamInputSessions(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaDreamInput>(json, [
+        () => BetaDreamInputMemoryStore(BetaDreamMemoryStoreInput.fromJson(json)),
+        () => BetaDreamInputSessions(BetaDreamSessionsInput.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaDreamInputMemoryStore(BetaDreamMemoryStoreInput.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return BetaDreamInputSessions(BetaDreamSessionsInput.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "memory_store",

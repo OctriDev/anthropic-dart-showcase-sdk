@@ -68,7 +68,6 @@ Future<BetaMessageBatch> createBetaMessagesBatches(ClientConfig config,
       .data;
 }
 
-
 /// List all Message Batches within a Workspace. Most recently created batches are returned first. Learn more about the
 /// Message Batches API in our [user guide](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
 ///
@@ -130,7 +129,6 @@ Future<BetaListResponseMessageBatch>
       .data;
 }
 
-
 /// This endpoint is idempotent and can be used to poll for Message Batch completion. To access the results of a Message
 /// Batch, make a request to the `results_url` field in the response. Learn more about the Message Batches API in our
 /// [user guide](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
@@ -151,7 +149,7 @@ Future<BetaMessageBatch> retrieveBetaMessagesBatches(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaMessageBatch>('GET',
           '/v1/messages/batches'
-'/${SdkUtils.pathSegment('message_batch_id', messageBatchId)}?beta=true',
+              '/${SdkUtils.pathSegment('message_batch_id', messageBatchId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -181,7 +179,6 @@ Future<BetaMessageBatch> retrieveBetaMessagesBatches(ClientConfig config,
       .data;
 }
 
-
 /// Delete a Message Batch. Message Batches can only be deleted once they've finished processing. If you'd like to
 /// delete an in-progress batch, you must first cancel it. Learn more about the Message Batches API in our [user
 /// guide](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
@@ -203,7 +200,7 @@ Future<BetaDeleteMessageBatchResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaDeleteMessageBatchResponse>('DELETE',
           '/v1/messages/batches'
-'/${SdkUtils.pathSegment('message_batch_id', messageBatchId)}?beta=true',
+              '/${SdkUtils.pathSegment('message_batch_id', messageBatchId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -233,7 +230,6 @@ Future<BetaDeleteMessageBatchResponse>
       .data;
 }
 
-
 /// Batches may be canceled any time before processing ends. Once cancellation is initiated, the batch enters a
 /// `canceling` state, at which time the system may complete any in-progress, non-interruptible requests before
 /// finalizing cancellation. The number of canceled requests is specified in `request_counts`. To determine which
@@ -257,8 +253,8 @@ Future<BetaMessageBatch> cancelBetaMessagesBatches(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaMessageBatch>('POST',
           '/v1/messages/batches'
-'/${SdkUtils.pathSegment('message_batch_id', messageBatchId)}'
-'/cancel?beta=true',
+              '/${SdkUtils.pathSegment('message_batch_id', messageBatchId)}'
+              '/cancel?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -288,7 +284,6 @@ Future<BetaMessageBatch> cancelBetaMessagesBatches(ClientConfig config,
       .data;
 }
 
-
 /// Streams the results of a Message Batch as a `.jsonl` file. Each line in the file is a JSON object containing the
 /// result of a single request in the Message Batch. Results are not guaranteed to be in the same order as requests. Use
 /// the `custom_id` field to match results to requests. Learn more about the Message Batches API in our [user
@@ -311,8 +306,8 @@ Future<BetaMessageBatchIndividualResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaMessageBatchIndividualResponse>('GET',
           '/v1/messages/batches'
-'/${SdkUtils.pathSegment('message_batch_id', messageBatchId)}'
-'/results?beta=true',
+              '/${SdkUtils.pathSegment('message_batch_id', messageBatchId)}'
+              '/results?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,

@@ -3,7 +3,6 @@
 
 part of 'shared_beta_api.dart';
 
-// shared_beta_api domain models
 sealed class BetaApiKeyExpiresAt extends SdkUnion {
   const BetaApiKeyExpiresAt();
   factory BetaApiKeyExpiresAt.fromJson(Object? json) {
@@ -18,7 +17,6 @@ final class BetaApiKeyExpiresAtString extends BetaApiKeyExpiresAt {
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaApiKey` API schema.
 class BetaApiKey implements SdkJsonModel {
   /// RFC 3339 datetime string indicating when the API Key was created.
   final String createdAt;
@@ -144,7 +142,6 @@ class BetaApiKey implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaApiKeyOrganizationScope` API schema.
 class BetaApiKeyOrganizationScope implements SdkJsonModel {
   /// Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key can have this
   /// scope.
@@ -175,23 +172,12 @@ sealed class BetaApiKeyPrincipal extends SdkUnion {
   const BetaApiKeyPrincipal();
   factory BetaApiKeyPrincipal.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaApiKeyUserActor.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaApiKeyPrincipalUserActor(value); }
-      } catch (_) {}
-      try {
-        final value = BetaApiKeyServiceAccountActor.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaApiKeyPrincipalServiceAccountActor(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaApiKeyPrincipal>(json, [
+        () => BetaApiKeyPrincipalUserActor(BetaApiKeyUserActor.fromJson(json)),
+        () => BetaApiKeyPrincipalServiceAccountActor(BetaApiKeyServiceAccountActor.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaApiKeyPrincipalUserActor(BetaApiKeyUserActor.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaApiKeyPrincipalServiceAccountActor(
-        BetaApiKeyServiceAccountActor.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "service_account_actor",
@@ -228,21 +214,12 @@ sealed class BetaApiKeyScope extends SdkUnion {
   const BetaApiKeyScope();
   factory BetaApiKeyScope.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaApiKeyOrganizationScope.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaApiKeyScopeOrganization(value); }
-      } catch (_) {}
-      try {
-        final value = BetaApiKeyWorkspaceScope.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaApiKeyScopeWorkspace(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaApiKeyScope>(json, [
+        () => BetaApiKeyScopeOrganization(BetaApiKeyOrganizationScope.fromJson(json)),
+        () => BetaApiKeyScopeWorkspace(BetaApiKeyWorkspaceScope.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaApiKeyScopeOrganization(BetaApiKeyOrganizationScope.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaApiKeyScopeWorkspace(BetaApiKeyWorkspaceScope.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "organization",
@@ -275,7 +252,6 @@ final class UnknownBetaApiKeyScope extends BetaApiKeyScope {
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaApiKeyServiceAccountActor` API schema.
 class BetaApiKeyServiceAccountActor implements SdkJsonModel {
   /// ID of the Service Account the API key acts as.
   final String serviceAccountId;
@@ -313,7 +289,6 @@ class BetaApiKeyServiceAccountActor implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaApiKeyUserActor` API schema.
 class BetaApiKeyUserActor implements SdkJsonModel {
   /// Principal type. Always `"user_actor"` for a User.
   final BetaApiKeyUserActorType type;
@@ -347,7 +322,6 @@ class BetaApiKeyUserActor implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaApiKeyWorkspaceScope` API schema.
 class BetaApiKeyWorkspaceScope implements SdkJsonModel {
   /// Scope type. Always `"workspace"`: the API key belongs to one Workspace.
   final BetaApiKeyWorkspaceScopeType type;

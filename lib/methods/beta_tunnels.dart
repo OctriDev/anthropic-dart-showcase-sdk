@@ -57,7 +57,6 @@ Future<BetaTunnel> createBetaTunnels(ClientConfig config,
       .data;
 }
 
-
 /// Lists tunnels in the selected Workspace, ordered from newest to oldest by creation time. Send the `anthropic-beta`
 /// header with the research-preview value and use `limit` and `page` to paginate; archived tunnels are excluded unless
 /// `include_archived` is true. The Tunnels API is in research preview and may change without a deprecation period.
@@ -118,8 +117,6 @@ Future<BetaListTunnelsResponse> listBetaTunnels(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// Lists tunnels in the selected Workspace, ordered from newest to oldest by creation time. Send the `anthropic-beta`
 /// header with the research-preview value and use `limit` and `page` to paginate; archived tunnels are excluded unless
@@ -199,7 +196,6 @@ Stream<SdkPage<BetaListTunnelsResponse, BetaTunnel>> listBetaTunnelsPages(
   }
 }
 
-
 /// Retrieves a tunnel by its ID. Use `tunnel_id` to identify the tunnel and send the `anthropic-beta` header with the
 /// research-preview value. The Tunnels API is in research preview and may change without a deprecation period.
 ///
@@ -248,7 +244,6 @@ Future<BetaTunnel> retrieveBetaTunnels(ClientConfig config,
       .data;
 }
 
-
 /// Archives a tunnel and returns its updated record. Archiving is irreversible: it also archives every non-archived
 /// certificate, retires the hostname permanently, and invalidates the tunnel token; repeating the request for an
 /// archived tunnel leaves its record unchanged. Send the `anthropic-beta` header with the research-preview value to use
@@ -273,7 +268,7 @@ Future<BetaTunnel> archiveBetaTunnels(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaTunnel>('POST',
           '/v1/tunnels/${SdkUtils.pathSegment('tunnel_id', tunnelId)}'
-'/archive?beta=true',
+              '/archive?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -302,7 +297,6 @@ Future<BetaTunnel> archiveBetaTunnels(ClientConfig config,
       .data;
 }
 
-
 /// Reveals the connector token for a tunnel and returns its stable identifier and token value. Use this operation when
 /// a connector needs the token; repeated calls return the same value until you rotate it, so treat the returned token
 /// as a credential. Send the `anthropic-beta` header with the research-preview value to use the Tunnels API.
@@ -326,7 +320,7 @@ Future<BetaTunnelToken> revealBetaTunnelsToken(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaTunnelToken>('POST',
           '/v1/tunnels/${SdkUtils.pathSegment('tunnel_id', tunnelId)}'
-'/reveal_token?beta=true',
+              '/reveal_token?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -355,7 +349,6 @@ Future<BetaTunnelToken> revealBetaTunnelsToken(ClientConfig config,
       .data;
 }
 
-
 /// Rotates a tunnel's connector token and returns the new token value. Rotation invalidates the previous token for new
 /// connections but does not sever established connections; restart connectors with the new value. Send an optional
 /// `reason` for the audit record and include the required research-preview beta header.
@@ -381,7 +374,7 @@ Future<BetaTunnelToken> rotateBetaTunnelsToken(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaTunnelToken>('POST',
           '/v1/tunnels/${SdkUtils.pathSegment('tunnel_id', tunnelId)}'
-'/rotate_token?beta=true',
+              '/rotate_token?beta=true',
           config: config,
           body: {'reason': SdkUtils.optional(reason)},
           extraHeaders: SdkUtils.serializeHeaders({

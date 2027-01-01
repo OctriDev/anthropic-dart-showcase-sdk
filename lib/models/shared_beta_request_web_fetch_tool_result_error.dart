@@ -3,12 +3,8 @@
 
 part of 'shared_beta_request_web.dart';
 
-// shared_beta_request_web domain models
-/// Typed representation of the `BetaRequestWebFetchToolResultError` API schema.
 class BetaRequestWebFetchToolResultError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `error_code` wire field.
   final BetaWebFetchToolResultErrorCode errorCode;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestWebFetchToolResultErrorType type;
 
   const BetaRequestWebFetchToolResultError({required this.errorCode, required this.type});

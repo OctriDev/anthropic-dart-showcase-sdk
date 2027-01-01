@@ -131,8 +131,6 @@ Future<BetaAnalyticsUsageBucketedResponse>
       .data;
 }
 
-
-
 /// Get token usage over time across a date range. Returns token usage bucketed by minute, hour, or day, optionally
 /// broken down by product, model, context window, inference region, or speed. Available to organizations on a Claude
 /// Enterprise plan. Requires an API key with the `read:analytics` scope.

@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A block containing a web search result.
 class BetaManagedAgentsSearchResultBlock implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSearchResultBlockType type;
   /// The URL source of the search result.
   final String source;

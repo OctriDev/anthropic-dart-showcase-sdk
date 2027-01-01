@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A session thread has yielded and is awaiting input. Emitted on the thread's own stream and cross-posted to the
 /// primary stream for child threads.
 class BetaManagedAgentsSessionThreadStatusIdleEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionThreadStatusIdleEventType type;
   /// Unique identifier for this event.
   final String id;
@@ -17,7 +15,6 @@ class BetaManagedAgentsSessionThreadStatusIdleEvent implements SdkJsonModel {
   final String processedAt;
   /// Name of the agent the thread runs.
   final String agentName;
-  /// Required object value serialized in the `stop_reason` wire field.
   final BetaManagedAgentsSessionThreadStatusIdleEventStopReason stopReason;
 
   const BetaManagedAgentsSessionThreadStatusIdleEvent({

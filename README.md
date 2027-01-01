@@ -44,7 +44,7 @@ Keep credentials outside source control. The quickstart reads them from the envi
 ## Client behavior
 
 - Base URL: `https://api.anthropic.com`.
-- Transport: dart:io HttpClient.
+- Transport: dart:io HttpClient. It does not run in a browser, so not in Flutter for the web either.
 - Timeout: 30,000 ms per attempt.
 - Retries: up to 3 attempts for status codes `408`, `425`, `429`, `500`, `502`, `503`, `504`, with 500–8,000 ms backoff. Only `GET`, `HEAD`, `PUT`, `DELETE` and `OPTIONS` requests retry on every listed status; other methods, such as `POST` and `PATCH`, retry only on `429` and `503`.
 - Idempotency: enabled for `POST`, `PATCH` using `Idempotency-Key`.
@@ -54,7 +54,7 @@ High-level operation methods return the typed response body directly. The low-le
 
 ## Examples
 
-They use the `client` of the quickstart. A bare name such as `messages` stands for a value of your own.
+They use the `client` of the quickstart.
 
 ### Read a list
 
@@ -68,7 +68,7 @@ await for (final item in client.files.listPaginated()) {
 
 ### Read a stream
 
-Each event arrives as it is sent. Leaving the loop ends the request.
+Each event arrives as it is sent. Leaving the loop ends the request. `model`, `messages` stand for values of your own.
 
 ```dart
 await for (final event in client.messages.createStream(model: model, messages: messages, maxTokens: 1024)) {
@@ -82,9 +82,9 @@ An `SdkUploadFile` holds the content, the name and the type of a file.
 
 ```dart
 final file = SdkUploadFile(
-  await File('report.pdf').readAsBytes(),
-  filename: 'report.pdf',
-  contentType: 'application/pdf',
+  await File('file.bin').readAsBytes(),
+  filename: 'file.bin',
+  contentType: 'application/octet-stream',
 );
 await client.files.upload(file: file);
 ```
@@ -164,14 +164,12 @@ Pagination follows the cursor, offset, page-number, or next-URL contract declare
 
 Wrap any call in `withRawResponse` to read the response it came from: status,
 headers, request id, and the body as received, beside the decoded `data`.
-With a `pets` resource, for example:
 
 ```dart
-final response = await withRawResponse(() => client.pets.list());
+final response = await withRawResponse(() => client.models.retrieve(modelId: 'model-1'));
 print(response.statusCode);
 print(response.headers['content-type']);
 print(response.body);
-final pets = response.data;
 ```
 
 Every model also keeps the body it was decoded from. `toJson()` returns the

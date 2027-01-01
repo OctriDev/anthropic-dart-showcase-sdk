@@ -3,8 +3,6 @@
 
 part of 'me_beta_true.dart';
 
-// me_beta_true domain models
-/// Typed representation of the `BetaOrganizationSchema` API schema.
 class BetaOrganizationSchema implements SdkJsonModel {
   /// ID of the Organization.
   final String id;

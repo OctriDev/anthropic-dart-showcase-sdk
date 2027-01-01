@@ -3,10 +3,7 @@
 
 part of 'shared_request.dart';
 
-// shared_request domain models
-/// Typed representation of the `RequestCitationsConfig` API schema.
 class RequestCitationsConfig implements SdkJsonModel {
-  /// Optional `boolean` value serialized in the `enabled` wire field.
   final bool? enabled;
 
   const RequestCitationsConfig({this.enabled});

@@ -3,8 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
-/// Typed representation of the `BetaManagedAgentsStruct` API schema.
 class BetaManagedAgentsStruct {
   final Map<String, dynamic> value;
 

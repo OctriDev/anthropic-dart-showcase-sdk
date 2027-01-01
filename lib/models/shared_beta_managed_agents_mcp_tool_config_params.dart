@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Configuration override for a specific MCP tool.
 class BetaManagedAgentsMCPToolConfigParams implements SdkJsonModel {
   /// Name of the MCP tool to configure. 1-128 characters.

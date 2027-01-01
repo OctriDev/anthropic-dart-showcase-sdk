@@ -3,7 +3,6 @@
 
 part of 'shared_browser.dart';
 
-// shared_browser domain models
 /// ``close_tab``'s config overrides.
 class BrowserCloseTabConfig implements SdkJsonModel {
   /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.

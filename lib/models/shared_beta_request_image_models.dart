@@ -3,7 +3,6 @@
 
 part of 'shared_beta_request_image.dart';
 
-// shared_beta_request_image domain models
 sealed class BetaRequestImageBlockCacheControl extends SdkUnion {
   const BetaRequestImageBlockCacheControl();
   factory BetaRequestImageBlockCacheControl.fromJson(Object? json) {
@@ -33,17 +32,14 @@ final class UnknownBetaRequestImageBlockCacheControl extends BetaRequestImageBlo
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaRequestImageBlock` API schema.
 class BetaRequestImageBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
-  /// Required API value serialized in the `source` wire field.
   final BetaRequestImageBlockSource source;
   /// Configures the transformations the server applies to this image before the model observes it. Each key names a
   /// condition the server transforms images for; its value selects the transformation applied. Omitted keys keep their
   /// default behavior, and an empty object is equivalent to omitting the field.
   final BetaRequestImageTransformations? transformations;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestImageBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -113,28 +109,13 @@ sealed class BetaRequestImageBlockSource extends SdkUnion {
   const BetaRequestImageBlockSource();
   factory BetaRequestImageBlockSource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaBase64ImageSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestImageBlockSourceBase64(value); }
-      } catch (_) {}
-      try {
-        final value = BetaURLImageSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestImageBlockSourceURL(value); }
-      } catch (_) {}
-      try {
-        final value = BetaFileImageSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestImageBlockSourceFile(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaRequestImageBlockSource>(json, [
+        () => BetaRequestImageBlockSourceBase64(BetaBase64ImageSource.fromJson(json)),
+        () => BetaRequestImageBlockSourceURL(BetaURLImageSource.fromJson(json)),
+        () => BetaRequestImageBlockSourceFile(BetaFileImageSource.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaRequestImageBlockSourceBase64(BetaBase64ImageSource.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaRequestImageBlockSourceURL(BetaURLImageSource.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaRequestImageBlockSourceFile(BetaFileImageSource.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {"base64", "file", "url"}.contains(json["type"])
     ) {

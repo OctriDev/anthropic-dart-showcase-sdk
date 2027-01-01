@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Document referenced by URL.
 class BetaManagedAgentsURLDocumentSource implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsURLDocumentSourceType type;
   /// URL of the document to fetch.
   final String url;

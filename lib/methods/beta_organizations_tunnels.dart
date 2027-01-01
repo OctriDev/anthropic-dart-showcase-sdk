@@ -25,6 +25,7 @@ import '../types.dart';
 ///   are excluded by default.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<BetaTunnelListResponse> listBetaOrganizationsTunnels(ClientConfig config,
     {required List<String> anthropicBeta,
     String? page,
@@ -70,8 +71,6 @@ Future<BetaTunnelListResponse> listBetaOrganizationsTunnels(ClientConfig config,
       .data;
 }
 
-
-
 /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed after a
 /// migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta: mcp-tunnels-2026-06-22` header
 /// and a WIF token carrying the `workspace:manage_tunnels` scope. Existing integrations continue to work with the
@@ -90,6 +89,7 @@ Future<BetaTunnelListResponse> listBetaOrganizationsTunnels(ClientConfig config,
 ///   are excluded by default.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Stream<BetaOrganizationTunnel> listBetaOrganizationsTunnelsPaginated(
   ClientConfig config,
   {
@@ -117,6 +117,7 @@ Stream<BetaOrganizationTunnel> listBetaOrganizationsTunnelsPaginated(
 }
 
 /// The pages of [listBetaOrganizationsTunnelsPaginated], each with the answer it came in.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Stream<SdkPage<BetaTunnelListResponse, BetaOrganizationTunnel>> listBetaOrganizationsTunnelsPages(
   ClientConfig config,
   {
@@ -149,7 +150,6 @@ Stream<SdkPage<BetaTunnelListResponse, BetaOrganizationTunnel>> listBetaOrganiza
   }
 }
 
-
 /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed after a
 /// migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta: mcp-tunnels-2026-06-22` header
 /// and a WIF token carrying the `workspace:manage_tunnels` scope. Existing integrations continue to work with the
@@ -161,6 +161,7 @@ Stream<SdkPage<BetaTunnelListResponse, BetaOrganizationTunnel>> listBetaOrganiza
 ///   `mcp-tunnels-2026-05-19` in this header.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<BetaOrganizationTunnel>
     retrieveBetaOrganizationsTunnels(ClientConfig config,
         {required String tunnelId,
@@ -168,7 +169,7 @@ Future<BetaOrganizationTunnel>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaOrganizationTunnel>('GET',
           '/v1/organizations/tunnels'
-'/${SdkUtils.pathSegment('tunnel_id', tunnelId)}?beta=true',
+              '/${SdkUtils.pathSegment('tunnel_id', tunnelId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'retrieveBetaOrganizationsTunnels',
@@ -195,7 +196,6 @@ Future<BetaOrganizationTunnel>
       .data;
 }
 
-
 /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed after a
 /// migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta: mcp-tunnels-2026-06-22` header
 /// and a WIF token carrying the `workspace:manage_tunnels` scope. Existing integrations continue to work with the
@@ -209,6 +209,7 @@ Future<BetaOrganizationTunnel>
 ///   `mcp-tunnels-2026-05-19` in this header.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<BetaOrganizationTunnel>
     archiveBetaOrganizationsTunnels(ClientConfig config,
         {required String tunnelId,
@@ -216,7 +217,7 @@ Future<BetaOrganizationTunnel>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaOrganizationTunnel>('POST',
           '/v1/organizations/tunnels'
-'/${SdkUtils.pathSegment('tunnel_id', tunnelId)}/archive?beta=true',
+              '/${SdkUtils.pathSegment('tunnel_id', tunnelId)}/archive?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'archiveBetaOrganizationsTunnels',
@@ -243,7 +244,6 @@ Future<BetaOrganizationTunnel>
       .data;
 }
 
-
 /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed after a
 /// migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta: mcp-tunnels-2026-06-22` header
 /// and a WIF token carrying the `workspace:manage_tunnels` scope. Existing integrations continue to work with the
@@ -257,6 +257,7 @@ Future<BetaOrganizationTunnel>
 ///   `mcp-tunnels-2026-05-19` in this header.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<BetaOrganizationTunnelToken>
     revealBetaOrganizationsTunnelsToken(ClientConfig config,
         {required String tunnelId,
@@ -264,8 +265,8 @@ Future<BetaOrganizationTunnelToken>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaOrganizationTunnelToken>('POST',
           '/v1/organizations/tunnels'
-'/${SdkUtils.pathSegment('tunnel_id', tunnelId)}'
-'/reveal_token?beta=true',
+              '/${SdkUtils.pathSegment('tunnel_id', tunnelId)}'
+              '/reveal_token?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'revealBetaOrganizationsTunnelsToken',
@@ -292,7 +293,6 @@ Future<BetaOrganizationTunnelToken>
       .data;
 }
 
-
 /// Rotates the token for an organization tunnel, invalidating its current value for new connections and returning a
 /// fresh token. Use `tunnel_id` to identify the tunnel and optionally provide `reason` for the audit record;
 /// established connections remain active, but restarted connectors must use the new token. This deprecated Admin API
@@ -311,6 +311,7 @@ Future<BetaOrganizationTunnelToken>
 ///   `mcp-tunnels-2026-05-19` in this header.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<BetaOrganizationTunnelToken>
     rotateBetaOrganizationsTunnelsToken(ClientConfig config,
         {required String tunnelId,
@@ -319,8 +320,8 @@ Future<BetaOrganizationTunnelToken>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaOrganizationTunnelToken>('POST',
           '/v1/organizations/tunnels'
-'/${SdkUtils.pathSegment('tunnel_id', tunnelId)}'
-'/rotate_token?beta=true',
+              '/${SdkUtils.pathSegment('tunnel_id', tunnelId)}'
+              '/rotate_token?beta=true',
           config: config,
           body: SdkUtils.optional(body),
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),

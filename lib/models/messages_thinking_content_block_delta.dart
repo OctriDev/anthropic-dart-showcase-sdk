@@ -3,13 +3,10 @@
 
 part of 'messages.dart';
 
-// messages domain models
-/// Typed representation of the `ThinkingContentBlockDelta` API schema.
 class ThinkingContentBlockDelta implements SdkJsonModel {
   /// The incremental `thinking` text for this content block. Concatenate the `thinking` values of successive
   /// `thinking_delta` events to assemble the block's full `thinking` value.
   final String thinking;
-  /// Required `string` value serialized in the `type` wire field.
   final ThinkingContentBlockDeltaType type;
 
   const ThinkingContentBlockDelta({required this.thinking, required this.type});

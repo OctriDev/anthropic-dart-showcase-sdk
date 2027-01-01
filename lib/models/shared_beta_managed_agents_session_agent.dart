@@ -3,28 +3,18 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Resolved `agent` definition for a `session`. Snapshot of the `agent` at `session` creation time.
 class BetaManagedAgentsSessionAgent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionAgentType type;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
-  /// Required `int32`-formatted value serialized in the `version` wire field.
   final int version;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
   /// Model identifier and configuration.
   final BetaManagedAgentsModelConfig model;
-  /// Required `string` value serialized in the `system` wire field.
   final String? system;
-  /// Required array value serialized in the `tools` wire field.
   final List<BetaManagedAgentsAgentTool> tools;
-  /// Required array value serialized in the `mcp_servers` wire field.
   final List<BetaManagedAgentsMCPServer> mcpServers;
-  /// Required array value serialized in the `skills` wire field.
   final List<BetaManagedAgentsSkill> skills;
   /// Resolved multiagent orchestration configuration. Null when the agent is single-threaded.
   final BetaManagedAgentsSessionMultiagent? multiagent;

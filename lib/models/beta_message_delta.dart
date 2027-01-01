@@ -3,8 +3,6 @@
 
 part of 'beta_message.dart';
 
-// beta_message domain models
-/// Typed representation of the `BetaMessageDelta` API schema.
 class BetaMessageDelta implements SdkJsonModel {
   /// Information about the container used in this request.
   /// This will be non-null if a container tool (e.g. code execution) was used.
@@ -12,9 +10,7 @@ class BetaMessageDelta implements SdkJsonModel {
   /// Structured information about why model output stopped.
   /// This is `null` when the `stop_reason` has no additional detail to report.
   final BetaRefusalStopDetails? stopDetails;
-  /// Required API value serialized in the `stop_reason` wire field.
   final BetaStopReason? stopReason;
-  /// Required `string` value serialized in the `stop_sequence` wire field.
   final String? stopSequence;
 
   const BetaMessageDelta({

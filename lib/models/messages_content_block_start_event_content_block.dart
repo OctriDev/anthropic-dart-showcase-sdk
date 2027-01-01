@@ -3,138 +3,38 @@
 
 part of 'messages.dart';
 
-// messages domain models
 sealed class ContentBlockStartEventContentBlock extends SdkUnion {
   const ContentBlockStartEventContentBlock();
   factory ContentBlockStartEventContentBlock.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ResponseTextBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockStartEventContentBlockResponseText(value); }
-      } catch (_) {}
-      try {
-        final value = ResponseThinkingBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ContentBlockStartEventContentBlockResponseThinking(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ResponseRedactedThinkingBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ContentBlockStartEventContentBlockResponseRedactedThinking(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ResponseToolUseBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockStartEventContentBlockResponseToolUse(value); }
-      } catch (_) {}
-      try {
-        final value = ResponseServerToolUseBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ContentBlockStartEventContentBlockResponseServerToolUse(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ResponseWebSearchToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ContentBlockStartEventContentBlockResponseWebSearchToolResult(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ResponseWebFetchToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ContentBlockStartEventContentBlockResponseWebFetchToolResult(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ResponseCodeExecutionToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ContentBlockStartEventContentBlockResponseCodeExecutionToolResult(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ResponseBashCodeExecutionToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ContentBlockStartEventContentBlockResponseBashCodeExecutionToolResult(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ResponseTextEditorCodeExecutionToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ContentBlockStartEventContentBlockResponseTextEditorCodeExecutionToolResult(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ResponseToolSearchToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ContentBlockStartEventContentBlockResponseToolSearchToolResult(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ResponseContainerUploadBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ContentBlockStartEventContentBlockResponseContainerUpload(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<ContentBlockStartEventContentBlock>(json, [
+        () => ContentBlockStartEventContentBlockResponseText(ResponseTextBlock.fromJson(json)),
+        () => ContentBlockStartEventContentBlockResponseThinking(ResponseThinkingBlock.fromJson(json)),
+        () => ContentBlockStartEventContentBlockResponseRedactedThinking(ResponseRedactedThinkingBlock.fromJson(json)),
+        () => ContentBlockStartEventContentBlockResponseToolUse(ResponseToolUseBlock.fromJson(json)),
+        () => ContentBlockStartEventContentBlockResponseServerToolUse(ResponseServerToolUseBlock.fromJson(json)),
+        () => ContentBlockStartEventContentBlockResponseWebSearchToolResult(
+          ResponseWebSearchToolResultBlock.fromJson(json)
+        ),
+        () => ContentBlockStartEventContentBlockResponseWebFetchToolResult(
+          ResponseWebFetchToolResultBlock.fromJson(json)
+        ),
+        () => ContentBlockStartEventContentBlockResponseCodeExecutionToolResult(
+          ResponseCodeExecutionToolResultBlock.fromJson(json)
+        ),
+        () => ContentBlockStartEventContentBlockResponseBashCodeExecutionToolResult(
+          ResponseBashCodeExecutionToolResultBlock.fromJson(json)
+        ),
+        () => ContentBlockStartEventContentBlockResponseTextEditorCodeExecutionToolResult(
+          ResponseTextEditorCodeExecutionToolResultBlock.fromJson(json)
+        ),
+        () => ContentBlockStartEventContentBlockResponseToolSearchToolResult(
+          ResponseToolSearchToolResultBlock.fromJson(json)
+        ),
+        () => ContentBlockStartEventContentBlockResponseContainerUpload(ResponseContainerUploadBlock.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return ContentBlockStartEventContentBlockResponseText(ResponseTextBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return ContentBlockStartEventContentBlockResponseThinking(
-        ResponseThinkingBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ContentBlockStartEventContentBlockResponseRedactedThinking(
-        ResponseRedactedThinkingBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ContentBlockStartEventContentBlockResponseToolUse(
-        ResponseToolUseBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ContentBlockStartEventContentBlockResponseServerToolUse(
-        ResponseServerToolUseBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ContentBlockStartEventContentBlockResponseWebSearchToolResult(
-        ResponseWebSearchToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ContentBlockStartEventContentBlockResponseWebFetchToolResult(
-        ResponseWebFetchToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ContentBlockStartEventContentBlockResponseCodeExecutionToolResult(
-        ResponseCodeExecutionToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ContentBlockStartEventContentBlockResponseBashCodeExecutionToolResult(
-        ResponseBashCodeExecutionToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ContentBlockStartEventContentBlockResponseTextEditorCodeExecutionToolResult(
-        ResponseTextEditorCodeExecutionToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ContentBlockStartEventContentBlockResponseToolSearchToolResult(
-        ResponseToolSearchToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ContentBlockStartEventContentBlockResponseContainerUpload(
-        ResponseContainerUploadBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "bash_code_execution_tool_result",

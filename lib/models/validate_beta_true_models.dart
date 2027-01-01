@@ -3,7 +3,6 @@
 
 part of 'validate_beta_true.dart';
 
-// validate_beta_true domain models
 /// Result of a validation roundtrip against the customer's KMS.
 /// HTTP 200 for both outcomes — the operation completed; `status` says
 /// whether the key works.
@@ -12,7 +11,6 @@ class BetaValidateExternalKeyResponse implements SdkJsonModel {
   final String? error;
   /// `success` — encrypt/decrypt roundtrip succeeded. `failure` — the roundtrip failed or timed out; see `error`.
   final BetaValidateExternalKeyResponseStatus status;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaValidateExternalKeyResponseType type;
 
   const BetaValidateExternalKeyResponse({required this.error, required this.status, required this.type});

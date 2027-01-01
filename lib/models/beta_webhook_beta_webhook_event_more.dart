@@ -3,8 +3,6 @@
 
 part of 'beta_webhook_beta_webhook_event.dart';
 
-// beta_webhook_beta_webhook_event domain models
-/// Typed representation of the `BetaWebhookEvent` API schema.
 class BetaWebhookEvent implements SdkJsonModel {
   /// Object type. Always `event` for webhook payloads.
   final BetaWebhookEventType type;
@@ -12,7 +10,6 @@ class BetaWebhookEvent implements SdkJsonModel {
   final String id;
   /// RFC 3339 timestamp when the event occurred.
   final String createdAt;
-  /// Required API value serialized in the `data` wire field.
   final BetaWebhookEventData data;
 
   const BetaWebhookEvent({required this.type, required this.id, required this.createdAt, required this.data});

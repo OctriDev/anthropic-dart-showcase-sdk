@@ -3,47 +3,19 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsEffort extends SdkUnion {
   const BetaManagedAgentsEffort();
   factory BetaManagedAgentsEffort.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsEffortLow.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsEffortLowModel(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsEffortMedium.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsEffortMediumModel(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsEffortHigh.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsEffortHighModel(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsEffortXhigh.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsEffortXhighModel(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsEffortMax.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsEffortMaxModel(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsEffort>(json, [
+        () => BetaManagedAgentsEffortLowModel(BetaManagedAgentsEffortLow.fromJson(json)),
+        () => BetaManagedAgentsEffortMediumModel(BetaManagedAgentsEffortMedium.fromJson(json)),
+        () => BetaManagedAgentsEffortHighModel(BetaManagedAgentsEffortHigh.fromJson(json)),
+        () => BetaManagedAgentsEffortXhighModel(BetaManagedAgentsEffortXhigh.fromJson(json)),
+        () => BetaManagedAgentsEffortMaxModel(BetaManagedAgentsEffortMax.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsEffortLowModel(BetaManagedAgentsEffortLow.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsEffortMediumModel(BetaManagedAgentsEffortMedium.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsEffortHighModel(BetaManagedAgentsEffortHigh.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsEffortXhighModel(BetaManagedAgentsEffortXhigh.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsEffortMaxModel(BetaManagedAgentsEffortMax.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "low",

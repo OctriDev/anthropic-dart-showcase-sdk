@@ -3,7 +3,6 @@
 
 part of 'credentials.dart';
 
-// credentials domain models
 /// Updated injection location.
 class BetaManagedAgentsInjectionLocationUpdateParams implements SdkJsonModel {
   /// Substitute when the placeholder appears in a request header value.

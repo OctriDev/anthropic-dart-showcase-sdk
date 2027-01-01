@@ -3,7 +3,6 @@
 
 part of 'create_message_params.dart';
 
-// create_message_params domain models
 sealed class CreateMessageParamsWithoutStreamContainer extends SdkUnion {
   const CreateMessageParamsWithoutStreamContainer();
   factory CreateMessageParamsWithoutStreamContainer.fromJson(Object? json) {

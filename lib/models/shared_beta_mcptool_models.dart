@@ -3,12 +3,9 @@
 
 part of 'shared_beta_mcptool.dart';
 
-// shared_beta_mcptool domain models
 /// Configuration for a specific tool in an MCP toolset.
 class BetaMCPToolConfig implements SdkJsonModel {
-  /// Optional `boolean` value serialized in the `defer_loading` wire field.
   final bool? deferLoading;
-  /// Optional `boolean` value serialized in the `enabled` wire field.
   final bool? enabled;
 
   const BetaMCPToolConfig({this.deferLoading, this.enabled});
@@ -37,9 +34,7 @@ class BetaMCPToolConfig implements SdkJsonModel {
 
 /// Default configuration for tools in an MCP toolset.
 class BetaMCPToolDefaultConfig implements SdkJsonModel {
-  /// Optional `boolean` value serialized in the `defer_loading` wire field.
   final bool? deferLoading;
-  /// Optional `boolean` value serialized in the `enabled` wire field.
   final bool? enabled;
 
   const BetaMCPToolDefaultConfig({this.deferLoading, this.enabled});

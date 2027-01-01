@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Event sent by the client providing the result of an agent-toolset tool execution. Only valid on `self_hosted`
 /// environments, where sandbox-routed tools are executed by the client rather than the server.
 class BetaManagedAgentsUserToolResultEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsUserToolResultEventType type;
   /// Unique identifier for this event.
   final String id;

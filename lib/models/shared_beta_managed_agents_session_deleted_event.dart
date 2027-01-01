@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Emitted when a session has been deleted. Terminates any active event stream — no further events will be emitted for
 /// this session.
 class BetaManagedAgentsSessionDeletedEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionDeletedEventType type;
   /// Unique identifier for this event.
   final String id;

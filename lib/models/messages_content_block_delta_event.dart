@@ -3,14 +3,9 @@
 
 part of 'messages.dart';
 
-// messages domain models
-/// Typed representation of the `ContentBlockDeltaEvent` API schema.
 class ContentBlockDeltaEvent implements SdkJsonModel {
-  /// Required API value serialized in the `delta` wire field.
   final ContentBlockDeltaEventDelta delta;
-  /// Required `integer` value serialized in the `index` wire field.
   final int index;
-  /// Required `string` value serialized in the `type` wire field.
   final ContentBlockDeltaEventType type;
 
   const ContentBlockDeltaEvent({required this.delta, required this.index, required this.type});

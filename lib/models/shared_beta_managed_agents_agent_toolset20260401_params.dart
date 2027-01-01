@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Configuration for built-in agent tools. Use this to enable or disable groups of tools available to the agent.
 class BetaManagedAgentsAgentToolset20260401Params implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsAgentToolset20260401ParamsType type;
   /// Default configuration applied to all tools in this set.
   final BetaManagedAgentsAgentToolsetDefaultConfigParams? defaultConfig;

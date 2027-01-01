@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsMultiagentRosterEntryParams extends SdkUnion {
   const BetaManagedAgentsMultiagentRosterEntryParams();
   factory BetaManagedAgentsMultiagentRosterEntryParams.fromJson(Object? json) {

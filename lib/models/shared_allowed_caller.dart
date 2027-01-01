@@ -3,7 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
 /// Specifies who can invoke a tool.
 /// Values:
 ///     direct: The model can call this tool directly.

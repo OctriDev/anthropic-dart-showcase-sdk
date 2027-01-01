@@ -53,8 +53,6 @@ Future<BetaGetClaudeCodeUsageReportResponse>
       .data;
 }
 
-
-
 /// Retrieve daily aggregated usage metrics for Claude Code users. Enables organizations to analyze developer
 /// productivity and build custom dashboards.
 ///

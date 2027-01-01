@@ -3,14 +3,10 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A resolved agent reference with a concrete version.
 class BetaManagedAgentsAgentReference implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsAgentReferenceType type;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
-  /// Required `int32`-formatted value serialized in the `version` wire field.
   final int version;
 
   const BetaManagedAgentsAgentReference({required this.type, required this.id, required this.version});

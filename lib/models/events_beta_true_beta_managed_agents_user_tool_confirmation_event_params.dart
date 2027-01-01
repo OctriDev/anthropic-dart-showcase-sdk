@@ -3,7 +3,6 @@
 
 part of 'events_beta_true.dart';
 
-// events_beta_true domain models
 sealed class BetaManagedAgentsUserToolConfirmationEventParamsDenyMessage extends SdkUnion {
   const BetaManagedAgentsUserToolConfirmationEventParamsDenyMessage();
   factory BetaManagedAgentsUserToolConfirmationEventParamsDenyMessage.fromJson(Object? json) {
@@ -21,7 +20,6 @@ final class BetaManagedAgentsUserToolConfirmationEventParamsDenyMessageString
 
 /// Parameters for confirming or denying a tool execution request.
 class BetaManagedAgentsUserToolConfirmationEventParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsUserToolConfirmationEventParamsType type;
   /// The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresponds to, which can be found in the
   /// last `session.status_idle`

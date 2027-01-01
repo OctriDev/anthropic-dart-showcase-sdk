@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Base64-encoded document data.
 class BetaManagedAgentsBase64DocumentSource implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsBase64DocumentSourceType type;
   /// MIME type of the document (e.g., "application/pdf").
   final String mediaType;

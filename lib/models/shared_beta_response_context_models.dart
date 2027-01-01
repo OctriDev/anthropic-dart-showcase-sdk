@@ -3,8 +3,6 @@
 
 part of 'shared_beta_response_context.dart';
 
-// shared_beta_response_context domain models
-/// Typed representation of the `BetaResponseContextManagement` API schema.
 class BetaResponseContextManagement implements SdkJsonModel {
   /// List of context management edits that were applied.
   final List<BetaResponseContextManagementAppliedEditsItem> appliedEdits;
@@ -40,29 +38,16 @@ sealed class BetaResponseContextManagementAppliedEditsItem extends SdkUnion {
   const BetaResponseContextManagementAppliedEditsItem();
   factory BetaResponseContextManagementAppliedEditsItem.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaResponseClearToolUses20250919Edit.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaResponseContextManagementAppliedEditsItemClearToolUses20250919Edit(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaResponseClearThinking20251015Edit.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaResponseContextManagementAppliedEditsItemClearThinking20251015Edit(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaResponseContextManagementAppliedEditsItem>(json, [
+        () => BetaResponseContextManagementAppliedEditsItemClearToolUses20250919Edit(
+          BetaResponseClearToolUses20250919Edit.fromJson(json)
+        ),
+        () => BetaResponseContextManagementAppliedEditsItemClearThinking20251015Edit(
+          BetaResponseClearThinking20251015Edit.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaResponseContextManagementAppliedEditsItemClearToolUses20250919Edit(
-        BetaResponseClearToolUses20250919Edit.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaResponseContextManagementAppliedEditsItemClearThinking20251015Edit(
-        BetaResponseClearThinking20251015Edit.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "clear_thinking_20251015",

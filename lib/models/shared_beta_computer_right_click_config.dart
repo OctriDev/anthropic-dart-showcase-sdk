@@ -3,7 +3,6 @@
 
 part of 'shared_beta_computer.dart';
 
-// shared_beta_computer domain models
 /// ``right_click``'s config overrides.
 class BetaComputerRightClickConfig implements SdkJsonModel {
   /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.

@@ -3,10 +3,7 @@
 
 part of 'shared_beta_response.dart';
 
-// shared_beta_response domain models
-/// Typed representation of the `BetaResponseCitationsConfig` API schema.
 class BetaResponseCitationsConfig implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `enabled` wire field.
   final bool enabled;
 
   const BetaResponseCitationsConfig({required this.enabled});

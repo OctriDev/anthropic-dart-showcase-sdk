@@ -3,8 +3,6 @@
 
 part of 'invites_beta_true.dart';
 
-// invites_beta_true domain models
-/// Typed representation of the `BetaCreateInviteParams` API schema.
 class BetaCreateInviteParams implements SdkJsonModel {
   /// Email of the User.
   final String email;
@@ -52,9 +50,7 @@ class BetaCreateInviteParams implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaListResponse_InviteSchema_` API schema.
 class BetaListResponseInviteSchema implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaInviteSchema> data;
   /// First ID in the `data` list. Can be used as the `before_id` for the previous page.
   final String? firstId;

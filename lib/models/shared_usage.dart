@@ -3,7 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
 sealed class UsageCacheCreationInputTokens extends SdkUnion {
   const UsageCacheCreationInputTokens();
   factory UsageCacheCreationInputTokens.fromJson(Object? json) {
@@ -46,7 +45,6 @@ final class UsageServiceTierPresetModel extends UsageServiceTier {
   @override Object? toJson() => value.toJson();
 }
 
-/// Typed representation of the `Usage` API schema.
 class Usage implements SdkJsonModel {
   /// Breakdown of cached tokens by TTL
   final CacheCreation? cacheCreation;

@@ -3,13 +3,11 @@
 
 part of 'shared_beta_fallback.dart';
 
-// shared_beta_fallback domain models
 /// The `from` model declined for policy reasons.
 class BetaFallbackRefusalTrigger implements SdkJsonModel {
   /// The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to
   /// a named category. Same vocabulary as `stop_details.category`.
   final BetaRefusalCategory? category;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaFallbackRefusalTriggerType type;
 
   const BetaFallbackRefusalTrigger({required this.category, required this.type});

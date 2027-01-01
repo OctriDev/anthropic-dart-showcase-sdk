@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsMemoryVersionContentSizeBytes extends SdkUnion {
   const BetaManagedAgentsMemoryVersionContentSizeBytes();
   factory BetaManagedAgentsMemoryVersionContentSizeBytes.fromJson(Object? json) {
@@ -24,7 +23,6 @@ final class BetaManagedAgentsMemoryVersionContentSizeBytesInt extends BetaManage
 /// store itself is deleted. Retrieving a redacted version returns 200 with `content`, `path`, `content_size_bytes`, and
 /// `content_sha256` set to `null`; branch on `redacted_at`, not HTTP status.
 class BetaManagedAgentsMemoryVersion implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMemoryVersionType type;
   /// Unique identifier for this version (a `memver_...` value).
   final String id;

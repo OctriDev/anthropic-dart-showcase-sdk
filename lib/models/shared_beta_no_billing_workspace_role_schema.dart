@@ -3,8 +3,6 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
-/// Typed representation of the `BetaNoBillingWorkspaceRoleSchema` API schema.
 final class BetaNoBillingWorkspaceRoleSchema {
 
   final String value;

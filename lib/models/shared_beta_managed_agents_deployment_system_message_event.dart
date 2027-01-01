@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Privileged context for the accompanying turn and all subsequent turns, appended to the session's system context as a
 /// `role: "system"` turn rather than replacing the top-level system prompt.
 class BetaManagedAgentsDeploymentSystemMessageEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsDeploymentSystemMessageEventType type;
   /// System content blocks to append. Text-only.
   final List<BetaManagedAgentsSystemContentBlock> content;

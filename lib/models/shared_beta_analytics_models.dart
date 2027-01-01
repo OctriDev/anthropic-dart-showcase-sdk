@@ -3,8 +3,6 @@
 
 part of 'shared_beta_analytics.dart';
 
-// shared_beta_analytics domain models
-/// Typed representation of the `BetaAnalyticsCostType` API schema.
 final class BetaAnalyticsCostType {
 
   final String value;
@@ -54,7 +52,6 @@ final class BetaAnalyticsProductFilter {
 
 }
 
-/// Typed representation of the `BetaAnalyticsSortOrder` API schema.
 final class BetaAnalyticsSortOrder {
 
   final String value;
@@ -116,7 +113,6 @@ class BetaAnalyticsUser implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaAnalyticsUserActor` API schema.
 class BetaAnalyticsUserActor implements SdkJsonModel {
   /// True when the account has been deleted, or when the user is no longer a member of the organization or its
   /// associated organizations (for example, their membership was removed or they were deprovisioned via your identity

@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// The run was fired by the deployment's cron schedule.
 class BetaManagedAgentsScheduleTriggerContext implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsScheduleTriggerContextType type;
   /// The UTC instant at which the cron expression matched in the configured timezone, before jitter is applied. At most
   /// one run is recorded per (`deployment_id`, `scheduled_at`) pair.

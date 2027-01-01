@@ -37,8 +37,8 @@ Future<BetaManagedAgentsMemory>
 
   return (await sdkRequest<BetaManagedAgentsMemory>('POST',
           '/v1/memory_stores'
-'/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}'
-'/memories?beta=true',
+              '/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}'
+              '/memories?beta=true',
           config: config,
           query: {'view': view},
           body: {'path': path, 'content': content},
@@ -68,7 +68,6 @@ Future<BetaManagedAgentsMemory>
           }))
       .data;
 }
-
 
 /// Lists memories in a memory store, with optional path filtering and hierarchical depth control. Use `path_prefix` to
 /// scope results and `depth` to choose recursive results or immediate children; `view` controls whether item content is
@@ -109,8 +108,8 @@ Future<BetaManagedAgentsListMemoriesResult>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsListMemoriesResult>('GET',
           '/v1/memory_stores'
-'/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}'
-'/memories?beta=true',
+              '/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}'
+              '/memories?beta=true',
           config: config,
           query: {
             'path_prefix': pathPrefix,
@@ -145,8 +144,6 @@ Future<BetaManagedAgentsListMemoriesResult>
           }))
       .data;
 }
-
-
 
 /// Lists memories in a memory store, with optional path filtering and hierarchical depth control. Use `path_prefix` to
 /// scope results and `depth` to choose recursive results or immediate children; `view` controls whether item content is
@@ -245,7 +242,6 @@ Stream<SdkPage<BetaManagedAgentsListMemoriesResult, BetaManagedAgentsMemoryListI
   }
 }
 
-
 /// Retrieves a specific memory from a memory store by its ID. Use `view` to choose whether the response includes the
 /// memory content; the response also includes content size and hash values regardless of that choice.
 ///
@@ -267,8 +263,8 @@ Future<BetaManagedAgentsMemory>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsMemory>('GET',
           '/v1/memory_stores'
-'/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}/memories'
-'/${SdkUtils.pathSegment('memory_id', memoryId)}?beta=true',
+              '/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}/memories'
+              '/${SdkUtils.pathSegment('memory_id', memoryId)}?beta=true',
           config: config,
           query: {'view': view},
           extraHeaders: SdkUtils.serializeHeaders({
@@ -297,7 +293,6 @@ Future<BetaManagedAgentsMemory>
           }))
       .data;
 }
-
 
 /// Updates a memory's content, path, or both within a memory store. Provide at least one of `content` or `path`; a path
 /// change renames the memory and does not overwrite another memory. Use `precondition` when you want the update to
@@ -337,8 +332,8 @@ Future<BetaManagedAgentsMemory>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsMemory>('POST',
           '/v1/memory_stores'
-'/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}/memories'
-'/${SdkUtils.pathSegment('memory_id', memoryId)}?beta=true',
+              '/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}/memories'
+              '/${SdkUtils.pathSegment('memory_id', memoryId)}?beta=true',
           config: config,
           query: {'view': view},
           body: {
@@ -373,7 +368,6 @@ Future<BetaManagedAgentsMemory>
       .data;
 }
 
-
 /// Deletes a memory from a memory store and returns a tombstone identifying the deleted memory. Supply
 /// `expected_content_sha256` when you want to guard against deleting content that has changed since you last read it;
 /// deleting the memory does not erase its retained version history.
@@ -396,8 +390,8 @@ Future<BetaManagedAgentsDeletedMemory>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsDeletedMemory>('DELETE',
           '/v1/memory_stores'
-'/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}/memories'
-'/${SdkUtils.pathSegment('memory_id', memoryId)}?beta=true',
+              '/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}/memories'
+              '/${SdkUtils.pathSegment('memory_id', memoryId)}?beta=true',
           config: config,
           query: {'expected_content_sha256': expectedContentSha256},
           extraHeaders: SdkUtils.serializeHeaders({

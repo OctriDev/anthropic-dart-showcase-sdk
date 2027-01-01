@@ -3,8 +3,6 @@
 
 part of 'claude_code_beta_true.dart';
 
-// claude_code_beta_true domain models
-/// Typed representation of the `BetaCoreMetrics` API schema.
 class BetaCoreMetrics implements SdkJsonModel {
   /// Number of git commits created through Claude Code's commit functionality.
   final int commitsByClaudeCode;

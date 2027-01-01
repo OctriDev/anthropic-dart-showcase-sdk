@@ -3,62 +3,20 @@
 
 part of 'shared_beta_request_tool.dart';
 
-// shared_beta_request_tool domain models
 sealed class BetaRequestToolResultBlockContentItem extends SdkUnion {
   const BetaRequestToolResultBlockContentItem();
   factory BetaRequestToolResultBlockContentItem.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaRequestTextBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestToolResultBlockContentItemText(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestImageBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestToolResultBlockContentItemImage(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestSearchResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestToolResultBlockContentItemSearch(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestDocumentBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestToolResultBlockContentItemDocument(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestToolReferenceBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestToolResultBlockContentItemReference(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestBrowserStateBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestToolResultBlockContentItemBrowserState(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaRequestToolResultBlockContentItem>(json, [
+        () => BetaRequestToolResultBlockContentItemText(BetaRequestTextBlock.fromJson(json)),
+        () => BetaRequestToolResultBlockContentItemImage(BetaRequestImageBlock.fromJson(json)),
+        () => BetaRequestToolResultBlockContentItemSearch(BetaRequestSearchResultBlock.fromJson(json)),
+        () => BetaRequestToolResultBlockContentItemDocument(BetaRequestDocumentBlock.fromJson(json)),
+        () => BetaRequestToolResultBlockContentItemReference(BetaRequestToolReferenceBlock.fromJson(json)),
+        () => BetaRequestToolResultBlockContentItemBrowserState(BetaRequestBrowserStateBlock.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaRequestToolResultBlockContentItemText(BetaRequestTextBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaRequestToolResultBlockContentItemImage(BetaRequestImageBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaRequestToolResultBlockContentItemSearch(
-        BetaRequestSearchResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaRequestToolResultBlockContentItemDocument(
-        BetaRequestDocumentBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaRequestToolResultBlockContentItemReference(
-        BetaRequestToolReferenceBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaRequestToolResultBlockContentItemBrowserState(
-        BetaRequestBrowserStateBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "browser_state",

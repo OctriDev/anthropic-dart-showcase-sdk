@@ -3,7 +3,6 @@
 
 part of 'shared_beta_refusal.dart';
 
-// shared_beta_refusal domain models
 /// The policy category that triggered a refusal.
 final class BetaRefusalCategory {
 
@@ -78,7 +77,6 @@ class BetaRefusalStopDetails implements SdkJsonModel {
   /// fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry
   /// directly. Null otherwise.
   final String? recommendedModel;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRefusalStopDetailsType type;
 
   const BetaRefusalStopDetails({

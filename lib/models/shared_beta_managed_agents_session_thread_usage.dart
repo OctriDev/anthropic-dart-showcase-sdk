@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Cumulative token usage for a session thread across all turns.
 class BetaManagedAgentsSessionThreadUsage implements SdkJsonModel {
   /// Total input tokens consumed across all turns.

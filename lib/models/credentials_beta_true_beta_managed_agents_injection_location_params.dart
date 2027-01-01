@@ -3,7 +3,6 @@
 
 part of 'credentials_beta_true.dart';
 
-// credentials_beta_true domain models
 /// Where in the outbound request the secret value may be substituted.
 class BetaManagedAgentsInjectionLocationParams implements SdkJsonModel {
   /// Substitute when the placeholder appears in a request header value.

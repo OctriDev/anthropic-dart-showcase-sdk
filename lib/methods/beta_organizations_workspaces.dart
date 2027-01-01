@@ -15,7 +15,7 @@ Future<BetaWorkspace> retrieveBetaOrganizationsWorkspaces(ClientConfig config,
     {required String workspaceId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaWorkspace>('GET',
           '/v1/organizations/workspaces'
-'/${SdkUtils.pathSegment('workspace_id', workspaceId)}?beta=true',
+              '/${SdkUtils.pathSegment('workspace_id', workspaceId)}?beta=true',
           config: config,
           operationId: 'retrieveBetaOrganizationsWorkspaces',
           fromJsonRaw: (value) => BetaWorkspace.fromJson(value as Map<String, dynamic>),
@@ -40,7 +40,6 @@ Future<BetaWorkspace> retrieveBetaOrganizationsWorkspaces(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Updates selected configuration fields for a workspace. Include only the fields you want to change; omitted fields
 /// remain unchanged. Use `name`, `display_color`, `tags`, `data_residency`, or `external_key_id` as needed.
@@ -80,7 +79,7 @@ Future<BetaWorkspace> updateBetaOrganizationsWorkspaces(ClientConfig config,
 
   return (await sdkRequest<BetaWorkspace>('POST',
           '/v1/organizations/workspaces'
-'/${SdkUtils.pathSegment('workspace_id', workspaceId)}?beta=true',
+              '/${SdkUtils.pathSegment('workspace_id', workspaceId)}?beta=true',
           config: config,
           body: {
             'data_residency': SdkUtils.optional(dataResidency),
@@ -112,7 +111,6 @@ Future<BetaWorkspace> updateBetaOrganizationsWorkspaces(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Lists workspaces in the organization, with cursor-based pagination. Set `include_archived` to include archived
 /// workspaces, and use `before_id` or `after_id` to navigate pages. The response includes cursors and a `has_more`
@@ -169,7 +167,6 @@ Future<BetaListResponseWorkspace>
           }))
       .data;
 }
-
 
 /// Creates a workspace for the organization. Provide a `name` and optionally configure data residency, display color,
 /// tags, or a customer-managed encryption key. If `data_residency` is omitted, its settings default to a US workspace
@@ -242,15 +239,14 @@ Future<BetaWorkspace> createBetaOrganizationsWorkspaces(ClientConfig config,
       .data;
 }
 
-
 /// Archives a workspace in the organization. Use `workspace_id` to identify the workspace to archive. The response
 /// returns the workspace object with its archive state.
 Future<BetaWorkspace> archiveBetaOrganizationsWorkspaces(ClientConfig config,
     {required String workspaceId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaWorkspace>('POST',
           '/v1/organizations/workspaces'
-'/${SdkUtils.pathSegment('workspace_id', workspaceId)}'
-'/archive?beta=true',
+              '/${SdkUtils.pathSegment('workspace_id', workspaceId)}'
+              '/archive?beta=true',
           config: config,
           operationId: 'archiveBetaOrganizationsWorkspaces',
           fromJsonRaw: (value) => BetaWorkspace.fromJson(value as Map<String, dynamic>),

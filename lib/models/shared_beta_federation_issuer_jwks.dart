@@ -3,31 +3,17 @@
 
 part of 'shared_beta_federation.dart';
 
-// shared_beta_federation domain models
 sealed class BetaFederationIssuerJwks extends SdkUnion {
   const BetaFederationIssuerJwks();
   factory BetaFederationIssuerJwks.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaJwksDiscovery.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFederationIssuerJwksDiscovery(value); }
-      } catch (_) {}
-      try {
-        final value = BetaJwksExplicitUrl.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFederationIssuerJwksExplicitUrl(value); }
-      } catch (_) {}
-      try {
-        final value = BetaJwksInline.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFederationIssuerJwksInline(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaFederationIssuerJwks>(json, [
+        () => BetaFederationIssuerJwksDiscovery(BetaJwksDiscovery.fromJson(json)),
+        () => BetaFederationIssuerJwksExplicitUrl(BetaJwksExplicitUrl.fromJson(json)),
+        () => BetaFederationIssuerJwksInline(BetaJwksInline.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaFederationIssuerJwksDiscovery(BetaJwksDiscovery.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaFederationIssuerJwksExplicitUrl(BetaJwksExplicitUrl.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return BetaFederationIssuerJwksInline(BetaJwksInline.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "discovery",

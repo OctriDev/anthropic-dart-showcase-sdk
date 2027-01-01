@@ -3,56 +3,24 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsSessionStatusIdleEventStopReason extends SdkUnion {
   const BetaManagedAgentsSessionStatusIdleEventStopReason();
   factory BetaManagedAgentsSessionStatusIdleEventStopReason.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsSessionEndTurn.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsSessionStatusIdleEventStopReasonEndTurn(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsSessionRequiresAction.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsSessionStatusIdleEventStopReasonRequiresAction(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsSessionRetriesExhausted.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsSessionStatusIdleEventStopReasonRetriesExhausted(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsSessionBudgetReached.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsSessionStatusIdleEventStopReasonBudgetReached(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsSessionStatusIdleEventStopReason>(json, [
+        () => BetaManagedAgentsSessionStatusIdleEventStopReasonEndTurn(BetaManagedAgentsSessionEndTurn.fromJson(json)),
+        () => BetaManagedAgentsSessionStatusIdleEventStopReasonRequiresAction(
+          BetaManagedAgentsSessionRequiresAction.fromJson(json)
+        ),
+        () => BetaManagedAgentsSessionStatusIdleEventStopReasonRetriesExhausted(
+          BetaManagedAgentsSessionRetriesExhausted.fromJson(json)
+        ),
+        () => BetaManagedAgentsSessionStatusIdleEventStopReasonBudgetReached(
+          BetaManagedAgentsSessionBudgetReached.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsSessionStatusIdleEventStopReasonEndTurn(
-        BetaManagedAgentsSessionEndTurn.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsSessionStatusIdleEventStopReasonRequiresAction(
-        BetaManagedAgentsSessionRequiresAction.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsSessionStatusIdleEventStopReasonRetriesExhausted(
-        BetaManagedAgentsSessionRetriesExhausted.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsSessionStatusIdleEventStopReasonBudgetReached(
-        BetaManagedAgentsSessionBudgetReached.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "end_turn",

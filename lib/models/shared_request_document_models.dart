@@ -3,7 +3,6 @@
 
 part of 'shared_request_document.dart';
 
-// shared_request_document domain models
 sealed class RequestDocumentBlockCacheControl extends SdkUnion {
   const RequestDocumentBlockCacheControl();
   factory RequestDocumentBlockCacheControl.fromJson(Object? json) {
@@ -59,19 +58,13 @@ final class RequestDocumentBlockTitleString extends RequestDocumentBlockTitle {
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `RequestDocumentBlock` API schema.
 class RequestDocumentBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
-  /// Optional API value serialized in the `citations` wire field.
   final RequestCitationsConfig? citations;
-  /// Optional API value serialized in the `context` wire field.
   final String? context;
-  /// Required API value serialized in the `source` wire field.
   final RequestDocumentBlockSource source;
-  /// Optional API value serialized in the `title` wire field.
   final String? title;
-  /// Required `string` value serialized in the `type` wire field.
   final RequestDocumentBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -147,40 +140,15 @@ sealed class RequestDocumentBlockSource extends SdkUnion {
   const RequestDocumentBlockSource();
   factory RequestDocumentBlockSource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = Base64PDFSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestDocumentBlockSourceBase64PDF(value); }
-      } catch (_) {}
-      try {
-        final value = PlainTextSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestDocumentBlockSourcePlainText(value); }
-      } catch (_) {}
-      try {
-        final value = ContentBlockSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestDocumentBlockSourceContent(value); }
-      } catch (_) {}
-      try {
-        final value = URLPDFSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestDocumentBlockSourceURLPDF(value); }
-      } catch (_) {}
-      try {
-        final value = FileDocumentSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestDocumentBlockSourceFile(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<RequestDocumentBlockSource>(json, [
+        () => RequestDocumentBlockSourceBase64PDF(Base64PDFSource.fromJson(json)),
+        () => RequestDocumentBlockSourcePlainText(PlainTextSource.fromJson(json)),
+        () => RequestDocumentBlockSourceContent(ContentBlockSource.fromJson(json)),
+        () => RequestDocumentBlockSourceURLPDF(URLPDFSource.fromJson(json)),
+        () => RequestDocumentBlockSourceFile(FileDocumentSource.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return RequestDocumentBlockSourceBase64PDF(Base64PDFSource.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return RequestDocumentBlockSourcePlainText(PlainTextSource.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return RequestDocumentBlockSourceContent(ContentBlockSource.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return RequestDocumentBlockSourceURLPDF(URLPDFSource.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return RequestDocumentBlockSourceFile(FileDocumentSource.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "base64",

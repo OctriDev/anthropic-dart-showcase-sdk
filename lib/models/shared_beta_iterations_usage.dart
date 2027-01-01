@@ -3,5 +3,4 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
 // BetaIterationsUsage = List<BetaUsageIterationsItem>

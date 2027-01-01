@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Parameters for sending a user message to the session.
 class BetaManagedAgentsUserMessageEventParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsUserMessageEventParamsType type;
   /// Array of content blocks for the user message.
   final List<BetaManagedAgentsUserContentBlock> content;

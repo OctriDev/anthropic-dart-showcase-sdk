@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Attribution for a write made by a workload authenticated as a service account, for example via Workload Identity
 /// Federation.
 class BetaManagedAgentsServiceAccountActor implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaManagedAgentsServiceAccountActorType type;
   /// ID of the service account that performed the write (a `svac_...` value).
   final String serviceAccountId;

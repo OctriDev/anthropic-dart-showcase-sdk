@@ -3,7 +3,6 @@
 
 part of 'shared_beta_text.dart';
 
-// shared_beta_text domain models
 sealed class BetaTextEditor20250429CacheControl extends SdkUnion {
   const BetaTextEditor20250429CacheControl();
   factory BetaTextEditor20250429CacheControl.fromJson(Object? json) {
@@ -33,23 +32,19 @@ final class UnknownBetaTextEditor20250429CacheControl extends BetaTextEditor2025
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaTextEditor_20250429` API schema.
 class BetaTextEditor20250429 implements SdkJsonModel {
-  /// Optional array value serialized in the `allowed_callers` wire field.
   final List<BetaAllowedCaller>? allowedCallers;
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
   /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
   /// tool search.
   final bool? deferLoading;
-  /// Optional array value serialized in the `input_examples` wire field.
   final List<Map<String, dynamic>>? inputExamples;
   /// Name of the tool.
   /// This is how the tool will be called by the model and in `tool_use` blocks.
   final BetaTextEditor20250429Name name;
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaTextEditor20250429Type type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

@@ -3,12 +3,10 @@
 
 part of 'shared_browser.dart';
 
-// shared_browser domain models
 /// A file download that started during this call.
 class BrowserStateChangeDownloadStarted implements SdkJsonModel {
   /// The caller-assigned identifier for this download, stable across the state changes reporting it.
   final String downloadId;
-  /// Required `string` value serialized in the `type` wire field.
   final BrowserStateChangeDownloadStartedType type;
   /// The final post-redirect URL the download was served from.
   final String url;

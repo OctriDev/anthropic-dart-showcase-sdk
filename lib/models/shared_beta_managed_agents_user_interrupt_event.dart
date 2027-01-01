@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// An interrupt event that pauses agent execution and returns control to the user.
 class BetaManagedAgentsUserInterruptEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsUserInterruptEventType type;
   /// Unique identifier for this event.
   final String id;

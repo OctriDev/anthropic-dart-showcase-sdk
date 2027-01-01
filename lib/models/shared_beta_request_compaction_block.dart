@@ -3,7 +3,6 @@
 
 part of 'shared_beta_request.dart';
 
-// shared_beta_request domain models
 sealed class BetaRequestCompactionBlockCacheControl extends SdkUnion {
   const BetaRequestCompactionBlockCacheControl();
   factory BetaRequestCompactionBlockCacheControl.fromJson(Object? json) {
@@ -45,7 +44,6 @@ class BetaRequestCompactionBlock implements SdkJsonModel {
   final String? content;
   /// Opaque metadata from prior compaction, to be round-tripped verbatim
   final String? encryptedContent;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestCompactionBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

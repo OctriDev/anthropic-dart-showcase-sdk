@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// An unknown or unexpected error occurred during session execution. A fallback variant; clients that don't recognize a
 /// new error code can match on `retry_status` and `message` alone.
 class BetaManagedAgentsUnknownError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsUnknownErrorType type;
   /// Human-readable error description.
   final String message;

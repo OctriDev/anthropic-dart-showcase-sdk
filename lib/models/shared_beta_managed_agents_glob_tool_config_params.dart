@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Configuration override for the glob tool.
 class BetaManagedAgentsGlobToolConfigParams implements SdkJsonModel {
-  /// Optional `string` value serialized in the `type` wire field.
   final BetaManagedAgentsGlobToolConfigParamsType? type;
   /// Must be "glob".
   final BetaManagedAgentsGlobToolConfigParamsName name;

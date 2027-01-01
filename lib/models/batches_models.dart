@@ -3,8 +3,6 @@
 
 part of 'batches.dart';
 
-// batches domain models
-/// Typed representation of the `BetaDeleteMessageBatchResponse` API schema.
 class BetaDeleteMessageBatchResponse implements SdkJsonModel {
   /// ID of the Message Batch.
   final String id;
@@ -43,7 +41,6 @@ class BetaDeleteMessageBatchResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `CreateMessageBatchParams` API schema.
 class CreateMessageBatchParams implements SdkJsonModel {
   /// List of requests for prompt completion. Each is an individual request to create a Message.
   final List<MessageBatchIndividualRequestParams> requests;
@@ -74,7 +71,6 @@ class CreateMessageBatchParams implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DeleteMessageBatchResponse` API schema.
 class DeleteMessageBatchResponse implements SdkJsonModel {
   /// ID of the Message Batch.
   final String id;
@@ -109,9 +105,7 @@ class DeleteMessageBatchResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ListResponse_MessageBatch_` API schema.
 class ListResponseMessageBatch implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<MessageBatch> data;
   /// First ID in the `data` list. Can be used as the `before_id` for the previous page.
   final String? firstId;
@@ -165,7 +159,6 @@ class ListResponseMessageBatch implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `MessageBatchIndividualRequestParams` API schema.
 class MessageBatchIndividualRequestParams implements SdkJsonModel {
   /// Developer-provided ID created for each request in a Message Batch. Useful for matching results to requests, as
   /// results may be given out of request order.

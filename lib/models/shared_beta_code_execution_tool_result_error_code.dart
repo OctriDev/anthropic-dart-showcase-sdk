@@ -3,8 +3,6 @@
 
 part of 'shared_beta_code.dart';
 
-// shared_beta_code domain models
-/// Typed representation of the `BetaCodeExecutionToolResultErrorCode` API schema.
 final class BetaCodeExecutionToolResultErrorCode {
 
   final String value;

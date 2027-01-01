@@ -3,156 +3,38 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsRunError extends SdkUnion {
   const BetaManagedAgentsRunError();
   factory BetaManagedAgentsRunError.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsEnvironmentArchivedRunError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRunErrorEnvironmentArchived(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsAgentArchivedRunError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRunErrorAgentArchived(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsEnvironmentNotFoundRunError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRunErrorEnvironmentNotFound(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsVaultNotFoundRunError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRunErrorVaultNotFound(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsVaultArchivedRunError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRunErrorVaultArchived(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsFileNotFoundRunError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRunErrorFileNotFound(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsMemoryStoreArchivedRunError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRunErrorMemoryStoreArchived(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsSkillNotFoundRunError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRunErrorSkillNotFound(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsSessionResourceNotFoundRunError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRunErrorSessionResourceNotFound(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsWorkspaceArchivedRunError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRunErrorWorkspaceArchived(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsOrganizationDisabledRunError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRunErrorOrganizationDisabled(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsSessionRateLimitedRunError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRunErrorSessionRateLimited(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsSessionCreationRejectedRunError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRunErrorSessionCreationRejected(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsUnknownRunError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRunErrorUnknown(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsSelfHostedResourcesUnsupportedRunError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsRunErrorSelfHostedResourcesUnsupported(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsMcpEgressBlockedRunError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRunErrorMcpEgressBlocked(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsRunError>(json, [
+        () => BetaManagedAgentsRunErrorEnvironmentArchived(BetaManagedAgentsEnvironmentArchivedRunError.fromJson(json)),
+        () => BetaManagedAgentsRunErrorAgentArchived(BetaManagedAgentsAgentArchivedRunError.fromJson(json)),
+        () => BetaManagedAgentsRunErrorEnvironmentNotFound(BetaManagedAgentsEnvironmentNotFoundRunError.fromJson(json)),
+        () => BetaManagedAgentsRunErrorVaultNotFound(BetaManagedAgentsVaultNotFoundRunError.fromJson(json)),
+        () => BetaManagedAgentsRunErrorVaultArchived(BetaManagedAgentsVaultArchivedRunError.fromJson(json)),
+        () => BetaManagedAgentsRunErrorFileNotFound(BetaManagedAgentsFileNotFoundRunError.fromJson(json)),
+        () => BetaManagedAgentsRunErrorMemoryStoreArchived(BetaManagedAgentsMemoryStoreArchivedRunError.fromJson(json)),
+        () => BetaManagedAgentsRunErrorSkillNotFound(BetaManagedAgentsSkillNotFoundRunError.fromJson(json)),
+        () => BetaManagedAgentsRunErrorSessionResourceNotFound(
+          BetaManagedAgentsSessionResourceNotFoundRunError.fromJson(json)
+        ),
+        () => BetaManagedAgentsRunErrorWorkspaceArchived(BetaManagedAgentsWorkspaceArchivedRunError.fromJson(json)),
+        () => BetaManagedAgentsRunErrorOrganizationDisabled(
+          BetaManagedAgentsOrganizationDisabledRunError.fromJson(json)
+        ),
+        () => BetaManagedAgentsRunErrorSessionRateLimited(BetaManagedAgentsSessionRateLimitedRunError.fromJson(json)),
+        () => BetaManagedAgentsRunErrorSessionCreationRejected(
+          BetaManagedAgentsSessionCreationRejectedRunError.fromJson(json)
+        ),
+        () => BetaManagedAgentsRunErrorUnknown(BetaManagedAgentsUnknownRunError.fromJson(json)),
+        () => BetaManagedAgentsRunErrorSelfHostedResourcesUnsupported(
+          BetaManagedAgentsSelfHostedResourcesUnsupportedRunError.fromJson(json)
+        ),
+        () => BetaManagedAgentsRunErrorMcpEgressBlocked(BetaManagedAgentsMcpEgressBlockedRunError.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsRunErrorEnvironmentArchived(
-        BetaManagedAgentsEnvironmentArchivedRunError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsRunErrorAgentArchived(
-        BetaManagedAgentsAgentArchivedRunError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsRunErrorEnvironmentNotFound(
-        BetaManagedAgentsEnvironmentNotFoundRunError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsRunErrorVaultNotFound(
-        BetaManagedAgentsVaultNotFoundRunError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsRunErrorVaultArchived(
-        BetaManagedAgentsVaultArchivedRunError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsRunErrorFileNotFound(
-        BetaManagedAgentsFileNotFoundRunError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsRunErrorMemoryStoreArchived(
-        BetaManagedAgentsMemoryStoreArchivedRunError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsRunErrorSkillNotFound(
-        BetaManagedAgentsSkillNotFoundRunError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsRunErrorSessionResourceNotFound(
-        BetaManagedAgentsSessionResourceNotFoundRunError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsRunErrorWorkspaceArchived(
-        BetaManagedAgentsWorkspaceArchivedRunError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsRunErrorOrganizationDisabled(
-        BetaManagedAgentsOrganizationDisabledRunError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsRunErrorSessionRateLimited(
-        BetaManagedAgentsSessionRateLimitedRunError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsRunErrorSessionCreationRejected(
-        BetaManagedAgentsSessionCreationRejectedRunError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsRunErrorUnknown(BetaManagedAgentsUnknownRunError.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsRunErrorSelfHostedResourcesUnsupported(
-        BetaManagedAgentsSelfHostedResourcesUnsupportedRunError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsRunErrorMcpEgressBlocked(
-        BetaManagedAgentsMcpEgressBlockedRunError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "environment_archived_error",

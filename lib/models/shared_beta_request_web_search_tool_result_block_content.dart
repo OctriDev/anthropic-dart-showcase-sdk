@@ -3,7 +3,6 @@
 
 part of 'shared_beta_request_web.dart';
 
-// shared_beta_request_web domain models
 sealed class BetaRequestWebSearchToolResultBlockContent extends SdkUnion {
   const BetaRequestWebSearchToolResultBlockContent();
   factory BetaRequestWebSearchToolResultBlockContent.fromJson(Object? json) {

@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A persistent, append-only record of a single deployment execution. Records session creation success or failure — no
 /// session lifecycle tracking.
 class BetaManagedAgentsDeploymentRun implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsDeploymentRunType type;
   /// Unique identifier for this run (`drun_...`).
   final String id;

@@ -3,8 +3,6 @@
 
 part of 'rate_limits_beta_true.dart';
 
-// rate_limits_beta_true domain models
-/// Typed representation of the `BetaRateLimit` API schema.
 class BetaRateLimit implements SdkJsonModel {
   /// The kind of rate-limit group this entry represents. `model_group` entries apply to a family of models (listed in
   /// `models`); other values apply to an API-surface category and have `models` set to `null`.
@@ -75,7 +73,6 @@ class BetaRateLimit implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaRateLimitListResponse` API schema.
 class BetaRateLimitListResponse implements SdkJsonModel {
   /// Rate-limit entries for the organization, one per group.
   final List<BetaRateLimit> data;
@@ -109,7 +106,6 @@ class BetaRateLimitListResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaRateLimitValue` API schema.
 class BetaRateLimitValue implements SdkJsonModel {
   /// The limiter type (for example, `requests_per_minute` or `input_tokens_per_minute`).
   final String type;
@@ -137,7 +133,6 @@ class BetaRateLimitValue implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaWorkspaceRateLimit` API schema.
 class BetaWorkspaceRateLimit implements SdkJsonModel {
   /// The kind of rate-limit group this entry represents. `model_group` entries apply to a family of models (listed in
   /// `models`); other values apply to an API-surface category and have `models` set to `null`.
@@ -217,7 +212,6 @@ class BetaWorkspaceRateLimit implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaWorkspaceRateLimitListResponse` API schema.
 class BetaWorkspaceRateLimitListResponse implements SdkJsonModel {
   /// Rate-limit entries for the workspace, one per group that has at least one override.
   final List<BetaWorkspaceRateLimit> data;
@@ -255,7 +249,6 @@ class BetaWorkspaceRateLimitListResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaWorkspaceRateLimitValue` API schema.
 class BetaWorkspaceRateLimitValue implements SdkJsonModel {
   /// The organization-level value for the same limiter type, for reference. `null` when the organization has no limit
   /// configured for this limiter type.

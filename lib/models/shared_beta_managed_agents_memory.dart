@@ -3,13 +3,11 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A `memory` object: a single text document at a hierarchical path inside a memory store. The `content` field is
 /// populated when `view=full` and `null` when `view=basic`; the `content_size_bytes` and `content_sha256` fields are
 /// always populated so sync clients can diff without fetching content. Memories are addressed by their `mem_...` ID;
 /// the path is the create key and can be changed via update.
 class BetaManagedAgentsMemory implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMemoryType type;
   /// Unique identifier for this memory (a `mem_...` value). Stable across renames; use this ID, not the path, to read,
   /// update, or delete the memory.

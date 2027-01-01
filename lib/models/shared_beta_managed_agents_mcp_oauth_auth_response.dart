@@ -3,14 +3,11 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// OAuth credential details for an MCP server.
 class BetaManagedAgentsMcpOauthAuthResponse implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMcpOauthAuthResponseType type;
   /// URL of the MCP server this credential authenticates against.
   final String mcpServerUrl;
-  /// Optional API value serialized in the `expires_at` wire field.
   final String? expiresAt;
   /// Refresh token configuration, if the credential supports token refresh.
   final BetaManagedAgentsMcpOauthRefreshResponse? refresh;

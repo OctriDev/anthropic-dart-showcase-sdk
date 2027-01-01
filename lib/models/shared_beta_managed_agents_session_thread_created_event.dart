@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Emitted when a subagent is spawned as a new thread. Written to the parent thread's output stream so clients
 /// observing the session see child creation.
 class BetaManagedAgentsSessionThreadCreatedEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionThreadCreatedEventType type;
   /// Unique identifier for this event.
   final String id;

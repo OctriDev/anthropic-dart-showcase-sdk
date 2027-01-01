@@ -3,7 +3,6 @@
 
 part of 'federation_issuers_beta_true.dart';
 
-// federation_issuers_beta_true domain models
 sealed class BetaFederationIssuerCreateParamsMaxJwtLifetimeSeconds extends SdkUnion {
   const BetaFederationIssuerCreateParamsMaxJwtLifetimeSeconds();
   factory BetaFederationIssuerCreateParamsMaxJwtLifetimeSeconds.fromJson(Object? json) {
@@ -19,7 +18,6 @@ final class BetaFederationIssuerCreateParamsMaxJwtLifetimeSecondsInt
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaFederationIssuerCreateParams` API schema.
 class BetaFederationIssuerCreateParams implements SdkJsonModel {
   /// Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults
   /// to true. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use
@@ -96,30 +94,13 @@ sealed class BetaFederationIssuerCreateParamsJwks extends SdkUnion {
   const BetaFederationIssuerCreateParamsJwks();
   factory BetaFederationIssuerCreateParamsJwks.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaJwksDiscovery.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFederationIssuerCreateParamsJwksDiscovery(value); }
-      } catch (_) {}
-      try {
-        final value = BetaJwksExplicitUrl.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFederationIssuerCreateParamsJwksExplicitUrl(value); }
-      } catch (_) {}
-      try {
-        final value = BetaJwksInline.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFederationIssuerCreateParamsJwksInline(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaFederationIssuerCreateParamsJwks>(json, [
+        () => BetaFederationIssuerCreateParamsJwksDiscovery(BetaJwksDiscovery.fromJson(json)),
+        () => BetaFederationIssuerCreateParamsJwksExplicitUrl(BetaJwksExplicitUrl.fromJson(json)),
+        () => BetaFederationIssuerCreateParamsJwksInline(BetaJwksInline.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaFederationIssuerCreateParamsJwksDiscovery(BetaJwksDiscovery.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaFederationIssuerCreateParamsJwksExplicitUrl(
-        BetaJwksExplicitUrl.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaFederationIssuerCreateParamsJwksInline(BetaJwksInline.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "discovery",
@@ -159,9 +140,7 @@ final class UnknownBetaFederationIssuerCreateParamsJwks extends BetaFederationIs
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaFederationIssuerListResponse` API schema.
 class BetaFederationIssuerListResponse implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaFederationIssuer> data;
   /// Opaque cursor for the next page, or null if no more results.
   final String? nextPage;

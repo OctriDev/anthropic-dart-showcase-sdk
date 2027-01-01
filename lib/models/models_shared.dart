@@ -3,7 +3,6 @@
 
 part of 'models.dart';
 
-// models domain models
 /// Indicates whether a capability is supported.
 class CapabilitySupport implements SdkJsonModel {
   /// Whether this capability is supported by the model.
@@ -308,7 +307,6 @@ class ModelCapabilities implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ModelInfo` API schema.
 class ModelInfo implements SdkJsonModel {
   /// Object mapping capability names to their support details. Keys are always present for all known capabilities.
   final ModelCapabilities? capabilities;

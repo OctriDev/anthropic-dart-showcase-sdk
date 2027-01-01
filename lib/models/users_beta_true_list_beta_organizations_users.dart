@@ -3,10 +3,7 @@
 
 part of 'users_beta_true.dart';
 
-// users_beta_true domain models
-/// Typed representation of the `BetaListResponse_User_` API schema.
 class BetaListResponseUser implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaUser> data;
   /// First ID in the `data` list. Can be used as the `before_id` for the previous page.
   final String? firstId;

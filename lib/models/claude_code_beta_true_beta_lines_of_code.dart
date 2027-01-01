@@ -3,8 +3,6 @@
 
 part of 'claude_code_beta_true.dart';
 
-// claude_code_beta_true domain models
-/// Typed representation of the `BetaLinesOfCode` API schema.
 class BetaLinesOfCode implements SdkJsonModel {
   /// Total number of lines of code added across all files by Claude Code.
   final int added;

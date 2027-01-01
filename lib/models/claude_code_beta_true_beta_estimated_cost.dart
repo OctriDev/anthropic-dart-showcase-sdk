@@ -3,8 +3,6 @@
 
 part of 'claude_code_beta_true.dart';
 
-// claude_code_beta_true domain models
-/// Typed representation of the `BetaEstimatedCost` API schema.
 class BetaEstimatedCost implements SdkJsonModel {
   /// Estimated cost amount in minor currency units (e.g., cents for USD).
   final int amount;

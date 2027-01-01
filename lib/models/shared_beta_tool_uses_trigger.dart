@@ -3,12 +3,8 @@
 
 part of 'shared_beta_tool.dart';
 
-// shared_beta_tool domain models
-/// Typed representation of the `BetaToolUsesTrigger` API schema.
 class BetaToolUsesTrigger implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaToolUsesTriggerType type;
-  /// Required `integer` value serialized in the `value` wire field.
   final int value;
 
   const BetaToolUsesTrigger({required this.type, required this.value});

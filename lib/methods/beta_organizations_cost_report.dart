@@ -74,8 +74,6 @@ Future<BetaGetCostReportResponse>
       .data;
 }
 
-
-
 /// Retrieves time-bucketed cost data for the organization. Use `starting_at` and optionally `ending_at` to set the RFC
 /// 3339 time range, and use `group_by[]` to group results by description or workspace. Follow the `next_page` cursor in
 /// each response to retrieve additional buckets.

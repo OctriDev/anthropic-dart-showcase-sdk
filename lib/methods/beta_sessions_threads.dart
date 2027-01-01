@@ -29,7 +29,7 @@ Future<BetaManagedAgentsListSessionThreads>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsListSessionThreads>('GET',
           '/v1/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/threads?beta=true',
+              '/threads?beta=true',
           config: config,
           query: {'limit': limit, 'page': page},
           extraHeaders: SdkUtils.serializeHeaders({
@@ -58,8 +58,6 @@ Future<BetaManagedAgentsListSessionThreads>
           }))
       .data;
 }
-
-
 
 /// Lists execution threads belonging to a session, with the primary thread first and child threads following in spawn
 /// order. Use `page` to continue from a previous response's cursor and `limit` to control the number of results per
@@ -133,7 +131,6 @@ Stream<SdkPage<BetaManagedAgentsListSessionThreads, BetaManagedAgentsSessionThre
   }
 }
 
-
 /// Retrieves a specific execution thread from a session. Use `session_id` and `thread_id` to identify the thread and
 /// its parent session; the response includes the thread's status, agent snapshot, usage, and timing statistics.
 ///
@@ -153,7 +150,7 @@ Future<BetaManagedAgentsSessionThread>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsSessionThread>('GET',
           '/v1/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/threads/${SdkUtils.pathSegment('thread_id', threadId)}?beta=true',
+              '/threads/${SdkUtils.pathSegment('thread_id', threadId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -181,7 +178,6 @@ Future<BetaManagedAgentsSessionThread>
           }))
       .data;
 }
-
 
 /// Streams server-sent events for a specific session thread. Use `event_deltas[]` to request best-effort previews for
 /// supported event types; a final event contains complete content, while an interrupted model request may end without a
@@ -214,8 +210,8 @@ Future<BetaManagedAgentsStreamSessionThreadEvents>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsStreamSessionThreadEvents>('GET',
           '/v1/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/threads/${SdkUtils.pathSegment('thread_id', threadId)}'
-'/stream?beta=true',
+              '/threads/${SdkUtils.pathSegment('thread_id', threadId)}'
+              '/stream?beta=true',
           config: config,
           query: {'event_deltas[]': eventDeltas},
           extraHeaders: SdkUtils.serializeHeaders({
@@ -245,7 +241,6 @@ Future<BetaManagedAgentsStreamSessionThreadEvents>
       .data;
 }
 
-
 /// Archives a specific execution thread within a session. Use this operation when the thread should no longer remain
 /// active; the response returns the thread object with its archive timestamp.
 ///
@@ -265,8 +260,8 @@ Future<BetaManagedAgentsSessionThread>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsSessionThread>('POST',
           '/v1/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/threads/${SdkUtils.pathSegment('thread_id', threadId)}'
-'/archive?beta=true',
+              '/threads/${SdkUtils.pathSegment('thread_id', threadId)}'
+              '/archive?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,

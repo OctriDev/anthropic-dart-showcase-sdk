@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Configuration override for the grep tool.
 class BetaManagedAgentsGrepToolConfigParams implements SdkJsonModel {
-  /// Optional `string` value serialized in the `type` wire field.
   final BetaManagedAgentsGrepToolConfigParamsType? type;
   /// Must be "grep".
   final BetaManagedAgentsGrepToolConfigParamsName name;

@@ -33,8 +33,8 @@ Future<BetaServiceAccountWorkspaceMemberListResponse>
 
   return (await sdkRequest<BetaServiceAccountWorkspaceMemberListResponse>('GET',
           '/v1/organizations/workspaces'
-'/${SdkUtils.pathSegment('workspace_id', workspaceId)}'
-'/service_accounts?beta=true',
+              '/${SdkUtils.pathSegment('workspace_id', workspaceId)}'
+              '/service_accounts?beta=true',
           config: config,
           query: {'limit': limit, 'page': page},
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
@@ -61,8 +61,6 @@ Future<BetaServiceAccountWorkspaceMemberListResponse>
           }))
       .data;
 }
-
-
 
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List the service
@@ -120,7 +118,6 @@ Stream<SdkPage<BetaServiceAccountWorkspaceMemberListResponse, BetaServiceAccount
   }
 }
 
-
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Add a service account
 /// to a workspace with the given `workspace_role`. The role determines what the service account can do in the workspace
@@ -145,8 +142,8 @@ Future<BetaServiceAccountWorkspaceMember>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaServiceAccountWorkspaceMember>('POST',
           '/v1/organizations/workspaces'
-'/${SdkUtils.pathSegment('workspace_id', workspaceId)}'
-'/service_accounts?beta=true',
+              '/${SdkUtils.pathSegment('workspace_id', workspaceId)}'
+              '/service_accounts?beta=true',
           config: config,
           body: {
             'service_account_id': serviceAccountId,
@@ -177,7 +174,6 @@ Future<BetaServiceAccountWorkspaceMember>
       .data;
 }
 
-
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Retrieve a service
 /// account's membership in a workspace. Returns the membership record, including the service account's `workspace_role`
@@ -198,9 +194,9 @@ Future<BetaServiceAccountWorkspaceMember>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaServiceAccountWorkspaceMember>('GET',
           '/v1/organizations/workspaces'
-'/${SdkUtils.pathSegment('workspace_id', workspaceId)}'
-'/service_accounts'
-'/${SdkUtils.pathSegment('service_account_id', serviceAccountId)}?beta=true',
+              '/${SdkUtils.pathSegment('workspace_id', workspaceId)}'
+              '/service_accounts'
+              '/${SdkUtils.pathSegment('service_account_id', serviceAccountId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'retrieveBetaOrganizationsWorkspacesServiceAccounts',
@@ -227,7 +223,6 @@ Future<BetaServiceAccountWorkspaceMember>
       .data;
 }
 
-
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Change a service
 /// account's role in a workspace. The new `workspace_role` replaces the current one. Only explicit memberships can be
@@ -250,9 +245,9 @@ Future<BetaServiceAccountWorkspaceMember>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaServiceAccountWorkspaceMember>('POST',
           '/v1/organizations/workspaces'
-'/${SdkUtils.pathSegment('workspace_id', workspaceId)}'
-'/service_accounts'
-'/${SdkUtils.pathSegment('service_account_id', serviceAccountId)}?beta=true',
+              '/${SdkUtils.pathSegment('workspace_id', workspaceId)}'
+              '/service_accounts'
+              '/${SdkUtils.pathSegment('service_account_id', serviceAccountId)}?beta=true',
           config: config,
           body: {'workspace_role': workspaceRole},
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
@@ -280,7 +275,6 @@ Future<BetaServiceAccountWorkspaceMember>
       .data;
 }
 
-
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Remove a service
 /// account from a workspace. Removal is idempotent (returns 200 even if the membership was already removed). A DELETE
@@ -300,9 +294,9 @@ Future<BetaServiceAccountWorkspaceMemberDeleteResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaServiceAccountWorkspaceMemberDeleteResponse>('DELETE',
           '/v1/organizations/workspaces'
-'/${SdkUtils.pathSegment('workspace_id', workspaceId)}'
-'/service_accounts'
-'/${SdkUtils.pathSegment('service_account_id', serviceAccountId)}?beta=true',
+              '/${SdkUtils.pathSegment('workspace_id', workspaceId)}'
+              '/service_accounts'
+              '/${SdkUtils.pathSegment('service_account_id', serviceAccountId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'deleteBetaOrganizationsWorkspacesServiceAccounts',

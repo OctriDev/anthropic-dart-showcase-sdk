@@ -3,7 +3,6 @@
 
 part of 'shared_request.dart';
 
-// shared_request domain models
 sealed class RequestContentBlockLocationCitationDocumentTitle extends SdkUnion {
   const RequestContentBlockLocationCitationDocumentTitle();
   factory RequestContentBlockLocationCitationDocumentTitle.fromJson(Object? json) {
@@ -19,23 +18,19 @@ final class RequestContentBlockLocationCitationDocumentTitleString
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `RequestContentBlockLocationCitation` API schema.
 class RequestContentBlockLocationCitation implements SdkJsonModel {
   /// The full text of the cited block range, concatenated.
   /// Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the
   /// minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not
   /// counted toward input tokens when sent back in subsequent turns.
   final String citedText;
-  /// Required `integer` value serialized in the `document_index` wire field.
   final int documentIndex;
-  /// Required API value serialized in the `document_title` wire field.
   final String? documentTitle;
   /// Exclusive 0-based end index of the cited block range in the source's `content` array.
   /// Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
   final int endBlockIndex;
   /// 0-based index of the first cited block in the source's `content` array.
   final int startBlockIndex;
-  /// Required `string` value serialized in the `type` wire field.
   final RequestContentBlockLocationCitationType type;
 
   const RequestContentBlockLocationCitation({

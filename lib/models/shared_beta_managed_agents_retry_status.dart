@@ -3,39 +3,17 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsRetryStatus extends SdkUnion {
   const BetaManagedAgentsRetryStatus();
   factory BetaManagedAgentsRetryStatus.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsRetryStatusRetrying.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRetryStatusRetryingModel(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsRetryStatusExhausted.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRetryStatusExhaustedModel(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsRetryStatusTerminal.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRetryStatusTerminalModel(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsRetryStatus>(json, [
+        () => BetaManagedAgentsRetryStatusRetryingModel(BetaManagedAgentsRetryStatusRetrying.fromJson(json)),
+        () => BetaManagedAgentsRetryStatusExhaustedModel(BetaManagedAgentsRetryStatusExhausted.fromJson(json)),
+        () => BetaManagedAgentsRetryStatusTerminalModel(BetaManagedAgentsRetryStatusTerminal.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsRetryStatusRetryingModel(
-        BetaManagedAgentsRetryStatusRetrying.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsRetryStatusExhaustedModel(
-        BetaManagedAgentsRetryStatusExhausted.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsRetryStatusTerminalModel(
-        BetaManagedAgentsRetryStatusTerminal.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "retrying",

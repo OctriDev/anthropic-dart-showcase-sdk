@@ -3,34 +3,18 @@
 
 part of 'shared_beta_tool.dart';
 
-// shared_beta_tool domain models
 sealed class BetaToolChoice extends SdkUnion {
   const BetaToolChoice();
   factory BetaToolChoice.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaToolChoiceAuto.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaToolChoiceAutoModel(value); }
-      } catch (_) {}
-      try {
-        final value = BetaToolChoiceAny.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaToolChoiceAnyModel(value); }
-      } catch (_) {}
-      try {
-        final value = BetaToolChoiceTool.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaToolChoiceBetaToolChoiceTool(value); }
-      } catch (_) {}
-      try {
-        final value = BetaToolChoiceNone.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaToolChoiceNoneModel(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaToolChoice>(json, [
+        () => BetaToolChoiceAutoModel(BetaToolChoiceAuto.fromJson(json)),
+        () => BetaToolChoiceAnyModel(BetaToolChoiceAny.fromJson(json)),
+        () => BetaToolChoiceBetaToolChoiceTool(BetaToolChoiceTool.fromJson(json)),
+        () => BetaToolChoiceNoneModel(BetaToolChoiceNone.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return BetaToolChoiceAutoModel(BetaToolChoiceAuto.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return BetaToolChoiceAnyModel(BetaToolChoiceAny.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return BetaToolChoiceBetaToolChoiceTool(BetaToolChoiceTool.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return BetaToolChoiceNoneModel(BetaToolChoiceNone.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "any",

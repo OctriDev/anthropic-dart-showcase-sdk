@@ -3,7 +3,6 @@
 
 part of 'skills_beta_true.dart';
 
-// skills_beta_true domain models
 /// Claude.ai activity metrics for a single skill on a given day.
 class BetaAnalyticsSkillChatMetrics implements SdkJsonModel {
   /// Number of distinct conversations in which the skill was used. A skill counts as used only when it is explicitly

@@ -3,7 +3,6 @@
 
 part of 'agents.dart';
 
-// agents domain models
 sealed class BetaManagedAgentsUpdateAgentParamsDescription extends SdkUnion {
   const BetaManagedAgentsUpdateAgentParamsDescription();
   factory BetaManagedAgentsUpdateAgentParamsDescription.fromJson(Object? json) {

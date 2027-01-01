@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Resolved default configuration for agent tools.
 class BetaManagedAgentsAgentToolsetDefaultConfig implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `enabled` wire field.
   final bool enabled;
   /// Permission policy for tool execution.
   final BetaManagedAgentsPermissionPolicy permissionPolicy;

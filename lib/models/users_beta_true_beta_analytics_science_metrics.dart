@@ -3,7 +3,6 @@
 
 part of 'users_beta_true.dart';
 
-// users_beta_true domain models
 /// Claude Science activity metrics for a single user on a given day.
 class BetaAnalyticsScienceMetrics implements SdkJsonModel {
   /// Number of delegations (handoffs to a specialized agent) in Claude Science sessions

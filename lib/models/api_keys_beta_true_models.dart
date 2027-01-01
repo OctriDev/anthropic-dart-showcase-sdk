@@ -3,10 +3,7 @@
 
 part of 'api_keys_beta_true.dart';
 
-// api_keys_beta_true domain models
-/// Typed representation of the `BetaListResponse_ApiKey_` API schema.
 class BetaListResponseApiKey implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaApiKey> data;
   /// First ID in the `data` list. Can be used as the `before_id` for the previous page.
   final String? firstId;

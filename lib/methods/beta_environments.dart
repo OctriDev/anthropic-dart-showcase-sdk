@@ -74,7 +74,6 @@ Future<BetaEnvironment> createBetaEnvironments(ClientConfig config,
       .data;
 }
 
-
 /// Lists environments using cursor-based pagination. Set `include_archived` to include archived environments, and pass
 /// the previous response's `next_page` value in `page` to retrieve the next page.
 ///
@@ -138,8 +137,6 @@ Future<BetaEnvironmentListResponse> listBetaEnvironments(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// Lists environments using cursor-based pagination. Set `include_archived` to include archived environments, and pass
 /// the previous response's `next_page` value in `page` to retrieve the next page.
@@ -217,7 +214,6 @@ Stream<SdkPage<BetaEnvironmentListResponse, BetaEnvironment>> listBetaEnvironmen
   }
 }
 
-
 /// Retrieves a specific environment by its identifier. Use `environment_id` to select the environment, and supply
 /// `anthropic-workspace-id` when your credentials can access multiple workspaces.
 ///
@@ -238,7 +234,7 @@ Future<BetaEnvironment> retrieveBetaEnvironments(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaEnvironment>('GET',
           '/v1/environments'
-'/${SdkUtils.pathSegment('environment_id', environmentId)}?beta=true',
+              '/${SdkUtils.pathSegment('environment_id', environmentId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -267,7 +263,6 @@ Future<BetaEnvironment> retrieveBetaEnvironments(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Updates the configuration and other editable properties of an existing environment. Send only the properties you
 /// want to change; use `scope` to control whether the environment is visible to the organization or only its owning
@@ -304,7 +299,7 @@ Future<BetaEnvironment> updateBetaEnvironments(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaEnvironment>('POST',
           '/v1/environments'
-'/${SdkUtils.pathSegment('environment_id', environmentId)}?beta=true',
+              '/${SdkUtils.pathSegment('environment_id', environmentId)}?beta=true',
           config: config,
           body: {
             'config': SdkUtils.optional(config_),
@@ -341,7 +336,6 @@ Future<BetaEnvironment> updateBetaEnvironments(ClientConfig config,
       .data;
 }
 
-
 /// Deletes an environment by its identifier and returns a deletion confirmation. Use this operation when you want to
 /// remove an environment rather than archive it.
 ///
@@ -363,7 +357,7 @@ Future<BetaEnvironmentDeleteResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaEnvironmentDeleteResponse>('DELETE',
           '/v1/environments'
-'/${SdkUtils.pathSegment('environment_id', environmentId)}?beta=true',
+              '/${SdkUtils.pathSegment('environment_id', environmentId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -393,7 +387,6 @@ Future<BetaEnvironmentDeleteResponse>
       .data;
 }
 
-
 /// Archives an environment so it can no longer be used to create new sessions. Use this operation to retire an
 /// environment while retaining its resource record.
 ///
@@ -414,8 +407,8 @@ Future<BetaEnvironment> archiveBetaEnvironments(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaEnvironment>('POST',
           '/v1/environments'
-'/${SdkUtils.pathSegment('environment_id', environmentId)}'
-'/archive?beta=true',
+              '/${SdkUtils.pathSegment('environment_id', environmentId)}'
+              '/archive?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,

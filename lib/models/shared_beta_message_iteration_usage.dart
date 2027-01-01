@@ -3,7 +3,6 @@
 
 part of 'shared_beta_message.dart';
 
-// shared_beta_message domain models
 /// Token usage for a sampling iteration.
 class BetaMessageIterationUsage implements SdkJsonModel {
   /// Breakdown of cached tokens by TTL

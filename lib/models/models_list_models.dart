@@ -3,10 +3,7 @@
 
 part of 'models.dart';
 
-// models domain models
-/// Typed representation of the `ListResponse_ModelInfo_` API schema.
 class ListResponseModelInfo implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<ModelInfo> data;
   /// First ID in the `data` list. Can be used as the `before_id` for the previous page.
   final String? firstId;

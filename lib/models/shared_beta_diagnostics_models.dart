@@ -3,7 +3,6 @@
 
 part of 'shared_beta_diagnostics.dart';
 
-// shared_beta_diagnostics domain models
 /// Response envelope for request-level diagnostics. Present (possibly
 /// null) whenever the caller supplied `diagnostics` on the request.
 class BetaDiagnostics implements SdkJsonModel {
@@ -39,61 +38,18 @@ sealed class BetaDiagnosticsCacheMissReason extends SdkUnion {
   const BetaDiagnosticsCacheMissReason();
   factory BetaDiagnosticsCacheMissReason.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaCacheMissModelChanged.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDiagnosticsCacheMissReasonModelChanged(value); }
-      } catch (_) {}
-      try {
-        final value = BetaCacheMissSystemChanged.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDiagnosticsCacheMissReasonSystemChanged(value); }
-      } catch (_) {}
-      try {
-        final value = BetaCacheMissToolsChanged.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDiagnosticsCacheMissReasonToolsChanged(value); }
-      } catch (_) {}
-      try {
-        final value = BetaCacheMissMessagesChanged.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDiagnosticsCacheMissReasonMessagesChanged(value); }
-      } catch (_) {}
-      try {
-        final value = BetaCacheMissPreviousMessageNotFound.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaDiagnosticsCacheMissReasonPreviousMessageNotFound(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaCacheMissUnavailable.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaDiagnosticsCacheMissReasonUnavailable(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaDiagnosticsCacheMissReason>(json, [
+        () => BetaDiagnosticsCacheMissReasonModelChanged(BetaCacheMissModelChanged.fromJson(json)),
+        () => BetaDiagnosticsCacheMissReasonSystemChanged(BetaCacheMissSystemChanged.fromJson(json)),
+        () => BetaDiagnosticsCacheMissReasonToolsChanged(BetaCacheMissToolsChanged.fromJson(json)),
+        () => BetaDiagnosticsCacheMissReasonMessagesChanged(BetaCacheMissMessagesChanged.fromJson(json)),
+        () => BetaDiagnosticsCacheMissReasonPreviousMessageNotFound(
+          BetaCacheMissPreviousMessageNotFound.fromJson(json)
+        ),
+        () => BetaDiagnosticsCacheMissReasonUnavailable(BetaCacheMissUnavailable.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaDiagnosticsCacheMissReasonModelChanged(
-        BetaCacheMissModelChanged.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaDiagnosticsCacheMissReasonSystemChanged(
-        BetaCacheMissSystemChanged.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaDiagnosticsCacheMissReasonToolsChanged(
-        BetaCacheMissToolsChanged.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaDiagnosticsCacheMissReasonMessagesChanged(
-        BetaCacheMissMessagesChanged.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaDiagnosticsCacheMissReasonPreviousMessageNotFound(
-        BetaCacheMissPreviousMessageNotFound.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaDiagnosticsCacheMissReasonUnavailable(BetaCacheMissUnavailable.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "messages_changed",

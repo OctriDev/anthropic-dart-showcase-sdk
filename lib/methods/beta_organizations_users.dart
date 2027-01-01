@@ -18,7 +18,7 @@ Future<BetaUser> retrieveBetaOrganizationsUsers(ClientConfig config,
     {required String userId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaUser>('GET',
           '/v1/organizations/users'
-'/${SdkUtils.pathSegment('user_id', userId)}?beta=true',
+              '/${SdkUtils.pathSegment('user_id', userId)}?beta=true',
           config: config,
           operationId: 'retrieveBetaOrganizationsUsers',
           fromJsonRaw: (value) => BetaUser.fromJson(value as Map<String, dynamic>),
@@ -44,7 +44,6 @@ Future<BetaUser> retrieveBetaOrganizationsUsers(ClientConfig config,
       .data;
 }
 
-
 /// Updates an organization member's role. Provide the new `role` in the request body; accepted values depend on the
 /// organization type, and the API does not allow assigning the admin role. The response returns the updated
 /// organization user object.
@@ -62,7 +61,7 @@ Future<BetaUser> updateBetaOrganizationsUsers(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaUser>('POST',
           '/v1/organizations/users'
-'/${SdkUtils.pathSegment('user_id', userId)}?beta=true',
+              '/${SdkUtils.pathSegment('user_id', userId)}?beta=true',
           config: config,
           body: {'role': role},
           operationId: 'updateBetaOrganizationsUsers',
@@ -89,7 +88,6 @@ Future<BetaUser> updateBetaOrganizationsUsers(ClientConfig config,
       .data;
 }
 
-
 /// Removes a user from the organization. Supply the user's `user_id` and authenticate with an Admin API key in the
 /// `x-api-key` header. The response identifies the deleted user.
 ///
@@ -100,7 +98,7 @@ Future<BetaDeleteUserResponse> deleteBetaOrganizationsUsers(ClientConfig config,
     {required String userId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaDeleteUserResponse>('DELETE',
           '/v1/organizations/users'
-'/${SdkUtils.pathSegment('user_id', userId)}?beta=true',
+              '/${SdkUtils.pathSegment('user_id', userId)}?beta=true',
           config: config,
           operationId: 'deleteBetaOrganizationsUsers',
           fromJsonRaw: (value) => BetaDeleteUserResponse.fromJson(value as Map<String, dynamic>),
@@ -125,7 +123,6 @@ Future<BetaDeleteUserResponse> deleteBetaOrganizationsUsers(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Lists members of the organization, with cursor-based pagination and optional filters. Use `before_id` or `after_id`
 /// to navigate pages, and filter by `email` or one or more `roles[]` values. The response includes pagination cursors

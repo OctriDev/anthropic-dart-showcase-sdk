@@ -3,14 +3,9 @@
 
 part of 'shared_response_text.dart';
 
-// shared_response_text domain models
-/// Typed representation of the `ResponseTextEditorCodeExecutionToolResultBlock` API schema.
 class ResponseTextEditorCodeExecutionToolResultBlock implements SdkJsonModel {
-  /// Required API value serialized in the `content` wire field.
   final ResponseTextEditorCodeExecutionToolResultBlockContent content;
-  /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseTextEditorCodeExecutionToolResultBlockType type;
 
   const ResponseTextEditorCodeExecutionToolResultBlock({

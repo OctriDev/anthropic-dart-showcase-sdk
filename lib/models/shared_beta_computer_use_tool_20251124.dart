@@ -3,7 +3,6 @@
 
 part of 'shared_beta_computer.dart';
 
-// shared_beta_computer domain models
 sealed class BetaComputerUseTool20251124CacheControl extends SdkUnion {
   const BetaComputerUseTool20251124CacheControl();
   factory BetaComputerUseTool20251124CacheControl.fromJson(Object? json) {
@@ -47,9 +46,7 @@ final class BetaComputerUseTool20251124DisplayNumberInt extends BetaComputerUseT
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaComputerUseTool_20251124` API schema.
 class BetaComputerUseTool20251124 implements SdkJsonModel {
-  /// Optional array value serialized in the `allowed_callers` wire field.
   final List<BetaAllowedCaller>? allowedCallers;
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
@@ -64,14 +61,12 @@ class BetaComputerUseTool20251124 implements SdkJsonModel {
   final int displayWidthPx;
   /// Whether to enable an action to take a zoomed-in screenshot of the screen.
   final bool? enableZoom;
-  /// Optional array value serialized in the `input_examples` wire field.
   final List<Map<String, dynamic>>? inputExamples;
   /// Name of the tool.
   /// This is how the tool will be called by the model and in `tool_use` blocks.
   final BetaComputerUseTool20251124Name name;
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaComputerUseTool20251124Type type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

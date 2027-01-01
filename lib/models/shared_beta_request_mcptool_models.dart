@@ -3,7 +3,6 @@
 
 part of 'shared_beta_request_mcptool.dart';
 
-// shared_beta_request_mcptool domain models
 sealed class BetaRequestMCPToolResultBlockCacheControl extends SdkUnion {
   const BetaRequestMCPToolResultBlockCacheControl();
   factory BetaRequestMCPToolResultBlockCacheControl.fromJson(Object? json) {
@@ -33,17 +32,12 @@ final class UnknownBetaRequestMCPToolResultBlockCacheControl extends BetaRequest
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaRequestMCPToolResultBlock` API schema.
 class BetaRequestMCPToolResultBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
-  /// Optional API value serialized in the `content` wire field.
   final BetaRequestMCPToolResultBlockContent? content;
-  /// Optional `boolean` value serialized in the `is_error` wire field.
   final bool? isError;
-  /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestMCPToolResultBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -162,19 +156,14 @@ final class UnknownBetaRequestMCPToolUseBlockCacheControl extends BetaRequestMCP
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaRequestMCPToolUseBlock` API schema.
 class BetaRequestMCPToolUseBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
-  /// Required object value serialized in the `input` wire field.
   final Map<String, Object?> input;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
   /// The name of the MCP server
   final String serverName;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestMCPToolUseBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

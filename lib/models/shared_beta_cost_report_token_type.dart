@@ -3,8 +3,6 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
-/// Typed representation of the `BetaCostReportTokenType` API schema.
 final class BetaCostReportTokenType {
 
   final String value;

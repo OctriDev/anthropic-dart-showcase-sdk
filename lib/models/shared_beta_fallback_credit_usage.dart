@@ -3,7 +3,6 @@
 
 part of 'shared_beta_fallback.dart';
 
-// shared_beta_fallback domain models
 /// Outcome of the ``fallback_credit_token`` presented on this request.
 class BetaFallbackCreditUsage implements SdkJsonModel {
   /// Whether the fallback-credit reprice was applied to this response's billing.

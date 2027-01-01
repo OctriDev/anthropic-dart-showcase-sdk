@@ -3,10 +3,7 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
-/// Typed representation of the `BetaAllThinkingTurns` API schema.
 class BetaAllThinkingTurns implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaAllThinkingTurnsType type;
 
   const BetaAllThinkingTurns({required this.type});

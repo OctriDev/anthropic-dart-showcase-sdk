@@ -3,16 +3,11 @@
 
 part of 'beta_webhook_beta_webhook_agent.dart';
 
-// beta_webhook_beta_webhook_agent domain models
-/// Typed representation of the `BetaWebhookAgentArchivedEventData` API schema.
 class BetaWebhookAgentArchivedEventData implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaWebhookAgentArchivedEventDataType type;
   /// ID of the agent that triggered the event.
   final String id;
-  /// Required `string` value serialized in the `organization_id` wire field.
   final String organizationId;
-  /// Required `string` value serialized in the `workspace_id` wire field.
   final String workspaceId;
 
   const BetaWebhookAgentArchivedEventData({
@@ -61,15 +56,11 @@ class BetaWebhookAgentArchivedEventData implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaWebhookAgentCreatedEventData` API schema.
 class BetaWebhookAgentCreatedEventData implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaWebhookAgentCreatedEventDataType type;
   /// ID of the agent that triggered the event.
   final String id;
-  /// Required `string` value serialized in the `organization_id` wire field.
   final String organizationId;
-  /// Required `string` value serialized in the `workspace_id` wire field.
   final String workspaceId;
 
   const BetaWebhookAgentCreatedEventData({
@@ -118,15 +109,11 @@ class BetaWebhookAgentCreatedEventData implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaWebhookAgentDeletedEventData` API schema.
 class BetaWebhookAgentDeletedEventData implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaWebhookAgentDeletedEventDataType type;
   /// ID of the agent that triggered the event.
   final String id;
-  /// Required `string` value serialized in the `organization_id` wire field.
   final String organizationId;
-  /// Required `string` value serialized in the `workspace_id` wire field.
   final String workspaceId;
 
   const BetaWebhookAgentDeletedEventData({
@@ -175,15 +162,11 @@ class BetaWebhookAgentDeletedEventData implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaWebhookAgentUpdatedEventData` API schema.
 class BetaWebhookAgentUpdatedEventData implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaWebhookAgentUpdatedEventDataType type;
   /// ID of the agent that triggered the event.
   final String id;
-  /// Required `string` value serialized in the `organization_id` wire field.
   final String organizationId;
-  /// Required `string` value serialized in the `workspace_id` wire field.
   final String workspaceId;
 
   const BetaWebhookAgentUpdatedEventData({

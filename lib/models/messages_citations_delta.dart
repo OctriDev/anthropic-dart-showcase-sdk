@@ -3,12 +3,8 @@
 
 part of 'messages.dart';
 
-// messages domain models
-/// Typed representation of the `CitationsDelta` API schema.
 class CitationsDelta implements SdkJsonModel {
-  /// Required API value serialized in the `citation` wire field.
   final CitationsDeltaCitation citation;
-  /// Required `string` value serialized in the `type` wire field.
   final CitationsDeltaType type;
 
   const CitationsDelta({required this.citation, required this.type});

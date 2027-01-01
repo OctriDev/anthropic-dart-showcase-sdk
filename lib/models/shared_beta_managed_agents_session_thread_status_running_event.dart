@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A session thread has begun executing. Emitted on the thread's own stream and cross-posted to the primary stream for
 /// child threads.
 class BetaManagedAgentsSessionThreadStatusRunningEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionThreadStatusRunningEventType type;
   /// Unique identifier for this event.
   final String id;

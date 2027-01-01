@@ -3,63 +3,21 @@
 
 part of 'messages.dart';
 
-// messages domain models
 sealed class CitationsDeltaCitation extends SdkUnion {
   const CitationsDeltaCitation();
   factory CitationsDeltaCitation.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ResponseCharLocationCitation.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CitationsDeltaCitationResponseCharLocation(value); }
-      } catch (_) {}
-      try {
-        final value = ResponsePageLocationCitation.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CitationsDeltaCitationResponsePageLocation(value); }
-      } catch (_) {}
-      try {
-        final value = ResponseContentBlockLocationCitation.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CitationsDeltaCitationResponseContentBlockLocation(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ResponseWebSearchResultLocationCitation.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CitationsDeltaCitationResponseWebSearchResultLocation(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ResponseSearchResultLocationCitation.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CitationsDeltaCitationResponseSearchResultLocation(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<CitationsDeltaCitation>(json, [
+        () => CitationsDeltaCitationResponseCharLocation(ResponseCharLocationCitation.fromJson(json)),
+        () => CitationsDeltaCitationResponsePageLocation(ResponsePageLocationCitation.fromJson(json)),
+        () => CitationsDeltaCitationResponseContentBlockLocation(ResponseContentBlockLocationCitation.fromJson(json)),
+        () => CitationsDeltaCitationResponseWebSearchResultLocation(
+          ResponseWebSearchResultLocationCitation.fromJson(json)
+        ),
+        () => CitationsDeltaCitationResponseSearchResultLocation(ResponseSearchResultLocationCitation.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return CitationsDeltaCitationResponseCharLocation(
-        ResponseCharLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CitationsDeltaCitationResponsePageLocation(
-        ResponsePageLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CitationsDeltaCitationResponseContentBlockLocation(
-        ResponseContentBlockLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CitationsDeltaCitationResponseWebSearchResultLocation(
-        ResponseWebSearchResultLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CitationsDeltaCitationResponseSearchResultLocation(
-        ResponseSearchResultLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "char_location",

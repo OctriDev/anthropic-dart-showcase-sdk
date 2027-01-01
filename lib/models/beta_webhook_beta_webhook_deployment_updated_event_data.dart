@@ -3,16 +3,11 @@
 
 part of 'beta_webhook_beta_webhook_deployment.dart';
 
-// beta_webhook_beta_webhook_deployment domain models
-/// Typed representation of the `BetaWebhookDeploymentUpdatedEventData` API schema.
 class BetaWebhookDeploymentUpdatedEventData implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaWebhookDeploymentUpdatedEventDataType type;
   /// ID of the deployment that triggered the event.
   final String id;
-  /// Required `string` value serialized in the `organization_id` wire field.
   final String organizationId;
-  /// Required `string` value serialized in the `workspace_id` wire field.
   final String workspaceId;
 
   const BetaWebhookDeploymentUpdatedEventData({

@@ -3,16 +3,10 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
-/// Typed representation of the `BetaManagedAgentsMemoryPathConflictError` API schema.
 class BetaManagedAgentsMemoryPathConflictError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMemoryPathConflictErrorType type;
-  /// Optional `string` value serialized in the `message` wire field.
   final String? message;
-  /// Optional `string` value serialized in the `conflicting_path` wire field.
   final String? conflictingPath;
-  /// Optional `string` value serialized in the `conflicting_memory_id` wire field.
   final String? conflictingMemoryId;
 
   const BetaManagedAgentsMemoryPathConflictError({

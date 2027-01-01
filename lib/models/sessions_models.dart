@@ -3,12 +3,9 @@
 
 part of 'sessions.dart';
 
-// sessions domain models
 /// Confirmation that a `session` has been permanently deleted.
 class BetaManagedAgentsDeletedSession implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsDeletedSessionType type;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
 
   const BetaManagedAgentsDeletedSession({required this.type, required this.id});

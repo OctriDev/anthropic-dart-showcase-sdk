@@ -3,7 +3,6 @@
 
 part of 'shared_code.dart';
 
-// shared_code domain models
 sealed class CodeExecutionTool20260120CacheControl extends SdkUnion {
   const CodeExecutionTool20260120CacheControl();
   factory CodeExecutionTool20260120CacheControl.fromJson(Object? json) {
@@ -35,7 +34,6 @@ final class UnknownCodeExecutionTool20260120CacheControl extends CodeExecutionTo
 
 /// Code execution tool with REPL state persistence (daemon mode + gVisor checkpoint).
 class CodeExecutionTool20260120 implements SdkJsonModel {
-  /// Optional array value serialized in the `allowed_callers` wire field.
   final List<AllowedCaller>? allowedCallers;
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
@@ -47,7 +45,6 @@ class CodeExecutionTool20260120 implements SdkJsonModel {
   final CodeExecutionTool20260120Name name;
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
-  /// Required `string` value serialized in the `type` wire field.
   final CodeExecutionTool20260120Type type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Attribution for a write made directly via the public API (outside of any session).
 class BetaManagedAgentsApiActor implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsApiActorType type;
   /// ID of the API key that performed the write. This identifies the key, not the secret.
   final String apiKeyId;

@@ -3,12 +3,9 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
 /// A scoped Admin API key acting on behalf of the organization.
 class BetaScopedApiKeyActorSchema implements SdkJsonModel {
-  /// Required `string` value serialized in the `scoped_api_key_id` wire field.
   final String scopedApiKeyId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaScopedApiKeyActorSchemaType type;
 
   const BetaScopedApiKeyActorSchema({required this.scopedApiKeyId, required this.type});

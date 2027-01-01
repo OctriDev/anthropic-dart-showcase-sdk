@@ -3,7 +3,6 @@
 
 part of 'cost_report_beta_true.dart';
 
-// cost_report_beta_true domain models
 sealed class BetaAnalyticsCostBucketedResponseDataRefreshedAt extends SdkUnion {
   const BetaAnalyticsCostBucketedResponseDataRefreshedAt();
   factory BetaAnalyticsCostBucketedResponseDataRefreshedAt.fromJson(Object? json) {
@@ -19,7 +18,6 @@ final class BetaAnalyticsCostBucketedResponseDataRefreshedAtString
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaAnalyticsCostBucketedResponse` API schema.
 class BetaAnalyticsCostBucketedResponse implements SdkJsonModel {
   /// Time buckets for this page, oldest first: one per `bucket_width` interval, including intervals with no data (their
   /// `results` list is empty). A page holds at most `limit` buckets.
@@ -110,7 +108,6 @@ final class BetaAnalyticsCostBucketedResultSpeedPresetModel extends BetaAnalytic
   @override Object? toJson() => value.toJson();
 }
 
-/// Typed representation of the `BetaAnalyticsCostBucketedResult` API schema.
 class BetaAnalyticsCostBucketedResult implements SdkJsonModel {
   /// Amount (post-discount, pre-credit) in fractional cents.
   final String amount;
@@ -262,7 +259,6 @@ class BetaAnalyticsCostBucketedResult implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaAnalyticsCostReportTimeBucket` API schema.
 class BetaAnalyticsCostReportTimeBucket implements SdkJsonModel {
   /// End of the time bucket (exclusive) in RFC 3339 format.
   final String endingAt;

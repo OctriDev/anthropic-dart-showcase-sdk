@@ -3,7 +3,6 @@
 
 part of 'shared_beta_spend.dart';
 
-// shared_beta_spend domain models
 /// Per-member effective-limit report row (`GET /spend_limits/effective`).
 class BetaSpendSummary implements SdkJsonModel {
   /// A user within the organization. `name` and `email_address` are
@@ -24,9 +23,7 @@ class BetaSpendSummary implements SdkJsonModel {
   final String periodToDateSpend;
   /// Scope selecting a single member of the organization.
   final BetaUserScope scope;
-  /// Required API value serialized in the `source` wire field.
   final BetaSpendSummarySource source;
-  /// Required `string` value serialized in the `spend_limit_id` wire field.
   final String spendLimitId;
 
   const BetaSpendSummary({

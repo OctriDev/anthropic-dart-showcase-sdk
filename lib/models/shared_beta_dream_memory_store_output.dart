@@ -3,12 +3,9 @@
 
 part of 'shared_beta_dream.dart';
 
-// shared_beta_dream domain models
 /// An output memory store the dream writes consolidated memories into.
 class BetaDreamMemoryStoreOutput implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaDreamMemoryStoreOutputType type;
-  /// Required `string` value serialized in the `memory_store_id` wire field.
   final String memoryStoreId;
 
   const BetaDreamMemoryStoreOutput({required this.type, required this.memoryStoreId});

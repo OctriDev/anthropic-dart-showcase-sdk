@@ -3,10 +3,8 @@
 
 part of 'memory_stores.dart';
 
-// memory_stores domain models
 /// Confirmation that a `memory_store` was deleted.
 class BetaManagedAgentsDeletedMemoryStore implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsDeletedMemoryStoreType type;
   /// ID of the deleted memory store (a `memstore_...` identifier). The store and all its memories and versions are no
   /// longer retrievable.
@@ -134,7 +132,6 @@ final class BetaManagedAgentsUpdateMemoryStoreRequestBodyDescriptionString
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaManagedAgentsUpdateMemoryStoreRequestBody` API schema.
 class BetaManagedAgentsUpdateMemoryStoreRequestBody implements SdkJsonModel {
   /// New human-readable name for the store. 1–255 characters; no control characters. Renaming changes the slug used for
   /// the store's `mount_path` in sessions created after the update.

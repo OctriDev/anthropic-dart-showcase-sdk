@@ -3,14 +3,9 @@
 
 part of 'shared_beta_error.dart';
 
-// shared_beta_error domain models
-/// Typed representation of the `BetaErrorResponse` API schema.
 class BetaErrorResponse implements SdkJsonModel {
-  /// Required API value serialized in the `error` wire field.
   final BetaErrorResponseError error;
-  /// Required `string` value serialized in the `request_id` wire field.
   final String? requestId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaErrorResponseType type;
 
   const BetaErrorResponse({required this.error, required this.requestId, required this.type});
@@ -55,66 +50,19 @@ sealed class BetaErrorResponseError extends SdkUnion {
   const BetaErrorResponseError();
   factory BetaErrorResponseError.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaInvalidRequestError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaErrorResponseErrorInvalidRequest(value); }
-      } catch (_) {}
-      try {
-        final value = BetaAuthenticationError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaErrorResponseErrorAuthentication(value); }
-      } catch (_) {}
-      try {
-        final value = BetaBillingError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaErrorResponseErrorBilling(value); }
-      } catch (_) {}
-      try {
-        final value = BetaPermissionError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaErrorResponseErrorPermission(value); }
-      } catch (_) {}
-      try {
-        final value = BetaNotFoundError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaErrorResponseErrorNotFound(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRateLimitError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaErrorResponseErrorRateLimit(value); }
-      } catch (_) {}
-      try {
-        final value = BetaGatewayTimeoutError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaErrorResponseErrorGatewayTimeout(value); }
-      } catch (_) {}
-      try {
-        final value = BetaAPIError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaErrorResponseErrorAPI(value); }
-      } catch (_) {}
-      try {
-        final value = BetaOverloadedError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaErrorResponseErrorOverloaded(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaErrorResponseError>(json, [
+        () => BetaErrorResponseErrorInvalidRequest(BetaInvalidRequestError.fromJson(json)),
+        () => BetaErrorResponseErrorAuthentication(BetaAuthenticationError.fromJson(json)),
+        () => BetaErrorResponseErrorBilling(BetaBillingError.fromJson(json)),
+        () => BetaErrorResponseErrorPermission(BetaPermissionError.fromJson(json)),
+        () => BetaErrorResponseErrorNotFound(BetaNotFoundError.fromJson(json)),
+        () => BetaErrorResponseErrorRateLimit(BetaRateLimitError.fromJson(json)),
+        () => BetaErrorResponseErrorGatewayTimeout(BetaGatewayTimeoutError.fromJson(json)),
+        () => BetaErrorResponseErrorAPI(BetaAPIError.fromJson(json)),
+        () => BetaErrorResponseErrorOverloaded(BetaOverloadedError.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaErrorResponseErrorInvalidRequest(BetaInvalidRequestError.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaErrorResponseErrorAuthentication(BetaAuthenticationError.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return BetaErrorResponseErrorBilling(BetaBillingError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return BetaErrorResponseErrorPermission(BetaPermissionError.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaErrorResponseErrorNotFound(BetaNotFoundError.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaErrorResponseErrorRateLimit(BetaRateLimitError.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaErrorResponseErrorGatewayTimeout(BetaGatewayTimeoutError.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return BetaErrorResponseErrorAPI(BetaAPIError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return BetaErrorResponseErrorOverloaded(BetaOverloadedError.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "api_error",

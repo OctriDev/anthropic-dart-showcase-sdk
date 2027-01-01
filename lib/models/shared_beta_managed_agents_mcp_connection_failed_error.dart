@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Failed to connect to an MCP server.
 class BetaManagedAgentsMcpConnectionFailedError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMcpConnectionFailedErrorType type;
   /// Human-readable error description.
   final String message;

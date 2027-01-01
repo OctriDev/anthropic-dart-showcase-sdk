@@ -3,13 +3,11 @@
 
 part of 'shared_beta_tool.dart';
 
-// shared_beta_tool domain models
 /// The model will automatically decide whether to use tools.
 class BetaToolChoiceAuto implements SdkJsonModel {
   /// Whether to disable parallel tool use.
   /// Defaults to `false`. If set to `true`, the model will output at most one tool use.
   final bool? disableParallelToolUse;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaToolChoiceAutoType type;
 
   const BetaToolChoiceAuto({this.disableParallelToolUse, required this.type});

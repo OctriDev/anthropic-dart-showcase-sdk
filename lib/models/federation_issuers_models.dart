@@ -3,7 +3,6 @@
 
 part of 'federation_issuers.dart';
 
-// federation_issuers domain models
 sealed class BetaFederationIssuerUpdateParamsIssuerUrl extends SdkUnion {
   const BetaFederationIssuerUpdateParamsIssuerUrl();
   factory BetaFederationIssuerUpdateParamsIssuerUrl.fromJson(Object? json) {
@@ -143,30 +142,13 @@ sealed class BetaFederationIssuerUpdateParamsJwks extends SdkUnion {
   const BetaFederationIssuerUpdateParamsJwks();
   factory BetaFederationIssuerUpdateParamsJwks.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaJwksDiscovery.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFederationIssuerUpdateParamsJwksDiscovery(value); }
-      } catch (_) {}
-      try {
-        final value = BetaJwksExplicitUrl.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFederationIssuerUpdateParamsJwksExplicitUrl(value); }
-      } catch (_) {}
-      try {
-        final value = BetaJwksInline.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFederationIssuerUpdateParamsJwksInline(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaFederationIssuerUpdateParamsJwks>(json, [
+        () => BetaFederationIssuerUpdateParamsJwksDiscovery(BetaJwksDiscovery.fromJson(json)),
+        () => BetaFederationIssuerUpdateParamsJwksExplicitUrl(BetaJwksExplicitUrl.fromJson(json)),
+        () => BetaFederationIssuerUpdateParamsJwksInline(BetaJwksInline.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaFederationIssuerUpdateParamsJwksDiscovery(BetaJwksDiscovery.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaFederationIssuerUpdateParamsJwksExplicitUrl(
-        BetaJwksExplicitUrl.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaFederationIssuerUpdateParamsJwksInline(BetaJwksInline.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "discovery",

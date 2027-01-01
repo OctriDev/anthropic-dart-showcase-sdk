@@ -3,7 +3,6 @@
 
 part of 'user_profiles_beta_true.dart';
 
-// user_profiles_beta_true domain models
 sealed class BetaCreateUserProfileRequestExternalId extends SdkUnion {
   const BetaCreateUserProfileRequestExternalId();
   factory BetaCreateUserProfileRequestExternalId.fromJson(Object? json) {
@@ -32,7 +31,6 @@ final class BetaCreateUserProfileRequestNameString extends BetaCreateUserProfile
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaCreateUserProfileRequest` API schema.
 class BetaCreateUserProfileRequest implements SdkJsonModel {
   /// Platform's own identifier for this user. Not enforced unique. Maximum 255 characters.
   final String? externalId;
@@ -111,7 +109,6 @@ class BetaCreateUserProfileRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaListUserProfilesResponse` API schema.
 class BetaListUserProfilesResponse implements SdkJsonModel {
   /// User profiles on this page.
   final List<BetaUserProfile> data;

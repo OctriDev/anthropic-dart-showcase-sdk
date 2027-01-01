@@ -3,8 +3,6 @@
 
 part of 'shared_cache.dart';
 
-// shared_cache domain models
-/// Typed representation of the `CacheControlEphemeral` API schema.
 class CacheControlEphemeral implements SdkJsonModel {
   /// The time-to-live for the cache control breakpoint.
   /// This may be one the following values:
@@ -13,7 +11,6 @@ class CacheControlEphemeral implements SdkJsonModel {
   /// Defaults to `5m`. See [prompt caching
   /// pricing](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) for details.
   final CacheControlEphemeralTtl? ttl;
-  /// Required `string` value serialized in the `type` wire field.
   final CacheControlEphemeralType type;
 
   const CacheControlEphemeral({this.ttl, required this.type});
@@ -46,7 +43,6 @@ class CacheControlEphemeral implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `CacheCreation` API schema.
 class CacheCreation implements SdkJsonModel {
   /// The number of input tokens used to create the 1 hour cache entry.
   final int ephemeral1hInputTokens;

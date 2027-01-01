@@ -4,7 +4,6 @@
 part of 'inline.dart';
 
 // Inline operation models
-/// Required `string` value serialized in the `type` wire field.
 enum BetaRequestWebSearchToolResultErrorType {
   webSearchToolResultError;
 
@@ -25,7 +24,6 @@ enum BetaRequestWebSearchToolResultErrorType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaResponseAdvisorRedactedResultBlockType {
   advisorRedactedResult;
 
@@ -46,7 +44,6 @@ enum BetaResponseAdvisorRedactedResultBlockType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaResponseAdvisorResultBlockType {
   advisorResult;
 
@@ -67,7 +64,6 @@ enum BetaResponseAdvisorResultBlockType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaResponseAdvisorToolResultBlockType {
   advisorToolResult;
 
@@ -88,7 +84,6 @@ enum BetaResponseAdvisorToolResultBlockType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaResponseAdvisorToolResultErrorType {
   advisorToolResultError;
 
@@ -109,7 +104,6 @@ enum BetaResponseAdvisorToolResultErrorType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaResponseBashCodeExecutionOutputBlockType {
   bashCodeExecutionOutput;
 
@@ -130,7 +124,6 @@ enum BetaResponseBashCodeExecutionOutputBlockType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaResponseBashCodeExecutionResultBlockType {
   bashCodeExecutionResult;
 
@@ -151,7 +144,6 @@ enum BetaResponseBashCodeExecutionResultBlockType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaResponseBashCodeExecutionToolResultBlockType {
   bashCodeExecutionToolResult;
 
@@ -172,7 +164,6 @@ enum BetaResponseBashCodeExecutionToolResultBlockType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaResponseBashCodeExecutionToolResultErrorType {
   bashCodeExecutionToolResultError;
 
@@ -193,7 +184,6 @@ enum BetaResponseBashCodeExecutionToolResultErrorType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaResponseCharLocationCitationType {
   charLocation;
 
@@ -256,7 +246,6 @@ enum BetaResponseClearToolUses20250919EditType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaResponseCodeExecutionOutputBlockType {
   codeExecutionOutput;
 
@@ -270,6 +259,26 @@ enum BetaResponseCodeExecutionOutputBlockType {
   String toJson() {
     switch (this) {
       case BetaResponseCodeExecutionOutputBlockType.codeExecutionOutput: return 'code_execution_output';
+    }
+  }
+
+  @override
+  String toString() => toJson();
+}
+
+enum BetaResponseCodeExecutionResultBlockType {
+  codeExecutionResult;
+
+  static BetaResponseCodeExecutionResultBlockType fromJson(String value) {
+    switch (value) {
+      case 'code_execution_result': return BetaResponseCodeExecutionResultBlockType.codeExecutionResult;
+      default: throw ArgumentError('Unknown BetaResponseCodeExecutionResultBlockType: $value');
+    }
+  }
+
+  String toJson() {
+    switch (this) {
+      case BetaResponseCodeExecutionResultBlockType.codeExecutionResult: return 'code_execution_result';
     }
   }
 

@@ -29,8 +29,8 @@ Future<BetaManagedAgentsListSessionThreadEvents>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsListSessionThreadEvents>('GET',
           '/v1/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/threads/${SdkUtils.pathSegment('thread_id', threadId)}'
-'/events?beta=true',
+              '/threads/${SdkUtils.pathSegment('thread_id', threadId)}'
+              '/events?beta=true',
           config: config,
           query: {'limit': limit, 'page': page},
           extraHeaders: SdkUtils.serializeHeaders({
@@ -59,8 +59,6 @@ Future<BetaManagedAgentsListSessionThreadEvents>
           }))
       .data;
 }
-
-
 
 /// Lists events for a specific execution thread, ordered by `processed_at`. Use `page` to continue from a previous
 /// response's cursor and `limit` to control the number of events requested per page.

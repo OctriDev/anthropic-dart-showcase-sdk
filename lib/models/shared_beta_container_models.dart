@@ -3,7 +3,6 @@
 
 part of 'shared_beta_container.dart';
 
-// shared_beta_container domain models
 /// Information about the container used in the request (for the code execution tool)
 class BetaContainer implements SdkJsonModel {
   /// The time at which the container will expire.

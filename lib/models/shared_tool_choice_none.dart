@@ -3,10 +3,8 @@
 
 part of 'shared_tool.dart';
 
-// shared_tool domain models
 /// The model will not be allowed to use tools.
 class ToolChoiceNone implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final ToolChoiceNoneType type;
 
   const ToolChoiceNone({required this.type});

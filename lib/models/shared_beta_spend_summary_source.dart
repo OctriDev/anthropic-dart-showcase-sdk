@@ -3,45 +3,19 @@
 
 part of 'shared_beta_spend.dart';
 
-// shared_beta_spend domain models
 sealed class BetaSpendSummarySource extends SdkUnion {
   const BetaSpendSummarySource();
   factory BetaSpendSummarySource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaUserScope.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaSpendSummarySourceUserScope(value); }
-      } catch (_) {}
-      try {
-        final value = BetaSeatTierScope.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaSpendSummarySourceSeatTierScope(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRbacGroupScope.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaSpendSummarySourceRbacGroupScope(value); }
-      } catch (_) {}
-      try {
-        final value = BetaOrgServiceScope.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaSpendSummarySourceOrgServiceScope(value); }
-      } catch (_) {}
-      try {
-        final value = BetaOrganizationScope.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaSpendSummarySourceOrganizationScope(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaSpendSummarySource>(json, [
+        () => BetaSpendSummarySourceUserScope(BetaUserScope.fromJson(json)),
+        () => BetaSpendSummarySourceSeatTierScope(BetaSeatTierScope.fromJson(json)),
+        () => BetaSpendSummarySourceRbacGroupScope(BetaRbacGroupScope.fromJson(json)),
+        () => BetaSpendSummarySourceOrgServiceScope(BetaOrgServiceScope.fromJson(json)),
+        () => BetaSpendSummarySourceOrganizationScope(BetaOrganizationScope.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return BetaSpendSummarySourceUserScope(BetaUserScope.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return BetaSpendSummarySourceSeatTierScope(BetaSeatTierScope.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaSpendSummarySourceRbacGroupScope(BetaRbacGroupScope.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaSpendSummarySourceOrgServiceScope(BetaOrgServiceScope.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaSpendSummarySourceOrganizationScope(BetaOrganizationScope.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "organization",

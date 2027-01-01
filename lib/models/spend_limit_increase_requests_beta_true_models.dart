@@ -3,12 +3,8 @@
 
 part of 'spend_limit_increase_requests_beta_true.dart';
 
-// spend_limit_increase_requests_beta_true domain models
-/// Typed representation of the `BetaSpendLimitIncreaseRequestListResponse` API schema.
 class BetaSpendLimitIncreaseRequestListResponse implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaSpendLimitIncreaseRequestSchema> data;
-  /// Required `string` value serialized in the `next_page` wire field.
   final String? nextPage;
 
   const BetaSpendLimitIncreaseRequestListResponse({required this.data, required this.nextPage});

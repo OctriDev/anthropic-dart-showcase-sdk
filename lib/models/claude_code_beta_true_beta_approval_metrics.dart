@@ -3,8 +3,6 @@
 
 part of 'claude_code_beta_true.dart';
 
-// claude_code_beta_true domain models
-/// Typed representation of the `BetaApprovalMetrics` API schema.
 class BetaApprovalMetrics implements SdkJsonModel {
   /// Number of tool action proposals that the user accepted.
   final int accepted;

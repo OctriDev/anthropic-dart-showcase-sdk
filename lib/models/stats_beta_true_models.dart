@@ -3,7 +3,6 @@
 
 part of 'stats_beta_true.dart';
 
-// stats_beta_true domain models
 /// Statistics about the work queue for an environment.
 /// Uses Redis Stream consumer group metrics for O(1) queries.
 class BetaSelfHostedWorkQueueStats implements SdkJsonModel {

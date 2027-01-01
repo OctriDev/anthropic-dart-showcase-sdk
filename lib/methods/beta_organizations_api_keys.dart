@@ -15,7 +15,7 @@ Future<BetaApiKey> retrieveBetaOrganizationsApiKeys(ClientConfig config,
     {required String apiKeyId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaApiKey>('GET',
           '/v1/organizations/api_keys'
-'/${SdkUtils.pathSegment('api_key_id', apiKeyId)}?beta=true',
+              '/${SdkUtils.pathSegment('api_key_id', apiKeyId)}?beta=true',
           config: config,
           operationId: 'retrieveBetaOrganizationsApiKeys',
           fromJsonRaw: (value) => BetaApiKey.fromJson(value as Map<String, dynamic>),
@@ -41,7 +41,6 @@ Future<BetaApiKey> retrieveBetaOrganizationsApiKeys(ClientConfig config,
       .data;
 }
 
-
 /// Updates an API key's name, status, or both. Include the fields you want to change; `name` can be a string or `null`,
 /// and `status` can be active, archived, inactive, or `null`. The response returns the API key object with its current
 /// metadata.
@@ -56,7 +55,7 @@ Future<BetaApiKey> updateBetaOrganizationsApiKeys(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaApiKey>('POST',
           '/v1/organizations/api_keys'
-'/${SdkUtils.pathSegment('api_key_id', apiKeyId)}?beta=true',
+              '/${SdkUtils.pathSegment('api_key_id', apiKeyId)}?beta=true',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
@@ -85,7 +84,6 @@ Future<BetaApiKey> updateBetaOrganizationsApiKeys(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Lists API keys in the organization, with optional filters for status, workspace, and creator. Use `before_id` or
 /// `after_id` to navigate pages and `limit` to set the page size. The response includes cursor IDs and a `has_more`

@@ -77,7 +77,6 @@ Future<BetaFederationIssuer>
       .data;
 }
 
-
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List federation
 /// issuers in your organization. Archived issuers are excluded unless `include_archived=true`.
@@ -132,8 +131,6 @@ Future<BetaFederationIssuerListResponse>
       .data;
 }
 
-
-
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List federation
 /// issuers in your organization. Archived issuers are excluded unless `include_archived=true`.
@@ -187,7 +184,6 @@ Stream<SdkPage<BetaFederationIssuerListResponse, BetaFederationIssuer>> listBeta
   }
 }
 
-
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Retrieve a federation
 /// issuer by its ID (`fdis_...`).
@@ -203,7 +199,7 @@ Future<BetaFederationIssuer>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaFederationIssuer>('GET',
           '/v1/organizations/federation_issuers'
-'/${SdkUtils.pathSegment('federation_issuer_id', federationIssuerId)}?beta=true',
+              '/${SdkUtils.pathSegment('federation_issuer_id', federationIssuerId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'retrieveBetaOrganizationsFederationIssuers',
@@ -229,7 +225,6 @@ Future<BetaFederationIssuer>
           }))
       .data;
 }
-
 
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Partially update a
@@ -273,7 +268,7 @@ Future<BetaFederationIssuer>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaFederationIssuer>('POST',
           '/v1/organizations/federation_issuers'
-'/${SdkUtils.pathSegment('federation_issuer_id', federationIssuerId)}?beta=true',
+              '/${SdkUtils.pathSegment('federation_issuer_id', federationIssuerId)}?beta=true',
           config: config,
           body: {
             'check_jti': SdkUtils.optional(checkJti),
@@ -308,7 +303,6 @@ Future<BetaFederationIssuer>
       .data;
 }
 
-
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Archive a federation
 /// issuer. Idempotent; re-archiving returns the issuer with its original `archived_at`. Rejected with 400 if any live
@@ -326,8 +320,8 @@ Future<BetaFederationIssuer>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaFederationIssuer>('POST',
           '/v1/organizations/federation_issuers'
-'/${SdkUtils.pathSegment('federation_issuer_id', federationIssuerId)}'
-'/archive?beta=true',
+              '/${SdkUtils.pathSegment('federation_issuer_id', federationIssuerId)}'
+              '/archive?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'archiveBetaOrganizationsFederationIssuers',

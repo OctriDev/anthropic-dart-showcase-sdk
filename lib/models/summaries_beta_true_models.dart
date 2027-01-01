@@ -3,10 +3,8 @@
 
 part of 'summaries_beta_true.dart';
 
-// summaries_beta_true domain models
 /// Response for GET /v1/organizations/analytics/summaries.
 class BetaAnalyticsActivitySummaryResponse implements SdkJsonModel {
-  /// Required array value serialized in the `summaries` wire field.
   final List<BetaAnalyticsSingleDayActivitySummary> summaries;
 
   const BetaAnalyticsActivitySummaryResponse({required this.summaries});

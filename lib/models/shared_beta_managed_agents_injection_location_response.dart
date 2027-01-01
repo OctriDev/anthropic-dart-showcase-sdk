@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Where in the outbound request the secret value is substituted.
 class BetaManagedAgentsInjectionLocationResponse implements SdkJsonModel {
   /// Whether the placeholder is substituted in request header values.

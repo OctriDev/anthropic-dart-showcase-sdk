@@ -97,8 +97,6 @@ Future<BetaManagedAgentsListDeploymentRunsData>
       .data;
 }
 
-
-
 /// Lists deployment runs in the selected Workspace, sorted with the most recent runs first. Filter by deployment,
 /// trigger type, error state, or creation time, and use `page` to continue through the results. The response includes a
 /// `next_page` cursor when another page is available.
@@ -204,7 +202,6 @@ Stream<SdkPage<BetaManagedAgentsListDeploymentRunsData, BetaManagedAgentsDeploym
   }
 }
 
-
 /// Retrieves the record for a specific deployment run. Use `deployment_run_id` to identify the run and inspect its
 /// trigger context, agent snapshot, and session-creation outcome. The run record is append-only and does not track the
 /// session lifecycle.
@@ -223,7 +220,7 @@ Future<BetaManagedAgentsDeploymentRun>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsDeploymentRun>('GET',
           '/v1/deployment_runs'
-'/${SdkUtils.pathSegment('deployment_run_id', deploymentRunId)}?beta=true',
+              '/${SdkUtils.pathSegment('deployment_run_id', deploymentRunId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,

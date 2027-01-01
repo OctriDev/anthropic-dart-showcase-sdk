@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsUserLocationCity extends SdkUnion {
   const BetaManagedAgentsUserLocationCity();
   factory BetaManagedAgentsUserLocationCity.fromJson(Object? json) {

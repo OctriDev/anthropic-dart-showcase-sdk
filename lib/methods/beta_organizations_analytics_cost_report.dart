@@ -131,8 +131,6 @@ Future<BetaAnalyticsCostBucketedResponse>
       .data;
 }
 
-
-
 /// Get cost in USD over time across a date range. Returns cost bucketed by minute, hour, or day, optionally broken down
 /// by product, model, context window, inference region, speed, cost type, or token type. Available to organizations on
 /// a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.

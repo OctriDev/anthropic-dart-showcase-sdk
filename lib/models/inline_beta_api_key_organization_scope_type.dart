@@ -47,7 +47,6 @@ enum BetaApiKeyServiceAccountActorType {
   String toString() => toJson();
 }
 
-/// Optional enumerated value serialized in the `status` wire field.
 final class BetaApiKeyUpdateParamsStatusPreset {
 
   final String value;
@@ -112,7 +111,6 @@ enum BetaApiKeyWorkspaceScopeType {
   String toString() => toJson();
 }
 
-/// Optional enumerated value serialized in the `period` wire field.
 final class BetaApproveSpendLimitIncreaseRequestParamsPeriodPreset {
 
   final String value;
@@ -138,7 +136,6 @@ final class BetaApproveSpendLimitIncreaseRequestParamsPeriodPreset {
 
 }
 
-/// Required enumerated value serialized in the `period` wire field.
 final class BetaApproveSpendLimitIncreaseRequestResponsePeriod {
 
   final String value;
@@ -163,7 +160,6 @@ final class BetaApproveSpendLimitIncreaseRequestResponsePeriod {
 
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 final class BetaApproveSpendLimitIncreaseRequestResponseStatus {
 
   final String value;
@@ -188,7 +184,6 @@ final class BetaApproveSpendLimitIncreaseRequestResponseStatus {
 
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaApproveSpendLimitIncreaseRequestResponseType {
   spendLimitIncreaseRequest;
 
@@ -209,7 +204,6 @@ enum BetaApproveSpendLimitIncreaseRequestResponseType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaAttachedAttachmentType {
   attached;
 
@@ -230,7 +224,6 @@ enum BetaAttachedAttachmentType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaAuthenticationErrorType {
   authenticationError;
 
@@ -251,7 +244,6 @@ enum BetaAuthenticationErrorType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaAwsExternalKeyConfigType {
   aws;
 
@@ -272,7 +264,6 @@ enum BetaAwsExternalKeyConfigType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaAzureExternalKeyConfigType {
   azure;
 

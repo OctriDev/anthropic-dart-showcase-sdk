@@ -3,10 +3,8 @@
 
 part of 'credentials_beta_true.dart';
 
-// credentials_beta_true domain models
 /// Token endpoint uses POST body authentication with client credentials.
 class BetaManagedAgentsTokenEndpointAuthPostParam implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsTokenEndpointAuthPostParamType type;
   /// OAuth client secret.
   final String clientSecret;

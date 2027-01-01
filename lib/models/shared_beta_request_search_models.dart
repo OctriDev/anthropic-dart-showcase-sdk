@@ -3,7 +3,6 @@
 
 part of 'shared_beta_request_search.dart';
 
-// shared_beta_request_search domain models
 sealed class BetaRequestSearchResultBlockCacheControl extends SdkUnion {
   const BetaRequestSearchResultBlockCacheControl();
   factory BetaRequestSearchResultBlockCacheControl.fromJson(Object? json) {
@@ -33,19 +32,13 @@ final class UnknownBetaRequestSearchResultBlockCacheControl extends BetaRequestS
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaRequestSearchResultBlock` API schema.
 class BetaRequestSearchResultBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
-  /// Optional object value serialized in the `citations` wire field.
   final BetaRequestCitationsConfig? citations;
-  /// Required array value serialized in the `content` wire field.
   final List<BetaRequestTextBlock> content;
-  /// Required `string` value serialized in the `source` wire field.
   final String source;
-  /// Required `string` value serialized in the `title` wire field.
   final String title;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestSearchResultBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -121,7 +114,6 @@ class BetaRequestSearchResultBlock implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaRequestSearchResultLocationCitation` API schema.
 class BetaRequestSearchResultLocationCitation implements SdkJsonModel {
   /// The full text of the cited block range, concatenated.
   /// Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the
@@ -135,13 +127,10 @@ class BetaRequestSearchResultLocationCitation implements SdkJsonModel {
   /// they appear across messages and tool results.
   /// Counted separately from `document_index`; server-side web search results are not included in this count.
   final int searchResultIndex;
-  /// Required `string` value serialized in the `source` wire field.
   final String source;
   /// 0-based index of the first cited block in the source's `content` array.
   final int startBlockIndex;
-  /// Required `string` value serialized in the `title` wire field.
   final String? title;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestSearchResultLocationCitationType type;
 
   const BetaRequestSearchResultLocationCitation({

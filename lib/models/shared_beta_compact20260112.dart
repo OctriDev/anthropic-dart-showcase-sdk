@@ -3,7 +3,6 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
 /// Automatically compact older context when reaching the configured trigger threshold.
 class BetaCompact20260112 implements SdkJsonModel {
   /// Additional instructions for summarization.
@@ -12,7 +11,6 @@ class BetaCompact20260112 implements SdkJsonModel {
   final bool? pauseAfterCompaction;
   /// When to trigger compaction. Defaults to 150000 input tokens.
   final BetaInputTokensTrigger? trigger;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaCompact20260112Type type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

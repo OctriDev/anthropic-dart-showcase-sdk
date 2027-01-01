@@ -3,18 +3,11 @@
 
 part of 'shared_response_server.dart';
 
-// shared_response_server domain models
-/// Typed representation of the `ResponseServerToolUseBlock` API schema.
 class ResponseServerToolUseBlock implements SdkJsonModel {
-  /// Required API value serialized in the `caller` wire field.
   final ResponseServerToolUseBlockCaller caller;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
-  /// Required object value serialized in the `input` wire field.
   final Map<String, Object?> input;
-  /// Required enumerated value serialized in the `name` wire field.
   final ResponseServerToolUseBlockName name;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseServerToolUseBlockType type;
 
   const ResponseServerToolUseBlock({
@@ -83,30 +76,13 @@ sealed class ResponseServerToolUseBlockCaller extends SdkUnion {
   const ResponseServerToolUseBlockCaller();
   factory ResponseServerToolUseBlockCaller.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = DirectCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponseServerToolUseBlockCallerDirect(value); }
-      } catch (_) {}
-      try {
-        final value = ServerToolCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponseServerToolUseBlockCallerServerToolCaller(value); }
-      } catch (_) {}
-      try {
-        final value = ServerToolCaller20260120.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponseServerToolUseBlockCallerCaller20260120(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<ResponseServerToolUseBlockCaller>(json, [
+        () => ResponseServerToolUseBlockCallerDirect(DirectCaller.fromJson(json)),
+        () => ResponseServerToolUseBlockCallerServerToolCaller(ServerToolCaller.fromJson(json)),
+        () => ResponseServerToolUseBlockCallerCaller20260120(ServerToolCaller20260120.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return ResponseServerToolUseBlockCallerDirect(DirectCaller.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return ResponseServerToolUseBlockCallerServerToolCaller(ServerToolCaller.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return ResponseServerToolUseBlockCallerCaller20260120(
-        ServerToolCaller20260120.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "code_execution_20250825",

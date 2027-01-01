@@ -3,10 +3,7 @@
 
 part of 'results.dart';
 
-// results domain models
-/// Typed representation of the `CanceledResult` API schema.
 class CanceledResult implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final CanceledResultType type;
 
   const CanceledResult({required this.type});
@@ -30,11 +27,8 @@ class CanceledResult implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ErroredResult` API schema.
 class ErroredResult implements SdkJsonModel {
-  /// Required object value serialized in the `error` wire field.
   final ErrorResponse error;
-  /// Required `string` value serialized in the `type` wire field.
   final ErroredResultType type;
 
   const ErroredResult({required this.error, required this.type});
@@ -64,9 +58,7 @@ class ErroredResult implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ExpiredResult` API schema.
 class ExpiredResult implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final ExpiredResultType type;
 
   const ExpiredResult({required this.type});
@@ -136,35 +128,14 @@ sealed class MessageBatchIndividualResponseResult extends SdkUnion {
   const MessageBatchIndividualResponseResult();
   factory MessageBatchIndividualResponseResult.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = SucceededResult.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageBatchIndividualResponseResultSucceeded(value); }
-      } catch (_) {}
-      try {
-        final value = ErroredResult.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageBatchIndividualResponseResultErrored(value); }
-      } catch (_) {}
-      try {
-        final value = CanceledResult.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageBatchIndividualResponseResultCanceled(value); }
-      } catch (_) {}
-      try {
-        final value = ExpiredResult.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageBatchIndividualResponseResultExpired(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<MessageBatchIndividualResponseResult>(json, [
+        () => MessageBatchIndividualResponseResultSucceeded(SucceededResult.fromJson(json)),
+        () => MessageBatchIndividualResponseResultErrored(ErroredResult.fromJson(json)),
+        () => MessageBatchIndividualResponseResultCanceled(CanceledResult.fromJson(json)),
+        () => MessageBatchIndividualResponseResultExpired(ExpiredResult.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return MessageBatchIndividualResponseResultSucceeded(SucceededResult.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return MessageBatchIndividualResponseResultErrored(ErroredResult.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return MessageBatchIndividualResponseResultCanceled(CanceledResult.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return MessageBatchIndividualResponseResultExpired(ExpiredResult.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "canceled",
@@ -211,11 +182,8 @@ final class UnknownMessageBatchIndividualResponseResult extends MessageBatchIndi
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `SucceededResult` API schema.
 class SucceededResult implements SdkJsonModel {
-  /// Required object value serialized in the `message` wire field.
   final Message message;
-  /// Required `string` value serialized in the `type` wire field.
   final SucceededResultType type;
 
   const SucceededResult({required this.message, required this.type});

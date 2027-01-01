@@ -3,22 +3,13 @@
 
 part of 'shared_beta_response.dart';
 
-// shared_beta_response domain models
-/// Typed representation of the `BetaResponsePageLocationCitation` API schema.
 class BetaResponsePageLocationCitation implements SdkJsonModel {
-  /// Required `string` value serialized in the `cited_text` wire field.
   final String citedText;
-  /// Required `integer` value serialized in the `document_index` wire field.
   final int documentIndex;
-  /// Required `string` value serialized in the `document_title` wire field.
   final String? documentTitle;
-  /// Required `integer` value serialized in the `end_page_number` wire field.
   final int endPageNumber;
-  /// Required `string` value serialized in the `file_id` wire field.
   final String? fileId;
-  /// Required `integer` value serialized in the `start_page_number` wire field.
   final int startPageNumber;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponsePageLocationCitationType type;
 
   const BetaResponsePageLocationCitation({

@@ -3,14 +3,9 @@
 
 part of 'shared_beta_response_text.dart';
 
-// shared_beta_response_text domain models
-/// Typed representation of the `BetaResponseTextEditorCodeExecutionToolResultError` API schema.
 class BetaResponseTextEditorCodeExecutionToolResultError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `error_code` wire field.
   final BetaTextEditorCodeExecutionToolResultErrorCode errorCode;
-  /// Required `string` value serialized in the `error_message` wire field.
   final String? errorMessage;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseTextEditorCodeExecutionToolResultErrorType type;
 
   const BetaResponseTextEditorCodeExecutionToolResultError({

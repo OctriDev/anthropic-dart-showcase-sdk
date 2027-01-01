@@ -3,7 +3,6 @@
 
 part of 'federation_rules_beta_true.dart';
 
-// federation_rules_beta_true domain models
 sealed class BetaFederationRuleCreateParamsDescription extends SdkUnion {
   const BetaFederationRuleCreateParamsDescription();
   factory BetaFederationRuleCreateParamsDescription.fromJson(Object? json) {
@@ -18,7 +17,6 @@ final class BetaFederationRuleCreateParamsDescriptionString extends BetaFederati
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaFederationRuleCreateParams` API schema.
 class BetaFederationRuleCreateParams implements SdkJsonModel {
   /// When true, enable this rule for every workspace in the org (including workspaces created later).
   final bool? appliesToAllWorkspaces;
@@ -144,9 +142,7 @@ class BetaFederationRuleCreateParams implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaFederationRuleListResponse` API schema.
 class BetaFederationRuleListResponse implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaFederationRule> data;
   /// Opaque cursor for the next page, or null if no more results.
   final String? nextPage;

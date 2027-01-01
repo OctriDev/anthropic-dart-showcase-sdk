@@ -3,14 +3,9 @@
 
 part of 'beta_content_block.dart';
 
-// beta_content_block domain models
-/// Typed representation of the `BetaContentBlockDeltaEvent` API schema.
 class BetaContentBlockDeltaEvent implements SdkJsonModel {
-  /// Required API value serialized in the `delta` wire field.
   final BetaContentBlockDeltaEventDelta delta;
-  /// Required `integer` value serialized in the `index` wire field.
   final int index;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaContentBlockDeltaEventType type;
 
   const BetaContentBlockDeltaEvent({required this.delta, required this.index, required this.type});

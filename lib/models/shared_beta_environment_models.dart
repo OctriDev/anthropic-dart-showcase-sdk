@@ -3,7 +3,6 @@
 
 part of 'shared_beta_environment.dart';
 
-// shared_beta_environment domain models
 /// Unified Environment resource for both cloud and self-hosted environments.
 class BetaEnvironment implements SdkJsonModel {
   /// RFC 3339 timestamp when environment was archived, or null if not archived
@@ -121,19 +120,12 @@ sealed class BetaEnvironmentConfig extends SdkUnion {
   const BetaEnvironmentConfig();
   factory BetaEnvironmentConfig.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaCloudConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaEnvironmentConfigCloud(value); }
-      } catch (_) {}
-      try {
-        final value = BetaSelfHostedConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaEnvironmentConfigSelfHosted(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaEnvironmentConfig>(json, [
+        () => BetaEnvironmentConfigCloud(BetaCloudConfig.fromJson(json)),
+        () => BetaEnvironmentConfigSelfHosted(BetaSelfHostedConfig.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return BetaEnvironmentConfigCloud(BetaCloudConfig.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return BetaEnvironmentConfigSelfHosted(BetaSelfHostedConfig.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {"cloud", "self_hosted"}.contains(json["type"])
     ) {

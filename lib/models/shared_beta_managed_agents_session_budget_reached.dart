@@ -3,12 +3,10 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// The agent stopped because the session's tracked list cost reached its budget, or because its usage includes a model
 /// with no list price (which the budget cannot measure). Raise the budget to continue — or, if raising is rejected
 /// because a model has no list price, remove the budget.
 class BetaManagedAgentsSessionBudgetReached implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionBudgetReachedType type;
 
   const BetaManagedAgentsSessionBudgetReached({required this.type});

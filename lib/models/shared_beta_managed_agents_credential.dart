@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A credential stored in a vault. Sensitive fields are never returned in responses.
 class BetaManagedAgentsCredential implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsCredentialType type;
   /// Unique identifier for the credential.
   final String id;

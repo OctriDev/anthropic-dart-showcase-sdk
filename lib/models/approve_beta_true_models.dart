@@ -3,7 +3,6 @@
 
 part of 'approve_beta_true.dart';
 
-// approve_beta_true domain models
 sealed class BetaApproveSpendLimitIncreaseRequestParamsPeriod extends SdkUnion {
   const BetaApproveSpendLimitIncreaseRequestParamsPeriod();
   factory BetaApproveSpendLimitIncreaseRequestParamsPeriod.fromJson(Object? json) {
@@ -23,13 +22,10 @@ final class BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetModel
   @override Object? toJson() => value.toJson();
 }
 
-/// Typed representation of the `BetaApproveSpendLimitIncreaseRequestParams` API schema.
 class BetaApproveSpendLimitIncreaseRequestParams implements SdkJsonModel {
   /// New per-user spend limit as a non-negative integer decimal string (minor units).
   final String amount;
-  /// Optional API value serialized in the `period` wire field.
   final BetaApproveSpendLimitIncreaseRequestParamsPeriodPreset? period;
-  /// Optional `boolean` value serialized in the `suppress_notification` wire field.
   final bool? suppressNotification;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -97,29 +93,20 @@ final class BetaApproveSpendLimitIncreaseRequestResponseResolvedAtString
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaApproveSpendLimitIncreaseRequestResponse` API schema.
 class BetaApproveSpendLimitIncreaseRequestResponse implements SdkJsonModel {
   /// A user within the organization. `name` and `email_address` are
   /// null when the underlying account is unavailable or has been deleted;
   /// `deleted` is true only for deleted accounts.
   final BetaUserActorSchema actor;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
-  /// Required enumerated value serialized in the `period` wire field.
   final BetaApproveSpendLimitIncreaseRequestResponsePeriod period;
-  /// Required API value serialized in the `resolved_at` wire field.
   final String? resolvedAt;
-  /// Required API value serialized in the `resolved_by` wire field.
   final BetaApproveSpendLimitIncreaseRequestResponseResolvedBy? resolvedBy;
   /// A configured spend limit: a cap on metered spend for one scope and period.
   final BetaSpendLimit spendLimit;
-  /// Required API value serialized in the `spend_summary` wire field.
   final BetaSpendSummary? spendSummary;
-  /// Required enumerated value serialized in the `status` wire field.
   final BetaApproveSpendLimitIncreaseRequestResponseStatus status;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaApproveSpendLimitIncreaseRequestResponseType type;
 
   const BetaApproveSpendLimitIncreaseRequestResponse({
@@ -237,29 +224,14 @@ sealed class BetaApproveSpendLimitIncreaseRequestResponseResolvedBy extends SdkU
   const BetaApproveSpendLimitIncreaseRequestResponseResolvedBy();
   factory BetaApproveSpendLimitIncreaseRequestResponseResolvedBy.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaUserActorSchema.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaApproveSpendLimitIncreaseRequestResponseResolvedByUserActorSchema(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaScopedApiKeyActorSchema.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaApproveSpendLimitIncreaseRequestResponseResolvedByScopedApiKeyActorSchema(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaApproveSpendLimitIncreaseRequestResponseResolvedBy>(json, [
+        () => BetaApproveSpendLimitIncreaseRequestResponseResolvedByUserActorSchema(BetaUserActorSchema.fromJson(json)),
+        () => BetaApproveSpendLimitIncreaseRequestResponseResolvedByScopedApiKeyActorSchema(
+          BetaScopedApiKeyActorSchema.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaApproveSpendLimitIncreaseRequestResponseResolvedByUserActorSchema(
-        BetaUserActorSchema.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaApproveSpendLimitIncreaseRequestResponseResolvedByScopedApiKeyActorSchema(
-        BetaScopedApiKeyActorSchema.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "scoped_api_key_actor",

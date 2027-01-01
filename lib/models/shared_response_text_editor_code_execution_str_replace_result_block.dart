@@ -3,20 +3,12 @@
 
 part of 'shared_response_text.dart';
 
-// shared_response_text domain models
-/// Typed representation of the `ResponseTextEditorCodeExecutionStrReplaceResultBlock` API schema.
 class ResponseTextEditorCodeExecutionStrReplaceResultBlock implements SdkJsonModel {
-  /// Required array value serialized in the `lines` wire field.
   final List<String>? lines;
-  /// Required `integer` value serialized in the `new_lines` wire field.
   final int? newLines;
-  /// Required `integer` value serialized in the `new_start` wire field.
   final int? newStart;
-  /// Required `integer` value serialized in the `old_lines` wire field.
   final int? oldLines;
-  /// Required `integer` value serialized in the `old_start` wire field.
   final int? oldStart;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseTextEditorCodeExecutionStrReplaceResultBlockType type;
 
   const ResponseTextEditorCodeExecutionStrReplaceResultBlock({

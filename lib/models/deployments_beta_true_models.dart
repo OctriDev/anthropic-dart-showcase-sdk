@@ -3,7 +3,6 @@
 
 part of 'deployments_beta_true.dart';
 
-// deployments_beta_true domain models
 sealed class BetaManagedAgentsCreateDeploymentParamsDescription extends SdkUnion {
   const BetaManagedAgentsCreateDeploymentParamsDescription();
   factory BetaManagedAgentsCreateDeploymentParamsDescription.fromJson(Object? json) {

@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Delivery event written to the target thread's input stream when an agent-to-agent message arrives.
 class BetaManagedAgentsAgentThreadMessageReceivedEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsAgentThreadMessageReceivedEventType type;
   /// Unique identifier for this event.
   final String id;

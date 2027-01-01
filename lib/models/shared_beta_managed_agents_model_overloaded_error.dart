@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// The model is currently overloaded. Emitted after automatic retries are exhausted.
 class BetaManagedAgentsModelOverloadedError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsModelOverloadedErrorType type;
   /// Human-readable error description.
   final String message;

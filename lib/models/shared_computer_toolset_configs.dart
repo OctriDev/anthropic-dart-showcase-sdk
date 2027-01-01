@@ -3,7 +3,6 @@
 
 part of 'shared_computer.dart';
 
-// shared_computer domain models
 /// Per-member configuration for ``computer_toolset_20260801``: one
 /// optional field per member tool, keyed by the member name — the same
 /// name the member's ``tool_use`` blocks carry. Every member is an
@@ -11,39 +10,22 @@ part of 'shared_computer.dart';
 /// absent. Unknown keys are rejected: the field set is this toolset
 /// version's complete member set.
 class ComputerToolsetConfigs implements SdkJsonModel {
-  /// Optional API value serialized in the `cursor_position` wire field.
   final ComputerCursorPositionConfig? cursorPosition;
-  /// Optional API value serialized in the `double_click` wire field.
   final ComputerDoubleClickConfig? doubleClick;
-  /// Optional API value serialized in the `hold_key` wire field.
   final ComputerHoldKeyConfig? holdKey;
-  /// Optional API value serialized in the `key` wire field.
   final ComputerKeyConfig? key;
-  /// Optional API value serialized in the `left_click` wire field.
   final ComputerLeftClickConfig? leftClick;
-  /// Optional API value serialized in the `left_click_drag` wire field.
   final ComputerLeftClickDragConfig? leftClickDrag;
-  /// Optional API value serialized in the `left_mouse_down` wire field.
   final ComputerLeftMouseDownConfig? leftMouseDown;
-  /// Optional API value serialized in the `left_mouse_up` wire field.
   final ComputerLeftMouseUpConfig? leftMouseUp;
-  /// Optional API value serialized in the `middle_click` wire field.
   final ComputerMiddleClickConfig? middleClick;
-  /// Optional API value serialized in the `mouse_move` wire field.
   final ComputerMouseMoveConfig? mouseMove;
-  /// Optional API value serialized in the `right_click` wire field.
   final ComputerRightClickConfig? rightClick;
-  /// Optional API value serialized in the `screenshot` wire field.
   final ComputerScreenshotConfig? screenshot;
-  /// Optional API value serialized in the `scroll` wire field.
   final ComputerScrollConfig? scroll;
-  /// Optional API value serialized in the `triple_click` wire field.
   final ComputerTripleClickConfig? tripleClick;
-  /// Optional API value serialized in the `type` wire field.
   final ComputerTypeConfig? type;
-  /// Optional API value serialized in the `wait` wire field.
   final ComputerWaitConfig? wait;
-  /// Optional API value serialized in the `zoom` wire field.
   final ComputerZoomConfig? zoom;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

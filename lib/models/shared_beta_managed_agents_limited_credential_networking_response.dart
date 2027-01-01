@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// The secret is substituted only on requests to the listed hosts.
 class BetaManagedAgentsLimitedCredentialNetworkingResponse implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsLimitedCredentialNetworkingResponseType type;
   /// Hostnames on which the secret will be substituted. An entry matches the request host exactly; a `*.`-prefixed
   /// entry matches any subdomain of the named domain but not the domain itself.

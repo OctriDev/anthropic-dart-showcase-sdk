@@ -3,7 +3,6 @@
 
 part of 'shared_beta_computer.dart';
 
-// shared_beta_computer domain models
 /// Per-member configuration for ``computer_toolset_20260801``: one
 /// optional field per member tool, keyed by the member name — the same
 /// name the member's ``tool_use`` blocks carry. Every member is an
@@ -11,39 +10,22 @@ part of 'shared_beta_computer.dart';
 /// absent. Unknown keys are rejected: the field set is this toolset
 /// version's complete member set.
 class BetaComputerToolsetConfigs implements SdkJsonModel {
-  /// Optional API value serialized in the `cursor_position` wire field.
   final BetaComputerCursorPositionConfig? cursorPosition;
-  /// Optional API value serialized in the `double_click` wire field.
   final BetaComputerDoubleClickConfig? doubleClick;
-  /// Optional API value serialized in the `hold_key` wire field.
   final BetaComputerHoldKeyConfig? holdKey;
-  /// Optional API value serialized in the `key` wire field.
   final BetaComputerKeyConfig? key;
-  /// Optional API value serialized in the `left_click` wire field.
   final BetaComputerLeftClickConfig? leftClick;
-  /// Optional API value serialized in the `left_click_drag` wire field.
   final BetaComputerLeftClickDragConfig? leftClickDrag;
-  /// Optional API value serialized in the `left_mouse_down` wire field.
   final BetaComputerLeftMouseDownConfig? leftMouseDown;
-  /// Optional API value serialized in the `left_mouse_up` wire field.
   final BetaComputerLeftMouseUpConfig? leftMouseUp;
-  /// Optional API value serialized in the `middle_click` wire field.
   final BetaComputerMiddleClickConfig? middleClick;
-  /// Optional API value serialized in the `mouse_move` wire field.
   final BetaComputerMouseMoveConfig? mouseMove;
-  /// Optional API value serialized in the `right_click` wire field.
   final BetaComputerRightClickConfig? rightClick;
-  /// Optional API value serialized in the `screenshot` wire field.
   final BetaComputerScreenshotConfig? screenshot;
-  /// Optional API value serialized in the `scroll` wire field.
   final BetaComputerScrollConfig? scroll;
-  /// Optional API value serialized in the `triple_click` wire field.
   final BetaComputerTripleClickConfig? tripleClick;
-  /// Optional API value serialized in the `type` wire field.
   final BetaComputerTypeConfig? type;
-  /// Optional API value serialized in the `wait` wire field.
   final BetaComputerWaitConfig? wait;
-  /// Optional API value serialized in the `zoom` wire field.
   final BetaComputerZoomConfig? zoom;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

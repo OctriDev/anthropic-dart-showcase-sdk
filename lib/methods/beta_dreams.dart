@@ -12,17 +12,11 @@ import '../types.dart';
 /// creates a new output store or writes to an existing one, and provide optional `instructions` to guide consolidation.
 /// Poll the returned Dream's status to follow the job through its lifecycle.
 ///
-/// [inputs] Required array value serialized in the `inputs` wire field.
-/// [model] Required API value serialized in the `model` wire field.
 /// [anthropicWorkspaceId] Optional header to select the Workspace for this
 ///   request. The value is a Workspace ID (for example,
 ///   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
 ///   on more than one Workspace. A credential that belongs to a specific
 ///   Workspace may omit it; if sent, it must match that Workspace.
-/// [instructions] Optional API value serialized in the `instructions` wire
-///   field.
-/// [outputBehavior] Optional object value serialized in the `output_behavior`
-///   wire field.
 Future<BetaDream> createBetaDreams(ClientConfig config,
     {required List<BetaDreamInput> inputs,
     required BetaDreamModelParams model,
@@ -65,7 +59,6 @@ Future<BetaDream> createBetaDreams(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Lists Dreams, which are asynchronous memory-consolidation jobs. Use `statuses[]` and the `created_at` bounds to
 /// filter results, and use `limit` and `page` to navigate the list. The response includes `next_page` when another page
@@ -139,8 +132,6 @@ Future<BetaListDreamsResponse> listBetaDreams(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// Lists Dreams, which are asynchronous memory-consolidation jobs. Use `statuses[]` and the `created_at` bounds to
 /// filter results, and use `limit` and `page` to navigate the list. The response includes `next_page` when another page
@@ -231,7 +222,6 @@ Stream<SdkPage<BetaListDreamsResponse, BetaDream>> listBetaDreamsPages(
   }
 }
 
-
 /// Retrieves a specific Dream, an asynchronous memory-consolidation job. Use `dream_id` to identify the Dream; the
 /// response includes its lifecycle status, inputs, outputs, and usage details. Supply `anthropic-workspace-id` when
 /// your credentials can act on more than one Workspace.
@@ -277,7 +267,6 @@ Future<BetaDream> retrieveBetaDreams(ClientConfig config,
       .data;
 }
 
-
 /// Cancels a Dream that is running or pending. Identify the job with `dream_id` to request cancellation. The response
 /// returns the Dream object with its current lifecycle status.
 ///
@@ -294,7 +283,7 @@ Future<BetaDream> cancelBetaDreams(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaDream>('POST',
           '/v1/dreams/${SdkUtils.pathSegment('dream_id', dreamId)}'
-'/cancel?beta=true',
+              '/cancel?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -323,7 +312,6 @@ Future<BetaDream> cancelBetaDreams(ClientConfig config,
       .data;
 }
 
-
 /// Archives a Dream, changing its archived state without deleting the job. Identify the job with `dream_id` to archive
 /// it. The response returns the Dream object with its current details.
 ///
@@ -340,7 +328,7 @@ Future<BetaDream> archiveBetaDreams(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaDream>('POST',
           '/v1/dreams/${SdkUtils.pathSegment('dream_id', dreamId)}'
-'/archive?beta=true',
+              '/archive?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,

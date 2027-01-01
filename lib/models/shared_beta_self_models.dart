@@ -3,7 +3,6 @@
 
 part of 'shared_beta_self.dart';
 
-// shared_beta_self domain models
 /// Configuration for self-hosted environments.
 class BetaSelfHostedConfig implements SdkJsonModel {
   /// Environment type

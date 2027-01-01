@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Environment variable credential details. The secret value is never returned.
 class BetaManagedAgentsEnvironmentVariableAuthResponse implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsEnvironmentVariableAuthResponseType type;
   /// Name of the environment variable.
   final String secretName;

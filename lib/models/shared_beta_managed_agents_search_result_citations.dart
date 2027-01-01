@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Citation settings for a search result.
 class BetaManagedAgentsSearchResultCitations implements SdkJsonModel {
   /// Whether citations are enabled for this search result.

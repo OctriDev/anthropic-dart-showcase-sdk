@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Evaluation state for a single outcome defined via a `define_outcome` event.
 class BetaManagedAgentsOutcomeEvaluationResource implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsOutcomeEvaluationResourceType type;
   /// Server-generated outc_ ID for this outcome.
   final String outcomeId;

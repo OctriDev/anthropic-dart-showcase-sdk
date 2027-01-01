@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Image content specified directly as base64 data or as a reference via a URL.
 class BetaManagedAgentsImageBlock implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsImageBlockType type;
   /// The source of the image data.
   final BetaManagedAgentsImageSource source;

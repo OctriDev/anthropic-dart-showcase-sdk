@@ -3,7 +3,6 @@
 
 part of 'shared_beta_thinking.dart';
 
-// shared_beta_thinking domain models
 /// Controls for block binding: what happens when a thinking block this
 /// request sends back fails the conversation check. Every field is optional;
 /// an empty object means every default.

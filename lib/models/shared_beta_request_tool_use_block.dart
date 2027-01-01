@@ -3,7 +3,6 @@
 
 part of 'shared_beta_request_tool.dart';
 
-// shared_beta_request_tool domain models
 sealed class BetaRequestToolUseBlockCacheControl extends SdkUnion {
   const BetaRequestToolUseBlockCacheControl();
   factory BetaRequestToolUseBlockCacheControl.fromJson(Object? json) {
@@ -47,21 +46,15 @@ final class BetaRequestToolUseBlockToolsetNameString extends BetaRequestToolUseB
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaRequestToolUseBlock` API schema.
 class BetaRequestToolUseBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
-  /// Optional API value serialized in the `caller` wire field.
   final BetaRequestToolUseBlockCaller? caller;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
-  /// Required object value serialized in the `input` wire field.
   final Map<String, Object?> input;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
   /// For a toolset member tool_use, the toolset family this member belongs to.
   final String? toolsetName;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestToolUseBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

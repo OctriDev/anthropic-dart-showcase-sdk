@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsDeploymentUserDefineOutcomeEventMaxIterations extends SdkUnion {
   const BetaManagedAgentsDeploymentUserDefineOutcomeEventMaxIterations();
   factory BetaManagedAgentsDeploymentUserDefineOutcomeEventMaxIterations.fromJson(Object? json) {
@@ -21,7 +20,6 @@ final class BetaManagedAgentsDeploymentUserDefineOutcomeEventMaxIterationsInt
 
 /// An outcome the agent should work toward. The agent begins work on receipt.
 class BetaManagedAgentsDeploymentUserDefineOutcomeEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsDeploymentUserDefineOutcomeEventType type;
   /// What the agent should produce. This is the task specification.
   final String description;

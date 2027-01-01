@@ -3,8 +3,6 @@
 
 part of 'complete.dart';
 
-// complete domain models
-/// Typed representation of the `CompletionRequest` API schema.
 class CompletionRequest implements SdkJsonModel {
   /// The model that will complete your prompt.
   /// See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
@@ -123,7 +121,6 @@ class CompletionRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `CompletionResponse` API schema.
 class CompletionResponse implements SdkJsonModel {
   /// The resulting completion up to and excluding the stop sequences.
   final String completion;

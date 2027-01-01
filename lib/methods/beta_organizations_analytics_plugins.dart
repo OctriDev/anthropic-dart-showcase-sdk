@@ -122,8 +122,6 @@ Future<BetaAnalyticsPluginsResponse>
       .data;
 }
 
-
-
 /// Get per-plugin install + invocation usage for a given day, with pagination. Returns plugin usage metrics for the
 /// organization across Cowork and Claude Code, sorted by plugin name. The `plugin_name` value `third-party` is an
 /// aggregate bucket, not a plugin: it collects plugin activity, from either surface, for which the reporting client did

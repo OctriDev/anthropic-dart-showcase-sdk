@@ -3,13 +3,11 @@
 
 part of 'memories.dart';
 
-// memories domain models
 /// Optimistic-concurrency precondition: the update applies only if the memory's stored `content_sha256` equals the
 /// supplied value. On mismatch, the request returns `memory_precondition_failed_error` (HTTP 409); re-read the memory
 /// and retry against the fresh state. If the precondition fails but the stored state already exactly matches the
 /// requested `content` and `path`, the server returns 200 instead of 409.
 class BetaManagedAgentsContentSha256Precondition implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsContentSha256PreconditionType type;
   /// Expected `content_sha256` of the stored memory (64 lowercase hexadecimal characters). Typically the
   /// `content_sha256` returned by a prior read or list call. Because the server applies no content normalization,
@@ -51,7 +49,6 @@ class BetaManagedAgentsContentSha256Precondition implements SdkJsonModel {
 /// listable via List memory versions while they are retained (each version is kept for at least the version retention
 /// period after it was written, unless the store itself is deleted).
 class BetaManagedAgentsDeletedMemory implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsDeletedMemoryType type;
   /// ID of the deleted memory (a `mem_...` value).
   final String id;

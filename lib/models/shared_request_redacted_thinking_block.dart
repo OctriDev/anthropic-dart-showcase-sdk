@@ -3,13 +3,10 @@
 
 part of 'shared_request.dart';
 
-// shared_request domain models
-/// Typed representation of the `RequestRedactedThinkingBlock` API schema.
 class RequestRedactedThinkingBlock implements SdkJsonModel {
   /// The `data` value of this redacted thinking block, exactly as returned by the API in a previous response. Opaque
   /// and encrypted; pass it back unchanged.
   final String data;
-  /// Required `string` value serialized in the `type` wire field.
   final RequestRedactedThinkingBlockType type;
 
   const RequestRedactedThinkingBlock({required this.data, required this.type});

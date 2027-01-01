@@ -3,14 +3,10 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A custom tool as returned in API responses.
 class BetaManagedAgentsCustomTool implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsCustomToolType type;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `description` wire field.
   final String description;
   /// JSON Schema for custom tool input parameters.
   final BetaManagedAgentsCustomToolInputSchema inputSchema;

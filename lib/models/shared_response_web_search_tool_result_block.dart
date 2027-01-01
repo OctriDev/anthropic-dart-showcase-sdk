@@ -3,16 +3,10 @@
 
 part of 'shared_response_web.dart';
 
-// shared_response_web domain models
-/// Typed representation of the `ResponseWebSearchToolResultBlock` API schema.
 class ResponseWebSearchToolResultBlock implements SdkJsonModel {
-  /// Required API value serialized in the `caller` wire field.
   final ResponseWebSearchToolResultBlockCaller caller;
-  /// Required API value serialized in the `content` wire field.
   final ResponseWebSearchToolResultBlockContent content;
-  /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseWebSearchToolResultBlockType type;
 
   const ResponseWebSearchToolResultBlock({

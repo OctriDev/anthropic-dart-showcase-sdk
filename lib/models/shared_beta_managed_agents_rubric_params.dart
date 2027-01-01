@@ -3,30 +3,16 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsRubricParams extends SdkUnion {
   const BetaManagedAgentsRubricParams();
   factory BetaManagedAgentsRubricParams.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsFileRubricParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRubricParamsFile(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsTextRubricParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRubricParamsText(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsRubricParams>(json, [
+        () => BetaManagedAgentsRubricParamsFile(BetaManagedAgentsFileRubricParams.fromJson(json)),
+        () => BetaManagedAgentsRubricParamsText(BetaManagedAgentsTextRubricParams.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsRubricParamsFile(
-        BetaManagedAgentsFileRubricParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsRubricParamsText(
-        BetaManagedAgentsTextRubricParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (json is Map<String, dynamic> && json["type"] is String && !const {"file", "text"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsRubricParams(json);
     }

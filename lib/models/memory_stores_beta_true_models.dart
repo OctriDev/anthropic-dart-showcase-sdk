@@ -3,7 +3,6 @@
 
 part of 'memory_stores_beta_true.dart';
 
-// memory_stores_beta_true domain models
 /// Request parameters for creating a `memory_store`.
 class BetaManagedAgentsCreateMemoryStoreRequest implements SdkJsonModel {
   /// Human-readable name for the store. Required; 1–255 characters; no control characters. The mount-path slug under

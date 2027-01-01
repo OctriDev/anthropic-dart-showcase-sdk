@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once
 /// as exhausted when the retry budget runs out.
 class BetaManagedAgentsRetryStatusRetrying implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsRetryStatusRetryingType type;
 
   const BetaManagedAgentsRetryStatusRetrying({required this.type});

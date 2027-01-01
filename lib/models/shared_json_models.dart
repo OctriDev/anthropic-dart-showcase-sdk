@@ -3,12 +3,9 @@
 
 part of 'shared_json.dart';
 
-// shared_json domain models
-/// Typed representation of the `JsonOutputFormat` API schema.
 class JsonOutputFormat implements SdkJsonModel {
   /// The JSON schema of the format
   final Map<String, Object?> schema;
-  /// Required `string` value serialized in the `type` wire field.
   final JsonOutputFormatType type;
 
   const JsonOutputFormat({required this.schema, required this.type});

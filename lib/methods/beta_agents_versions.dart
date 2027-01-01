@@ -27,7 +27,7 @@ Future<BetaManagedAgentsListAgentVersions>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsListAgentVersions>('GET',
           '/v1/agents/${SdkUtils.pathSegment('agent_id', agentId)}'
-'/versions?beta=true',
+              '/versions?beta=true',
           config: config,
           query: {'limit': limit, 'page': page},
           extraHeaders: SdkUtils.serializeHeaders({
@@ -56,8 +56,6 @@ Future<BetaManagedAgentsListAgentVersions>
           }))
       .data;
 }
-
-
 
 /// Lists the versions recorded for a specific agent. Use `page` to continue from a previous response and `limit` to
 /// control the page size; the response provides a `next_page` cursor when more versions are available.

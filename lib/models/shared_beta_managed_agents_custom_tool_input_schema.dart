@@ -3,14 +3,10 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// JSON Schema for custom tool input parameters.
 class BetaManagedAgentsCustomToolInputSchema implements SdkJsonModel {
-  /// Optional object value serialized in the `properties` wire field.
   final Map<String, Object?>? properties;
-  /// Optional array value serialized in the `required` wire field.
   final List<String>? required_;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaManagedAgentsCustomToolInputSchemaType type;
   final Map<String, dynamic> additionalProperties;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.

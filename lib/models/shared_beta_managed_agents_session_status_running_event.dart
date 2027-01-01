@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Indicates the session is actively running and the agent is working.
 class BetaManagedAgentsSessionStatusRunningEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionStatusRunningEventType type;
   /// Unique identifier for this event.
   final String id;

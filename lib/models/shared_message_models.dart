@@ -3,8 +3,6 @@
 
 part of 'shared_message.dart';
 
-// shared_message domain models
-/// Typed representation of the `Message` API schema.
 class Message implements SdkJsonModel {
   /// Unique object identifier.
   /// The format and length of IDs may change over time.
@@ -198,7 +196,6 @@ final class MessageBatchEndedAtString extends MessageBatchEndedAt {
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `MessageBatch` API schema.
 class MessageBatch implements SdkJsonModel {
   /// RFC 3339 datetime string representing the time at which the Message Batch was archived and its results became
   /// unavailable.

@@ -3,10 +3,7 @@
 
 part of 'shared_beta_thinking.dart';
 
-// shared_beta_thinking domain models
-/// Typed representation of the `BetaThinkingConfigDisabled` API schema.
 class BetaThinkingConfigDisabled implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaThinkingConfigDisabledType type;
 
   const BetaThinkingConfigDisabled({required this.type});

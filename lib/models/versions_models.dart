@@ -3,8 +3,6 @@
 
 part of 'versions.dart';
 
-// versions domain models
-/// Typed representation of the `BetaDeletedSkillVersion` API schema.
 class BetaDeletedSkillVersion implements SdkJsonModel {
   /// Unique identifier for this Skill Version. The id addresses the version in
   /// paths and pins it in references.
@@ -40,7 +38,6 @@ class BetaDeletedSkillVersion implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `Body_create_skill_version_v1_skills__skill_id__versions_post` API schema.
 class BodyCreateSkillVersionV1SkillsSkillIdVersionsPost implements SdkJsonModel {
   /// Files to upload for the skill.
   /// All files must be in the same top-level directory and must include a SKILL.md file at the root of that directory.
@@ -70,7 +67,6 @@ class BodyCreateSkillVersionV1SkillsSkillIdVersionsPost implements SdkJsonModel 
   };
 }
 
-/// Typed representation of the `DeletedSkillVersion` API schema.
 class DeletedSkillVersion implements SdkJsonModel {
   /// Unique identifier for this Skill Version. The id addresses the version in
   /// paths and pins it in references.
@@ -103,7 +99,6 @@ class DeletedSkillVersion implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ListSkillVersionsResponse` API schema.
 class ListSkillVersionsResponse implements SdkJsonModel {
   /// List of skills.
   final List<SkillVersion> data;
@@ -139,7 +134,6 @@ class ListSkillVersionsResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SkillVersion` API schema.
 class SkillVersion implements SdkJsonModel {
   /// ISO 8601 timestamp of when the skill was created.
   final String createdAt;

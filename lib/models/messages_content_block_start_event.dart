@@ -3,14 +3,9 @@
 
 part of 'messages.dart';
 
-// messages domain models
-/// Typed representation of the `ContentBlockStartEvent` API schema.
 class ContentBlockStartEvent implements SdkJsonModel {
-  /// Required API value serialized in the `content_block` wire field.
   final ContentBlockStartEventContentBlock contentBlock;
-  /// Required `integer` value serialized in the `index` wire field.
   final int index;
-  /// Required `string` value serialized in the `type` wire field.
   final ContentBlockStartEventType type;
 
   const ContentBlockStartEvent({required this.contentBlock, required this.index, required this.type});

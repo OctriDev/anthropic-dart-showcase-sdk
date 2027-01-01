@@ -3,7 +3,6 @@
 
 part of 'shared_computer.dart';
 
-// shared_computer domain models
 sealed class ComputerToolset20260801CacheControl extends SdkUnion {
   const ComputerToolset20260801CacheControl();
   factory ComputerToolset20260801CacheControl.fromJson(Object? json) {
@@ -45,7 +44,6 @@ class ComputerToolset20260801 implements SdkJsonModel {
   /// Sparse per-member overrides, keyed by member name. Absent, null, and {} are equivalent; a member's defaults apply
   /// wherever its key is absent.
   final ComputerToolsetConfigs? configs;
-  /// Required `string` value serialized in the `type` wire field.
   final ComputerToolset20260801Type type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

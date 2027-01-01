@@ -3,14 +3,9 @@
 
 part of 'shared_beta_base64.dart';
 
-// shared_beta_base64 domain models
-/// Typed representation of the `BetaBase64ImageSource` API schema.
 class BetaBase64ImageSource implements SdkJsonModel {
-  /// Required `byte`-formatted value serialized in the `data` wire field.
   final List<int> data;
-  /// Required enumerated value serialized in the `media_type` wire field.
   final BetaBase64ImageSourceMediaType mediaType;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaBase64ImageSourceType type;
 
   const BetaBase64ImageSource({required this.data, required this.mediaType, required this.type});
@@ -51,13 +46,9 @@ class BetaBase64ImageSource implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaBase64PDFSource` API schema.
 class BetaBase64PDFSource implements SdkJsonModel {
-  /// Required `byte`-formatted value serialized in the `data` wire field.
   final List<int> data;
-  /// Required `string` value serialized in the `media_type` wire field.
   final BetaBase64PDFSourceMediaType mediaType;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaBase64PDFSourceType type;
 
   const BetaBase64PDFSource({required this.data, required this.mediaType, required this.type});

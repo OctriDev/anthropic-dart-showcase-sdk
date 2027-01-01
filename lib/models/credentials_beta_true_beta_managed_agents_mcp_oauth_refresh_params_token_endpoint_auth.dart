@@ -3,45 +3,23 @@
 
 part of 'credentials_beta_true.dart';
 
-// credentials_beta_true domain models
 sealed class BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth extends SdkUnion {
   const BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth();
   factory BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsTokenEndpointAuthNoneParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuthNoneParam(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsTokenEndpointAuthBasicParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuthBasicParam(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsTokenEndpointAuthPostParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuthPostParam(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth>(json, [
+        () => BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuthNoneParam(
+          BetaManagedAgentsTokenEndpointAuthNoneParam.fromJson(json)
+        ),
+        () => BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuthBasicParam(
+          BetaManagedAgentsTokenEndpointAuthBasicParam.fromJson(json)
+        ),
+        () => BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuthPostParam(
+          BetaManagedAgentsTokenEndpointAuthPostParam.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuthNoneParam(
-        BetaManagedAgentsTokenEndpointAuthNoneParam.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuthBasicParam(
-        BetaManagedAgentsTokenEndpointAuthBasicParam.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuthPostParam(
-        BetaManagedAgentsTokenEndpointAuthPostParam.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "none",

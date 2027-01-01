@@ -3,7 +3,6 @@
 
 part of 'shared_beta_tool.dart';
 
-// shared_beta_tool domain models
 /// The model will use the specified tool with `tool_choice.name`.
 class BetaToolChoiceTool implements SdkJsonModel {
   /// Whether to disable parallel tool use.
@@ -11,7 +10,6 @@ class BetaToolChoiceTool implements SdkJsonModel {
   final bool? disableParallelToolUse;
   /// The name of the tool to use.
   final String name;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaToolChoiceToolType type;
 
   const BetaToolChoiceTool({this.disableParallelToolUse, required this.name, required this.type});

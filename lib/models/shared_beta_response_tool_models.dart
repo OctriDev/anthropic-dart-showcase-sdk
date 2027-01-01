@@ -3,12 +3,8 @@
 
 part of 'shared_beta_response_tool.dart';
 
-// shared_beta_response_tool domain models
-/// Typed representation of the `BetaResponseToolReferenceBlock` API schema.
 class BetaResponseToolReferenceBlock implements SdkJsonModel {
-  /// Required `string` value serialized in the `tool_name` wire field.
   final String toolName;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseToolReferenceBlockType type;
 
   const BetaResponseToolReferenceBlock({required this.toolName, required this.type});
@@ -42,13 +38,9 @@ class BetaResponseToolReferenceBlock implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaResponseToolSearchToolResultBlock` API schema.
 class BetaResponseToolSearchToolResultBlock implements SdkJsonModel {
-  /// Required API value serialized in the `content` wire field.
   final BetaResponseToolSearchToolResultBlockContent content;
-  /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseToolSearchToolResultBlockType type;
 
   const BetaResponseToolSearchToolResultBlock({required this.content, required this.toolUseId, required this.type});
@@ -97,27 +89,14 @@ sealed class BetaResponseToolSearchToolResultBlockContent extends SdkUnion {
   const BetaResponseToolSearchToolResultBlockContent();
   factory BetaResponseToolSearchToolResultBlockContent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaResponseToolSearchToolResultError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseToolSearchToolResultBlockContentError(value); }
-      } catch (_) {}
-      try {
-        final value = BetaResponseToolSearchToolSearchResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaResponseToolSearchToolResultBlockContentBetaResponseToolSearchToolSearchResultBlock(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaResponseToolSearchToolResultBlockContent>(json, [
+        () => BetaResponseToolSearchToolResultBlockContentError(BetaResponseToolSearchToolResultError.fromJson(json)),
+        () => BetaResponseToolSearchToolResultBlockContentBetaResponseToolSearchToolSearchResultBlock(
+          BetaResponseToolSearchToolSearchResultBlock.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaResponseToolSearchToolResultBlockContentError(
-        BetaResponseToolSearchToolResultError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaResponseToolSearchToolResultBlockContentBetaResponseToolSearchToolSearchResultBlock(
-        BetaResponseToolSearchToolSearchResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "tool_search_tool_result_error",
@@ -151,13 +130,9 @@ final class UnknownBetaResponseToolSearchToolResultBlockContent extends BetaResp
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaResponseToolSearchToolResultError` API schema.
 class BetaResponseToolSearchToolResultError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `error_code` wire field.
   final BetaToolSearchToolResultErrorCode errorCode;
-  /// Required `string` value serialized in the `error_message` wire field.
   final String? errorMessage;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseToolSearchToolResultErrorType type;
 
   const BetaResponseToolSearchToolResultError({
@@ -203,11 +178,8 @@ class BetaResponseToolSearchToolResultError implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaResponseToolSearchToolSearchResultBlock` API schema.
 class BetaResponseToolSearchToolSearchResultBlock implements SdkJsonModel {
-  /// Required array value serialized in the `tool_references` wire field.
   final List<BetaResponseToolReferenceBlock> toolReferences;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseToolSearchToolSearchResultBlockType type;
 
   const BetaResponseToolSearchToolSearchResultBlock({required this.toolReferences, required this.type});
@@ -263,19 +235,13 @@ final class BetaResponseToolUseBlockToolsetNameString extends BetaResponseToolUs
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaResponseToolUseBlock` API schema.
 class BetaResponseToolUseBlock implements SdkJsonModel {
-  /// Optional API value serialized in the `caller` wire field.
   final BetaResponseToolUseBlockCaller? caller;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
-  /// Required object value serialized in the `input` wire field.
   final Map<String, Object?> input;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
   /// For a toolset member tool_use, the toolset family.
   final String? toolsetName;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseToolUseBlockType type;
 
   const BetaResponseToolUseBlock({
@@ -344,32 +310,13 @@ sealed class BetaResponseToolUseBlockCaller extends SdkUnion {
   const BetaResponseToolUseBlockCaller();
   factory BetaResponseToolUseBlockCaller.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaDirectCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseToolUseBlockCallerDirect(value); }
-      } catch (_) {}
-      try {
-        final value = BetaServerToolCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseToolUseBlockCallerServer(value); }
-      } catch (_) {}
-      try {
-        final value = BetaServerToolCaller20260120.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaResponseToolUseBlockCallerServerCaller20260120(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaResponseToolUseBlockCaller>(json, [
+        () => BetaResponseToolUseBlockCallerDirect(BetaDirectCaller.fromJson(json)),
+        () => BetaResponseToolUseBlockCallerServer(BetaServerToolCaller.fromJson(json)),
+        () => BetaResponseToolUseBlockCallerServerCaller20260120(BetaServerToolCaller20260120.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaResponseToolUseBlockCallerDirect(BetaDirectCaller.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaResponseToolUseBlockCallerServer(BetaServerToolCaller.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaResponseToolUseBlockCallerServerCaller20260120(
-        BetaServerToolCaller20260120.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "code_execution_20250825",

@@ -3,8 +3,6 @@
 
 part of 'shared_beta_data.dart';
 
-// shared_beta_data domain models
-/// Typed representation of the `BetaDataResidency` API schema.
 class BetaDataResidency implements SdkJsonModel {
   /// Permitted inference geo values. 'unrestricted' means all geos are allowed.
   final BetaDataResidencyAllowedInferenceGeos allowedInferenceGeos;

@@ -3,43 +3,21 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsCredentialAuth extends SdkUnion {
   const BetaManagedAgentsCredentialAuth();
   factory BetaManagedAgentsCredentialAuth.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsMcpOauthAuthResponse.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsCredentialAuthMcpOauthResponse(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsStaticBearerAuthResponse.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsCredentialAuthStaticBearerResponse(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsEnvironmentVariableAuthResponse.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsCredentialAuthEnvironmentVariableResponse(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsCredentialAuth>(json, [
+        () => BetaManagedAgentsCredentialAuthMcpOauthResponse(BetaManagedAgentsMcpOauthAuthResponse.fromJson(json)),
+        () => BetaManagedAgentsCredentialAuthStaticBearerResponse(
+          BetaManagedAgentsStaticBearerAuthResponse.fromJson(json)
+        ),
+        () => BetaManagedAgentsCredentialAuthEnvironmentVariableResponse(
+          BetaManagedAgentsEnvironmentVariableAuthResponse.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsCredentialAuthMcpOauthResponse(
-        BetaManagedAgentsMcpOauthAuthResponse.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsCredentialAuthStaticBearerResponse(
-        BetaManagedAgentsStaticBearerAuthResponse.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsCredentialAuthEnvironmentVariableResponse(
-        BetaManagedAgentsEnvironmentVariableAuthResponse.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "mcp_oauth",

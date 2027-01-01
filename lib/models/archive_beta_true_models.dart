@@ -3,7 +3,6 @@
 
 part of 'archive_beta_true.dart';
 
-// archive_beta_true domain models
 sealed class BetaManagedAgentsArchiveMemoryStoreResponse extends SdkUnion {
   const BetaManagedAgentsArchiveMemoryStoreResponse();
   factory BetaManagedAgentsArchiveMemoryStoreResponse.fromJson(Object? json) {

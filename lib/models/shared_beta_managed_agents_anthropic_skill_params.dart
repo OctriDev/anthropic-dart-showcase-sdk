@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsAnthropicSkillParamsVersion extends SdkUnion {
   const BetaManagedAgentsAnthropicSkillParamsVersion();
   factory BetaManagedAgentsAnthropicSkillParamsVersion.fromJson(Object? json) {
@@ -20,7 +19,6 @@ final class BetaManagedAgentsAnthropicSkillParamsVersionString extends BetaManag
 
 /// An Anthropic-managed skill.
 class BetaManagedAgentsAnthropicSkillParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsAnthropicSkillParamsType type;
   /// Identifier of the Anthropic skill (e.g., "xlsx").
   final String skillId;

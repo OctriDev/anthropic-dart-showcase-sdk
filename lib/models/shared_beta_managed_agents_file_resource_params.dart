@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsFileResourceParamsMountPath extends SdkUnion {
   const BetaManagedAgentsFileResourceParamsMountPath();
   factory BetaManagedAgentsFileResourceParamsMountPath.fromJson(Object? json) {
@@ -20,7 +19,6 @@ final class BetaManagedAgentsFileResourceParamsMountPathString extends BetaManag
 
 /// Mount a file uploaded via the Files API into the session.
 class BetaManagedAgentsFileResourceParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsFileResourceParamsType type;
   /// ID of a previously uploaded file.
   final String fileId;

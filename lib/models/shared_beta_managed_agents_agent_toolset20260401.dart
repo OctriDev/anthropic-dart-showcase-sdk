@@ -3,14 +3,10 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
-/// Typed representation of the `BetaManagedAgentsAgentToolset20260401` API schema.
 class BetaManagedAgentsAgentToolset20260401 implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsAgentToolset20260401Type type;
   /// Resolved default configuration for agent tools.
   final BetaManagedAgentsAgentToolsetDefaultConfig defaultConfig;
-  /// Required array value serialized in the `configs` wire field.
   final List<BetaManagedAgentsAgentToolConfigUnion> configs;
 
   const BetaManagedAgentsAgentToolset20260401({required this.type, required this.defaultConfig, required this.configs});

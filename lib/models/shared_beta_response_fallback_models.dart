@@ -3,7 +3,6 @@
 
 part of 'shared_beta_response_fallback.dart';
 
-// shared_beta_response_fallback domain models
 /// Marks the point in `content` where one model's output gives way to the next.
 /// One block appears per hop where a preceding model actually ran this turn and
 /// declined. A turn where no preceding model ran and declined has no such
@@ -22,7 +21,6 @@ class BetaResponseFallbackBlock implements SdkJsonModel {
   final BetaResponseFallbackHopInfo to;
   /// What caused the `from` model to hand over at this hop.
   final BetaFallbackRefusalTrigger trigger;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseFallbackBlockType type;
 
   const BetaResponseFallbackBlock({required this.from, required this.to, required this.trigger, required this.type});

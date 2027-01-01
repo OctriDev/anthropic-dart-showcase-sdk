@@ -3,16 +3,12 @@
 
 part of 'shared_beta_response_document.dart';
 
-// shared_beta_response_document domain models
-/// Typed representation of the `BetaResponseDocumentBlock` API schema.
 class BetaResponseDocumentBlock implements SdkJsonModel {
   /// Citation configuration for the document
   final BetaResponseCitationsConfig? citations;
-  /// Required API value serialized in the `source` wire field.
   final BetaResponseDocumentBlockSource source;
   /// The title of the document
   final String? title;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseDocumentBlockType type;
 
   const BetaResponseDocumentBlock({
@@ -69,21 +65,12 @@ sealed class BetaResponseDocumentBlockSource extends SdkUnion {
   const BetaResponseDocumentBlockSource();
   factory BetaResponseDocumentBlockSource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaBase64PDFSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseDocumentBlockSourceBase64PDF(value); }
-      } catch (_) {}
-      try {
-        final value = BetaPlainTextSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseDocumentBlockSourcePlainText(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaResponseDocumentBlockSource>(json, [
+        () => BetaResponseDocumentBlockSourceBase64PDF(BetaBase64PDFSource.fromJson(json)),
+        () => BetaResponseDocumentBlockSourcePlainText(BetaPlainTextSource.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaResponseDocumentBlockSourceBase64PDF(BetaBase64PDFSource.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaResponseDocumentBlockSourcePlainText(BetaPlainTextSource.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (json is Map<String, dynamic> && json["type"] is String && !const {"base64", "text"}.contains(json["type"])) {
       return UnknownBetaResponseDocumentBlockSource(json);
     }

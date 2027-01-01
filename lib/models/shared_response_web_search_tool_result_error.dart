@@ -3,12 +3,8 @@
 
 part of 'shared_response_web.dart';
 
-// shared_response_web domain models
-/// Typed representation of the `ResponseWebSearchToolResultError` API schema.
 class ResponseWebSearchToolResultError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `error_code` wire field.
   final WebSearchToolResultErrorCode errorCode;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseWebSearchToolResultErrorType type;
 
   const ResponseWebSearchToolResultError({required this.errorCode, required this.type});

@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
 class BetaManagedAgentsRetryStatusExhausted implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsRetryStatusExhaustedType type;
 
   const BetaManagedAgentsRetryStatusExhausted({required this.type});

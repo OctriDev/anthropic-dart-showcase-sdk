@@ -3,7 +3,6 @@
 
 part of 'shared_beta_user.dart';
 
-// shared_beta_user domain models
 /// Scope selecting a single member of the organization.
 class BetaUserScope implements SdkJsonModel {
   /// Scope type. Always `user` for this scope.

@@ -3,12 +3,8 @@
 
 part of 'shared_response_bash.dart';
 
-// shared_response_bash domain models
-/// Typed representation of the `ResponseBashCodeExecutionOutputBlock` API schema.
 class ResponseBashCodeExecutionOutputBlock implements SdkJsonModel {
-  /// Required `string` value serialized in the `file_id` wire field.
   final String fileId;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseBashCodeExecutionOutputBlockType type;
 
   const ResponseBashCodeExecutionOutputBlock({required this.fileId, required this.type});
@@ -42,17 +38,11 @@ class ResponseBashCodeExecutionOutputBlock implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ResponseBashCodeExecutionResultBlock` API schema.
 class ResponseBashCodeExecutionResultBlock implements SdkJsonModel {
-  /// Required array value serialized in the `content` wire field.
   final List<ResponseBashCodeExecutionOutputBlock> content;
-  /// Required `integer` value serialized in the `return_code` wire field.
   final int returnCode;
-  /// Required `string` value serialized in the `stderr` wire field.
   final String stderr;
-  /// Required `string` value serialized in the `stdout` wire field.
   final String stdout;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseBashCodeExecutionResultBlockType type;
 
   const ResponseBashCodeExecutionResultBlock({
@@ -112,13 +102,9 @@ class ResponseBashCodeExecutionResultBlock implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ResponseBashCodeExecutionToolResultBlock` API schema.
 class ResponseBashCodeExecutionToolResultBlock implements SdkJsonModel {
-  /// Required API value serialized in the `content` wire field.
   final ResponseBashCodeExecutionToolResultBlockContent content;
-  /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseBashCodeExecutionToolResultBlockType type;
 
   const ResponseBashCodeExecutionToolResultBlock({required this.content, required this.toolUseId, required this.type});
@@ -167,29 +153,16 @@ sealed class ResponseBashCodeExecutionToolResultBlockContent extends SdkUnion {
   const ResponseBashCodeExecutionToolResultBlockContent();
   factory ResponseBashCodeExecutionToolResultBlockContent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ResponseBashCodeExecutionToolResultError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponseBashCodeExecutionToolResultBlockContentError(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ResponseBashCodeExecutionResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponseBashCodeExecutionToolResultBlockContentResponseBashCodeExecutionResultBlock(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<ResponseBashCodeExecutionToolResultBlockContent>(json, [
+        () => ResponseBashCodeExecutionToolResultBlockContentError(
+          ResponseBashCodeExecutionToolResultError.fromJson(json)
+        ),
+        () => ResponseBashCodeExecutionToolResultBlockContentResponseBashCodeExecutionResultBlock(
+          ResponseBashCodeExecutionResultBlock.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return ResponseBashCodeExecutionToolResultBlockContentError(
-        ResponseBashCodeExecutionToolResultError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ResponseBashCodeExecutionToolResultBlockContentResponseBashCodeExecutionResultBlock(
-        ResponseBashCodeExecutionResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "bash_code_execution_tool_result_error",
@@ -225,11 +198,8 @@ final class UnknownResponseBashCodeExecutionToolResultBlockContent
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `ResponseBashCodeExecutionToolResultError` API schema.
 class ResponseBashCodeExecutionToolResultError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `error_code` wire field.
   final BashCodeExecutionToolResultErrorCode errorCode;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseBashCodeExecutionToolResultErrorType type;
 
   const ResponseBashCodeExecutionToolResultError({required this.errorCode, required this.type});

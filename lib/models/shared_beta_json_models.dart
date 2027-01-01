@@ -3,12 +3,9 @@
 
 part of 'shared_beta_json.dart';
 
-// shared_beta_json domain models
-/// Typed representation of the `BetaJsonOutputFormat` API schema.
 class BetaJsonOutputFormat implements SdkJsonModel {
   /// The JSON schema of the format
   final Map<String, Object?> schema;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaJsonOutputFormatType type;
 
   const BetaJsonOutputFormat({required this.schema, required this.type});

@@ -3,7 +3,6 @@
 
 part of 'vaults_beta_true.dart';
 
-// vaults_beta_true domain models
 /// Request parameters for creating a vault.
 class BetaManagedAgentsCreateVaultRequest implements SdkJsonModel {
   /// Human-readable name for the vault. 1-255 characters.

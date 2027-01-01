@@ -3,12 +3,9 @@
 
 part of 'shared_beta_response.dart';
 
-// shared_beta_response domain models
 /// Response model for a file uploaded to the container.
 class BetaResponseContainerUploadBlock implements SdkJsonModel {
-  /// Required `string` value serialized in the `file_id` wire field.
   final String fileId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseContainerUploadBlockType type;
 
   const BetaResponseContainerUploadBlock({required this.fileId, required this.type});

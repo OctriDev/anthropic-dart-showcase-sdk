@@ -3,12 +3,8 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
-/// Typed representation of the `BetaNotFoundError` API schema.
 class BetaNotFoundError implements SdkJsonModel {
-  /// Required `string` value serialized in the `message` wire field.
   final String message;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaNotFoundErrorType type;
 
   const BetaNotFoundError({required this.message, required this.type});

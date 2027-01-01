@@ -3,8 +3,6 @@
 
 part of 'claude_code_beta_true.dart';
 
-// claude_code_beta_true domain models
-/// Typed representation of the `BetaModelBreakdown` API schema.
 class BetaModelBreakdown implements SdkJsonModel {
   /// Estimated cost for using this model
   final BetaEstimatedCost estimatedCost;

@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Token usage for a single model request.
 class BetaManagedAgentsSpanModelUsage implements SdkJsonModel {
   /// Input tokens consumed by this request.

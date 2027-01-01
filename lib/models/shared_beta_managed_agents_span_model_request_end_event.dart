@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Emitted when a model request completes.
 class BetaManagedAgentsSpanModelRequestEndEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSpanModelRequestEndEventType type;
   /// Unique identifier for this event.
   final String id;

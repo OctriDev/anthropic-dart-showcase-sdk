@@ -3,7 +3,6 @@
 
 part of 'count_tokens_beta_true.dart';
 
-// count_tokens_beta_true domain models
 sealed class BetaCountMessageTokensParamsCacheControl extends SdkUnion {
   const BetaCountMessageTokensParamsCacheControl();
   factory BetaCountMessageTokensParamsCacheControl.fromJson(Object? json) {
@@ -33,7 +32,6 @@ final class UnknownBetaCountMessageTokensParamsCacheControl extends BetaCountMes
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaCountMessageTokensParams` API schema.
 class BetaCountMessageTokensParams implements SdkJsonModel {
   /// Top-level cache control automatically applies a cache_control marker to the last cacheable block in the request.
   final BetaCacheControlEphemeral? cacheControl;

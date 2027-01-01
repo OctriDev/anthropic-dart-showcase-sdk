@@ -106,8 +106,6 @@ Future<BetaGetMessagesUsageReportResponse>
       .data;
 }
 
-
-
 /// Retrieves time-bucketed Messages usage data for the organization. Use `starting_at` and optionally `ending_at` to
 /// set the RFC 3339 time range, and use `group_by[]` or the filter parameters to narrow or group results. Follow the
 /// `next_page` cursor in each response to retrieve additional buckets.

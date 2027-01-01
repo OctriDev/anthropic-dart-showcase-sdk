@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Attribution for a write made by a human user through the Anthropic Console.
 class BetaManagedAgentsUserActor implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsUserActorType type;
   /// ID of the user who performed the write (a `user_...` value).
   final String userId;

@@ -3,12 +3,8 @@
 
 part of 'messages.dart';
 
-// messages domain models
-/// Typed representation of the `TextContentBlockDelta` API schema.
 class TextContentBlockDelta implements SdkJsonModel {
-  /// Required `string` value serialized in the `text` wire field.
   final String text;
-  /// Required `string` value serialized in the `type` wire field.
   final TextContentBlockDeltaType type;
 
   const TextContentBlockDelta({required this.text, required this.type});

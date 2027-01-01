@@ -3,7 +3,6 @@
 
 part of 'shared_beta_input.dart';
 
-// shared_beta_input domain models
 sealed class BetaInputMessageClearAt extends SdkUnion {
   const BetaInputMessageClearAt();
   factory BetaInputMessageClearAt.fromJson(Object? json) {
@@ -20,18 +19,14 @@ final class BetaInputMessageClearAtPresetModel extends BetaInputMessageClearAt {
   @override Object? toJson() => value.toJson();
 }
 
-/// Typed representation of the `BetaInputMessage` API schema.
 class BetaInputMessage implements SdkJsonModel {
   /// How long this system message's text stays in front of the model. `"never"` (the default) renders it on every
   /// request that includes it. `"next_user_message"` renders it only for the user turn it follows: once a later `role:
   /// "user"` message exists in `messages` the message stays in the array (send it unchanged) but is no longer shown to
   /// the model. Only permitted on `role: "system"` messages.
   final BetaInputMessageClearAtPreset? clearAt;
-  /// Required API value serialized in the `content` wire field.
   final BetaInputMessageContent content;
-  /// Optional API value serialized in the `output_config` wire field.
   final BetaSystemMessageOutputConfig? outputConfig;
-  /// Required enumerated value serialized in the `role` wire field.
   final BetaInputMessageRole role;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

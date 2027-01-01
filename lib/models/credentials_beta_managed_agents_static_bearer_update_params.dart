@@ -3,7 +3,6 @@
 
 part of 'credentials.dart';
 
-// credentials domain models
 sealed class BetaManagedAgentsStaticBearerUpdateParamsToken extends SdkUnion {
   const BetaManagedAgentsStaticBearerUpdateParamsToken();
   factory BetaManagedAgentsStaticBearerUpdateParamsToken.fromJson(Object? json) {
@@ -21,7 +20,6 @@ final class BetaManagedAgentsStaticBearerUpdateParamsTokenString
 
 /// Parameters for updating a static bearer token credential. The `mcp_server_url` is immutable.
 class BetaManagedAgentsStaticBearerUpdateParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsStaticBearerUpdateParamsType type;
   /// Updated static bearer token value.
   final String? token;

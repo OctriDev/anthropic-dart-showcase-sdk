@@ -3,44 +3,18 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsUserContentBlock extends SdkUnion {
   const BetaManagedAgentsUserContentBlock();
   factory BetaManagedAgentsUserContentBlock.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsTextBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsUserContentBlockText(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsImageBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsUserContentBlockImage(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsDocumentBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsUserContentBlockDocument(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsRedactedBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsUserContentBlockRedacted(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsUserContentBlock>(json, [
+        () => BetaManagedAgentsUserContentBlockText(BetaManagedAgentsTextBlock.fromJson(json)),
+        () => BetaManagedAgentsUserContentBlockImage(BetaManagedAgentsImageBlock.fromJson(json)),
+        () => BetaManagedAgentsUserContentBlockDocument(BetaManagedAgentsDocumentBlock.fromJson(json)),
+        () => BetaManagedAgentsUserContentBlockRedacted(BetaManagedAgentsRedactedBlock.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsUserContentBlockText(BetaManagedAgentsTextBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsUserContentBlockImage(BetaManagedAgentsImageBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsUserContentBlockDocument(
-        BetaManagedAgentsDocumentBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsUserContentBlockRedacted(
-        BetaManagedAgentsRedactedBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "text",

@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// The session encountered a terminal error and will transition to `terminated` state.
 class BetaManagedAgentsRetryStatusTerminal implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsRetryStatusTerminalType type;
 
   const BetaManagedAgentsRetryStatusTerminal({required this.type});

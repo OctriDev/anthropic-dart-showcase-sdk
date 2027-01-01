@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// The session create request was rejected with a non-retryable validation error.
 class BetaManagedAgentsSessionCreationRejectedRunError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionCreationRejectedRunErrorType type;
   /// Human-readable error description.
   final String message;

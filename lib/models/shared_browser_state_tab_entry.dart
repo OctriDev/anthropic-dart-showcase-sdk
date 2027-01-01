@@ -3,7 +3,6 @@
 
 part of 'shared_browser.dart';
 
-// shared_browser domain models
 /// One open browser tab reported in a `browser_state` block's `tabs`
 /// inventory.
 /// `tab_id` is the caller-assigned identifier for the tab; `title` and

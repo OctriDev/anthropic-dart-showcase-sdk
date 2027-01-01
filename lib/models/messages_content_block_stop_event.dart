@@ -3,12 +3,8 @@
 
 part of 'messages.dart';
 
-// messages domain models
-/// Typed representation of the `ContentBlockStopEvent` API schema.
 class ContentBlockStopEvent implements SdkJsonModel {
-  /// Required `integer` value serialized in the `index` wire field.
   final int index;
-  /// Required `string` value serialized in the `type` wire field.
   final ContentBlockStopEventType type;
 
   const ContentBlockStopEvent({required this.index, required this.type});

@@ -3,12 +3,9 @@
 
 part of 'external_keys.dart';
 
-// external_keys domain models
-/// Typed representation of the `BetaDeleteExternalKeyResponse` API schema.
 class BetaDeleteExternalKeyResponse implements SdkJsonModel {
   /// ID of the deleted External Key.
   final String id;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaDeleteExternalKeyResponseType type;
 
   const BetaDeleteExternalKeyResponse({required this.id, required this.type});
@@ -125,34 +122,13 @@ sealed class BetaExternalKeyUpdateParamsProviderConfig extends SdkUnion {
   const BetaExternalKeyUpdateParamsProviderConfig();
   factory BetaExternalKeyUpdateParamsProviderConfig.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaAwsExternalKeyConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaExternalKeyUpdateParamsProviderConfigAws(value); }
-      } catch (_) {}
-      try {
-        final value = BetaGcpExternalKeyConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaExternalKeyUpdateParamsProviderConfigGcp(value); }
-      } catch (_) {}
-      try {
-        final value = BetaAzureExternalKeyConfigParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaExternalKeyUpdateParamsProviderConfigAzure(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaExternalKeyUpdateParamsProviderConfig>(json, [
+        () => BetaExternalKeyUpdateParamsProviderConfigAws(BetaAwsExternalKeyConfig.fromJson(json)),
+        () => BetaExternalKeyUpdateParamsProviderConfigGcp(BetaGcpExternalKeyConfig.fromJson(json)),
+        () => BetaExternalKeyUpdateParamsProviderConfigAzure(BetaAzureExternalKeyConfigParams.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaExternalKeyUpdateParamsProviderConfigAws(
-        BetaAwsExternalKeyConfig.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaExternalKeyUpdateParamsProviderConfigGcp(
-        BetaGcpExternalKeyConfig.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaExternalKeyUpdateParamsProviderConfigAzure(
-        BetaAzureExternalKeyConfigParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {"aws", "azure", "gcp"}.contains(json["type"])
     ) {

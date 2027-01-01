@@ -46,8 +46,6 @@ Future<BetaRbacRoleList> listBetaOrganizationsRbacRoles(ClientConfig config,
       .data;
 }
 
-
-
 /// List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise organizations only.
 ///
 /// [limit] Number of items to return per page. Defaults to `20`. Ranges from
@@ -92,7 +90,6 @@ Stream<SdkPage<BetaRbacRoleList, BetaRbacRole>> listBetaOrganizationsRbacRolesPa
   }
 }
 
-
 /// Retrieve an RBAC Role by ID. The RBAC Roles API is available to Claude Enterprise organizations only.
 ///
 /// [roleId] ID of the RBAC Role.
@@ -100,7 +97,7 @@ Future<BetaRbacRole> retrieveBetaOrganizationsRbacRoles(ClientConfig config,
     {required String roleId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaRbacRole>('GET',
           '/v1/organizations/rbac_roles'
-'/${SdkUtils.pathSegment('role_id', roleId)}?beta=true',
+              '/${SdkUtils.pathSegment('role_id', roleId)}?beta=true',
           config: config,
           operationId: 'retrieveBetaOrganizationsRbacRoles',
           fromJsonRaw: (value) => BetaRbacRole.fromJson(value as Map<String, dynamic>),
@@ -126,7 +123,6 @@ Future<BetaRbacRole> retrieveBetaOrganizationsRbacRoles(ClientConfig config,
       .data;
 }
 
-
 /// List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude Enterprise organizations only.
 ///
 /// [roleId] ID of the RBAC Role.
@@ -145,7 +141,7 @@ Future<BetaRbacRolePermissionList>
 
   return (await sdkRequest<BetaRbacRolePermissionList>('GET',
           '/v1/organizations/rbac_roles'
-'/${SdkUtils.pathSegment('role_id', roleId)}/permissions?beta=true',
+              '/${SdkUtils.pathSegment('role_id', roleId)}/permissions?beta=true',
           config: config,
           query: {'limit': limit, 'page': page},
           operationId: 'permissionsBetaOrganizationsRbacRoles',
@@ -171,8 +167,6 @@ Future<BetaRbacRolePermissionList>
           }))
       .data;
 }
-
-
 
 /// List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude Enterprise organizations only.
 ///

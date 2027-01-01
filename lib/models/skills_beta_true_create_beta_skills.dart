@@ -3,8 +3,6 @@
 
 part of 'skills_beta_true.dart';
 
-// skills_beta_true domain models
-/// Typed representation of the `BetaBody_create_skill_v1_skills_post` API schema.
 class BetaBodyCreateSkillV1SkillsPost implements SdkJsonModel {
   /// Files to upload for the skill.
   /// All files must be in the same top-level directory and must include a SKILL.md file at the root of that directory.

@@ -29,7 +29,7 @@ Future<BetaManagedAgentsListSessionResources>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsListSessionResources>('GET',
           '/v1/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/resources?beta=true',
+              '/resources?beta=true',
           config: config,
           query: {'limit': limit, 'page': page},
           extraHeaders: SdkUtils.serializeHeaders({
@@ -58,8 +58,6 @@ Future<BetaManagedAgentsListSessionResources>
           }))
       .data;
 }
-
-
 
 /// Lists resources attached to a session, ordered by creation time. Use `page` to continue from a previous response's
 /// cursor; omit `limit` to return all resources, or set it to request a bounded page of up to 1000 resources.
@@ -132,7 +130,6 @@ Stream<SdkPage<BetaManagedAgentsListSessionResources, BetaManagedAgentsSessionRe
   }
 }
 
-
 /// Adds a previously uploaded file as a resource attached to a session. Provide the file's `file_id` and optionally set
 /// `mount_path`; if omitted, the file is mounted at `/mnt/session/uploads/&lt;file_id&gt;`.
 ///
@@ -151,7 +148,7 @@ Future<BetaManagedAgentsAddSessionResource>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsAddSessionResource>('POST',
           '/v1/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/resources?beta=true',
+              '/resources?beta=true',
           config: config,
           body: body,
           extraHeaders: SdkUtils.serializeHeaders({
@@ -181,7 +178,6 @@ Future<BetaManagedAgentsAddSessionResource>
       .data;
 }
 
-
 /// Retrieves a specific resource attached to a session. Use `session_id` and `resource_id` to identify the resource;
 /// the response may describe a file, a URL-based resource, or an attached memory store.
 ///
@@ -201,8 +197,8 @@ Future<BetaManagedAgentsGetSessionResource>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsGetSessionResource>('GET',
           '/v1/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/resources'
-'/${SdkUtils.pathSegment('resource_id', resourceId)}?beta=true',
+              '/resources'
+              '/${SdkUtils.pathSegment('resource_id', resourceId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -231,7 +227,6 @@ Future<BetaManagedAgentsGetSessionResource>
       .data;
 }
 
-
 /// Deletes a resource attached to a session. Use `session_id` and `resource_id` to identify the resource to remove; the
 /// response confirms deletion with the resource identifier.
 ///
@@ -251,8 +246,8 @@ Future<BetaManagedAgentsDeleteSessionResource>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsDeleteSessionResource>('DELETE',
           '/v1/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/resources'
-'/${SdkUtils.pathSegment('resource_id', resourceId)}?beta=true',
+              '/resources'
+              '/${SdkUtils.pathSegment('resource_id', resourceId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -281,7 +276,6 @@ Future<BetaManagedAgentsDeleteSessionResource>
       .data;
 }
 
-
 /// Updates the authorization token for a resource attached to an agent session. Supply the new `authorization_token`;
 /// token rotation is currently supported only for `github_repository` resources.
 ///
@@ -306,8 +300,8 @@ Future<BetaManagedAgentsUpdateSessionResource>
 
   return (await sdkRequest<BetaManagedAgentsUpdateSessionResource>('POST',
           '/v1/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/resources'
-'/${SdkUtils.pathSegment('resource_id', resourceId)}?beta=true',
+              '/resources'
+              '/${SdkUtils.pathSegment('resource_id', resourceId)}?beta=true',
           config: config,
           body: {'authorization_token': authorizationToken},
           extraHeaders: SdkUtils.serializeHeaders({

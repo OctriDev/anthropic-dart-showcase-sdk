@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A session thread hit a transient error and is retrying automatically. Emitted on the thread's own stream and
 /// cross-posted to the primary stream for child threads.
 class BetaManagedAgentsSessionThreadStatusRescheduledEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionThreadStatusRescheduledEventType type;
   /// Unique identifier for this event.
   final String id;

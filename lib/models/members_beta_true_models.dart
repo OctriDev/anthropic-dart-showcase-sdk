@@ -3,8 +3,6 @@
 
 part of 'members_beta_true.dart';
 
-// members_beta_true domain models
-/// Typed representation of the `BetaAddRbacGroupMemberParams` API schema.
 class BetaAddRbacGroupMemberParams implements SdkJsonModel {
   /// ID of the User.
   final String userId;
@@ -28,7 +26,6 @@ class BetaAddRbacGroupMemberParams implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaCreateWorkspaceMemberParams` API schema.
 class BetaCreateWorkspaceMemberParams implements SdkJsonModel {
   /// ID of the User.
   final String userId;
@@ -71,9 +68,7 @@ class BetaCreateWorkspaceMemberParams implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaListResponse_WorkspaceMemberSchema_` API schema.
 class BetaListResponseWorkspaceMemberSchema implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaWorkspaceMemberSchema> data;
   /// First ID in the `data` list. Can be used as the `before_id` for the previous page.
   final String? firstId;
@@ -128,7 +123,6 @@ class BetaListResponseWorkspaceMemberSchema implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaRbacGroupMember` API schema.
 class BetaRbacGroupMember implements SdkJsonModel {
   /// RFC 3339 timestamp of when the User was added to the RBAC Group.
   final String createdAt;
@@ -193,9 +187,7 @@ class BetaRbacGroupMember implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaRbacGroupMemberList` API schema.
 class BetaRbacGroupMemberList implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaRbacGroupMember> data;
   /// Indicates if there are more results in the requested page direction.
   final bool hasMore;

@@ -3,26 +3,16 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsRubric extends SdkUnion {
   const BetaManagedAgentsRubric();
   factory BetaManagedAgentsRubric.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsFileRubric.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRubricFile(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsTextRubric.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRubricText(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsRubric>(json, [
+        () => BetaManagedAgentsRubricFile(BetaManagedAgentsFileRubric.fromJson(json)),
+        () => BetaManagedAgentsRubricText(BetaManagedAgentsTextRubric.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsRubricFile(BetaManagedAgentsFileRubric.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsRubricText(BetaManagedAgentsTextRubric.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (json is Map<String, dynamic> && json["type"] is String && !const {"file", "text"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsRubric(json);
     }

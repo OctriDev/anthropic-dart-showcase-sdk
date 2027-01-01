@@ -3,37 +3,17 @@
 
 part of 'shared_request_web.dart';
 
-// shared_request_web domain models
 sealed class RequestWebFetchToolResultBlockCaller extends SdkUnion {
   const RequestWebFetchToolResultBlockCaller();
   factory RequestWebFetchToolResultBlockCaller.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = DirectCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestWebFetchToolResultBlockCallerDirect(value); }
-      } catch (_) {}
-      try {
-        final value = ServerToolCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestWebFetchToolResultBlockCallerServer(value); }
-      } catch (_) {}
-      try {
-        final value = ServerToolCaller20260120.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RequestWebFetchToolResultBlockCallerServerCaller20260120(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<RequestWebFetchToolResultBlockCaller>(json, [
+        () => RequestWebFetchToolResultBlockCallerDirect(DirectCaller.fromJson(json)),
+        () => RequestWebFetchToolResultBlockCallerServer(ServerToolCaller.fromJson(json)),
+        () => RequestWebFetchToolResultBlockCallerServerCaller20260120(ServerToolCaller20260120.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return RequestWebFetchToolResultBlockCallerDirect(DirectCaller.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return RequestWebFetchToolResultBlockCallerServer(ServerToolCaller.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return RequestWebFetchToolResultBlockCallerServerCaller20260120(
-        ServerToolCaller20260120.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "code_execution_20250825",

@@ -3,12 +3,8 @@
 
 part of 'shared_beta_request_tool.dart';
 
-// shared_beta_request_tool domain models
-/// Typed representation of the `BetaRequestToolSearchToolSearchResultBlock` API schema.
 class BetaRequestToolSearchToolSearchResultBlock implements SdkJsonModel {
-  /// Required array value serialized in the `tool_references` wire field.
   final List<BetaRequestToolReferenceBlock> toolReferences;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestToolSearchToolSearchResultBlockType type;
 
   const BetaRequestToolSearchToolSearchResultBlock({required this.toolReferences, required this.type});

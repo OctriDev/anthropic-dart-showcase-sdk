@@ -3,7 +3,6 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
 /// Unrestricted network access.
 class BetaUnrestrictedNetwork implements SdkJsonModel {
   /// Network policy type

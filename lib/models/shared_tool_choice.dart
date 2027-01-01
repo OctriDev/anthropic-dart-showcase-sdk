@@ -3,32 +3,18 @@
 
 part of 'shared_tool.dart';
 
-// shared_tool domain models
 sealed class ToolChoice extends SdkUnion {
   const ToolChoice();
   factory ToolChoice.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ToolChoiceAuto.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ToolChoiceAutoModel(value); }
-      } catch (_) {}
-      try {
-        final value = ToolChoiceAny.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ToolChoiceAnyModel(value); }
-      } catch (_) {}
-      try {
-        final value = ToolChoiceTool.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ToolChoiceToolChoiceTool(value); }
-      } catch (_) {}
-      try {
-        final value = ToolChoiceNone.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ToolChoiceNoneModel(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<ToolChoice>(json, [
+        () => ToolChoiceAutoModel(ToolChoiceAuto.fromJson(json)),
+        () => ToolChoiceAnyModel(ToolChoiceAny.fromJson(json)),
+        () => ToolChoiceToolChoiceTool(ToolChoiceTool.fromJson(json)),
+        () => ToolChoiceNoneModel(ToolChoiceNone.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return ToolChoiceAutoModel(ToolChoiceAuto.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ToolChoiceAnyModel(ToolChoiceAny.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ToolChoiceToolChoiceTool(ToolChoiceTool.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ToolChoiceNoneModel(ToolChoiceNone.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "any",

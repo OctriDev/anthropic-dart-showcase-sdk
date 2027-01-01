@@ -3,8 +3,6 @@
 
 part of 'shared_output.dart';
 
-// shared_output domain models
-/// Typed representation of the `OutputConfig` API schema.
 class OutputConfig implements SdkJsonModel {
   /// How much effort the model should put into its response. Higher effort levels may result in more thorough analysis
   /// but take longer.
@@ -39,7 +37,6 @@ class OutputConfig implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `OutputTokensDetails` API schema.
 class OutputTokensDetails implements SdkJsonModel {
   /// Number of output tokens the model generated as internal reasoning, including
   /// the thinking-block delimiter tokens.

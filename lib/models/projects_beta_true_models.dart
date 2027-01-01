@@ -3,7 +3,6 @@
 
 part of 'projects_beta_true.dart';
 
-// projects_beta_true domain models
 sealed class BetaAnalyticsProjectActivityCreatedAt extends SdkUnion {
   const BetaAnalyticsProjectActivityCreatedAt();
   factory BetaAnalyticsProjectActivityCreatedAt.fromJson(Object? json) {
@@ -149,7 +148,6 @@ class BetaAnalyticsProjectActivity implements SdkJsonModel {
 
 /// Response for GET /v1/organizations/analytics/apps/chat/projects.
 class BetaAnalyticsProjectsResponse implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaAnalyticsProjectActivity> data;
   /// Opaque cursor for the next page, or null if no more results
   final String? nextPage;

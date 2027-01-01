@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Indicates the session is recovering from an error state and is rescheduled for execution.
 class BetaManagedAgentsSessionStatusRescheduledEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionStatusRescheduledEventType type;
   /// Unique identifier for this event.
   final String id;

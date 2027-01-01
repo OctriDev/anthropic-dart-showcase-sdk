@@ -3,47 +3,19 @@
 
 part of 'messages.dart';
 
-// messages domain models
 sealed class ContentBlockDeltaEventDelta extends SdkUnion {
   const ContentBlockDeltaEventDelta();
   factory ContentBlockDeltaEventDelta.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = TextContentBlockDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockDeltaEventDeltaText(value); }
-      } catch (_) {}
-      try {
-        final value = InputJsonContentBlockDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockDeltaEventDeltaInputJson(value); }
-      } catch (_) {}
-      try {
-        final value = CitationsDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockDeltaEventDeltaCitations(value); }
-      } catch (_) {}
-      try {
-        final value = ThinkingContentBlockDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockDeltaEventDeltaThinking(value); }
-      } catch (_) {}
-      try {
-        final value = SignatureContentBlockDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockDeltaEventDeltaSignature(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<ContentBlockDeltaEventDelta>(json, [
+        () => ContentBlockDeltaEventDeltaText(TextContentBlockDelta.fromJson(json)),
+        () => ContentBlockDeltaEventDeltaInputJson(InputJsonContentBlockDelta.fromJson(json)),
+        () => ContentBlockDeltaEventDeltaCitations(CitationsDelta.fromJson(json)),
+        () => ContentBlockDeltaEventDeltaThinking(ThinkingContentBlockDelta.fromJson(json)),
+        () => ContentBlockDeltaEventDeltaSignature(SignatureContentBlockDelta.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return ContentBlockDeltaEventDeltaText(TextContentBlockDelta.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return ContentBlockDeltaEventDeltaInputJson(InputJsonContentBlockDelta.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return ContentBlockDeltaEventDeltaCitations(CitationsDelta.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return ContentBlockDeltaEventDeltaThinking(ThinkingContentBlockDelta.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return ContentBlockDeltaEventDeltaSignature(SignatureContentBlockDelta.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "citations_delta",

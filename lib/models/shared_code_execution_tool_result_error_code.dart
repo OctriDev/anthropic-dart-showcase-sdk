@@ -3,8 +3,6 @@
 
 part of 'shared_code.dart';
 
-// shared_code domain models
-/// Typed representation of the `CodeExecutionToolResultErrorCode` API schema.
 final class CodeExecutionToolResultErrorCode {
 
   final String value;

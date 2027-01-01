@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsWebFetchToolConfigParamsMaxContentTokens extends SdkUnion {
   const BetaManagedAgentsWebFetchToolConfigParamsMaxContentTokens();
   factory BetaManagedAgentsWebFetchToolConfigParamsMaxContentTokens.fromJson(Object? json) {
@@ -21,7 +20,6 @@ final class BetaManagedAgentsWebFetchToolConfigParamsMaxContentTokensInt
 
 /// Configuration override for the web_fetch tool.
 class BetaManagedAgentsWebFetchToolConfigParams implements SdkJsonModel {
-  /// Optional `string` value serialized in the `type` wire field.
   final BetaManagedAgentsWebFetchToolConfigParamsType? type;
   /// Must be "web_fetch".
   final BetaManagedAgentsWebFetchToolConfigParamsName name;

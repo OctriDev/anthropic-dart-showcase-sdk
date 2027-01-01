@@ -3,7 +3,6 @@
 
 part of 'usage_report_beta_true.dart';
 
-// usage_report_beta_true domain models
 sealed class BetaAnalyticsUsageBucketedResponseDataRefreshedAt extends SdkUnion {
   const BetaAnalyticsUsageBucketedResponseDataRefreshedAt();
   factory BetaAnalyticsUsageBucketedResponseDataRefreshedAt.fromJson(Object? json) {
@@ -19,7 +18,6 @@ final class BetaAnalyticsUsageBucketedResponseDataRefreshedAtString
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaAnalyticsUsageBucketedResponse` API schema.
 class BetaAnalyticsUsageBucketedResponse implements SdkJsonModel {
   /// Time buckets for this page, oldest first: one per `bucket_width` interval, including intervals with no data (their
   /// `results` list is empty). A page holds at most `limit` buckets.
@@ -110,7 +108,6 @@ final class BetaAnalyticsUsageBucketedResultSpeedPresetModel extends BetaAnalyti
   @override Object? toJson() => value.toJson();
 }
 
-/// Typed representation of the `BetaAnalyticsUsageBucketedResult` API schema.
 class BetaAnalyticsUsageBucketedResult implements SdkJsonModel {
   /// The number of input tokens for cache creation.
   final BetaCacheCreation cacheCreation;
@@ -274,7 +271,6 @@ class BetaAnalyticsUsageBucketedResult implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaAnalyticsUsageReportTimeBucket` API schema.
 class BetaAnalyticsUsageReportTimeBucket implements SdkJsonModel {
   /// End of the time bucket (exclusive) in RFC 3339 format.
   final String endingAt;

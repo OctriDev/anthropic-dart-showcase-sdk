@@ -3,12 +3,8 @@
 
 part of 'shared_beta_request_mcpserver.dart';
 
-// shared_beta_request_mcpserver domain models
-/// Typed representation of the `BetaRequestMCPServerToolConfiguration` API schema.
 class BetaRequestMCPServerToolConfiguration implements SdkJsonModel {
-  /// Optional array value serialized in the `allowed_tools` wire field.
   final List<String>? allowedTools;
-  /// Optional `boolean` value serialized in the `enabled` wire field.
   final bool? enabled;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -40,17 +36,11 @@ class BetaRequestMCPServerToolConfiguration implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaRequestMCPServerURLDefinition` API schema.
 class BetaRequestMCPServerURLDefinition implements SdkJsonModel {
-  /// Optional `string` value serialized in the `authorization_token` wire field.
   final String? authorizationToken;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Optional API value serialized in the `tool_configuration` wire field.
   final BetaRequestMCPServerToolConfiguration? toolConfiguration;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestMCPServerURLDefinitionType type;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

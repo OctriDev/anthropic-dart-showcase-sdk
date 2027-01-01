@@ -3,7 +3,6 @@
 
 part of 'service_accounts_beta_true.dart';
 
-// service_accounts_beta_true domain models
 sealed class BetaServiceAccountCreateParamsDescription extends SdkUnion {
   const BetaServiceAccountCreateParamsDescription();
   factory BetaServiceAccountCreateParamsDescription.fromJson(Object? json) {
@@ -18,7 +17,6 @@ final class BetaServiceAccountCreateParamsDescriptionString extends BetaServiceA
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaServiceAccountCreateParams` API schema.
 class BetaServiceAccountCreateParams implements SdkJsonModel {
   /// Optional free-text description.
   final String? description;
@@ -74,9 +72,7 @@ class BetaServiceAccountCreateParams implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaServiceAccountListResponse` API schema.
 class BetaServiceAccountListResponse implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaServiceAccount> data;
   /// Opaque cursor for the next page, or null if no more results.
   final String? nextPage;
@@ -109,7 +105,6 @@ class BetaServiceAccountListResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaServiceAccountWorkspaceMemberCreateParams` API schema.
 class BetaServiceAccountWorkspaceMemberCreateParams implements SdkJsonModel {
   /// Tagged service account ID to add.
   final String serviceAccountId;

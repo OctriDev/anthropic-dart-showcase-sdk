@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A deployment is a configured instance of an agent — it binds the agent to everything needed to run it autonomously:
 /// an environment, credentials, initial events, and an optional schedule.
 class BetaManagedAgentsDeployment implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsDeploymentType type;
   /// Unique identifier for this deployment.
   final String id;

@@ -3,7 +3,6 @@
 
 part of 'shared_beta_advisor.dart';
 
-// shared_beta_advisor domain models
 /// Token usage for an advisor sub-inference iteration.
 class BetaAdvisorMessageIterationUsage implements SdkJsonModel {
   /// Breakdown of cached tokens by TTL
@@ -186,9 +185,7 @@ final class BetaAdvisorTool20260301MaxUsesInt extends BetaAdvisorTool20260301Max
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaAdvisorTool_20260301` API schema.
 class BetaAdvisorTool20260301 implements SdkJsonModel {
-  /// Optional array value serialized in the `allowed_callers` wire field.
   final List<BetaAllowedCaller>? allowedCallers;
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
@@ -214,7 +211,6 @@ class BetaAdvisorTool20260301 implements SdkJsonModel {
   final BetaAdvisorTool20260301Name name;
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaAdvisorTool20260301Type type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -316,7 +312,6 @@ class BetaAdvisorTool20260301 implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaAdvisorToolResultErrorCode` API schema.
 final class BetaAdvisorToolResultErrorCode {
 
   final String value;

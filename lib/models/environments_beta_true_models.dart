@@ -3,7 +3,6 @@
 
 part of 'environments_beta_true.dart';
 
-// environments_beta_true domain models
 /// Response when listing environments.
 /// This response model uses opaque cursor-based pagination. Use the `page`
 /// query parameter with the value from `next_page` to fetch the next page.
@@ -150,29 +149,12 @@ sealed class BetaPublicEnvironmentCreateRequestConfig extends SdkUnion {
   const BetaPublicEnvironmentCreateRequestConfig();
   factory BetaPublicEnvironmentCreateRequestConfig.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaCloudConfigParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaPublicEnvironmentCreateRequestConfigCloudParams(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaSelfHostedConfigParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaPublicEnvironmentCreateRequestConfigSelfHostedParams(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaPublicEnvironmentCreateRequestConfig>(json, [
+        () => BetaPublicEnvironmentCreateRequestConfigCloudParams(BetaCloudConfigParams.fromJson(json)),
+        () => BetaPublicEnvironmentCreateRequestConfigSelfHostedParams(BetaSelfHostedConfigParams.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaPublicEnvironmentCreateRequestConfigCloudParams(
-        BetaCloudConfigParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaPublicEnvironmentCreateRequestConfigSelfHostedParams(
-        BetaSelfHostedConfigParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {"cloud", "self_hosted"}.contains(json["type"])
     ) {

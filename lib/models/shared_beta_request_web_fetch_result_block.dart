@@ -3,14 +3,10 @@
 
 part of 'shared_beta_request_web.dart';
 
-// shared_beta_request_web domain models
-/// Typed representation of the `BetaRequestWebFetchResultBlock` API schema.
 class BetaRequestWebFetchResultBlock implements SdkJsonModel {
-  /// Required object value serialized in the `content` wire field.
   final BetaRequestDocumentBlock content;
   /// ISO 8601 timestamp when the content was retrieved
   final String? retrievedAt;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestWebFetchResultBlockType type;
   /// Fetched content URL
   final String url;

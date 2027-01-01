@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// The secret is substituted on any host the session's Environment network policy permits egress to.
 class BetaManagedAgentsUnrestrictedCredentialNetworkingResponse implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsUnrestrictedCredentialNetworkingResponseType type;
 
   const BetaManagedAgentsUnrestrictedCredentialNetworkingResponse({required this.type});

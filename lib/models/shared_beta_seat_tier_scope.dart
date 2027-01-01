@@ -3,12 +3,8 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
-/// Typed representation of the `BetaSeatTierScope` API schema.
 class BetaSeatTierScope implements SdkJsonModel {
-  /// Required `string` value serialized in the `seat_tier` wire field.
   final String seatTier;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaSeatTierScopeType type;
 
   const BetaSeatTierScope({required this.seatTier, required this.type});

@@ -3,7 +3,6 @@
 
 part of 'shared_create.dart';
 
-// shared_create domain models
 sealed class CreateMessageParamsContainer extends SdkUnion {
   const CreateMessageParamsContainer();
   factory CreateMessageParamsContainer.fromJson(Object? json) {

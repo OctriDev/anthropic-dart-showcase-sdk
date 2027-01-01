@@ -3,7 +3,6 @@
 
 part of 'credentials.dart';
 
-// credentials domain models
 sealed class BetaManagedAgentsMcpOauthUpdateParamsAccessToken extends SdkUnion {
   const BetaManagedAgentsMcpOauthUpdateParamsAccessToken();
   factory BetaManagedAgentsMcpOauthUpdateParamsAccessToken.fromJson(Object? json) {
@@ -21,11 +20,9 @@ final class BetaManagedAgentsMcpOauthUpdateParamsAccessTokenString
 
 /// Parameters for updating an MCP OAuth credential. The `mcp_server_url` is immutable.
 class BetaManagedAgentsMcpOauthUpdateParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMcpOauthUpdateParamsType type;
   /// Updated OAuth access token.
   final String? accessToken;
-  /// Optional API value serialized in the `expires_at` wire field.
   final String? expiresAt;
   /// Updated refresh token configuration.
   final BetaManagedAgentsMcpOauthRefreshUpdateParams? refresh;

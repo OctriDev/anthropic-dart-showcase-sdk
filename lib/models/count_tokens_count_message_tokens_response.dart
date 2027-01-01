@@ -3,8 +3,6 @@
 
 part of 'count_tokens.dart';
 
-// count_tokens domain models
-/// Typed representation of the `CountMessageTokensResponse` API schema.
 class CountMessageTokensResponse implements SdkJsonModel {
   /// The total number of tokens across the provided list of messages, system prompt, and tools.
   final int inputTokens;

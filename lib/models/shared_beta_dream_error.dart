@@ -3,12 +3,9 @@
 
 part of 'shared_beta_dream.dart';
 
-// shared_beta_dream domain models
 /// Failure detail for a Dream whose `status` is `failed`.
 class BetaDreamError implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final String type;
-  /// Required `string` value serialized in the `message` wire field.
   final String message;
 
   const BetaDreamError({required this.type, required this.message});

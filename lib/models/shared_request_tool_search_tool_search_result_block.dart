@@ -3,12 +3,8 @@
 
 part of 'shared_request_tool.dart';
 
-// shared_request_tool domain models
-/// Typed representation of the `RequestToolSearchToolSearchResultBlock` API schema.
 class RequestToolSearchToolSearchResultBlock implements SdkJsonModel {
-  /// Required array value serialized in the `tool_references` wire field.
   final List<RequestToolReferenceBlock> toolReferences;
-  /// Required `string` value serialized in the `type` wire field.
   final RequestToolSearchToolSearchResultBlockType type;
 
   const RequestToolSearchToolSearchResultBlock({required this.toolReferences, required this.type});

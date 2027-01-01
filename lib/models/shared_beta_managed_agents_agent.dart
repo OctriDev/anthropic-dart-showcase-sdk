@@ -3,30 +3,20 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A Managed Agents `agent`.
 class BetaManagedAgentsAgent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsAgentType type;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
   /// The agent's current version. Starts at 1 and increments when the agent is modified.
   final int version;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `description` wire field.
   final String? description;
   /// Model identifier and configuration.
   final BetaManagedAgentsModelConfig model;
-  /// Required `string` value serialized in the `system` wire field.
   final String? system;
-  /// Required array value serialized in the `tools` wire field.
   final List<BetaManagedAgentsAgentTool> tools;
-  /// Required array value serialized in the `mcp_servers` wire field.
   final List<BetaManagedAgentsMCPServer> mcpServers;
-  /// Required array value serialized in the `skills` wire field.
   final List<BetaManagedAgentsSkill> skills;
-  /// Required object value serialized in the `metadata` wire field.
   final Map<String, String> metadata;
   /// A timestamp in RFC 3339 format
   final String createdAt;

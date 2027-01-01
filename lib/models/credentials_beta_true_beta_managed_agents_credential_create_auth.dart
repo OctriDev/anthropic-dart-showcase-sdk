@@ -3,45 +3,21 @@
 
 part of 'credentials_beta_true.dart';
 
-// credentials_beta_true domain models
 sealed class BetaManagedAgentsCredentialCreateAuth extends SdkUnion {
   const BetaManagedAgentsCredentialCreateAuth();
   factory BetaManagedAgentsCredentialCreateAuth.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsMcpOauthCreateParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsCredentialCreateAuthMcpOauthParams(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsStaticBearerCreateParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsCredentialCreateAuthStaticBearerParams(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsEnvironmentVariableCreateParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsCredentialCreateAuthEnvironmentVariableParams(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsCredentialCreateAuth>(json, [
+        () => BetaManagedAgentsCredentialCreateAuthMcpOauthParams(BetaManagedAgentsMcpOauthCreateParams.fromJson(json)),
+        () => BetaManagedAgentsCredentialCreateAuthStaticBearerParams(
+          BetaManagedAgentsStaticBearerCreateParams.fromJson(json)
+        ),
+        () => BetaManagedAgentsCredentialCreateAuthEnvironmentVariableParams(
+          BetaManagedAgentsEnvironmentVariableCreateParams.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsCredentialCreateAuthMcpOauthParams(
-        BetaManagedAgentsMcpOauthCreateParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsCredentialCreateAuthStaticBearerParams(
-        BetaManagedAgentsStaticBearerCreateParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsCredentialCreateAuthEnvironmentVariableParams(
-        BetaManagedAgentsEnvironmentVariableCreateParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "mcp_oauth",

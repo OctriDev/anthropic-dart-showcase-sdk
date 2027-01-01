@@ -3,7 +3,6 @@
 
 part of 'work_beta_true.dart';
 
-// work_beta_true domain models
 /// Response when listing work items with cursor-based pagination.
 class BetaSelfHostedWorkListResponse implements SdkJsonModel {
   /// List of work items

@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// The turn ended because repeated errors exhausted the retry budget or an error escalated to `retry_status:
 /// 'exhausted'`.
 class BetaManagedAgentsSessionRetriesExhausted implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionRetriesExhaustedType type;
 
   const BetaManagedAgentsSessionRetriesExhausted({required this.type});

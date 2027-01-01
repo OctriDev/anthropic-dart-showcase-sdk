@@ -3,12 +3,9 @@
 
 part of 'resources.dart';
 
-// resources domain models
 /// Confirmation of resource deletion.
 class BetaManagedAgentsDeleteSessionResource implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsDeleteSessionResourceType type;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
 
   const BetaManagedAgentsDeleteSessionResource({required this.type, required this.id});
@@ -46,36 +43,15 @@ sealed class BetaManagedAgentsGetSessionResource extends SdkUnion {
   const BetaManagedAgentsGetSessionResource();
   factory BetaManagedAgentsGetSessionResource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsGitHubRepositoryResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsGetSessionResourceGitHubRepository(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsFileResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsGetSessionResourceFile(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsMemoryStoreResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsGetSessionResourceMemoryStore(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsGetSessionResource>(json, [
+        () => BetaManagedAgentsGetSessionResourceGitHubRepository(
+          BetaManagedAgentsGitHubRepositoryResource.fromJson(json)
+        ),
+        () => BetaManagedAgentsGetSessionResourceFile(BetaManagedAgentsFileResource.fromJson(json)),
+        () => BetaManagedAgentsGetSessionResourceMemoryStore(BetaManagedAgentsMemoryStoreResource.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsGetSessionResourceGitHubRepository(
-        BetaManagedAgentsGitHubRepositoryResource.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsGetSessionResourceFile(
-        BetaManagedAgentsFileResource.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsGetSessionResourceMemoryStore(
-        BetaManagedAgentsMemoryStoreResource.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "github_repository",
@@ -119,36 +95,15 @@ sealed class BetaManagedAgentsUpdateSessionResource extends SdkUnion {
   const BetaManagedAgentsUpdateSessionResource();
   factory BetaManagedAgentsUpdateSessionResource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsGitHubRepositoryResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsUpdateSessionResourceGitHubRepository(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsFileResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsUpdateSessionResourceFile(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsMemoryStoreResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsUpdateSessionResourceMemoryStore(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsUpdateSessionResource>(json, [
+        () => BetaManagedAgentsUpdateSessionResourceGitHubRepository(
+          BetaManagedAgentsGitHubRepositoryResource.fromJson(json)
+        ),
+        () => BetaManagedAgentsUpdateSessionResourceFile(BetaManagedAgentsFileResource.fromJson(json)),
+        () => BetaManagedAgentsUpdateSessionResourceMemoryStore(BetaManagedAgentsMemoryStoreResource.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsUpdateSessionResourceGitHubRepository(
-        BetaManagedAgentsGitHubRepositoryResource.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsUpdateSessionResourceFile(
-        BetaManagedAgentsFileResource.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsUpdateSessionResourceMemoryStore(
-        BetaManagedAgentsMemoryStoreResource.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "github_repository",

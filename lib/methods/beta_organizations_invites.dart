@@ -62,7 +62,6 @@ Future<BetaInviteSchema> createBetaOrganizationsInvites(ClientConfig config,
       .data;
 }
 
-
 /// Lists organization invites with optional cursor pagination and filters. Use `before_id` or `after_id` to navigate
 /// pages, and filter by invite status, email address, or role as needed. Results include pagination cursors and a
 /// `has_more` indicator.
@@ -135,7 +134,6 @@ Future<BetaListResponseInviteSchema>
       .data;
 }
 
-
 /// Retrieves an organization invite by its identifier. Use this endpoint to inspect the recipient, assigned role,
 /// status, and expiration details for a specific invite. The invite status indicates whether it is accepted, deleted,
 /// expired, or pending.
@@ -147,7 +145,7 @@ Future<BetaInviteSchema> retrieveBetaOrganizationsInvites(ClientConfig config,
     {required String inviteId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaInviteSchema>('GET',
           '/v1/organizations/invites'
-'/${SdkUtils.pathSegment('invite_id', inviteId)}?beta=true',
+              '/${SdkUtils.pathSegment('invite_id', inviteId)}?beta=true',
           config: config,
           operationId: 'retrieveBetaOrganizationsInvites',
           fromJsonRaw: (value) => BetaInviteSchema.fromJson(value as Map<String, dynamic>),
@@ -173,7 +171,6 @@ Future<BetaInviteSchema> retrieveBetaOrganizationsInvites(ClientConfig config,
       .data;
 }
 
-
 /// Deletes a pending organization invite. Provide the invite's identifier to remove it. The response confirms deletion
 /// with the invite ID and a deleted-object type.
 ///
@@ -184,7 +181,7 @@ Future<BetaDeleteInviteResponse> deleteBetaOrganizationsInvites(ClientConfig con
     {required String inviteId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaDeleteInviteResponse>('DELETE',
           '/v1/organizations/invites'
-'/${SdkUtils.pathSegment('invite_id', inviteId)}?beta=true',
+              '/${SdkUtils.pathSegment('invite_id', inviteId)}?beta=true',
           config: config,
           operationId: 'deleteBetaOrganizationsInvites',
           fromJsonRaw: (value) => BetaDeleteInviteResponse.fromJson(value as Map<String, dynamic>),

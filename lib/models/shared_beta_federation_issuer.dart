@@ -3,7 +3,6 @@
 
 part of 'shared_beta_federation.dart';
 
-// shared_beta_federation domain models
 sealed class BetaFederationIssuerArchivedAt extends SdkUnion {
   const BetaFederationIssuerArchivedAt();
   factory BetaFederationIssuerArchivedAt.fromJson(Object? json) {
@@ -67,7 +66,6 @@ class BetaFederationIssuer implements SdkJsonModel {
   /// responses, including archived issuers. Typically null for inline-key issuers (no polling), or when poll status is
   /// temporarily unavailable or polling has not started yet.
   final BetaIssuerPollStatus? pollStatus;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaFederationIssuerType type;
   /// When this issuer was last updated.
   final String updatedAt;

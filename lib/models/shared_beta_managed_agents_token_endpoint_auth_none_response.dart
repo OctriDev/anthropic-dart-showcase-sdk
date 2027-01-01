@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Token endpoint requires no client authentication.
 class BetaManagedAgentsTokenEndpointAuthNoneResponse implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsTokenEndpointAuthNoneResponseType type;
 
   const BetaManagedAgentsTokenEndpointAuthNoneResponse({required this.type});

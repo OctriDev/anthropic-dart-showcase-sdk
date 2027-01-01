@@ -3,8 +3,6 @@
 
 part of 'shared_beta_thinking.dart';
 
-// shared_beta_thinking domain models
-/// Typed representation of the `BetaThinkingDisplayMode` API schema.
 final class BetaThinkingDisplayMode {
 
   final String value;

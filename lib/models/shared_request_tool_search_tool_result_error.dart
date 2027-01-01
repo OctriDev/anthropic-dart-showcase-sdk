@@ -3,14 +3,9 @@
 
 part of 'shared_request_tool.dart';
 
-// shared_request_tool domain models
-/// Typed representation of the `RequestToolSearchToolResultError` API schema.
 class RequestToolSearchToolResultError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `error_code` wire field.
   final ToolSearchToolResultErrorCode errorCode;
-  /// Optional `string` value serialized in the `error_message` wire field.
   final String? errorMessage;
-  /// Required `string` value serialized in the `type` wire field.
   final RequestToolSearchToolResultErrorType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

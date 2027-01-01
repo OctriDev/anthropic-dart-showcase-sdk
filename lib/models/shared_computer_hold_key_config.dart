@@ -3,7 +3,6 @@
 
 part of 'shared_computer.dart';
 
-// shared_computer domain models
 /// ``hold_key``'s config overrides.
 class ComputerHoldKeyConfig implements SdkJsonModel {
   /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.

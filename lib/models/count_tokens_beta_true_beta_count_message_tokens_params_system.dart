@@ -3,7 +3,6 @@
 
 part of 'count_tokens_beta_true.dart';
 
-// count_tokens_beta_true domain models
 sealed class BetaCountMessageTokensParamsSystem extends SdkUnion {
   const BetaCountMessageTokensParamsSystem();
   factory BetaCountMessageTokensParamsSystem.fromJson(Object? json) {

@@ -3,7 +3,6 @@
 
 part of 'shared_beta_request.dart';
 
-// shared_beta_request domain models
 sealed class BetaRequestCharLocationCitationDocumentTitle extends SdkUnion {
   const BetaRequestCharLocationCitationDocumentTitle();
   factory BetaRequestCharLocationCitationDocumentTitle.fromJson(Object? json) {
@@ -18,19 +17,12 @@ final class BetaRequestCharLocationCitationDocumentTitleString extends BetaReque
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaRequestCharLocationCitation` API schema.
 class BetaRequestCharLocationCitation implements SdkJsonModel {
-  /// Required `string` value serialized in the `cited_text` wire field.
   final String citedText;
-  /// Required `integer` value serialized in the `document_index` wire field.
   final int documentIndex;
-  /// Required API value serialized in the `document_title` wire field.
   final String? documentTitle;
-  /// Required `integer` value serialized in the `end_char_index` wire field.
   final int endCharIndex;
-  /// Required `integer` value serialized in the `start_char_index` wire field.
   final int startCharIndex;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestCharLocationCitationType type;
 
   const BetaRequestCharLocationCitation({

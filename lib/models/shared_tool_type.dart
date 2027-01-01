@@ -3,7 +3,6 @@
 
 part of 'shared_tool.dart';
 
-// shared_tool domain models
 sealed class ToolType extends SdkUnion {
   const ToolType();
   factory ToolType.fromJson(Object? json) {
@@ -43,9 +42,7 @@ final class UnknownToolCacheControl extends ToolCacheControl {
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `Tool` API schema.
 class Tool implements SdkJsonModel {
-  /// Optional API value serialized in the `type` wire field.
   final ToolTypeCustom? type;
   /// Description of what this tool does.
   /// Tool descriptions should be as detailed as possible. The more information that the model has about what the tool
@@ -67,12 +64,10 @@ class Tool implements SdkJsonModel {
   /// streaming is disabled for this tool even if the fine-grained-tool-streaming beta is active. When null (default),
   /// uses the default behavior based on beta headers.
   final bool? eagerInputStreaming;
-  /// Optional array value serialized in the `allowed_callers` wire field.
   final List<AllowedCaller>? allowedCallers;
   /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
   /// tool search.
   final bool? deferLoading;
-  /// Optional array value serialized in the `input_examples` wire field.
   final List<Map<String, dynamic>>? inputExamples;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

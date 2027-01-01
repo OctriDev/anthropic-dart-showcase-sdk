@@ -3,34 +3,20 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsCredentialNetworkingParams extends SdkUnion {
   const BetaManagedAgentsCredentialNetworkingParams();
   factory BetaManagedAgentsCredentialNetworkingParams.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsUnrestrictedCredentialNetworkingParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsCredentialNetworkingParamsUnrestricted(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsLimitedCredentialNetworkingParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsCredentialNetworkingParamsLimited(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsCredentialNetworkingParams>(json, [
+        () => BetaManagedAgentsCredentialNetworkingParamsUnrestricted(
+          BetaManagedAgentsUnrestrictedCredentialNetworkingParams.fromJson(json)
+        ),
+        () => BetaManagedAgentsCredentialNetworkingParamsLimited(
+          BetaManagedAgentsLimitedCredentialNetworkingParams.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsCredentialNetworkingParamsUnrestricted(
-        BetaManagedAgentsUnrestrictedCredentialNetworkingParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsCredentialNetworkingParamsLimited(
-        BetaManagedAgentsLimitedCredentialNetworkingParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "unrestricted",

@@ -3,10 +3,8 @@
 
 part of 'users_beta_true.dart';
 
-// users_beta_true domain models
 /// Response for GET /v1/organizations/analytics/users.
 class BetaAnalyticsUsersResponse implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaAnalyticsUserActivity> data;
   /// Opaque cursor for the next page, or null if no more results
   final String? nextPage;

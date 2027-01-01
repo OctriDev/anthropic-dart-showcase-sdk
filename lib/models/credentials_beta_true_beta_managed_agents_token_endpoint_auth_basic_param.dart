@@ -3,10 +3,8 @@
 
 part of 'credentials_beta_true.dart';
 
-// credentials_beta_true domain models
 /// Token endpoint uses HTTP Basic authentication with client credentials.
 class BetaManagedAgentsTokenEndpointAuthBasicParam implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsTokenEndpointAuthBasicParamType type;
   /// OAuth client secret.
   final String clientSecret;

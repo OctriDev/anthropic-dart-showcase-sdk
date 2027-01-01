@@ -3,16 +3,12 @@
 
 part of 'shared_beta_response_text.dart';
 
-// shared_beta_response_text domain models
-/// Typed representation of the `BetaResponseTextBlock` API schema.
 class BetaResponseTextBlock implements SdkJsonModel {
   /// Citations supporting the text block.
   /// The type of citation returned will depend on the type of document being cited. Citing a PDF results in
   /// `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
   final List<BetaResponseTextBlockCitationsItem>? citations;
-  /// Required `string` value serialized in the `text` wire field.
   final String text;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseTextBlockType type;
 
   const BetaResponseTextBlock({required this.citations, required this.text, required this.type});

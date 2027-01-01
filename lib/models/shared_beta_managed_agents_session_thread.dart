@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// An execution thread within a `session`. Each session has one primary thread plus zero or more child threads spawned
 /// by the coordinator.
 class BetaManagedAgentsSessionThread implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionThreadType type;
   /// Unique identifier for this thread.
   final String id;

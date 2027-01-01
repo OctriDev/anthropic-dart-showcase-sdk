@@ -3,8 +3,6 @@
 
 part of 'shared_beta_rbac.dart';
 
-// shared_beta_rbac domain models
-/// Typed representation of the `BetaRbacGroup` API schema.
 class BetaRbacGroup implements SdkJsonModel {
   /// RFC 3339 timestamp of when the RBAC Group was created.
   final String createdAt;
@@ -90,11 +88,8 @@ class BetaRbacGroup implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaRbacGroupScope` API schema.
 class BetaRbacGroupScope implements SdkJsonModel {
-  /// Required `string` value serialized in the `rbac_group_id` wire field.
   final String rbacGroupId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRbacGroupScopeType type;
 
   const BetaRbacGroupScope({required this.rbacGroupId, required this.type});
@@ -124,7 +119,6 @@ class BetaRbacGroupScope implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaRbacRole` API schema.
 class BetaRbacRole implements SdkJsonModel {
   /// RFC 3339 datetime string indicating when the RBAC Role was created.
   final String createdAt;

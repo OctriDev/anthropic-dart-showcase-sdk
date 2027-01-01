@@ -3,12 +3,8 @@
 
 part of 'shared_request_code.dart';
 
-// shared_request_code domain models
-/// Typed representation of the `RequestCodeExecutionOutputBlock` API schema.
 class RequestCodeExecutionOutputBlock implements SdkJsonModel {
-  /// Required `string` value serialized in the `file_id` wire field.
   final String fileId;
-  /// Required `string` value serialized in the `type` wire field.
   final RequestCodeExecutionOutputBlockType type;
 
   const RequestCodeExecutionOutputBlock({required this.fileId, required this.type});
@@ -42,17 +38,11 @@ class RequestCodeExecutionOutputBlock implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `RequestCodeExecutionResultBlock` API schema.
 class RequestCodeExecutionResultBlock implements SdkJsonModel {
-  /// Required array value serialized in the `content` wire field.
   final List<RequestCodeExecutionOutputBlock> content;
-  /// Required `integer` value serialized in the `return_code` wire field.
   final int returnCode;
-  /// Required `string` value serialized in the `stderr` wire field.
   final String stderr;
-  /// Required `string` value serialized in the `stdout` wire field.
   final String stdout;
-  /// Required `string` value serialized in the `type` wire field.
   final RequestCodeExecutionResultBlockType type;
 
   const RequestCodeExecutionResultBlock({
@@ -143,15 +133,11 @@ final class UnknownRequestCodeExecutionToolResultBlockCacheControl
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `RequestCodeExecutionToolResultBlock` API schema.
 class RequestCodeExecutionToolResultBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
-  /// Required API value serialized in the `content` wire field.
   final RequestCodeExecutionToolResultBlockContent content;
-  /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
-  /// Required `string` value serialized in the `type` wire field.
   final RequestCodeExecutionToolResultBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -214,38 +200,17 @@ sealed class RequestCodeExecutionToolResultBlockContent extends SdkUnion {
   const RequestCodeExecutionToolResultBlockContent();
   factory RequestCodeExecutionToolResultBlockContent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = RequestCodeExecutionToolResultError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestCodeExecutionToolResultBlockContentError(value); }
-      } catch (_) {}
-      try {
-        final value = RequestCodeExecutionResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RequestCodeExecutionToolResultBlockContentRequestCodeExecutionResultBlock(value);
-        }
-      } catch (_) {}
-      try {
-        final value = RequestEncryptedCodeExecutionResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RequestCodeExecutionToolResultBlockContentEncrypted(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<RequestCodeExecutionToolResultBlockContent>(json, [
+        () => RequestCodeExecutionToolResultBlockContentError(RequestCodeExecutionToolResultError.fromJson(json)),
+        () => RequestCodeExecutionToolResultBlockContentRequestCodeExecutionResultBlock(
+          RequestCodeExecutionResultBlock.fromJson(json)
+        ),
+        () => RequestCodeExecutionToolResultBlockContentEncrypted(
+          RequestEncryptedCodeExecutionResultBlock.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return RequestCodeExecutionToolResultBlockContentError(
-        RequestCodeExecutionToolResultError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RequestCodeExecutionToolResultBlockContentRequestCodeExecutionResultBlock(
-        RequestCodeExecutionResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RequestCodeExecutionToolResultBlockContentEncrypted(
-        RequestEncryptedCodeExecutionResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "code_execution_tool_result_error",
@@ -286,11 +251,8 @@ final class UnknownRequestCodeExecutionToolResultBlockContent extends RequestCod
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `RequestCodeExecutionToolResultError` API schema.
 class RequestCodeExecutionToolResultError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `error_code` wire field.
   final CodeExecutionToolResultErrorCode errorCode;
-  /// Required `string` value serialized in the `type` wire field.
   final RequestCodeExecutionToolResultErrorType type;
 
   const RequestCodeExecutionToolResultError({required this.errorCode, required this.type});

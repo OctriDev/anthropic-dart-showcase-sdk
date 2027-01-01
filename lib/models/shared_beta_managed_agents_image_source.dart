@@ -3,35 +3,17 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsImageSource extends SdkUnion {
   const BetaManagedAgentsImageSource();
   factory BetaManagedAgentsImageSource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsBase64ImageSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsImageSourceBase64(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsURLImageSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsImageSourceURL(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsFileImageSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsImageSourceFile(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsImageSource>(json, [
+        () => BetaManagedAgentsImageSourceBase64(BetaManagedAgentsBase64ImageSource.fromJson(json)),
+        () => BetaManagedAgentsImageSourceURL(BetaManagedAgentsURLImageSource.fromJson(json)),
+        () => BetaManagedAgentsImageSourceFile(BetaManagedAgentsFileImageSource.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsImageSourceBase64(
-        BetaManagedAgentsBase64ImageSource.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsImageSourceURL(BetaManagedAgentsURLImageSource.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsImageSourceFile(BetaManagedAgentsFileImageSource.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {"base64", "url", "file"}.contains(json["type"])
     ) {

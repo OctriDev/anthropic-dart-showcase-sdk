@@ -3,22 +3,15 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Configuration for the web_search tool.
 class BetaManagedAgentsWebSearchToolConfig implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaManagedAgentsWebSearchToolConfigType type;
-  /// Required `string` value serialized in the `name` wire field.
   final BetaManagedAgentsWebSearchToolConfigName name;
-  /// Required `boolean` value serialized in the `enabled` wire field.
   final bool enabled;
   /// Permission policy for tool execution.
   final BetaManagedAgentsPermissionPolicy permissionPolicy;
-  /// Optional array value serialized in the `allowed_domains` wire field.
   final List<String>? allowedDomains;
-  /// Optional array value serialized in the `blocked_domains` wire field.
   final List<String>? blockedDomains;
-  /// Optional API value serialized in the `user_location` wire field.
   final BetaManagedAgentsUserLocation? userLocation;
 
   const BetaManagedAgentsWebSearchToolConfig({

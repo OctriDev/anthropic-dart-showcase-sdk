@@ -39,17 +39,17 @@ import '../types.dart';
 ///   input messages are equivalent: ```json {"role": "user", "content": "Hello,
 ///   Claude"} ``` ```json {"role": "user", "content": [{"type": "text", "text":
 ///   "Hello, Claude"}]} ``` See [input
-///   examples](https://platform.claude.com/docs/en/build-with-claude/working-with
-///   -messages). Note that if you want to include a [system
-///   prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-enginee
-///   ring/claude-prompting-best-practices#give-claude-a-role), you…
+///   examples](https://platform.claude.com/docs/en/build-with-claude/working-with-messages).
+///   Note that if you want to include a [system
+///   prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role),
+///   you…
 /// [maxTokens] The maximum number of tokens to generate before stopping. Note
 ///   that our models may stop _before_ reaching this maximum. This parameter only
 ///   specifies the absolute maximum number of tokens to generate. Set to `0` to
 ///   populate the [prompt
-///   cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#
-///   pre-warming-the-cache) without generating a response. Different models have
-///   different maximum values for this parameter. See
+///   cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache)
+///   without generating a response. Different models have different maximum
+///   values for this parameter. See
 ///   [models](https://platform.claude.com/docs/en/about-claude/models/overview)
 ///   for details.
 /// [anthropicUserProfileId] The user profile ID to attribute this request to.
@@ -88,8 +88,7 @@ import '../types.dart';
 /// [system] System prompt. A system prompt is a way of providing context and
 ///   instructions to Claude, such as specifying a particular goal or role. See
 ///   our [guide to system
-///   prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engine
-///   ering/claude-prompting-best-practices#give-claude-a-role).
+///   prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role).
 /// [temperature] Amount of randomness injected into the response. Defaults to
 ///   `1.0`. Ranges from `0.0` to `1.0`. Use `temperature` closer to `0.0` for
 ///   analytical / multiple choice, and closer to `1.0` for creative and
@@ -99,8 +98,8 @@ import '../types.dart';
 ///   enabled, responses include `thinking` content blocks showing Claude's
 ///   thinking process before the final answer. Requires a minimum budget of 1,024
 ///   tokens and counts towards your `max_tokens` limit. See [extended
-///   thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thi
-///   nking) for details.
+///   thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking)
+///   for details.
 /// [toolChoice] How the model should use the provided tools. The model can use
 ///   a specific tool, any available tool, decide by itself, or not use tools at
 ///   all.
@@ -111,12 +110,12 @@ import '../types.dart';
 ///   back to the model using `tool_result` content blocks. There are two types of
 ///   tools: **client tools** and **server tools**. The behavior described below
 ///   applies to client tools. For [server
-///   tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-
-///   tools), see their individual documentation as each has its own behavior
-///   (e.g., the [web search
-///   tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-sear
-///   ch-tool)). Each tool definition includes: * `name`: Name of the tool. *
-///   `description`: Optional, but strongly-recommended description of the tool. *
+///   tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools),
+///   see their individual documentation as each has its own behavior (e.g., the
+///   [web search
+///   tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool)).
+///   Each tool definition includes: * `name`: Name of the tool. * `description`:
+///   Optional, but strongly-recommended description of the tool. *
 ///   `input_schema`: [JSON schema](https://json-schema.org/draft/2020-12) for the
 ///   tool `input` shape that the model will produce in `tool_use` output content
 ///   blocks. For example, if you defined `tools` as: ```json [ { "name":
@@ -134,8 +133,8 @@ import '../types.dart';
 ///   ``` Tools can be used for workflows that include running client-side tools…
 /// [topK] Only sample from the top K options for each subsequent token. Used to
 ///   remove "long tail" low probability responses. [Learn more technical details
-///   here](https://towardsdatascience.com/how-to-sample-from-language-models-682b
-///   ceb97277). Recommended for advanced use cases only.
+///   here](https://towardsdatascience.com/how-to-sample-from-language-models-682bceb97277).
+///   Recommended for advanced use cases only.
 /// [topP] Use nucleus sampling. In nucleus sampling, we compute the cumulative
 ///   distribution over all the options for each subsequent token in decreasing
 ///   probability order and cut it off once it reaches a particular probability
@@ -223,7 +222,6 @@ Future<Message> createMessages(ClientConfig config,
       .data;
 }
 
-
 /// Send a structured list of input messages with text and/or image content, and the model will generate the next
 /// message in the conversation. The Messages API can be used for either single queries or stateless multi-turn
 /// conversations. Learn more about the Messages API in our [user
@@ -256,17 +254,17 @@ Future<Message> createMessages(ClientConfig config,
 ///   input messages are equivalent: ```json {"role": "user", "content": "Hello,
 ///   Claude"} ``` ```json {"role": "user", "content": [{"type": "text", "text":
 ///   "Hello, Claude"}]} ``` See [input
-///   examples](https://platform.claude.com/docs/en/build-with-claude/working-with
-///   -messages). Note that if you want to include a [system
-///   prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-enginee
-///   ring/claude-prompting-best-practices#give-claude-a-role), you…
+///   examples](https://platform.claude.com/docs/en/build-with-claude/working-with-messages).
+///   Note that if you want to include a [system
+///   prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role),
+///   you…
 /// [maxTokens] The maximum number of tokens to generate before stopping. Note
 ///   that our models may stop _before_ reaching this maximum. This parameter only
 ///   specifies the absolute maximum number of tokens to generate. Set to `0` to
 ///   populate the [prompt
-///   cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#
-///   pre-warming-the-cache) without generating a response. Different models have
-///   different maximum values for this parameter. See
+///   cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache)
+///   without generating a response. Different models have different maximum
+///   values for this parameter. See
 ///   [models](https://platform.claude.com/docs/en/about-claude/models/overview)
 ///   for details.
 /// [anthropicUserProfileId] The user profile ID to attribute this request to.
@@ -301,8 +299,7 @@ Future<Message> createMessages(ClientConfig config,
 /// [system] System prompt. A system prompt is a way of providing context and
 ///   instructions to Claude, such as specifying a particular goal or role. See
 ///   our [guide to system
-///   prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engine
-///   ering/claude-prompting-best-practices#give-claude-a-role).
+///   prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role).
 /// [temperature] Amount of randomness injected into the response. Defaults to
 ///   `1.0`. Ranges from `0.0` to `1.0`. Use `temperature` closer to `0.0` for
 ///   analytical / multiple choice, and closer to `1.0` for creative and
@@ -312,8 +309,8 @@ Future<Message> createMessages(ClientConfig config,
 ///   enabled, responses include `thinking` content blocks showing Claude's
 ///   thinking process before the final answer. Requires a minimum budget of 1,024
 ///   tokens and counts towards your `max_tokens` limit. See [extended
-///   thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thi
-///   nking) for details.
+///   thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking)
+///   for details.
 /// [toolChoice] How the model should use the provided tools. The model can use
 ///   a specific tool, any available tool, decide by itself, or not use tools at
 ///   all.
@@ -324,12 +321,12 @@ Future<Message> createMessages(ClientConfig config,
 ///   back to the model using `tool_result` content blocks. There are two types of
 ///   tools: **client tools** and **server tools**. The behavior described below
 ///   applies to client tools. For [server
-///   tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-
-///   tools), see their individual documentation as each has its own behavior
-///   (e.g., the [web search
-///   tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-sear
-///   ch-tool)). Each tool definition includes: * `name`: Name of the tool. *
-///   `description`: Optional, but strongly-recommended description of the tool. *
+///   tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools),
+///   see their individual documentation as each has its own behavior (e.g., the
+///   [web search
+///   tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool)).
+///   Each tool definition includes: * `name`: Name of the tool. * `description`:
+///   Optional, but strongly-recommended description of the tool. *
 ///   `input_schema`: [JSON schema](https://json-schema.org/draft/2020-12) for the
 ///   tool `input` shape that the model will produce in `tool_use` output content
 ///   blocks. For example, if you defined `tools` as: ```json [ { "name":
@@ -347,8 +344,8 @@ Future<Message> createMessages(ClientConfig config,
 ///   ``` Tools can be used for workflows that include running client-side tools…
 /// [topK] Only sample from the top K options for each subsequent token. Used to
 ///   remove "long tail" low probability responses. [Learn more technical details
-///   here](https://towardsdatascience.com/how-to-sample-from-language-models-682b
-///   ceb97277). Recommended for advanced use cases only.
+///   here](https://towardsdatascience.com/how-to-sample-from-language-models-682bceb97277).
+///   Recommended for advanced use cases only.
 /// [topP] Use nucleus sampling. In nucleus sampling, we compute the cumulative
 ///   distribution over all the options for each subsequent token in decreasing
 ///   probability order and cut it off once it reaches a particular probability
@@ -430,7 +427,7 @@ Stream<MessageStreamEvent> createMessagesStream(
     },
   )) {
     if (event.data == '[DONE]') return;
-    yield sdkEventValue(event, () => sdkDecode(() => MessageStreamEvent.fromJson(event.data)));
+    yield sdkEventValue(event, () => sdkDecode(() => MessageStreamEvent.fromJson(event.data)), errorFrames: true);
   }
 }
 /// Count the number of tokens in a Message. The Token Count API can be used to count the number of tokens in a Message,
@@ -461,10 +458,10 @@ Stream<MessageStreamEvent> createMessagesStream(
 ///   input messages are equivalent: ```json {"role": "user", "content": "Hello,
 ///   Claude"} ``` ```json {"role": "user", "content": [{"type": "text", "text":
 ///   "Hello, Claude"}]} ``` See [input
-///   examples](https://platform.claude.com/docs/en/build-with-claude/working-with
-///   -messages). Note that if you want to include a [system
-///   prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-enginee
-///   ring/claude-prompting-best-practices#give-claude-a-role), you…
+///   examples](https://platform.claude.com/docs/en/build-with-claude/working-with-messages).
+///   Note that if you want to include a [system
+///   prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role),
+///   you…
 /// [model] The model that will complete your prompt. See
 ///   [models](https://docs.anthropic.com/en/docs/models-overview) for additional
 ///   details and options.
@@ -483,14 +480,13 @@ Stream<MessageStreamEvent> createMessagesStream(
 /// [system] System prompt. A system prompt is a way of providing context and
 ///   instructions to Claude, such as specifying a particular goal or role. See
 ///   our [guide to system
-///   prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engine
-///   ering/claude-prompting-best-practices#give-claude-a-role).
+///   prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role).
 /// [thinking] Configuration for enabling Claude's extended thinking. When
 ///   enabled, responses include `thinking` content blocks showing Claude's
 ///   thinking process before the final answer. Requires a minimum budget of 1,024
 ///   tokens and counts towards your `max_tokens` limit. See [extended
-///   thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thi
-///   nking) for details.
+///   thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking)
+///   for details.
 /// [toolChoice] How the model should use the provided tools. The model can use
 ///   a specific tool, any available tool, decide by itself, or not use tools at
 ///   all.
@@ -501,12 +497,12 @@ Stream<MessageStreamEvent> createMessagesStream(
 ///   back to the model using `tool_result` content blocks. There are two types of
 ///   tools: **client tools** and **server tools**. The behavior described below
 ///   applies to client tools. For [server
-///   tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-
-///   tools), see their individual documentation as each has its own behavior
-///   (e.g., the [web search
-///   tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-sear
-///   ch-tool)). Each tool definition includes: * `name`: Name of the tool. *
-///   `description`: Optional, but strongly-recommended description of the tool. *
+///   tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools),
+///   see their individual documentation as each has its own behavior (e.g., the
+///   [web search
+///   tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool)).
+///   Each tool definition includes: * `name`: Name of the tool. * `description`:
+///   Optional, but strongly-recommended description of the tool. *
 ///   `input_schema`: [JSON schema](https://json-schema.org/draft/2020-12) for the
 ///   tool `input` shape that the model will produce in `tool_use` output content
 ///   blocks. For example, if you defined `tools` as: ```json [ { "name":

@@ -3,7 +3,6 @@
 
 part of 'skills_beta_true.dart';
 
-// skills_beta_true domain models
 final class ListBetaOrganizationsAnalyticsSkillsGroupBy {
 
   final String value;

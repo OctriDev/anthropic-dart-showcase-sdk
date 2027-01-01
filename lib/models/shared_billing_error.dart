@@ -3,12 +3,8 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Typed representation of the `BillingError` API schema.
 class BillingError implements SdkJsonModel {
-  /// Required `string` value serialized in the `message` wire field.
   final String message;
-  /// Required `string` value serialized in the `type` wire field.
   final BillingErrorType type;
 
   const BillingError({required this.message, required this.type});

@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A vault referenced by the deployment no longer exists.
 class BetaManagedAgentsVaultNotFoundRunError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsVaultNotFoundRunErrorType type;
   /// Human-readable error description.
   final String message;

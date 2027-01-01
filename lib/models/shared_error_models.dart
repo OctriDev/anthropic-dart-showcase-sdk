@@ -3,14 +3,9 @@
 
 part of 'shared_error.dart';
 
-// shared_error domain models
-/// Typed representation of the `ErrorResponse` API schema.
 class ErrorResponse implements SdkJsonModel {
-  /// Required API value serialized in the `error` wire field.
   final ErrorResponseError error;
-  /// Required `string` value serialized in the `request_id` wire field.
   final String? requestId;
-  /// Required `string` value serialized in the `type` wire field.
   final ErrorResponseType type;
 
   const ErrorResponse({required this.error, required this.requestId, required this.type});
@@ -55,58 +50,19 @@ sealed class ErrorResponseError extends SdkUnion {
   const ErrorResponseError();
   factory ErrorResponseError.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = InvalidRequestError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ErrorResponseErrorInvalidRequest(value); }
-      } catch (_) {}
-      try {
-        final value = AuthenticationError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ErrorResponseErrorAuthentication(value); }
-      } catch (_) {}
-      try {
-        final value = BillingError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ErrorResponseErrorBilling(value); }
-      } catch (_) {}
-      try {
-        final value = PermissionError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ErrorResponseErrorPermission(value); }
-      } catch (_) {}
-      try {
-        final value = NotFoundError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ErrorResponseErrorNotFound(value); }
-      } catch (_) {}
-      try {
-        final value = RateLimitError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ErrorResponseErrorRateLimit(value); }
-      } catch (_) {}
-      try {
-        final value = GatewayTimeoutError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ErrorResponseErrorGatewayTimeout(value); }
-      } catch (_) {}
-      try {
-        final value = APIError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ErrorResponseErrorAPI(value); }
-      } catch (_) {}
-      try {
-        final value = OverloadedError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ErrorResponseErrorOverloaded(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<ErrorResponseError>(json, [
+        () => ErrorResponseErrorInvalidRequest(InvalidRequestError.fromJson(json)),
+        () => ErrorResponseErrorAuthentication(AuthenticationError.fromJson(json)),
+        () => ErrorResponseErrorBilling(BillingError.fromJson(json)),
+        () => ErrorResponseErrorPermission(PermissionError.fromJson(json)),
+        () => ErrorResponseErrorNotFound(NotFoundError.fromJson(json)),
+        () => ErrorResponseErrorRateLimit(RateLimitError.fromJson(json)),
+        () => ErrorResponseErrorGatewayTimeout(GatewayTimeoutError.fromJson(json)),
+        () => ErrorResponseErrorAPI(APIError.fromJson(json)),
+        () => ErrorResponseErrorOverloaded(OverloadedError.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return ErrorResponseErrorInvalidRequest(InvalidRequestError.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return ErrorResponseErrorAuthentication(AuthenticationError.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return ErrorResponseErrorBilling(BillingError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ErrorResponseErrorPermission(PermissionError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ErrorResponseErrorNotFound(NotFoundError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ErrorResponseErrorRateLimit(RateLimitError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return ErrorResponseErrorGatewayTimeout(GatewayTimeoutError.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return ErrorResponseErrorAPI(APIError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ErrorResponseErrorOverloaded(OverloadedError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "api_error",

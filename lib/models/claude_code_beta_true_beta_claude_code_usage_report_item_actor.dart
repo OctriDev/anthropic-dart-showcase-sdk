@@ -3,26 +3,16 @@
 
 part of 'claude_code_beta_true.dart';
 
-// claude_code_beta_true domain models
 sealed class BetaClaudeCodeUsageReportItemActor extends SdkUnion {
   const BetaClaudeCodeUsageReportItemActor();
   factory BetaClaudeCodeUsageReportItemActor.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaClaudeCodeUserActor.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaClaudeCodeUsageReportItemActorUser(value); }
-      } catch (_) {}
-      try {
-        final value = BetaClaudeCodeApiActor.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaClaudeCodeUsageReportItemActorApi(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaClaudeCodeUsageReportItemActor>(json, [
+        () => BetaClaudeCodeUsageReportItemActorUser(BetaClaudeCodeUserActor.fromJson(json)),
+        () => BetaClaudeCodeUsageReportItemActorApi(BetaClaudeCodeApiActor.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaClaudeCodeUsageReportItemActorUser(BetaClaudeCodeUserActor.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaClaudeCodeUsageReportItemActorApi(BetaClaudeCodeApiActor.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "api_actor",

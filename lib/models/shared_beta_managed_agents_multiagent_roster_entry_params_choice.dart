@@ -3,45 +3,19 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsMultiagentRosterEntryParamsChoice extends SdkUnion {
   const BetaManagedAgentsMultiagentRosterEntryParamsChoice();
   factory BetaManagedAgentsMultiagentRosterEntryParamsChoice.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsAgentParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsMultiagentRosterEntryParamsChoiceAgent(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsMultiagentSelfParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsMultiagentRosterEntryParamsChoiceSelf(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsAdvisorParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsMultiagentRosterEntryParamsChoiceAdvisor(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsMultiagentRosterEntryParamsChoice>(json, [
+        () => BetaManagedAgentsMultiagentRosterEntryParamsChoiceAgent(BetaManagedAgentsAgentParams.fromJson(json)),
+        () => BetaManagedAgentsMultiagentRosterEntryParamsChoiceSelf(
+          BetaManagedAgentsMultiagentSelfParams.fromJson(json)
+        ),
+        () => BetaManagedAgentsMultiagentRosterEntryParamsChoiceAdvisor(BetaManagedAgentsAdvisorParams.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsMultiagentRosterEntryParamsChoiceAgent(
-        BetaManagedAgentsAgentParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsMultiagentRosterEntryParamsChoiceSelf(
-        BetaManagedAgentsMultiagentSelfParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsMultiagentRosterEntryParamsChoiceAdvisor(
-        BetaManagedAgentsAdvisorParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "agent",

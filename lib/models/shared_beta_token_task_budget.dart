@@ -3,7 +3,6 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
 sealed class BetaTokenTaskBudgetRemaining extends SdkUnion {
   const BetaTokenTaskBudgetRemaining();
   factory BetaTokenTaskBudgetRemaining.fromJson(Object? json) {

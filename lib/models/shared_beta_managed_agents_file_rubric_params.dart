@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Rubric referenced by a file uploaded via the Files API.
 class BetaManagedAgentsFileRubricParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsFileRubricParamsType type;
   /// ID of the rubric file.
   final String fileId;

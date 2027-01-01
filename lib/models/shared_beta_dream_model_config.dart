@@ -3,7 +3,6 @@
 
 part of 'shared_beta_dream.dart';
 
-// shared_beta_dream domain models
 /// Model identifier and configuration applied to every pipeline stage. Same wire shape as the Agents API ModelConfig.
 class BetaDreamModelConfig implements SdkJsonModel {
   /// Model identifier, e.g. "claude-opus-5". 1-256 characters.

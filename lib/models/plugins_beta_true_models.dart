@@ -3,7 +3,6 @@
 
 part of 'plugins_beta_true.dart';
 
-// plugins_beta_true domain models
 /// Per-plugin install + invocation activity for a given day.
 /// With `group_by[]=user_id` / `rbac_group_id` / `product` (`cowork` /
 /// `claude_code` only on this endpoint) each row is one (plugin, user),
@@ -211,7 +210,6 @@ class BetaAnalyticsPluginCoworkMetrics implements SdkJsonModel {
 
 /// Response for GET /v1/organizations/analytics/plugins.
 class BetaAnalyticsPluginsResponse implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaAnalyticsPluginActivity> data;
   /// Opaque cursor for the next page, or null if no more results
   final String? nextPage;

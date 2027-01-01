@@ -3,7 +3,6 @@
 
 part of 'shared_beta_browser.dart';
 
-// shared_beta_browser domain models
 /// ``read_page``'s config overrides.
 class BetaBrowserReadPageConfig implements SdkJsonModel {
   /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.

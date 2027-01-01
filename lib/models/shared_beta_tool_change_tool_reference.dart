@@ -3,15 +3,12 @@
 
 part of 'shared_beta_tool.dart';
 
-// shared_beta_tool domain models
 /// Reference to a single tool the caller declared directly in
 /// ``tools[]``. Does not accept the composed ``{server}_{name}`` form the
 /// server assigns to MCP-resolved tools — use ``mcp_tool_reference`` or
 /// ``mcp_toolset_reference`` for those.
 class BetaToolChangeToolReference implements SdkJsonModel {
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaToolChangeToolReferenceType type;
 
   const BetaToolChangeToolReference({required this.name, required this.type});

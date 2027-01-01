@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsCustomSkillParamsVersion extends SdkUnion {
   const BetaManagedAgentsCustomSkillParamsVersion();
   factory BetaManagedAgentsCustomSkillParamsVersion.fromJson(Object? json) {
@@ -20,7 +19,6 @@ final class BetaManagedAgentsCustomSkillParamsVersionString extends BetaManagedA
 
 /// A user-created custom skill.
 class BetaManagedAgentsCustomSkillParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsCustomSkillParamsType type;
   /// Tagged ID of the custom skill (e.g., "skill_01XJ5...").
   final String skillId;

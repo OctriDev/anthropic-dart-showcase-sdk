@@ -3,7 +3,6 @@
 
 part of 'shared_web.dart';
 
-// shared_web domain models
 sealed class WebSearchTool20260209CacheControl extends SdkUnion {
   const WebSearchTool20260209CacheControl();
   factory WebSearchTool20260209CacheControl.fromJson(Object? json) {
@@ -45,9 +44,7 @@ final class WebSearchTool20260209MaxUsesInt extends WebSearchTool20260209MaxUses
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `WebSearchTool_20260209` API schema.
 class WebSearchTool20260209 implements SdkJsonModel {
-  /// Optional array value serialized in the `allowed_callers` wire field.
   final List<AllowedCaller>? allowedCallers;
   /// If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
   final List<String>? allowedDomains;
@@ -65,7 +62,6 @@ class WebSearchTool20260209 implements SdkJsonModel {
   final WebSearchTool20260209Name name;
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
-  /// Required `string` value serialized in the `type` wire field.
   final WebSearchTool20260209Type type;
   /// Parameters for the user's location. Used to provide more relevant search results.
   final UserLocation? userLocation;

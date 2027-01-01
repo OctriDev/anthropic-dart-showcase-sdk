@@ -3,7 +3,6 @@
 
 part of 'shared_web.dart';
 
-// shared_web domain models
 sealed class WebFetchTool20260309CacheControl extends SdkUnion {
   const WebFetchTool20260309CacheControl();
   factory WebFetchTool20260309CacheControl.fromJson(Object? json) {
@@ -61,7 +60,6 @@ final class WebFetchTool20260309MaxUsesInt extends WebFetchTool20260309MaxUses {
 
 /// Web fetch tool with use_cache parameter for bypassing cached content.
 class WebFetchTool20260309 implements SdkJsonModel {
-  /// Optional array value serialized in the `allowed_callers` wire field.
   final List<AllowedCaller>? allowedCallers;
   /// List of domains to allow fetching from
   final List<String>? allowedDomains;
@@ -84,7 +82,6 @@ class WebFetchTool20260309 implements SdkJsonModel {
   final WebFetchTool20260309Name name;
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
-  /// Required `string` value serialized in the `type` wire field.
   final WebFetchTool20260309Type type;
   /// Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when
   /// the user explicitly requests fresh content or when fetching rapidly-changing sources.

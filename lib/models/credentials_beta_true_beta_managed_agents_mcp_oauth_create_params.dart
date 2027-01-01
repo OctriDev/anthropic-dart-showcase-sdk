@@ -3,16 +3,13 @@
 
 part of 'credentials_beta_true.dart';
 
-// credentials_beta_true domain models
 /// Parameters for creating an MCP OAuth credential.
 class BetaManagedAgentsMcpOauthCreateParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMcpOauthCreateParamsType type;
   /// URL of the MCP server this credential authenticates against.
   final String mcpServerUrl;
   /// OAuth access token.
   final String accessToken;
-  /// Optional API value serialized in the `expires_at` wire field.
   final String? expiresAt;
   /// Refresh token configuration, if the credential supports token refresh.
   final BetaManagedAgentsMcpOauthRefreshParams? refresh;

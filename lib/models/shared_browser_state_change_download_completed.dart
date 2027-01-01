@@ -3,7 +3,6 @@
 
 part of 'shared_browser.dart';
 
-// shared_browser domain models
 sealed class BrowserStateChangeDownloadCompletedPath extends SdkUnion {
   const BrowserStateChangeDownloadCompletedPath();
   factory BrowserStateChangeDownloadCompletedPath.fromJson(Object? json) {
@@ -44,7 +43,6 @@ class BrowserStateChangeDownloadCompleted implements SdkJsonModel {
   final String? path;
   /// The completed download's size.
   final int? sizeBytes;
-  /// Required `string` value serialized in the `type` wire field.
   final BrowserStateChangeDownloadCompletedType type;
   /// The final post-redirect URL the download was served from.
   final String url;

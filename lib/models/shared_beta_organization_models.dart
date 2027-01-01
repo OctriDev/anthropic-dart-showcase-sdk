@@ -3,8 +3,6 @@
 
 part of 'shared_beta_organization.dart';
 
-// shared_beta_organization domain models
-/// Typed representation of the `BetaOrganizationRoleSchema` API schema.
 final class BetaOrganizationRoleSchema {
 
   final String value;
@@ -33,9 +31,7 @@ final class BetaOrganizationRoleSchema {
 
 }
 
-/// Typed representation of the `BetaOrganizationScope` API schema.
 class BetaOrganizationScope implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaOrganizationScopeType type;
 
   const BetaOrganizationScope({required this.type});
@@ -73,7 +69,6 @@ final class BetaOrganizationTunnelArchivedAtString extends BetaOrganizationTunne
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaOrganizationTunnel` API schema.
 class BetaOrganizationTunnel implements SdkJsonModel {
   /// RFC 3339 datetime string indicating when the Tunnel was archived, or
   /// `null` if it is not archived.
@@ -185,7 +180,6 @@ final class BetaOrganizationTunnelCertificateExpiresAtString extends BetaOrganiz
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaOrganizationTunnelCertificate` API schema.
 class BetaOrganizationTunnelCertificate implements SdkJsonModel {
   /// RFC 3339 datetime string indicating when the certificate was archived, or
   /// `null` if it is not archived.
@@ -268,7 +262,6 @@ class BetaOrganizationTunnelCertificate implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaOrganizationTunnelToken` API schema.
 class BetaOrganizationTunnelToken implements SdkJsonModel {
   /// Stable identifier for the current token value. Changes when the token is
   /// rotated.

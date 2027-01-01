@@ -3,7 +3,6 @@
 
 part of 'shared_beta_fallback.dart';
 
-// shared_beta_fallback domain models
 /// Token usage for the fallback-model attempt of a server-side fallback request.
 /// Produced in place of a `message` entry for whichever hop served the
 /// response. A declined hop produces the existing `message` entry. Whether

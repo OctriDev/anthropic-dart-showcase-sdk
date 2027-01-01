@@ -3,12 +3,8 @@
 
 part of 'spend_limits.dart';
 
-// spend_limits domain models
-/// Typed representation of the `BetaDeleteSpendLimitResponse` API schema.
 class BetaDeleteSpendLimitResponse implements SdkJsonModel {
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaDeleteSpendLimitResponseType type;
 
   const BetaDeleteSpendLimitResponse({required this.id, required this.type});

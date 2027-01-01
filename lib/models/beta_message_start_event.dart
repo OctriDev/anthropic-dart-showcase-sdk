@@ -3,12 +3,8 @@
 
 part of 'beta_message.dart';
 
-// beta_message domain models
-/// Typed representation of the `BetaMessageStartEvent` API schema.
 class BetaMessageStartEvent implements SdkJsonModel {
-  /// Required object value serialized in the `message` wire field.
   final BetaMessage message;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaMessageStartEventType type;
 
   const BetaMessageStartEvent({required this.message, required this.type});

@@ -3,12 +3,8 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Typed representation of the `GatewayTimeoutError` API schema.
 class GatewayTimeoutError implements SdkJsonModel {
-  /// Required `string` value serialized in the `message` wire field.
   final String message;
-  /// Required `string` value serialized in the `type` wire field.
   final GatewayTimeoutErrorType type;
 
   const GatewayTimeoutError({required this.message, required this.type});

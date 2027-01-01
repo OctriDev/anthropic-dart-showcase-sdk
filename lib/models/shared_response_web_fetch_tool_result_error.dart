@@ -3,12 +3,8 @@
 
 part of 'shared_response_web.dart';
 
-// shared_response_web domain models
-/// Typed representation of the `ResponseWebFetchToolResultError` API schema.
 class ResponseWebFetchToolResultError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `error_code` wire field.
   final WebFetchToolResultErrorCode errorCode;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseWebFetchToolResultErrorType type;
 
   const ResponseWebFetchToolResultError({required this.errorCode, required this.type});

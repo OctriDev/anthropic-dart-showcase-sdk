@@ -3,7 +3,6 @@
 
 part of 'skills_beta_true.dart';
 
-// skills_beta_true domain models
 /// Office Agent activity metrics for a single skill on a given day, broken out by Office product.
 class BetaAnalyticsSkillOfficeMetrics implements SdkJsonModel {
   /// Office Agent activity metrics for a single skill on a given day within one Office product.

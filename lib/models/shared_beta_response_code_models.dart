@@ -3,12 +3,8 @@
 
 part of 'shared_beta_response_code.dart';
 
-// shared_beta_response_code domain models
-/// Typed representation of the `BetaResponseCodeExecutionOutputBlock` API schema.
 class BetaResponseCodeExecutionOutputBlock implements SdkJsonModel {
-  /// Required `string` value serialized in the `file_id` wire field.
   final String fileId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseCodeExecutionOutputBlockType type;
 
   const BetaResponseCodeExecutionOutputBlock({required this.fileId, required this.type});
@@ -42,17 +38,11 @@ class BetaResponseCodeExecutionOutputBlock implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaResponseCodeExecutionResultBlock` API schema.
 class BetaResponseCodeExecutionResultBlock implements SdkJsonModel {
-  /// Required array value serialized in the `content` wire field.
   final List<BetaResponseCodeExecutionOutputBlock> content;
-  /// Required `integer` value serialized in the `return_code` wire field.
   final int returnCode;
-  /// Required `string` value serialized in the `stderr` wire field.
   final String stderr;
-  /// Required `string` value serialized in the `stdout` wire field.
   final String stdout;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseCodeExecutionResultBlockType type;
 
   const BetaResponseCodeExecutionResultBlock({
@@ -112,13 +102,9 @@ class BetaResponseCodeExecutionResultBlock implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaResponseCodeExecutionToolResultBlock` API schema.
 class BetaResponseCodeExecutionToolResultBlock implements SdkJsonModel {
-  /// Required API value serialized in the `content` wire field.
   final BetaResponseCodeExecutionToolResultBlockContent content;
-  /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseCodeExecutionToolResultBlockType type;
 
   const BetaResponseCodeExecutionToolResultBlock({required this.content, required this.toolUseId, required this.type});
@@ -167,40 +153,19 @@ sealed class BetaResponseCodeExecutionToolResultBlockContent extends SdkUnion {
   const BetaResponseCodeExecutionToolResultBlockContent();
   factory BetaResponseCodeExecutionToolResultBlockContent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaResponseCodeExecutionToolResultError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaResponseCodeExecutionToolResultBlockContentError(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaResponseCodeExecutionResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaResponseCodeExecutionToolResultBlockContentBetaResponseCodeExecutionResultBlock(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaResponseEncryptedCodeExecutionResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaResponseCodeExecutionToolResultBlockContentEncrypted(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaResponseCodeExecutionToolResultBlockContent>(json, [
+        () => BetaResponseCodeExecutionToolResultBlockContentError(
+          BetaResponseCodeExecutionToolResultError.fromJson(json)
+        ),
+        () => BetaResponseCodeExecutionToolResultBlockContentBetaResponseCodeExecutionResultBlock(
+          BetaResponseCodeExecutionResultBlock.fromJson(json)
+        ),
+        () => BetaResponseCodeExecutionToolResultBlockContentEncrypted(
+          BetaResponseEncryptedCodeExecutionResultBlock.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaResponseCodeExecutionToolResultBlockContentError(
-        BetaResponseCodeExecutionToolResultError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaResponseCodeExecutionToolResultBlockContentBetaResponseCodeExecutionResultBlock(
-        BetaResponseCodeExecutionResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaResponseCodeExecutionToolResultBlockContentEncrypted(
-        BetaResponseEncryptedCodeExecutionResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "code_execution_tool_result_error",
@@ -244,11 +209,8 @@ final class UnknownBetaResponseCodeExecutionToolResultBlockContent
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaResponseCodeExecutionToolResultError` API schema.
 class BetaResponseCodeExecutionToolResultError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `error_code` wire field.
   final BetaCodeExecutionToolResultErrorCode errorCode;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseCodeExecutionToolResultErrorType type;
 
   const BetaResponseCodeExecutionToolResultError({required this.errorCode, required this.type});

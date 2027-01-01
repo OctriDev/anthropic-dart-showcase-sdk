@@ -89,7 +89,6 @@ Future<BetaManagedAgentsSession> createBetaSessions(ClientConfig config,
       .data;
 }
 
-
 /// Lists sessions with cursor-based pagination and optional filters for creation time, agent, memory store, deployment,
 /// and status. Use `include_archived` to include archived sessions and `order` to choose the creation-time sort
 /// direction. Pass a returned cursor in `page` to navigate between pages.
@@ -191,8 +190,6 @@ Future<BetaManagedAgentsListSessions> listBetaSessions(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// Lists sessions with cursor-based pagination and optional filters for creation time, agent, memory store, deployment,
 /// and status. Use `include_archived` to include archived sessions and `order` to choose the creation-time sort
@@ -320,7 +317,6 @@ Stream<SdkPage<BetaManagedAgentsListSessions, BetaManagedAgentsSession>> listBet
   }
 }
 
-
 /// Retrieves a session by its identifier, including its status, agent snapshot, resources, usage, and timing
 /// statistics. Use `session_id` to select the session you need to inspect. The response includes the session's archive
 /// timestamp when it has been archived.
@@ -338,7 +334,7 @@ Future<BetaManagedAgentsSession> retrieveBetaSessions(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsSession>('GET',
           '/v1/sessions'
-'/${SdkUtils.pathSegment('session_id', sessionId)}?beta=true',
+              '/${SdkUtils.pathSegment('session_id', sessionId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -366,7 +362,6 @@ Future<BetaManagedAgentsSession> retrieveBetaSessions(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Updates selected properties of a session while preserving fields you omit. Use `title`, `metadata`, `agent`, or
 /// `budget` as needed; `vault_ids` is reserved and requests that set it are rejected. Mid-session agent updates can
@@ -406,7 +401,7 @@ Future<BetaManagedAgentsSession> updateBetaSessions(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsSession>('POST',
           '/v1/sessions'
-'/${SdkUtils.pathSegment('session_id', sessionId)}?beta=true',
+              '/${SdkUtils.pathSegment('session_id', sessionId)}?beta=true',
           config: config,
           body: {
             'title': SdkUtils.optional(title),
@@ -442,7 +437,6 @@ Future<BetaManagedAgentsSession> updateBetaSessions(ClientConfig config,
       .data;
 }
 
-
 /// Deletes a session permanently. Supply the session identifier for the session you want to remove. A successful
 /// response confirms deletion and includes the deleted session's identifier.
 ///
@@ -459,7 +453,7 @@ Future<BetaManagedAgentsDeletedSession> deleteBetaSessions(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsDeletedSession>('DELETE',
           '/v1/sessions'
-'/${SdkUtils.pathSegment('session_id', sessionId)}?beta=true',
+              '/${SdkUtils.pathSegment('session_id', sessionId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -488,7 +482,6 @@ Future<BetaManagedAgentsDeletedSession> deleteBetaSessions(ClientConfig config,
       .data;
 }
 
-
 /// Archives a session, marking it as archived while retaining its session record. Use this operation when the session
 /// should no longer be active; the response includes the session's `archived_at` value and other session details.
 ///
@@ -505,7 +498,7 @@ Future<BetaManagedAgentsSession> archiveBetaSessions(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsSession>('POST',
           '/v1/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/archive?beta=true',
+              '/archive?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,

@@ -3,166 +3,56 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsDeploymentPausedReasonError extends SdkUnion {
   const BetaManagedAgentsDeploymentPausedReasonError();
   factory BetaManagedAgentsDeploymentPausedReasonError.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsDeploymentPausedReasonErrorEnvironmentArchived(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsAgentArchivedDeploymentPausedReasonError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsDeploymentPausedReasonErrorAgentArchived(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsDeploymentPausedReasonErrorEnvironmentNotFound(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsDeploymentPausedReasonErrorVaultNotFound(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsFileNotFoundDeploymentPausedReasonError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsDeploymentPausedReasonErrorFileNotFound(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsDeploymentPausedReasonErrorSessionResourceNotFound(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsDeploymentPausedReasonErrorWorkspaceArchived(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsDeploymentPausedReasonErrorOrganizationDisabled(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsDeploymentPausedReasonErrorMemoryStoreArchived(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsDeploymentPausedReasonErrorSkillNotFound(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsVaultArchivedDeploymentPausedReasonError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsDeploymentPausedReasonErrorVaultArchived(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsUnknownDeploymentPausedReasonError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsDeploymentPausedReasonErrorUnknown(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsDeploymentPausedReasonErrorSelfHostedResourcesUnsupported(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsDeploymentPausedReasonErrorMcpEgressBlocked(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsDeploymentPausedReasonError>(json, [
+        () => BetaManagedAgentsDeploymentPausedReasonErrorEnvironmentArchived(
+          BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError.fromJson(json)
+        ),
+        () => BetaManagedAgentsDeploymentPausedReasonErrorAgentArchived(
+          BetaManagedAgentsAgentArchivedDeploymentPausedReasonError.fromJson(json)
+        ),
+        () => BetaManagedAgentsDeploymentPausedReasonErrorEnvironmentNotFound(
+          BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError.fromJson(json)
+        ),
+        () => BetaManagedAgentsDeploymentPausedReasonErrorVaultNotFound(
+          BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError.fromJson(json)
+        ),
+        () => BetaManagedAgentsDeploymentPausedReasonErrorFileNotFound(
+          BetaManagedAgentsFileNotFoundDeploymentPausedReasonError.fromJson(json)
+        ),
+        () => BetaManagedAgentsDeploymentPausedReasonErrorSessionResourceNotFound(
+          BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError.fromJson(json)
+        ),
+        () => BetaManagedAgentsDeploymentPausedReasonErrorWorkspaceArchived(
+          BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonError.fromJson(json)
+        ),
+        () => BetaManagedAgentsDeploymentPausedReasonErrorOrganizationDisabled(
+          BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError.fromJson(json)
+        ),
+        () => BetaManagedAgentsDeploymentPausedReasonErrorMemoryStoreArchived(
+          BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonError.fromJson(json)
+        ),
+        () => BetaManagedAgentsDeploymentPausedReasonErrorSkillNotFound(
+          BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError.fromJson(json)
+        ),
+        () => BetaManagedAgentsDeploymentPausedReasonErrorVaultArchived(
+          BetaManagedAgentsVaultArchivedDeploymentPausedReasonError.fromJson(json)
+        ),
+        () => BetaManagedAgentsDeploymentPausedReasonErrorUnknown(
+          BetaManagedAgentsUnknownDeploymentPausedReasonError.fromJson(json)
+        ),
+        () => BetaManagedAgentsDeploymentPausedReasonErrorSelfHostedResourcesUnsupported(
+          BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError.fromJson(json)
+        ),
+        () => BetaManagedAgentsDeploymentPausedReasonErrorMcpEgressBlocked(
+          BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsDeploymentPausedReasonErrorEnvironmentArchived(
-        BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsDeploymentPausedReasonErrorAgentArchived(
-        BetaManagedAgentsAgentArchivedDeploymentPausedReasonError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsDeploymentPausedReasonErrorEnvironmentNotFound(
-        BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsDeploymentPausedReasonErrorVaultNotFound(
-        BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsDeploymentPausedReasonErrorFileNotFound(
-        BetaManagedAgentsFileNotFoundDeploymentPausedReasonError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsDeploymentPausedReasonErrorSessionResourceNotFound(
-        BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsDeploymentPausedReasonErrorWorkspaceArchived(
-        BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsDeploymentPausedReasonErrorOrganizationDisabled(
-        BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsDeploymentPausedReasonErrorMemoryStoreArchived(
-        BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsDeploymentPausedReasonErrorSkillNotFound(
-        BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsDeploymentPausedReasonErrorVaultArchived(
-        BetaManagedAgentsVaultArchivedDeploymentPausedReasonError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsDeploymentPausedReasonErrorUnknown(
-        BetaManagedAgentsUnknownDeploymentPausedReasonError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsDeploymentPausedReasonErrorSelfHostedResourcesUnsupported(
-        BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsDeploymentPausedReasonErrorMcpEgressBlocked(
-        BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "environment_archived_error",

@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A referenced resource no longer exists and its kind was not reported.
 class BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorType type;
 
   const BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError({required this.type});

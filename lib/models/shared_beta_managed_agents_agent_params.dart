@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Specification for an Agent. Provide a specific `version` or use the short-form `agent="agent_id"` for the most
 /// recent version
 class BetaManagedAgentsAgentParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsAgentParamsType type;
   /// The `agent` ID.
   final String id;

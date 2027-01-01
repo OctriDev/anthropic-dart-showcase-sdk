@@ -3,12 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Resolved configuration for a specific MCP tool.
 class BetaManagedAgentsMCPToolConfig implements SdkJsonModel {
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `boolean` value serialized in the `enabled` wire field.
   final bool enabled;
   /// Permission policy for tool execution.
   final BetaManagedAgentsPermissionPolicy permissionPolicy;

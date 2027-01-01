@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A coordinator topology: the session's primary thread orchestrates work by spawning session threads, each running an
 /// agent drawn from the `agents` roster.
 class BetaManagedAgentsMultiagentCoordinatorParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMultiagentCoordinatorParamsType type;
   /// Agents the coordinator may spawn as session threads. 1–20 entries. Each entry is an agent ID string, a versioned
   /// `{"type":"agent","id","version"}` reference, or `{"type":"self"}` to allow recursive self-invocation. Entries must

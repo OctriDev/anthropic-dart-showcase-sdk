@@ -3,8 +3,6 @@
 
 part of 'members.dart';
 
-// members domain models
-/// Typed representation of the `BetaDeleteRbacGroupMemberResponse` API schema.
 class BetaDeleteRbacGroupMemberResponse implements SdkJsonModel {
   /// ID of the RBAC Group.
   final String groupId;
@@ -49,7 +47,6 @@ class BetaDeleteRbacGroupMemberResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaDeleteWorkspaceMemberResponse` API schema.
 class BetaDeleteWorkspaceMemberResponse implements SdkJsonModel {
   /// Deleted object type.
   /// For Workspace Members, this is always `"workspace_member_deleted"`.
@@ -95,7 +92,6 @@ class BetaDeleteWorkspaceMemberResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaUpdateWorkspaceMemberParams` API schema.
 class BetaUpdateWorkspaceMemberParams implements SdkJsonModel {
   /// New workspace role for the User.
   final BetaWorkspaceRoleSchema workspaceRole;

@@ -3,10 +3,8 @@
 
 part of 'shared.dart';
 
-// shared domain models
 /// Tool invocation directly from the model.
 class DirectCaller implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final DirectCallerType type;
 
   const DirectCaller({required this.type});

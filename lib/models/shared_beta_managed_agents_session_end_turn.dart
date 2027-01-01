@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// The agent completed its turn naturally and is ready for the next user message.
 class BetaManagedAgentsSessionEndTurn implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionEndTurnType type;
 
   const BetaManagedAgentsSessionEndTurn({required this.type});

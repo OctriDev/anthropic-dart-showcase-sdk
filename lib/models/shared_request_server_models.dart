@@ -3,7 +3,6 @@
 
 part of 'shared_request_server.dart';
 
-// shared_request_server domain models
 sealed class RequestServerToolUseBlockCacheControl extends SdkUnion {
   const RequestServerToolUseBlockCacheControl();
   factory RequestServerToolUseBlockCacheControl.fromJson(Object? json) {
@@ -33,19 +32,13 @@ final class UnknownRequestServerToolUseBlockCacheControl extends RequestServerTo
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `RequestServerToolUseBlock` API schema.
 class RequestServerToolUseBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
-  /// Optional API value serialized in the `caller` wire field.
   final RequestServerToolUseBlockCaller? caller;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
-  /// Required object value serialized in the `input` wire field.
   final Map<String, Object?> input;
-  /// Required enumerated value serialized in the `name` wire field.
   final RequestServerToolUseBlockName name;
-  /// Required `string` value serialized in the `type` wire field.
   final RequestServerToolUseBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -124,30 +117,13 @@ sealed class RequestServerToolUseBlockCaller extends SdkUnion {
   const RequestServerToolUseBlockCaller();
   factory RequestServerToolUseBlockCaller.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = DirectCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestServerToolUseBlockCallerDirect(value); }
-      } catch (_) {}
-      try {
-        final value = ServerToolCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestServerToolUseBlockCallerServerToolCaller(value); }
-      } catch (_) {}
-      try {
-        final value = ServerToolCaller20260120.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestServerToolUseBlockCallerCaller20260120(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<RequestServerToolUseBlockCaller>(json, [
+        () => RequestServerToolUseBlockCallerDirect(DirectCaller.fromJson(json)),
+        () => RequestServerToolUseBlockCallerServerToolCaller(ServerToolCaller.fromJson(json)),
+        () => RequestServerToolUseBlockCallerCaller20260120(ServerToolCaller20260120.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return RequestServerToolUseBlockCallerDirect(DirectCaller.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return RequestServerToolUseBlockCallerServerToolCaller(ServerToolCaller.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return RequestServerToolUseBlockCallerCaller20260120(
-        ServerToolCaller20260120.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "code_execution_20250825",

@@ -3,7 +3,6 @@
 
 part of 'shared_beta_response.dart';
 
-// shared_beta_response domain models
 /// A compaction block returned when autocompact is triggered.
 /// When content is None, it indicates the compaction failed to produce a valid
 /// summary (e.g., malformed output from the model). Clients may round-trip
@@ -13,7 +12,6 @@ class BetaResponseCompactionBlock implements SdkJsonModel {
   final String? content;
   /// Opaque metadata from prior compaction, to be round-tripped verbatim
   final String? encryptedContent;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseCompactionBlockType type;
 
   const BetaResponseCompactionBlock({required this.content, required this.encryptedContent, required this.type});

@@ -3,7 +3,6 @@
 
 part of 'tunnels_beta_true.dart';
 
-// tunnels_beta_true domain models
 sealed class BetaCreateTunnelRequestDisplayName extends SdkUnion {
   const BetaCreateTunnelRequestDisplayName();
   factory BetaCreateTunnelRequestDisplayName.fromJson(Object? json) {
@@ -79,9 +78,7 @@ class BetaListTunnelsResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaTunnelListResponse` API schema.
 class BetaTunnelListResponse implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaOrganizationTunnel> data;
   /// Opaque cursor for the next page, or `null` if there are no more results.
   final String? nextPage;

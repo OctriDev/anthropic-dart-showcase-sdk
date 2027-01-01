@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Session creation was rejected due to rate limiting. The schedule keeps firing; subsequent runs may succeed.
 class BetaManagedAgentsSessionRateLimitedRunError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionRateLimitedRunErrorType type;
   /// Human-readable error description.
   final String message;

@@ -3,7 +3,6 @@
 
 part of 'shared_beta_request_fallback.dart';
 
-// shared_beta_request_fallback domain models
 /// A `fallback` block echoed back from a prior response.
 /// Accepted in `messages[].content` and not rendered into the prompt; not
 /// validated against the request's `fallbacks` chain or top-level `model`.
@@ -23,7 +22,6 @@ class BetaRequestFallbackBlock implements SdkJsonModel {
   /// The response block's `trigger`, echoed verbatim. Accepted and ignored by the server; any object or `null` is
   /// allowed.
   final dynamic trigger;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestFallbackBlockType type;
 
   const BetaRequestFallbackBlock({required this.from, required this.to, this.trigger, required this.type});

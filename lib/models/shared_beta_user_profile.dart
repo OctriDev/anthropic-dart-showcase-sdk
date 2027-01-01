@@ -3,8 +3,6 @@
 
 part of 'shared_beta_user.dart';
 
-// shared_beta_user domain models
-/// Typed representation of the `BetaUserProfile` API schema.
 class BetaUserProfile implements SdkJsonModel {
   /// Unique identifier for this user profile, prefixed `uprof_`.
   final String id;

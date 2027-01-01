@@ -3,8 +3,6 @@
 
 part of 'enrollment_url_beta_true.dart';
 
-// enrollment_url_beta_true domain models
-/// Typed representation of the `BetaEnrollmentUrl` API schema.
 class BetaEnrollmentUrl implements SdkJsonModel {
   /// Enrollment URL to send to the end user. Valid until `expires_at`.
   final String url;

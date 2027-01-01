@@ -3,12 +3,8 @@
 
 part of 'messages.dart';
 
-// messages domain models
-/// Typed representation of the `MessageStartEvent` API schema.
 class MessageStartEvent implements SdkJsonModel {
-  /// Required object value serialized in the `message` wire field.
   final Message message;
-  /// Required `string` value serialized in the `type` wire field.
   final MessageStartEventType type;
 
   const MessageStartEvent({required this.message, required this.type});

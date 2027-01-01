@@ -3,8 +3,6 @@
 
 part of 'files.dart';
 
-// files domain models
-/// Typed representation of the `BetaFileDeleteResponse` API schema.
 class BetaFileDeleteResponse implements SdkJsonModel {
   /// ID of the deleted file.
   final String id;
@@ -36,7 +34,6 @@ class BetaFileDeleteResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `FileDeleteResponse` API schema.
 class FileDeleteResponse implements SdkJsonModel {
   /// ID of the deleted file.
   final String id;
@@ -65,7 +62,6 @@ class FileDeleteResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `FileListResponse` API schema.
 class FileListResponse implements SdkJsonModel {
   /// List of file metadata objects.
   final List<FileMetadataSchema> data;
@@ -110,7 +106,6 @@ final class FileMetadataSchemaExpiresAtString extends FileMetadataSchemaExpiresA
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `FileMetadataSchema` API schema.
 class FileMetadataSchema implements SdkJsonModel {
   /// RFC 3339 datetime string representing when the file was created.
   final String createdAt;

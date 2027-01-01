@@ -3,52 +3,20 @@
 
 part of 'beta_message.dart';
 
-// beta_message domain models
 sealed class BetaMessageStreamEvent extends SdkUnion {
   const BetaMessageStreamEvent();
   factory BetaMessageStreamEvent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaMessageStartEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMessageStreamEventStart(value); }
-      } catch (_) {}
-      try {
-        final value = BetaMessageDeltaEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMessageStreamEventDelta(value); }
-      } catch (_) {}
-      try {
-        final value = BetaMessageStopEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMessageStreamEventStop(value); }
-      } catch (_) {}
-      try {
-        final value = BetaContentBlockStartEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMessageStreamEventContentBlockStart(value); }
-      } catch (_) {}
-      try {
-        final value = BetaContentBlockDeltaEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMessageStreamEventContentBlockDelta(value); }
-      } catch (_) {}
-      try {
-        final value = BetaContentBlockStopEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMessageStreamEventContentBlockStop(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaMessageStreamEvent>(json, [
+        () => BetaMessageStreamEventStart(BetaMessageStartEvent.fromJson(json)),
+        () => BetaMessageStreamEventDelta(BetaMessageDeltaEvent.fromJson(json)),
+        () => BetaMessageStreamEventStop(BetaMessageStopEvent.fromJson(json)),
+        () => BetaMessageStreamEventContentBlockStart(BetaContentBlockStartEvent.fromJson(json)),
+        () => BetaMessageStreamEventContentBlockDelta(BetaContentBlockDeltaEvent.fromJson(json)),
+        () => BetaMessageStreamEventContentBlockStop(BetaContentBlockStopEvent.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaMessageStreamEventStart(BetaMessageStartEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaMessageStreamEventDelta(BetaMessageDeltaEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return BetaMessageStreamEventStop(BetaMessageStopEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return BetaMessageStreamEventContentBlockStart(BetaContentBlockStartEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaMessageStreamEventContentBlockDelta(BetaContentBlockDeltaEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaMessageStreamEventContentBlockStop(BetaContentBlockStopEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "content_block_delta",

@@ -36,7 +36,7 @@ Future<BetaTunnelCertificate> createBetaTunnelsCertificates(ClientConfig config,
 
   return (await sdkRequest<BetaTunnelCertificate>('POST',
           '/v1/tunnels/${SdkUtils.pathSegment('tunnel_id', tunnelId)}'
-'/certificates?beta=true',
+              '/certificates?beta=true',
           config: config,
           body: {'ca_certificate_pem': caCertificatePem},
           extraHeaders: SdkUtils.serializeHeaders({
@@ -65,7 +65,6 @@ Future<BetaTunnelCertificate> createBetaTunnelsCertificates(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Lists certificates registered on a tunnel, ordered from newest to oldest by creation time. Use `limit` and `page` to
 /// paginate the results; archived certificates are excluded unless `include_archived` is true. Send the
@@ -99,7 +98,7 @@ Future<BetaListTunnelCertificatesResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaListTunnelCertificatesResponse>('GET',
           '/v1/tunnels/${SdkUtils.pathSegment('tunnel_id', tunnelId)}'
-'/certificates?beta=true',
+              '/certificates?beta=true',
           config: config,
           query: {
             'limit': limit,
@@ -132,8 +131,6 @@ Future<BetaListTunnelCertificatesResponse>
           }))
       .data;
 }
-
-
 
 /// Lists certificates registered on a tunnel, ordered from newest to oldest by creation time. Use `limit` and `page` to
 /// paginate the results; archived certificates are excluded unless `include_archived` is true. Send the
@@ -219,7 +216,6 @@ Stream<SdkPage<BetaListTunnelCertificatesResponse, BetaTunnelCertificate>> listB
   }
 }
 
-
 /// Retrieves a certificate registered on a tunnel. Use `tunnel_id` and `certificate_id` to identify the certificate and
 /// its tunnel, and send the `anthropic-beta` header with the research-preview value. The returned record includes the
 /// certificate fingerprint and its creation, expiration, and archive times.
@@ -244,8 +240,8 @@ Future<BetaTunnelCertificate>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaTunnelCertificate>('GET',
           '/v1/tunnels/${SdkUtils.pathSegment('tunnel_id', tunnelId)}'
-'/certificates'
-'/${SdkUtils.pathSegment('certificate_id', certificateId)}?beta=true',
+              '/certificates'
+              '/${SdkUtils.pathSegment('certificate_id', certificateId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -274,7 +270,6 @@ Future<BetaTunnelCertificate>
       .data;
 }
 
-
 /// Archives a tunnel certificate, removing it from the set of certificates trusted for the tunnel while retaining its
 /// record. You can archive the last active certificate, but the tunnel will reject MCP traffic until you add another
 /// certificate. Send the `anthropic-beta` header with the research-preview value to use this operation.
@@ -301,9 +296,9 @@ Future<BetaTunnelCertificate>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaTunnelCertificate>('POST',
           '/v1/tunnels/${SdkUtils.pathSegment('tunnel_id', tunnelId)}'
-'/certificates'
-'/${SdkUtils.pathSegment('certificate_id', certificateId)}'
-'/archive?beta=true',
+              '/certificates'
+              '/${SdkUtils.pathSegment('certificate_id', certificateId)}'
+              '/archive?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,

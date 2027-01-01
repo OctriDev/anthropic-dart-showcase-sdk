@@ -3,7 +3,6 @@
 
 part of 'shared_beta_create.dart';
 
-// shared_beta_create domain models
 sealed class BetaCreateMessageParamsContainer extends SdkUnion {
   const BetaCreateMessageParamsContainer();
   factory BetaCreateMessageParamsContainer.fromJson(Object? json) {

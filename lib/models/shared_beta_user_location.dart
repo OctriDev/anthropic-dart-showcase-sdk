@@ -3,7 +3,6 @@
 
 part of 'shared_beta_user.dart';
 
-// shared_beta_user domain models
 sealed class BetaUserLocationCity extends SdkUnion {
   const BetaUserLocationCity();
   factory BetaUserLocationCity.fromJson(Object? json) {
@@ -60,7 +59,6 @@ final class BetaUserLocationTimezoneString extends BetaUserLocationTimezone {
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaUserLocation` API schema.
 class BetaUserLocation implements SdkJsonModel {
   /// The city of the user.
   final String? city;
@@ -70,7 +68,6 @@ class BetaUserLocation implements SdkJsonModel {
   final String? region;
   /// The [IANA timezone](https://nodatime.org/TimeZones) of the user.
   final String? timezone;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaUserLocationType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

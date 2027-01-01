@@ -3,7 +3,6 @@
 
 part of 'shared_beta_model.dart';
 
-// shared_beta_model domain models
 /// Model capability information.
 class BetaModelCapabilities implements SdkJsonModel {
   /// Whether the model supports the Batch API.
@@ -139,7 +138,6 @@ class BetaModelCapabilities implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaModelInfo` API schema.
 class BetaModelInfo implements SdkJsonModel {
   /// Model IDs this model accepts as `fallbacks[i].model` on the Messages API. An empty list means the `fallbacks`
   /// parameter is not supported for this model as primary.

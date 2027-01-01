@@ -3,8 +3,6 @@
 
 part of 'shared_web.dart';
 
-// shared_web domain models
-/// Typed representation of the `WebSearchToolResultErrorCode` API schema.
 final class WebSearchToolResultErrorCode {
 
   final String value;

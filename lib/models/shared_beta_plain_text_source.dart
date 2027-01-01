@@ -3,14 +3,9 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
-/// Typed representation of the `BetaPlainTextSource` API schema.
 class BetaPlainTextSource implements SdkJsonModel {
-  /// Required `string` value serialized in the `data` wire field.
   final String data;
-  /// Required `string` value serialized in the `media_type` wire field.
   final BetaPlainTextSourceMediaType mediaType;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaPlainTextSourceType type;
 
   const BetaPlainTextSource({required this.data, required this.mediaType, required this.type});

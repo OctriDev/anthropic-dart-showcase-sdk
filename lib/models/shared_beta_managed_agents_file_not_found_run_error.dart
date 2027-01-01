@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A file resource referenced by the deployment no longer exists.
 class BetaManagedAgentsFileNotFoundRunError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsFileNotFoundRunErrorType type;
   /// Human-readable error description.
   final String message;

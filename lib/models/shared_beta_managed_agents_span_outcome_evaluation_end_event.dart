@@ -3,12 +3,10 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Emitted when an outcome evaluation cycle completes. Carries the verdict and aggregate token usage. A verdict of
 /// `needs_revision` means another evaluation cycle follows; `satisfied`, `max_iterations_reached`, `failed`, or
 /// `interrupted` are terminal — no further evaluation cycles follow.
 class BetaManagedAgentsSpanOutcomeEvaluationEndEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSpanOutcomeEvaluationEndEventType type;
   /// Unique identifier for this event.
   final String id;

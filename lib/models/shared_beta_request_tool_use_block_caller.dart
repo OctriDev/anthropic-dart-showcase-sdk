@@ -3,35 +3,17 @@
 
 part of 'shared_beta_request_tool.dart';
 
-// shared_beta_request_tool domain models
 sealed class BetaRequestToolUseBlockCaller extends SdkUnion {
   const BetaRequestToolUseBlockCaller();
   factory BetaRequestToolUseBlockCaller.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaDirectCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestToolUseBlockCallerDirect(value); }
-      } catch (_) {}
-      try {
-        final value = BetaServerToolCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestToolUseBlockCallerServer(value); }
-      } catch (_) {}
-      try {
-        final value = BetaServerToolCaller20260120.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestToolUseBlockCallerServerCaller20260120(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaRequestToolUseBlockCaller>(json, [
+        () => BetaRequestToolUseBlockCallerDirect(BetaDirectCaller.fromJson(json)),
+        () => BetaRequestToolUseBlockCallerServer(BetaServerToolCaller.fromJson(json)),
+        () => BetaRequestToolUseBlockCallerServerCaller20260120(BetaServerToolCaller20260120.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaRequestToolUseBlockCallerDirect(BetaDirectCaller.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaRequestToolUseBlockCallerServer(BetaServerToolCaller.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaRequestToolUseBlockCallerServerCaller20260120(
-        BetaServerToolCaller20260120.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "code_execution_20250825",

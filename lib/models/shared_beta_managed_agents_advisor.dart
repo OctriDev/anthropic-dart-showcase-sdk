@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Platform advisor roster entry: a model the session's primary thread may consult mid-turn.
 class BetaManagedAgentsAdvisor implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsAdvisorType type;
   /// The advisor model id.
   final String model;

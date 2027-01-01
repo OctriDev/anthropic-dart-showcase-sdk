@@ -3,7 +3,6 @@
 
 part of 'shared_request_image.dart';
 
-// shared_request_image domain models
 sealed class RequestImageBlockCacheControl extends SdkUnion {
   const RequestImageBlockCacheControl();
   factory RequestImageBlockCacheControl.fromJson(Object? json) {
@@ -31,17 +30,14 @@ final class UnknownRequestImageBlockCacheControl extends RequestImageBlockCacheC
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `RequestImageBlock` API schema.
 class RequestImageBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
-  /// Required API value serialized in the `source` wire field.
   final RequestImageBlockSource source;
   /// Configures the transformations the server applies to this image before the model observes it. Each key names a
   /// condition the server transforms images for; its value selects the transformation applied. Omitted keys keep their
   /// default behavior, and an empty object is equivalent to omitting the field.
   final RequestImageTransformations? transformations;
-  /// Required `string` value serialized in the `type` wire field.
   final RequestImageBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -108,22 +104,13 @@ sealed class RequestImageBlockSource extends SdkUnion {
   const RequestImageBlockSource();
   factory RequestImageBlockSource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = Base64ImageSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestImageBlockSourceBase64(value); }
-      } catch (_) {}
-      try {
-        final value = URLImageSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestImageBlockSourceURL(value); }
-      } catch (_) {}
-      try {
-        final value = FileImageSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestImageBlockSourceFile(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<RequestImageBlockSource>(json, [
+        () => RequestImageBlockSourceBase64(Base64ImageSource.fromJson(json)),
+        () => RequestImageBlockSourceURL(URLImageSource.fromJson(json)),
+        () => RequestImageBlockSourceFile(FileImageSource.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return RequestImageBlockSourceBase64(Base64ImageSource.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return RequestImageBlockSourceURL(URLImageSource.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return RequestImageBlockSourceFile(FileImageSource.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {"base64", "file", "url"}.contains(json["type"])
     ) {

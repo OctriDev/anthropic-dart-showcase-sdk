@@ -3,12 +3,9 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
-/// Typed representation of the `BetaGcpExternalKeyConfig` API schema.
 class BetaGcpExternalKeyConfig implements SdkJsonModel {
   /// Full resource name of the Cloud KMS key.
   final String keyName;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaGcpExternalKeyConfigType type;
 
   const BetaGcpExternalKeyConfig({required this.keyName, required this.type});

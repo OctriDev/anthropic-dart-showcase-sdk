@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Model identifier and configuration.
 class BetaManagedAgentsModelConfig implements SdkJsonModel {
   /// The model that will power your agent.

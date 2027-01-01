@@ -3,15 +3,11 @@
 
 part of 'shared_beta_tool.dart';
 
-// shared_beta_tool domain models
 /// Reference to a single MCP tool by its server and remote name — the
 /// same ``server_name``/``name`` pair ``mcp_tool_use`` carries.
 class BetaToolChangeMCPToolReference implements SdkJsonModel {
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required `string` value serialized in the `server_name` wire field.
   final String serverName;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaToolChangeMCPToolReferenceType type;
 
   const BetaToolChangeMCPToolReference({required this.name, required this.serverName, required this.type});

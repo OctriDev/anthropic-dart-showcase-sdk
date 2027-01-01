@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Event representing the result of an MCP tool execution.
 class BetaManagedAgentsAgentMcpToolResultEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsAgentMcpToolResultEventType type;
   /// Unique identifier for this event.
   final String id;

@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// The model request was rate-limited.
 class BetaManagedAgentsModelRateLimitedError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsModelRateLimitedErrorType type;
   /// Human-readable error description.
   final String message;

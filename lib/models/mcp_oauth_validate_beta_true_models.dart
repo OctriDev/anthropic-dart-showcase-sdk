@@ -3,7 +3,6 @@
 
 part of 'mcp_oauth_validate_beta_true.dart';
 
-// mcp_oauth_validate_beta_true domain models
 /// Outcome of a refresh-token exchange attempted during credential validation.
 final class BetaManagedAgentsCredentialRefreshStatus {
 
@@ -31,7 +30,6 @@ final class BetaManagedAgentsCredentialRefreshStatus {
 
 /// Result of live-probing a credential against its configured MCP server.
 class BetaManagedAgentsCredentialValidation implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsCredentialValidationType type;
   /// Unique identifier of the credential that was validated.
   final String credentialId;

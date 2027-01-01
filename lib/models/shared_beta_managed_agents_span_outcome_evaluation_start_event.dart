@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Emitted when an outcome evaluation cycle begins.
 class BetaManagedAgentsSpanOutcomeEvaluationStartEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSpanOutcomeEvaluationStartEventType type;
   /// Unique identifier for this event.
   final String id;

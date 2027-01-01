@@ -3,7 +3,6 @@
 
 part of 'rotate_token_beta_true.dart';
 
-// rotate_token_beta_true domain models
 sealed class BetaRotateTunnelTokenParamsReason extends SdkUnion {
   const BetaRotateTunnelTokenParamsReason();
   factory BetaRotateTunnelTokenParamsReason.fromJson(Object? json) {
@@ -18,7 +17,6 @@ final class BetaRotateTunnelTokenParamsReasonString extends BetaRotateTunnelToke
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaRotateTunnelTokenParams` API schema.
 class BetaRotateTunnelTokenParams implements SdkJsonModel {
   /// Optional free-text reason for the rotation, recorded for audit.
   final String? reason;
@@ -59,7 +57,6 @@ final class BetaRotateTunnelTokenRequestBodyReasonString extends BetaRotateTunne
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaRotateTunnelTokenRequestBody` API schema.
 class BetaRotateTunnelTokenRequestBody implements SdkJsonModel {
   /// Optional free-text reason for the rotation, recorded for audit.
   final String? reason;

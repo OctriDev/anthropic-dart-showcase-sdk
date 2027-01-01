@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsMemoryStoreResourceInstructions extends SdkUnion {
   const BetaManagedAgentsMemoryStoreResourceInstructions();
   factory BetaManagedAgentsMemoryStoreResourceInstructions.fromJson(Object? json) {
@@ -21,7 +20,6 @@ final class BetaManagedAgentsMemoryStoreResourceInstructionsString
 
 /// A memory store attached to an agent session.
 class BetaManagedAgentsMemoryStoreResource implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMemoryStoreResourceType type;
   /// The memory store ID (memstore_...). Must belong to the caller's organization and workspace.
   final String memoryStoreId;

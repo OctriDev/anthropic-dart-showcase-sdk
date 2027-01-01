@@ -3,7 +3,6 @@
 
 part of 'credentials_beta_true.dart';
 
-// credentials_beta_true domain models
 sealed class BetaManagedAgentsCreateCredentialRequestBodyDisplayName extends SdkUnion {
   const BetaManagedAgentsCreateCredentialRequestBodyDisplayName();
   factory BetaManagedAgentsCreateCredentialRequestBodyDisplayName.fromJson(Object? json) {
@@ -19,7 +18,6 @@ final class BetaManagedAgentsCreateCredentialRequestBodyDisplayNameString
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaManagedAgentsCreateCredentialRequestBody` API schema.
 class BetaManagedAgentsCreateCredentialRequestBody implements SdkJsonModel {
   /// Authentication configuration for the credential.
   final BetaManagedAgentsCredentialCreateAuth auth;

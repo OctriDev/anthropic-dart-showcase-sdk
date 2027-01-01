@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Event sent by the client providing the result of a custom tool execution.
 class BetaManagedAgentsUserCustomToolResultEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsUserCustomToolResultEventType type;
   /// Unique identifier for this event.
   final String id;

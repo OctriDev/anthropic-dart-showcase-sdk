@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsWebFetchToolConfigMaxContentTokens extends SdkUnion {
   const BetaManagedAgentsWebFetchToolConfigMaxContentTokens();
   factory BetaManagedAgentsWebFetchToolConfigMaxContentTokens.fromJson(Object? json) {
@@ -21,19 +20,13 @@ final class BetaManagedAgentsWebFetchToolConfigMaxContentTokensInt
 
 /// Configuration for the web_fetch tool.
 class BetaManagedAgentsWebFetchToolConfig implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaManagedAgentsWebFetchToolConfigType type;
-  /// Required `string` value serialized in the `name` wire field.
   final BetaManagedAgentsWebFetchToolConfigName name;
-  /// Required `boolean` value serialized in the `enabled` wire field.
   final bool enabled;
   /// Permission policy for tool execution.
   final BetaManagedAgentsPermissionPolicy permissionPolicy;
-  /// Optional array value serialized in the `allowed_domains` wire field.
   final List<String>? allowedDomains;
-  /// Optional array value serialized in the `blocked_domains` wire field.
   final List<String>? blockedDomains;
-  /// Optional API value serialized in the `max_content_tokens` wire field.
   final int? maxContentTokens;
 
   const BetaManagedAgentsWebFetchToolConfig({

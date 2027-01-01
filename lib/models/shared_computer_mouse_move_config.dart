@@ -3,7 +3,6 @@
 
 part of 'shared_computer.dart';
 
-// shared_computer domain models
 /// ``mouse_move``'s config overrides.
 class ComputerMouseMoveConfig implements SdkJsonModel {
   /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.

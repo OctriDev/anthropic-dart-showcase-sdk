@@ -3,7 +3,6 @@
 
 part of 'users_beta_true.dart';
 
-// users_beta_true domain models
 /// Claude Design activity metrics for a single user on a given day.
 class BetaAnalyticsDesignMetrics implements SdkJsonModel {
   /// Number of distinct Claude Design projects created. Exact in date-range mode: a creation belongs to exactly one

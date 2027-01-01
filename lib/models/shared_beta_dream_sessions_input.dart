@@ -3,12 +3,9 @@
 
 part of 'shared_beta_dream.dart';
 
-// shared_beta_dream domain models
 /// Input session transcripts the dream reads.
 class BetaDreamSessionsInput implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaDreamSessionsInputType type;
-  /// Required array value serialized in the `session_ids` wire field.
   final List<String> sessionIds;
 
   const BetaDreamSessionsInput({required this.type, required this.sessionIds});

@@ -3,10 +3,8 @@
 
 part of 'credentials_beta_true.dart';
 
-// credentials_beta_true domain models
 /// Parameters for creating a static bearer token credential.
 class BetaManagedAgentsStaticBearerCreateParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsStaticBearerCreateParamsType type;
   /// Static bearer token value.
   final String token;

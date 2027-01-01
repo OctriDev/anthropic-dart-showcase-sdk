@@ -3,7 +3,6 @@
 
 part of 'shared_beta_request.dart';
 
-// shared_beta_request domain models
 sealed class BetaRequestContainerUploadBlockCacheControl extends SdkUnion {
   const BetaRequestContainerUploadBlockCacheControl();
   factory BetaRequestContainerUploadBlockCacheControl.fromJson(Object? json) {
@@ -38,9 +37,7 @@ final class UnknownBetaRequestContainerUploadBlockCacheControl extends BetaReque
 class BetaRequestContainerUploadBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
-  /// Required `string` value serialized in the `file_id` wire field.
   final String fileId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestContainerUploadBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

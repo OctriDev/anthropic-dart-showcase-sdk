@@ -3,14 +3,10 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A resolved user-created custom skill.
 class BetaManagedAgentsCustomSkill implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsCustomSkillType type;
-  /// Required `string` value serialized in the `skill_id` wire field.
   final String skillId;
-  /// Required `string` value serialized in the `version` wire field.
   final String version;
 
   const BetaManagedAgentsCustomSkill({required this.type, required this.skillId, required this.version});

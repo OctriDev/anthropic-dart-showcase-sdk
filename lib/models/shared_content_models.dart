@@ -3,108 +3,28 @@
 
 part of 'shared_content.dart';
 
-// shared_content domain models
 sealed class ContentBlock extends SdkUnion {
   const ContentBlock();
   factory ContentBlock.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ResponseTextBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockResponseText(value); }
-      } catch (_) {}
-      try {
-        final value = ResponseThinkingBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockResponseThinking(value); }
-      } catch (_) {}
-      try {
-        final value = ResponseRedactedThinkingBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockResponseRedactedThinking(value); }
-      } catch (_) {}
-      try {
-        final value = ResponseToolUseBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockResponseToolUse(value); }
-      } catch (_) {}
-      try {
-        final value = ResponseServerToolUseBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockResponseServerToolUse(value); }
-      } catch (_) {}
-      try {
-        final value = ResponseWebSearchToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockResponseWebSearchToolResult(value); }
-      } catch (_) {}
-      try {
-        final value = ResponseWebFetchToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockResponseWebFetchToolResult(value); }
-      } catch (_) {}
-      try {
-        final value = ResponseCodeExecutionToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockResponseCodeExecutionToolResult(value); }
-      } catch (_) {}
-      try {
-        final value = ResponseBashCodeExecutionToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockResponseBashCodeExecutionToolResult(value); }
-      } catch (_) {}
-      try {
-        final value = ResponseTextEditorCodeExecutionToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ContentBlockResponseTextEditorCodeExecutionToolResult(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ResponseToolSearchToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockResponseToolSearchToolResult(value); }
-      } catch (_) {}
-      try {
-        final value = ResponseContainerUploadBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockResponseContainerUpload(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<ContentBlock>(json, [
+        () => ContentBlockResponseText(ResponseTextBlock.fromJson(json)),
+        () => ContentBlockResponseThinking(ResponseThinkingBlock.fromJson(json)),
+        () => ContentBlockResponseRedactedThinking(ResponseRedactedThinkingBlock.fromJson(json)),
+        () => ContentBlockResponseToolUse(ResponseToolUseBlock.fromJson(json)),
+        () => ContentBlockResponseServerToolUse(ResponseServerToolUseBlock.fromJson(json)),
+        () => ContentBlockResponseWebSearchToolResult(ResponseWebSearchToolResultBlock.fromJson(json)),
+        () => ContentBlockResponseWebFetchToolResult(ResponseWebFetchToolResultBlock.fromJson(json)),
+        () => ContentBlockResponseCodeExecutionToolResult(ResponseCodeExecutionToolResultBlock.fromJson(json)),
+        () => ContentBlockResponseBashCodeExecutionToolResult(ResponseBashCodeExecutionToolResultBlock.fromJson(json)),
+        () => ContentBlockResponseTextEditorCodeExecutionToolResult(
+          ResponseTextEditorCodeExecutionToolResultBlock.fromJson(json)
+        ),
+        () => ContentBlockResponseToolSearchToolResult(ResponseToolSearchToolResultBlock.fromJson(json)),
+        () => ContentBlockResponseContainerUpload(ResponseContainerUploadBlock.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return ContentBlockResponseText(ResponseTextBlock.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return ContentBlockResponseThinking(ResponseThinkingBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return ContentBlockResponseRedactedThinking(ResponseRedactedThinkingBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return ContentBlockResponseToolUse(ResponseToolUseBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return ContentBlockResponseServerToolUse(ResponseServerToolUseBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return ContentBlockResponseWebSearchToolResult(
-        ResponseWebSearchToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ContentBlockResponseWebFetchToolResult(
-        ResponseWebFetchToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ContentBlockResponseCodeExecutionToolResult(
-        ResponseCodeExecutionToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ContentBlockResponseBashCodeExecutionToolResult(
-        ResponseBashCodeExecutionToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ContentBlockResponseTextEditorCodeExecutionToolResult(
-        ResponseTextEditorCodeExecutionToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ContentBlockResponseToolSearchToolResult(
-        ResponseToolSearchToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ContentBlockResponseContainerUpload(ResponseContainerUploadBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "bash_code_execution_tool_result",
@@ -207,11 +127,8 @@ final class UnknownContentBlock extends ContentBlock {
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `ContentBlockSource` API schema.
 class ContentBlockSource implements SdkJsonModel {
-  /// Required API value serialized in the `content` wire field.
   final ContentBlockSourceContent content;
-  /// Required `string` value serialized in the `type` wire field.
   final ContentBlockSourceType type;
 
   const ContentBlockSource({required this.content, required this.type});
@@ -274,21 +191,12 @@ sealed class ContentBlockSourceContentItem extends SdkUnion {
   const ContentBlockSourceContentItem();
   factory ContentBlockSourceContentItem.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = RequestTextBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockSourceContentItemRequestText(value); }
-      } catch (_) {}
-      try {
-        final value = RequestImageBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContentBlockSourceContentItemRequestImage(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<ContentBlockSourceContentItem>(json, [
+        () => ContentBlockSourceContentItemRequestText(RequestTextBlock.fromJson(json)),
+        () => ContentBlockSourceContentItemRequestImage(RequestImageBlock.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return ContentBlockSourceContentItemRequestText(RequestTextBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return ContentBlockSourceContentItemRequestImage(RequestImageBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (json is Map<String, dynamic> && json["type"] is String && !const {"image", "text"}.contains(json["type"])) {
       return UnknownContentBlockSourceContentItem(json);
     }

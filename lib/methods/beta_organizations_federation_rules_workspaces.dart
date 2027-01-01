@@ -28,8 +28,8 @@ Future<BetaFederationRuleWorkspace>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaFederationRuleWorkspace>('POST',
           '/v1/organizations/federation_rules'
-'/${SdkUtils.pathSegment('federation_rule_id', federationRuleId)}'
-'/workspaces?beta=true',
+              '/${SdkUtils.pathSegment('federation_rule_id', federationRuleId)}'
+              '/workspaces?beta=true',
           config: config,
           body: {'workspace_id': workspaceId},
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
@@ -57,7 +57,6 @@ Future<BetaFederationRuleWorkspace>
       .data;
 }
 
-
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List workspaces where
 /// this federation rule is enabled. Returns all workspace enablements in a single response; the `limit` and `page`
@@ -84,8 +83,8 @@ Future<BetaFederationRuleWorkspaceListResponse>
 
   return (await sdkRequest<BetaFederationRuleWorkspaceListResponse>('GET',
           '/v1/organizations/federation_rules'
-'/${SdkUtils.pathSegment('federation_rule_id', federationRuleId)}'
-'/workspaces?beta=true',
+              '/${SdkUtils.pathSegment('federation_rule_id', federationRuleId)}'
+              '/workspaces?beta=true',
           config: config,
           query: {'limit': limit, 'page': page},
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
@@ -112,8 +111,6 @@ Future<BetaFederationRuleWorkspaceListResponse>
           }))
       .data;
 }
-
-
 
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List workspaces where
@@ -183,7 +180,6 @@ Stream<SdkPage<BetaFederationRuleWorkspaceListResponse, BetaFederationRuleWorksp
   }
 }
 
-
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Disable a federation
 /// rule for a workspace. Idempotent; succeeds even if the enablement was already removed. OAuth callers may only manage
@@ -202,9 +198,9 @@ Future<BetaRemoveFederationRuleWorkspaceResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaRemoveFederationRuleWorkspaceResponse>('DELETE',
           '/v1/organizations/federation_rules'
-'/${SdkUtils.pathSegment('federation_rule_id', federationRuleId)}'
-'/workspaces'
-'/${SdkUtils.pathSegment('workspace_id', workspaceId)}?beta=true',
+              '/${SdkUtils.pathSegment('federation_rule_id', federationRuleId)}'
+              '/workspaces'
+              '/${SdkUtils.pathSegment('workspace_id', workspaceId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'deleteBetaOrganizationsFederationRulesWorkspaces',

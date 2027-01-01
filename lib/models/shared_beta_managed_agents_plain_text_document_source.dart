@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Plain text document content.
 class BetaManagedAgentsPlainTextDocumentSource implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsPlainTextDocumentSourceType type;
   /// MIME type of the text content. Must be "text/plain".
   final BetaManagedAgentsPlainTextDocumentSourceMediaType mediaType;

@@ -3,7 +3,6 @@
 
 part of 'shared_beta_user.dart';
 
-// shared_beta_user domain models
 /// A user within the organization. `name` and `email_address` are
 /// null when the underlying account is unavailable or has been deleted;
 /// `deleted` is true only for deleted accounts.

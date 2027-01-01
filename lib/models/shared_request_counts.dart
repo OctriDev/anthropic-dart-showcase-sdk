@@ -3,8 +3,6 @@
 
 part of 'shared_request.dart';
 
-// shared_request domain models
-/// Typed representation of the `RequestCounts` API schema.
 class RequestCounts implements SdkJsonModel {
   /// Number of requests in the Message Batch that have been canceled.
   /// This is zero until processing of the entire Message Batch has ended.

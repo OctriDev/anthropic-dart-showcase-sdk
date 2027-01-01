@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Base64-encoded image data.
 class BetaManagedAgentsBase64ImageSource implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsBase64ImageSourceType type;
   /// MIME type of the image (e.g., "image/png", "image/jpeg", "image/gif", "image/webp").
   final String mediaType;

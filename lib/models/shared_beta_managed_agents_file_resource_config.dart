@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A file mounted into each session's container.
 class BetaManagedAgentsFileResourceConfig implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsFileResourceConfigType type;
   /// ID of a previously uploaded file.
   final String fileId;

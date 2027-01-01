@@ -3,18 +3,11 @@
 
 part of 'shared_response_web.dart';
 
-// shared_response_web domain models
-/// Typed representation of the `ResponseWebSearchResultBlock` API schema.
 class ResponseWebSearchResultBlock implements SdkJsonModel {
-  /// Required `string` value serialized in the `encrypted_content` wire field.
   final String encryptedContent;
-  /// Required `string` value serialized in the `page_age` wire field.
   final String? pageAge;
-  /// Required `string` value serialized in the `title` wire field.
   final String title;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseWebSearchResultBlockType type;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
 
   const ResponseWebSearchResultBlock({

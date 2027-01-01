@@ -3,7 +3,6 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
 /// Work data for session work items.
 /// This resource type is used when work represents a session that needs to be executed
 /// in a self-hosted environment.

@@ -3,7 +3,6 @@
 
 part of 'shared_beta_browser.dart';
 
-// shared_beta_browser domain models
 sealed class BetaBrowserToolset20260801CacheControl extends SdkUnion {
   const BetaBrowserToolset20260801CacheControl();
   factory BetaBrowserToolset20260801CacheControl.fromJson(Object? json) {
@@ -43,7 +42,6 @@ class BetaBrowserToolset20260801 implements SdkJsonModel {
   /// Sparse per-member overrides, keyed by member name. Absent, null, and {} are equivalent; a member's defaults apply
   /// wherever its key is absent.
   final BetaBrowserToolsetConfigs? configs;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaBrowserToolset20260801Type type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

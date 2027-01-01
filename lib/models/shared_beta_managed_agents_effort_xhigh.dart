@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Extra-high effort. Not all models accept this level.
 class BetaManagedAgentsEffortXhigh implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsEffortXhighType type;
 
   const BetaManagedAgentsEffortXhigh({required this.type});

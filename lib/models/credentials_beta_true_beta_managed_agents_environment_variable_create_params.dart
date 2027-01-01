@@ -3,10 +3,8 @@
 
 part of 'credentials_beta_true.dart';
 
-// credentials_beta_true domain models
 /// Parameters for creating an environment variable credential.
 class BetaManagedAgentsEnvironmentVariableCreateParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsEnvironmentVariableCreateParamsType type;
   /// Name of the environment variable. Immutable after create.
   final String secretName;

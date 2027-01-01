@@ -3,8 +3,6 @@
 
 part of 'claude_code_beta_true.dart';
 
-// claude_code_beta_true domain models
-/// Typed representation of the `BetaTokenUsage` API schema.
 class BetaTokenUsage implements SdkJsonModel {
   /// Number of cache creation tokens consumed by this model.
   final int cacheCreation;

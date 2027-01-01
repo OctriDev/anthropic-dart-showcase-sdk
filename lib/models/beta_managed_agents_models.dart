@@ -3,7 +3,6 @@
 
 part of 'beta_managed_agents.dart';
 
-// beta_managed_agents domain models
 /// Built-in agent tool identifier.
 final class BetaManagedAgentsAgentToolName {
 

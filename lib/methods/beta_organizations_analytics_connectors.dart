@@ -122,8 +122,6 @@ Future<BetaAnalyticsConnectorsResponse>
       .data;
 }
 
-
-
 /// Get per-connector usage for a given day, with cursor-based pagination. Returns connector usage metrics for the
 /// organization, sorted by connector name. Connector names are normalized from their various sources — for example,
 /// "Atlassian MCP server" and "mcp-atlassian" both appear as "atlassian". Use `group_by[]` to break usage out per

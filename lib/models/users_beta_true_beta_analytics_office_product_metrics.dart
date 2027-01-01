@@ -3,7 +3,6 @@
 
 part of 'users_beta_true.dart';
 
-// users_beta_true domain models
 /// Office Agent activity metrics for a single user on a given day within one Office product.
 class BetaAnalyticsOfficeProductMetrics implements SdkJsonModel {
   /// Number of MCP connector invocations

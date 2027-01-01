@@ -3,16 +3,10 @@
 
 part of 'shared_beta_response_mcptool.dart';
 
-// shared_beta_response_mcptool domain models
-/// Typed representation of the `BetaResponseMCPToolResultBlock` API schema.
 class BetaResponseMCPToolResultBlock implements SdkJsonModel {
-  /// Required API value serialized in the `content` wire field.
   final BetaResponseMCPToolResultBlockContent content;
-  /// Required `boolean` value serialized in the `is_error` wire field.
   final bool isError;
-  /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseMCPToolResultBlockType type;
 
   const BetaResponseMCPToolResultBlock({
@@ -89,17 +83,13 @@ final class BetaResponseMCPToolResultBlockContentList extends BetaResponseMCPToo
   @override Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
-/// Typed representation of the `BetaResponseMCPToolUseBlock` API schema.
 class BetaResponseMCPToolUseBlock implements SdkJsonModel {
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
-  /// Required object value serialized in the `input` wire field.
   final Map<String, Object?> input;
   /// The name of the MCP tool
   final String name;
   /// The name of the MCP server
   final String serverName;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseMCPToolUseBlockType type;
 
   const BetaResponseMCPToolUseBlock({

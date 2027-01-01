@@ -3,8 +3,6 @@
 
 part of 'rbac_groups_beta_true.dart';
 
-// rbac_groups_beta_true domain models
-/// Typed representation of the `BetaCreateRbacGroupParams` API schema.
 class BetaCreateRbacGroupParams implements SdkJsonModel {
   /// Name of the RBAC Group. Not uniqueness-enforced.
   final String name;
@@ -27,9 +25,7 @@ class BetaCreateRbacGroupParams implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaRbacGroupList` API schema.
 class BetaRbacGroupList implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaRbacGroup> data;
   /// Indicates if there are more results in the requested page direction.
   final bool hasMore;

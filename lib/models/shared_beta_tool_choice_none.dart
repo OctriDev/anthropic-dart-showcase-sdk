@@ -3,10 +3,8 @@
 
 part of 'shared_beta_tool.dart';
 
-// shared_beta_tool domain models
 /// The model will not be allowed to use tools.
 class BetaToolChoiceNone implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaToolChoiceNoneType type;
 
   const BetaToolChoiceNone({required this.type});

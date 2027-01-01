@@ -3,7 +3,6 @@
 
 part of 'user_cost_report_beta_true.dart';
 
-// user_cost_report_beta_true domain models
 sealed class BetaAnalyticsCostUsersItemEndingAt extends SdkUnion {
   const BetaAnalyticsCostUsersItemEndingAt();
   factory BetaAnalyticsCostUsersItemEndingAt.fromJson(Object? json) {
@@ -48,7 +47,6 @@ final class BetaAnalyticsCostUsersItemStartingAtString extends BetaAnalyticsCost
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaAnalyticsCostUsersItem` API schema.
 class BetaAnalyticsCostUsersItem implements SdkJsonModel {
   /// The user this row's usage or cost is attributed to. Always a `user_actor`.
   final BetaAnalyticsUserActor actor;
@@ -225,7 +223,6 @@ class BetaAnalyticsCostUsersItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaAnalyticsCostUsersOrderBy` API schema.
 final class BetaAnalyticsCostUsersOrderBy {
 
   final String value;
@@ -261,7 +258,6 @@ final class BetaAnalyticsCostUsersResponseDataRefreshedAtString extends BetaAnal
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaAnalyticsCostUsersResponse` API schema.
 class BetaAnalyticsCostUsersResponse implements SdkJsonModel {
   /// Rows for this page, ranked by `order_by` in the `order` direction. One row per user, or several per user when
   /// `group_by[]` or `bucket_width` breaks that user's usage or cost out across rows. Rows split out by `cost_type` or

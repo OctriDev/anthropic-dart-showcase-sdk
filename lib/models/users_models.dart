@@ -3,8 +3,6 @@
 
 part of 'users.dart';
 
-// users domain models
-/// Typed representation of the `BetaDeleteUserResponse` API schema.
 class BetaDeleteUserResponse implements SdkJsonModel {
   /// ID of the User.
   final String id;
@@ -39,7 +37,6 @@ class BetaDeleteUserResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaUpdateUserParams` API schema.
 class BetaUpdateUserParams implements SdkJsonModel {
   /// New role for the User.
   /// The accepted values depend on the organization type. Console and API organizations accept `user`, `developer`,

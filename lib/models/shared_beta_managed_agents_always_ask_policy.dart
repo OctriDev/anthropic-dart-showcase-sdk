@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Tool calls require user confirmation before execution.
 class BetaManagedAgentsAlwaysAskPolicy implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsAlwaysAskPolicyType type;
 
   const BetaManagedAgentsAlwaysAskPolicy({required this.type});

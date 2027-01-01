@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Rubric content provided inline as text.
 class BetaManagedAgentsTextRubricParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsTextRubricParamsType type;
   /// Rubric content. Plain text or markdown — the grader treats it as freeform text. Maximum 262144 characters.
   final String content;

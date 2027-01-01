@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// URL-based MCP server connection.
 class BetaManagedAgentsURLMCPServerParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsURLMCPServerParamsType type;
   /// Unique name for this server, referenced by mcp_toolset configurations. 1-255 characters.
   final String name;

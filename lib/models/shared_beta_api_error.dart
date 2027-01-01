@@ -3,12 +3,8 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
-/// Typed representation of the `BetaAPIError` API schema.
 class BetaAPIError implements SdkJsonModel {
-  /// Required `string` value serialized in the `message` wire field.
   final String message;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaAPIErrorType type;
 
   const BetaAPIError({required this.message, required this.type});

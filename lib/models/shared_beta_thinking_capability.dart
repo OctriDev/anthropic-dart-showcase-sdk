@@ -3,7 +3,6 @@
 
 part of 'shared_beta_thinking.dart';
 
-// shared_beta_thinking domain models
 /// Thinking capability details.
 class BetaThinkingCapability implements SdkJsonModel {
   /// Whether this capability is supported by the model.

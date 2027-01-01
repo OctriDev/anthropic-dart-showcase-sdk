@@ -3,7 +3,6 @@
 
 part of 'shared_beta_fallback.dart';
 
-// shared_beta_fallback domain models
 /// No reprice was applied; ``reason`` says why.
 class BetaFallbackCreditNotApplied implements SdkJsonModel {
   /// Why the reprice was not applied.
@@ -18,7 +17,6 @@ class BetaFallbackCreditNotApplied implements SdkJsonModel {
   /// been billed at normal price; nothing redeems retroactively, but a corrected
   /// re-send inside the token's five-minute window can still redeem.
   final List<String>? removeToRedeem;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaFallbackCreditNotAppliedType type;
 
   const BetaFallbackCreditNotApplied({required this.reason, this.removeToRedeem, required this.type});

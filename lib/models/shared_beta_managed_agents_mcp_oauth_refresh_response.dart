@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// OAuth refresh token configuration returned in credential responses.
 class BetaManagedAgentsMcpOauthRefreshResponse implements SdkJsonModel {
   /// Token endpoint URL used to refresh the access token.
@@ -14,7 +13,6 @@ class BetaManagedAgentsMcpOauthRefreshResponse implements SdkJsonModel {
   final String? resource;
   /// OAuth scope for the refresh request.
   final String? scope;
-  /// Required object value serialized in the `token_endpoint_auth` wire field.
   final BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth tokenEndpointAuth;
 
   const BetaManagedAgentsMcpOauthRefreshResponse({

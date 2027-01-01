@@ -4,7 +4,6 @@
 part of 'inline.dart';
 
 // Inline operation models
-/// Required `string` value serialized in the `type` wire field.
 enum BetaAzureExternalKeyConfigParamsType {
   azure;
 
@@ -25,7 +24,6 @@ enum BetaAzureExternalKeyConfigParamsType {
   String toString() => toJson();
 }
 
-/// Required enumerated value serialized in the `media_type` wire field.
 final class BetaBase64ImageSourceMediaType {
 
   final String value;
@@ -49,7 +47,6 @@ final class BetaBase64ImageSourceMediaType {
 
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaBase64ImageSourceType {
   base64;
 
@@ -70,7 +67,6 @@ enum BetaBase64ImageSourceType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `media_type` wire field.
 enum BetaBase64PDFSourceMediaType {
   applicationPdf;
 
@@ -91,7 +87,6 @@ enum BetaBase64PDFSourceMediaType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaBase64PDFSourceType {
   base64;
 
@@ -134,7 +129,6 @@ enum BetaBashTool20241022Name {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaBashTool20241022Type {
   bash20241022;
 
@@ -177,7 +171,6 @@ enum BetaBashTool20250124Name {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaBashTool20250124Type {
   bash20250124;
 
@@ -198,7 +191,6 @@ enum BetaBashTool20250124Type {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaBillingErrorType {
   billingError;
 
@@ -219,7 +211,6 @@ enum BetaBillingErrorType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaBrowserStateChangeDownloadCompletedType {
   downloadCompleted;
 
@@ -240,7 +231,6 @@ enum BetaBrowserStateChangeDownloadCompletedType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaBrowserStateChangeDownloadFailedType {
   downloadFailed;
 
@@ -261,7 +251,6 @@ enum BetaBrowserStateChangeDownloadFailedType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaBrowserStateChangeDownloadStartedType {
   downloadStarted;
 
@@ -275,6 +264,26 @@ enum BetaBrowserStateChangeDownloadStartedType {
   String toJson() {
     switch (this) {
       case BetaBrowserStateChangeDownloadStartedType.downloadStarted: return 'download_started';
+    }
+  }
+
+  @override
+  String toString() => toJson();
+}
+
+enum BetaBrowserStateChangeTabOpenedType {
+  tabOpened;
+
+  static BetaBrowserStateChangeTabOpenedType fromJson(String value) {
+    switch (value) {
+      case 'tab_opened': return BetaBrowserStateChangeTabOpenedType.tabOpened;
+      default: throw ArgumentError('Unknown BetaBrowserStateChangeTabOpenedType: $value');
+    }
+  }
+
+  String toJson() {
+    switch (this) {
+      case BetaBrowserStateChangeTabOpenedType.tabOpened: return 'tab_opened';
     }
   }
 

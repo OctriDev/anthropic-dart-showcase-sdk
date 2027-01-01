@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// The model that will power your agent.
 /// See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 final class BetaManagedAgentsModel {

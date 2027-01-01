@@ -3,14 +3,10 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Configuration for the edit tool.
 class BetaManagedAgentsEditToolConfig implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaManagedAgentsEditToolConfigType type;
-  /// Required `string` value serialized in the `name` wire field.
   final BetaManagedAgentsEditToolConfigName name;
-  /// Required `boolean` value serialized in the `enabled` wire field.
   final bool enabled;
   /// Permission policy for tool execution.
   final BetaManagedAgentsPermissionPolicy permissionPolicy;

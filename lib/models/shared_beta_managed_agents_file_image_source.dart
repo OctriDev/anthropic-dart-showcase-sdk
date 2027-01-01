@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Image referenced by file ID.
 class BetaManagedAgentsFileImageSource implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsFileImageSourceType type;
   /// ID of a previously uploaded file.
   final String fileId;

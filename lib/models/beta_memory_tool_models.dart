@@ -3,66 +3,20 @@
 
 part of 'beta_memory_tool.dart';
 
-// beta_memory_tool domain models
 sealed class BetaMemoryTool20250818Command extends SdkUnion {
   const BetaMemoryTool20250818Command();
   factory BetaMemoryTool20250818Command.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaMemoryTool20250818ViewCommand.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMemoryTool20250818CommandView(value); }
-      } catch (_) {}
-      try {
-        final value = BetaMemoryTool20250818CreateCommand.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMemoryTool20250818CommandCreate(value); }
-      } catch (_) {}
-      try {
-        final value = BetaMemoryTool20250818StrReplaceCommand.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMemoryTool20250818CommandStrReplace(value); }
-      } catch (_) {}
-      try {
-        final value = BetaMemoryTool20250818InsertCommand.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMemoryTool20250818CommandInsert(value); }
-      } catch (_) {}
-      try {
-        final value = BetaMemoryTool20250818DeleteCommand.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMemoryTool20250818CommandDelete(value); }
-      } catch (_) {}
-      try {
-        final value = BetaMemoryTool20250818RenameCommand.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaMemoryTool20250818CommandRename(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaMemoryTool20250818Command>(json, [
+        () => BetaMemoryTool20250818CommandView(BetaMemoryTool20250818ViewCommand.fromJson(json)),
+        () => BetaMemoryTool20250818CommandCreate(BetaMemoryTool20250818CreateCommand.fromJson(json)),
+        () => BetaMemoryTool20250818CommandStrReplace(BetaMemoryTool20250818StrReplaceCommand.fromJson(json)),
+        () => BetaMemoryTool20250818CommandInsert(BetaMemoryTool20250818InsertCommand.fromJson(json)),
+        () => BetaMemoryTool20250818CommandDelete(BetaMemoryTool20250818DeleteCommand.fromJson(json)),
+        () => BetaMemoryTool20250818CommandRename(BetaMemoryTool20250818RenameCommand.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaMemoryTool20250818CommandView(
-        BetaMemoryTool20250818ViewCommand.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaMemoryTool20250818CommandCreate(
-        BetaMemoryTool20250818CreateCommand.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaMemoryTool20250818CommandStrReplace(
-        BetaMemoryTool20250818StrReplaceCommand.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaMemoryTool20250818CommandInsert(
-        BetaMemoryTool20250818InsertCommand.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaMemoryTool20250818CommandDelete(
-        BetaMemoryTool20250818DeleteCommand.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaMemoryTool20250818CommandRename(
-        BetaMemoryTool20250818RenameCommand.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["command"] is String && !const {
         "view",
@@ -123,7 +77,6 @@ final class UnknownBetaMemoryTool20250818Command extends BetaMemoryTool20250818C
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaMemoryTool_20250818_CreateCommand` API schema.
 class BetaMemoryTool20250818CreateCommand implements SdkJsonModel {
   /// Command type identifier
   final BetaMemoryTool20250818CreateCommandCommand command;
@@ -168,7 +121,6 @@ class BetaMemoryTool20250818CreateCommand implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaMemoryTool_20250818_DeleteCommand` API schema.
 class BetaMemoryTool20250818DeleteCommand implements SdkJsonModel {
   /// Command type identifier
   final BetaMemoryTool20250818DeleteCommandCommand command;
@@ -206,7 +158,6 @@ class BetaMemoryTool20250818DeleteCommand implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaMemoryTool_20250818_InsertCommand` API schema.
 class BetaMemoryTool20250818InsertCommand implements SdkJsonModel {
   /// Command type identifier
   final BetaMemoryTool20250818InsertCommandCommand command;
@@ -263,7 +214,6 @@ class BetaMemoryTool20250818InsertCommand implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaMemoryTool_20250818_RenameCommand` API schema.
 class BetaMemoryTool20250818RenameCommand implements SdkJsonModel {
   /// Command type identifier
   final BetaMemoryTool20250818RenameCommandCommand command;
@@ -308,7 +258,6 @@ class BetaMemoryTool20250818RenameCommand implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaMemoryTool_20250818_StrReplaceCommand` API schema.
 class BetaMemoryTool20250818StrReplaceCommand implements SdkJsonModel {
   /// Command type identifier
   final BetaMemoryTool20250818StrReplaceCommandCommand command;
@@ -370,7 +319,6 @@ class BetaMemoryTool20250818StrReplaceCommand implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaMemoryTool_20250818_ViewCommand` API schema.
 class BetaMemoryTool20250818ViewCommand implements SdkJsonModel {
   /// Command type identifier
   final BetaMemoryTool20250818ViewCommandCommand command;

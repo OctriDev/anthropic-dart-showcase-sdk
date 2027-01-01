@@ -3,7 +3,6 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
 /// A monetary amount in a specific currency.
 class BetaMonetaryAmount implements SdkJsonModel {
   /// Uppercase ISO-4217 currency code. `USD` is the only currency currently supported; the accepted set is closed and

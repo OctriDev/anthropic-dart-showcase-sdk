@@ -3,14 +3,9 @@
 
 part of 'shared_beta_input.dart';
 
-// shared_beta_input domain models
-/// Typed representation of the `BetaInputSchema` API schema.
 class BetaInputSchema implements SdkJsonModel {
-  /// Optional object value serialized in the `properties` wire field.
   final Map<String, Object?>? properties;
-  /// Optional array value serialized in the `required` wire field.
   final List<String>? required_;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaInputSchemaType type;
   final Map<String, dynamic> additionalProperties;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.

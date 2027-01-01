@@ -3,7 +3,6 @@
 
 part of 'shared_beta_spend.dart';
 
-// shared_beta_spend domain models
 sealed class BetaSpendLimitIncreaseRequestSchemaResolvedAt extends SdkUnion {
   const BetaSpendLimitIncreaseRequestSchemaResolvedAt();
   factory BetaSpendLimitIncreaseRequestSchemaResolvedAt.fromJson(Object? json) {
@@ -18,27 +17,18 @@ final class BetaSpendLimitIncreaseRequestSchemaResolvedAtString extends BetaSpen
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaSpendLimitIncreaseRequestSchema` API schema.
 class BetaSpendLimitIncreaseRequestSchema implements SdkJsonModel {
   /// A user within the organization. `name` and `email_address` are
   /// null when the underlying account is unavailable or has been deleted;
   /// `deleted` is true only for deleted accounts.
   final BetaUserActorSchema actor;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
-  /// Required enumerated value serialized in the `period` wire field.
   final BetaSpendLimitIncreaseRequestSchemaPeriod period;
-  /// Required API value serialized in the `resolved_at` wire field.
   final String? resolvedAt;
-  /// Required API value serialized in the `resolved_by` wire field.
   final BetaSpendLimitIncreaseRequestSchemaResolvedBy? resolvedBy;
-  /// Required API value serialized in the `spend_summary` wire field.
   final BetaSpendSummary? spendSummary;
-  /// Required enumerated value serialized in the `status` wire field.
   final BetaSpendLimitIncreaseRequestSchemaStatus status;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaSpendLimitIncreaseRequestSchemaType type;
 
   const BetaSpendLimitIncreaseRequestSchema({

@@ -3,14 +3,11 @@
 
 part of 'shared_beta_response_advisor.dart';
 
-// shared_beta_response_advisor domain models
-/// Typed representation of the `BetaResponseAdvisorRedactedResultBlock` API schema.
 class BetaResponseAdvisorRedactedResultBlock implements SdkJsonModel {
   /// Opaque blob containing the advisor's output. Round-trip verbatim; do not inspect or modify.
   final String encryptedContent;
   /// The advisor sub-inference's stop reason (same values as the top-level message `stop_reason`).
   final String? stopReason;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseAdvisorRedactedResultBlockType type;
 
   const BetaResponseAdvisorRedactedResultBlock({
@@ -53,14 +50,11 @@ class BetaResponseAdvisorRedactedResultBlock implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaResponseAdvisorResultBlock` API schema.
 class BetaResponseAdvisorResultBlock implements SdkJsonModel {
   /// The advisor sub-inference's stop reason (same values as the top-level message `stop_reason`). `max_tokens`
   /// indicates the advisor's output was truncated at the tool's `max_tokens` value or the advisor model's policy cap.
   final String? stopReason;
-  /// Required `string` value serialized in the `text` wire field.
   final String text;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseAdvisorResultBlockType type;
 
   const BetaResponseAdvisorResultBlock({required this.stopReason, required this.text, required this.type});
@@ -99,13 +93,9 @@ class BetaResponseAdvisorResultBlock implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaResponseAdvisorToolResultBlock` API schema.
 class BetaResponseAdvisorToolResultBlock implements SdkJsonModel {
-  /// Required API value serialized in the `content` wire field.
   final BetaResponseAdvisorToolResultBlockContent content;
-  /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseAdvisorToolResultBlockType type;
 
   const BetaResponseAdvisorToolResultBlock({required this.content, required this.toolUseId, required this.type});
@@ -151,36 +141,15 @@ sealed class BetaResponseAdvisorToolResultBlockContent extends SdkUnion {
   const BetaResponseAdvisorToolResultBlockContent();
   factory BetaResponseAdvisorToolResultBlockContent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaResponseAdvisorToolResultError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseAdvisorToolResultBlockContentError(value); }
-      } catch (_) {}
-      try {
-        final value = BetaResponseAdvisorResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaResponseAdvisorToolResultBlockContentBetaResponseAdvisorResultBlock(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaResponseAdvisorRedactedResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseAdvisorToolResultBlockContentRedacted(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaResponseAdvisorToolResultBlockContent>(json, [
+        () => BetaResponseAdvisorToolResultBlockContentError(BetaResponseAdvisorToolResultError.fromJson(json)),
+        () => BetaResponseAdvisorToolResultBlockContentBetaResponseAdvisorResultBlock(
+          BetaResponseAdvisorResultBlock.fromJson(json)
+        ),
+        () => BetaResponseAdvisorToolResultBlockContentRedacted(BetaResponseAdvisorRedactedResultBlock.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaResponseAdvisorToolResultBlockContentError(
-        BetaResponseAdvisorToolResultError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaResponseAdvisorToolResultBlockContentBetaResponseAdvisorResultBlock(
-        BetaResponseAdvisorResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaResponseAdvisorToolResultBlockContentRedacted(
-        BetaResponseAdvisorRedactedResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "advisor_tool_result_error",
@@ -221,11 +190,8 @@ final class UnknownBetaResponseAdvisorToolResultBlockContent extends BetaRespons
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaResponseAdvisorToolResultError` API schema.
 class BetaResponseAdvisorToolResultError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `error_code` wire field.
   final BetaAdvisorToolResultErrorCode errorCode;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseAdvisorToolResultErrorType type;
 
   const BetaResponseAdvisorToolResultError({required this.errorCode, required this.type});

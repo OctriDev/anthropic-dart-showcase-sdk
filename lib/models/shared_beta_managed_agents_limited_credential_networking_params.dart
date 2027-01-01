@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Substitute the secret only on requests to the listed hosts.
 class BetaManagedAgentsLimitedCredentialNetworkingParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsLimitedCredentialNetworkingParamsType type;
   /// Hostnames on which the secret will be substituted. Each entry is a bare hostname (`api.example.com`), an IPv4
   /// address (`192.0.2.1`), or a `*.`-prefixed wildcard (`*.example.com`). URLs, ports, paths, and IPv6 addresses are

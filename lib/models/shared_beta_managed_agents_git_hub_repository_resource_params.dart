@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsGitHubRepositoryResourceParamsMountPath extends SdkUnion {
   const BetaManagedAgentsGitHubRepositoryResourceParamsMountPath();
   factory BetaManagedAgentsGitHubRepositoryResourceParamsMountPath.fromJson(Object? json) {
@@ -21,7 +20,6 @@ final class BetaManagedAgentsGitHubRepositoryResourceParamsMountPathString
 
 /// Mount a GitHub repository into the session's container.
 class BetaManagedAgentsGitHubRepositoryResourceParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsGitHubRepositoryResourceParamsType type;
   /// Github URL of the repository
   final String url;

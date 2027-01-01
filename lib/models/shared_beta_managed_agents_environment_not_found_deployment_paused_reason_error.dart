@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// The deployment's environment no longer exists.
 class BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorType type;
 
   const BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError({required this.type});

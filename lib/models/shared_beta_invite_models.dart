@@ -3,7 +3,6 @@
 
 part of 'shared_beta_invite.dart';
 
-// shared_beta_invite domain models
 sealed class BetaInviteSchemaAcceptedAt extends SdkUnion {
   const BetaInviteSchemaAcceptedAt();
   factory BetaInviteSchemaAcceptedAt.fromJson(Object? json) {
@@ -18,7 +17,6 @@ final class BetaInviteSchemaAcceptedAtString extends BetaInviteSchemaAcceptedAt 
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaInviteSchema` API schema.
 class BetaInviteSchema implements SdkJsonModel {
   /// RFC 3339 datetime string indicating when the Invite was accepted, or null.
   final String? acceptedAt;
@@ -125,7 +123,6 @@ class BetaInviteSchema implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaInviteStatusSchema` API schema.
 final class BetaInviteStatusSchema {
 
   final String value;

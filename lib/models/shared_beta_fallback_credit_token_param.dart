@@ -3,7 +3,6 @@
 
 part of 'shared_beta_fallback.dart';
 
-// shared_beta_fallback domain models
 /// Object form of ``fallback_credit_token``: the token plus a redemption
 /// mode.
 /// Requires ``anthropic-beta: fallback-credit-2026-07-01``; without that

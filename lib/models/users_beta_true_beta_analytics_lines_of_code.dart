@@ -3,7 +3,6 @@
 
 part of 'users_beta_true.dart';
 
-// users_beta_true domain models
 /// Lines of code added and removed via Claude Code.
 class BetaAnalyticsLinesOfCode implements SdkJsonModel {
   /// Lines of code added

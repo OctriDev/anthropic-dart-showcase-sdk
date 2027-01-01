@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Default configuration for all tools in a toolset.
 class BetaManagedAgentsAgentToolsetDefaultConfigParams implements SdkJsonModel {
   /// Whether tools are enabled and available to Claude by default. Defaults to true if not specified.

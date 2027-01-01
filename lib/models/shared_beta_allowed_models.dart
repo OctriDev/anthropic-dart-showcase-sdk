@@ -3,7 +3,6 @@
 
 part of 'shared_beta_allowed.dart';
 
-// shared_beta_allowed domain models
 /// Specifies who can invoke a tool.
 /// Values:
 ///     direct: The model can call this tool directly.
@@ -33,7 +32,6 @@ final class BetaAllowedCaller {
 
 }
 
-/// Typed representation of the `BetaAllowedInferenceGeo` API schema.
 final class BetaAllowedInferenceGeo {
 
   final String value;

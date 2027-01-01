@@ -3,10 +3,7 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
-/// Typed representation of the `BetaAttachedAttachment` API schema.
 class BetaAttachedAttachment implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaAttachedAttachmentType type;
 
   const BetaAttachedAttachment({required this.type});

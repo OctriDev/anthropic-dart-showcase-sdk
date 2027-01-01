@@ -3,12 +3,8 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
-/// Typed representation of the `BetaOrgServiceScope` API schema.
 class BetaOrgServiceScope implements SdkJsonModel {
-  /// Required `string` value serialized in the `service` wire field.
   final String service;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaOrgServiceScopeType type;
 
   const BetaOrgServiceScope({required this.service, required this.type});

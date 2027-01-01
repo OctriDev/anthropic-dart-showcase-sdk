@@ -3,7 +3,6 @@
 
 part of 'shared_request_text.dart';
 
-// shared_request_text domain models
 sealed class RequestTextBlockCacheControl extends SdkUnion {
   const RequestTextBlockCacheControl();
   factory RequestTextBlockCacheControl.fromJson(Object? json) {
@@ -31,15 +30,11 @@ final class UnknownRequestTextBlockCacheControl extends RequestTextBlockCacheCon
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `RequestTextBlock` API schema.
 class RequestTextBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
-  /// Optional array value serialized in the `citations` wire field.
   final List<RequestTextBlockCitationsItem>? citations;
-  /// Required `string` value serialized in the `text` wire field.
   final String text;
-  /// Required `string` value serialized in the `type` wire field.
   final RequestTextBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

@@ -3,30 +3,16 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsSkillParams extends SdkUnion {
   const BetaManagedAgentsSkillParams();
   factory BetaManagedAgentsSkillParams.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsAnthropicSkillParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsSkillParamsAnthropic(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsCustomSkillParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsSkillParamsCustom(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsSkillParams>(json, [
+        () => BetaManagedAgentsSkillParamsAnthropic(BetaManagedAgentsAnthropicSkillParams.fromJson(json)),
+        () => BetaManagedAgentsSkillParamsCustom(BetaManagedAgentsCustomSkillParams.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsSkillParamsAnthropic(
-        BetaManagedAgentsAnthropicSkillParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsSkillParamsCustom(
-        BetaManagedAgentsCustomSkillParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {"anthropic", "custom"}.contains(json["type"])
     ) {

@@ -3,7 +3,6 @@
 
 part of 'shared_beta_web.dart';
 
-// shared_beta_web domain models
 sealed class BetaWebSearchTool20260209CacheControl extends SdkUnion {
   const BetaWebSearchTool20260209CacheControl();
   factory BetaWebSearchTool20260209CacheControl.fromJson(Object? json) {
@@ -47,9 +46,7 @@ final class BetaWebSearchTool20260209MaxUsesInt extends BetaWebSearchTool2026020
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaWebSearchTool_20260209` API schema.
 class BetaWebSearchTool20260209 implements SdkJsonModel {
-  /// Optional array value serialized in the `allowed_callers` wire field.
   final List<BetaAllowedCaller>? allowedCallers;
   /// If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
   final List<String>? allowedDomains;
@@ -67,7 +64,6 @@ class BetaWebSearchTool20260209 implements SdkJsonModel {
   final BetaWebSearchTool20260209Name name;
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaWebSearchTool20260209Type type;
   /// Parameters for the user's location. Used to provide more relevant search results.
   final BetaUserLocation? userLocation;

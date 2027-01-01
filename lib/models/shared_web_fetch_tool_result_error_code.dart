@@ -3,8 +3,6 @@
 
 part of 'shared_web.dart';
 
-// shared_web domain models
-/// Typed representation of the `WebFetchToolResultErrorCode` API schema.
 final class WebFetchToolResultErrorCode {
 
   final String value;

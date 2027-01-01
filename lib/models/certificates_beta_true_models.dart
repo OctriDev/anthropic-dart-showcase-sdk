@@ -3,8 +3,6 @@
 
 part of 'certificates_beta_true.dart';
 
-// certificates_beta_true domain models
-/// Typed representation of the `BetaCreateTunnelCertificateParams` API schema.
 class BetaCreateTunnelCertificateParams implements SdkJsonModel {
   /// PEM-encoded X.509 CA certificate. Must contain exactly one certificate and
   /// no private-key material.
@@ -31,7 +29,6 @@ class BetaCreateTunnelCertificateParams implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaCreateTunnelCertificateRequestBody` API schema.
 class BetaCreateTunnelCertificateRequestBody implements SdkJsonModel {
   /// PEM-encoded X.509 CA certificate. Must contain exactly one certificate and no private-key material. Maximum 8KB.
   final String caCertificatePem;
@@ -95,9 +92,7 @@ class BetaListTunnelCertificatesResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaTunnelCertificateListResponse` API schema.
 class BetaTunnelCertificateListResponse implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaOrganizationTunnelCertificate> data;
   /// Opaque cursor for the next page, or `null` if there are no more results.
   final String? nextPage;

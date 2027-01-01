@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Point-in-time snapshot of a session's cumulative usage.
 class BetaManagedAgentsSessionUsageSnapshot implements SdkJsonModel {
   /// Total input tokens consumed across all turns.

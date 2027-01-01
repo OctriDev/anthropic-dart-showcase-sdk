@@ -3,10 +3,8 @@
 
 part of 'credentials_beta_true.dart';
 
-// credentials_beta_true domain models
 /// Token endpoint requires no client authentication.
 class BetaManagedAgentsTokenEndpointAuthNoneParam implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsTokenEndpointAuthNoneParamType type;
 
   const BetaManagedAgentsTokenEndpointAuthNoneParam({required this.type});

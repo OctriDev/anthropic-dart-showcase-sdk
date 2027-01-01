@@ -3,18 +3,11 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
-/// Typed representation of the `BetaManagedAgentsGitHubRepositoryResource` API schema.
 class BetaManagedAgentsGitHubRepositoryResource implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsGitHubRepositoryResourceType type;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
-  /// Required `string` value serialized in the `mount_path` wire field.
   final String mountPath;
-  /// Optional API value serialized in the `checkout` wire field.
   final BetaManagedAgentsRepositoryCheckout? checkout;
   /// A timestamp in RFC 3339 format
   final String createdAt;

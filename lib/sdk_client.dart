@@ -212,7 +212,7 @@ Future<SdkResponse<T>> sdkRequest<T>(
   } else if (_formFields(body) case final fields?
       when contentType.startsWith('multipart/form-data')) {
     final boundary =
-        '----InterfacerFormBoundary${rng.nextInt(1 << 31)}${DateTime.now().microsecondsSinceEpoch}';
+        'octri-${rng.nextInt(1 << 31)}${DateTime.now().microsecondsSinceEpoch}';
     bodyBytes = _encodeMultipart(fields, boundary);
     contentType = 'multipart/form-data; boundary=$boundary';
   } else if (body is List<int>) {
@@ -446,8 +446,6 @@ SdkResponse<T> _withData<T>(List<SdkResponse<Object?>> responses, T data) {
 void _recordRawResponse(SdkResponse<Object?> response) =>
     (Zone.current[_rawResponseKey] as List<SdkResponse<Object?>>?)
         ?.add(response);
-
-
 
 /// Fires the error logger (when configured) and returns the error unchanged so
 /// terminal failures can be wrapped inline at each throw site. Delivery is
@@ -878,9 +876,12 @@ String? _resolveIdempotencyKey(
       : null;
 }
 
-/// Adds the API's fixed headers that no operation, auth or option set.
+/// Adds the headers that no operation, auth or option set.
 void _applyDefaultHeaders(Map<String, String> headers) {
   final present = headers.keys.map((name) => name.toLowerCase()).toSet();
+  if (!present.contains('user-agent')) {
+    headers['User-Agent'] = 'octridev_anthropic/0.1.0';
+  }
   if (!present.contains('anthropic-version')) {
     headers['anthropic-version'] = '2023-06-01';
   }
@@ -1236,8 +1237,6 @@ Future<_AuthResolved> _resolveAuth(ClientConfig cfg, String operationId) async {
   return _AuthResolved(headers, query);
 }
 
-
-
 bool _shouldRetry(String method, int statusCode, List<int> retryOn) {
   if (!retryOn.contains(statusCode)) return false;
   if (_idempotentMethods.contains(method)) return true;
@@ -1278,8 +1277,6 @@ Future<void> _sleepBackoff(
   if (delay > retry.maxBackoff) delay = retry.maxBackoff;
   await Future<void>.delayed(delay);
 }
-
-
 
 /// One Server-Sent Event yielded by [sdkStream]. [data] is JSON-decoded when
 /// the payload looks like JSON ({...} or [...]) and stays a raw string
@@ -1350,7 +1347,7 @@ Stream<SdkStreamEvent> sdkStream(
       when contentType.startsWith('multipart/form-data')) {
     final rng = Random();
     final boundary =
-        '----InterfacerFormBoundary${rng.nextInt(1 << 31)}${DateTime.now().microsecondsSinceEpoch}';
+        'octri-${rng.nextInt(1 << 31)}${DateTime.now().microsecondsSinceEpoch}';
     outBytes = _encodeMultipart(fields, boundary);
     contentType = 'multipart/form-data; boundary=$boundary';
   } else if (body is List<int>) {
@@ -1460,18 +1457,20 @@ Stream<SdkStreamEvent> sdkStream(
 }
 
 /// What [event] holds. An event named `error` ends the stream, unless the API
-/// declares a model for it.
-T sdkEventValue<T>(SdkStreamEvent event, T Function() read) {
-  if (event.event != 'error') return read();
-  try {
-    final declared = read();
-    if (declared is SdkJsonModel || (declared is SdkUnion && !declared.isUnknown)) {
-      return declared;
-    }
-  } on SdkResponseDecodeError {
-    // Reported below as the error it is.
-  }
+/// declares a model for it. With [errorFrames], so does one that holds an `error` object.
+T sdkEventValue<T>(SdkStreamEvent event, T Function() read, {bool errorFrames = false}) {
   final data = event.data;
+  if (!errorFrames || data is! Map || data['error'] is! Map) {
+    if (event.event != 'error') return read();
+    try {
+      final declared = read();
+      if (declared is SdkJsonModel || (declared is SdkUnion && !declared.isUnknown)) {
+        return declared;
+      }
+    } on SdkResponseDecodeError {
+      // Reported below as the error it is.
+    }
+  }
   final body = data is Map ? data : const <String, dynamic>{};
   final error = body['error'] is Map ? body['error'] as Map : body;
   throw SdkApiError(

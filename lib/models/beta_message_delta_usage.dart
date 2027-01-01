@@ -3,7 +3,6 @@
 
 part of 'beta_message.dart';
 
-// beta_message domain models
 sealed class BetaMessageDeltaUsageCacheCreationInputTokens extends SdkUnion {
   const BetaMessageDeltaUsageCacheCreationInputTokens();
   factory BetaMessageDeltaUsageCacheCreationInputTokens.fromJson(Object? json) {
@@ -46,7 +45,6 @@ final class BetaMessageDeltaUsageInputTokensInt extends BetaMessageDeltaUsageInp
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaMessageDeltaUsage` API schema.
 class BetaMessageDeltaUsage implements SdkJsonModel {
   /// The cumulative number of input tokens used to create the cache entry.
   final int? cacheCreationInputTokens;

@@ -3,7 +3,6 @@
 
 part of 'shared_beta_browser.dart';
 
-// shared_beta_browser domain models
 /// Per-member configuration for ``browser_toolset_20260801``: one
 /// optional field per member tool, keyed by the member name — the same
 /// name the member's ``tool_use`` blocks carry. Every member is an
@@ -11,67 +10,36 @@ part of 'shared_beta_browser.dart';
 /// absent. Unknown keys are rejected: the field set is this toolset
 /// version's complete member set.
 class BetaBrowserToolsetConfigs implements SdkJsonModel {
-  /// Optional API value serialized in the `close_tab` wire field.
   final BetaBrowserCloseTabConfig? closeTab;
-  /// Optional API value serialized in the `double_click` wire field.
   final BetaBrowserDoubleClickConfig? doubleClick;
-  /// Optional API value serialized in the `file_upload` wire field.
   final BetaBrowserFileUploadConfig? fileUpload;
-  /// Optional API value serialized in the `find` wire field.
   final BetaBrowserFindConfig? find;
-  /// Optional API value serialized in the `form_input` wire field.
   final BetaBrowserFormInputConfig? formInput;
-  /// Optional API value serialized in the `get_page_text` wire field.
   final BetaBrowserGetPageTextConfig? getPageText;
-  /// Optional API value serialized in the `hold_key` wire field.
   final BetaBrowserHoldKeyConfig? holdKey;
-  /// Optional API value serialized in the `hover` wire field.
   final BetaBrowserHoverConfig? hover;
-  /// Optional API value serialized in the `javascript_exec` wire field.
   final BetaBrowserJavascriptExecConfig? javascriptExec;
-  /// Optional API value serialized in the `key` wire field.
   final BetaBrowserKeyConfig? key;
-  /// Optional API value serialized in the `left_click` wire field.
   final BetaBrowserLeftClickConfig? leftClick;
-  /// Optional API value serialized in the `left_click_drag` wire field.
   final BetaBrowserLeftClickDragConfig? leftClickDrag;
-  /// Optional API value serialized in the `left_mouse_down` wire field.
   final BetaBrowserLeftMouseDownConfig? leftMouseDown;
-  /// Optional API value serialized in the `left_mouse_up` wire field.
   final BetaBrowserLeftMouseUpConfig? leftMouseUp;
-  /// Optional API value serialized in the `list_tabs` wire field.
   final BetaBrowserListTabsConfig? listTabs;
-  /// Optional API value serialized in the `middle_click` wire field.
   final BetaBrowserMiddleClickConfig? middleClick;
-  /// Optional API value serialized in the `mouse_move` wire field.
   final BetaBrowserMouseMoveConfig? mouseMove;
-  /// Optional API value serialized in the `navigate` wire field.
   final BetaBrowserNavigateConfig? navigate;
-  /// Optional API value serialized in the `new_tab` wire field.
   final BetaBrowserNewTabConfig? newTab;
-  /// Optional API value serialized in the `read_console` wire field.
   final BetaBrowserReadConsoleConfig? readConsole;
-  /// Optional API value serialized in the `read_network` wire field.
   final BetaBrowserReadNetworkConfig? readNetwork;
-  /// Optional API value serialized in the `read_page` wire field.
   final BetaBrowserReadPageConfig? readPage;
-  /// Optional API value serialized in the `right_click` wire field.
   final BetaBrowserRightClickConfig? rightClick;
-  /// Optional API value serialized in the `screenshot` wire field.
   final BetaBrowserScreenshotConfig? screenshot;
-  /// Optional API value serialized in the `scroll` wire field.
   final BetaBrowserScrollConfig? scroll;
-  /// Optional API value serialized in the `scroll_to` wire field.
   final BetaBrowserScrollToConfig? scrollTo;
-  /// Optional API value serialized in the `switch_tab` wire field.
   final BetaBrowserSwitchTabConfig? switchTab;
-  /// Optional API value serialized in the `triple_click` wire field.
   final BetaBrowserTripleClickConfig? tripleClick;
-  /// Optional API value serialized in the `type` wire field.
   final BetaBrowserTypeConfig? type;
-  /// Optional API value serialized in the `wait` wire field.
   final BetaBrowserWaitConfig? wait;
-  /// Optional API value serialized in the `zoom` wire field.
   final BetaBrowserZoomConfig? zoom;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

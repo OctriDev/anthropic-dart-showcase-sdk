@@ -3,8 +3,6 @@
 
 part of 'invites.dart';
 
-// invites domain models
-/// Typed representation of the `BetaDeleteInviteResponse` API schema.
 class BetaDeleteInviteResponse implements SdkJsonModel {
   /// ID of the Invite.
   final String id;

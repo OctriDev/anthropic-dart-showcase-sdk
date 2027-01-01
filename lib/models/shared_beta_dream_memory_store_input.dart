@@ -3,13 +3,10 @@
 
 part of 'shared_beta_dream.dart';
 
-// shared_beta_dream domain models
 /// An input memory store the dream reads from. The dream never mutates this store unless it is also the destination:
 /// with output_behavior {type: "update_existing"} the job consolidates this store in place.
 class BetaDreamMemoryStoreInput implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaDreamMemoryStoreInputType type;
-  /// Required `string` value serialized in the `memory_store_id` wire field.
   final String memoryStoreId;
 
   const BetaDreamMemoryStoreInput({required this.type, required this.memoryStoreId});

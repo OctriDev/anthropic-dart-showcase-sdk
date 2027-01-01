@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Tool calls are automatically approved without user confirmation.
 class BetaManagedAgentsAlwaysAllowPolicy implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsAlwaysAllowPolicyType type;
 
   const BetaManagedAgentsAlwaysAllowPolicy({required this.type});

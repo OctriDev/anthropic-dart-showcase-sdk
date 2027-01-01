@@ -3,8 +3,6 @@
 
 part of 'workspaces.dart';
 
-// workspaces domain models
-/// Typed representation of the `BetaDataResidencyUpdateParams` API schema.
 class BetaDataResidencyUpdateParams implements SdkJsonModel {
   /// Permitted inference geo values. Use 'unrestricted' to allow all geos, or a list of specific geos.
   final List<BetaAllowedInferenceGeo>? allowedInferenceGeos;
@@ -54,11 +52,9 @@ class BetaDataResidencyUpdateParams implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaRemoveFederationRuleWorkspaceResponse` API schema.
 class BetaRemoveFederationRuleWorkspaceResponse implements SdkJsonModel {
   /// Tagged ID of the federation rule.
   final String federationRuleId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRemoveFederationRuleWorkspaceResponseType type;
   /// Tagged ID of the workspace named in the delete request. Removal is idempotent.
   final String workspaceId;

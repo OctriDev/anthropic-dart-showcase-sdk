@@ -3,12 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
-/// Typed representation of the `BetaManagedAgentsConflictError` API schema.
 class BetaManagedAgentsConflictError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsConflictErrorType type;
-  /// Optional `string` value serialized in the `message` wire field.
   final String? message;
 
   const BetaManagedAgentsConflictError({required this.type, this.message});

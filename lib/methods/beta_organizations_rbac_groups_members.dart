@@ -20,8 +20,8 @@ Future<BetaDeleteRbacGroupMemberResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaDeleteRbacGroupMemberResponse>('DELETE',
           '/v1/organizations/rbac_groups'
-'/${SdkUtils.pathSegment('group_id', groupId)}/members'
-'/${SdkUtils.pathSegment('user_id', userId)}?beta=true',
+              '/${SdkUtils.pathSegment('group_id', groupId)}/members'
+              '/${SdkUtils.pathSegment('user_id', userId)}?beta=true',
           config: config,
           operationId: 'deleteBetaOrganizationsRbacGroupsMembers',
           fromJsonRaw: (value) => BetaDeleteRbacGroupMemberResponse.fromJson(value as Map<String, dynamic>),
@@ -47,7 +47,6 @@ Future<BetaDeleteRbacGroupMemberResponse>
       .data;
 }
 
-
 /// List members of an RBAC Group. The RBAC Groups API is available to Claude Enterprise organizations only.
 ///
 /// [groupId] ID of the RBAC Group.
@@ -66,7 +65,7 @@ Future<BetaRbacGroupMemberList>
 
   return (await sdkRequest<BetaRbacGroupMemberList>('GET',
           '/v1/organizations/rbac_groups'
-'/${SdkUtils.pathSegment('group_id', groupId)}/members?beta=true',
+              '/${SdkUtils.pathSegment('group_id', groupId)}/members?beta=true',
           config: config,
           query: {'limit': limit, 'page': page},
           operationId: 'listBetaOrganizationsRbacGroupsMembers',
@@ -92,8 +91,6 @@ Future<BetaRbacGroupMemberList>
           }))
       .data;
 }
-
-
 
 /// List members of an RBAC Group. The RBAC Groups API is available to Claude Enterprise organizations only.
 ///
@@ -142,7 +139,6 @@ Stream<SdkPage<BetaRbacGroupMemberList, BetaRbacGroupMember>> listBetaOrganizati
   }
 }
 
-
 /// Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot
 /// be modified via the API while an organization in the tenant uses SCIM provisioning. The RBAC Groups API is available
 /// to Claude Enterprise organizations only.
@@ -156,7 +152,7 @@ Future<BetaRbacGroupMember>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaRbacGroupMember>('POST',
           '/v1/organizations/rbac_groups'
-'/${SdkUtils.pathSegment('group_id', groupId)}/members?beta=true',
+              '/${SdkUtils.pathSegment('group_id', groupId)}/members?beta=true',
           config: config,
           body: {'user_id': userId},
           operationId: 'createBetaOrganizationsRbacGroupsMembers',

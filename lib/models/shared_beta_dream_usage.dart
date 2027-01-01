@@ -3,7 +3,6 @@
 
 part of 'shared_beta_dream.dart';
 
-// shared_beta_dream domain models
 /// Cumulative token usage for the dream across every pipeline stage.
 class BetaDreamUsage implements SdkJsonModel {
   /// Total uncached input tokens consumed across every pipeline stage.

@@ -3,8 +3,6 @@
 
 part of 'shared_beta_thinking.dart';
 
-// shared_beta_thinking domain models
-/// Typed representation of the `BetaThinkingConfigAdaptive` API schema.
 class BetaThinkingConfigAdaptive implements SdkJsonModel {
   /// Controls for block binding: what happens when a thinking block this request sends back fails the conversation
   /// check. `null`, absent or an empty object means every default.
@@ -13,7 +11,6 @@ class BetaThinkingConfigAdaptive implements SdkJsonModel {
   /// When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity.
   /// Defaults to `summarized`.
   final BetaThinkingDisplayMode? display;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaThinkingConfigAdaptiveType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

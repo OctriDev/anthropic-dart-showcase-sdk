@@ -3,12 +3,8 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
-/// Typed representation of the `BetaURLPDFSource` API schema.
 class BetaURLPDFSource implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaURLPDFSourceType type;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
 
   const BetaURLPDFSource({required this.type, required this.url});

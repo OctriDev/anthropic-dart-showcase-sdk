@@ -3,16 +3,11 @@
 
 part of 'beta_webhook_beta_webhook_memory.dart';
 
-// beta_webhook_beta_webhook_memory domain models
-/// Typed representation of the `BetaWebhookMemoryStoreArchivedEventData` API schema.
 class BetaWebhookMemoryStoreArchivedEventData implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaWebhookMemoryStoreArchivedEventDataType type;
   /// ID of the memory store that triggered the event.
   final String id;
-  /// Required `string` value serialized in the `organization_id` wire field.
   final String organizationId;
-  /// Required `string` value serialized in the `workspace_id` wire field.
   final String workspaceId;
 
   const BetaWebhookMemoryStoreArchivedEventData({
@@ -61,15 +56,11 @@ class BetaWebhookMemoryStoreArchivedEventData implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaWebhookMemoryStoreCreatedEventData` API schema.
 class BetaWebhookMemoryStoreCreatedEventData implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaWebhookMemoryStoreCreatedEventDataType type;
   /// ID of the memory store that triggered the event.
   final String id;
-  /// Required `string` value serialized in the `organization_id` wire field.
   final String organizationId;
-  /// Required `string` value serialized in the `workspace_id` wire field.
   final String workspaceId;
 
   const BetaWebhookMemoryStoreCreatedEventData({
@@ -118,15 +109,11 @@ class BetaWebhookMemoryStoreCreatedEventData implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaWebhookMemoryStoreDeletedEventData` API schema.
 class BetaWebhookMemoryStoreDeletedEventData implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaWebhookMemoryStoreDeletedEventDataType type;
   /// ID of the memory store that triggered the event.
   final String id;
-  /// Required `string` value serialized in the `organization_id` wire field.
   final String organizationId;
-  /// Required `string` value serialized in the `workspace_id` wire field.
   final String workspaceId;
 
   const BetaWebhookMemoryStoreDeletedEventData({

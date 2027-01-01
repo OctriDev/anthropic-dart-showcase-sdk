@@ -3,14 +3,9 @@
 
 part of 'shared_beta_response_text.dart';
 
-// shared_beta_response_text domain models
-/// Typed representation of the `BetaResponseTextEditorCodeExecutionToolResultBlock` API schema.
 class BetaResponseTextEditorCodeExecutionToolResultBlock implements SdkJsonModel {
-  /// Required API value serialized in the `content` wire field.
   final BetaResponseTextEditorCodeExecutionToolResultBlockContent content;
-  /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseTextEditorCodeExecutionToolResultBlockType type;
 
   const BetaResponseTextEditorCodeExecutionToolResultBlock({

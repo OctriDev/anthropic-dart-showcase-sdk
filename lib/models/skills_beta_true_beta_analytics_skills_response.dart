@@ -3,10 +3,8 @@
 
 part of 'skills_beta_true.dart';
 
-// skills_beta_true domain models
 /// Response for GET /v1/organizations/analytics/skills.
 class BetaAnalyticsSkillsResponse implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaAnalyticsSkillActivity> data;
   /// Opaque cursor for the next page, or null if no more results
   final String? nextPage;

@@ -3,7 +3,6 @@
 
 part of 'shared_beta_dream.dart';
 
-// shared_beta_dream domain models
 /// Lifecycle status of a Dream.
 final class BetaDreamStatus {
 

@@ -22,6 +22,7 @@ import '../types.dart';
 ///   one certificate and no private-key material.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<BetaOrganizationTunnelCertificate>
     createBetaOrganizationsTunnelsCertificates(ClientConfig config,
         {required String tunnelId,
@@ -32,8 +33,8 @@ Future<BetaOrganizationTunnelCertificate>
 
   return (await sdkRequest<BetaOrganizationTunnelCertificate>('POST',
           '/v1/organizations/tunnels'
-'/${SdkUtils.pathSegment('tunnel_id', tunnelId)}'
-'/certificates?beta=true',
+              '/${SdkUtils.pathSegment('tunnel_id', tunnelId)}'
+              '/certificates?beta=true',
           config: config,
           body: {'ca_certificate_pem': caCertificatePem},
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
@@ -61,7 +62,6 @@ Future<BetaOrganizationTunnelCertificate>
       .data;
 }
 
-
 /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed after a
 /// migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta: mcp-tunnels-2026-06-22` header
 /// and a WIF token carrying the `workspace:manage_tunnels` scope. Existing integrations continue to work with the
@@ -78,6 +78,7 @@ Future<BetaOrganizationTunnelCertificate>
 ///   certificates are excluded by default.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<BetaTunnelCertificateListResponse>
     listBetaOrganizationsTunnelsCertificates(ClientConfig config,
         {required String tunnelId,
@@ -92,8 +93,8 @@ Future<BetaTunnelCertificateListResponse>
 
   return (await sdkRequest<BetaTunnelCertificateListResponse>('GET',
           '/v1/organizations/tunnels'
-'/${SdkUtils.pathSegment('tunnel_id', tunnelId)}'
-'/certificates?beta=true',
+              '/${SdkUtils.pathSegment('tunnel_id', tunnelId)}'
+              '/certificates?beta=true',
           config: config,
           query: {
             'page': page,
@@ -125,8 +126,6 @@ Future<BetaTunnelCertificateListResponse>
       .data;
 }
 
-
-
 /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed after a
 /// migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta: mcp-tunnels-2026-06-22` header
 /// and a WIF token carrying the `workspace:manage_tunnels` scope. Existing integrations continue to work with the
@@ -143,6 +142,7 @@ Future<BetaTunnelCertificateListResponse>
 ///   certificates are excluded by default.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Stream<BetaOrganizationTunnelCertificate> listBetaOrganizationsTunnelsCertificatesPaginated(
   ClientConfig config,
   {
@@ -170,6 +170,7 @@ Stream<BetaOrganizationTunnelCertificate> listBetaOrganizationsTunnelsCertificat
 }
 
 /// The pages of [listBetaOrganizationsTunnelsCertificatesPaginated], each with the answer it came in.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Stream<SdkPage<BetaTunnelCertificateListResponse, BetaOrganizationTunnelCertificate>> listBetaOrganizationsTunnelsCertificatesPages(
   ClientConfig config,
   {
@@ -202,7 +203,6 @@ Stream<SdkPage<BetaTunnelCertificateListResponse, BetaOrganizationTunnelCertific
   }
 }
 
-
 /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed after a
 /// migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta: mcp-tunnels-2026-06-22` header
 /// and a WIF token carrying the `workspace:manage_tunnels` scope. Existing integrations continue to work with the
@@ -215,6 +215,7 @@ Stream<SdkPage<BetaTunnelCertificateListResponse, BetaOrganizationTunnelCertific
 ///   `mcp-tunnels-2026-05-19` in this header.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<BetaOrganizationTunnelCertificate>
     retrieveBetaOrganizationsTunnelsCertificates(ClientConfig config,
         {required String tunnelId,
@@ -223,8 +224,8 @@ Future<BetaOrganizationTunnelCertificate>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaOrganizationTunnelCertificate>('GET',
           '/v1/organizations/tunnels'
-'/${SdkUtils.pathSegment('tunnel_id', tunnelId)}/certificates'
-'/${SdkUtils.pathSegment('certificate_id', certificateId)}?beta=true',
+              '/${SdkUtils.pathSegment('tunnel_id', tunnelId)}/certificates'
+              '/${SdkUtils.pathSegment('certificate_id', certificateId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'retrieveBetaOrganizationsTunnelsCertificates',
@@ -251,7 +252,6 @@ Future<BetaOrganizationTunnelCertificate>
       .data;
 }
 
-
 /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed after a
 /// migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta: mcp-tunnels-2026-06-22` header
 /// and a WIF token carrying the `workspace:manage_tunnels` scope. Existing integrations continue to work with the
@@ -265,6 +265,7 @@ Future<BetaOrganizationTunnelCertificate>
 ///   `mcp-tunnels-2026-05-19` in this header.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<BetaOrganizationTunnelCertificate>
     archiveBetaOrganizationsTunnelsCertificates(ClientConfig config,
         {required String tunnelId,
@@ -273,9 +274,9 @@ Future<BetaOrganizationTunnelCertificate>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaOrganizationTunnelCertificate>('POST',
           '/v1/organizations/tunnels'
-'/${SdkUtils.pathSegment('tunnel_id', tunnelId)}/certificates'
-'/${SdkUtils.pathSegment('certificate_id', certificateId)}'
-'/archive?beta=true',
+              '/${SdkUtils.pathSegment('tunnel_id', tunnelId)}/certificates'
+              '/${SdkUtils.pathSegment('certificate_id', certificateId)}'
+              '/archive?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'archiveBetaOrganizationsTunnelsCertificates',

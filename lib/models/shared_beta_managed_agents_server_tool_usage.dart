@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Cumulative count of server-executed tool invocations, broken down by tool.
 class BetaManagedAgentsServerToolUsage implements SdkJsonModel {
   /// Number of server-executed web search requests.

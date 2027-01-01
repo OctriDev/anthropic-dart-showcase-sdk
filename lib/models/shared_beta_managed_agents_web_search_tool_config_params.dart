@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Configuration override for the web_search tool.
 class BetaManagedAgentsWebSearchToolConfigParams implements SdkJsonModel {
-  /// Optional `string` value serialized in the `type` wire field.
   final BetaManagedAgentsWebSearchToolConfigParamsType? type;
   /// Must be "web_search".
   final BetaManagedAgentsWebSearchToolConfigParamsName name;

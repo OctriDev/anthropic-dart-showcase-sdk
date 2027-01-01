@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// An unrecognized error auto-paused the deployment. A fallback variant; matches a run whose `error.type` is
 /// `unknown_error`.
 class BetaManagedAgentsUnknownDeploymentPausedReasonError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsUnknownDeploymentPausedReasonErrorType type;
 
   const BetaManagedAgentsUnknownDeploymentPausedReasonError({required this.type});

@@ -3,8 +3,6 @@
 
 part of 'shared_beta_user.dart';
 
-// shared_beta_user domain models
-/// Typed representation of the `BetaUser` API schema.
 class BetaUser implements SdkJsonModel {
   /// RFC 3339 datetime string indicating when the User joined the Organization.
   final String addedAt;

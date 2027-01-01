@@ -3,33 +3,17 @@
 
 part of 'shared_beta_thinking.dart';
 
-// shared_beta_thinking domain models
 sealed class BetaThinkingConfigParam extends SdkUnion {
   const BetaThinkingConfigParam();
   factory BetaThinkingConfigParam.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaThinkingConfigEnabled.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaThinkingConfigParamEnabled(value); }
-      } catch (_) {}
-      try {
-        final value = BetaThinkingConfigDisabled.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaThinkingConfigParamDisabled(value); }
-      } catch (_) {}
-      try {
-        final value = BetaThinkingConfigAdaptive.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaThinkingConfigParamAdaptive(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaThinkingConfigParam>(json, [
+        () => BetaThinkingConfigParamEnabled(BetaThinkingConfigEnabled.fromJson(json)),
+        () => BetaThinkingConfigParamDisabled(BetaThinkingConfigDisabled.fromJson(json)),
+        () => BetaThinkingConfigParamAdaptive(BetaThinkingConfigAdaptive.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaThinkingConfigParamEnabled(BetaThinkingConfigEnabled.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaThinkingConfigParamDisabled(BetaThinkingConfigDisabled.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaThinkingConfigParamAdaptive(BetaThinkingConfigAdaptive.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "adaptive",

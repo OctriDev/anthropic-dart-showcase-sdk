@@ -3,10 +3,8 @@
 
 part of 'events_beta_true.dart';
 
-// events_beta_true domain models
 /// Parameters for providing the result of a custom tool execution.
 class BetaManagedAgentsUserCustomToolResultEventParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsUserCustomToolResultEventParamsType type;
   /// The id of the `agent.custom_tool_use` event this result corresponds to, which can be found in the last
   /// `session.status_idle`

@@ -3,12 +3,8 @@
 
 part of 'messages.dart';
 
-// messages domain models
-/// Typed representation of the `InputJsonContentBlockDelta` API schema.
 class InputJsonContentBlockDelta implements SdkJsonModel {
-  /// Required `string` value serialized in the `partial_json` wire field.
   final String partialJson;
-  /// Required `string` value serialized in the `type` wire field.
   final InputJsonContentBlockDeltaType type;
 
   const InputJsonContentBlockDelta({required this.partialJson, required this.type});

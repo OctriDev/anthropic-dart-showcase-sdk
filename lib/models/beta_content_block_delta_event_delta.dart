@@ -3,62 +3,20 @@
 
 part of 'beta_content_block.dart';
 
-// beta_content_block domain models
 sealed class BetaContentBlockDeltaEventDelta extends SdkUnion {
   const BetaContentBlockDeltaEventDelta();
   factory BetaContentBlockDeltaEventDelta.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaTextContentBlockDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaContentBlockDeltaEventDeltaText(value); }
-      } catch (_) {}
-      try {
-        final value = BetaInputJsonContentBlockDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaContentBlockDeltaEventDeltaInputJson(value); }
-      } catch (_) {}
-      try {
-        final value = BetaCitationsDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaContentBlockDeltaEventDeltaCitations(value); }
-      } catch (_) {}
-      try {
-        final value = BetaThinkingContentBlockDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaContentBlockDeltaEventDeltaThinking(value); }
-      } catch (_) {}
-      try {
-        final value = BetaSignatureContentBlockDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaContentBlockDeltaEventDeltaSignature(value); }
-      } catch (_) {}
-      try {
-        final value = BetaCompactionContentBlockDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaContentBlockDeltaEventDeltaCompaction(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaContentBlockDeltaEventDelta>(json, [
+        () => BetaContentBlockDeltaEventDeltaText(BetaTextContentBlockDelta.fromJson(json)),
+        () => BetaContentBlockDeltaEventDeltaInputJson(BetaInputJsonContentBlockDelta.fromJson(json)),
+        () => BetaContentBlockDeltaEventDeltaCitations(BetaCitationsDelta.fromJson(json)),
+        () => BetaContentBlockDeltaEventDeltaThinking(BetaThinkingContentBlockDelta.fromJson(json)),
+        () => BetaContentBlockDeltaEventDeltaSignature(BetaSignatureContentBlockDelta.fromJson(json)),
+        () => BetaContentBlockDeltaEventDeltaCompaction(BetaCompactionContentBlockDelta.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaContentBlockDeltaEventDeltaText(BetaTextContentBlockDelta.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaContentBlockDeltaEventDeltaInputJson(
-        BetaInputJsonContentBlockDelta.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaContentBlockDeltaEventDeltaCitations(BetaCitationsDelta.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaContentBlockDeltaEventDeltaThinking(
-        BetaThinkingContentBlockDelta.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaContentBlockDeltaEventDeltaSignature(
-        BetaSignatureContentBlockDelta.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaContentBlockDeltaEventDeltaCompaction(
-        BetaCompactionContentBlockDelta.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "citations_delta",

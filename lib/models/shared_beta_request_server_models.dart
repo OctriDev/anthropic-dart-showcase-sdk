@@ -3,7 +3,6 @@
 
 part of 'shared_beta_request_server.dart';
 
-// shared_beta_request_server domain models
 sealed class BetaRequestServerToolUseBlockCacheControl extends SdkUnion {
   const BetaRequestServerToolUseBlockCacheControl();
   factory BetaRequestServerToolUseBlockCacheControl.fromJson(Object? json) {
@@ -33,19 +32,13 @@ final class UnknownBetaRequestServerToolUseBlockCacheControl extends BetaRequest
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaRequestServerToolUseBlock` API schema.
 class BetaRequestServerToolUseBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
-  /// Optional API value serialized in the `caller` wire field.
   final BetaRequestServerToolUseBlockCaller? caller;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
-  /// Required object value serialized in the `input` wire field.
   final Map<String, Object?> input;
-  /// Required enumerated value serialized in the `name` wire field.
   final BetaRequestServerToolUseBlockName name;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestServerToolUseBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -128,34 +121,13 @@ sealed class BetaRequestServerToolUseBlockCaller extends SdkUnion {
   const BetaRequestServerToolUseBlockCaller();
   factory BetaRequestServerToolUseBlockCaller.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaDirectCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestServerToolUseBlockCallerDirect(value); }
-      } catch (_) {}
-      try {
-        final value = BetaServerToolCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaRequestServerToolUseBlockCallerBetaServerToolCaller(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaServerToolCaller20260120.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestServerToolUseBlockCallerCaller20260120(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaRequestServerToolUseBlockCaller>(json, [
+        () => BetaRequestServerToolUseBlockCallerDirect(BetaDirectCaller.fromJson(json)),
+        () => BetaRequestServerToolUseBlockCallerBetaServerToolCaller(BetaServerToolCaller.fromJson(json)),
+        () => BetaRequestServerToolUseBlockCallerCaller20260120(BetaServerToolCaller20260120.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaRequestServerToolUseBlockCallerDirect(BetaDirectCaller.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaRequestServerToolUseBlockCallerBetaServerToolCaller(
-        BetaServerToolCaller.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaRequestServerToolUseBlockCallerCaller20260120(
-        BetaServerToolCaller20260120.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "code_execution_20250825",

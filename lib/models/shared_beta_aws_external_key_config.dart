@@ -3,8 +3,6 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
-/// Typed representation of the `BetaAwsExternalKeyConfig` API schema.
 class BetaAwsExternalKeyConfig implements SdkJsonModel {
   /// Full ARN of the AWS KMS key. On Claude Platform on AWS the key must be a single-Region key in your organization's
   /// own AWS account; cross-account keys, multi-Region keys, and alias ARNs are rejected.
@@ -14,7 +12,6 @@ class BetaAwsExternalKeyConfig implements SdkJsonModel {
   /// IAM role ARN. Deprecated — Anthropic reaches the KMS key through its own intermediate role (or, on Claude Platform
   /// on AWS, with credentials AWS issues for the Workspace); this field is ignored.
   final String? roleArn;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaAwsExternalKeyConfigType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

@@ -3,7 +3,6 @@
 
 part of 'shared_beta_create.dart';
 
-// shared_beta_create domain models
 sealed class BetaCreateMessageParamsCacheControl extends SdkUnion {
   const BetaCreateMessageParamsCacheControl();
   factory BetaCreateMessageParamsCacheControl.fromJson(Object? json) {
@@ -33,7 +32,6 @@ final class UnknownBetaCreateMessageParamsCacheControl extends BetaCreateMessage
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaCreateMessageParams` API schema.
 class BetaCreateMessageParams implements SdkJsonModel {
   /// The model that will complete your prompt.
   /// See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.

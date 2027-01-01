@@ -3,8 +3,6 @@
 
 part of 'messages.dart';
 
-// messages domain models
-/// Typed representation of the `MessageDelta` API schema.
 class MessageDelta implements SdkJsonModel {
   /// Information about the container used in this request.
   /// This will be non-null if a container tool (e.g. code execution) was used.
@@ -12,9 +10,7 @@ class MessageDelta implements SdkJsonModel {
   /// Structured information about why model output stopped.
   /// This is `null` when the `stop_reason` has no additional detail to report.
   final RefusalStopDetails? stopDetails;
-  /// Required API value serialized in the `stop_reason` wire field.
   final StopReason? stopReason;
-  /// Required `string` value serialized in the `stop_sequence` wire field.
   final String? stopSequence;
 
   const MessageDelta({

@@ -3,10 +3,7 @@
 
 part of 'deny_beta_true.dart';
 
-// deny_beta_true domain models
-/// Typed representation of the `BetaDenySpendLimitIncreaseRequestParams` API schema.
 class BetaDenySpendLimitIncreaseRequestParams implements SdkJsonModel {
-  /// Optional `boolean` value serialized in the `suppress_notification` wire field.
   final bool? suppressNotification;
 
   const BetaDenySpendLimitIncreaseRequestParams({this.suppressNotification});

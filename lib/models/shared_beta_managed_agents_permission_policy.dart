@@ -3,30 +3,16 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsPermissionPolicy extends SdkUnion {
   const BetaManagedAgentsPermissionPolicy();
   factory BetaManagedAgentsPermissionPolicy.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsAlwaysAllowPolicy.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsPermissionPolicyAlwaysAllow(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsAlwaysAskPolicy.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsPermissionPolicyAlwaysAsk(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsPermissionPolicy>(json, [
+        () => BetaManagedAgentsPermissionPolicyAlwaysAllow(BetaManagedAgentsAlwaysAllowPolicy.fromJson(json)),
+        () => BetaManagedAgentsPermissionPolicyAlwaysAsk(BetaManagedAgentsAlwaysAskPolicy.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsPermissionPolicyAlwaysAllow(
-        BetaManagedAgentsAlwaysAllowPolicy.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsPermissionPolicyAlwaysAsk(
-        BetaManagedAgentsAlwaysAskPolicy.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "always_allow",

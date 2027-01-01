@@ -16,7 +16,7 @@ Future<BetaSpendLimit> retrieveBetaOrganizationsSpendLimits(ClientConfig config,
     {required String spendLimitId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaSpendLimit>('GET',
           '/v1/organizations/spend_limits'
-'/${SdkUtils.pathSegment('spend_limit_id', spendLimitId)}?beta=true',
+              '/${SdkUtils.pathSegment('spend_limit_id', spendLimitId)}?beta=true',
           config: config,
           operationId: 'retrieveBetaOrganizationsSpendLimits',
           fromJsonRaw: (value) => BetaSpendLimit.fromJson(value as Map<String, dynamic>),
@@ -42,7 +42,6 @@ Future<BetaSpendLimit> retrieveBetaOrganizationsSpendLimits(ClientConfig config,
       .data;
 }
 
-
 /// Delete a per-user spend limit override. The member falls back to any inherited spend limit at that period.
 /// Seat-tier, group, and organization-level rows cannot be deleted via this endpoint.
 ///
@@ -51,7 +50,7 @@ Future<BetaDeleteSpendLimitResponse> deleteBetaOrganizationsSpendLimits(ClientCo
     {required String spendLimitId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaDeleteSpendLimitResponse>('DELETE',
           '/v1/organizations/spend_limits'
-'/${SdkUtils.pathSegment('spend_limit_id', spendLimitId)}?beta=true',
+              '/${SdkUtils.pathSegment('spend_limit_id', spendLimitId)}?beta=true',
           config: config,
           operationId: 'deleteBetaOrganizationsSpendLimits',
           fromJsonRaw: (value) => BetaDeleteSpendLimitResponse.fromJson(value as Map<String, dynamic>),
@@ -77,7 +76,6 @@ Future<BetaDeleteSpendLimitResponse> deleteBetaOrganizationsSpendLimits(ClientCo
       .data;
 }
 
-
 /// Creates or replaces a per-user spend limit override keyed by `scope` and `period`. Supply `amount` and a user scope;
 /// `period` can be daily, monthly, or weekly, and setting an existing scope-period pair overwrites its limit. A `null`
 /// amount sets an explicit no-limit override for that scope and period only.
@@ -92,7 +90,6 @@ Future<BetaDeleteSpendLimitResponse> deleteBetaOrganizationsSpendLimits(ClientCo
 ///   `period` only — each period resolves independently, so caps for other
 ///   periods still apply.
 /// [scope] Scope selecting a single member of the organization.
-/// [period] Optional enumerated value serialized in the `period` wire field.
 Future<BetaSpendLimit> createBetaOrganizationsSpendLimits(ClientConfig config,
     {required String? amount,
     required BetaUserScope scope,

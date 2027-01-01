@@ -3,10 +3,7 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
-/// Typed representation of the `BetaManagedAgentsCommitCheckout` API schema.
 class BetaManagedAgentsCommitCheckout implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsCommitCheckoutType type;
   /// Full commit SHA to check out.
   final String sha;

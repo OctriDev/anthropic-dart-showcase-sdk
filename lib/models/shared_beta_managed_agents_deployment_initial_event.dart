@@ -3,45 +3,23 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsDeploymentInitialEvent extends SdkUnion {
   const BetaManagedAgentsDeploymentInitialEvent();
   factory BetaManagedAgentsDeploymentInitialEvent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsDeploymentUserMessageEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsDeploymentInitialEventUserMessage(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsDeploymentUserDefineOutcomeEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsDeploymentInitialEventUserDefineOutcome(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsDeploymentSystemMessageEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsDeploymentInitialEventSystemMessage(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsDeploymentInitialEvent>(json, [
+        () => BetaManagedAgentsDeploymentInitialEventUserMessage(
+          BetaManagedAgentsDeploymentUserMessageEvent.fromJson(json)
+        ),
+        () => BetaManagedAgentsDeploymentInitialEventUserDefineOutcome(
+          BetaManagedAgentsDeploymentUserDefineOutcomeEvent.fromJson(json)
+        ),
+        () => BetaManagedAgentsDeploymentInitialEventSystemMessage(
+          BetaManagedAgentsDeploymentSystemMessageEvent.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsDeploymentInitialEventUserMessage(
-        BetaManagedAgentsDeploymentUserMessageEvent.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsDeploymentInitialEventUserDefineOutcome(
-        BetaManagedAgentsDeploymentUserDefineOutcomeEvent.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsDeploymentInitialEventSystemMessage(
-        BetaManagedAgentsDeploymentSystemMessageEvent.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "user.message",

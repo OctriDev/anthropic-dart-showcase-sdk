@@ -3,7 +3,6 @@
 
 part of 'connectors_beta_true.dart';
 
-// connectors_beta_true domain models
 /// Per-connector activity data for a given day.
 class BetaAnalyticsConnectorActivity implements SdkJsonModel {
   /// Claude.ai activity metrics for a single connector on a given day.
@@ -448,7 +447,6 @@ class BetaAnalyticsConnectorOfficeProductMetrics implements SdkJsonModel {
 
 /// Response for GET /v1/organizations/analytics/connectors.
 class BetaAnalyticsConnectorsResponse implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaAnalyticsConnectorActivity> data;
   /// Opaque cursor for the next page, or null if no more results
   final String? nextPage;

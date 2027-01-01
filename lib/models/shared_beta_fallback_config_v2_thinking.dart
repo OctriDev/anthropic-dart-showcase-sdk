@@ -3,33 +3,17 @@
 
 part of 'shared_beta_fallback.dart';
 
-// shared_beta_fallback domain models
 sealed class BetaFallbackConfigV2Thinking extends SdkUnion {
   const BetaFallbackConfigV2Thinking();
   factory BetaFallbackConfigV2Thinking.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaThinkingConfigEnabled.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFallbackConfigV2ThinkingEnabled(value); }
-      } catch (_) {}
-      try {
-        final value = BetaThinkingConfigDisabled.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFallbackConfigV2ThinkingDisabled(value); }
-      } catch (_) {}
-      try {
-        final value = BetaThinkingConfigAdaptive.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFallbackConfigV2ThinkingAdaptive(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaFallbackConfigV2Thinking>(json, [
+        () => BetaFallbackConfigV2ThinkingEnabled(BetaThinkingConfigEnabled.fromJson(json)),
+        () => BetaFallbackConfigV2ThinkingDisabled(BetaThinkingConfigDisabled.fromJson(json)),
+        () => BetaFallbackConfigV2ThinkingAdaptive(BetaThinkingConfigAdaptive.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaFallbackConfigV2ThinkingEnabled(BetaThinkingConfigEnabled.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaFallbackConfigV2ThinkingDisabled(BetaThinkingConfigDisabled.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaFallbackConfigV2ThinkingAdaptive(BetaThinkingConfigAdaptive.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "adaptive",

@@ -3,12 +3,8 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Typed representation of the `URLImageSource` API schema.
 class URLImageSource implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final URLImageSourceType type;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
 
   const URLImageSource({required this.type, required this.url});

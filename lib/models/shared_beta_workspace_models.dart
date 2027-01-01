@@ -3,7 +3,6 @@
 
 part of 'shared_beta_workspace.dart';
 
-// shared_beta_workspace domain models
 sealed class BetaWorkspaceArchivedAt extends SdkUnion {
   const BetaWorkspaceArchivedAt();
   factory BetaWorkspaceArchivedAt.fromJson(Object? json) {
@@ -18,7 +17,6 @@ final class BetaWorkspaceArchivedAtString extends BetaWorkspaceArchivedAt {
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaWorkspace` API schema.
 class BetaWorkspace implements SdkJsonModel {
   /// RFC 3339 datetime string indicating when the Workspace was archived, or `null` if the Workspace is not archived.
   final String? archivedAt;
@@ -153,7 +151,6 @@ class BetaWorkspace implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaWorkspaceMemberSchema` API schema.
 class BetaWorkspaceMemberSchema implements SdkJsonModel {
   /// Object type.
   /// For Workspace Members, this is always `"workspace_member"`.
@@ -216,7 +213,6 @@ class BetaWorkspaceMemberSchema implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaWorkspaceRoleSchema` API schema.
 final class BetaWorkspaceRoleSchema {
 
   final String value;

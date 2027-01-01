@@ -70,7 +70,6 @@ Future<BetaUserProfile> createBetaUserProfiles(ClientConfig config,
       .data;
 }
 
-
 /// Lists user profiles with cursor-based pagination. Use `order` and `order_by` to control result ordering, and pass
 /// the returned `next_page` value as `page` to retrieve the next page.
 ///
@@ -117,8 +116,6 @@ Future<BetaListUserProfilesResponse> listBetaUserProfiles(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// Lists user profiles with cursor-based pagination. Use `order` and `order_by` to control result ordering, and pass
 /// the returned `next_page` value as `page` to retrieve the next page.
@@ -186,7 +183,6 @@ Stream<SdkPage<BetaListUserProfilesResponse, BetaUserProfile>> listBetaUserProfi
   }
 }
 
-
 /// Retrieves a user profile by its identifier. Use `user_profile_id` to select the profile and inspect its represented
 /// entity, metadata, trust grants, and timestamps.
 ///
@@ -197,7 +193,7 @@ Future<BetaUserProfile> retrieveBetaUserProfiles(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaUserProfile>('GET',
           '/v1/user_profiles'
-'/${SdkUtils.pathSegment('user_profile_id', userProfileId)}?beta=true',
+              '/${SdkUtils.pathSegment('user_profile_id', userProfileId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'retrieveBetaUserProfiles',
@@ -222,7 +218,6 @@ Future<BetaUserProfile> retrieveBetaUserProfiles(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Updates the supplied attributes of a user profile while leaving omitted attributes unchanged. Use `metadata` to
 /// merge key-value updates, and provide a complete RFC 3339 timestamp when setting `external_user_onboarded_at`; once
@@ -254,7 +249,7 @@ Future<BetaUserProfile> updateBetaUserProfiles(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaUserProfile>('POST',
           '/v1/user_profiles'
-'/${SdkUtils.pathSegment('user_profile_id', userProfileId)}?beta=true',
+              '/${SdkUtils.pathSegment('user_profile_id', userProfileId)}?beta=true',
           config: config,
           body: {
             'external_id': SdkUtils.optional(externalId),
@@ -287,7 +282,6 @@ Future<BetaUserProfile> updateBetaUserProfiles(ClientConfig config,
       .data;
 }
 
-
 /// Creates an enrollment URL for a user profile so you can send it to the represented end user. Use `user_profile_id`
 /// to choose the profile, and provide the returned URL before its `expires_at` time.
 ///
@@ -299,8 +293,8 @@ Future<BetaEnrollmentUrl>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaEnrollmentUrl>('POST',
           '/v1/user_profiles'
-'/${SdkUtils.pathSegment('user_profile_id', userProfileId)}'
-'/enrollment_url?beta=true',
+              '/${SdkUtils.pathSegment('user_profile_id', userProfileId)}'
+              '/enrollment_url?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'createBetaUserProfilesEnrollmentUrl',

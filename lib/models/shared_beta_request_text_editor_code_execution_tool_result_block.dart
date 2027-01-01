@@ -3,7 +3,6 @@
 
 part of 'shared_beta_request_text.dart';
 
-// shared_beta_request_text domain models
 sealed class BetaRequestTextEditorCodeExecutionToolResultBlockCacheControl extends SdkUnion {
   const BetaRequestTextEditorCodeExecutionToolResultBlockCacheControl();
   factory BetaRequestTextEditorCodeExecutionToolResultBlockCacheControl.fromJson(Object? json) {
@@ -36,15 +35,11 @@ final class UnknownBetaRequestTextEditorCodeExecutionToolResultBlockCacheControl
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaRequestTextEditorCodeExecutionToolResultBlock` API schema.
 class BetaRequestTextEditorCodeExecutionToolResultBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
-  /// Required API value serialized in the `content` wire field.
   final BetaRequestTextEditorCodeExecutionToolResultBlockContent content;
-  /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestTextEditorCodeExecutionToolResultBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

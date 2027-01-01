@@ -31,7 +31,7 @@ Future<BetaManagedAgentsCredential>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsCredential>('POST',
           '/v1/vaults/${SdkUtils.pathSegment('vault_id', vaultId)}'
-'/credentials?beta=true',
+              '/credentials?beta=true',
           config: config,
           body: {
             'auth': auth,
@@ -65,7 +65,6 @@ Future<BetaManagedAgentsCredential>
       .data;
 }
 
-
 /// Lists credentials stored in a vault, with pagination and an option to include archived credentials. Use `limit` to
 /// set the page size and pass the returned `next_page` value as `page` to retrieve another page.
 ///
@@ -90,7 +89,7 @@ Future<BetaManagedAgentsListCredentialsResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsListCredentialsResponse>('GET',
           '/v1/vaults/${SdkUtils.pathSegment('vault_id', vaultId)}'
-'/credentials?beta=true',
+              '/credentials?beta=true',
           config: config,
           query: {
             'limit': limit,
@@ -123,8 +122,6 @@ Future<BetaManagedAgentsListCredentialsResponse>
           }))
       .data;
 }
-
-
 
 /// Lists credentials stored in a vault, with pagination and an option to include archived credentials. Use `limit` to
 /// set the page size and pass the returned `next_page` value as `page` to retrieve another page.
@@ -202,7 +199,6 @@ Stream<SdkPage<BetaManagedAgentsListCredentialsResponse, BetaManagedAgentsCreden
   }
 }
 
-
 /// Retrieves a credential stored in a vault. Use both identifiers to select the credential within its vault; the
 /// response includes its metadata and authentication configuration but not sensitive fields.
 ///
@@ -222,7 +218,7 @@ Future<BetaManagedAgentsCredential>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsCredential>('GET',
           '/v1/vaults/${SdkUtils.pathSegment('vault_id', vaultId)}/credentials'
-'/${SdkUtils.pathSegment('credential_id', credentialId)}?beta=true',
+              '/${SdkUtils.pathSegment('credential_id', credentialId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -250,7 +246,6 @@ Future<BetaManagedAgentsCredential>
           }))
       .data;
 }
-
 
 /// Updates a credential's display name, metadata, or authentication configuration. Supply only the fields you want to
 /// change; when updating `auth`, its type must remain the same as the stored credential's type. The response returns
@@ -281,7 +276,7 @@ Future<BetaManagedAgentsCredential>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsCredential>('POST',
           '/v1/vaults/${SdkUtils.pathSegment('vault_id', vaultId)}/credentials'
-'/${SdkUtils.pathSegment('credential_id', credentialId)}?beta=true',
+              '/${SdkUtils.pathSegment('credential_id', credentialId)}?beta=true',
           config: config,
           body: {
             'display_name': SdkUtils.optional(displayName),
@@ -315,7 +310,6 @@ Future<BetaManagedAgentsCredential>
       .data;
 }
 
-
 /// Deletes a credential from a vault. Use the vault and credential identifiers to select the credential to remove; a
 /// successful response confirms the deletion and includes the credential's identifier.
 ///
@@ -335,7 +329,7 @@ Future<BetaManagedAgentsDeletedCredential>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsDeletedCredential>('DELETE',
           '/v1/vaults/${SdkUtils.pathSegment('vault_id', vaultId)}/credentials'
-'/${SdkUtils.pathSegment('credential_id', credentialId)}?beta=true',
+              '/${SdkUtils.pathSegment('credential_id', credentialId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -364,7 +358,6 @@ Future<BetaManagedAgentsDeletedCredential>
       .data;
 }
 
-
 /// Archives a credential stored in a vault. Use the vault and credential identifiers to select the credential; the
 /// response returns the credential record with its archive state.
 ///
@@ -384,8 +377,8 @@ Future<BetaManagedAgentsCredential>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsCredential>('POST',
           '/v1/vaults/${SdkUtils.pathSegment('vault_id', vaultId)}/credentials'
-'/${SdkUtils.pathSegment('credential_id', credentialId)}'
-'/archive?beta=true',
+              '/${SdkUtils.pathSegment('credential_id', credentialId)}'
+              '/archive?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -414,7 +407,6 @@ Future<BetaManagedAgentsCredential>
       .data;
 }
 
-
 /// Verifies a credential by probing its configured MCP server and reports the validation result. Use the vault and
 /// credential identifiers to select the credential; inspect the response's status and probe details to understand the
 /// outcome.
@@ -435,8 +427,8 @@ Future<BetaManagedAgentsCredentialValidation>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsCredentialValidation>('POST',
           '/v1/vaults/${SdkUtils.pathSegment('vault_id', vaultId)}/credentials'
-'/${SdkUtils.pathSegment('credential_id', credentialId)}'
-'/mcp_oauth_validate?beta=true',
+              '/${SdkUtils.pathSegment('credential_id', credentialId)}'
+              '/mcp_oauth_validate?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,

@@ -3,7 +3,6 @@
 
 part of 'shared_computer.dart';
 
-// shared_computer domain models
 /// ``scroll``'s config overrides.
 class ComputerScrollConfig implements SdkJsonModel {
   /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.

@@ -60,7 +60,6 @@ Future<BetaManagedAgentsVault> createBetaVaults(ClientConfig config,
       .data;
 }
 
-
 /// Lists vaults in the selected Workspace, with pagination for large result sets. Use `include_archived` to include
 /// archived vaults and pass the returned `next_page` token to retrieve another page. The response includes vault
 /// records and a next-page token when more results are available.
@@ -115,8 +114,6 @@ Future<BetaManagedAgentsListVaultsResponse> listBetaVaults(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// Lists vaults in the selected Workspace, with pagination for large result sets. Use `include_archived` to include
 /// archived vaults and pass the returned `next_page` token to retrieve another page. The response includes vault
@@ -190,7 +187,6 @@ Stream<SdkPage<BetaManagedAgentsListVaultsResponse, BetaManagedAgentsVault>> lis
   }
 }
 
-
 /// Retrieves a vault by its identifier. Use `vault_id` to select the vault whose display name, metadata, and archive
 /// state you need. The response contains the vault record and its timestamps.
 ///
@@ -234,7 +230,6 @@ Future<BetaManagedAgentsVault> retrieveBetaVaults(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Updates a vault's display name or metadata. Supply `display_name` to change the name, or use `metadata` to add,
 /// replace, or delete individual metadata keys; omitted keys are preserved. A 200 response returns the updated vault.
@@ -289,7 +284,6 @@ Future<BetaManagedAgentsVault> updateBetaVaults(ClientConfig config,
       .data;
 }
 
-
 /// Deletes a vault. Use the vault identifier to select the vault to remove; a successful response confirms the deletion
 /// and includes the deleted vault's identifier.
 ///
@@ -334,7 +328,6 @@ Future<BetaManagedAgentsDeletedVault> deleteBetaVaults(ClientConfig config,
       .data;
 }
 
-
 /// Archives a vault that stores credentials for use by agents during sessions. Use the vault identifier to select the
 /// vault to archive; the response returns the vault record, including its archive timestamp.
 ///
@@ -351,7 +344,7 @@ Future<BetaManagedAgentsVault> archiveBetaVaults(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsVault>('POST',
           '/v1/vaults/${SdkUtils.pathSegment('vault_id', vaultId)}'
-'/archive?beta=true',
+              '/archive?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,

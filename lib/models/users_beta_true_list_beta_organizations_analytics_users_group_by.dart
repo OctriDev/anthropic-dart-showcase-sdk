@@ -3,7 +3,6 @@
 
 part of 'users_beta_true.dart';
 
-// users_beta_true domain models
 final class ListBetaOrganizationsAnalyticsUsersGroupBy {
 
   final String value;

@@ -43,7 +43,6 @@ Future<BetaRbacGroup> createBetaOrganizationsRbacGroups(ClientConfig config,
       .data;
 }
 
-
 /// List RBAC Groups in the Claude Enterprise tenant. The RBAC Groups API is available to Claude Enterprise
 /// organizations only.
 ///
@@ -83,8 +82,6 @@ Future<BetaRbacGroupList> listBetaOrganizationsRbacGroups(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// List RBAC Groups in the Claude Enterprise tenant. The RBAC Groups API is available to Claude Enterprise
 /// organizations only.
@@ -131,7 +128,6 @@ Stream<SdkPage<BetaRbacGroupList, BetaRbacGroup>> listBetaOrganizationsRbacGroup
   }
 }
 
-
 /// Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified
 /// via the API while an organization in the tenant uses SCIM provisioning. The RBAC Groups API is available to Claude
 /// Enterprise organizations only.
@@ -144,7 +140,7 @@ Future<BetaRbacGroup> updateBetaOrganizationsRbacGroups(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaRbacGroup>('POST',
           '/v1/organizations/rbac_groups'
-'/${SdkUtils.pathSegment('group_id', groupId)}?beta=true',
+              '/${SdkUtils.pathSegment('group_id', groupId)}?beta=true',
           config: config,
           body: {'name': SdkUtils.optional(name)},
           operationId: 'updateBetaOrganizationsRbacGroups',
@@ -171,7 +167,6 @@ Future<BetaRbacGroup> updateBetaOrganizationsRbacGroups(ClientConfig config,
       .data;
 }
 
-
 /// Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the
 /// API while an organization in the tenant uses SCIM provisioning. The RBAC Groups API is available to Claude
 /// Enterprise organizations only.
@@ -181,7 +176,7 @@ Future<BetaDeleteRbacGroupResponse> deleteBetaOrganizationsRbacGroups(ClientConf
     {required String groupId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaDeleteRbacGroupResponse>('DELETE',
           '/v1/organizations/rbac_groups'
-'/${SdkUtils.pathSegment('group_id', groupId)}?beta=true',
+              '/${SdkUtils.pathSegment('group_id', groupId)}?beta=true',
           config: config,
           operationId: 'deleteBetaOrganizationsRbacGroups',
           fromJsonRaw: (value) => BetaDeleteRbacGroupResponse.fromJson(value as Map<String, dynamic>),
@@ -207,7 +202,6 @@ Future<BetaDeleteRbacGroupResponse> deleteBetaOrganizationsRbacGroups(ClientConf
       .data;
 }
 
-
 /// Retrieve an RBAC Group by ID. The RBAC Groups API is available to Claude Enterprise organizations only.
 ///
 /// [groupId] ID of the RBAC Group.
@@ -215,7 +209,7 @@ Future<BetaRbacGroup> retrieveBetaOrganizationsRbacGroups(ClientConfig config,
     {required String groupId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaRbacGroup>('GET',
           '/v1/organizations/rbac_groups'
-'/${SdkUtils.pathSegment('group_id', groupId)}?beta=true',
+              '/${SdkUtils.pathSegment('group_id', groupId)}?beta=true',
           config: config,
           operationId: 'retrieveBetaOrganizationsRbacGroups',
           fromJsonRaw: (value) => BetaRbacGroup.fromJson(value as Map<String, dynamic>),

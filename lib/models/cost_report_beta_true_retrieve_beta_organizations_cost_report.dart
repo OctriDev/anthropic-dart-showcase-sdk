@@ -3,8 +3,6 @@
 
 part of 'cost_report_beta_true.dart';
 
-// cost_report_beta_true domain models
-/// Typed representation of the `BetaCostReportGroupBy` API schema.
 final class BetaCostReportGroupBy {
 
   final String value;
@@ -26,7 +24,6 @@ final class BetaCostReportGroupBy {
 
 }
 
-/// Typed representation of the `BetaCostReportItem` API schema.
 class BetaCostReportItem implements SdkJsonModel {
   /// Currency code for the cost amount. Currently always `"USD"`.
   final String currency;
@@ -144,7 +141,6 @@ class BetaCostReportItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaCostReportServiceTier` API schema.
 final class BetaCostReportServiceTier {
 
   final String value;
@@ -166,7 +162,6 @@ final class BetaCostReportServiceTier {
 
 }
 
-/// Typed representation of the `BetaCostReportTimeBucket` API schema.
 class BetaCostReportTimeBucket implements SdkJsonModel {
   /// Start of the time bucket (inclusive) in RFC 3339 format.
   final String startingAt;
@@ -211,7 +206,6 @@ class BetaCostReportTimeBucket implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaCostReportTimeBucketWidth` API schema.
 final class BetaCostReportTimeBucketWidth {
 
   final String value;
@@ -232,7 +226,6 @@ final class BetaCostReportTimeBucketWidth {
 
 }
 
-/// Typed representation of the `BetaCostType` API schema.
 final class BetaCostType {
 
   final String value;
@@ -256,7 +249,6 @@ final class BetaCostType {
 
 }
 
-/// Typed representation of the `BetaGetCostReportResponse` API schema.
 class BetaGetCostReportResponse implements SdkJsonModel {
   /// List of time buckets for this page, oldest first: one per `bucket_width` interval, including intervals with no
   /// costs (their `results` list is empty). A page holds at most `limit` buckets.

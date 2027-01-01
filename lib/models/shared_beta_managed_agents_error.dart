@@ -3,96 +3,28 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsError extends SdkUnion {
   const BetaManagedAgentsError();
   factory BetaManagedAgentsError.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaInvalidRequestError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsErrorInvalidRequest(value); }
-      } catch (_) {}
-      try {
-        final value = BetaAuthenticationError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsErrorAuthentication(value); }
-      } catch (_) {}
-      try {
-        final value = BetaBillingError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsErrorBilling(value); }
-      } catch (_) {}
-      try {
-        final value = BetaPermissionError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsErrorPermission(value); }
-      } catch (_) {}
-      try {
-        final value = BetaNotFoundError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsErrorNotFound(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRateLimitError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsErrorRateLimit(value); }
-      } catch (_) {}
-      try {
-        final value = BetaGatewayTimeoutError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsErrorGatewayTimeout(value); }
-      } catch (_) {}
-      try {
-        final value = BetaAPIError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsErrorAPI(value); }
-      } catch (_) {}
-      try {
-        final value = BetaOverloadedError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsErrorOverloaded(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsMemoryPreconditionFailedError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsErrorMemoryPreconditionFailed(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsMemoryPathConflictError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsErrorMemoryPathConflict(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsConflictError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsErrorConflict(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsError>(json, [
+        () => BetaManagedAgentsErrorInvalidRequest(BetaInvalidRequestError.fromJson(json)),
+        () => BetaManagedAgentsErrorAuthentication(BetaAuthenticationError.fromJson(json)),
+        () => BetaManagedAgentsErrorBilling(BetaBillingError.fromJson(json)),
+        () => BetaManagedAgentsErrorPermission(BetaPermissionError.fromJson(json)),
+        () => BetaManagedAgentsErrorNotFound(BetaNotFoundError.fromJson(json)),
+        () => BetaManagedAgentsErrorRateLimit(BetaRateLimitError.fromJson(json)),
+        () => BetaManagedAgentsErrorGatewayTimeout(BetaGatewayTimeoutError.fromJson(json)),
+        () => BetaManagedAgentsErrorAPI(BetaAPIError.fromJson(json)),
+        () => BetaManagedAgentsErrorOverloaded(BetaOverloadedError.fromJson(json)),
+        () => BetaManagedAgentsErrorMemoryPreconditionFailed(
+          BetaManagedAgentsMemoryPreconditionFailedError.fromJson(json)
+        ),
+        () => BetaManagedAgentsErrorMemoryPathConflict(BetaManagedAgentsMemoryPathConflictError.fromJson(json)),
+        () => BetaManagedAgentsErrorConflict(BetaManagedAgentsConflictError.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsErrorInvalidRequest(BetaInvalidRequestError.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsErrorAuthentication(BetaAuthenticationError.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return BetaManagedAgentsErrorBilling(BetaBillingError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return BetaManagedAgentsErrorPermission(BetaPermissionError.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsErrorNotFound(BetaNotFoundError.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsErrorRateLimit(BetaRateLimitError.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsErrorGatewayTimeout(BetaGatewayTimeoutError.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return BetaManagedAgentsErrorAPI(BetaAPIError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return BetaManagedAgentsErrorOverloaded(BetaOverloadedError.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsErrorMemoryPreconditionFailed(
-        BetaManagedAgentsMemoryPreconditionFailedError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsErrorMemoryPathConflict(
-        BetaManagedAgentsMemoryPathConflictError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsErrorConflict(BetaManagedAgentsConflictError.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "invalid_request_error",

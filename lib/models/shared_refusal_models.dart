@@ -3,7 +3,6 @@
 
 part of 'shared_refusal.dart';
 
-// shared_refusal domain models
 /// The policy category that triggered a refusal.
 final class RefusalCategory {
 
@@ -37,7 +36,6 @@ class RefusalStopDetails implements SdkJsonModel {
   /// Human-readable explanation of the refusal.
   /// This text is not guaranteed to be stable. `null` when no explanation is available for the category.
   final String? explanation;
-  /// Required `string` value serialized in the `type` wire field.
   final RefusalStopDetailsType type;
 
   const RefusalStopDetails({required this.category, required this.explanation, required this.type});

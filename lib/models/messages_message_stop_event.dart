@@ -3,10 +3,7 @@
 
 part of 'messages.dart';
 
-// messages domain models
-/// Typed representation of the `MessageStopEvent` API schema.
 class MessageStopEvent implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final MessageStopEventType type;
 
   const MessageStopEvent({required this.type});

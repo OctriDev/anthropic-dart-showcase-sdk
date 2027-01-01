@@ -3,32 +3,18 @@
 
 part of 'shared_request_tool.dart';
 
-// shared_request_tool domain models
 sealed class RequestToolSearchToolResultBlockContent extends SdkUnion {
   const RequestToolSearchToolResultBlockContent();
   factory RequestToolSearchToolResultBlockContent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = RequestToolSearchToolResultError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RequestToolSearchToolResultBlockContentError(value); }
-      } catch (_) {}
-      try {
-        final value = RequestToolSearchToolSearchResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RequestToolSearchToolResultBlockContentRequestToolSearchToolSearchResultBlock(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<RequestToolSearchToolResultBlockContent>(json, [
+        () => RequestToolSearchToolResultBlockContentError(RequestToolSearchToolResultError.fromJson(json)),
+        () => RequestToolSearchToolResultBlockContentRequestToolSearchToolSearchResultBlock(
+          RequestToolSearchToolSearchResultBlock.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return RequestToolSearchToolResultBlockContentError(
-        RequestToolSearchToolResultError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return RequestToolSearchToolResultBlockContentRequestToolSearchToolSearchResultBlock(
-        RequestToolSearchToolSearchResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "tool_search_tool_result_error",

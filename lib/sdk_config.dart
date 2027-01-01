@@ -157,14 +157,12 @@ dynamic sanitizeTelemetry(dynamic value, bool enabled) {
 
 class ClientAuthConfig {
 
-
   String? apiKeyAuth;
 
   Map<String, String>? headers;
 
   ClientAuthConfig({this.apiKeyAuth, this.headers});
 }
-
 
 /// Error reporting. The endpoint/key/environment below are baked in from the
 /// dashboard monitoring config, but [enabled] is false at rest — this SDK reports
@@ -321,8 +319,6 @@ typedef SdkNext = Future<SdkRawResponse> Function(SdkRequest request);
 /// without forking the generator.
 typedef Middleware = Future<SdkRawResponse> Function(SdkRequest request, SdkNext next);
 
-
-
 class ClientConfig {
   String? baseUrl;
   ClientAuthConfig? auth;
@@ -341,7 +337,6 @@ class ClientConfig {
   /// User middleware chain. Replaced wholesale on configure(); to extend,
   /// read the current value and pass a list including the previous entries.
   List<Middleware> middleware;
-
 
   ClientConfig({
     this.baseUrl,

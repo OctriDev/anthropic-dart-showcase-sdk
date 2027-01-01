@@ -3,8 +3,6 @@
 
 part of 'claude_code_beta_true.dart';
 
-// claude_code_beta_true domain models
-/// Typed representation of the `BetaSubscriptionType` API schema.
 final class BetaSubscriptionType {
 
   final String value;

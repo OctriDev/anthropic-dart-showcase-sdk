@@ -3,8 +3,6 @@
 
 part of 'claude_code_beta_true.dart';
 
-// claude_code_beta_true domain models
-/// Typed representation of the `BetaGetClaudeCodeUsageReportResponse` API schema.
 class BetaGetClaudeCodeUsageReportResponse implements SdkJsonModel {
   /// List of Claude Code usage records for the requested date.
   final List<BetaClaudeCodeUsageReportItem> data;

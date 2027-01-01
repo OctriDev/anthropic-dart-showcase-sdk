@@ -3,18 +3,11 @@
 
 part of 'shared_beta_response_server.dart';
 
-// shared_beta_response_server domain models
-/// Typed representation of the `BetaResponseServerToolUseBlock` API schema.
 class BetaResponseServerToolUseBlock implements SdkJsonModel {
-  /// Optional API value serialized in the `caller` wire field.
   final BetaResponseServerToolUseBlockCaller? caller;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
-  /// Required object value serialized in the `input` wire field.
   final Map<String, Object?> input;
-  /// Required enumerated value serialized in the `name` wire field.
   final BetaResponseServerToolUseBlockName name;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseServerToolUseBlockType type;
 
   const BetaResponseServerToolUseBlock({
@@ -81,36 +74,13 @@ sealed class BetaResponseServerToolUseBlockCaller extends SdkUnion {
   const BetaResponseServerToolUseBlockCaller();
   factory BetaResponseServerToolUseBlockCaller.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaDirectCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseServerToolUseBlockCallerDirect(value); }
-      } catch (_) {}
-      try {
-        final value = BetaServerToolCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaResponseServerToolUseBlockCallerBetaServerToolCaller(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaServerToolCaller20260120.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaResponseServerToolUseBlockCallerCaller20260120(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaResponseServerToolUseBlockCaller>(json, [
+        () => BetaResponseServerToolUseBlockCallerDirect(BetaDirectCaller.fromJson(json)),
+        () => BetaResponseServerToolUseBlockCallerBetaServerToolCaller(BetaServerToolCaller.fromJson(json)),
+        () => BetaResponseServerToolUseBlockCallerCaller20260120(BetaServerToolCaller20260120.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaResponseServerToolUseBlockCallerDirect(BetaDirectCaller.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaResponseServerToolUseBlockCallerBetaServerToolCaller(
-        BetaServerToolCaller.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaResponseServerToolUseBlockCallerCaller20260120(
-        BetaServerToolCaller20260120.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "code_execution_20250825",

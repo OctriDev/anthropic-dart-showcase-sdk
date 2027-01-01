@@ -3,7 +3,6 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
 sealed class BetaRuleMatchAudience extends SdkUnion {
   const BetaRuleMatchAudience();
   factory BetaRuleMatchAudience.fromJson(Object? json) {

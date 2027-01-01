@@ -3,14 +3,11 @@
 
 part of 'shared_thinking.dart';
 
-// shared_thinking domain models
-/// Typed representation of the `ThinkingConfigAdaptive` API schema.
 class ThinkingConfigAdaptive implements SdkJsonModel {
   /// Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally.
   /// When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity.
   /// Defaults to `summarized`.
   final ThinkingDisplayMode? display;
-  /// Required `string` value serialized in the `type` wire field.
   final ThinkingConfigAdaptiveType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -47,9 +44,7 @@ class ThinkingConfigAdaptive implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ThinkingConfigDisabled` API schema.
 class ThinkingConfigDisabled implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final ThinkingConfigDisabledType type;
 
   const ThinkingConfigDisabled({required this.type});
@@ -73,7 +68,6 @@ class ThinkingConfigDisabled implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ThinkingConfigEnabled` API schema.
 class ThinkingConfigEnabled implements SdkJsonModel {
   /// Determines how many tokens Claude can use for its internal reasoning process. Larger budgets can enable more
   /// thorough analysis for complex problems, improving response quality.
@@ -84,7 +78,6 @@ class ThinkingConfigEnabled implements SdkJsonModel {
   /// When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity.
   /// Defaults to `summarized`.
   final ThinkingDisplayMode? display;
-  /// Required `string` value serialized in the `type` wire field.
   final ThinkingConfigEnabledType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -130,28 +123,13 @@ sealed class ThinkingConfigParam extends SdkUnion {
   const ThinkingConfigParam();
   factory ThinkingConfigParam.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ThinkingConfigEnabled.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ThinkingConfigParamEnabled(value); }
-      } catch (_) {}
-      try {
-        final value = ThinkingConfigDisabled.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ThinkingConfigParamDisabled(value); }
-      } catch (_) {}
-      try {
-        final value = ThinkingConfigAdaptive.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ThinkingConfigParamAdaptive(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<ThinkingConfigParam>(json, [
+        () => ThinkingConfigParamEnabled(ThinkingConfigEnabled.fromJson(json)),
+        () => ThinkingConfigParamDisabled(ThinkingConfigDisabled.fromJson(json)),
+        () => ThinkingConfigParamAdaptive(ThinkingConfigAdaptive.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return ThinkingConfigParamEnabled(ThinkingConfigEnabled.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return ThinkingConfigParamDisabled(ThinkingConfigDisabled.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return ThinkingConfigParamAdaptive(ThinkingConfigAdaptive.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "adaptive",
@@ -191,7 +169,6 @@ final class UnknownThinkingConfigParam extends ThinkingConfigParam {
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `ThinkingDisplayMode` API schema.
 final class ThinkingDisplayMode {
 
   final String value;

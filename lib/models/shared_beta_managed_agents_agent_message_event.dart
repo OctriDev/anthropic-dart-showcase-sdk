@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// An agent response event in the session conversation.
 class BetaManagedAgentsAgentMessageEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsAgentMessageEventType type;
   /// Unique identifier for this event.
   final String id;

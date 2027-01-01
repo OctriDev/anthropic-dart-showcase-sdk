@@ -3,13 +3,11 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Privileged context for the accompanying turn and all subsequent turns, appended to the session's system context as a
 /// `role: "system"` turn rather than replacing the top-level system prompt. At most one per request: it must be the
 /// final event and immediately follow the `user.message`, `user.tool_result`, or `user.custom_tool_result` it
 /// accompanies. Only supported on models that accept mid-conversation system messages.
 class BetaManagedAgentsSystemMessageEventParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSystemMessageEventParamsType type;
   /// System content blocks to append. Text-only.
   final List<BetaManagedAgentsSystemContentBlock> content;

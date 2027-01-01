@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Event emitted when the agent invokes a built-in agent tool.
 class BetaManagedAgentsAgentToolUseEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsAgentToolUseEventType type;
   /// Unique identifier for this event.
   final String id;

@@ -3,7 +3,6 @@
 
 part of 'count_tokens.dart';
 
-// count_tokens domain models
 sealed class CountMessageTokensParamsCacheControl extends SdkUnion {
   const CountMessageTokensParamsCacheControl();
   factory CountMessageTokensParamsCacheControl.fromJson(Object? json) {
@@ -33,7 +32,6 @@ final class UnknownCountMessageTokensParamsCacheControl extends CountMessageToke
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `CountMessageTokensParams` API schema.
 class CountMessageTokensParams implements SdkJsonModel {
   /// Top-level cache control automatically applies a cache_control marker to the last cacheable block in the request.
   final CacheControlEphemeral? cacheControl;

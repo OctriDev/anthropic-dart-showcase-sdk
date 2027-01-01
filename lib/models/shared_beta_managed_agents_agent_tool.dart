@@ -3,35 +3,17 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsAgentTool extends SdkUnion {
   const BetaManagedAgentsAgentTool();
   factory BetaManagedAgentsAgentTool.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsAgentToolset20260401.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolToolset20260401(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsMCPToolset.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolMCPToolset(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsCustomTool.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolCustom(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsAgentTool>(json, [
+        () => BetaManagedAgentsAgentToolToolset20260401(BetaManagedAgentsAgentToolset20260401.fromJson(json)),
+        () => BetaManagedAgentsAgentToolMCPToolset(BetaManagedAgentsMCPToolset.fromJson(json)),
+        () => BetaManagedAgentsAgentToolCustom(BetaManagedAgentsCustomTool.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsAgentToolToolset20260401(
-        BetaManagedAgentsAgentToolset20260401.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsAgentToolMCPToolset(BetaManagedAgentsMCPToolset.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsAgentToolCustom(BetaManagedAgentsCustomTool.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "agent_toolset_20260401",

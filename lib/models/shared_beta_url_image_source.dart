@@ -3,12 +3,8 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
-/// Typed representation of the `BetaURLImageSource` API schema.
 class BetaURLImageSource implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaURLImageSourceType type;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
 
   const BetaURLImageSource({required this.type, required this.url});

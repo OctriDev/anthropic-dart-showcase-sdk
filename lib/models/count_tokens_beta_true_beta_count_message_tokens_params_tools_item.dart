@@ -3,312 +3,54 @@
 
 part of 'count_tokens_beta_true.dart';
 
-// count_tokens_beta_true domain models
 sealed class BetaCountMessageTokensParamsToolsItem extends SdkUnion {
   const BetaCountMessageTokensParamsToolsItem();
   factory BetaCountMessageTokensParamsToolsItem.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaTool.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaCountMessageTokensParamsToolsItemTool(value); }
-      } catch (_) {}
-      try {
-        final value = BetaBashTool20241022.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemBashTool20241022(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaBashTool20250124.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemBashTool20250124(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaCodeExecutionTool20250522.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemCodeExecutionTool20250522(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaCodeExecutionTool20250825.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemCodeExecutionTool20250825(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaCodeExecutionTool20260120.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemCodeExecutionTool20260120(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaCodeExecutionTool20260521.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemCodeExecutionTool20260521(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaBrowserToolset20260801.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemBrowserToolset20260801(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaComputerUseTool20241022.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemComputerUseTool20241022(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaMemoryTool20250818.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemMemoryTool20250818(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaComputerUseTool20250124.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemComputerUseTool20250124(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaTextEditor20241022.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemTextEditor20241022(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaComputerUseTool20251124.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemComputerUseTool20251124(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaComputerToolset20260801.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemComputerToolset20260801(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaTextEditor20250124.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemTextEditor20250124(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaTextEditor20250429.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemTextEditor20250429(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaTextEditor20250728.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemTextEditor20250728(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaWebSearchTool20250305.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemWebSearchTool20250305(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaWebFetchTool20250910.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemWebFetchTool20250910(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaWebSearchTool20260209.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemWebSearchTool20260209(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaWebFetchTool20260209.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemWebFetchTool20260209(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaWebFetchTool20260309.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemWebFetchTool20260309(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaWebSearchTool20260318.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemWebSearchTool20260318(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaWebFetchTool20260318.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemWebFetchTool20260318(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaAdvisorTool20260301.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemAdvisorTool20260301(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaToolSearchToolBM2520251119.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemToolSearchToolBM2520251119(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaToolSearchToolRegex20251119.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCountMessageTokensParamsToolsItemToolSearchToolRegex20251119(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaMCPToolset.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaCountMessageTokensParamsToolsItemMCPToolset(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaCountMessageTokensParamsToolsItem>(json, [
+        () => BetaCountMessageTokensParamsToolsItemTool(BetaTool.fromJson(json)),
+        () => BetaCountMessageTokensParamsToolsItemBashTool20241022(BetaBashTool20241022.fromJson(json)),
+        () => BetaCountMessageTokensParamsToolsItemBashTool20250124(BetaBashTool20250124.fromJson(json)),
+        () => BetaCountMessageTokensParamsToolsItemCodeExecutionTool20250522(
+          BetaCodeExecutionTool20250522.fromJson(json)
+        ),
+        () => BetaCountMessageTokensParamsToolsItemCodeExecutionTool20250825(
+          BetaCodeExecutionTool20250825.fromJson(json)
+        ),
+        () => BetaCountMessageTokensParamsToolsItemCodeExecutionTool20260120(
+          BetaCodeExecutionTool20260120.fromJson(json)
+        ),
+        () => BetaCountMessageTokensParamsToolsItemCodeExecutionTool20260521(
+          BetaCodeExecutionTool20260521.fromJson(json)
+        ),
+        () => BetaCountMessageTokensParamsToolsItemBrowserToolset20260801(BetaBrowserToolset20260801.fromJson(json)),
+        () => BetaCountMessageTokensParamsToolsItemComputerUseTool20241022(BetaComputerUseTool20241022.fromJson(json)),
+        () => BetaCountMessageTokensParamsToolsItemMemoryTool20250818(BetaMemoryTool20250818.fromJson(json)),
+        () => BetaCountMessageTokensParamsToolsItemComputerUseTool20250124(BetaComputerUseTool20250124.fromJson(json)),
+        () => BetaCountMessageTokensParamsToolsItemTextEditor20241022(BetaTextEditor20241022.fromJson(json)),
+        () => BetaCountMessageTokensParamsToolsItemComputerUseTool20251124(BetaComputerUseTool20251124.fromJson(json)),
+        () => BetaCountMessageTokensParamsToolsItemComputerToolset20260801(BetaComputerToolset20260801.fromJson(json)),
+        () => BetaCountMessageTokensParamsToolsItemTextEditor20250124(BetaTextEditor20250124.fromJson(json)),
+        () => BetaCountMessageTokensParamsToolsItemTextEditor20250429(BetaTextEditor20250429.fromJson(json)),
+        () => BetaCountMessageTokensParamsToolsItemTextEditor20250728(BetaTextEditor20250728.fromJson(json)),
+        () => BetaCountMessageTokensParamsToolsItemWebSearchTool20250305(BetaWebSearchTool20250305.fromJson(json)),
+        () => BetaCountMessageTokensParamsToolsItemWebFetchTool20250910(BetaWebFetchTool20250910.fromJson(json)),
+        () => BetaCountMessageTokensParamsToolsItemWebSearchTool20260209(BetaWebSearchTool20260209.fromJson(json)),
+        () => BetaCountMessageTokensParamsToolsItemWebFetchTool20260209(BetaWebFetchTool20260209.fromJson(json)),
+        () => BetaCountMessageTokensParamsToolsItemWebFetchTool20260309(BetaWebFetchTool20260309.fromJson(json)),
+        () => BetaCountMessageTokensParamsToolsItemWebSearchTool20260318(BetaWebSearchTool20260318.fromJson(json)),
+        () => BetaCountMessageTokensParamsToolsItemWebFetchTool20260318(BetaWebFetchTool20260318.fromJson(json)),
+        () => BetaCountMessageTokensParamsToolsItemAdvisorTool20260301(BetaAdvisorTool20260301.fromJson(json)),
+        () => BetaCountMessageTokensParamsToolsItemToolSearchToolBM2520251119(
+          BetaToolSearchToolBM2520251119.fromJson(json)
+        ),
+        () => BetaCountMessageTokensParamsToolsItemToolSearchToolRegex20251119(
+          BetaToolSearchToolRegex20251119.fromJson(json)
+        ),
+        () => BetaCountMessageTokensParamsToolsItemMCPToolset(BetaMCPToolset.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaCountMessageTokensParamsToolsItemTool(BetaTool.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemBashTool20241022(
-        BetaBashTool20241022.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemBashTool20250124(
-        BetaBashTool20250124.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemCodeExecutionTool20250522(
-        BetaCodeExecutionTool20250522.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemCodeExecutionTool20250825(
-        BetaCodeExecutionTool20250825.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemCodeExecutionTool20260120(
-        BetaCodeExecutionTool20260120.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemCodeExecutionTool20260521(
-        BetaCodeExecutionTool20260521.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemBrowserToolset20260801(
-        BetaBrowserToolset20260801.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemComputerUseTool20241022(
-        BetaComputerUseTool20241022.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemMemoryTool20250818(
-        BetaMemoryTool20250818.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemComputerUseTool20250124(
-        BetaComputerUseTool20250124.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemTextEditor20241022(
-        BetaTextEditor20241022.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemComputerUseTool20251124(
-        BetaComputerUseTool20251124.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemComputerToolset20260801(
-        BetaComputerToolset20260801.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemTextEditor20250124(
-        BetaTextEditor20250124.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemTextEditor20250429(
-        BetaTextEditor20250429.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemTextEditor20250728(
-        BetaTextEditor20250728.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemWebSearchTool20250305(
-        BetaWebSearchTool20250305.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemWebFetchTool20250910(
-        BetaWebFetchTool20250910.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemWebSearchTool20260209(
-        BetaWebSearchTool20260209.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemWebFetchTool20260209(
-        BetaWebFetchTool20260209.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemWebFetchTool20260309(
-        BetaWebFetchTool20260309.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemWebSearchTool20260318(
-        BetaWebSearchTool20260318.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemWebFetchTool20260318(
-        BetaWebFetchTool20260318.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemAdvisorTool20260301(
-        BetaAdvisorTool20260301.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemToolSearchToolBM2520251119(
-        BetaToolSearchToolBM2520251119.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemToolSearchToolRegex20251119(
-        BetaToolSearchToolRegex20251119.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCountMessageTokensParamsToolsItemMCPToolset(BetaMCPToolset.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     throw FormatException("No variant matched for BetaCountMessageTokensParamsToolsItem");
   }
 }

@@ -3,16 +3,10 @@
 
 part of 'shared_beta_response_web.dart';
 
-// shared_beta_response_web domain models
-/// Typed representation of the `BetaResponseWebSearchToolResultBlock` API schema.
 class BetaResponseWebSearchToolResultBlock implements SdkJsonModel {
-  /// Optional API value serialized in the `caller` wire field.
   final BetaResponseWebSearchToolResultBlockCaller? caller;
-  /// Required API value serialized in the `content` wire field.
   final BetaResponseWebSearchToolResultBlockContent content;
-  /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseWebSearchToolResultBlockType type;
 
   const BetaResponseWebSearchToolResultBlock({

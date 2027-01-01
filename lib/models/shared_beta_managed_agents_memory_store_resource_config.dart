@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A memory store attached to each session created from this deployment.
 class BetaManagedAgentsMemoryStoreResourceConfig implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMemoryStoreResourceConfigType type;
   /// The memory store ID (memstore_...). Must belong to the caller's organization and workspace.
   final String memoryStoreId;

@@ -3,8 +3,6 @@
 
 part of 'messages_beta_true.dart';
 
-// messages_beta_true domain models
-/// Typed representation of the `BetaGetMessagesUsageReportResponse` API schema.
 class BetaGetMessagesUsageReportResponse implements SdkJsonModel {
   /// List of time buckets for this page, oldest first: one per `bucket_width` interval, including intervals with no
   /// usage (their `results` list is empty). A page holds at most `limit` buckets.
@@ -53,7 +51,6 @@ class BetaGetMessagesUsageReportResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaMessagesUsageReportGroupBy` API schema.
 final class BetaMessagesUsageReportGroupBy {
 
   final String value;
@@ -82,7 +79,6 @@ final class BetaMessagesUsageReportGroupBy {
 
 }
 
-/// Typed representation of the `BetaMessagesUsageReportItem` API schema.
 class BetaMessagesUsageReportItem implements SdkJsonModel {
   /// The number of uncached input tokens processed.
   final int uncachedInputTokens;
@@ -248,7 +244,6 @@ class BetaMessagesUsageReportItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaMessagesUsageReportTimeBucket` API schema.
 class BetaMessagesUsageReportTimeBucket implements SdkJsonModel {
   /// Start of the time bucket (inclusive) in RFC 3339 format.
   final String startingAt;
@@ -294,7 +289,6 @@ class BetaMessagesUsageReportTimeBucket implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaMessagesUsageReportTimeBucketWidth` API schema.
 final class BetaMessagesUsageReportTimeBucketWidth {
 
   final String value;
@@ -318,7 +312,6 @@ final class BetaMessagesUsageReportTimeBucketWidth {
 
 }
 
-/// Typed representation of the `BetaUsageReportServiceTier` API schema.
 final class BetaUsageReportServiceTier {
 
   final String value;

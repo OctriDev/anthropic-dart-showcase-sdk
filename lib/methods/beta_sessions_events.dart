@@ -61,7 +61,7 @@ Future<BetaManagedAgentsListSessionEvents>
 
   return (await sdkRequest<BetaManagedAgentsListSessionEvents>('GET',
           '/v1/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/events?beta=true',
+              '/events?beta=true',
           config: config,
           query: {
             'limit': limit,
@@ -99,8 +99,6 @@ Future<BetaManagedAgentsListSessionEvents>
           }))
       .data;
 }
-
-
 
 /// Lists events for a session in pages, ordered by their processing time. Filter by event type or creation-time bounds,
 /// and use `page` with the cursor returned as `next_page` to continue through results. The `created_at` filters are
@@ -210,7 +208,6 @@ Stream<SdkPage<BetaManagedAgentsListSessionEvents, BetaManagedAgentsSessionEvent
   }
 }
 
-
 /// Submits events to a session, including user messages, interrupts, and tool execution confirmations. Provide the
 /// required `events` array with the event payloads you want to send to the session. The response returns the events
 /// accepted for the session.
@@ -231,7 +228,7 @@ Future<BetaManagedAgentsSendSessionEvents>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsSendSessionEvents>('POST',
           '/v1/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/events?beta=true',
+              '/events?beta=true',
           config: config,
           body: {'events': events},
           extraHeaders: SdkUtils.serializeHeaders({
@@ -260,7 +257,6 @@ Future<BetaManagedAgentsSendSessionEvents>
           }))
       .data;
 }
-
 
 /// Streams events from a session as server-sent events. Set `event_deltas[]` to preview supported agent message or
 /// thinking events before their complete events arrive; deltas are best-effort, and an interrupted or failed model
@@ -292,7 +288,7 @@ Future<BetaManagedAgentsStreamSessionEvents>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsStreamSessionEvents>('GET',
           '/v1/sessions/${SdkUtils.pathSegment('session_id', sessionId)}/events'
-'/stream?beta=true',
+              '/stream?beta=true',
           config: config,
           query: {'event_deltas[]': eventDeltas},
           extraHeaders: SdkUtils.serializeHeaders({

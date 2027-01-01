@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// The deployment configures resources, but its environment is self-hosted and cannot mount them.
 class BetaManagedAgentsSelfHostedResourcesUnsupportedRunError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorType type;
   /// Human-readable error description.
   final String message;

@@ -3,12 +3,8 @@
 
 part of 'shared_beta_request_text.dart';
 
-// shared_beta_request_text domain models
-/// Typed representation of the `BetaRequestTextEditorCodeExecutionCreateResultBlock` API schema.
 class BetaRequestTextEditorCodeExecutionCreateResultBlock implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `is_file_update` wire field.
   final bool isFileUpdate;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestTextEditorCodeExecutionCreateResultBlockType type;
 
   const BetaRequestTextEditorCodeExecutionCreateResultBlock({required this.isFileUpdate, required this.type});

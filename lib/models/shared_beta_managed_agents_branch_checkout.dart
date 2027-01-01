@@ -3,10 +3,7 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
-/// Typed representation of the `BetaManagedAgentsBranchCheckout` API schema.
 class BetaManagedAgentsBranchCheckout implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsBranchCheckoutType type;
   /// Branch name to check out.
   final String name;

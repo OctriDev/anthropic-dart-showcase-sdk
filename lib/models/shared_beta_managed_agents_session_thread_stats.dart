@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Timing statistics for a session thread.
 class BetaManagedAgentsSessionThreadStats implements SdkJsonModel {
   /// Elapsed time since thread creation in seconds. For archived threads, frozen at the final update.

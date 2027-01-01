@@ -3,39 +3,28 @@
 
 part of 'shared_beta_dream.dart';
 
-// shared_beta_dream domain models
 /// An asynchronous memory-consolidation job that reads a memory store plus a set of session transcripts and writes
 /// consolidated memories into an output memory store — a new store by default, or an existing store chosen via
 /// output_behavior. The Dreams API is in research preview: the request and response shapes are volatile and may change
 /// without the deprecation period that applies to generally-available endpoints.
 class BetaDream implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaDreamType type;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
-  /// Required array value serialized in the `inputs` wire field.
   final List<BetaDreamInput> inputs;
-  /// Required array value serialized in the `outputs` wire field.
   final List<BetaDreamOutput> outputs;
   /// Lifecycle status of a Dream.
   final BetaDreamStatus status;
   /// A timestamp in RFC 3339 format
   final String createdAt;
-  /// Required API value serialized in the `ended_at` wire field.
   final String? endedAt;
-  /// Required API value serialized in the `archived_at` wire field.
   final String? archivedAt;
-  /// Required API value serialized in the `error` wire field.
   final BetaDreamError? error;
   /// Model identifier and configuration applied to every pipeline stage. Same wire shape as the Agents API ModelConfig.
   final BetaDreamModelConfig model;
-  /// Required `string` value serialized in the `instructions` wire field.
   final String? instructions;
-  /// Required `string` value serialized in the `session_id` wire field.
   final String? sessionId;
   /// Cumulative token usage for the dream across every pipeline stage.
   final BetaDreamUsage usage;
-  /// Required object value serialized in the `output_behavior` wire field.
   final BetaOutputBehavior outputBehavior;
 
   const BetaDream({

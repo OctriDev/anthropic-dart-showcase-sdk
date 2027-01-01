@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// An unknown or unexpected error caused the run to fail. A fallback variant; clients that do not recognize a new error
 /// type can match on message alone.
 class BetaManagedAgentsUnknownRunError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsUnknownRunErrorType type;
   /// Human-readable error description.
   final String message;

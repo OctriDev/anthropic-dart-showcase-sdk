@@ -3,7 +3,6 @@
 
 part of 'shared_beta_dream.dart';
 
-// shared_beta_dream domain models
 sealed class BetaDreamOutput extends SdkUnion {
   const BetaDreamOutput();
   factory BetaDreamOutput.fromJson(Object? json) {

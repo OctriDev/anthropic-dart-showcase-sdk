@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// The deployment's organization is disabled.
 class BetaManagedAgentsOrganizationDisabledRunError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsOrganizationDisabledRunErrorType type;
   /// Human-readable error description.
   final String message;

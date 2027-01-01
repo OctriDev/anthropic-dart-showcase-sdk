@@ -3,16 +3,13 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Indicates the agent has paused and is awaiting user input.
 class BetaManagedAgentsSessionStatusIdleEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionStatusIdleEventType type;
   /// Unique identifier for this event.
   final String id;
   /// Timestamp of status change.
   final String processedAt;
-  /// Required object value serialized in the `stop_reason` wire field.
   final BetaManagedAgentsSessionStatusIdleEventStopReason stopReason;
 
   const BetaManagedAgentsSessionStatusIdleEvent({

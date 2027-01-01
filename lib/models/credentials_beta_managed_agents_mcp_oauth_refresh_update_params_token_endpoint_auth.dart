@@ -3,34 +3,20 @@
 
 part of 'credentials.dart';
 
-// credentials domain models
 sealed class BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth extends SdkUnion {
   const BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth();
   factory BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsTokenEndpointAuthBasicUpdateParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuthBasicParam(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsTokenEndpointAuthPostUpdateParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuthPostParam(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth>(json, [
+        () => BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuthBasicParam(
+          BetaManagedAgentsTokenEndpointAuthBasicUpdateParam.fromJson(json)
+        ),
+        () => BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuthPostParam(
+          BetaManagedAgentsTokenEndpointAuthPostUpdateParam.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuthBasicParam(
-        BetaManagedAgentsTokenEndpointAuthBasicUpdateParam.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuthPostParam(
-        BetaManagedAgentsTokenEndpointAuthPostUpdateParam.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "client_secret_basic",

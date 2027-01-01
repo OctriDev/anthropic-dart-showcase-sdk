@@ -25,7 +25,6 @@ enum BetaAnalyticsCostBucketedResultCurrency {
   String toString() => toJson();
 }
 
-/// Required enumerated value serialized in the `speed` wire field.
 final class BetaAnalyticsCostBucketedResultSpeedPreset {
 
   final String value;
@@ -70,7 +69,6 @@ enum BetaAnalyticsCostUsersItemCurrency {
   String toString() => toJson();
 }
 
-/// Required enumerated value serialized in the `speed` wire field.
 final class BetaAnalyticsCostUsersItemSpeedPreset {
 
   final String value;
@@ -93,7 +91,6 @@ final class BetaAnalyticsCostUsersItemSpeedPreset {
 
 }
 
-/// Optional `string` value serialized in the `currency` wire field.
 enum BetaAnalyticsSkillActivityCurrencyUsd {
   usd;
 
@@ -114,7 +111,6 @@ enum BetaAnalyticsSkillActivityCurrencyUsd {
   String toString() => toJson();
 }
 
-/// Optional enumerated value serialized in the `share_status` wire field.
 final class BetaAnalyticsSkillActivityShareStatusPreset {
 
   final String value;
@@ -139,7 +135,6 @@ final class BetaAnalyticsSkillActivityShareStatusPreset {
 
 }
 
-/// Required enumerated value serialized in the `speed` wire field.
 final class BetaAnalyticsUsageBucketedResultSpeedPreset {
 
   final String value;
@@ -163,7 +158,6 @@ final class BetaAnalyticsUsageBucketedResultSpeedPreset {
 
 }
 
-/// Required enumerated value serialized in the `speed` wire field.
 final class BetaAnalyticsUsageUsersItemSpeedPreset {
 
   final String value;
@@ -228,7 +222,6 @@ enum BetaAnalyticsUserActorType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum BetaAPIErrorType {
   apiError;
 

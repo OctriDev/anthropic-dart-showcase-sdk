@@ -3,43 +3,19 @@
 
 part of 'shared_beta_request_tool.dart';
 
-// shared_beta_request_tool domain models
 sealed class BetaRequestToolAdditionBlockTool extends SdkUnion {
   const BetaRequestToolAdditionBlockTool();
   factory BetaRequestToolAdditionBlockTool.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaToolChangeToolReference.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestToolAdditionBlockToolChangeReference(value); }
-      } catch (_) {}
-      try {
-        final value = BetaToolChangeMCPToolReference.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaRequestToolAdditionBlockToolChangeMCPReference(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaToolChangeMCPToolsetReference.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaRequestToolAdditionBlockToolChangeMCPToolsetReference(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaRequestToolAdditionBlockTool>(json, [
+        () => BetaRequestToolAdditionBlockToolChangeReference(BetaToolChangeToolReference.fromJson(json)),
+        () => BetaRequestToolAdditionBlockToolChangeMCPReference(BetaToolChangeMCPToolReference.fromJson(json)),
+        () => BetaRequestToolAdditionBlockToolChangeMCPToolsetReference(
+          BetaToolChangeMCPToolsetReference.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaRequestToolAdditionBlockToolChangeReference(
-        BetaToolChangeToolReference.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaRequestToolAdditionBlockToolChangeMCPReference(
-        BetaToolChangeMCPToolReference.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaRequestToolAdditionBlockToolChangeMCPToolsetReference(
-        BetaToolChangeMCPToolsetReference.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "mcp_tool_reference",

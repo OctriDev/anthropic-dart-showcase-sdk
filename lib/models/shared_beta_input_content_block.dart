@@ -3,207 +3,43 @@
 
 part of 'shared_beta_input.dart';
 
-// shared_beta_input domain models
 sealed class BetaInputContentBlock extends SdkUnion {
   const BetaInputContentBlock();
   factory BetaInputContentBlock.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaRequestTextBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaInputContentBlockRequestText(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestImageBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaInputContentBlockRequestImage(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestDocumentBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaInputContentBlockRequestDocument(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestSearchResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaInputContentBlockRequestSearchResult(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestThinkingBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaInputContentBlockRequestThinking(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestRedactedThinkingBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaInputContentBlockRequestRedactedThinking(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestToolUseBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaInputContentBlockRequestToolUse(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaInputContentBlockRequestToolResult(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestServerToolUseBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaInputContentBlockRequestServerToolUse(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestWebSearchToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaInputContentBlockRequestWebSearchToolResult(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestWebFetchToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaInputContentBlockRequestWebFetchToolResult(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestAdvisorToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaInputContentBlockRequestAdvisorToolResult(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestCodeExecutionToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaInputContentBlockRequestCodeExecutionToolResult(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaRequestBashCodeExecutionToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaInputContentBlockRequestBashCodeExecutionToolResult(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaRequestTextEditorCodeExecutionToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaInputContentBlockRequestTextEditorCodeExecutionToolResult(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaRequestToolSearchToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaInputContentBlockRequestToolSearchToolResult(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestMCPToolUseBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaInputContentBlockRequestMCPToolUse(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestMCPToolResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaInputContentBlockRequestMCPToolResult(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestContainerUploadBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaInputContentBlockRequestContainerUpload(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestCompactionBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaInputContentBlockRequestCompaction(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestToolAdditionBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaInputContentBlockRequestToolAddition(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestToolRemovalBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaInputContentBlockRequestToolRemoval(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestFallbackBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaInputContentBlockRequestFallback(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaInputContentBlock>(json, [
+        () => BetaInputContentBlockRequestText(BetaRequestTextBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestImage(BetaRequestImageBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestDocument(BetaRequestDocumentBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestSearchResult(BetaRequestSearchResultBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestThinking(BetaRequestThinkingBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestRedactedThinking(BetaRequestRedactedThinkingBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestToolUse(BetaRequestToolUseBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestToolResult(BetaRequestToolResultBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestServerToolUse(BetaRequestServerToolUseBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestWebSearchToolResult(BetaRequestWebSearchToolResultBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestWebFetchToolResult(BetaRequestWebFetchToolResultBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestAdvisorToolResult(BetaRequestAdvisorToolResultBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestCodeExecutionToolResult(
+          BetaRequestCodeExecutionToolResultBlock.fromJson(json)
+        ),
+        () => BetaInputContentBlockRequestBashCodeExecutionToolResult(
+          BetaRequestBashCodeExecutionToolResultBlock.fromJson(json)
+        ),
+        () => BetaInputContentBlockRequestTextEditorCodeExecutionToolResult(
+          BetaRequestTextEditorCodeExecutionToolResultBlock.fromJson(json)
+        ),
+        () => BetaInputContentBlockRequestToolSearchToolResult(BetaRequestToolSearchToolResultBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestMCPToolUse(BetaRequestMCPToolUseBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestMCPToolResult(BetaRequestMCPToolResultBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestContainerUpload(BetaRequestContainerUploadBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestCompaction(BetaRequestCompactionBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestToolAddition(BetaRequestToolAdditionBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestToolRemoval(BetaRequestToolRemovalBlock.fromJson(json)),
+        () => BetaInputContentBlockRequestFallback(BetaRequestFallbackBlock.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaInputContentBlockRequestText(BetaRequestTextBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaInputContentBlockRequestImage(BetaRequestImageBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaInputContentBlockRequestDocument(BetaRequestDocumentBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaInputContentBlockRequestSearchResult(
-        BetaRequestSearchResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaInputContentBlockRequestThinking(BetaRequestThinkingBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaInputContentBlockRequestRedactedThinking(
-        BetaRequestRedactedThinkingBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaInputContentBlockRequestToolUse(BetaRequestToolUseBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaInputContentBlockRequestToolResult(BetaRequestToolResultBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaInputContentBlockRequestServerToolUse(
-        BetaRequestServerToolUseBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaInputContentBlockRequestWebSearchToolResult(
-        BetaRequestWebSearchToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaInputContentBlockRequestWebFetchToolResult(
-        BetaRequestWebFetchToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaInputContentBlockRequestAdvisorToolResult(
-        BetaRequestAdvisorToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaInputContentBlockRequestCodeExecutionToolResult(
-        BetaRequestCodeExecutionToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaInputContentBlockRequestBashCodeExecutionToolResult(
-        BetaRequestBashCodeExecutionToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaInputContentBlockRequestTextEditorCodeExecutionToolResult(
-        BetaRequestTextEditorCodeExecutionToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaInputContentBlockRequestToolSearchToolResult(
-        BetaRequestToolSearchToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaInputContentBlockRequestMCPToolUse(BetaRequestMCPToolUseBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaInputContentBlockRequestMCPToolResult(
-        BetaRequestMCPToolResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaInputContentBlockRequestContainerUpload(
-        BetaRequestContainerUploadBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaInputContentBlockRequestCompaction(BetaRequestCompactionBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaInputContentBlockRequestToolAddition(
-        BetaRequestToolAdditionBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaInputContentBlockRequestToolRemoval(
-        BetaRequestToolRemovalBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaInputContentBlockRequestFallback(BetaRequestFallbackBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "advisor_tool_result",

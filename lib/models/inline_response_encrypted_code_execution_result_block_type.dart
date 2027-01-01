@@ -4,7 +4,6 @@
 part of 'inline.dart';
 
 // Inline operation models
-/// Required `string` value serialized in the `type` wire field.
 enum ResponseEncryptedCodeExecutionResultBlockType {
   encryptedCodeExecutionResult;
 
@@ -25,7 +24,6 @@ enum ResponseEncryptedCodeExecutionResultBlockType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum ResponsePageLocationCitationType {
   pageLocation;
 
@@ -46,7 +44,6 @@ enum ResponsePageLocationCitationType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum ResponseRedactedThinkingBlockType {
   redactedThinking;
 
@@ -67,7 +64,6 @@ enum ResponseRedactedThinkingBlockType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum ResponseSearchResultLocationCitationType {
   searchResultLocation;
 
@@ -88,7 +84,6 @@ enum ResponseSearchResultLocationCitationType {
   String toString() => toJson();
 }
 
-/// Required enumerated value serialized in the `name` wire field.
 final class ResponseServerToolUseBlockName {
 
   final String value;
@@ -115,7 +110,6 @@ final class ResponseServerToolUseBlockName {
 
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum ResponseServerToolUseBlockType {
   serverToolUse;
 
@@ -136,7 +130,6 @@ enum ResponseServerToolUseBlockType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum ResponseTextBlockType {
   text;
 
@@ -157,7 +150,6 @@ enum ResponseTextBlockType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum ResponseTextEditorCodeExecutionCreateResultBlockType {
   textEditorCodeExecutionCreateResult;
 
@@ -178,7 +170,6 @@ enum ResponseTextEditorCodeExecutionCreateResultBlockType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum ResponseTextEditorCodeExecutionStrReplaceResultBlockType {
   textEditorCodeExecutionStrReplaceResult;
 
@@ -199,7 +190,6 @@ enum ResponseTextEditorCodeExecutionStrReplaceResultBlockType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum ResponseTextEditorCodeExecutionToolResultBlockType {
   textEditorCodeExecutionToolResult;
 
@@ -220,7 +210,6 @@ enum ResponseTextEditorCodeExecutionToolResultBlockType {
   String toString() => toJson();
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum ResponseTextEditorCodeExecutionToolResultErrorType {
   textEditorCodeExecutionToolResultError;
 
@@ -241,7 +230,6 @@ enum ResponseTextEditorCodeExecutionToolResultErrorType {
   String toString() => toJson();
 }
 
-/// Required enumerated value serialized in the `file_type` wire field.
 final class ResponseTextEditorCodeExecutionViewResultBlockFileType {
 
   final String value;
@@ -267,7 +255,6 @@ final class ResponseTextEditorCodeExecutionViewResultBlockFileType {
 
 }
 
-/// Required `string` value serialized in the `type` wire field.
 enum ResponseTextEditorCodeExecutionViewResultBlockType {
   textEditorCodeExecutionViewResult;
 
@@ -281,6 +268,26 @@ enum ResponseTextEditorCodeExecutionViewResultBlockType {
   String toJson() {
     switch (this) {
       case ResponseTextEditorCodeExecutionViewResultBlockType.textEditorCodeExecutionViewResult: return 'text_editor_code_execution_view_result';
+    }
+  }
+
+  @override
+  String toString() => toJson();
+}
+
+enum ResponseThinkingBlockType {
+  thinking;
+
+  static ResponseThinkingBlockType fromJson(String value) {
+    switch (value) {
+      case 'thinking': return ResponseThinkingBlockType.thinking;
+      default: throw ArgumentError('Unknown ResponseThinkingBlockType: $value');
+    }
+  }
+
+  String toJson() {
+    switch (this) {
+      case ResponseThinkingBlockType.thinking: return 'thinking';
     }
   }
 

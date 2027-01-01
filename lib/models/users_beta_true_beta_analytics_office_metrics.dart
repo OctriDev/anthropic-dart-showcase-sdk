@@ -3,7 +3,6 @@
 
 part of 'users_beta_true.dart';
 
-// users_beta_true domain models
 /// Office Agent activity metrics for a single user on a given day, broken out by Office product.
 class BetaAnalyticsOfficeMetrics implements SdkJsonModel {
   /// Office Agent activity metrics for a single user on a given day within one Office product.

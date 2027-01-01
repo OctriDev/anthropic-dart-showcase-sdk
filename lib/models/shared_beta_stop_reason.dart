@@ -3,8 +3,6 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
-/// Typed representation of the `BetaStopReason` API schema.
 final class BetaStopReason {
 
   final String value;

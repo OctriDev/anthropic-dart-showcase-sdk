@@ -3,8 +3,6 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
-/// Typed representation of the `BetaCreatedBy` API schema.
 class BetaCreatedBy implements SdkJsonModel {
   /// ID of the actor that created the object.
   final String id;

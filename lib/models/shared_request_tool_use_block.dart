@@ -3,7 +3,6 @@
 
 part of 'shared_request_tool.dart';
 
-// shared_request_tool domain models
 sealed class RequestToolUseBlockCacheControl extends SdkUnion {
   const RequestToolUseBlockCacheControl();
   factory RequestToolUseBlockCacheControl.fromJson(Object? json) {
@@ -45,21 +44,15 @@ final class RequestToolUseBlockToolsetNameString extends RequestToolUseBlockTool
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `RequestToolUseBlock` API schema.
 class RequestToolUseBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
-  /// Optional API value serialized in the `caller` wire field.
   final RequestToolUseBlockCaller? caller;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
-  /// Required object value serialized in the `input` wire field.
   final Map<String, Object?> input;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
   /// For a toolset member tool_use, the toolset family this member belongs to.
   final String? toolsetName;
-  /// Required `string` value serialized in the `type` wire field.
   final RequestToolUseBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

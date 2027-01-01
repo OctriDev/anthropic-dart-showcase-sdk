@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// An MCP server host used by the deployment's agent is blocked by the environment's network policy.
 class BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorType type;
 
   const BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError({required this.type});

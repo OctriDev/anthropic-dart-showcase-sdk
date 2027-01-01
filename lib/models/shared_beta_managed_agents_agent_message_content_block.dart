@@ -3,30 +3,16 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsAgentMessageContentBlock extends SdkUnion {
   const BetaManagedAgentsAgentMessageContentBlock();
   factory BetaManagedAgentsAgentMessageContentBlock.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsTextBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentMessageContentBlockText(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsRedactedBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentMessageContentBlockRedacted(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsAgentMessageContentBlock>(json, [
+        () => BetaManagedAgentsAgentMessageContentBlockText(BetaManagedAgentsTextBlock.fromJson(json)),
+        () => BetaManagedAgentsAgentMessageContentBlockRedacted(BetaManagedAgentsRedactedBlock.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsAgentMessageContentBlockText(
-        BetaManagedAgentsTextBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsAgentMessageContentBlockRedacted(
-        BetaManagedAgentsRedactedBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (json is Map<String, dynamic> && json["type"] is String && !const {"text", "redacted"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsAgentMessageContentBlock(json);
     }

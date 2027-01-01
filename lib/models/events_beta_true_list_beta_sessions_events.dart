@@ -3,7 +3,6 @@
 
 part of 'events_beta_true.dart';
 
-// events_beta_true domain models
 /// Paginated list of events for a `session`.
 class BetaManagedAgentsListSessionEvents implements SdkJsonModel {
   /// Events for the session, ordered by `processed_at`.

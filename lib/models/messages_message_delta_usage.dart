@@ -3,7 +3,6 @@
 
 part of 'messages.dart';
 
-// messages domain models
 sealed class MessageDeltaUsageCacheCreationInputTokens extends SdkUnion {
   const MessageDeltaUsageCacheCreationInputTokens();
   factory MessageDeltaUsageCacheCreationInputTokens.fromJson(Object? json) {
@@ -46,7 +45,6 @@ final class MessageDeltaUsageInputTokensInt extends MessageDeltaUsageInputTokens
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `MessageDeltaUsage` API schema.
 class MessageDeltaUsage implements SdkJsonModel {
   /// The cumulative number of input tokens used to create the cache entry.
   final int? cacheCreationInputTokens;

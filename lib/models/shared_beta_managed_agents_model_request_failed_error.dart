@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A model request failed for a reason other than overload or rate-limiting.
 class BetaManagedAgentsModelRequestFailedError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsModelRequestFailedErrorType type;
   /// Human-readable error description.
   final String message;

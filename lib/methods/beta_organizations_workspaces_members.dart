@@ -19,8 +19,8 @@ Future<BetaWorkspaceMemberSchema>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaWorkspaceMemberSchema>('GET',
           '/v1/organizations/workspaces'
-'/${SdkUtils.pathSegment('workspace_id', workspaceId)}/members'
-'/${SdkUtils.pathSegment('user_id', userId)}?beta=true',
+              '/${SdkUtils.pathSegment('workspace_id', workspaceId)}/members'
+              '/${SdkUtils.pathSegment('user_id', userId)}?beta=true',
           config: config,
           operationId: 'retrieveBetaOrganizationsWorkspacesMembers',
           fromJsonRaw: (value) => BetaWorkspaceMemberSchema.fromJson(value as Map<String, dynamic>),
@@ -46,7 +46,6 @@ Future<BetaWorkspaceMemberSchema>
       .data;
 }
 
-
 /// Updates a user's role in a workspace. Supply `workspace_role` with the new role and use the path parameters to
 /// identify the workspace membership. The role must be one of the defined workspace roles.
 ///
@@ -61,8 +60,8 @@ Future<BetaWorkspaceMemberSchema>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaWorkspaceMemberSchema>('POST',
           '/v1/organizations/workspaces'
-'/${SdkUtils.pathSegment('workspace_id', workspaceId)}/members'
-'/${SdkUtils.pathSegment('user_id', userId)}?beta=true',
+              '/${SdkUtils.pathSegment('workspace_id', workspaceId)}/members'
+              '/${SdkUtils.pathSegment('user_id', userId)}?beta=true',
           config: config,
           body: {'workspace_role': workspaceRole},
           operationId: 'updateBetaOrganizationsWorkspacesMembers',
@@ -89,7 +88,6 @@ Future<BetaWorkspaceMemberSchema>
       .data;
 }
 
-
 /// Removes a user's membership from a workspace. Identify the membership with `workspace_id` and `user_id`, and
 /// authenticate with an Admin API key in the `x-api-key` header. The response identifies the deleted workspace
 /// membership.
@@ -103,8 +101,8 @@ Future<BetaDeleteWorkspaceMemberResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaDeleteWorkspaceMemberResponse>('DELETE',
           '/v1/organizations/workspaces'
-'/${SdkUtils.pathSegment('workspace_id', workspaceId)}/members'
-'/${SdkUtils.pathSegment('user_id', userId)}?beta=true',
+              '/${SdkUtils.pathSegment('workspace_id', workspaceId)}/members'
+              '/${SdkUtils.pathSegment('user_id', userId)}?beta=true',
           config: config,
           operationId: 'deleteBetaOrganizationsWorkspacesMembers',
           fromJsonRaw: (value) => BetaDeleteWorkspaceMemberResponse.fromJson(value as Map<String, dynamic>),
@@ -130,7 +128,6 @@ Future<BetaDeleteWorkspaceMemberResponse>
       .data;
 }
 
-
 /// Lists members of a specified workspace. Use `before_id` or `after_id` to navigate the results, and `limit` to
 /// control the page size. The response includes cursor IDs and a `has_more` flag.
 ///
@@ -154,8 +151,8 @@ Future<BetaListResponseWorkspaceMemberSchema>
 
   return (await sdkRequest<BetaListResponseWorkspaceMemberSchema>('GET',
           '/v1/organizations/workspaces'
-'/${SdkUtils.pathSegment('workspace_id', workspaceId)}'
-'/members?beta=true',
+              '/${SdkUtils.pathSegment('workspace_id', workspaceId)}'
+              '/members?beta=true',
           config: config,
           query: {'before_id': beforeId, 'after_id': afterId, 'limit': limit},
           operationId: 'listBetaOrganizationsWorkspacesMembers',
@@ -182,7 +179,6 @@ Future<BetaListResponseWorkspaceMemberSchema>
       .data;
 }
 
-
 /// Creates a membership for a user in a specified workspace. Supply `user_id` and `workspace_role`; the role must be
 /// one of the supported non-billing workspace roles. The response contains the new workspace member and its assigned
 /// role.
@@ -199,8 +195,8 @@ Future<BetaWorkspaceMemberSchema>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaWorkspaceMemberSchema>('POST',
           '/v1/organizations/workspaces'
-'/${SdkUtils.pathSegment('workspace_id', workspaceId)}'
-'/members?beta=true',
+              '/${SdkUtils.pathSegment('workspace_id', workspaceId)}'
+              '/members?beta=true',
           config: config,
           body: {'user_id': userId, 'workspace_role': workspaceRole},
           operationId: 'createBetaOrganizationsWorkspacesMembers',

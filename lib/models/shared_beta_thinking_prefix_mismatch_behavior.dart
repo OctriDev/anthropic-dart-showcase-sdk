@@ -3,7 +3,6 @@
 
 part of 'shared_beta_thinking.dart';
 
-// shared_beta_thinking domain models
 /// What happens when a thinking block in `messages` fails the conversation
 /// check: it was created in a different conversation, or the messages before
 /// it have changed since. `"error"` (the default) fails the request with a

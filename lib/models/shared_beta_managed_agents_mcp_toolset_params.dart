@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Configuration for tools from an MCP server defined in `mcp_servers`.
 class BetaManagedAgentsMCPToolsetParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMCPToolsetParamsType type;
   /// Name of the MCP server. Must match a server name from the mcp_servers array. 1-255 characters.
   final String mcpServerName;

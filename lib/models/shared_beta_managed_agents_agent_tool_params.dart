@@ -3,39 +3,19 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsAgentToolParams extends SdkUnion {
   const BetaManagedAgentsAgentToolParams();
   factory BetaManagedAgentsAgentToolParams.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsAgentToolset20260401Params.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolParamsToolset20260401(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsMCPToolsetParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolParamsMCPToolset(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsCustomToolParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsAgentToolParamsCustom(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsAgentToolParams>(json, [
+        () => BetaManagedAgentsAgentToolParamsToolset20260401(
+          BetaManagedAgentsAgentToolset20260401Params.fromJson(json)
+        ),
+        () => BetaManagedAgentsAgentToolParamsMCPToolset(BetaManagedAgentsMCPToolsetParams.fromJson(json)),
+        () => BetaManagedAgentsAgentToolParamsCustom(BetaManagedAgentsCustomToolParams.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsAgentToolParamsToolset20260401(
-        BetaManagedAgentsAgentToolset20260401Params.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsAgentToolParamsMCPToolset(
-        BetaManagedAgentsMCPToolsetParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsAgentToolParamsCustom(
-        BetaManagedAgentsCustomToolParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "agent_toolset_20260401",

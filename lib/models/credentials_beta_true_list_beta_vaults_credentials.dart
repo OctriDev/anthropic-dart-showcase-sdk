@@ -3,7 +3,6 @@
 
 part of 'credentials_beta_true.dart';
 
-// credentials_beta_true domain models
 /// Response containing a paginated list of credentials.
 class BetaManagedAgentsListCredentialsResponse implements SdkJsonModel {
   /// List of credentials.

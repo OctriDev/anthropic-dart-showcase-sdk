@@ -3,37 +3,17 @@
 
 part of 'shared_response_web.dart';
 
-// shared_response_web domain models
 sealed class ResponseWebSearchToolResultBlockCaller extends SdkUnion {
   const ResponseWebSearchToolResultBlockCaller();
   factory ResponseWebSearchToolResultBlockCaller.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = DirectCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponseWebSearchToolResultBlockCallerDirect(value); }
-      } catch (_) {}
-      try {
-        final value = ServerToolCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponseWebSearchToolResultBlockCallerServer(value); }
-      } catch (_) {}
-      try {
-        final value = ServerToolCaller20260120.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponseWebSearchToolResultBlockCallerServerCaller20260120(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<ResponseWebSearchToolResultBlockCaller>(json, [
+        () => ResponseWebSearchToolResultBlockCallerDirect(DirectCaller.fromJson(json)),
+        () => ResponseWebSearchToolResultBlockCallerServer(ServerToolCaller.fromJson(json)),
+        () => ResponseWebSearchToolResultBlockCallerServerCaller20260120(ServerToolCaller20260120.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return ResponseWebSearchToolResultBlockCallerDirect(DirectCaller.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return ResponseWebSearchToolResultBlockCallerServer(ServerToolCaller.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return ResponseWebSearchToolResultBlockCallerServerCaller20260120(
-        ServerToolCaller20260120.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "code_execution_20250825",

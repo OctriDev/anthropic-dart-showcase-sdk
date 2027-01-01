@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Emitted when an UpdateSession request changed at least one field. Carries only the fields that changed; absent
 /// fields were not part of the update. The new configuration applies from the next turn.
 class BetaManagedAgentsSessionUpdatedEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionUpdatedEventType type;
   /// Unique identifier for this event.
   final String id;

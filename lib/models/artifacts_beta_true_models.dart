@@ -3,7 +3,6 @@
 
 part of 'artifacts_beta_true.dart';
 
-// artifacts_beta_true domain models
 /// Artifact-creation activity for one (`artifact_type`, `is_shared`) bucket
 /// on a given day.
 /// Artifacts form a small finite cube — the canonical MIME type (8 values incl.
@@ -137,7 +136,6 @@ class BetaAnalyticsArtifactActivity implements SdkJsonModel {
 /// `user_id` / `rbac_group_id`) multiply the cube and paginate like the other
 /// analytics list endpoints.
 class BetaAnalyticsArtifactsResponse implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaAnalyticsArtifactActivity> data;
   /// Cursor for the next page of a grouped query; always null for the ungrouped artifact-type cube, which is returned
   /// in full.

@@ -3,10 +3,8 @@
 
 part of 'shared_beta_tunnel.dart';
 
-// shared_beta_tunnel domain models
 /// An MCP tunnel.
 class BetaTunnel implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaTunnelType type;
   /// Unique identifier for the tunnel, prefixed with `tnl_`.
   final String id;
@@ -79,7 +77,6 @@ class BetaTunnel implements SdkJsonModel {
 
 /// A CA certificate attached to a tunnel.
 class BetaTunnelCertificate implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaTunnelCertificateType type;
   /// Unique identifier for the certificate, prefixed with `tcrt_`.
   final String id;
@@ -159,7 +156,6 @@ class BetaTunnelCertificate implements SdkJsonModel {
 
 /// A tunnel's connector token.
 class BetaTunnelToken implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaTunnelTokenType type;
   /// Stable identifier for the current token value. Changes when the token is rotated.
   final String id;

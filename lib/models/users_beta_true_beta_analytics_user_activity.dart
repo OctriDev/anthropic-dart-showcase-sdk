@@ -3,7 +3,6 @@
 
 part of 'users_beta_true.dart';
 
-// users_beta_true domain models
 sealed class BetaAnalyticsUserActivityLastActivityDate extends SdkUnion {
   const BetaAnalyticsUserActivityLastActivityDate();
   factory BetaAnalyticsUserActivityLastActivityDate.fromJson(Object? json) {

@@ -3,12 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
-/// Typed representation of the `BetaManagedAgentsMemoryPreconditionFailedError` API schema.
 class BetaManagedAgentsMemoryPreconditionFailedError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMemoryPreconditionFailedErrorType type;
-  /// Optional `string` value serialized in the `message` wire field.
   final String? message;
 
   const BetaManagedAgentsMemoryPreconditionFailedError({required this.type, this.message});

@@ -3,28 +3,16 @@
 
 part of 'shared_beta_output.dart';
 
-// shared_beta_output domain models
 sealed class BetaOutputBehavior extends SdkUnion {
   const BetaOutputBehavior();
   factory BetaOutputBehavior.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaOutputBehaviorCreateNew.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaOutputBehaviorCreateNewModel(value); }
-      } catch (_) {}
-      try {
-        final value = BetaOutputBehaviorUpdateExisting.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaOutputBehaviorUpdateExistingModel(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaOutputBehavior>(json, [
+        () => BetaOutputBehaviorCreateNewModel(BetaOutputBehaviorCreateNew.fromJson(json)),
+        () => BetaOutputBehaviorUpdateExistingModel(BetaOutputBehaviorUpdateExisting.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaOutputBehaviorCreateNewModel(BetaOutputBehaviorCreateNew.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaOutputBehaviorUpdateExistingModel(
-        BetaOutputBehaviorUpdateExisting.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "create_new",
@@ -60,7 +48,6 @@ final class UnknownBetaOutputBehavior extends BetaOutputBehavior {
 /// The default destination: the job creates a new output memory store as a clone of the memory_store input and writes
 /// the consolidated memories into it. The input store is never mutated.
 class BetaOutputBehaviorCreateNew implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaOutputBehaviorCreateNewType type;
 
   const BetaOutputBehaviorCreateNew({required this.type});
@@ -87,9 +74,7 @@ class BetaOutputBehaviorCreateNew implements SdkJsonModel {
 /// The job writes the consolidated memories into this existing memory store instead of creating one. In EAP the store
 /// must be the job's own memory_store input, so the job consolidates the store in place.
 class BetaOutputBehaviorUpdateExisting implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaOutputBehaviorUpdateExistingType type;
-  /// Required `string` value serialized in the `memory_store_id` wire field.
   final String memoryStoreId;
 
   const BetaOutputBehaviorUpdateExisting({required this.type, required this.memoryStoreId});
@@ -123,7 +108,6 @@ class BetaOutputBehaviorUpdateExisting implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaOutputConfig` API schema.
 class BetaOutputConfig implements SdkJsonModel {
   /// How much effort the model should put into its response. Higher effort levels may result in more thorough analysis
   /// but take longer.
@@ -173,7 +157,6 @@ class BetaOutputConfig implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaOutputTokensDetails` API schema.
 class BetaOutputTokensDetails implements SdkJsonModel {
   /// Number of output tokens the model generated as internal reasoning, including
   /// the thinking-block delimiter tokens.

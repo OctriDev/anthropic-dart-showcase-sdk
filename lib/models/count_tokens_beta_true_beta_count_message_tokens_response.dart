@@ -3,8 +3,6 @@
 
 part of 'count_tokens_beta_true.dart';
 
-// count_tokens_beta_true domain models
-/// Typed representation of the `BetaCountMessageTokensResponse` API schema.
 class BetaCountMessageTokensResponse implements SdkJsonModel {
   /// Information about context management applied to the message.
   final BetaContextManagementResponse? contextManagement;

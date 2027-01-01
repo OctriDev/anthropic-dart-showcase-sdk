@@ -3,32 +3,18 @@
 
 part of 'shared_response_web.dart';
 
-// shared_response_web domain models
 sealed class ResponseWebFetchToolResultBlockContent extends SdkUnion {
   const ResponseWebFetchToolResultBlockContent();
   factory ResponseWebFetchToolResultBlockContent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ResponseWebFetchToolResultError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponseWebFetchToolResultBlockContentError(value); }
-      } catch (_) {}
-      try {
-        final value = ResponseWebFetchResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponseWebFetchToolResultBlockContentResponseWebFetchResultBlock(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<ResponseWebFetchToolResultBlockContent>(json, [
+        () => ResponseWebFetchToolResultBlockContentError(ResponseWebFetchToolResultError.fromJson(json)),
+        () => ResponseWebFetchToolResultBlockContentResponseWebFetchResultBlock(
+          ResponseWebFetchResultBlock.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return ResponseWebFetchToolResultBlockContentError(
-        ResponseWebFetchToolResultError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ResponseWebFetchToolResultBlockContentResponseWebFetchResultBlock(
-        ResponseWebFetchResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "web_fetch_tool_result_error",

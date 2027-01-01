@@ -3,8 +3,6 @@
 
 part of 'versions_beta_true.dart';
 
-// versions_beta_true domain models
-/// Typed representation of the `BetaBody_create_skill_version_v1_skills__skill_id__versions_post` API schema.
 class BetaBodyCreateSkillVersionV1SkillsSkillIdVersionsPost implements SdkJsonModel {
   /// Files to upload for the skill.
   /// All files must be in the same top-level directory and must include a SKILL.md file at the root of that directory.
@@ -34,7 +32,6 @@ class BetaBodyCreateSkillVersionV1SkillsSkillIdVersionsPost implements SdkJsonMo
   };
 }
 
-/// Typed representation of the `BetaListSkillVersionsResponse` API schema.
 class BetaListSkillVersionsResponse implements SdkJsonModel {
   /// List of skills.
   final List<BetaSkillVersion> data;

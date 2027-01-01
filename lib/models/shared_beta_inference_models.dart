@@ -3,8 +3,6 @@
 
 part of 'shared_beta_inference.dart';
 
-// shared_beta_inference domain models
-/// Typed representation of the `BetaInferenceGeo` API schema.
 final class BetaInferenceGeo {
 
   final String value;
@@ -26,7 +24,6 @@ final class BetaInferenceGeo {
 
 }
 
-/// Typed representation of the `BetaInferenceGeoFilter` API schema.
 final class BetaInferenceGeoFilter {
 
   final String value;

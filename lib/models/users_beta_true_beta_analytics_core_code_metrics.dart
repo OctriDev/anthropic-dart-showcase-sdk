@@ -3,7 +3,6 @@
 
 part of 'users_beta_true.dart';
 
-// users_beta_true domain models
 /// Core Claude Code activity metrics for a single user on a given day.
 class BetaAnalyticsCoreCodeMetrics implements SdkJsonModel {
   /// Number of artifacts created in Claude Code sessions: an artifact counts once, on the day a session first saves it.

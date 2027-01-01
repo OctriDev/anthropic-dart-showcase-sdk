@@ -3,7 +3,6 @@
 
 part of 'shared_beta_service.dart';
 
-// shared_beta_service domain models
 sealed class BetaServiceAccountArchivedAt extends SdkUnion {
   const BetaServiceAccountArchivedAt();
   factory BetaServiceAccountArchivedAt.fromJson(Object? json) {
@@ -40,7 +39,6 @@ class BetaServiceAccount implements SdkJsonModel {
   /// `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange.
   /// Rules granting `org:admin` are managed in the Console.
   final BetaServiceAccountOrganizationRole organizationRole;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaServiceAccountType type;
   /// When this service account was last updated.
   final String updatedAt;
@@ -157,7 +155,6 @@ class BetaServiceAccountTarget implements SdkJsonModel {
   final String serviceAccountId;
   /// Service account's display name at read time. Ignored on writes.
   final String? serviceAccountName;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaServiceAccountTargetType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -207,7 +204,6 @@ class BetaServiceAccountTarget implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaServiceAccountWorkspaceMember` API schema.
 class BetaServiceAccountWorkspaceMember implements SdkJsonModel {
   /// Tagged ID (`user_...`/`svac_...`) of the actor who created this membership.
   final String? createdByActorId;
@@ -216,7 +212,6 @@ class BetaServiceAccountWorkspaceMember implements SdkJsonModel {
   final bool? implicit;
   /// Tagged service account ID (`svac_...`).
   final String serviceAccountId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaServiceAccountWorkspaceMemberType type;
   /// Tagged workspace ID (`wrkspc_...`).
   final String workspaceId;
@@ -290,12 +285,10 @@ class BetaServiceAccountWorkspaceMember implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaServiceAccountWorkspaceMemberDeleteResponse` API schema.
 class BetaServiceAccountWorkspaceMemberDeleteResponse implements SdkJsonModel {
   /// Tagged service account ID (`svac_...`) named in the delete request. Removal is idempotent; see the endpoint
   /// description for the implicit-membership no-op.
   final String serviceAccountId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaServiceAccountWorkspaceMemberDeleteResponseType type;
   /// Tagged workspace ID (`wrkspc_...`) named in the delete request.
   final String workspaceId;
@@ -342,9 +335,7 @@ class BetaServiceAccountWorkspaceMemberDeleteResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaServiceAccountWorkspaceMemberListResponse` API schema.
 class BetaServiceAccountWorkspaceMemberListResponse implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaServiceAccountWorkspaceMember> data;
   /// Opaque cursor for the next page, or null if no more results.
   final String? nextPage;

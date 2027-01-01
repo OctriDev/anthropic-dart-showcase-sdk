@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// An `environment_variable` credential's `auth.networking.allowed_hosts` includes a host the environment's network
 /// policy does not permit.
 class BetaManagedAgentsCredentialHostUnreachableError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsCredentialHostUnreachableErrorType type;
   /// Human-readable error description.
   final String message;

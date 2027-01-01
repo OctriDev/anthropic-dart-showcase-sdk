@@ -3,8 +3,6 @@
 
 part of 'files_beta_true.dart';
 
-// files_beta_true domain models
-/// Typed representation of the `BetaFileListResponse` API schema.
 class BetaFileListResponse implements SdkJsonModel {
   /// List of file metadata objects.
   final List<BetaFileMetadataSchema> data;

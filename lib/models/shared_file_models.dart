@@ -3,12 +3,8 @@
 
 part of 'shared_file.dart';
 
-// shared_file domain models
-/// Typed representation of the `FileDocumentSource` API schema.
 class FileDocumentSource implements SdkJsonModel {
-  /// Required `string` value serialized in the `file_id` wire field.
   final String fileId;
-  /// Required `string` value serialized in the `type` wire field.
   final FileDocumentSourceType type;
 
   const FileDocumentSource({required this.fileId, required this.type});
@@ -38,11 +34,8 @@ class FileDocumentSource implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `FileImageSource` API schema.
 class FileImageSource implements SdkJsonModel {
-  /// Required `string` value serialized in the `file_id` wire field.
   final String fileId;
-  /// Required `string` value serialized in the `type` wire field.
   final FileImageSourceType type;
 
   const FileImageSource({required this.fileId, required this.type});

@@ -3,12 +3,8 @@
 
 part of 'shared_beta_input.dart';
 
-// shared_beta_input domain models
-/// Typed representation of the `BetaInputTokensTrigger` API schema.
 class BetaInputTokensTrigger implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaInputTokensTriggerType type;
-  /// Required `integer` value serialized in the `value` wire field.
   final int value;
 
   const BetaInputTokensTrigger({required this.type, required this.value});

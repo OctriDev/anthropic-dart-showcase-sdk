@@ -3,10 +3,7 @@
 
 part of 'shared_response.dart';
 
-// shared_response domain models
-/// Typed representation of the `ResponseCitationsConfig` API schema.
 class ResponseCitationsConfig implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `enabled` wire field.
   final bool enabled;
 
   const ResponseCitationsConfig({required this.enabled});

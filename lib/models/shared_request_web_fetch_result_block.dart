@@ -3,14 +3,10 @@
 
 part of 'shared_request_web.dart';
 
-// shared_request_web domain models
-/// Typed representation of the `RequestWebFetchResultBlock` API schema.
 class RequestWebFetchResultBlock implements SdkJsonModel {
-  /// Required object value serialized in the `content` wire field.
   final RequestDocumentBlock content;
   /// ISO 8601 timestamp when the content was retrieved
   final String? retrievedAt;
-  /// Required `string` value serialized in the `type` wire field.
   final RequestWebFetchResultBlockType type;
   /// Fetched content URL
   final String url;

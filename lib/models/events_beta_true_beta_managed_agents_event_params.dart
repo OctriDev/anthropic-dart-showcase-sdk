@@ -3,75 +3,27 @@
 
 part of 'events_beta_true.dart';
 
-// events_beta_true domain models
 sealed class BetaManagedAgentsEventParams extends SdkUnion {
   const BetaManagedAgentsEventParams();
   factory BetaManagedAgentsEventParams.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsUserMessageEventParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsEventParamsUserMessage(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsUserInterruptEventParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsEventParamsUserInterrupt(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsUserToolConfirmationEventParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsEventParamsUserToolConfirmation(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsUserCustomToolResultEventParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsEventParamsUserCustomToolResult(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsUserDefineOutcomeEventParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsEventParamsUserDefineOutcome(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsUserToolResultEventParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsEventParamsUserToolResult(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsSystemMessageEventParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsEventParamsSystemMessage(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsEventParams>(json, [
+        () => BetaManagedAgentsEventParamsUserMessage(BetaManagedAgentsUserMessageEventParams.fromJson(json)),
+        () => BetaManagedAgentsEventParamsUserInterrupt(BetaManagedAgentsUserInterruptEventParams.fromJson(json)),
+        () => BetaManagedAgentsEventParamsUserToolConfirmation(
+          BetaManagedAgentsUserToolConfirmationEventParams.fromJson(json)
+        ),
+        () => BetaManagedAgentsEventParamsUserCustomToolResult(
+          BetaManagedAgentsUserCustomToolResultEventParams.fromJson(json)
+        ),
+        () => BetaManagedAgentsEventParamsUserDefineOutcome(
+          BetaManagedAgentsUserDefineOutcomeEventParams.fromJson(json)
+        ),
+        () => BetaManagedAgentsEventParamsUserToolResult(BetaManagedAgentsUserToolResultEventParams.fromJson(json)),
+        () => BetaManagedAgentsEventParamsSystemMessage(BetaManagedAgentsSystemMessageEventParams.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsEventParamsUserMessage(
-        BetaManagedAgentsUserMessageEventParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsEventParamsUserInterrupt(
-        BetaManagedAgentsUserInterruptEventParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsEventParamsUserToolConfirmation(
-        BetaManagedAgentsUserToolConfirmationEventParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsEventParamsUserCustomToolResult(
-        BetaManagedAgentsUserCustomToolResultEventParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsEventParamsUserDefineOutcome(
-        BetaManagedAgentsUserDefineOutcomeEventParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsEventParamsUserToolResult(
-        BetaManagedAgentsUserToolResultEventParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsEventParamsSystemMessage(
-        BetaManagedAgentsSystemMessageEventParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "user.message",

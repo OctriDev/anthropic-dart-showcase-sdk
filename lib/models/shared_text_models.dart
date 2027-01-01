@@ -3,7 +3,6 @@
 
 part of 'shared_text.dart';
 
-// shared_text domain models
 sealed class TextEditor20250124CacheControl extends SdkUnion {
   const TextEditor20250124CacheControl();
   factory TextEditor20250124CacheControl.fromJson(Object? json) {
@@ -31,23 +30,19 @@ final class UnknownTextEditor20250124CacheControl extends TextEditor20250124Cach
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `TextEditor_20250124` API schema.
 class TextEditor20250124 implements SdkJsonModel {
-  /// Optional array value serialized in the `allowed_callers` wire field.
   final List<AllowedCaller>? allowedCallers;
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
   /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
   /// tool search.
   final bool? deferLoading;
-  /// Optional array value serialized in the `input_examples` wire field.
   final List<Map<String, dynamic>>? inputExamples;
   /// Name of the tool.
   /// This is how the tool will be called by the model and in `tool_use` blocks.
   final TextEditor20250124Name name;
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
-  /// Required `string` value serialized in the `type` wire field.
   final TextEditor20250124Type type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -156,23 +151,19 @@ final class UnknownTextEditor20250429CacheControl extends TextEditor20250429Cach
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `TextEditor_20250429` API schema.
 class TextEditor20250429 implements SdkJsonModel {
-  /// Optional array value serialized in the `allowed_callers` wire field.
   final List<AllowedCaller>? allowedCallers;
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
   /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
   /// tool search.
   final bool? deferLoading;
-  /// Optional array value serialized in the `input_examples` wire field.
   final List<Map<String, dynamic>>? inputExamples;
   /// Name of the tool.
   /// This is how the tool will be called by the model and in `tool_use` blocks.
   final TextEditor20250429Name name;
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
-  /// Required `string` value serialized in the `type` wire field.
   final TextEditor20250429Type type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -295,16 +286,13 @@ final class TextEditor20250728MaxCharactersInt extends TextEditor20250728MaxChar
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `TextEditor_20250728` API schema.
 class TextEditor20250728 implements SdkJsonModel {
-  /// Optional array value serialized in the `allowed_callers` wire field.
   final List<AllowedCaller>? allowedCallers;
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
   /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
   /// tool search.
   final bool? deferLoading;
-  /// Optional array value serialized in the `input_examples` wire field.
   final List<Map<String, dynamic>>? inputExamples;
   /// Maximum number of characters to display when viewing a file. If not specified, defaults to displaying the full
   /// file.
@@ -314,7 +302,6 @@ class TextEditor20250728 implements SdkJsonModel {
   final TextEditor20250728Name name;
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
-  /// Required `string` value serialized in the `type` wire field.
   final TextEditor20250728Type type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -402,7 +389,6 @@ class TextEditor20250728 implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `TextEditorCodeExecutionToolResultErrorCode` API schema.
 final class TextEditorCodeExecutionToolResultErrorCode {
 
   final String value;

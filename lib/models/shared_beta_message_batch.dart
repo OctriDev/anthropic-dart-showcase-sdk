@@ -3,7 +3,6 @@
 
 part of 'shared_beta_message.dart';
 
-// shared_beta_message domain models
 sealed class BetaMessageBatchArchivedAt extends SdkUnion {
   const BetaMessageBatchArchivedAt();
   factory BetaMessageBatchArchivedAt.fromJson(Object? json) {
@@ -46,7 +45,6 @@ final class BetaMessageBatchEndedAtString extends BetaMessageBatchEndedAt {
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaMessageBatch` API schema.
 class BetaMessageBatch implements SdkJsonModel {
   /// RFC 3339 datetime string representing the time at which the Message Batch was archived and its results became
   /// unavailable.

@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// The caller's organization or workspace cannot make model requests — out of credits or spend limit reached. Retrying
 /// with the same credentials will not succeed; the caller must resolve the billing state.
 class BetaManagedAgentsBillingError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsBillingErrorType type;
   /// Human-readable error description.
   final String message;

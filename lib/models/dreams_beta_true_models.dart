@@ -3,7 +3,6 @@
 
 part of 'dreams_beta_true.dart';
 
-// dreams_beta_true domain models
 sealed class BetaCreateDreamRequestInstructions extends SdkUnion {
   const BetaCreateDreamRequestInstructions();
   factory BetaCreateDreamRequestInstructions.fromJson(Object? json) {
@@ -18,15 +17,10 @@ final class BetaCreateDreamRequestInstructionsString extends BetaCreateDreamRequ
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaCreateDreamRequest` API schema.
 class BetaCreateDreamRequest implements SdkJsonModel {
-  /// Required array value serialized in the `inputs` wire field.
   final List<BetaDreamInput> inputs;
-  /// Required API value serialized in the `model` wire field.
   final BetaDreamModelParams model;
-  /// Optional API value serialized in the `instructions` wire field.
   final String? instructions;
-  /// Optional object value serialized in the `output_behavior` wire field.
   final BetaOutputBehavior? outputBehavior;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -143,11 +137,8 @@ final class BetaDreamModelParamsConfig extends BetaDreamModelParams {
   @override Object? toJson() => value.toJson();
 }
 
-/// Typed representation of the `BetaListDreamsResponse` API schema.
 class BetaListDreamsResponse implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaDream> data;
-  /// Required `string` value serialized in the `next_page` wire field.
   final String? nextPage;
 
   const BetaListDreamsResponse({required this.data, required this.nextPage});

@@ -3,7 +3,6 @@
 
 part of 'shared_browser.dart';
 
-// shared_browser domain models
 /// Per-member configuration for ``browser_toolset_20260801``: one
 /// optional field per member tool, keyed by the member name — the same
 /// name the member's ``tool_use`` blocks carry. Every member is an
@@ -11,67 +10,36 @@ part of 'shared_browser.dart';
 /// absent. Unknown keys are rejected: the field set is this toolset
 /// version's complete member set.
 class BrowserToolsetConfigs implements SdkJsonModel {
-  /// Optional API value serialized in the `close_tab` wire field.
   final BrowserCloseTabConfig? closeTab;
-  /// Optional API value serialized in the `double_click` wire field.
   final BrowserDoubleClickConfig? doubleClick;
-  /// Optional API value serialized in the `file_upload` wire field.
   final BrowserFileUploadConfig? fileUpload;
-  /// Optional API value serialized in the `find` wire field.
   final BrowserFindConfig? find;
-  /// Optional API value serialized in the `form_input` wire field.
   final BrowserFormInputConfig? formInput;
-  /// Optional API value serialized in the `get_page_text` wire field.
   final BrowserGetPageTextConfig? getPageText;
-  /// Optional API value serialized in the `hold_key` wire field.
   final BrowserHoldKeyConfig? holdKey;
-  /// Optional API value serialized in the `hover` wire field.
   final BrowserHoverConfig? hover;
-  /// Optional API value serialized in the `javascript_exec` wire field.
   final BrowserJavascriptExecConfig? javascriptExec;
-  /// Optional API value serialized in the `key` wire field.
   final BrowserKeyConfig? key;
-  /// Optional API value serialized in the `left_click` wire field.
   final BrowserLeftClickConfig? leftClick;
-  /// Optional API value serialized in the `left_click_drag` wire field.
   final BrowserLeftClickDragConfig? leftClickDrag;
-  /// Optional API value serialized in the `left_mouse_down` wire field.
   final BrowserLeftMouseDownConfig? leftMouseDown;
-  /// Optional API value serialized in the `left_mouse_up` wire field.
   final BrowserLeftMouseUpConfig? leftMouseUp;
-  /// Optional API value serialized in the `list_tabs` wire field.
   final BrowserListTabsConfig? listTabs;
-  /// Optional API value serialized in the `middle_click` wire field.
   final BrowserMiddleClickConfig? middleClick;
-  /// Optional API value serialized in the `mouse_move` wire field.
   final BrowserMouseMoveConfig? mouseMove;
-  /// Optional API value serialized in the `navigate` wire field.
   final BrowserNavigateConfig? navigate;
-  /// Optional API value serialized in the `new_tab` wire field.
   final BrowserNewTabConfig? newTab;
-  /// Optional API value serialized in the `read_console` wire field.
   final BrowserReadConsoleConfig? readConsole;
-  /// Optional API value serialized in the `read_network` wire field.
   final BrowserReadNetworkConfig? readNetwork;
-  /// Optional API value serialized in the `read_page` wire field.
   final BrowserReadPageConfig? readPage;
-  /// Optional API value serialized in the `right_click` wire field.
   final BrowserRightClickConfig? rightClick;
-  /// Optional API value serialized in the `screenshot` wire field.
   final BrowserScreenshotConfig? screenshot;
-  /// Optional API value serialized in the `scroll` wire field.
   final BrowserScrollConfig? scroll;
-  /// Optional API value serialized in the `scroll_to` wire field.
   final BrowserScrollToConfig? scrollTo;
-  /// Optional API value serialized in the `switch_tab` wire field.
   final BrowserSwitchTabConfig? switchTab;
-  /// Optional API value serialized in the `triple_click` wire field.
   final BrowserTripleClickConfig? tripleClick;
-  /// Optional API value serialized in the `type` wire field.
   final BrowserTypeConfig? type;
-  /// Optional API value serialized in the `wait` wire field.
   final BrowserWaitConfig? wait;
-  /// Optional API value serialized in the `zoom` wire field.
   final BrowserZoomConfig? zoom;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

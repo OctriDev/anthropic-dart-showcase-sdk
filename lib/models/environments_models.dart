@@ -3,7 +3,6 @@
 
 part of 'environments.dart';
 
-// environments domain models
 /// Response after deleting an environment.
 class BetaEnvironmentDeleteResponse implements SdkJsonModel {
   /// Environment identifier
@@ -162,29 +161,12 @@ sealed class BetaPublicEnvironmentUpdateRequestConfig extends SdkUnion {
   const BetaPublicEnvironmentUpdateRequestConfig();
   factory BetaPublicEnvironmentUpdateRequestConfig.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaCloudConfigParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaPublicEnvironmentUpdateRequestConfigCloudParams(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaSelfHostedConfigParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaPublicEnvironmentUpdateRequestConfigSelfHostedParams(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaPublicEnvironmentUpdateRequestConfig>(json, [
+        () => BetaPublicEnvironmentUpdateRequestConfigCloudParams(BetaCloudConfigParams.fromJson(json)),
+        () => BetaPublicEnvironmentUpdateRequestConfigSelfHostedParams(BetaSelfHostedConfigParams.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaPublicEnvironmentUpdateRequestConfigCloudParams(
-        BetaCloudConfigParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaPublicEnvironmentUpdateRequestConfigSelfHostedParams(
-        BetaSelfHostedConfigParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {"cloud", "self_hosted"}.contains(json["type"])
     ) {

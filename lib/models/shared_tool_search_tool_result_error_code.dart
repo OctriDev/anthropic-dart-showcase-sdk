@@ -3,8 +3,6 @@
 
 part of 'shared_tool.dart';
 
-// shared_tool domain models
-/// Typed representation of the `ToolSearchToolResultErrorCode` API schema.
 final class ToolSearchToolResultErrorCode {
 
   final String value;

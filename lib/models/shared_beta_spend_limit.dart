@@ -3,7 +3,6 @@
 
 part of 'shared_beta_spend.dart';
 
-// shared_beta_spend domain models
 /// A configured spend limit: a cap on metered spend for one scope and period.
 class BetaSpendLimit implements SdkJsonModel {
   /// Limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD): "50000" is

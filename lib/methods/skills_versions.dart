@@ -54,7 +54,6 @@ Future<SkillVersion> createSkillsVersions(ClientConfig config,
       .data;
 }
 
-
 /// Lists versions of a specific skill. Use `page` to continue from the previous response's `next_page` token and
 /// `limit` to control the number of results per page.
 ///
@@ -102,8 +101,6 @@ Future<ListSkillVersionsResponse> listSkillsVersions(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// Lists versions of a specific skill. Use `page` to continue from the previous response's `next_page` token and
 /// `limit` to control the number of results per page.
@@ -161,7 +158,6 @@ Stream<SdkPage<ListSkillVersionsResponse, SkillVersion>> listSkillsVersionsPages
   }
 }
 
-
 /// Retrieves a specific version of a skill. Use `version` to identify the version by its ID or request `latest` for the
 /// skill's most recent version. With the `skills-2025-10-02` beta header, identify the version by its Unix epoch
 /// timestamp instead.
@@ -184,7 +180,7 @@ Future<SkillVersion> retrieveSkillsVersions(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<SkillVersion>('GET',
           '/v1/skills/${SdkUtils.pathSegment('skill_id', skillId)}/versions'
-'/${SdkUtils.pathSegment('version', version)}',
+              '/${SdkUtils.pathSegment('version', version)}',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-workspace-id': anthropicWorkspaceId}),
           operationId: 'retrieveSkillsVersions',
@@ -211,7 +207,6 @@ Future<SkillVersion> retrieveSkillsVersions(ClientConfig config,
       .data;
 }
 
-
 /// Deletes a specific version of a skill. Supply the skill and version identifiers to select the version to remove. The
 /// response confirms the deletion with the deleted version's ID.
 ///
@@ -232,7 +227,7 @@ Future<DeletedSkillVersion> deleteSkillsVersions(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<DeletedSkillVersion>('DELETE',
           '/v1/skills/${SdkUtils.pathSegment('skill_id', skillId)}/versions'
-'/${SdkUtils.pathSegment('version', version)}',
+              '/${SdkUtils.pathSegment('version', version)}',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-workspace-id': anthropicWorkspaceId}),
           operationId: 'deleteSkillsVersions',

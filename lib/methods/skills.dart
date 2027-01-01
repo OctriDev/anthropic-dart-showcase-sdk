@@ -59,7 +59,6 @@ Future<Skill> createSkills(ClientConfig config,
       .data;
 }
 
-
 /// Lists skills available to the authenticated user, with optional pagination and filtering by source. Use `source` to
 /// limit results to custom or Anthropic-created skills, and use `page` and `limit` to paginate the results. The
 /// response includes a `next_page` cursor when more results are available.
@@ -114,8 +113,6 @@ Future<ListSkillsResponse> listSkills(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// Lists skills available to the authenticated user, with optional pagination and filtering by source. Use `source` to
 /// limit results to custom or Anthropic-created skills, and use `page` and `limit` to paginate the results. The
@@ -177,7 +174,6 @@ Stream<SdkPage<ListSkillsResponse, Skill>> listSkillsPages(
   }
 }
 
-
 /// Retrieves a skill by its unique identifier. Use `skill_id` to identify the skill and inspect its display name,
 /// source, timestamps, and latest version identifier. The identifier's format and length may change over time.
 ///
@@ -219,7 +215,6 @@ Future<Skill> retrieveSkills(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Deletes a skill identified by its unique identifier. Use `skill_id` to select the skill to remove. A successful
 /// response confirms the deletion and includes the skill's ID.

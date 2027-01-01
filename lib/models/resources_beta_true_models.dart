@@ -3,7 +3,6 @@
 
 part of 'resources_beta_true.dart';
 
-// resources_beta_true domain models
 sealed class BetaManagedAgentsAddSessionResource extends SdkUnion {
   const BetaManagedAgentsAddSessionResource();
   factory BetaManagedAgentsAddSessionResource.fromJson(Object? json) {

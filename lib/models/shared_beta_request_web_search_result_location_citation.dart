@@ -3,7 +3,6 @@
 
 part of 'shared_beta_request_web.dart';
 
-// shared_beta_request_web domain models
 sealed class BetaRequestWebSearchResultLocationCitationTitle extends SdkUnion {
   const BetaRequestWebSearchResultLocationCitationTitle();
   factory BetaRequestWebSearchResultLocationCitationTitle.fromJson(Object? json) {
@@ -19,17 +18,11 @@ final class BetaRequestWebSearchResultLocationCitationTitleString
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaRequestWebSearchResultLocationCitation` API schema.
 class BetaRequestWebSearchResultLocationCitation implements SdkJsonModel {
-  /// Required `string` value serialized in the `cited_text` wire field.
   final String citedText;
-  /// Required `string` value serialized in the `encrypted_index` wire field.
   final String encryptedIndex;
-  /// Required API value serialized in the `title` wire field.
   final String? title;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestWebSearchResultLocationCitationType type;
-  /// Required `string` value serialized in the `url` wire field.
   final String url;
 
   const BetaRequestWebSearchResultLocationCitation({

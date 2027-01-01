@@ -3,7 +3,6 @@
 
 part of 'shared_web.dart';
 
-// shared_web domain models
 sealed class WebFetchTool20250910CacheControl extends SdkUnion {
   const WebFetchTool20250910CacheControl();
   factory WebFetchTool20250910CacheControl.fromJson(Object? json) {
@@ -59,9 +58,7 @@ final class WebFetchTool20250910MaxUsesInt extends WebFetchTool20250910MaxUses {
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `WebFetchTool_20250910` API schema.
 class WebFetchTool20250910 implements SdkJsonModel {
-  /// Optional array value serialized in the `allowed_callers` wire field.
   final List<AllowedCaller>? allowedCallers;
   /// List of domains to allow fetching from
   final List<String>? allowedDomains;
@@ -84,7 +81,6 @@ class WebFetchTool20250910 implements SdkJsonModel {
   final WebFetchTool20250910Name name;
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
-  /// Required `string` value serialized in the `type` wire field.
   final WebFetchTool20250910Type type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

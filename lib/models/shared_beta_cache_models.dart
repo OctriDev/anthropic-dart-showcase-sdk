@@ -3,8 +3,6 @@
 
 part of 'shared_beta_cache.dart';
 
-// shared_beta_cache domain models
-/// Typed representation of the `BetaCacheControlEphemeral` API schema.
 class BetaCacheControlEphemeral implements SdkJsonModel {
   /// The time-to-live for the cache control breakpoint.
   /// This may be one the following values:
@@ -13,7 +11,6 @@ class BetaCacheControlEphemeral implements SdkJsonModel {
   /// Defaults to `5m`. See [prompt caching
   /// pricing](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) for details.
   final BetaCacheControlEphemeralTtl? ttl;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaCacheControlEphemeralType type;
 
   const BetaCacheControlEphemeral({this.ttl, required this.type});
@@ -46,7 +43,6 @@ class BetaCacheControlEphemeral implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaCacheCreation` API schema.
 class BetaCacheCreation implements SdkJsonModel {
   /// The number of input tokens used to create the 1 hour cache entry.
   final int ephemeral1hInputTokens;
@@ -89,12 +85,10 @@ class BetaCacheCreation implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaCacheMissMessagesChanged` API schema.
 class BetaCacheMissMessagesChanged implements SdkJsonModel {
   /// Approximate number of input tokens that would have been read from cache had the prefix matched the previous
   /// request.
   final int cacheMissedInputTokens;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaCacheMissMessagesChangedType type;
 
   const BetaCacheMissMessagesChanged({required this.cacheMissedInputTokens, required this.type});
@@ -134,12 +128,10 @@ class BetaCacheMissMessagesChanged implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaCacheMissModelChanged` API schema.
 class BetaCacheMissModelChanged implements SdkJsonModel {
   /// Approximate number of input tokens that would have been read from cache had the prefix matched the previous
   /// request.
   final int cacheMissedInputTokens;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaCacheMissModelChangedType type;
 
   const BetaCacheMissModelChanged({required this.cacheMissedInputTokens, required this.type});
@@ -178,9 +170,7 @@ class BetaCacheMissModelChanged implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaCacheMissPreviousMessageNotFound` API schema.
 class BetaCacheMissPreviousMessageNotFound implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaCacheMissPreviousMessageNotFoundType type;
 
   const BetaCacheMissPreviousMessageNotFound({required this.type});
@@ -209,12 +199,10 @@ class BetaCacheMissPreviousMessageNotFound implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaCacheMissSystemChanged` API schema.
 class BetaCacheMissSystemChanged implements SdkJsonModel {
   /// Approximate number of input tokens that would have been read from cache had the prefix matched the previous
   /// request.
   final int cacheMissedInputTokens;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaCacheMissSystemChangedType type;
 
   const BetaCacheMissSystemChanged({required this.cacheMissedInputTokens, required this.type});
@@ -253,12 +241,10 @@ class BetaCacheMissSystemChanged implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaCacheMissToolsChanged` API schema.
 class BetaCacheMissToolsChanged implements SdkJsonModel {
   /// Approximate number of input tokens that would have been read from cache had the prefix matched the previous
   /// request.
   final int cacheMissedInputTokens;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaCacheMissToolsChangedType type;
 
   const BetaCacheMissToolsChanged({required this.cacheMissedInputTokens, required this.type});
@@ -297,9 +283,7 @@ class BetaCacheMissToolsChanged implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaCacheMissUnavailable` API schema.
 class BetaCacheMissUnavailable implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaCacheMissUnavailableType type;
 
   const BetaCacheMissUnavailable({required this.type});

@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Resolved coordinator topology with a concrete agent roster.
 class BetaManagedAgentsMultiagentCoordinator implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMultiagentCoordinatorType type;
   /// Agents the coordinator may spawn as session threads, each resolved to a specific version.
   final List<BetaManagedAgentsMultiagentRosterEntry> agents;

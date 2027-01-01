@@ -4,7 +4,6 @@
 part of 'inline.dart';
 
 // Inline operation models
-/// Required enumerated value serialized in the `type` wire field.
 enum BetaManagedAgentsMemoryStoreArchivedRunErrorType {
   memoryStoreArchivedError;
 
@@ -25,7 +24,6 @@ enum BetaManagedAgentsMemoryStoreArchivedRunErrorType {
   String toString() => toJson();
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 enum BetaManagedAgentsMemoryStoreResourceType {
   memoryStore;
 
@@ -46,7 +44,6 @@ enum BetaManagedAgentsMemoryStoreResourceType {
   String toString() => toJson();
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 enum BetaManagedAgentsMemoryStoreResourceConfigType {
   memoryStore;
 
@@ -67,7 +64,6 @@ enum BetaManagedAgentsMemoryStoreResourceConfigType {
   String toString() => toJson();
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 enum BetaManagedAgentsMemoryStoreResourceParamType {
   memoryStore;
 
@@ -88,7 +84,6 @@ enum BetaManagedAgentsMemoryStoreResourceParamType {
   String toString() => toJson();
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 final class BetaManagedAgentsMemoryVersionType {
 
   final String value;
@@ -109,7 +104,6 @@ final class BetaManagedAgentsMemoryVersionType {
 
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 enum BetaManagedAgentsModelOverloadedErrorType {
   modelOverloadedError;
 
@@ -130,7 +124,6 @@ enum BetaManagedAgentsModelOverloadedErrorType {
   String toString() => toJson();
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 enum BetaManagedAgentsModelRateLimitedErrorType {
   modelRateLimitedError;
 
@@ -151,7 +144,6 @@ enum BetaManagedAgentsModelRateLimitedErrorType {
   String toString() => toJson();
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 enum BetaManagedAgentsModelRequestFailedErrorType {
   modelRequestFailedError;
 
@@ -172,7 +164,6 @@ enum BetaManagedAgentsModelRequestFailedErrorType {
   String toString() => toJson();
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 enum BetaManagedAgentsMultiagentCoordinatorType {
   coordinator;
 
@@ -193,7 +184,6 @@ enum BetaManagedAgentsMultiagentCoordinatorType {
   String toString() => toJson();
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 enum BetaManagedAgentsMultiagentCoordinatorParamsType {
   coordinator;
 
@@ -214,7 +204,6 @@ enum BetaManagedAgentsMultiagentCoordinatorParamsType {
   String toString() => toJson();
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 enum BetaManagedAgentsMultiagentSelfParamsType {
   self;
 
@@ -235,7 +224,6 @@ enum BetaManagedAgentsMultiagentSelfParamsType {
   String toString() => toJson();
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 enum BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonErrorType {
   organizationDisabledError;
 
@@ -258,7 +246,6 @@ enum BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonErrorType {
   String toString() => toJson();
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 enum BetaManagedAgentsOrganizationDisabledRunErrorType {
   organizationDisabledError;
 
@@ -277,4 +264,26 @@ enum BetaManagedAgentsOrganizationDisabledRunErrorType {
 
   @override
   String toString() => toJson();
+}
+
+final class BetaManagedAgentsOutcomeEvaluationResourceType {
+
+  final String value;
+
+  const BetaManagedAgentsOutcomeEvaluationResourceType._(this.value);
+
+  factory BetaManagedAgentsOutcomeEvaluationResourceType.fromJson(String value) =>
+    BetaManagedAgentsOutcomeEvaluationResourceType._(value);
+
+  static const outcomeEvaluation = BetaManagedAgentsOutcomeEvaluationResourceType._('outcome_evaluation');
+
+  String toJson() => value;
+
+  @override String toString() => value.toString();
+
+  @override
+  bool operator ==(Object other) => other is BetaManagedAgentsOutcomeEvaluationResourceType && other.value == value;
+
+  @override int get hashCode => value.hashCode;
+
 }

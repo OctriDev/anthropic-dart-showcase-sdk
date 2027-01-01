@@ -3,14 +3,9 @@
 
 part of 'shared_request_text.dart';
 
-// shared_request_text domain models
-/// Typed representation of the `RequestTextEditorCodeExecutionToolResultError` API schema.
 class RequestTextEditorCodeExecutionToolResultError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `error_code` wire field.
   final TextEditorCodeExecutionToolResultErrorCode errorCode;
-  /// Optional `string` value serialized in the `error_message` wire field.
   final String? errorMessage;
-  /// Required `string` value serialized in the `type` wire field.
   final RequestTextEditorCodeExecutionToolResultErrorType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

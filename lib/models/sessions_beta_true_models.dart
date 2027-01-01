@@ -3,7 +3,6 @@
 
 part of 'sessions_beta_true.dart';
 
-// sessions_beta_true domain models
 sealed class BetaManagedAgentsAgentWithOverridesParamsSystem extends SdkUnion {
   const BetaManagedAgentsAgentWithOverridesParamsSystem();
   factory BetaManagedAgentsAgentWithOverridesParamsSystem.fromJson(Object? json) {
@@ -22,7 +21,6 @@ final class BetaManagedAgentsAgentWithOverridesParamsSystemString
 /// Reference to an `agent` plus optional configuration overrides. Each provided field replaces the agent's value for
 /// the caller's use; the agent resource is unchanged.
 class BetaManagedAgentsAgentWithOverridesParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsAgentWithOverridesParamsType type;
   /// The `agent` ID.
   final String id;
@@ -153,29 +151,16 @@ sealed class BetaManagedAgentsCreateSessionAgentUnionParamsChoice extends SdkUni
   const BetaManagedAgentsCreateSessionAgentUnionParamsChoice();
   factory BetaManagedAgentsCreateSessionAgentUnionParamsChoice.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsAgentParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsCreateSessionAgentUnionParamsChoiceBetaManagedAgentsAgentParams(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsAgentWithOverridesParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsCreateSessionAgentUnionParamsChoiceWithOverrides(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsCreateSessionAgentUnionParamsChoice>(json, [
+        () => BetaManagedAgentsCreateSessionAgentUnionParamsChoiceBetaManagedAgentsAgentParams(
+          BetaManagedAgentsAgentParams.fromJson(json)
+        ),
+        () => BetaManagedAgentsCreateSessionAgentUnionParamsChoiceWithOverrides(
+          BetaManagedAgentsAgentWithOverridesParams.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsCreateSessionAgentUnionParamsChoiceBetaManagedAgentsAgentParams(
-        BetaManagedAgentsAgentParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsCreateSessionAgentUnionParamsChoiceWithOverrides(
-        BetaManagedAgentsAgentWithOverridesParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "agent",
@@ -382,29 +367,16 @@ sealed class BetaManagedAgentsSessionInitialEventParams extends SdkUnion {
   const BetaManagedAgentsSessionInitialEventParams();
   factory BetaManagedAgentsSessionInitialEventParams.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsUserMessageEventParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsSessionInitialEventParamsUserMessage(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsUserDefineOutcomeEventParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsSessionInitialEventParamsUserDefineOutcome(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsSessionInitialEventParams>(json, [
+        () => BetaManagedAgentsSessionInitialEventParamsUserMessage(
+          BetaManagedAgentsUserMessageEventParams.fromJson(json)
+        ),
+        () => BetaManagedAgentsSessionInitialEventParamsUserDefineOutcome(
+          BetaManagedAgentsUserDefineOutcomeEventParams.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsSessionInitialEventParamsUserMessage(
-        BetaManagedAgentsUserMessageEventParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsSessionInitialEventParamsUserDefineOutcome(
-        BetaManagedAgentsUserDefineOutcomeEventParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "user.message",

@@ -3,7 +3,6 @@
 
 part of 'events_beta_true.dart';
 
-// events_beta_true domain models
 /// Events that were successfully sent to the session.
 class BetaManagedAgentsSendSessionEvents implements SdkJsonModel {
   /// Sent events

@@ -3,7 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
 /// All possible effort levels.
 final class EffortLevel {
 

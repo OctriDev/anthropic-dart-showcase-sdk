@@ -3,28 +3,16 @@
 
 part of 'shared_beta_fallback.dart';
 
-// shared_beta_fallback domain models
 sealed class BetaFallbackCreditUsageStatus extends SdkUnion {
   const BetaFallbackCreditUsageStatus();
   factory BetaFallbackCreditUsageStatus.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaFallbackCreditRedeemed.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFallbackCreditUsageStatusRedeemed(value); }
-      } catch (_) {}
-      try {
-        final value = BetaFallbackCreditNotApplied.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFallbackCreditUsageStatusNotApplied(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaFallbackCreditUsageStatus>(json, [
+        () => BetaFallbackCreditUsageStatusRedeemed(BetaFallbackCreditRedeemed.fromJson(json)),
+        () => BetaFallbackCreditUsageStatusNotApplied(BetaFallbackCreditNotApplied.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaFallbackCreditUsageStatusRedeemed(BetaFallbackCreditRedeemed.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaFallbackCreditUsageStatusNotApplied(
-        BetaFallbackCreditNotApplied.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "not_applied",

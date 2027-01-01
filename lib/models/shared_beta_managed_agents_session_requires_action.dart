@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// The agent is idle waiting on one or more blocking user-input events (tool confirmation, custom tool result, etc.).
 /// Resolving all of them transitions the session back to running.
 class BetaManagedAgentsSessionRequiresAction implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionRequiresActionType type;
   /// The ids of events the agent is blocked on. Resolving fewer than all re-emits `session.status_idle` with the
   /// remainder.

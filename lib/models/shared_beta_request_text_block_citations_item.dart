@@ -3,67 +3,25 @@
 
 part of 'shared_beta_request_text.dart';
 
-// shared_beta_request_text domain models
 sealed class BetaRequestTextBlockCitationsItem extends SdkUnion {
   const BetaRequestTextBlockCitationsItem();
   factory BetaRequestTextBlockCitationsItem.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaRequestCharLocationCitation.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaRequestTextBlockCitationsItemCharLocationCitation(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaRequestPageLocationCitation.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaRequestTextBlockCitationsItemPageLocationCitation(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaRequestContentBlockLocationCitation.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaRequestTextBlockCitationsItemContentLocationCitation(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaRequestWebSearchResultLocationCitation.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaRequestTextBlockCitationsItemWebSearchResultLocationCitation(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaRequestSearchResultLocationCitation.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaRequestTextBlockCitationsItemSearchResultLocationCitation(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaRequestTextBlockCitationsItem>(json, [
+        () => BetaRequestTextBlockCitationsItemCharLocationCitation(BetaRequestCharLocationCitation.fromJson(json)),
+        () => BetaRequestTextBlockCitationsItemPageLocationCitation(BetaRequestPageLocationCitation.fromJson(json)),
+        () => BetaRequestTextBlockCitationsItemContentLocationCitation(
+          BetaRequestContentBlockLocationCitation.fromJson(json)
+        ),
+        () => BetaRequestTextBlockCitationsItemWebSearchResultLocationCitation(
+          BetaRequestWebSearchResultLocationCitation.fromJson(json)
+        ),
+        () => BetaRequestTextBlockCitationsItemSearchResultLocationCitation(
+          BetaRequestSearchResultLocationCitation.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaRequestTextBlockCitationsItemCharLocationCitation(
-        BetaRequestCharLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaRequestTextBlockCitationsItemPageLocationCitation(
-        BetaRequestPageLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaRequestTextBlockCitationsItemContentLocationCitation(
-        BetaRequestContentBlockLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaRequestTextBlockCitationsItemWebSearchResultLocationCitation(
-        BetaRequestWebSearchResultLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaRequestTextBlockCitationsItemSearchResultLocationCitation(
-        BetaRequestSearchResultLocationCitation.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "char_location",

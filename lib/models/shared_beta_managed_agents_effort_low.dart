@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Low effort. Favors latency over reasoning depth.
 class BetaManagedAgentsEffortLow implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsEffortLowType type;
 
   const BetaManagedAgentsEffortLow({required this.type});

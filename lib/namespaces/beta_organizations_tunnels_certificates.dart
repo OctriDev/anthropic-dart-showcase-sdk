@@ -15,6 +15,7 @@ class BetaOrganizationsTunnelsCertificatesNamespace {
   /// material. A tunnel holds at most two non-archived certificates.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<BetaOrganizationTunnelCertificate>
       create(
           {required String tunnelId,
@@ -37,6 +38,7 @@ class BetaOrganizationsTunnelsCertificatesNamespace {
   /// certificates registered on a tunnel. Archived certificates are excluded unless `include_archived` is set.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<BetaTunnelCertificateListResponse>
       list(
           {required String tunnelId,
@@ -63,6 +65,7 @@ class BetaOrganizationsTunnelsCertificatesNamespace {
   /// certificates registered on a tunnel. Archived certificates are excluded unless `include_archived` is set.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Stream<BetaOrganizationTunnelCertificate> listPaginated({
     required String tunnelId,
     required List<String> anthropicBeta,
@@ -89,6 +92,7 @@ class BetaOrganizationsTunnelsCertificatesNamespace {
   /// certificate registered on a tunnel by ID.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<BetaOrganizationTunnelCertificate>
       retrieve(
           {required String tunnelId,
@@ -113,6 +117,7 @@ class BetaOrganizationsTunnelsCertificatesNamespace {
   /// is added.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<BetaOrganizationTunnelCertificate>
       archive(
           {required String tunnelId,

@@ -3,16 +3,11 @@
 
 part of 'beta_webhook_beta_webhook_vault.dart';
 
-// beta_webhook_beta_webhook_vault domain models
-/// Typed representation of the `BetaWebhookVaultArchivedEventData` API schema.
 class BetaWebhookVaultArchivedEventData implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaWebhookVaultArchivedEventDataType type;
   /// ID of the vault that triggered the event.
   final String id;
-  /// Required `string` value serialized in the `organization_id` wire field.
   final String organizationId;
-  /// Required `string` value serialized in the `workspace_id` wire field.
   final String workspaceId;
 
   const BetaWebhookVaultArchivedEventData({
@@ -61,15 +56,11 @@ class BetaWebhookVaultArchivedEventData implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaWebhookVaultCreatedEventData` API schema.
 class BetaWebhookVaultCreatedEventData implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaWebhookVaultCreatedEventDataType type;
   /// ID of the vault that triggered the event.
   final String id;
-  /// Required `string` value serialized in the `organization_id` wire field.
   final String organizationId;
-  /// Required `string` value serialized in the `workspace_id` wire field.
   final String workspaceId;
 
   const BetaWebhookVaultCreatedEventData({
@@ -118,15 +109,11 @@ class BetaWebhookVaultCreatedEventData implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaWebhookVaultCredentialArchivedEventData` API schema.
 class BetaWebhookVaultCredentialArchivedEventData implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaWebhookVaultCredentialArchivedEventDataType type;
   /// ID of the vault credential that triggered the event.
   final String id;
-  /// Required `string` value serialized in the `organization_id` wire field.
   final String organizationId;
-  /// Required `string` value serialized in the `workspace_id` wire field.
   final String workspaceId;
   /// ID of the vault that owns this credential.
   final String vaultId;
@@ -183,15 +170,11 @@ class BetaWebhookVaultCredentialArchivedEventData implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaWebhookVaultCredentialCreatedEventData` API schema.
 class BetaWebhookVaultCredentialCreatedEventData implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaWebhookVaultCredentialCreatedEventDataType type;
   /// ID of the vault credential that triggered the event.
   final String id;
-  /// Required `string` value serialized in the `organization_id` wire field.
   final String organizationId;
-  /// Required `string` value serialized in the `workspace_id` wire field.
   final String workspaceId;
   /// ID of the vault that owns this credential.
   final String vaultId;
@@ -248,15 +231,11 @@ class BetaWebhookVaultCredentialCreatedEventData implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaWebhookVaultCredentialDeletedEventData` API schema.
 class BetaWebhookVaultCredentialDeletedEventData implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaWebhookVaultCredentialDeletedEventDataType type;
   /// ID of the vault credential that triggered the event.
   final String id;
-  /// Required `string` value serialized in the `organization_id` wire field.
   final String organizationId;
-  /// Required `string` value serialized in the `workspace_id` wire field.
   final String workspaceId;
   /// ID of the vault that owns this credential.
   final String vaultId;
@@ -313,15 +292,11 @@ class BetaWebhookVaultCredentialDeletedEventData implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaWebhookVaultCredentialRefreshFailedEventData` API schema.
 class BetaWebhookVaultCredentialRefreshFailedEventData implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaWebhookVaultCredentialRefreshFailedEventDataType type;
   /// ID of the vault credential that triggered the event.
   final String id;
-  /// Required `string` value serialized in the `organization_id` wire field.
   final String organizationId;
-  /// Required `string` value serialized in the `workspace_id` wire field.
   final String workspaceId;
   /// ID of the vault that owns this credential.
   final String vaultId;
@@ -380,15 +355,11 @@ class BetaWebhookVaultCredentialRefreshFailedEventData implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaWebhookVaultDeletedEventData` API schema.
 class BetaWebhookVaultDeletedEventData implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaWebhookVaultDeletedEventDataType type;
   /// ID of the vault that triggered the event.
   final String id;
-  /// Required `string` value serialized in the `organization_id` wire field.
   final String organizationId;
-  /// Required `string` value serialized in the `workspace_id` wire field.
   final String workspaceId;
 
   const BetaWebhookVaultDeletedEventData({

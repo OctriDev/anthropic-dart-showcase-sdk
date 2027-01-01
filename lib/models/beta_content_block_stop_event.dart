@@ -3,12 +3,8 @@
 
 part of 'beta_content_block.dart';
 
-// beta_content_block domain models
-/// Typed representation of the `BetaContentBlockStopEvent` API schema.
 class BetaContentBlockStopEvent implements SdkJsonModel {
-  /// Required `integer` value serialized in the `index` wire field.
   final int index;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaContentBlockStopEventType type;
 
   const BetaContentBlockStopEvent({required this.index, required this.type});

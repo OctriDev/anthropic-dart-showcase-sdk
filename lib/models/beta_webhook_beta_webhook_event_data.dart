@@ -3,396 +3,62 @@
 
 part of 'beta_webhook_beta_webhook_event.dart';
 
-// beta_webhook_beta_webhook_event domain models
 sealed class BetaWebhookEventData extends SdkUnion {
   const BetaWebhookEventData();
   factory BetaWebhookEventData.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaWebhookSessionCreatedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataSessionCreated(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookSessionPendingEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataSessionPending(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookSessionRunningEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataSessionRunning(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookSessionIdledEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataSessionIdled(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookSessionRequiresActionEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataSessionRequiresAction(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookSessionArchivedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataSessionArchived(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookSessionDeletedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataSessionDeleted(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookSessionStatusRescheduledEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataSessionStatusRescheduled(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookSessionStatusRunStartedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataSessionStatusRunStarted(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookSessionStatusIdledEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataSessionStatusIdled(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookSessionStatusTerminatedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataSessionStatusTerminated(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookSessionThreadCreatedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataSessionThreadCreated(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookSessionThreadIdledEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataSessionThreadIdled(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookSessionThreadTerminatedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataSessionThreadTerminated(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookSessionOutcomeEvaluationEndedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataSessionOutcomeEvaluationEnded(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookVaultCreatedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataVaultCreated(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookVaultArchivedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataVaultArchived(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookVaultDeletedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataVaultDeleted(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookVaultCredentialCreatedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataVaultCredentialCreated(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookVaultCredentialArchivedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataVaultCredentialArchived(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookVaultCredentialDeletedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataVaultCredentialDeleted(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookVaultCredentialRefreshFailedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataVaultCredentialRefreshFailed(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookSessionUpdatedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataSessionUpdated(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookAgentCreatedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataAgentCreated(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookAgentArchivedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataAgentArchived(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookAgentDeletedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataAgentDeleted(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookDeploymentPausedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataDeploymentPaused(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookDeploymentRunFailedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataDeploymentRunFailed(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookDeploymentCreatedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataDeploymentCreated(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookDeploymentUpdatedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataDeploymentUpdated(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookDeploymentUnpausedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataDeploymentUnpaused(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookAgentUpdatedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataAgentUpdated(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookDeploymentArchivedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataDeploymentArchived(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookDeploymentRunStartedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataDeploymentRunStarted(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookDeploymentDeletedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataDeploymentDeleted(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookDeploymentRunSucceededEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataDeploymentRunSucceeded(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookEnvironmentCreatedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataEnvironmentCreated(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookEnvironmentUpdatedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataEnvironmentUpdated(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookEnvironmentArchivedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataEnvironmentArchived(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookEnvironmentDeletedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataEnvironmentDeleted(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookMemoryStoreCreatedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataMemoryStoreCreated(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookMemoryStoreArchivedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataMemoryStoreArchived(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookMemoryStoreDeletedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataMemoryStoreDeleted(value); }
-      } catch (_) {}
-      try {
-        final value = BetaWebhookSessionBudgetReachedEventData.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebhookEventDataSessionBudgetReached(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaWebhookEventData>(json, [
+        () => BetaWebhookEventDataSessionCreated(BetaWebhookSessionCreatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionPending(BetaWebhookSessionPendingEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionRunning(BetaWebhookSessionRunningEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionIdled(BetaWebhookSessionIdledEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionRequiresAction(BetaWebhookSessionRequiresActionEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionArchived(BetaWebhookSessionArchivedEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionDeleted(BetaWebhookSessionDeletedEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionStatusRescheduled(BetaWebhookSessionStatusRescheduledEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionStatusRunStarted(BetaWebhookSessionStatusRunStartedEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionStatusIdled(BetaWebhookSessionStatusIdledEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionStatusTerminated(BetaWebhookSessionStatusTerminatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionThreadCreated(BetaWebhookSessionThreadCreatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionThreadIdled(BetaWebhookSessionThreadIdledEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionThreadTerminated(BetaWebhookSessionThreadTerminatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionOutcomeEvaluationEnded(
+          BetaWebhookSessionOutcomeEvaluationEndedEventData.fromJson(json)
+        ),
+        () => BetaWebhookEventDataVaultCreated(BetaWebhookVaultCreatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataVaultArchived(BetaWebhookVaultArchivedEventData.fromJson(json)),
+        () => BetaWebhookEventDataVaultDeleted(BetaWebhookVaultDeletedEventData.fromJson(json)),
+        () => BetaWebhookEventDataVaultCredentialCreated(BetaWebhookVaultCredentialCreatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataVaultCredentialArchived(BetaWebhookVaultCredentialArchivedEventData.fromJson(json)),
+        () => BetaWebhookEventDataVaultCredentialDeleted(BetaWebhookVaultCredentialDeletedEventData.fromJson(json)),
+        () => BetaWebhookEventDataVaultCredentialRefreshFailed(
+          BetaWebhookVaultCredentialRefreshFailedEventData.fromJson(json)
+        ),
+        () => BetaWebhookEventDataSessionUpdated(BetaWebhookSessionUpdatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataAgentCreated(BetaWebhookAgentCreatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataAgentArchived(BetaWebhookAgentArchivedEventData.fromJson(json)),
+        () => BetaWebhookEventDataAgentDeleted(BetaWebhookAgentDeletedEventData.fromJson(json)),
+        () => BetaWebhookEventDataDeploymentPaused(BetaWebhookDeploymentPausedEventData.fromJson(json)),
+        () => BetaWebhookEventDataDeploymentRunFailed(BetaWebhookDeploymentRunFailedEventData.fromJson(json)),
+        () => BetaWebhookEventDataDeploymentCreated(BetaWebhookDeploymentCreatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataDeploymentUpdated(BetaWebhookDeploymentUpdatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataDeploymentUnpaused(BetaWebhookDeploymentUnpausedEventData.fromJson(json)),
+        () => BetaWebhookEventDataAgentUpdated(BetaWebhookAgentUpdatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataDeploymentArchived(BetaWebhookDeploymentArchivedEventData.fromJson(json)),
+        () => BetaWebhookEventDataDeploymentRunStarted(BetaWebhookDeploymentRunStartedEventData.fromJson(json)),
+        () => BetaWebhookEventDataDeploymentDeleted(BetaWebhookDeploymentDeletedEventData.fromJson(json)),
+        () => BetaWebhookEventDataDeploymentRunSucceeded(BetaWebhookDeploymentRunSucceededEventData.fromJson(json)),
+        () => BetaWebhookEventDataEnvironmentCreated(BetaWebhookEnvironmentCreatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataEnvironmentUpdated(BetaWebhookEnvironmentUpdatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataEnvironmentArchived(BetaWebhookEnvironmentArchivedEventData.fromJson(json)),
+        () => BetaWebhookEventDataEnvironmentDeleted(BetaWebhookEnvironmentDeletedEventData.fromJson(json)),
+        () => BetaWebhookEventDataMemoryStoreCreated(BetaWebhookMemoryStoreCreatedEventData.fromJson(json)),
+        () => BetaWebhookEventDataMemoryStoreArchived(BetaWebhookMemoryStoreArchivedEventData.fromJson(json)),
+        () => BetaWebhookEventDataMemoryStoreDeleted(BetaWebhookMemoryStoreDeletedEventData.fromJson(json)),
+        () => BetaWebhookEventDataSessionBudgetReached(BetaWebhookSessionBudgetReachedEventData.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaWebhookEventDataSessionCreated(
-        BetaWebhookSessionCreatedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataSessionPending(
-        BetaWebhookSessionPendingEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataSessionRunning(
-        BetaWebhookSessionRunningEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataSessionIdled(BetaWebhookSessionIdledEventData.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataSessionRequiresAction(
-        BetaWebhookSessionRequiresActionEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataSessionArchived(
-        BetaWebhookSessionArchivedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataSessionDeleted(
-        BetaWebhookSessionDeletedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataSessionStatusRescheduled(
-        BetaWebhookSessionStatusRescheduledEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataSessionStatusRunStarted(
-        BetaWebhookSessionStatusRunStartedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataSessionStatusIdled(
-        BetaWebhookSessionStatusIdledEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataSessionStatusTerminated(
-        BetaWebhookSessionStatusTerminatedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataSessionThreadCreated(
-        BetaWebhookSessionThreadCreatedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataSessionThreadIdled(
-        BetaWebhookSessionThreadIdledEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataSessionThreadTerminated(
-        BetaWebhookSessionThreadTerminatedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataSessionOutcomeEvaluationEnded(
-        BetaWebhookSessionOutcomeEvaluationEndedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataVaultCreated(BetaWebhookVaultCreatedEventData.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataVaultArchived(
-        BetaWebhookVaultArchivedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataVaultDeleted(BetaWebhookVaultDeletedEventData.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataVaultCredentialCreated(
-        BetaWebhookVaultCredentialCreatedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataVaultCredentialArchived(
-        BetaWebhookVaultCredentialArchivedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataVaultCredentialDeleted(
-        BetaWebhookVaultCredentialDeletedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataVaultCredentialRefreshFailed(
-        BetaWebhookVaultCredentialRefreshFailedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataSessionUpdated(
-        BetaWebhookSessionUpdatedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataAgentCreated(BetaWebhookAgentCreatedEventData.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataAgentArchived(
-        BetaWebhookAgentArchivedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataAgentDeleted(BetaWebhookAgentDeletedEventData.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataDeploymentPaused(
-        BetaWebhookDeploymentPausedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataDeploymentRunFailed(
-        BetaWebhookDeploymentRunFailedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataDeploymentCreated(
-        BetaWebhookDeploymentCreatedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataDeploymentUpdated(
-        BetaWebhookDeploymentUpdatedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataDeploymentUnpaused(
-        BetaWebhookDeploymentUnpausedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataAgentUpdated(BetaWebhookAgentUpdatedEventData.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataDeploymentArchived(
-        BetaWebhookDeploymentArchivedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataDeploymentRunStarted(
-        BetaWebhookDeploymentRunStartedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataDeploymentDeleted(
-        BetaWebhookDeploymentDeletedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataDeploymentRunSucceeded(
-        BetaWebhookDeploymentRunSucceededEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataEnvironmentCreated(
-        BetaWebhookEnvironmentCreatedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataEnvironmentUpdated(
-        BetaWebhookEnvironmentUpdatedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataEnvironmentArchived(
-        BetaWebhookEnvironmentArchivedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataEnvironmentDeleted(
-        BetaWebhookEnvironmentDeletedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataMemoryStoreCreated(
-        BetaWebhookMemoryStoreCreatedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataMemoryStoreArchived(
-        BetaWebhookMemoryStoreArchivedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataMemoryStoreDeleted(
-        BetaWebhookMemoryStoreDeletedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaWebhookEventDataSessionBudgetReached(
-        BetaWebhookSessionBudgetReachedEventData.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "session.created",
@@ -618,5 +284,35 @@ final class BetaWebhookEventDataDeploymentRunFailed extends BetaWebhookEventData
 final class BetaWebhookEventDataDeploymentCreated extends BetaWebhookEventData {
   final BetaWebhookDeploymentCreatedEventData value;
   const BetaWebhookEventDataDeploymentCreated(this.value);
+  @override Object? toJson() => value.toJson();
+}
+
+final class BetaWebhookEventDataDeploymentUpdated extends BetaWebhookEventData {
+  final BetaWebhookDeploymentUpdatedEventData value;
+  const BetaWebhookEventDataDeploymentUpdated(this.value);
+  @override Object? toJson() => value.toJson();
+}
+
+final class BetaWebhookEventDataDeploymentUnpaused extends BetaWebhookEventData {
+  final BetaWebhookDeploymentUnpausedEventData value;
+  const BetaWebhookEventDataDeploymentUnpaused(this.value);
+  @override Object? toJson() => value.toJson();
+}
+
+final class BetaWebhookEventDataAgentUpdated extends BetaWebhookEventData {
+  final BetaWebhookAgentUpdatedEventData value;
+  const BetaWebhookEventDataAgentUpdated(this.value);
+  @override Object? toJson() => value.toJson();
+}
+
+final class BetaWebhookEventDataDeploymentArchived extends BetaWebhookEventData {
+  final BetaWebhookDeploymentArchivedEventData value;
+  const BetaWebhookEventDataDeploymentArchived(this.value);
+  @override Object? toJson() => value.toJson();
+}
+
+final class BetaWebhookEventDataDeploymentRunStarted extends BetaWebhookEventData {
+  final BetaWebhookDeploymentRunStartedEventData value;
+  const BetaWebhookEventDataDeploymentRunStarted(this.value);
   @override Object? toJson() => value.toJson();
 }

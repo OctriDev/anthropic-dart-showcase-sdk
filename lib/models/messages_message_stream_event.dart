@@ -3,48 +3,20 @@
 
 part of 'messages.dart';
 
-// messages domain models
 sealed class MessageStreamEvent extends SdkUnion {
   const MessageStreamEvent();
   factory MessageStreamEvent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = MessageStartEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageStreamEventStart(value); }
-      } catch (_) {}
-      try {
-        final value = MessageDeltaEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageStreamEventDelta(value); }
-      } catch (_) {}
-      try {
-        final value = MessageStopEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageStreamEventStop(value); }
-      } catch (_) {}
-      try {
-        final value = ContentBlockStartEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageStreamEventContentBlockStart(value); }
-      } catch (_) {}
-      try {
-        final value = ContentBlockDeltaEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageStreamEventContentBlockDelta(value); }
-      } catch (_) {}
-      try {
-        final value = ContentBlockStopEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageStreamEventContentBlockStop(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<MessageStreamEvent>(json, [
+        () => MessageStreamEventStart(MessageStartEvent.fromJson(json)),
+        () => MessageStreamEventDelta(MessageDeltaEvent.fromJson(json)),
+        () => MessageStreamEventStop(MessageStopEvent.fromJson(json)),
+        () => MessageStreamEventContentBlockStart(ContentBlockStartEvent.fromJson(json)),
+        () => MessageStreamEventContentBlockDelta(ContentBlockDeltaEvent.fromJson(json)),
+        () => MessageStreamEventContentBlockStop(ContentBlockStopEvent.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return MessageStreamEventStart(MessageStartEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return MessageStreamEventDelta(MessageDeltaEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return MessageStreamEventStop(MessageStopEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return MessageStreamEventContentBlockStart(ContentBlockStartEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return MessageStreamEventContentBlockDelta(ContentBlockDeltaEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return MessageStreamEventContentBlockStop(ContentBlockStopEvent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "content_block_delta",

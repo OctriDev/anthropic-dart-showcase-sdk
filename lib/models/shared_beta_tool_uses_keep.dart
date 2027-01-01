@@ -3,12 +3,8 @@
 
 part of 'shared_beta_tool.dart';
 
-// shared_beta_tool domain models
-/// Typed representation of the `BetaToolUsesKeep` API schema.
 class BetaToolUsesKeep implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaToolUsesKeepType type;
-  /// Required `integer` value serialized in the `value` wire field.
   final int value;
 
   const BetaToolUsesKeep({required this.type, required this.value});

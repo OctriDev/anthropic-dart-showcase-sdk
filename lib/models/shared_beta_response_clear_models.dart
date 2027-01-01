@@ -3,8 +3,6 @@
 
 part of 'shared_beta_response_clear.dart';
 
-// shared_beta_response_clear domain models
-/// Typed representation of the `BetaResponseClearThinking20251015Edit` API schema.
 class BetaResponseClearThinking20251015Edit implements SdkJsonModel {
   /// Number of input tokens cleared by this edit.
   final int clearedInputTokens;
@@ -59,7 +57,6 @@ class BetaResponseClearThinking20251015Edit implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaResponseClearToolUses20250919Edit` API schema.
 class BetaResponseClearToolUses20250919Edit implements SdkJsonModel {
   /// Number of input tokens cleared by this edit.
   final int clearedInputTokens;

@@ -3,12 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
-/// Typed representation of the `BetaManagedAgentsErrorResponse` API schema.
 class BetaManagedAgentsErrorResponse implements SdkJsonModel {
   /// Always "error" for error responses
   final BetaManagedAgentsErrorResponseType type;
-  /// Required API value serialized in the `error` wire field.
   final BetaManagedAgentsError error;
 
   const BetaManagedAgentsErrorResponse({required this.type, required this.error});

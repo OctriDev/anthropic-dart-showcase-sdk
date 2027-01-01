@@ -3,7 +3,6 @@
 
 part of 'memories_beta_true.dart';
 
-// memories_beta_true domain models
 /// Request parameters for Create a memory. The path must be unoccupied: if a memory already exists at the path, or the
 /// path is an ancestor or descendant of an existing memory's path, the request returns `memory_path_conflict_error`
 /// (HTTP 409). Create never overwrites; to modify an existing memory, use Update a memory.
@@ -83,27 +82,12 @@ sealed class BetaManagedAgentsMemoryListItem extends SdkUnion {
   const BetaManagedAgentsMemoryListItem();
   factory BetaManagedAgentsMemoryListItem.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsMemory.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsMemoryListItemBetaManagedAgentsMemory(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsMemoryPrefix.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsMemoryListItemPrefix(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsMemoryListItem>(json, [
+        () => BetaManagedAgentsMemoryListItemBetaManagedAgentsMemory(BetaManagedAgentsMemory.fromJson(json)),
+        () => BetaManagedAgentsMemoryListItemPrefix(BetaManagedAgentsMemoryPrefix.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsMemoryListItemBetaManagedAgentsMemory(
-        BetaManagedAgentsMemory.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsMemoryListItemPrefix(
-        BetaManagedAgentsMemoryPrefix.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "memory",
@@ -141,7 +125,6 @@ final class UnknownBetaManagedAgentsMemoryListItem extends BetaManagedAgentsMemo
 /// no ID and no lifecycle. Each prefix counts toward the page `limit` and interleaves with `memory` items in path
 /// order.
 class BetaManagedAgentsMemoryPrefix implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMemoryPrefixType type;
   /// The rolled-up path prefix, including a trailing `/` (e.g. `/projects/foo/`). Pass this value as `path_prefix` on a
   /// subsequent list call to drill into the directory.

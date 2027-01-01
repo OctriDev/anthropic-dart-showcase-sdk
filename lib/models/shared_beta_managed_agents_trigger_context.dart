@@ -3,30 +3,16 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsTriggerContext extends SdkUnion {
   const BetaManagedAgentsTriggerContext();
   factory BetaManagedAgentsTriggerContext.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsScheduleTriggerContext.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsTriggerContextSchedule(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsManualTriggerContext.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsTriggerContextManual(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsTriggerContext>(json, [
+        () => BetaManagedAgentsTriggerContextSchedule(BetaManagedAgentsScheduleTriggerContext.fromJson(json)),
+        () => BetaManagedAgentsTriggerContextManual(BetaManagedAgentsManualTriggerContext.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsTriggerContextSchedule(
-        BetaManagedAgentsScheduleTriggerContext.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsTriggerContextManual(
-        BetaManagedAgentsManualTriggerContext.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {"schedule", "manual"}.contains(json["type"])
     ) {

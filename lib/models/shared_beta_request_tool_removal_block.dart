@@ -3,7 +3,6 @@
 
 part of 'shared_beta_request_tool.dart';
 
-// shared_beta_request_tool domain models
 sealed class BetaRequestToolRemovalBlockCacheControl extends SdkUnion {
   const BetaRequestToolRemovalBlockCacheControl();
   factory BetaRequestToolRemovalBlockCacheControl.fromJson(Object? json) {
@@ -40,9 +39,7 @@ final class UnknownBetaRequestToolRemovalBlockCacheControl extends BetaRequestTo
 class BetaRequestToolRemovalBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
-  /// Required API value serialized in the `tool` wire field.
   final BetaRequestToolRemovalBlockTool tool;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestToolRemovalBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

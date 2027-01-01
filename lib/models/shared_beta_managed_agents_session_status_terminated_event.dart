@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Indicates the session has terminated, either due to an error or completion.
 class BetaManagedAgentsSessionStatusTerminatedEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionStatusTerminatedEventType type;
   /// Unique identifier for this event.
   final String id;

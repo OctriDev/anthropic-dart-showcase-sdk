@@ -3,10 +3,7 @@
 
 part of 'rbac_roles_beta_true.dart';
 
-// rbac_roles_beta_true domain models
-/// Typed representation of the `BetaRbacRoleList` API schema.
 class BetaRbacRoleList implements SdkJsonModel {
-  /// Required array value serialized in the `data` wire field.
   final List<BetaRbacRole> data;
   /// Indicates whether there are more results beyond this page.
   final bool hasMore;

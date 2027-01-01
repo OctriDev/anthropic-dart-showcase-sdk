@@ -3,7 +3,6 @@
 
 part of 'shared_beta_tool.dart';
 
-// shared_beta_tool domain models
 sealed class BetaToolSearchToolRegex20251119CacheControl extends SdkUnion {
   const BetaToolSearchToolRegex20251119CacheControl();
   factory BetaToolSearchToolRegex20251119CacheControl.fromJson(Object? json) {
@@ -33,9 +32,7 @@ final class UnknownBetaToolSearchToolRegex20251119CacheControl extends BetaToolS
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaToolSearchToolRegex_20251119` API schema.
 class BetaToolSearchToolRegex20251119 implements SdkJsonModel {
-  /// Optional array value serialized in the `allowed_callers` wire field.
   final List<BetaAllowedCaller>? allowedCallers;
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
@@ -47,7 +44,6 @@ class BetaToolSearchToolRegex20251119 implements SdkJsonModel {
   final BetaToolSearchToolRegex20251119Name name;
   /// When true, guarantees schema validation on tool names and inputs
   final bool? strict;
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaToolSearchToolRegex20251119Type type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

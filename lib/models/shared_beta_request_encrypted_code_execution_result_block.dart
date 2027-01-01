@@ -3,18 +3,12 @@
 
 part of 'shared_beta_request.dart';
 
-// shared_beta_request domain models
 /// Code execution result with encrypted stdout for PFC + web_search results.
 class BetaRequestEncryptedCodeExecutionResultBlock implements SdkJsonModel {
-  /// Required array value serialized in the `content` wire field.
   final List<BetaRequestCodeExecutionOutputBlock> content;
-  /// Required `string` value serialized in the `encrypted_stdout` wire field.
   final String encryptedStdout;
-  /// Required `integer` value serialized in the `return_code` wire field.
   final int returnCode;
-  /// Required `string` value serialized in the `stderr` wire field.
   final String stderr;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestEncryptedCodeExecutionResultBlockType type;
 
   const BetaRequestEncryptedCodeExecutionResultBlock({

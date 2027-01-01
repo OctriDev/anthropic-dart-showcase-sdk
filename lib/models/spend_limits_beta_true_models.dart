@@ -3,14 +3,11 @@
 
 part of 'spend_limits_beta_true.dart';
 
-// spend_limits_beta_true domain models
-/// Typed representation of the `BetaSetSpendLimitParams` API schema.
 class BetaSetSpendLimitParams implements SdkJsonModel {
   /// Limit amount as a non-negative integer decimal string in the minor unit of the organization's billing currency
   /// (cents for USD): "50000" is $500.00. `null` sets an explicit no-limit override for this scope and `period` only —
   /// each period resolves independently, so caps for other periods still apply.
   final String? amount;
-  /// Optional enumerated value serialized in the `period` wire field.
   final BetaSetSpendLimitParamsPeriod? period;
   /// Scope selecting a single member of the organization.
   final BetaUserScope scope;

@@ -3,7 +3,6 @@
 
 part of 'credentials.dart';
 
-// credentials domain models
 sealed class BetaManagedAgentsUpdateCredentialRequestBodyDisplayName extends SdkUnion {
   const BetaManagedAgentsUpdateCredentialRequestBodyDisplayName();
   factory BetaManagedAgentsUpdateCredentialRequestBodyDisplayName.fromJson(Object? json) {
@@ -19,7 +18,6 @@ final class BetaManagedAgentsUpdateCredentialRequestBodyDisplayNameString
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaManagedAgentsUpdateCredentialRequestBody` API schema.
 class BetaManagedAgentsUpdateCredentialRequestBody implements SdkJsonModel {
   /// Updated human-readable name for the credential. 1-255 characters.
   final String? displayName;

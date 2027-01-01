@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// The kind of mutation a `memory_version` records. Every non-no-op mutation to a memory appends exactly one version
 /// row with one of these values.
 final class BetaManagedAgentsMemoryVersionOperation {

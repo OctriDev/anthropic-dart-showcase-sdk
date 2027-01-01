@@ -120,8 +120,6 @@ Future<BetaAnalyticsUsersResponse>
       .data;
 }
 
-
-
 /// Get per-user activity for a given day, with cursor-based pagination. Returns activity metrics for each user in the
 /// organization, sorted by email address. Use `group_by[]` for per-RBAC-group aggregates, or `filter[]` to scope
 /// results to specific members, groups, or a chat project. Available to organizations on a Claude Enterprise plan.

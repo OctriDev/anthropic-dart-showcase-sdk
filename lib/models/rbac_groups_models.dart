@@ -3,8 +3,6 @@
 
 part of 'rbac_groups.dart';
 
-// rbac_groups domain models
-/// Typed representation of the `BetaDeleteRbacGroupResponse` API schema.
 class BetaDeleteRbacGroupResponse implements SdkJsonModel {
   /// ID of the RBAC Group.
   final String id;
@@ -53,7 +51,6 @@ final class BetaUpdateRbacGroupParamsNameString extends BetaUpdateRbacGroupParam
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaUpdateRbacGroupParams` API schema.
 class BetaUpdateRbacGroupParams implements SdkJsonModel {
   /// Name of the RBAC Group. Not uniqueness-enforced.
   final String? name;

@@ -3,7 +3,6 @@
 
 part of 'shared_beta_cloud.dart';
 
-// shared_beta_cloud domain models
 /// `cloud` environment configuration.
 class BetaCloudConfig implements SdkJsonModel {
   /// Network configuration policy.
@@ -55,23 +54,12 @@ sealed class BetaCloudConfigNetworking extends SdkUnion {
   const BetaCloudConfigNetworking();
   factory BetaCloudConfigNetworking.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaUnrestrictedNetwork.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaCloudConfigNetworkingUnrestrictedNetwork(value); }
-      } catch (_) {}
-      try {
-        final value = BetaLimitedNetwork.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaCloudConfigNetworkingLimitedNetwork(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaCloudConfigNetworking>(json, [
+        () => BetaCloudConfigNetworkingUnrestrictedNetwork(BetaUnrestrictedNetwork.fromJson(json)),
+        () => BetaCloudConfigNetworkingLimitedNetwork(BetaLimitedNetwork.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaCloudConfigNetworkingUnrestrictedNetwork(
-        BetaUnrestrictedNetwork.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCloudConfigNetworkingLimitedNetwork(BetaLimitedNetwork.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "limited",
@@ -162,27 +150,12 @@ sealed class BetaCloudConfigParamsNetworking extends SdkUnion {
   const BetaCloudConfigParamsNetworking();
   factory BetaCloudConfigParamsNetworking.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaUnrestrictedNetwork.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaCloudConfigParamsNetworkingUnrestrictedNetwork(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaLimitedNetworkParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaCloudConfigParamsNetworkingLimitedNetwork(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaCloudConfigParamsNetworking>(json, [
+        () => BetaCloudConfigParamsNetworkingUnrestrictedNetwork(BetaUnrestrictedNetwork.fromJson(json)),
+        () => BetaCloudConfigParamsNetworkingLimitedNetwork(BetaLimitedNetworkParams.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaCloudConfigParamsNetworkingUnrestrictedNetwork(
-        BetaUnrestrictedNetwork.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaCloudConfigParamsNetworkingLimitedNetwork(
-        BetaLimitedNetworkParams.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "limited",

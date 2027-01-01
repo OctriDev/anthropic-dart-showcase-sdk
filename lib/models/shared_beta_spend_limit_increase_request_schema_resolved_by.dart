@@ -3,34 +3,18 @@
 
 part of 'shared_beta_spend.dart';
 
-// shared_beta_spend domain models
 sealed class BetaSpendLimitIncreaseRequestSchemaResolvedBy extends SdkUnion {
   const BetaSpendLimitIncreaseRequestSchemaResolvedBy();
   factory BetaSpendLimitIncreaseRequestSchemaResolvedBy.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaUserActorSchema.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaSpendLimitIncreaseRequestSchemaResolvedByUserActor(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaScopedApiKeyActorSchema.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaSpendLimitIncreaseRequestSchemaResolvedByScopedApiKeyActor(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaSpendLimitIncreaseRequestSchemaResolvedBy>(json, [
+        () => BetaSpendLimitIncreaseRequestSchemaResolvedByUserActor(BetaUserActorSchema.fromJson(json)),
+        () => BetaSpendLimitIncreaseRequestSchemaResolvedByScopedApiKeyActor(
+          BetaScopedApiKeyActorSchema.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaSpendLimitIncreaseRequestSchemaResolvedByUserActor(
-        BetaUserActorSchema.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaSpendLimitIncreaseRequestSchemaResolvedByScopedApiKeyActor(
-        BetaScopedApiKeyActorSchema.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "scoped_api_key_actor",

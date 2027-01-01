@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A scheduled fire recorded a failed run whose error auto-pauses the deployment.
 class BetaManagedAgentsErrorDeploymentPausedReason implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsErrorDeploymentPausedReasonType type;
   /// The failed run's error.
   final BetaManagedAgentsDeploymentPausedReasonError error;

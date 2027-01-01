@@ -3,12 +3,10 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A custom tool that is executed by the API client rather than the agent. When the agent calls this tool, an
 /// `agent.custom_tool_use` event is emitted and the session goes idle, waiting for the client to provide the result via
 /// a `user.custom_tool_result` event.
 class BetaManagedAgentsCustomToolParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsCustomToolParamsType type;
   /// Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
   final String name;

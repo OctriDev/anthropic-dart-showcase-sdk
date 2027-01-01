@@ -49,7 +49,6 @@ Future<BetaExternalKey> createBetaOrganizationsExternalKeys(ClientConfig config,
       .data;
 }
 
-
 /// List external key configs in the caller's organization. Results are ordered by creation time (newest first). Use the
 /// `next_page` cursor from the response to fetch subsequent pages.
 ///
@@ -88,8 +87,6 @@ Future<BetaExternalKeyListResponse> listBetaOrganizationsExternalKeys(ClientConf
           }))
       .data;
 }
-
-
 
 /// List external key configs in the caller's organization. Results are ordered by creation time (newest first). Use the
 /// `next_page` cursor from the response to fetch subsequent pages.
@@ -135,7 +132,6 @@ Stream<SdkPage<BetaExternalKeyListResponse, BetaExternalKey>> listBetaOrganizati
   }
 }
 
-
 /// Retrieve a single external key config in the caller's organization by ID.
 ///
 /// [externalKeyId] ID of the External Key.
@@ -145,7 +141,7 @@ Future<BetaExternalKey> retrieveBetaOrganizationsExternalKeys(ClientConfig confi
 
   return (await sdkRequest<BetaExternalKey>('GET',
           '/v1/organizations/external_keys'
-'/${SdkUtils.pathSegment('external_key_id', externalKeyId)}?beta=true',
+              '/${SdkUtils.pathSegment('external_key_id', externalKeyId)}?beta=true',
           config: config,
           operationId: 'retrieveBetaOrganizationsExternalKeys',
           fromJsonRaw: (value) => BetaExternalKey.fromJson(value as Map<String, dynamic>),
@@ -171,7 +167,6 @@ Future<BetaExternalKey> retrieveBetaOrganizationsExternalKeys(ClientConfig confi
       .data;
 }
 
-
 /// Partially update an external key config. Omitted fields are left unchanged. `display_name` is always editable. `geo`
 /// and `provider_config` cannot be changed once any workspace references this config, because previously encrypted data
 /// requires the original key identity to decrypt.
@@ -190,7 +185,7 @@ Future<BetaExternalKey> updateBetaOrganizationsExternalKeys(ClientConfig config,
 
   return (await sdkRequest<BetaExternalKey>('POST',
           '/v1/organizations/external_keys'
-'/${SdkUtils.pathSegment('external_key_id', externalKeyId)}?beta=true',
+              '/${SdkUtils.pathSegment('external_key_id', externalKeyId)}?beta=true',
           config: config,
           body: {
             'display_name': SdkUtils.optional(displayName),
@@ -221,7 +216,6 @@ Future<BetaExternalKey> updateBetaOrganizationsExternalKeys(ClientConfig config,
       .data;
 }
 
-
 /// Delete an external key config. The request is rejected if any workspace still references this config.
 ///
 /// [externalKeyId] ID of the External Key.
@@ -231,7 +225,7 @@ Future<BetaDeleteExternalKeyResponse> deleteBetaOrganizationsExternalKeys(Client
 
   return (await sdkRequest<BetaDeleteExternalKeyResponse>('DELETE',
           '/v1/organizations/external_keys'
-'/${SdkUtils.pathSegment('external_key_id', externalKeyId)}?beta=true',
+              '/${SdkUtils.pathSegment('external_key_id', externalKeyId)}?beta=true',
           config: config,
           operationId: 'deleteBetaOrganizationsExternalKeys',
           fromJsonRaw: (value) => BetaDeleteExternalKeyResponse.fromJson(value as Map<String, dynamic>),
@@ -257,7 +251,6 @@ Future<BetaDeleteExternalKeyResponse> deleteBetaOrganizationsExternalKeys(Client
       .data;
 }
 
-
 /// Validate an external key config against the customer's KMS. Anthropic performs an encrypt/decrypt roundtrip against
 /// the configured KMS key and waits up to 30 seconds for the result. The response status is `success` if the roundtrip
 /// succeeded, or `failure` with an error message if it failed or timed out.
@@ -269,8 +262,8 @@ Future<BetaValidateExternalKeyResponse> validateBetaOrganizationsExternalKeys(Cl
 
   return (await sdkRequest<BetaValidateExternalKeyResponse>('POST',
           '/v1/organizations/external_keys'
-'/${SdkUtils.pathSegment('external_key_id', externalKeyId)}'
-'/validate?beta=true',
+              '/${SdkUtils.pathSegment('external_key_id', externalKeyId)}'
+              '/validate?beta=true',
           config: config,
           operationId: 'validateBetaOrganizationsExternalKeys',
           fromJsonRaw: (value) => BetaValidateExternalKeyResponse.fromJson(value as Map<String, dynamic>),

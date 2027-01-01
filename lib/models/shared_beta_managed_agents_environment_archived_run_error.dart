@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// The deployment's environment was archived.
 class BetaManagedAgentsEnvironmentArchivedRunError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsEnvironmentArchivedRunErrorType type;
   /// Human-readable error description.
   final String message;

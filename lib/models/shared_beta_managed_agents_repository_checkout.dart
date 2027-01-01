@@ -3,30 +3,16 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsRepositoryCheckout extends SdkUnion {
   const BetaManagedAgentsRepositoryCheckout();
   factory BetaManagedAgentsRepositoryCheckout.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsBranchCheckout.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRepositoryCheckoutBranch(value); }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsCommitCheckout.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaManagedAgentsRepositoryCheckoutCommit(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsRepositoryCheckout>(json, [
+        () => BetaManagedAgentsRepositoryCheckoutBranch(BetaManagedAgentsBranchCheckout.fromJson(json)),
+        () => BetaManagedAgentsRepositoryCheckoutCommit(BetaManagedAgentsCommitCheckout.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsRepositoryCheckoutBranch(
-        BetaManagedAgentsBranchCheckout.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsRepositoryCheckoutCommit(
-        BetaManagedAgentsCommitCheckout.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (json is Map<String, dynamic> && json["type"] is String && !const {"branch", "commit"}.contains(json["type"])) {
       return UnknownBetaManagedAgentsRepositoryCheckout(json);
     }

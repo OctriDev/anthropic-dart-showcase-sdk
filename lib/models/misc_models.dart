@@ -3,8 +3,6 @@
 
 part of 'misc.dart';
 
-// misc domain models
-/// Typed representation of the `ErrorType` API schema.
 final class ErrorType {
 
   final String value;

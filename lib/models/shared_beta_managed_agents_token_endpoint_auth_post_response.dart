@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Token endpoint uses POST body authentication with client credentials.
 class BetaManagedAgentsTokenEndpointAuthPostResponse implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsTokenEndpointAuthPostResponseType type;
 
   const BetaManagedAgentsTokenEndpointAuthPostResponse({required this.type});

@@ -3,7 +3,6 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
 /// Per-message output configuration on a role:"system" input message.
 /// Fields here apply per-turn; ``format`` remains top-level only. An
 /// empty ``{}`` is accepted on a message that carries content; a message

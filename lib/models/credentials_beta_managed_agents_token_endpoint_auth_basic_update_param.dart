@@ -3,7 +3,6 @@
 
 part of 'credentials.dart';
 
-// credentials domain models
 sealed class BetaManagedAgentsTokenEndpointAuthBasicUpdateParamClientSecret extends SdkUnion {
   const BetaManagedAgentsTokenEndpointAuthBasicUpdateParamClientSecret();
   factory BetaManagedAgentsTokenEndpointAuthBasicUpdateParamClientSecret.fromJson(Object? json) {
@@ -21,7 +20,6 @@ final class BetaManagedAgentsTokenEndpointAuthBasicUpdateParamClientSecretString
 
 /// Updated HTTP Basic authentication parameters for the token endpoint.
 class BetaManagedAgentsTokenEndpointAuthBasicUpdateParam implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType type;
   /// Updated OAuth client secret.
   final String? clientSecret;

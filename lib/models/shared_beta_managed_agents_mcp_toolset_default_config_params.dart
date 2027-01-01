@@ -3,7 +3,6 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Default configuration for all tools from an MCP server.
 class BetaManagedAgentsMCPToolsetDefaultConfigParams implements SdkJsonModel {
   /// Whether tools are enabled by default. Defaults to true if not specified.

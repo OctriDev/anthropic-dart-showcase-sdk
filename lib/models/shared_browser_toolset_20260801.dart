@@ -3,7 +3,6 @@
 
 part of 'shared_browser.dart';
 
-// shared_browser domain models
 sealed class BrowserToolset20260801CacheControl extends SdkUnion {
   const BrowserToolset20260801CacheControl();
   factory BrowserToolset20260801CacheControl.fromJson(Object? json) {
@@ -41,7 +40,6 @@ class BrowserToolset20260801 implements SdkJsonModel {
   /// Sparse per-member overrides, keyed by member name. Absent, null, and {} are equivalent; a member's defaults apply
   /// wherever its key is absent.
   final BrowserToolsetConfigs? configs;
-  /// Required `string` value serialized in the `type` wire field.
   final BrowserToolset20260801Type type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

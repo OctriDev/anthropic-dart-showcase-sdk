@@ -3,7 +3,6 @@
 
 part of 'users_beta_true.dart';
 
-// users_beta_true domain models
 /// Accepted/rejected counts for a single Claude Code tool type.
 class BetaAnalyticsToolActionCounts implements SdkJsonModel {
   /// Number of tool proposals accepted

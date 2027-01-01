@@ -3,8 +3,6 @@
 
 part of 'shared_beta_message.dart';
 
-// shared_beta_message domain models
-/// Typed representation of the `BetaMessage` API schema.
 class BetaMessage implements SdkJsonModel {
   /// Unique object identifier.
   /// The format and length of IDs may change over time.

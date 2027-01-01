@@ -3,7 +3,6 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
 /// Indicates whether a capability is supported.
 class BetaCapabilitySupport implements SdkJsonModel {
   /// Whether this capability is supported by the model.

@@ -3,16 +3,10 @@
 
 part of 'shared_beta_response_web.dart';
 
-// shared_beta_response_web domain models
-/// Typed representation of the `BetaResponseWebFetchToolResultBlock` API schema.
 class BetaResponseWebFetchToolResultBlock implements SdkJsonModel {
-  /// Optional API value serialized in the `caller` wire field.
   final BetaResponseWebFetchToolResultBlockCaller? caller;
-  /// Required API value serialized in the `content` wire field.
   final BetaResponseWebFetchToolResultBlockContent content;
-  /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseWebFetchToolResultBlockType type;
 
   const BetaResponseWebFetchToolResultBlock({

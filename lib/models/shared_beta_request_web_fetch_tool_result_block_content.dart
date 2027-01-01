@@ -3,32 +3,18 @@
 
 part of 'shared_beta_request_web.dart';
 
-// shared_beta_request_web domain models
 sealed class BetaRequestWebFetchToolResultBlockContent extends SdkUnion {
   const BetaRequestWebFetchToolResultBlockContent();
   factory BetaRequestWebFetchToolResultBlockContent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaRequestWebFetchToolResultError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestWebFetchToolResultBlockContentError(value); }
-      } catch (_) {}
-      try {
-        final value = BetaRequestWebFetchResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaRequestWebFetchToolResultBlockContentBetaRequestWebFetchResultBlock(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaRequestWebFetchToolResultBlockContent>(json, [
+        () => BetaRequestWebFetchToolResultBlockContentError(BetaRequestWebFetchToolResultError.fromJson(json)),
+        () => BetaRequestWebFetchToolResultBlockContentBetaRequestWebFetchResultBlock(
+          BetaRequestWebFetchResultBlock.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaRequestWebFetchToolResultBlockContentError(
-        BetaRequestWebFetchToolResultError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaRequestWebFetchToolResultBlockContentBetaRequestWebFetchResultBlock(
-        BetaRequestWebFetchResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "web_fetch_tool_result_error",

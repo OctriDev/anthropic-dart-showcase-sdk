@@ -3,7 +3,6 @@
 
 part of 'shared_beta_thinking.dart';
 
-// shared_beta_thinking domain models
 /// Supported thinking type configurations.
 class BetaThinkingTypes implements SdkJsonModel {
   /// Whether the model supports thinking with type 'adaptive' (auto).

@@ -17,7 +17,7 @@ Future<BetaSpendLimitIncreaseRequestSchema>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaSpendLimitIncreaseRequestSchema>('GET',
           '/v1/organizations/spend_limit_increase_requests'
-'/${SdkUtils.pathSegment('spend_limit_increase_request_id', spendLimitIncreaseRequestId)}?beta=true',
+              '/${SdkUtils.pathSegment('spend_limit_increase_request_id', spendLimitIncreaseRequestId)}?beta=true',
           config: config,
           operationId: 'retrieveBetaOrganizationsSpendLimitIncreaseRequests',
           fromJsonRaw: (value) => BetaSpendLimitIncreaseRequestSchema.fromJson(value as Map<String, dynamic>),
@@ -43,7 +43,6 @@ Future<BetaSpendLimitIncreaseRequestSchema>
       .data;
 }
 
-
 /// Denies a pending spend limit increase request and records the request as denied. Denying an already-denied request
 /// is idempotent, while denying an approved request is rejected; the requester is emailed unless
 /// `suppress_notification` is set.
@@ -52,8 +51,6 @@ Future<BetaSpendLimitIncreaseRequestSchema>
 /// Anthropic emails the requester unless `suppress_notification` is set.
 ///
 /// [spendLimitIncreaseRequestId] ID of the spend limit increase request.
-/// [suppressNotification] Optional `boolean` value serialized in the
-///   `suppress_notification` wire field.
 Future<BetaSpendLimitIncreaseRequestSchema>
     denyBetaOrganizationsSpendLimitIncreaseRequests(ClientConfig config,
         {required String spendLimitIncreaseRequestId,
@@ -61,8 +58,8 @@ Future<BetaSpendLimitIncreaseRequestSchema>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaSpendLimitIncreaseRequestSchema>('POST',
           '/v1/organizations/spend_limit_increase_requests'
-'/${SdkUtils.pathSegment('spend_limit_increase_request_id', spendLimitIncreaseRequestId)}'
-'/deny?beta=true',
+              '/${SdkUtils.pathSegment('spend_limit_increase_request_id', spendLimitIncreaseRequestId)}'
+              '/deny?beta=true',
           config: config,
           body: {
             'suppress_notification': SdkUtils.optional(suppressNotification)
@@ -91,7 +88,6 @@ Future<BetaSpendLimitIncreaseRequestSchema>
       .data;
 }
 
-
 /// Approves a pending spend limit increase request and creates a per-user spend limit for the requester. Supply
 /// `amount` as a non-negative integer decimal string in minor units; `period` defaults to the period the member was
 /// blocked on, and the requester is emailed unless `suppress_notification` is set.
@@ -103,9 +99,6 @@ Future<BetaSpendLimitIncreaseRequestSchema>
 /// [spendLimitIncreaseRequestId] ID of the spend limit increase request.
 /// [amount] New per-user spend limit as a non-negative integer decimal string
 ///   (minor units).
-/// [period] Optional API value serialized in the `period` wire field.
-/// [suppressNotification] Optional `boolean` value serialized in the
-///   `suppress_notification` wire field.
 Future<BetaApproveSpendLimitIncreaseRequestResponse>
     approveBetaOrganizationsSpendLimitIncreaseRequests(ClientConfig config,
         {required String spendLimitIncreaseRequestId,
@@ -115,8 +108,8 @@ Future<BetaApproveSpendLimitIncreaseRequestResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaApproveSpendLimitIncreaseRequestResponse>('POST',
           '/v1/organizations/spend_limit_increase_requests'
-'/${SdkUtils.pathSegment('spend_limit_increase_request_id', spendLimitIncreaseRequestId)}'
-'/approve?beta=true',
+              '/${SdkUtils.pathSegment('spend_limit_increase_request_id', spendLimitIncreaseRequestId)}'
+              '/approve?beta=true',
           config: config,
           body: {
             'amount': amount,
@@ -146,7 +139,6 @@ Future<BetaApproveSpendLimitIncreaseRequestResponse>
           }))
       .data;
 }
-
 
 /// Lists spend limit increase requests, ordered from most recent to oldest. Filter by request status or requester, and
 /// use the `page` cursor from a previous response to continue through the results; pending requests include a live
@@ -201,8 +193,6 @@ Future<BetaSpendLimitIncreaseRequestListResponse>
           }))
       .data;
 }
-
-
 
 /// Lists spend limit increase requests, ordered from most recent to oldest. Filter by request status or requester, and
 /// use the `page` cursor from a previous response to continue through the results; pending requests include a live

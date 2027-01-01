@@ -3,7 +3,6 @@
 
 part of 'shared_beta_browser.dart';
 
-// shared_beta_browser domain models
 sealed class BetaBrowserStateChangeDownloadCompletedPath extends SdkUnion {
   const BetaBrowserStateChangeDownloadCompletedPath();
   factory BetaBrowserStateChangeDownloadCompletedPath.fromJson(Object? json) {
@@ -45,7 +44,6 @@ class BetaBrowserStateChangeDownloadCompleted implements SdkJsonModel {
   final String? path;
   /// The completed download's size.
   final int? sizeBytes;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaBrowserStateChangeDownloadCompletedType type;
   /// The final post-redirect URL the download was served from.
   final String url;

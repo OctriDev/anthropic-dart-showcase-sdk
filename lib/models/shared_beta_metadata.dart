@@ -3,7 +3,6 @@
 
 part of 'shared_beta.dart';
 
-// shared_beta domain models
 sealed class BetaMetadataUserId extends SdkUnion {
   const BetaMetadataUserId();
   factory BetaMetadataUserId.fromJson(Object? json) {
@@ -18,7 +17,6 @@ final class BetaMetadataUserIdString extends BetaMetadataUserId {
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaMetadata` API schema.
 class BetaMetadata implements SdkJsonModel {
   /// An external identifier for the user who is associated with the request.
   /// This should be a uuid, hash value, or other opaque identifier. Anthropic may use this id to help detect abuse. Do

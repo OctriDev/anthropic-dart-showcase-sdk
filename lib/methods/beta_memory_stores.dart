@@ -74,7 +74,6 @@ Future<BetaManagedAgentsCreateMemoryStoreResponse>
       .data;
 }
 
-
 /// Lists memory stores, ordered from newest to oldest. Use the creation-time filters to narrow the results, and set
 /// `include_archived` to include archived stores. Pass `next_page` from the response as `page` to retrieve subsequent
 /// results.
@@ -148,8 +147,6 @@ Future<BetaManagedAgentsListMemoryStoresResponse>
           }))
       .data;
 }
-
-
 
 /// Lists memory stores, ordered from newest to oldest. Use the creation-time filters to narrow the results, and set
 /// `include_archived` to include archived stores. Pass `next_page` from the response as `page` to retrieve subsequent
@@ -238,7 +235,6 @@ Stream<SdkPage<BetaManagedAgentsListMemoryStoresResponse, BetaManagedAgentsMemor
   }
 }
 
-
 /// Retrieves a memory store, including stores that have been archived. Use `memory_store_id` to identify the store and,
 /// when your credential can access multiple Workspaces, send `anthropic-workspace-id` to select the matching Workspace.
 ///
@@ -256,7 +252,7 @@ Future<BetaManagedAgentsGetMemoryStoreResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsGetMemoryStoreResponse>('GET',
           '/v1/memory_stores'
-'/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}?beta=true',
+              '/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -284,7 +280,6 @@ Future<BetaManagedAgentsGetMemoryStoreResponse>
           }))
       .data;
 }
-
 
 /// Updates a memory store's name, description, or metadata. Include only the fields you want to change; use `null` for
 /// `name` or `description` to clear them, and use `null` metadata values to delete individual keys.
@@ -314,7 +309,7 @@ Future<BetaManagedAgentsUpdateMemoryStoreResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsUpdateMemoryStoreResponse>('POST',
           '/v1/memory_stores'
-'/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}?beta=true',
+              '/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}?beta=true',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
@@ -348,7 +343,6 @@ Future<BetaManagedAgentsUpdateMemoryStoreResponse>
       .data;
 }
 
-
 /// Deletes a memory store. Use `memory_store_id` to identify the store you want to remove, then use the confirmation
 /// response to verify which store was deleted.
 ///
@@ -366,7 +360,7 @@ Future<BetaManagedAgentsDeleteMemoryStoreResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsDeleteMemoryStoreResponse>('DELETE',
           '/v1/memory_stores'
-'/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}?beta=true',
+              '/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,
@@ -395,7 +389,6 @@ Future<BetaManagedAgentsDeleteMemoryStoreResponse>
       .data;
 }
 
-
 /// Archives a memory store by setting its `archived_at` timestamp. Use `memory_store_id` to select the store; archiving
 /// is distinct from deleting it, and the archived store remains retrievable.
 ///
@@ -413,8 +406,8 @@ Future<BetaManagedAgentsArchiveMemoryStoreResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaManagedAgentsArchiveMemoryStoreResponse>('POST',
           '/v1/memory_stores'
-'/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}'
-'/archive?beta=true',
+              '/${SdkUtils.pathSegment('memory_store_id', memoryStoreId)}'
+              '/archive?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({
             'anthropic-beta': anthropicBeta,

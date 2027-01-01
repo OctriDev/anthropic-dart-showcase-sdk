@@ -3,12 +3,8 @@
 
 part of 'messages.dart';
 
-// messages domain models
-/// Typed representation of the `MessageDeltaEvent` API schema.
 class MessageDeltaEvent implements SdkJsonModel {
-  /// Required object value serialized in the `delta` wire field.
   final MessageDelta delta;
-  /// Required `string` value serialized in the `type` wire field.
   final MessageDeltaEventType type;
   /// Billing and rate-limit usage.
   /// Anthropic's API bills and rate-limits by token counts, as tokens represent the underlying cost to our systems.

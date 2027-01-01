@@ -3,12 +3,8 @@
 
 part of 'shared_beta_response_bash.dart';
 
-// shared_beta_response_bash domain models
-/// Typed representation of the `BetaResponseBashCodeExecutionOutputBlock` API schema.
 class BetaResponseBashCodeExecutionOutputBlock implements SdkJsonModel {
-  /// Required `string` value serialized in the `file_id` wire field.
   final String fileId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseBashCodeExecutionOutputBlockType type;
 
   const BetaResponseBashCodeExecutionOutputBlock({required this.fileId, required this.type});
@@ -42,17 +38,11 @@ class BetaResponseBashCodeExecutionOutputBlock implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaResponseBashCodeExecutionResultBlock` API schema.
 class BetaResponseBashCodeExecutionResultBlock implements SdkJsonModel {
-  /// Required array value serialized in the `content` wire field.
   final List<BetaResponseBashCodeExecutionOutputBlock> content;
-  /// Required `integer` value serialized in the `return_code` wire field.
   final int returnCode;
-  /// Required `string` value serialized in the `stderr` wire field.
   final String stderr;
-  /// Required `string` value serialized in the `stdout` wire field.
   final String stdout;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseBashCodeExecutionResultBlockType type;
 
   const BetaResponseBashCodeExecutionResultBlock({
@@ -115,13 +105,9 @@ class BetaResponseBashCodeExecutionResultBlock implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaResponseBashCodeExecutionToolResultBlock` API schema.
 class BetaResponseBashCodeExecutionToolResultBlock implements SdkJsonModel {
-  /// Required API value serialized in the `content` wire field.
   final BetaResponseBashCodeExecutionToolResultBlockContent content;
-  /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseBashCodeExecutionToolResultBlockType type;
 
   const BetaResponseBashCodeExecutionToolResultBlock({
@@ -174,29 +160,16 @@ sealed class BetaResponseBashCodeExecutionToolResultBlockContent extends SdkUnio
   const BetaResponseBashCodeExecutionToolResultBlockContent();
   factory BetaResponseBashCodeExecutionToolResultBlockContent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaResponseBashCodeExecutionToolResultError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaResponseBashCodeExecutionToolResultBlockContentError(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaResponseBashCodeExecutionResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaResponseBashCodeExecutionToolResultBlockContentBetaResponseBashCodeExecutionResultBlock(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaResponseBashCodeExecutionToolResultBlockContent>(json, [
+        () => BetaResponseBashCodeExecutionToolResultBlockContentError(
+          BetaResponseBashCodeExecutionToolResultError.fromJson(json)
+        ),
+        () => BetaResponseBashCodeExecutionToolResultBlockContentBetaResponseBashCodeExecutionResultBlock(
+          BetaResponseBashCodeExecutionResultBlock.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaResponseBashCodeExecutionToolResultBlockContentError(
-        BetaResponseBashCodeExecutionToolResultError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaResponseBashCodeExecutionToolResultBlockContentBetaResponseBashCodeExecutionResultBlock(
-        BetaResponseBashCodeExecutionResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "bash_code_execution_tool_result_error",
@@ -233,11 +206,8 @@ final class UnknownBetaResponseBashCodeExecutionToolResultBlockContent
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `BetaResponseBashCodeExecutionToolResultError` API schema.
 class BetaResponseBashCodeExecutionToolResultError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `error_code` wire field.
   final BetaBashCodeExecutionToolResultErrorCode errorCode;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaResponseBashCodeExecutionToolResultErrorType type;
 
   const BetaResponseBashCodeExecutionToolResultError({required this.errorCode, required this.type});

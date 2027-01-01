@@ -3,12 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A Managed Agents `session`.
 class BetaManagedAgentsSession implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSessionType type;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
   /// SessionStatus enum
   final BetaManagedAgentsSessionStatus status;
@@ -16,15 +13,11 @@ class BetaManagedAgentsSession implements SdkJsonModel {
   final String createdAt;
   /// A timestamp in RFC 3339 format
   final String updatedAt;
-  /// Required `string` value serialized in the `environment_id` wire field.
   final String environmentId;
-  /// Required `string` value serialized in the `title` wire field.
   final String? title;
-  /// Required object value serialized in the `metadata` wire field.
   final Map<String, String> metadata;
   /// Resolved `agent` definition for a `session`. Snapshot of the `agent` at `session` creation time.
   final BetaManagedAgentsSessionAgent agent;
-  /// Required array value serialized in the `resources` wire field.
   final List<BetaManagedAgentsSessionResource> resources;
   /// Vault IDs attached to the session at creation. Empty when no vaults were supplied.
   final List<String> vaultIds;

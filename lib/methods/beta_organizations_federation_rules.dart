@@ -104,7 +104,6 @@ Future<BetaFederationRule>
       .data;
 }
 
-
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List federation rules
 /// in your organization. Optionally filter by issuer with `issuer_id`. Archived rules are excluded unless
@@ -162,8 +161,6 @@ Future<BetaFederationRuleListResponse>
           }))
       .data;
 }
-
-
 
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List federation rules
@@ -236,7 +233,6 @@ Stream<SdkPage<BetaFederationRuleListResponse, BetaFederationRule>> listBetaOrga
   }
 }
 
-
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Retrieve a federation
 /// rule by its ID (`fdrl_...`).
@@ -252,7 +248,7 @@ Future<BetaFederationRule>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaFederationRule>('GET',
           '/v1/organizations/federation_rules'
-'/${SdkUtils.pathSegment('federation_rule_id', federationRuleId)}?beta=true',
+              '/${SdkUtils.pathSegment('federation_rule_id', federationRuleId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'retrieveBetaOrganizationsFederationRules',
@@ -278,7 +274,6 @@ Future<BetaFederationRule>
           }))
       .data;
 }
-
 
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Partially update a
@@ -338,7 +333,7 @@ Future<BetaFederationRule>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaFederationRule>('POST',
           '/v1/organizations/federation_rules'
-'/${SdkUtils.pathSegment('federation_rule_id', federationRuleId)}?beta=true',
+              '/${SdkUtils.pathSegment('federation_rule_id', federationRuleId)}?beta=true',
           config: config,
           body: {
             'applies_to_all_workspaces': SdkUtils.optional(appliesToAllWorkspaces),
@@ -376,7 +371,6 @@ Future<BetaFederationRule>
       .data;
 }
 
-
 /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
 /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Archive a federation
 /// rule. Token exchange through this rule stops immediately. Idempotent; re-archiving returns the rule with its
@@ -395,8 +389,8 @@ Future<BetaFederationRule>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaFederationRule>('POST',
           '/v1/organizations/federation_rules'
-'/${SdkUtils.pathSegment('federation_rule_id', federationRuleId)}'
-'/archive?beta=true',
+              '/${SdkUtils.pathSegment('federation_rule_id', federationRuleId)}'
+              '/archive?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-beta': anthropicBeta}),
           operationId: 'archiveBetaOrganizationsFederationRules',

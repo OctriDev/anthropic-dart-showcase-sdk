@@ -3,7 +3,6 @@
 
 part of 'shared_create.dart';
 
-// shared_create domain models
 sealed class CreateMessageParamsCacheControl extends SdkUnion {
   const CreateMessageParamsCacheControl();
   factory CreateMessageParamsCacheControl.fromJson(Object? json) {
@@ -31,7 +30,6 @@ final class UnknownCreateMessageParamsCacheControl extends CreateMessageParamsCa
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `CreateMessageParams` API schema.
 class CreateMessageParams implements SdkJsonModel {
   /// The model that will complete your prompt.
   /// See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.

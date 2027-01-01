@@ -3,8 +3,6 @@
 
 part of 'skills.dart';
 
-// skills domain models
-/// Typed representation of the `BetaDeletedSkill` API schema.
 class BetaDeletedSkill implements SdkJsonModel {
   /// Unique identifier for the skill.
   /// The format and length of IDs may change over time.
@@ -37,7 +35,6 @@ class BetaDeletedSkill implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `Body_create_skill_v1_skills_post` API schema.
 class BodyCreateSkillV1SkillsPost implements SdkJsonModel {
   /// Files to upload for the skill.
   /// All files must be in the same top-level directory and must include a SKILL.md file at the root of that directory.
@@ -78,7 +75,6 @@ class BodyCreateSkillV1SkillsPost implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DeletedSkill` API schema.
 class DeletedSkill implements SdkJsonModel {
   /// Unique identifier for the skill.
   /// The format and length of IDs may change over time.
@@ -111,7 +107,6 @@ class DeletedSkill implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ListSkillsResponse` API schema.
 class ListSkillsResponse implements SdkJsonModel {
   /// List of skills.
   final List<Skill> data;
@@ -147,7 +142,6 @@ class ListSkillsResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `Skill` API schema.
 class Skill implements SdkJsonModel {
   /// ISO 8601 timestamp of when the skill was created.
   final String createdAt;
@@ -237,7 +231,6 @@ class Skill implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SkillSource` API schema.
 class SkillSource implements SdkJsonModel {
   /// Where the Skill comes from.
   /// Possible values:

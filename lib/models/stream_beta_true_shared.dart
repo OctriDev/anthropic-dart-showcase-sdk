@@ -3,13 +3,11 @@
 
 part of 'stream_beta_true.dart';
 
-// stream_beta_true domain models
 /// An incremental update to an event that is still being streamed. Deltas are best-effort and may stop early; when the
 /// buffered event with id == event_id is produced it carries the complete content. A model request that ends early (an
 /// error or interrupt) produces no buffered event — its terminal span.model_request_end closes the preview. Only sent
 /// on stream connections that opt in via event_deltas; never appears in event history.
 class BetaManagedAgentsEventDeltaEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsEventDeltaEventType type;
   /// The id of the event being previewed. Matches event.id on the corresponding event_start and the buffered event that
   /// reconciles the preview.
@@ -57,9 +55,7 @@ class BetaManagedAgentsEventDeltaEvent implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaManagedAgentsEventDeltaEvent_ContentDelta` API schema.
 class BetaManagedAgentsEventDeltaEventContentDelta implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsEventDeltaEventContentDeltaType type;
   /// Which entry in the previewed event's content array this fragment lands in. Insert content as that entry when the
   /// index is new; append to the existing entry otherwise.
@@ -164,7 +160,6 @@ final class BetaManagedAgentsEventDeltaType {
 /// span.model_request_end closes the preview. Only sent on stream connections that opt in via event_deltas; never
 /// appears in event history.
 class BetaManagedAgentsEventStartEvent implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsEventStartEventType type;
   /// The previewed event's type and id. The event type determines which delta types the preview's event_delta events
   /// carry: agent.message events stream content_delta fragments; agent.thinking previews are start-only — no deltas
@@ -205,9 +200,7 @@ class BetaManagedAgentsEventStartEvent implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaManagedAgentsEventStartEvent_AgentMessagePreview` API schema.
 class BetaManagedAgentsEventStartEventAgentMessagePreview implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsEventStartEventAgentMessagePreviewType type;
   /// The id the buffered agent.message will carry if it is emitted. Matches the event_id on this preview's event_delta
   /// events.
@@ -249,9 +242,7 @@ class BetaManagedAgentsEventStartEventAgentMessagePreview implements SdkJsonMode
   };
 }
 
-/// Typed representation of the `BetaManagedAgentsEventStartEvent_AgentThinkingPreview` API schema.
 class BetaManagedAgentsEventStartEventAgentThinkingPreview implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsEventStartEventAgentThinkingPreviewType type;
   /// The id the buffered agent.thinking will carry if it is emitted. Start-only — no event_delta events follow.
   final String id;
@@ -296,29 +287,16 @@ sealed class BetaManagedAgentsEventStartEventEvent extends SdkUnion {
   const BetaManagedAgentsEventStartEventEvent();
   factory BetaManagedAgentsEventStartEventEvent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsEventStartEventAgentMessagePreview.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsEventStartEventEventAgentMessagePreview(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsEventStartEventAgentThinkingPreview.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsEventStartEventEventAgentThinkingPreview(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsEventStartEventEvent>(json, [
+        () => BetaManagedAgentsEventStartEventEventAgentMessagePreview(
+          BetaManagedAgentsEventStartEventAgentMessagePreview.fromJson(json)
+        ),
+        () => BetaManagedAgentsEventStartEventEventAgentThinkingPreview(
+          BetaManagedAgentsEventStartEventAgentThinkingPreview.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsEventStartEventEventAgentMessagePreview(
-        BetaManagedAgentsEventStartEventAgentMessagePreview.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsEventStartEventEventAgentThinkingPreview(
-        BetaManagedAgentsEventStartEventAgentThinkingPreview.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "agent.message",

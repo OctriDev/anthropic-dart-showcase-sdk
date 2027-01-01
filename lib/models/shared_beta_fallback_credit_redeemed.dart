@@ -3,11 +3,9 @@
 
 part of 'shared_beta_fallback.dart';
 
-// shared_beta_fallback domain models
 /// The reprice was applied: the retry is billed as if the conversation
 /// had been on the retry model all along.
 class BetaFallbackCreditRedeemed implements SdkJsonModel {
-  /// Required `string` value serialized in the `type` wire field.
   final BetaFallbackCreditRedeemedType type;
 
   const BetaFallbackCreditRedeemed({required this.type});

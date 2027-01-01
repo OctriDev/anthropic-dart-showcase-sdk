@@ -3,7 +3,6 @@
 
 part of 'shared_request_web.dart';
 
-// shared_request_web domain models
 sealed class RequestWebSearchToolResultBlockCacheControl extends SdkUnion {
   const RequestWebSearchToolResultBlockCacheControl();
   factory RequestWebSearchToolResultBlockCacheControl.fromJson(Object? json) {
@@ -33,17 +32,12 @@ final class UnknownRequestWebSearchToolResultBlockCacheControl extends RequestWe
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `RequestWebSearchToolResultBlock` API schema.
 class RequestWebSearchToolResultBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
-  /// Optional API value serialized in the `caller` wire field.
   final RequestWebSearchToolResultBlockCaller? caller;
-  /// Required API value serialized in the `content` wire field.
   final RequestWebSearchToolResultBlockContent content;
-  /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
-  /// Required `string` value serialized in the `type` wire field.
   final RequestWebSearchToolResultBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

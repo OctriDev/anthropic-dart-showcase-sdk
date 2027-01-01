@@ -3,7 +3,6 @@
 
 part of 'shared_request_tool.dart';
 
-// shared_request_tool domain models
 sealed class RequestToolSearchToolResultBlockCacheControl extends SdkUnion {
   const RequestToolSearchToolResultBlockCacheControl();
   factory RequestToolSearchToolResultBlockCacheControl.fromJson(Object? json) {
@@ -33,15 +32,11 @@ final class UnknownRequestToolSearchToolResultBlockCacheControl extends RequestT
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `RequestToolSearchToolResultBlock` API schema.
 class RequestToolSearchToolResultBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final CacheControlEphemeral? cacheControl;
-  /// Required API value serialized in the `content` wire field.
   final RequestToolSearchToolResultBlockContent content;
-  /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
-  /// Required `string` value serialized in the `type` wire field.
   final RequestToolSearchToolResultBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

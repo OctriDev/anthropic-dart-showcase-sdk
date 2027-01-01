@@ -3,8 +3,6 @@
 
 part of 'shared_response.dart';
 
-// shared_response domain models
-/// Typed representation of the `ResponseRedactedThinkingBlock` API schema.
 class ResponseRedactedThinkingBlock implements SdkJsonModel {
   /// The contents of this redacted thinking block, returned when portions of the model's thinking were safety-redacted.
   /// This field is opaque and encrypted, with no readable content.
@@ -13,7 +11,6 @@ class ResponseRedactedThinkingBlock implements SdkJsonModel {
   /// thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#redacted-thinking-blocks) for
   /// details.
   final String data;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseRedactedThinkingBlockType type;
 
   const ResponseRedactedThinkingBlock({required this.data, required this.type});

@@ -3,45 +3,23 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 sealed class BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth extends SdkUnion {
   const BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth();
   factory BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaManagedAgentsTokenEndpointAuthNoneResponse.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthNone(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsTokenEndpointAuthBasicResponse.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthBasic(value);
-        }
-      } catch (_) {}
-      try {
-        final value = BetaManagedAgentsTokenEndpointAuthPostResponse.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthPost(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth>(json, [
+        () => BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthNone(
+          BetaManagedAgentsTokenEndpointAuthNoneResponse.fromJson(json)
+        ),
+        () => BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthBasic(
+          BetaManagedAgentsTokenEndpointAuthBasicResponse.fromJson(json)
+        ),
+        () => BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthPost(
+          BetaManagedAgentsTokenEndpointAuthPostResponse.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthNone(
-        BetaManagedAgentsTokenEndpointAuthNoneResponse.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthBasic(
-        BetaManagedAgentsTokenEndpointAuthBasicResponse.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuthPost(
-        BetaManagedAgentsTokenEndpointAuthPostResponse.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "none",

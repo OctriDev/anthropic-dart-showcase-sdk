@@ -3,11 +3,9 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// Sentinel roster entry meaning "the agent that owns this configuration". Resolved server-side to a concrete agent
 /// reference.
 class BetaManagedAgentsMultiagentSelfParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMultiagentSelfParamsType type;
 
   const BetaManagedAgentsMultiagentSelfParams({required this.type});

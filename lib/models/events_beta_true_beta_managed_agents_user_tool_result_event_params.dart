@@ -3,11 +3,9 @@
 
 part of 'events_beta_true.dart';
 
-// events_beta_true domain models
 /// Parameters for providing the result of an agent-toolset tool execution. Only valid on `self_hosted` environments,
 /// where sandbox-routed tools are executed by the client rather than the server.
 class BetaManagedAgentsUserToolResultEventParams implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsUserToolResultEventParamsType type;
   /// The id of the `agent.tool_use` event this result corresponds to, which can be found in the last
   /// `session.status_idle`

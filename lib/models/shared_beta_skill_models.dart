@@ -3,8 +3,6 @@
 
 part of 'shared_beta_skill.dart';
 
-// shared_beta_skill domain models
-/// Typed representation of the `BetaSkill` API schema.
 class BetaSkill implements SdkJsonModel {
   /// ISO 8601 timestamp of when the skill was created.
   final String createdAt;
@@ -137,7 +135,6 @@ class BetaSkillParams implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaSkillSource` API schema.
 class BetaSkillSource implements SdkJsonModel {
   /// Where the Skill comes from.
   /// Possible values:
@@ -168,7 +165,6 @@ class BetaSkillSource implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BetaSkillVersion` API schema.
 class BetaSkillVersion implements SdkJsonModel {
   /// ISO 8601 timestamp of when the skill was created.
   final String createdAt;

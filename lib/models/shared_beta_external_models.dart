@@ -3,7 +3,6 @@
 
 part of 'shared_beta_external.dart';
 
-// shared_beta_external domain models
 /// CMEK external key config belonging to the caller's organization.
 /// Configs are organization-scoped. Workspaces attach to a config; once any
 /// workspace references it, the provider fields become effectively immutable
@@ -13,7 +12,6 @@ class BetaExternalKey implements SdkJsonModel {
   /// workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by
   /// the encryption path; an `unattached` config is inert and can be deleted.
   final BetaExternalKeyAttachment attachment;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
   /// Human-friendly display name. Null if none was set.
   final String? displayName;
@@ -24,9 +22,7 @@ class BetaExternalKey implements SdkJsonModel {
   final String id;
   /// KMS provider identity and auth coordinates.
   final BetaExternalKeyProviderConfig providerConfig;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaExternalKeyType type;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
 
   const BetaExternalKey({
@@ -111,21 +107,12 @@ sealed class BetaExternalKeyAttachment extends SdkUnion {
   const BetaExternalKeyAttachment();
   factory BetaExternalKeyAttachment.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaAttachedAttachment.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaExternalKeyAttachmentAttached(value); }
-      } catch (_) {}
-      try {
-        final value = BetaUnattachedAttachment.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaExternalKeyAttachmentUnattached(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaExternalKeyAttachment>(json, [
+        () => BetaExternalKeyAttachmentAttached(BetaAttachedAttachment.fromJson(json)),
+        () => BetaExternalKeyAttachmentUnattached(BetaUnattachedAttachment.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaExternalKeyAttachmentAttached(BetaAttachedAttachment.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaExternalKeyAttachmentUnattached(BetaUnattachedAttachment.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {"attached", "unattached"}.contains(json["type"])
     ) {
@@ -159,28 +146,13 @@ sealed class BetaExternalKeyProviderConfig extends SdkUnion {
   const BetaExternalKeyProviderConfig();
   factory BetaExternalKeyProviderConfig.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaAwsExternalKeyConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaExternalKeyProviderConfigAws(value); }
-      } catch (_) {}
-      try {
-        final value = BetaGcpExternalKeyConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaExternalKeyProviderConfigGcp(value); }
-      } catch (_) {}
-      try {
-        final value = BetaAzureExternalKeyConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaExternalKeyProviderConfigAzure(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaExternalKeyProviderConfig>(json, [
+        () => BetaExternalKeyProviderConfigAws(BetaAwsExternalKeyConfig.fromJson(json)),
+        () => BetaExternalKeyProviderConfigGcp(BetaGcpExternalKeyConfig.fromJson(json)),
+        () => BetaExternalKeyProviderConfigAzure(BetaAzureExternalKeyConfig.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaExternalKeyProviderConfigAws(BetaAwsExternalKeyConfig.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaExternalKeyProviderConfigGcp(BetaGcpExternalKeyConfig.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaExternalKeyProviderConfigAzure(BetaAzureExternalKeyConfig.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {"aws", "azure", "gcp"}.contains(json["type"])
     ) {

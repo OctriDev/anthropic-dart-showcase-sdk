@@ -3,20 +3,12 @@
 
 part of 'shared_beta_request_text.dart';
 
-// shared_beta_request_text domain models
-/// Typed representation of the `BetaRequestTextEditorCodeExecutionStrReplaceResultBlock` API schema.
 class BetaRequestTextEditorCodeExecutionStrReplaceResultBlock implements SdkJsonModel {
-  /// Optional array value serialized in the `lines` wire field.
   final List<String>? lines;
-  /// Optional `integer` value serialized in the `new_lines` wire field.
   final int? newLines;
-  /// Optional `integer` value serialized in the `new_start` wire field.
   final int? newStart;
-  /// Optional `integer` value serialized in the `old_lines` wire field.
   final int? oldLines;
-  /// Optional `integer` value serialized in the `old_start` wire field.
   final int? oldStart;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestTextEditorCodeExecutionStrReplaceResultBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;

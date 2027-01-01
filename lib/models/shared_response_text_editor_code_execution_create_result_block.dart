@@ -3,12 +3,8 @@
 
 part of 'shared_response_text.dart';
 
-// shared_response_text domain models
-/// Typed representation of the `ResponseTextEditorCodeExecutionCreateResultBlock` API schema.
 class ResponseTextEditorCodeExecutionCreateResultBlock implements SdkJsonModel {
-  /// Required `boolean` value serialized in the `is_file_update` wire field.
   final bool isFileUpdate;
-  /// Required `string` value serialized in the `type` wire field.
   final ResponseTextEditorCodeExecutionCreateResultBlockType type;
 
   const ResponseTextEditorCodeExecutionCreateResultBlock({required this.isFileUpdate, required this.type});

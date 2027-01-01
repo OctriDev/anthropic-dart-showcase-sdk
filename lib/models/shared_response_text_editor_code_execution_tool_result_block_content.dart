@@ -3,56 +3,26 @@
 
 part of 'shared_response_text.dart';
 
-// shared_response_text domain models
 sealed class ResponseTextEditorCodeExecutionToolResultBlockContent extends SdkUnion {
   const ResponseTextEditorCodeExecutionToolResultBlockContent();
   factory ResponseTextEditorCodeExecutionToolResultBlockContent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ResponseTextEditorCodeExecutionToolResultError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponseTextEditorCodeExecutionToolResultBlockContentError(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ResponseTextEditorCodeExecutionViewResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponseTextEditorCodeExecutionToolResultBlockContentView(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ResponseTextEditorCodeExecutionCreateResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponseTextEditorCodeExecutionToolResultBlockContentCreate(value);
-        }
-      } catch (_) {}
-      try {
-        final value = ResponseTextEditorCodeExecutionStrReplaceResultBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponseTextEditorCodeExecutionToolResultBlockContentStrReplace(value);
-        }
-      } catch (_) {}
+      final closest = sdkClosestMember<ResponseTextEditorCodeExecutionToolResultBlockContent>(json, [
+        () => ResponseTextEditorCodeExecutionToolResultBlockContentError(
+          ResponseTextEditorCodeExecutionToolResultError.fromJson(json)
+        ),
+        () => ResponseTextEditorCodeExecutionToolResultBlockContentView(
+          ResponseTextEditorCodeExecutionViewResultBlock.fromJson(json)
+        ),
+        () => ResponseTextEditorCodeExecutionToolResultBlockContentCreate(
+          ResponseTextEditorCodeExecutionCreateResultBlock.fromJson(json)
+        ),
+        () => ResponseTextEditorCodeExecutionToolResultBlockContentStrReplace(
+          ResponseTextEditorCodeExecutionStrReplaceResultBlock.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return ResponseTextEditorCodeExecutionToolResultBlockContentError(
-        ResponseTextEditorCodeExecutionToolResultError.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ResponseTextEditorCodeExecutionToolResultBlockContentView(
-        ResponseTextEditorCodeExecutionViewResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ResponseTextEditorCodeExecutionToolResultBlockContentCreate(
-        ResponseTextEditorCodeExecutionCreateResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ResponseTextEditorCodeExecutionToolResultBlockContentStrReplace(
-        ResponseTextEditorCodeExecutionStrReplaceResultBlock.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "text_editor_code_execution_tool_result_error",

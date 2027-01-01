@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A memory store referenced by the deployment is archived.
 class BetaManagedAgentsMemoryStoreArchivedRunError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsMemoryStoreArchivedRunErrorType type;
   /// Human-readable error description.
   final String message;

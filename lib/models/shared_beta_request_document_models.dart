@@ -3,7 +3,6 @@
 
 part of 'shared_beta_request_document.dart';
 
-// shared_beta_request_document domain models
 sealed class BetaRequestDocumentBlockCacheControl extends SdkUnion {
   const BetaRequestDocumentBlockCacheControl();
   factory BetaRequestDocumentBlockCacheControl.fromJson(Object? json) {
@@ -61,19 +60,13 @@ final class BetaRequestDocumentBlockTitleString extends BetaRequestDocumentBlock
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `BetaRequestDocumentBlock` API schema.
 class BetaRequestDocumentBlock implements SdkJsonModel {
   /// Create a cache control breakpoint at this content block.
   final BetaCacheControlEphemeral? cacheControl;
-  /// Optional API value serialized in the `citations` wire field.
   final BetaRequestCitationsConfig? citations;
-  /// Optional API value serialized in the `context` wire field.
   final String? context;
-  /// Required API value serialized in the `source` wire field.
   final BetaRequestDocumentBlockSource source;
-  /// Optional API value serialized in the `title` wire field.
   final String? title;
-  /// Required `string` value serialized in the `type` wire field.
   final BetaRequestDocumentBlockType type;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -152,42 +145,15 @@ sealed class BetaRequestDocumentBlockSource extends SdkUnion {
   const BetaRequestDocumentBlockSource();
   factory BetaRequestDocumentBlockSource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = BetaBase64PDFSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestDocumentBlockSourceBase64PDF(value); }
-      } catch (_) {}
-      try {
-        final value = BetaPlainTextSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestDocumentBlockSourcePlainText(value); }
-      } catch (_) {}
-      try {
-        final value = BetaContentBlockSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestDocumentBlockSourceContent(value); }
-      } catch (_) {}
-      try {
-        final value = BetaURLPDFSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestDocumentBlockSourceURLPDF(value); }
-      } catch (_) {}
-      try {
-        final value = BetaFileDocumentSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaRequestDocumentBlockSourceFile(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<BetaRequestDocumentBlockSource>(json, [
+        () => BetaRequestDocumentBlockSourceBase64PDF(BetaBase64PDFSource.fromJson(json)),
+        () => BetaRequestDocumentBlockSourcePlainText(BetaPlainTextSource.fromJson(json)),
+        () => BetaRequestDocumentBlockSourceContent(BetaContentBlockSource.fromJson(json)),
+        () => BetaRequestDocumentBlockSourceURLPDF(BetaURLPDFSource.fromJson(json)),
+        () => BetaRequestDocumentBlockSourceFile(BetaFileDocumentSource.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return BetaRequestDocumentBlockSourceBase64PDF(BetaBase64PDFSource.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaRequestDocumentBlockSourcePlainText(BetaPlainTextSource.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaRequestDocumentBlockSourceContent(BetaContentBlockSource.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaRequestDocumentBlockSourceURLPDF(BetaURLPDFSource.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return BetaRequestDocumentBlockSourceFile(BetaFileDocumentSource.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "base64",

@@ -62,7 +62,6 @@ Future<MessageBatch> createMessagesBatches(ClientConfig config,
       .data;
 }
 
-
 /// List all Message Batches within a Workspace. Most recently created batches are returned first. Learn more about the
 /// Message Batches API in our [user guide](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
 ///
@@ -116,7 +115,6 @@ Future<ListResponseMessageBatch> listMessagesBatches(ClientConfig config,
       .data;
 }
 
-
 /// This endpoint is idempotent and can be used to poll for Message Batch completion. To access the results of a Message
 /// Batch, make a request to the `results_url` field in the response. Learn more about the Message Batches API in our
 /// [user guide](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
@@ -133,7 +131,7 @@ Future<MessageBatch> retrieveMessagesBatches(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<MessageBatch>('GET',
           '/v1/messages/batches'
-'/${SdkUtils.pathSegment('message_batch_id', messageBatchId)}',
+              '/${SdkUtils.pathSegment('message_batch_id', messageBatchId)}',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-workspace-id': anthropicWorkspaceId}),
           operationId: 'retrieveMessagesBatches',
@@ -160,7 +158,6 @@ Future<MessageBatch> retrieveMessagesBatches(ClientConfig config,
       .data;
 }
 
-
 /// Delete a Message Batch. Message Batches can only be deleted once they've finished processing. If you'd like to
 /// delete an in-progress batch, you must first cancel it. Learn more about the Message Batches API in our [user
 /// guide](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
@@ -177,7 +174,7 @@ Future<DeleteMessageBatchResponse> deleteMessagesBatches(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<DeleteMessageBatchResponse>('DELETE',
           '/v1/messages/batches'
-'/${SdkUtils.pathSegment('message_batch_id', messageBatchId)}',
+              '/${SdkUtils.pathSegment('message_batch_id', messageBatchId)}',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-workspace-id': anthropicWorkspaceId}),
           operationId: 'deleteMessagesBatches',
@@ -204,7 +201,6 @@ Future<DeleteMessageBatchResponse> deleteMessagesBatches(ClientConfig config,
       .data;
 }
 
-
 /// Batches may be canceled any time before processing ends. Once cancellation is initiated, the batch enters a
 /// `canceling` state, at which time the system may complete any in-progress, non-interruptible requests before
 /// finalizing cancellation. The number of canceled requests is specified in `request_counts`. To determine which
@@ -224,7 +220,7 @@ Future<MessageBatch> cancelMessagesBatches(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<MessageBatch>('POST',
           '/v1/messages/batches'
-'/${SdkUtils.pathSegment('message_batch_id', messageBatchId)}/cancel',
+              '/${SdkUtils.pathSegment('message_batch_id', messageBatchId)}/cancel',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-workspace-id': anthropicWorkspaceId}),
           operationId: 'cancelMessagesBatches',
@@ -251,7 +247,6 @@ Future<MessageBatch> cancelMessagesBatches(ClientConfig config,
       .data;
 }
 
-
 /// Streams the results of a Message Batch as a `.jsonl` file. Each line in the file is a JSON object containing the
 /// result of a single request in the Message Batch. Results are not guaranteed to be in the same order as requests. Use
 /// the `custom_id` field to match results to requests. Learn more about the Message Batches API in our [user
@@ -270,7 +265,7 @@ Future<MessageBatchIndividualResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<MessageBatchIndividualResponse>('GET',
           '/v1/messages/batches'
-'/${SdkUtils.pathSegment('message_batch_id', messageBatchId)}/results',
+              '/${SdkUtils.pathSegment('message_batch_id', messageBatchId)}/results',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'anthropic-workspace-id': anthropicWorkspaceId}),
           operationId: 'resultsMessagesBatches',

@@ -3,10 +3,8 @@
 
 part of 'shared_beta_managed_agents.dart';
 
-// shared_beta_managed_agents domain models
 /// A skill referenced by the deployment's agent no longer exists.
 class BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorType type;
 
   const BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError({required this.type});
